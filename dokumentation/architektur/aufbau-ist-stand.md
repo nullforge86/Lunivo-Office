@@ -1,6 +1,6 @@
 # Aufbau und aktueller Quellcode
 
-Diese Seite beschreibt die Paketstruktur im Branch `umbau/baum-einsortiert`. Die verbindlichen Importgrenzen werden in `werkzeuge/pruefungen/architektur_grenze.py` festgelegt. Die Schichtentrennung befindet sich noch im Umbau; vorhandene Übergangsausnahmen sind keine dauerhaften Schnittstellen.
+Diese Seite beschreibt die Paketstruktur im Branch `umbau/baum-einsortiert`. Die Importgrenzen sind in `werkzeuge/pruefungen/architektur_grenze.py` festgelegt und werden zur Laufzeit über `src/framework/pruefung/importe.py` überwacht. Die Schichtentrennung befindet sich noch im Umbau; vorhandene Übergangsausnahmen sind keine dauerhaften Schnittstellen.
 
 ## Schichten
 
