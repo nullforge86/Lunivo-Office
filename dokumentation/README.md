@@ -22,7 +22,7 @@ Aktuelle Quellcodepfade: [Aufbau und Ist-Stand](architektur/aufbau-ist-stand.md)
 
 ## Entwicklung
 
-Python ab 3.10; Abhängigkeiten: `pyproject.toml`, `requirements.txt`, `uv.lock`. Fehlerprüfung: `ruff check .`. Vorhandene Prüfwerkzeuge: `werkzeuge/pruefungen/`. Installationsworkflow: `.github/workflows/build-installers.yml`. Ein eigenständiger allgemeiner Prüfworkflow ist in diesem Branch nicht vorhanden.
+Python ab 3.10; Abhängigkeiten: `pyproject.toml`, `requirements.txt`, `uv.lock`. Fehlerprüfung: `ruff check .`. Vorhandene Prüfwerkzeuge: `werkzeuge/pruefungen/`. Installationsworkflow: `.github/workflows/build-installers.yml`. Ein eigenständiger allgemeiner Prüfworkflow ist in diesem Branch nicht vorhanden. Das Vorhandensein eines Prüfskripts bedeutet nicht, dass die dazugehörigen Tests in diesem Branch automatisch ausgeführt werden.
 
 Generierte Inventare können ältere Projektstände enthalten. Plattformen: [Plattformen](entwicklung/plattformen.md).
 
