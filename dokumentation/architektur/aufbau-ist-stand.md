@@ -1,27 +1,38 @@
 # Aufbau und aktueller Quellcode
 
-> **Stand 2026-11-18 (gilt vor allem Folgenden):** Der Dokumentweg ist Qt-frei: `Dokument` (`core/document`) → `Bearbeitungssitzung` (`core/editing`) → `LayoutEngine` (`core/layout`, mit Silbentrennung) → `DokumentRenderer` (`core/rendering`) → Qt-Oberfläche. Gelöscht sind `adapter/qt/dokument.py` (`document_to_qt`/`document_from_qt`), `pdf_modell.py`, `seitenbild.py`, `editor/layout/seitenlauf.py`, `editor/seite/seiten_aufteilung*.py` und die übrigen QTextDocument-Module in `editor/`, das Altmodell (`core/document/model.py`), der zweite Seitenumbruch (`core/layout/seitenumbruch.py`) und `dienste/modell_umwandlung.py`. PDF, Druck und Bildexport laufen über `adapter/qt/pdf_ausgabe.py`, `dienste/drucken.py` und `dienste/bild_export.py` (PDF-Struktur: `dienste/pdf_struktur.py`). Wo dieses Dokument die genannten Module noch als vorhanden beschreibt, ist das ein früherer Stand.
+Diese Seite beschreibt die Paketstruktur im Branch `umbau/baum-einsortiert`. Die verbindlichen Importgrenzen werden in `werkzeuge/pruefungen/architektur_grenze.py` festgelegt. Die Schichtentrennung befindet sich noch im Umbau; vorhandene Übergangsausnahmen sind keine dauerhaften Schnittstellen.
 
-Diese Seite verweist auf die aktuellen Quellen statt eine zweite, manuell gepflegte Kopie der Register- und Optionsstruktur zu führen.
+## Schichten
+
+- `src/core/`: Qt-freies Dokumentmodell, Bearbeitung, Layout und Ausgabe.
+- `src/framework/`: Anwendungsschnittstellen, Sitzungen und Dokumentverwaltung.
+- `src/filter/`: Dateiformatverarbeitung.
+- `src/system/`: systemnahe Dienste und Ressourcen.
+- `src/writer/`: fachliche Writer-Funktionen und Werkzeugleisten.
+- `src/vcl/`: Oberflächenbausteine und Plattformanbindung; Qt-Code unter `src/vcl/qt/`.
 
 ## Oberfläche
 
-- [Aufbau des Bandes](aufbau-band.md) beschreibt die zehn Reiter, die Kontext-Reiter und ihre Befehle (standardmäßig sind acht Reiter sichtbar).
-- [Aufbau der Optionen](aufbau-optionen.md) beschreibt die sechs Optionsseiten.
-- [Baukasten der Oberfläche](../entwicklung/baukasten.md) dokumentiert wiederverwendete Qt-Widgets.
+- [Aufbau des Bandes](aufbau-band.md)
+- [Aufbau der Optionen](aufbau-optionen.md)
+- [Baukasten der Oberfläche](../entwicklung/baukasten.md)
 
 ## Quellcode
 
-- Registerdefinitionen: `src/system/ressourcen/register.json`
-- Registermodule: `src/writer/werkzeugleisten/reiter/`; Kontext-Reiter: `src/writer/kontextmenues/`; Zusammenbau: `src/writer/werkzeugleisten/plan.py`
-- Optionen: `src/vcl/qt/widgets/dialoge/optionen.py` und `optionen_seiten/`
-- Dokumentoperationen: `src/core/editor/`.
-- Dokumentenkern: Modell `core/document/dokument.py`, Bearbeitung `core/editing/bearbeitungssitzung.py` (`Bearbeitungssitzung`), Layout `core/layout/seitenlayout.py` (`LayoutEngine`), Rendering `core/rendering/seitenrenderer.py` (`DokumentRenderer`).
-- Der Dokument-Tab: Zeichenfläche `oberflaeche/dokument/ansicht/dokument_ansicht.py` (Eingabe und Zwischenablage in `eingabe.py`) und Editor-Schnittstelle `oberflaeche/dokument/bearbeitung/kern_editor.py` (`KernEditor`, mit `kern_befehle.py` und `kern_objekte.py`). Der frühere Qt-Texteditor (`dokument_editor.py`, `editor_*.py`) ist entfernt. Befehle ohne Anbindung meldet `KernEditor` als „noch nicht angebunden“ im Protokoll.
-- Laden und Speichern: `dienste/modell_laden.py`, `modell_speichern.py`; `modell_umwandlung.py` übersetzt zwischen Altmodell (DOCX/ODT/RTF/TXT-Leser und -Schreiber) und `Dokument`.
-- Synchronisierung von Dokument, Ribbon und Statusleiste liegt in `src/lunivo_writer/oberflaeche/hauptfenster/dokument_sync.py`; `oberflaeche/programmfenster.py` bindet diese Verantwortlichkeit über einen Mixin ein.
-- Der KI-Dienst ist in `src/framework/ki/` fachlich getrennt: `ki_anfragen.py` (Kontext, Einwilligung und Hintergrundaufträge), `ki_aktionen.py` (Textaktionen), `ki_dauerbetrieb.py` (laufende Assistenz), `ki_chat.py` (Chat und Antwortbezug) sowie `arbeitslauf.py` (Worker). `ki_dienst.py` bleibt die öffentliche `KIDienst`-Fassade.
-- Bandbefehle für Zeichen, Absatz und Formatvorlagen sind in `kern/befehle/hauptreiter/text_zeichen.py`, `text_absatz.py` und `text_vorlagen.py` getrennt; `kern/befehle/hauptreiter/text.py` bleibt als kompatible Fassade bestehen.
-- Dateiformate und Einstellungen: `src/lunivo_writer/dienste/`
+- Registerdefinitionen: `src/system/ressourcen/register.json`; Zusammenbau: `src/writer/werkzeugleisten/plan.py`.
+- Optionen: `src/vcl/qt/widgets/dialoge/optionen.py`.
+- Dokumentmodell: `src/core/dokument/dokument.py`.
+- Bearbeitung: `src/core/bearbeitung/bearbeitungssitzung.py`.
+- Layout: `src/core/layout/drucklayout/seitenlayout.py`.
+- Rendering: `src/core/layout/drucklayout/ausgabe/seite/seitenrenderer.py`.
+- Dokumentansicht: `src/vcl/qt/widgets/dokumentansicht/ansicht/dokument_ansicht.py`.
+- Editor-Anbindung: `src/vcl/qt/widgets/dokumentansicht/bearbeitung/`.
+- Laden und Speichern: `src/framework/dokumentverwaltung/dateizugriff/modell_laden.py` und `modell_speichern.py`; Formatverarbeitung unter `src/filter/`.
+- Fenster und Dokumentsynchronisierung: `src/vcl/qt/fenster/fenster/programmfenster.py` und `dokument_sync.py`.
+- KI-Funktionen: `src/writer/funktionen/ki/`; Qt-Anbindung: `src/vcl/qt/eingabe/ki_dienst.py`.
 
-Die übergeordneten Modulgrenzen sind in [Projektaufbau](../README.md) erklärt.
+Weitere Informationen: [Layout-Schicht](layout-schicht.md) und [Projektaufbau](../README.md).
+
+## Historischer Stand
+
+Die früheren Pfade `core/document`, `core/editing`, `core/rendering`, `adapter/qt` und `src/lunivo_writer` beschreiben nicht den aktuellen Projektbaum. Der frühere QTextDocument-Kompatibilitätspfad ist keine Beschreibung der aktiven Kernarchitektur. Historische Layout-Entwicklungsstände sind in der Layout-Dokumentation gesondert gekennzeichnet.
