@@ -1,10 +1,14 @@
 # Unterstützte Plattformen
 
-- **Linux (Ubuntu):** offiziell unterstützt. Die CI führt alle Tests aus (`.github/workflows/pruefen.yml`, Auftrag „pruefen“) und blockiert bei Fehlern.
-- **Windows und macOS:** noch **nicht** offiziell unterstützt. Die CI läuft dort mit einer Auswahl plattformnaher Tests (Pfade, Sperre, Speichern, Formate, Importgrenzen, Korpus, Schreibhilfe)
-  mit `continue-on-error`. Erst wenn diese Läufe grün sind und `continue-on-error` entfällt, gelten sie als unterstützt.
-- Betriebssystemabhängiges (Prozessstart/-ende, Dateisperren, `fsync`) liegt nur in `src/lunivo_writer/plattform/`; der Wächtertest
-  `tests/editor/test_schichten.py::test_betriebssystemabhaengiges_nur_in_plattform` hält das ein.
+Linux ist die ursprüngliche Entwicklungsplattform. Für Linux, Windows und macOS sind Installationsbuilds in `.github/workflows/build-installers.yml` vorgesehen. Ein Build allein belegt keine vollständige Funktionskompatibilität.
+
+Systemabhängige Dienste liegen unter `src/system/`; Qt-Anbindung unter `src/vcl/qt/`.
+
+Installationswege: [Installation und Start](../benutzerhandbuch/installation.md). Maßgeblich sind die aktuellen Dateien unter `installationspakete/` und der Build-Workflow.
+
+## Historische Paketierung
+
+Die folgenden Angaben beschreiben einen früheren Paketierungsstand, keine aktuelle Bauanleitung.
 
 ## Paket (.deb)
 
