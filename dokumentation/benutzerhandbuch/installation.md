@@ -8,7 +8,7 @@ Lunivo Writer läuft unter Linux, Windows und macOS. Es gibt je Betriebssystem d
 | Ohne Installation testen | portables `tar.gz` | portables `zip` | portables `zip` mit der App |
 | Aus dem Quellcode starten | `./skripte/starten-qt.sh` | `python main.py` | `python3 main.py` |
 
-Die Pakete und portablen Archive bringen Python und alle Bibliotheken mit; auf dem Rechner muss dafür nichts vorinstalliert sein. Sie entstehen in GitHub Actions (Artefakte des Laufs „Installationspakete bauen“, bei einem Release als Release-Dateien). Wie sie gebaut werden, steht in `installationspakete/README.md`.
+Die Installationspakete und portablen Archive enthalten Python und die benötigten Python-Bibliotheken. Unter Linux sind möglicherweise zusätzliche Systembibliotheken für Qt erforderlich; die entsprechenden Hinweise stehen unten. Sie entstehen in GitHub Actions (Artefakte des Laufs „Installationspakete bauen“, bei einem Release als Release-Dateien). Wie sie gebaut werden, steht in `installationspakete/README.md`.
 ## Linux (Debian, Ubuntu, Mint)
 
 ### Installieren
@@ -85,7 +85,7 @@ Die ersten beiden Zeilen sind nur beim ersten Mal nötig.
 
 `Lunivo-Office_0.1.0_macOS.dmg` (Apple Silicon) oder `Lunivo-Office_0.1.0_macOS_Intel.dmg` öffnen und „Lunivo Office“ in den Ordner „Programme“ ziehen. Zum Entfernen die App aus „Programme“ löschen.
 
-Die App ist nicht notarisiert. Beim ersten Start: Rechtsklick auf die App → „Öffnen“ → „Öffnen“.
+Ob eine App signiert und notarisiert ist, hängt von den beim Build hinterlegten Zugangsdaten ab. Bei einer nicht notarisierten App kann macOS beim ersten Start eine Sicherheitswarnung anzeigen. Prüfe vor dem Öffnen, ob die Datei aus einer vertrauenswürdigen Quelle stammt.
 
 ### Ohne Installation testen
 
