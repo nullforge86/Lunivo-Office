@@ -1,122 +1,93 @@
-# Die Entstehung meiner Schreibhilfe und von Lunivo-Office
+# Lunivo-Office – Schreiben ohne Einschränkungen
 
-*Von Kay Siebke, September 2026. Geschrieben in Lunivo-Office selbst.*
+*Von Kay Siebke. Geschrieben in Lunivo-Office selbst.*
 
-Die Idee für die Schreibhilfe entstand aus dem Wunsch, mein Handy besser zum
-Schreiben nutzen zu können. Dabei ist mir aufgefallen, dass die vorhandenen
-Textfelder für mich zu klein waren und ich mich dadurch nur schwer auf das
-Schreiben konzentrieren konnte.
+## Was Lunivo-Office ausmacht
 
-Da ich selbst Legasthenie und Schwierigkeiten mit der Rechtschreibung habe,
-fällt mir schnelles Schreiben besonders schwer. Das wirkt sich nicht nur auf
-die Rechtschreibung aus, sondern teilweise auch auf den Satzaufbau und meinen
-Schreibstil. Die Verbindung zwischen dem eigentlichen Schreiben und der
-Rechtschreibung war für mich deshalb eine besondere Herausforderung.
+Lunivo-Office ist eine Schreibanwendung mit integrierter Schreibhilfe, bei deren Entwicklung die Bedürfnisse von Menschen mit Legasthenie besonders berücksichtigt werden.
 
-Aus diesem Grund entstand die Idee, eine eigene Schreibhilfe zu entwickeln,
-bei der der gesamte Bildschirm zum Schreiben genutzt werden kann. Dadurch
-wollte ich eine Umgebung schaffen, in der ich mich besser auf den eigentlichen
-Inhalt konzentrieren kann, ohne dass die Bedienung des Textfeldes selbst zu
-einem zusätzlichen Hindernis wird.
+Da ich selbst Legasthenie habe, kenne ich die Schwierigkeiten, die beim Schreiben entstehen können. Sie betreffen nicht nur die Rechtschreibung, sondern teilweise auch den Satzaufbau, den Schreibfluss und die Konzentration auf den eigentlichen Inhalt.
 
-Die nächste Herausforderung bestand darin, die Schreibhilfe besser in Android
-zu integrieren. Texte sollten möglichst einfach aus anderen Anwendungen
-übernommen und wieder zurückgegeben werden können. Außerdem sollte die
-Schreibhilfe mit anderen Apps zusammenarbeiten können, ohne dass dafür ständig
-umständliche Umwege notwendig sind.
+Lunivo-Office soll eine Arbeitsumgebung bieten, in der diese Schwierigkeiten möglichst wenig vom eigentlichen Schreiben ablenken. Dazu gehören eine großzügige Schreibfläche, eine möglichst unkomplizierte Zusammenarbeit mit anderen Android-Anwendungen und unterschiedliche Möglichkeiten der Rechtschreibkorrektur.
 
-Aus dieser Entwicklung entstand schließlich Lunivo-Office. Da sich die
-Schreibhilfe nicht so in andere Schreibprogramme integrieren
-ließ, wie ich es mir vorgestellt hatte, entstand die Idee, ein eigenes
-Schreibprogramm darum herum aufzubauen. Dadurch konnte ich die Schreibhilfe
-direkt mit den Funktionen verbinden, die ich für das Schreiben benötige.
+Dabei steht der Mensch mit seinen Ideen im Mittelpunkt, nicht seine Rechtschreibung.
 
-Ein weiterer wichtiger Punkt war die Rechtschreibkorrektur. Ich wollte
-verschiedene Stufen der Rechtschreibprüfung umsetzen, sodass je nach Bedarf
-eine einfachere oder umfangreichere Korrektur verwendet werden kann. Die
-verschiedenen Stufen sollen dabei unterschiedliche Anforderungen an die
-Rechtschreibprüfung ermöglichen.
+## Gleichwertigkeit statt Einschränkung
 
-Bei der weiteren Entwicklung habe ich allerdings festgestellt, dass sich die
-verschiedenen Rechtschreibstufen noch gegenseitig beeinflussen und teilweise
-miteinander in Konflikt geraten. Dadurch werden momentan auch Fehler angezeigt,
-die eigentlich gar keine Fehler sind. Dieses Problem ist für mich ein wichtiger
-Teil der weiteren Entwicklung, da die einzelnen Korrekturstufen noch besser
-voneinander getrennt und aufeinander abgestimmt werden müssen.
+Menschen mit Legasthenie sind nicht weniger kreativ, weniger intelligent oder weniger fähig, komplexe Inhalte zu erarbeiten, nur weil ihnen das Schreiben schwerer fällt.
 
-> Daran wird gearbeitet — offen als
-> [Issue #6](https://github.com/nullforge86/Lunivo-Office/issues/6).
-> Wer einen Fall bemerkt, in dem etwas Richtiges angestrichen wurde: Ein
-> Beispiel dort hilft mehr als alles andere.
+Deshalb mache ich beim angestrebten Funktionsumfang von Lunivo-Office bewusst keine Abstriche.
+
+Mein Anspruch ist es nicht, eine vereinfachte Schreibanwendung für Menschen mit Legasthenie anzubieten, sondern eine vollwertige und gleichwertige Office-Anwendung, die ihre Bedürfnisse von Anfang an berücksichtigt.
+
+Die Schreibhilfe soll den Funktionsumfang ergänzen und nicht ersetzen. Wer Unterstützung bei der Rechtschreibung benötigt, soll deshalb nicht auf Gestaltungsmöglichkeiten, umfangreiche Dokumentfunktionen oder kreatives Arbeiten verzichten müssen.
+
+Barrierefreiheit bedeutet für mich nicht, weniger Möglichkeiten anzubieten, sondern vorhandene Möglichkeiten für mehr Menschen zugänglich zu machen.
+
+**Nicht der Funktionsumfang soll vereinfacht werden, sondern der Zugang zu ihm.**
 
 ## Warum es nicht nur um die Rechtschreibung geht
 
-Wer Legasthenie hat, kennt nicht nur die Schwierigkeit mit den Wörtern. Er
-kennt auch, wie andere darauf reagieren. Man wird auf seine Rechtschreibung
-angesprochen und verbessert, obwohl es gerade um etwas ganz anderes geht.
-Man wird für dumm gehalten, weil ein Satz falsch geschrieben ist. Und
-manchmal wird ein Text gar nicht mehr gelesen, sobald die Form nicht stimmt
-— der Inhalt kommt dann nicht mehr an.
+Wer Legasthenie hat, kennt nicht nur die Schwierigkeiten mit dem Schreiben, sondern häufig auch die Reaktionen anderer Menschen darauf.
 
-Das ist kein technisches Problem. Ein falsch geschriebenes Wort lässt sich
-verbessern. Vorher schon einsortiert zu werden, lässt sich nicht
-verbessern.
+Man wird auf seine Rechtschreibung angesprochen und verbessert, obwohl es gerade um etwas ganz anderes geht. Manchmal werden die Fähigkeiten eines Menschen anhand seiner Rechtschreibung beurteilt. Und manchmal wird ein Text gar nicht mehr richtig gelesen, sobald die Form nicht stimmt – der Inhalt kommt dann nicht mehr an.
 
-Dazu kommt, dass man damit ziemlich allein dasteht. Wie viele Menschen es
-betrifft, merkt man erst, wenn man selbst dazugehört. Von außen sieht das
-kaum jemand. Und wer nicht gesehen wird, wird auch nicht mitgedacht — dann
-sind Formulare, Briefe und Anträge eben so gebaut, wie sie gebaut sind.
+Das ist nicht allein ein technisches Problem. Ein falsch geschriebenes Wort lässt sich korrigieren. Vorurteile gegenüber einem Menschen lassen sich nicht mit einer Rechtschreibprüfung beseitigen.
 
-Das ist der Grund für zwei Entscheidungen in diesem Projekt.
+Auch im Alltag entstehen unnötige Hürden. Formulare, Briefe und Anträge setzen häufig Kenntnisse voraus, die nicht selbstverständlich sind.
 
-Die erste: Rechtschreibung spielt hier keine Rolle, wenn jemand etwas
-schreibt. In Issues und Diskussionen wird niemand darauf angesprochen. Es
-wäre absurd, ausgerechnet hier danach zu fragen.
+Deshalb gehören zu Lunivo-Office auch Vorlagen, beispielsweise für Briefe, Widersprüche und Bewerbungen. Sie geben eine Orientierung beim Aufbau eines Dokuments, ohne dessen eigentlichen Inhalt vorzugeben.
 
-Die zweite: Unter *Neu aus Vorlage* liegen fertige Gerüste für einen Brief,
-einen Widerspruch, eine Bewerbung. Darin steht kein Text, nur der Aufbau —
-wo der Absender hingehört, wo der Betreff, wo die Anrede. Denn an einem
-Behördenbrief scheitert man selten daran, dass man nicht weiß, was man
-sagen will. Man scheitert an einer Form, die man kennen muss und die einem
-niemand erklärt.
+Denn häufig fehlt es nicht an dem, was jemand sagen möchte, sondern an der Unterstützung dabei, es in die erwartete Form zu bringen.
 
-## Eine Hilfe, kein Ersatz
+## Eine Gemeinschaft ohne Bewertung der Rechtschreibung
 
-Dabei ist mir auch wichtig, deutlich zu machen, dass Lunivo-Office eine
-Hilfe und kein Ersatz für eine Kontrolle durch eine andere Person ist. Das
-Programm soll beim Schreiben unterstützen und helfen, Fehler zu erkennen und zu
-verbessern. Es kann jedoch nicht garantieren, dass der Text oder sein Inhalt am
-Ende vollständig korrekt ist.
+Dieser Grundgedanke gilt auch für das Projekt selbst.
 
-Gerade für Menschen mit Legasthenie ist deshalb eine zusätzliche Kontrolle
-durch eine zweite Person wichtig. Eigene Fehler werden beim späteren Lesen
-nicht immer erkannt, weil das Gehirn das Geschriebene teilweise so wahrnimmt,
-wie es gemeint war. Eine zweite Person kann den Text daher noch einmal
-unabhängig gegenlesen und auf Fehler oder Unklarheiten aufmerksam machen.
+In Issues und Diskussionen spielt die Rechtschreibung keine Rolle. Entscheidend ist, was jemand mitteilen möchte, welche Ideen eingebracht werden und welche Erfahrungen jemand mit der Anwendung macht.
+
+Niemand soll sich Gedanken darüber machen müssen, ob ein Beitrag sprachlich fehlerfrei ist, bevor er sich an diesem Projekt beteiligt.
+
+Eine Anwendung, die Menschen beim Schreiben unterstützen soll, braucht auch eine Gemeinschaft, in der Menschen ohne Angst vor einer Bewertung ihrer Rechtschreibung schreiben können.
+
+## Unterstützung statt Bevormundung
+
+Lunivo-Office soll Menschen beim selbstständigen Schreiben unterstützen, ohne ihnen die Kontrolle über ihre Texte abzunehmen.
+
+Die unterschiedlichen Möglichkeiten der Rechtschreibkorrektur sollen es ermöglichen, die Unterstützung an die eigenen Bedürfnisse anzupassen.
+
+Dabei kann keine technische Schreibhilfe garantieren, dass ein Text sprachlich oder inhaltlich vollständig korrekt ist. Gerade bei wichtigen Dokumenten kann eine zusätzliche Kontrolle durch eine andere Person sinnvoll sein.
+
+Die Entscheidung über den Inhalt, die Ausdrucksweise und die Gestaltung bleibt jedoch beim Menschen selbst.
+
+Die Technik soll unterstützen, nicht bevormunden.
 
 ## Zum Text selbst
 
-Der Text hier dient dabei auch als praktischer Test für mein eigenes
-Programm. Ich habe ihn mit dem von mir entwickelten Programm
-geschrieben, um Fehler zu finden und anschließend zu verbessern. So kann ich
-die Funktionen nicht nur technisch testen, sondern gleichzeitig feststellen,
-wie gut sie mich beim tatsächlichen Schreiben unterstützen.
+Dieser Text ist gleichzeitig ein praktisches Beispiel für den Einsatz von Lunivo-Office.
 
-Inhaltlich stammt dieser Text von mir und beschreibt meine eigenen
-Erfahrungen, Ideen und die Entwicklung meines Programms. Für den
-sprachlichen Feinschliff habe ich KI benutzt — ChatGPT und Claude.
+Die Inhalte, Gedanken und Erfahrungen stammen von mir. Für den sprachlichen Feinschliff nutze ich künstliche Intelligenz, unter anderem ChatGPT und Claude.
 
-Das schreibe ich nicht als Eingeständnis dazu, sondern weil es der Punkt
-ist. Genau dafür baue ich dieses Programm: damit der Inhalt ankommt, auch
-wenn die Form Hilfe braucht. Der Inhalt ist meiner. Bei der Form nehme ich
-Hilfe an — so wie sie hier jeder annehmen darf.
+Das erwähne ich nicht als Eingeständnis, sondern weil es genau dem Grundgedanken dieses Projekts entspricht.
 
-Die eigentliche Idee und die Entwicklung der Schreibhilfe und von
-Lunivo-Office stammen von mir.
+Kreativität, Ideen und Wissen verlieren nicht ihren Wert, nur weil jemand Unterstützung bei der sprachlichen Umsetzung benötigt.
+
+Der Inhalt ist meiner. Bei der Form nehme ich Hilfe an – so wie sie hier jeder annehmen darf.
+
+Die Idee, das Konzept und die Entwicklung von Lunivo-Office stammen von mir und sind von meinen eigenen Erfahrungen und Bedürfnissen geprägt.
+
+## Mein Anspruch
+
+Lunivo-Office soll keine Sonderlösung mit eingeschränkten Möglichkeiten sein. Es soll eine gleichwertige Office-Anwendung sein, in der Barrierefreiheit und ein umfangreicher Funktionsumfang selbstverständlich zusammengehören.
+
+Eine Anwendung, die Menschen nicht auf ihre Schwierigkeiten reduziert, sondern ihnen Raum für ihre Fähigkeiten, Ideen und Kreativität gibt.
+
+Denn Legasthenie ist kein Maßstab für Kreativität, Intelligenz oder die Qualität einer Idee.
 
 *Gebaut vom netten Legastheniker aus der Nachbarschaft.*
 
 ---
 
-Wohin es von hier aus gehen soll, steht in [richtung.md](../konzepte/richtung.md).
-Wie man mitmachen kann, in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
+Die Ausrichtung und Ziele des Projekts stehen in [richtung.md](../konzepte/richtung.md).
+
+Wie man sich am Projekt beteiligen kann, steht in [CONTRIBUTING.md](../../.github/CONTRIBUTING.md).
