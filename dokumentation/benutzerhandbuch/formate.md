@@ -1,6 +1,6 @@
 # Dateiformate
 
-Quelle: `src/lunivo_writer/dienste/formate.py` (Verzeichnis); neues Format = Eintrag dort + Leser/Schreiber.
+Quelle: `src/framework/dokumentverwaltung/dateizugriff/formate.py` (Verzeichnis); neues Format = Eintrag dort + Leser/Schreiber.
 
 | Format | Öffnen | Speichern | Unterstützt | Nicht unterstützt |
 |---|---|---|---|---|
