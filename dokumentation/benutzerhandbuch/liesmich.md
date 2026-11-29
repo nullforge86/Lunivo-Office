@@ -1,8 +1,8 @@
 # Lunivo Writer – ausführlicher Überblick
 
-Lunivo Writer ist eine native Textverarbeitung für Linux. Die Anwendung ist mit Python 3 und PySide6/Qt Widgets gebaut. Dokumente werden lokal bearbeitet; die Speicherorte wählst du selbst.
+Lunivo Writer ist eine native Textverarbeitung für Linux, Windows und macOS. Für alle drei Plattformen gibt es Build-Konfigurationen. Ob einzelne Funktionen auf einer Plattform zuverlässig arbeiten, muss jeweils getestet werden. Die Anwendung ist mit Python 3 und PySide6/Qt Widgets gebaut. Dokumente werden lokal bearbeitet; die Speicherorte wählst du selbst.
 
-> **Hinweis zum Entwicklungsstand:** Lunivo setzt und zeichnet Dokumente jetzt mit einem eigenen, von Qt unabhängigen Dokumentenkern. Dieser Umbau ist noch nicht abgeschlossen: Einzelne Bandbefehle sind noch nicht angebunden und bewirken vorerst nichts. Welche das sind, steht in der Logdatei (`logs/lunivo.log`) als „Editor-Befehl … ist noch nicht an den Dokumentenkern angebunden“. Das übrige Handbuch beschreibt den vorgesehenen Funktionsumfang.
+> **Hinweis zum Entwicklungsstand:** Lunivo setzt und zeichnet Dokumente jetzt mit einem eigenen, von Qt unabhängigen Dokumentenkern. Dieser Umbau ist noch nicht abgeschlossen: Einzelne Bandbefehle sind noch nicht angebunden und bewirken vorerst nichts. Nicht angebundene Befehle können sich je nach Entwicklungsstand ändern. Das übrige Handbuch beschreibt deshalb teilweise den vorgesehenen Funktionsumfang und ist kein Nachweis dafür, dass jeder Befehl bereits funktioniert.
 
 Die Schreibhilfe prüft Text auf häufige Rechtschreib-, Grammatik- und Zeichensetzungsfehler. Funde erscheinen mit Erklärung und Vorschlag neben dem Dokument. Sie werden nicht automatisch übernommen.
 
@@ -16,7 +16,7 @@ KI-Korrektur und Textvorschläge sind optional. Sie können mit einem lokalen Mo
 
 Lunivo öffnet DOCX, DOTX, DOCM, ODT, FODT, RTF und TXT. Es speichert DOCX, ODT, RTF und TXT; PDF und PNG sind Exportformate. Alte DOC/DOT-Dateien, Tabellenkalkulationen und Präsentationen werden nicht unterstützt. Einzelheiten und Grenzen stehen unter [Speichern und Dateiformate](speichern.md).
 
-Ein Dokument kann Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Notizen, Verzeichnisse und Seriendruck enthalten. Beim Öffnen oder Speichern weist Lunivo auf Inhalte hin, die ein Format nicht vollständig übernehmen kann.
+Lunivo bietet Werkzeuge für Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Notizen, Verzeichnisse und Seriendruck. Bei der laufenden Umstellung auf den eigenen Dokumentenkern können einzelne Befehle noch eingeschränkt sein. Beim Öffnen oder Speichern weist Lunivo auf Inhalte hin, die ein Format nicht vollständig übernehmen kann.
 
 ## Oberfläche und Einstellungen
 
