@@ -1,6 +1,6 @@
 # Dateiformate
 
-Quelle: `src/framework/dokumentverwaltung/dateizugriff/formate.py` (Verzeichnis); neues Format = Eintrag dort + Leser/Schreiber.
+Maßgeblich für die unterstützten Dateiendungen ist `src/framework/dokumentverwaltung/dateizugriff/formate.py`. Für zusätzliche Formate sind ein Verzeichniseintrag und die passenden Lese- beziehungsweise Schreibfunktionen nötig. Die Spalten „Unterstützt“ und „Nicht unterstützt“ beschreiben den vorgesehenen Formatumfang, nicht die erfolgreiche Verarbeitung jeder beliebigen Datei.
 
 | Format | Öffnen | Speichern | Unterstützt | Nicht unterstützt |
 |---|---|---|---|---|
