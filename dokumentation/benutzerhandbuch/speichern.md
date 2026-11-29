@@ -6,7 +6,7 @@ Zentrale Übersicht über die Dateiformate, das Speichern und bekannte Grenzen.
 Code: `src/framework/dokumentverwaltung/dateizugriff/` (Formate, Laden, Speichern und sicherer Schreibweg), `src/filter/` (Dateiformate), `src/vcl/qt/fenster/dateien/` (Oberfläche).
 
 **Lunivo liest und schreibt die unterstützten Formate selbst.** Es startet beim Öffnen und Speichern kein anderes Office-Programm
-(geprüft mit `tests/dokument/formate/test_odt_rtf.py::test_kein_fremdes_programm_beim_speichern_und_oeffnen`).
+(Die zugehörigen historischen Testverweise gehören nicht zur aktuellen Projektstruktur; eine neue Testausführung ist hier nicht belegt.)
 
 ## Formate
 
@@ -109,11 +109,10 @@ Die **automatische Sicherung** (Wiederherstellung nach Absturz, `<Datenordner>/r
 
 ## Prüfen
 
-Automatisch:
+Ein Teil der früheren Tests unter `tests/dokument/` ist in diesem Branch nicht mehr vorhanden. Der folgende Aufruf verwendet das noch vorhandene Prüfwerkzeug. Er benötigt eine eingerichtete Python-Umgebung mit den Projektabhängigkeiten:
 
 ```bash
-.venv/bin/python -m pytest tests/dokument/speichern/test_speichern_sicher.py tests/dokument/formate/test_formate.py tests/dokument/formate/test_odt_rtf.py
-.venv/bin/python werkzeuge/pruefungen/speicherpruefung.py          # alle Formate speichern, prüfen, öffnen; Protokoll in SQLite
+.venv/bin/python werkzeuge/pruefungen/speicherpruefung.py
 ```
 
 Das Prüfprotokoll (`~/.cache/lunivo-writer/speicherpruefung.sqlite3`) enthält Test-ID, Zeit, Format, Testfall, Ergebnisse,
