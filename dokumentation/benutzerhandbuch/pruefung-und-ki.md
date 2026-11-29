@@ -20,12 +20,12 @@ ihn sieht.
 **Die Brücke zwischen den Stufen.** Die Funde aller Stufen — eigene Prüfung
 (Rechtschreibung, Grammatik und Stil), LanguageTool (*Gründlich prüfen*) und
 die KI-Vorschläge — laufen durch einen gemeinsamen Vermittler, die
-Schreibhilfe (`korrektur/korrektur_dienst.py`). Jede Stufe liefert ihre Funde
+Schreibhilfe (den Korrekturdienst). Jede Stufe liefert ihre Funde
 getrennt nach Herkunft; keine ersetzt die einer anderen. Eine neue eigene
 Prüfung lässt die Funde von LanguageTool und KI stehen. Wo sich Funde
 überschneiden, bleibt der beste (zuerst nach Sicherheit, dann nach Art, dann
 nach Herkunft); die unterlegenen werden nicht angezeigt, aber vermerkt.
-Dazu stimmt die Brücke die Stufen ab (`korrektur/fund.py`, `abstimmen`):
+Dazu stimmt die Brücke die Stufen ab (Abgleich der Prüffunde):
 Melden zwei Stufen dieselbe Stelle mit demselben Vorschlag, gilt der Fund
 als bestätigt. Widersprechen sich die Stufen, wird aus „Fehler“ ein „Tipp“,
 statt etwas Unsicheres als sicheren Fehler anzustreichen. Wörter, die du in
