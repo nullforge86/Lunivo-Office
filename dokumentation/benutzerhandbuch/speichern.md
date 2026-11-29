@@ -1,10 +1,9 @@
 # Speichern, Dateiformate und Datensicherheit
 
+Historische Testverweise beziehen sich auf frühere Projektstände und belegen keine aktuelle Testausführung. Vorhandene Prüfwerkzeuge liegen unter `werkzeuge/pruefungen/`.
+
 Zentrale Übersicht über die Dateiformate, das Speichern und bekannte Grenzen.
-Code: `src/lunivo_writer/dienste/datei_dienst.py` (Formate), `sicher_schreiben.py` (sicherer Schreibweg),
-`docx_schreiber.py` / `docx_leser.py` (DOCX), `odt_schreiber.py` / `odt_leser.py` (ODT, FODT),
-`rtf_schreiber.py` / `rtf/` (RTF) sowie `src/lunivo_writer/oberflaeche/hauptfenster/dateien.py`
-und `src/vcl/qt/widgets/bausteine/dokument/speichern_fenster.py` (Dateioberfläche).
+Code: `src/framework/dokumentverwaltung/dateizugriff/` (Formate, Laden, Speichern und sicherer Schreibweg), `src/filter/` (Dateiformate), `src/vcl/qt/fenster/dateien/` (Oberfläche).
 
 **Lunivo liest und schreibt die unterstützten Formate selbst.** Es startet beim Öffnen und Speichern kein anderes Office-Programm
 (geprüft mit `tests/dokument/formate/test_odt_rtf.py::test_kein_fremdes_programm_beim_speichern_und_oeffnen`).
