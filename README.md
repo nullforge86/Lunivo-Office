@@ -26,7 +26,7 @@ Denn Schwierigkeiten mit der Rechtschreibung bedeuten nicht, weniger Ideen, Fant
 | Ohne Installation testen | `…_linux-portable.tar.gz` entpacken, `lunivo-office/lunivo-office` starten | `…_windows-portable.zip` entpacken, `lunivo-office\lunivo-office.exe` starten | `…-portable.zip` entpacken, App per Rechtsklick → „Öffnen“ starten |
 | Aus dem Quellcode | `./skripte/starten-qt.sh` | `python main.py` | `python3 main.py` |
 
-Pakete und portable Archive bringen Python und alle Bibliotheken mit. Jedes wird auf seinem eigenen Betriebssystem gebaut und enthält die dafür passenden Bibliotheken; beim Installieren wird nichts nachgeladen. Zur Laufzeit erkennt das Programm das Betriebssystem selbst und wählt danach seine Ordner für Einstellungen, Daten und Zusatzpakete.
+Installationspakete und portable Archive bündeln Python und die benötigten Python-Bibliotheken. Je nach Betriebssystem können zusätzliche Systembibliotheken erforderlich sein. Jedes wird auf seinem eigenen Betriebssystem gebaut und enthält die dafür passenden Bibliotheken; beim Installieren werden keine Python-Abhängigkeiten nachgeladen. Unter Linux können Systembibliotheken benötigt werden. Zur Laufzeit erkennt das Programm das Betriebssystem selbst und wählt danach seine Ordner für Einstellungen, Daten und Zusatzpakete.
 
 ### Aus dem Quellcode (Linux)
 
@@ -69,7 +69,8 @@ Unter Windows heißt der Pfad `.venv\Scripts\python`. Alle Schritte je Betriebss
 
 | Aktion | Formate |
 |---|---|
-| Öffnen und Speichern | DOCX, ODT, FODT, RTF, TXT |
+| Öffnen und Speichern | DOCX, ODT, RTF, TXT |
+| Nur öffnen | DOTX, DOCM, FODT |
 | Nur exportieren | PDF, PNG |
 
 PDF kann Lunivo nicht öffnen. XLSX, XLS, PPTX, PPT sowie die alten DOC/DOT-Formate werden nicht unterstützt. Grenzen der Formatunterstützung: [Dateiformate](dokumentation/benutzerhandbuch/formate.md) und [Speichern](dokumentation/benutzerhandbuch/speichern.md).
