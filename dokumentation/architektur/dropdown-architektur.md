@@ -1,5 +1,7 @@
 # Dropdown-Architektur: Übersicht und Maßnahmen
 
+> Historische Bestandsaufnahme vom 2026-11-06. Aktuelle Einstiegspunkte: `src/vcl/qt/widgets/menues/dropdown/` und `src/vcl/qt/widgets/bausteine/`. Pfade, Zählungen und Prüfverweise unten beziehen sich auf den damaligen Stand.
+
 Stand: 2026-11-06. Grundlage ist die Verfolgung der Aufrufketten im Code, nicht nur Suchtreffer. Die Stellenzahlen stehen in `dokumentation/architektur/dropdown-bestand.md` (erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py`).
 
 ## 1. Die vier Stufen (jede baut auf der darunter auf)
