@@ -1,6 +1,8 @@
 # Der Baukasten der Oberfläche
 
-`src/lunivo_writer/oberflaeche/baukasten/` — Bausteine, die an vielen Stellen wiederkehren. **Ein Baustein, viele Aufrufer:**
+Aktuelle Einstiegspunkte: `src/vcl/qt/widgets/bausteine/` und `src/vcl/qt/widgets/menues/`. Die folgenden Tabellen enthalten auch historische Modulpfade und Prüfverweise; diese sind keine aktuellen Dateipfade oder Nachweise bestandener Prüfungen. Die fachlichen Baukastenregeln bleiben erhalten.
+
+`src/vcl/qt/widgets/bausteine/` — Bausteine, die an vielen Stellen wiederkehren. **Ein Baustein, viele Aufrufer:**
 Er kennt nur seinen eigenen Wert und meldet ihn (Signal oder Rückgabewert). Was damit geschieht — Schriftfarbe,
 Schattierung, Seitenfarbe, Rahmen, Füllung —, entscheidet der Aufrufer.
 
