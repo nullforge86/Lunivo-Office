@@ -10,7 +10,7 @@ Unter `☰ Menü → Neu` kannst du ein leeres Dokument anlegen oder eine Vorlag
 
 ## Dateiformate
 
-Lunivo öffnet und speichert DOCX, ODT, FODT, RTF und TXT. PDF und PNG sind Ausgabeformate. PDF-Dateien lassen sich nicht in Lunivo öffnen. Die genaue Formatunterstützung sowie bekannte Einschränkungen stehen in [Speichern und Dateiformate](speichern.md).
+Lunivo öffnet und speichert DOCX, ODT, RTF und TXT. DOTX, DOCM und FODT können geöffnet, aber nicht im ursprünglichen Format gespeichert werden. PDF und PNG sind reine Ausgabeformate. PDF-Dateien lassen sich nicht in Lunivo öffnen. Die genaue Formatunterstützung sowie bekannte Einschränkungen stehen in [Speichern und Dateiformate](speichern.md).
 
 ![Das Datei-Menü mit Informationen zum Dokument](../../ressourcen/bilder/qt-datei.png)
 
@@ -22,7 +22,7 @@ Die Druckvorschau zeigt die berechneten Seiten. Im Druckfenster lassen sich Druc
 
 ## Zuletzt verwendet
 
-Im Menü **Datei** stehen bis zu zwölf zuletzt geöffnete Dokumente. Die Liste merkt nur den Dateipfad; wenn die Datei verschoben oder gelöscht wurde, kann Lunivo sie dort nicht mehr öffnen.
+Im **☰ Menü** stehen bis zu zwölf zuletzt geöffnete Dokumente. Die Liste merkt nur den Dateipfad; wenn die Datei verschoben oder gelöscht wurde, kann Lunivo sie dort nicht mehr öffnen.
 
 ---
 
