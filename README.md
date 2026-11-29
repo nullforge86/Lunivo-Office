@@ -26,14 +26,14 @@ Denn Schwierigkeiten mit der Rechtschreibung bedeuten nicht, weniger Ideen, Fant
 | Ohne Installation testen | `…_linux-portable.tar.gz` entpacken, `lunivo-office/lunivo-office` starten | `…_windows-portable.zip` entpacken, `lunivo-office\lunivo-office.exe` starten | `…-portable.zip` entpacken, App per Rechtsklick → „Öffnen“ starten |
 | Aus dem Quellcode | `./skripte/starten-qt.sh` | `python main.py` | `python3 main.py` |
 
-Installationspakete und portable Archive bündeln Python und die benötigten Python-Bibliotheken. Je nach Betriebssystem können zusätzliche Systembibliotheken erforderlich sein. Jedes wird auf seinem eigenen Betriebssystem gebaut und enthält die dafür passenden Bibliotheken; beim Installieren werden keine Python-Abhängigkeiten nachgeladen. Unter Linux können Systembibliotheken benötigt werden. Zur Laufzeit erkennt das Programm das Betriebssystem selbst und wählt danach seine Ordner für Einstellungen, Daten und Zusatzpakete.
+Installationspakete und portable Archive bündeln Python und die benötigten Python-Bibliotheken. Sie werden für jedes Betriebssystem getrennt gebaut; bei der Installation werden keine Python-Abhängigkeiten nachgeladen. Unter Linux können zusätzliche Systembibliotheken nötig sein. Zur Laufzeit erkennt das Programm das Betriebssystem selbst und wählt danach seine Ordner für Einstellungen, Daten und Zusatzpakete.
 
 ### Aus dem Quellcode (Linux)
 
 Benötigt Python 3.10 oder neuer mit `python3-venv` und die Qt-Systembibliotheken (Debian/Ubuntu/Mint: `sudo apt install libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0`).
 
 ```bash
-git clone https://github.com/nullforge86/Lunivo-Office.git
+git clone --branch umbau/baum-einsortiert https://github.com/nullforge86/Lunivo-Office.git
 cd Lunivo-Office
 ./skripte/starten-qt.sh
 ```
