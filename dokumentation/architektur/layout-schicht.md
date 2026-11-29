@@ -1,20 +1,25 @@
 # Layout-Schicht
 
-> **Stand 2026-11-18 (gilt vor allem Folgenden):** Der Dokumentweg ist Qt-frei: `Dokument` (`core/document`) → `Bearbeitungssitzung` (`core/editing`) → `LayoutEngine` (`core/layout`, mit Silbentrennung) → `DokumentRenderer` (`core/rendering`) → Qt-Oberfläche. Gelöscht sind `adapter/qt/dokument.py` (`document_to_qt`/`document_from_qt`), `pdf_modell.py`, `seitenbild.py`, `editor/layout/seitenlauf.py`, `editor/seite/seiten_aufteilung*.py` und die übrigen QTextDocument-Module in `editor/`, das Altmodell (`core/document/model.py`), der zweite Seitenumbruch (`core/layout/seitenumbruch.py`) und `dienste/modell_umwandlung.py`. PDF, Druck und Bildexport laufen über `adapter/qt/pdf_ausgabe.py`, `dienste/drucken.py` und `dienste/bild_export.py` (PDF-Struktur: `dienste/pdf_struktur.py`). Wo dieses Dokument die genannten Module noch als vorhanden beschreibt, ist das ein früherer Stand.
+## Aktuelle Architektur
 
-Die aktive Dokumentpipeline ist Qt-frei im Paket `core/`: `core/document` hält das Modell, `core/textlayout` setzt Absätze, `core/layout` bricht Seiten um und `core/rendering` zeichnet sie über ein Backend. `adapter/qt/` bindet diese Pipeline an die Qt-Oberfläche. Die Dokumentansicht (`oberflaeche/dokument/ansicht/dokument_ansicht.py`) nutzt allein diese Pipeline (`LayoutEngine`, `DokumentRenderer`); `ModellAnsicht` und der Umschalter `LUNIVO_KERN_ANSICHT` gibt es nicht mehr.
+Der Dokumentkern ist Qt-frei. Die folgenden Pfade beschreiben die aktuelle Paketstruktur, nicht eine Garantie, dass alle Übergangslösungen bereits entfernt sind.
 
-Die folgenden Phasen beschreiben den früheren Qt-Kompatibilitätspfad (`editor/layout/` und `QTextDocument.setDocumentLayout`). Sein Code liegt noch im Quelltext (`editor/layout`, `editor/seite`), ist aber kein Rückfall der Ansicht mehr und wird mit der Entfernung der Qt-Textpfade verschwinden. Er ist nicht die Beschreibung der aktiven Kernpipeline.
+| Aufgabe | Quellcode |
+|---|---|
+| Dokumentmodell | `src/core/dokument/dokument.py` |
+| Bearbeitung | `src/core/bearbeitung/bearbeitungssitzung.py` |
+| Seitenlayout | `src/core/layout/drucklayout/seitenlayout.py` |
+| Seitenrenderer | `src/core/layout/drucklayout/ausgabe/seite/seitenrenderer.py` |
+| Rasterausgabe | `src/core/layout/drucklayout/ausgabe/rasterziel.py` |
+| PDF-Ausgabe | `src/core/layout/drucklayout/ausgabe/pdfziel.py` |
+| Anwendungsschnittstellen und Sitzungen | `src/framework/schnittstellen/`, `src/framework/sitzungen/` |
+| Dokumentansicht | `src/vcl/qt/widgets/dokumentansicht/` |
 
-## Schichten
+Layout und Zeichnen bleiben getrennt. Die Oberfläche soll über die vorgesehenen Schnittstellen auf den Kern zugreifen. Maßgeblich sind die bestehenden Architekturgrenzen einschließlich ausdrücklich dokumentierter Übergangsausnahmen.
 
-| Schicht | Aufgabe | Stand |
-|---|---|---|
-| Dokumentmodell | `core/document/dokument.py` (`Dokument`) hält Inhalt, Formate, Tabellen, Objekte und Noten; `core/editing` (`Bearbeitungssitzung`) ändert es | Ansicht und `KernEditor` arbeiten darauf; Dateileser/-schreiber noch über `dienste/modell_umwandlung.py` |
-| Textsatz | `core/textlayout` misst und bricht Text ohne Qt um | eigene Engine mit Qt-Textbackend als Plattformadapter |
-| Seitenlayout | `core/layout` setzt Abschnitte, Spalten, Tabellen, Fußnoten und Objekte auf Seiten | aktiv in der Ansicht und im PDF |
-| Rendering | `core/rendering` zeichnet Seiten über `RenderTarget`; `adapter/qt/seitenbild.py` verbindet Qt | für Ansicht, PDF und Vorschaubilder angebunden |
-| Qt-Kompatibilitätspfad (veraltet) | `editor/layout/seitenlauf.py` setzt `QTextDocument` über `QAbstractTextDocumentLayout` | von der Ansicht nicht mehr genutzt; Code noch vorhanden, Beschreibung unten historisch |
+## Historischer Entwicklungsbericht (November 2026)
+
+Die nachfolgenden Abschnitte dokumentieren den früheren Qt-Kompatibilitätspfad und dessen damalige Entwicklungsphasen. Pfade, Tests, Messwerte, Funktionsstände und Umschaltregeln in diesem Abschnitt sind historische Angaben, keine aktuellen Arbeitsaufträge oder Aussagen über den heutigen Quellcode.
 
 Wichtige Erkenntnis (2026-11-12, mit Prototyp belegt): Das `QTextEdit` fragt für Cursor, Markierung, Hit-Test und Eingabe nur die Layout-Klasse des
 Dokuments (`QTextDocument.setDocumentLayout`) und die `QTextLayout` der Absätze. Eine eigene Layout-Klasse in PySide6 funktioniert deshalb mit dem
@@ -32,7 +37,7 @@ Eine Phase darf erst umschalten, wenn der Vergleich keine Verschlechterung zeigt
 
 ## Phase 1: Seitenplan (erledigt)
 
-> Die folgenden Phasen dokumentieren ausschließlich den Qt-Kompatibilitätspfad. Die gleichnamigen Kernaufgaben liegen in `core/layout/` und `core/rendering/`.
+> Die folgenden Phasen dokumentieren ausschließlich den früheren Qt-Kompatibilitätspfad.
 
 - `PageSettings.spalten_raster_mm` und `spaltenraster_px()`: ungleich breite Spalten, die einzige Stelle, die das Raster berechnet.
 - DOCX liest und schreibt `w:cols` mit `w:col` (`equalWidth="0"`).
