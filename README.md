@@ -95,6 +95,13 @@ Dokumente bleiben am gewählten Speicherort. Einstellungen und Anwendungsdaten l
 
 Im Programm: **☰ Menü → Hilfe → Handbuch**.
 
+**Hintergrund**
+
+- [Entstehung](dokumentation/entwicklung/entstehung.md)
+- [Wohin Lunivo gehen soll](dokumentation/konzepte/richtung.md)
+- [Konzept: Optionen](dokumentation/konzepte/konzept-optionen.md)
+- [Konzept: Symbolsystem](dokumentation/konzepte/symbolsystem/konzept.md)
+
 **Benutzerhandbuch**
 
 - [Lies mich](dokumentation/benutzerhandbuch/liesmich.md)
@@ -122,13 +129,6 @@ Im Programm: **☰ Menü → Hilfe → Handbuch**.
 - [Erweiterungen](dokumentation/entwicklung/erweiterungen.md)
 - [Interne Funktionen (Inventar)](dokumentation/entwicklung/interne-funktionen.md)
 - [Installationspakete](installationspakete/README.md)
-
-**Hintergrund**
-
-- [Entstehung](dokumentation/entwicklung/entstehung.md)
-- [Wohin Lunivo gehen soll](dokumentation/konzepte/richtung.md)
-- [Konzept: Optionen](dokumentation/konzepte/konzept-optionen.md)
-- [Konzept: Symbolsystem](dokumentation/konzepte/symbolsystem/konzept.md)
 
 ## Mitmachen
 
