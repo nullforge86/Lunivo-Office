@@ -83,7 +83,7 @@ versteckten Ordner). Bei einem Online-Modell gehen die Auszüge nur mit der
 Zustimmung für „Auszug“ hinaus; mit Ollama bleibt alles auf dem Rechner.
 Grenzen: gescannte PDFs ohne Text und PDF-Tabellen werden nicht gelesen; die
 Suche ist eine Wortsuche (mit Wortanfängen), keine Bedeutungssuche.
-Code: `src/lunivo_writer/ki/dokumentensuche.py`, `dokument_abschnitte.py`.
+Code: `src/framework/ki/suche/dokumentensuche.py`, `dokument_abschnitte.py`.
 
 **Übersetzen, auch ohne KI.** Für die Aufgabe „Übersetzung“ gibt es in der
 Modellzuweisung drei Wege: ein bestimmtes KI-Modell, **Lokal (offline)** mit
@@ -95,7 +95,7 @@ Deutsch ↔ Englisch liegt der `.deb` bei; weitere Sprachen lädt man nur auf
 Wunsch im Bereich „Offline-Sprachen“ der Schreibhilfe-Einstellungen. Die
 Bibliothek ist ein optionales Extra (`pip install .[offline]`); ohne sie
 startet Lunivo trotzdem, nur die lokale Übersetzung meldet dann, dass sie fehlt.
-Code: `src/lunivo_writer/ki/argos.py`.
+Code: `src/framework/ki/anbieter/argos.py`.
 
 ---
 
