@@ -1,0 +1,42 @@
+"""Formatvorlagen und Dokumentdesign am Editor: Vorgabe aus der Auswahl, Abgleich mit dem Katalog, Tastenkombinationen, Design."""
+from __future__ import annotations
+
+from writer.funktionen import bearbeiten as _bearbeiten
+
+
+class FormatvorlagenTeil:
+    def stil_aus_auswahl(self) -> dict:
+        """Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor)."""
+        werte = dict(_bearbeiten.formatvorlage_aus_auswahl(self.kennung))
+        spec = self.liste_spec()
+        if spec:
+            from writer.anbindung import mehrstufig as _mehrstufig
+            werte["liste"] = _mehrstufig.liste_als_text(spec)
+        return {k: v for k, v in werte.items() if v not in (None, "", 0, 0.0, False)}
+
+    def stil_neu_anwenden(self, name: str) -> None:
+        """Nach dem Ändern einer Vorlage im Katalog: das Dokument übernimmt die neue Definition (über das Framework)."""
+        _bearbeiten.formatvorlage_abgleichen(self.kennung, name)
+
+    def stil_entfernen(self, name: str) -> None:
+        if _bearbeiten.dok_vorlage_vorhanden(self.kennung, name):
+            self.ansicht._befehl(lambda: _bearbeiten.aenderung_vorlage_loeschen(self.kennung, name))
+
+    def stil_tasten(self) -> None:
+        """Tastenkombinationen der Formatvorlagen (``taste`` im Katalog) auf der Zeichenfläche setzen."""
+        from PySide6.QtGui import QKeySequence, QShortcut
+        from writer import vorlagenkatalog as stile
+        for k in getattr(self, "_stil_kuerzel", []):
+            k.setParent(None)
+            k.deleteLater()
+        self._stil_kuerzel = []
+        for name in stile.namen():
+            taste = stile.definition(name).get("taste")
+            if taste:
+                sc = QShortcut(QKeySequence(taste), self.ansicht)
+                sc.activated.connect(lambda n=name: self.formatvorlage_anwenden(n))
+                self._stil_kuerzel.append(sc)
+
+    def design_anwenden(self, text_schrift: str | None, kopf_schrift: str | None, farbe: str | None) -> None:
+        """Dokumentdesign (Entwurf ▸ Design): Schrift des Fließtextes, Schrift und Farbe der Überschriften — über die Formatvorlagen des Dokuments."""
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_design_anwenden(self.kennung, text_schrift, kopf_schrift, farbe))

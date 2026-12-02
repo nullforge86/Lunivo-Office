@@ -1,0 +1,55 @@
+"""Zustände des Reiters „Seitenlayout“ (Qt-frei): was gerade gilt (``w_…Jetzt``) und welche Schalter gedrückt sind (``an_…``).
+
+``self.w`` ist das Hauptfenster, ``self.ed`` der Editor; die festen Werte kommen aus ``SeitenlayoutWerte``."""
+from __future__ import annotations
+
+from writer.anbindung import ansicht_einstellungen
+from writer.anbindung.formatwerte import richtung as richtung_von
+
+
+class SeitenlayoutZustaende:
+    def galerie_randVorgaben(self):
+        """Die Randvorgaben der Galerie im Band: ``[(art, Beschriftung), ...]``."""
+        return list(self.RAND_TEXTE)
+
+    def w_randVorgabeJetzt(self):
+        t = self.w.current_tab()
+        if not t:
+            return ""
+        p = t.editor.abschnitt_seite()
+        ist = tuple(round(x) for x in (p.margin_top_mm, p.margin_bottom_mm, p.margin_left_mm, p.margin_right_mm))
+        for art, v in self.RAND.items():
+            if ist == v:
+                return art
+        return ""
+
+    def w_spaltenJetzt(self):
+        t = self.w.current_tab()
+        return t.editor.abschnitt_seite().spalten if t else 1
+
+    def w_papierJetzt(self):
+        t = self.w.current_tab()
+        if not t:
+            return ""
+        a, b = sorted((round(t.editor.abschnitt_seite().width_mm), round(t.editor.abschnitt_seite().height_mm)))
+        for art, (x, y) in self.PAPIER.items():
+            if (a, b) == tuple(sorted((x, y))):
+                return art
+        return ""
+
+    def w_querJetzt(self):
+        t = self.w.current_tab()
+        return bool(t) and t.editor.abschnitt_seite().landscape
+
+    def w_themaJetzt(self):
+        return ansicht_einstellungen.thema(self.w.settings)
+
+    def _ohne_zeilennr(self) -> bool:
+        return self.ed.absatz_option("ohne_zeilennr")
+
+    def an_zeilennummern(self): return bool(self.ed and self.ed.page.zeilennummern)
+
+    def an_silbentrennung(self): return bool(self.ed and self.ed.page.silbentrennung)
+
+    def an_textrichtung(self):
+        return bool(self.ed and richtung_von(self.ed.absatzformat()) == "rtl")

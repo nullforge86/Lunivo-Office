@@ -1,0 +1,69 @@
+"""Abschnitte am Editor: einfügen, entfernen, anspringen, Beginn und Seiteneinrichtung je Abschnitt, leere Seite."""
+from __future__ import annotations
+
+from writer.funktionen import bearbeiten as _bearbeiten
+from writer.werte import Stelle
+
+
+class AbschnitteTeil:
+    def abschnitt_einfuegen(self, art: str = "naechste") -> int:
+        nr = [0]
+
+        def f() -> bool:
+            neu = _bearbeiten.aenderung_abschnitt_einfuegen(self.kennung, art)
+            nr[0] = neu if neu is not None else 0
+            return neu is not None
+        self.ansicht._befehl(f)
+        return nr[0]
+
+    def abschnitt_entfernen(self) -> bool:
+        n = self.abschnitt_nr()
+        if n < 1:
+            return False
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_entfernen(self.kennung, n, "vorher"))
+
+    def abschnitt_gehe(self, n: int) -> None:
+        erster = _bearbeiten.dok_abschnitt_erster_absatz(self.kennung, n)
+        if erster is not None:
+            _bearbeiten.auswahl_setzen(self.kennung, Stelle(erster, 0), Stelle(erster, 0))
+            self.ansicht.nach_bewegung()
+
+    # ---- Seiteneinrichtung je Abschnitt -----------------------------------------------------------------------------------------------
+    def abschnitt_seite_setzen(self, nr: int, seite) -> None:
+        self._seite_ersetzen(nr, seite)
+        self.pageApplied.emit()
+
+    def abschnitte_anzahl(self) -> int:
+        return _bearbeiten.dok_abschnitte_anzahl(self.kennung)
+
+    def abschnitt_beginn(self, nr: int) -> str:
+        return _bearbeiten.dok_abschnitt_beginn(self.kennung, nr)
+
+    def abschnitt_beginn_setzen(self, nr: int, art: str) -> None:
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_beginn_setzen(self.kennung, nr, art))
+
+    # ---- Leere Seite --------------------------------------------------------------------------------------------------------------------
+    def seite_letzter_block(self):
+        """Der letzte Absatz des Haupttextes, der auf der Seite der Schreibmarke beginnt."""
+        erg = self.ansicht.ergebnis()
+        seite = erg.seite_von(_bearbeiten.auswahl(self.kennung).kopf.absatz_id)
+        aus = None
+        im_text = {aid for aid, _laenge in _bearbeiten.dok_absatzlaengen(self.kennung)}
+        for aid in erg.reihenfolge:
+            if erg.seite_von(aid) == seite and aid in im_text:
+                aus = aid
+        return _bearbeiten.dok_absatz(self.kennung, aus if aus is not None else _bearbeiten.auswahl(self.kennung).kopf.absatz_id)
+
+    def leere_seite(self, quer: bool | None = None) -> None:
+        """Ein neues, leeres Blatt hinter der Seite der Schreibmarke; der Text wird nicht geteilt. Hat das Blatt eine andere Ausrichtung als der
+        Abschnitt, bekommt es einen eigenen Abschnitt (der Text danach geht in der alten Ausrichtung weiter)."""
+        einrichtung = self.abschnitt_seite()
+        eigene = quer is not None and bool(quer) != einrichtung.landscape
+
+        letzter = self.seite_letzter_block().id
+        blatt = None
+        if eigene:
+            blatt = einrichtung.copy()
+            blatt.set_orientation(bool(quer))
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_leere_seite(self.kennung, letzter, None if blatt is None else blatt.als_felder(),
+                                                                       einrichtung.als_felder()))

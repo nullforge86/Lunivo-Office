@@ -1,0 +1,26 @@
+"""Der ``DiagrammPort`` der Oberfläche: gibt dem Framework die Daten des gewählten Diagramms und übernimmt dessen Änderungen.
+
+Setzt den Vertrag ``framework.schnittstellen.DiagrammPort`` strukturell um; gelesen und geändert wird über die freien Objekte des Editors."""
+from __future__ import annotations
+
+from collections.abc import Callable, Mapping
+
+from vcl.qt.rendering import formen as FO
+
+ART = "diagramm"
+
+
+class DiagrammAnzeige:
+    def __init__(self, editor, nach_aenderung: Callable[[], None]):
+        """``nach_aenderung``: läuft nach jeder übernommenen Änderung (das Band frischt seine Zustände auf)."""
+        self._editor = editor
+        self._nach_aenderung = nach_aenderung
+
+    def diagramm_daten(self) -> Mapping | None:
+        return FO.daten_lesen(self._editor, ART)
+
+    def diagramm_aendern(self, aenderung: Mapping) -> bool:
+        if not FO.frei_objekt_aendern(self._editor, ART, **dict(aenderung)):
+            return False
+        self._nach_aenderung()
+        return True

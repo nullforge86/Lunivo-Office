@@ -1,0 +1,96 @@
+"""Seite und Abschnitte im Editor: aktuelle Seite und Seitenzahl, Seiteneinrichtung des Abschnitts lesen und ersetzen, Umbrüche, Zeilennummern.
+
+``SeiteTeil`` ist ein Teil von ``KernEditor`` (``kern_editor.py``)."""
+from __future__ import annotations
+
+from writer.funktionen import bearbeiten as _bearbeiten
+from writer.werte import mm_zu_px as mm_to_px
+
+
+class SeiteTeil:
+    # ---- Zustand --------------------------------------------------------------------------------------------------------------------------
+    def aktuelle_seite(self) -> int:
+        erg = self.ansicht.ergebnis()
+        s = erg.seite_von(_bearbeiten.auswahl(self.kennung).kopf.absatz_id)
+        return (s if s is not None else 0) + 1
+
+    @property
+    def seitenanzahl(self) -> int:
+        return self.ansicht.seitenzahl()
+
+    def _seite_melden(self) -> None:
+        self.pageInfoChanged.emit(self.aktuelle_seite(), self.seitenanzahl)
+
+    def _recount(self) -> None:
+        self._seite_melden()
+
+    # ---- Seiteneinrichtung ------------------------------------------------------------------------------------------------------------------------
+    def abschnitt_nr(self) -> int:
+        return _bearbeiten.dok_abschnitt_index(self.kennung, _bearbeiten.auswahl(self.kennung).kopf.absatz_id)
+
+    def abschnitt_seite(self, nr: int | None = None):
+        """Die Seiteneinrichtung des Abschnitts ``nr`` (ohne Angabe: an der Schreibmarke) als Kopie zum Ändern."""
+        n = self.abschnitt_nr() if nr is None else nr
+        return _bearbeiten.seite_des_abschnitts(self.kennung, n)
+
+    @property
+    def page(self):
+        """Die Seiteneinrichtung des Abschnitts an der Schreibmarke zum Lesen (zum Ändern: ``abschnitt_seite``); je Stand des Dokuments einmal geholt."""
+        schluessel = (getattr(self, "revision", 0), self.abschnitt_nr())
+        gemerkt = getattr(self, "_seite_gemerkt", None)
+        if gemerkt is None or gemerkt[0] != schluessel:
+            gemerkt = self._seite_gemerkt = (schluessel, _bearbeiten.seite_des_abschnitts(self.kennung, schluessel[1]))
+        return gemerkt[1]
+
+    def _seite_ersetzen(self, index: int, seite) -> bool:
+        """Die Seiteneinrichtung des Abschnitts ersetzen: ihre Felder gehen als Wörterbuch an das Framework."""
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_ersetzen(self.kennung, index, seite.als_felder()))
+
+    def seiteneinrichtung_geaendert(self, seite) -> None:
+        index = self.abschnitt_nr()
+        self._seite_ersetzen(index, seite)
+        self.pageApplied.emit()
+
+    def seite_anwenden(self, seite) -> None:
+        self._seite_ersetzen(0, seite)
+        self.pageApplied.emit()
+
+    def zeilennummern_setzen(self, an: bool, neu: str = "") -> None:
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_setzen(self.kennung, self.abschnitt_nr(), zeilennummern=bool(an), zeilennummern_neu=neu))
+
+    # ---- Umbrüche -----------------------------------------------------------------------------------------------------------------------------
+    def seitenumbruch_einfuegen(self) -> None:
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_umbruch_einfuegen(self.kennung, "seite"))
+
+    def spaltenumbruch_einfuegen(self) -> None:
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_umbruch_einfuegen(self.kennung, "spalte"))
+
+    # ---- Seitenzahlen von Stellen ------------------------------------------------------------------------------------------------------------
+    def seiten_von(self, offsets: list) -> list:
+        """Die angezeigten Seitenzahlen der Stellen im Rohtext (``"?"``, wenn eine Stelle nirgends steht)."""
+        erg = self.ansicht.ergebnis()
+        aus = []
+        for o in offsets:
+            seite = erg.seite_von(_bearbeiten.stelle_von(self.kennung, o).absatz_id)
+            aus.append(str(erg.seiten[seite].nummer or seite + 1) if seite is not None else "?")
+        return aus
+
+    # ---- Lage der Blätter (für Kopf- und Fußzeilenfelder über dem Blatt) -------------------------------------------------------------
+    def _blatt(self, i: int) -> dict:
+        """Lage des Blattes ``i`` in der Ansicht: ``x`` links, ``H`` Höhe, ``ml`` linker Rand und ``cw`` Textbreite (Bildpunkte der Ansicht)."""
+        erg = self.ansicht.ergebnis()
+        i = max(0, min(i, len(erg.seiten) - 1))
+        r, e, z = self.ansicht.blatt(i), erg.seiten[i].einrichtung, self.ansicht.zoom
+        return {"x": r.left(), "H": r.height(), "ml": mm_to_px(e.margin_left_mm) * z if e is not None else 0.0,
+                "cw": e.content_width_px * z if e is not None else r.width()}
+
+    def blatt_oben(self, i: int) -> float:
+        return self.ansicht.blatt(max(0, min(i, len(self.ansicht.ergebnis().seiten) - 1))).top()
+
+    def _blatt_bei_y(self, y: float) -> int:
+        from PySide6.QtCore import QPointF
+        return self.ansicht._naechstes_blatt(QPointF(0.0, y))
+
+    def marken_rechteck(self):
+        r = self.ansicht.cursor_flaeche()
+        return r.toRect() if r is not None else self.ansicht.rect()

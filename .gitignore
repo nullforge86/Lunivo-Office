@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Bleiben lokal, liegen aber nicht im Repository: Tests, Arbeitsregeln und Haken der Entwicklungsumgebung
+/tests/
+/CLAUDE.md
+/AGENTS.md
+/.claude/
+/.codex/
+/.githooks/
+/werkzeuge/pruefungen/architektursperre_hook.py
+
+# Installationspakete: Build-Zwischenstände und Ergebnisse
+/build/
+/dist/
+/erstellung/
+*.spec.bak
+/Lunivo Office starten.desktop
