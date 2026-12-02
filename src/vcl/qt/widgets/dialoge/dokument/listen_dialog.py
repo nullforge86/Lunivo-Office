@@ -8,15 +8,15 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QDialog, QListView, QListWidget, QListWidgetItem, QWidget
 from writer.anbindung import listen as L
 from writer.anbindung import mehrstufig as M
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.symbole.medien import liste_zeichner
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_LISTE, HOEHE_EINGABE_TEXT, HOEHE_LISTENVORSCHAU, HOEHE_TEXT_NORMAL, HOEHE_ZEILE_ZULETZT, RAND_FENSTER_LISTE, RAND_KEIN
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import LISTE_KACHEL_ZUGABE, LISTE_KACHELN_REIHEN, SCHRIFT_LISTE_TITEL_PT
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.dialoge.dokument.gliederung_anpassen_dialog import GliederungAnpassenDialog
 from vcl.qt.widgets.dialoge.dokument.kachel_fueller import _KachelFueller
@@ -165,7 +165,7 @@ class ListenDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _anpassen(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         s = self._auswahl()
         if s is not None and "ebenen" not in s and L.stile()[s["stil"]][1]:      # Punkt, Kreis, Quadrat: als eigenes Zeichen anpassen
             s = M.aufzaehlung({"disc": "●", "circle": "○", "square": "■"}[s["stil"]])

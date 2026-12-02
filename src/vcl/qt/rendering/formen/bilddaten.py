@@ -250,7 +250,7 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
             rd.render(p, r)
             return
     if q is not None and q.format in ("emf", "wmf") and not q.nur_raster:
-        from vcl.qt.rendering.formen import vektor_bilder as V
+        import vcl.qt.rendering.formen.vektor_bilder as V
         if (V.emf_zeichnen if q.format == "emf" else V.wmf_zeichnen)(q.daten, p, r):
             return
     p.drawImage(r, img)

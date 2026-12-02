@@ -49,7 +49,7 @@ def _auftrag(a: Suchangabe):
     return k
 
 
-def zeichenformate(kennung: int) -> tuple[tuple[str, Mapping[str, Daten]], ...]:
+def zeichenformate_im_dokument(kennung: int) -> tuple[tuple[str, Mapping[str, Daten]], ...]:
     """Die verschiedenen Zeichenformate der Textstücke des Dokuments als (Schlüssel, Format)."""
     aus: dict = {}
     for absatz in _sitzung(kennung).dokument.absaetze():
@@ -60,24 +60,24 @@ def zeichenformate(kennung: int) -> tuple[tuple[str, Mapping[str, Daten]], ...]:
     return tuple(aus.items())
 
 
-def absaetze(kennung: int) -> tuple[tuple[int, str], ...]:
+def absatz_vorlagen(kennung: int) -> tuple[tuple[int, str], ...]:
     """Die Absätze des Dokuments als (Id, Name der Formatvorlage)."""
     return tuple((a.id, a.format.get("vorlage") or "Standard") for a in _sitzung(kennung).dokument.absaetze())
 
 
-def gueltig(angabe: Suchangabe) -> bool:
+def suchtext_gueltig(angabe: Suchangabe) -> bool:
     """Lässt sich der Suchtext (mit Platzhaltern) auswerten?"""
     from core.suche.textsuche import gueltig as kern_gueltig
     return kern_gueltig(_auftrag(angabe))
 
 
-def treffer(kennung: int, angabe: Suchangabe, von: int = 0, bis: int | None = None) -> tuple[tuple[int, int], ...]:
+def alle_treffer(kennung: int, angabe: Suchangabe, von: int = 0, bis: int | None = None) -> tuple[tuple[int, int], ...]:
     """Alle Treffer im Bereich [von, bis) als (von, bis), Stellen im Rohtext."""
     from core.suche.textsuche import treffer as kern_treffer
     return tuple((s, e) for s, e in kern_treffer(_sitzung(kennung).dokument, _auftrag(angabe), von, bis))
 
 
-def naechster(kennung: int, angabe: Suchangabe, ab: int, rueckwaerts: bool = False, von: int = 0, bis: int | None = None,
+def naechster_treffer(kennung: int, angabe: Suchangabe, ab: int, rueckwaerts: bool = False, von: int = 0, bis: int | None = None,
               umlauf: bool = True) -> tuple[int, int] | None:
     """Der nächste Treffer ab der Stelle ``ab`` oder ``None``."""
     from core.suche.textsuche import naechster as kern_naechster

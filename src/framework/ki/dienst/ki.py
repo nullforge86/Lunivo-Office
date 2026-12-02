@@ -17,27 +17,31 @@ import urllib.request
 from collections.abc import Sequence
 from dataclasses import asdict, replace
 
-from framework.ki import anbieter as MF
+import framework.ki.transport as MF
 from framework.schnittstellen.datentypen import AnbieterAntwort, JsonObjekt, KiAntwort, KiOptionen, McpServer
 
-from framework.ki.dienst.ki_konfiguration import OLLAMA_URL, CLAUDE_URL, OLLAMA_MARKE, EIGEN_MARKE, ARGOS_MARKE, AUTO_MARKE, LERN_SCHWELLE, UMFAENGE, EMPFAENGER, SPRACHEN, MODELLE_FEST, PREISE, TEXT_AKTIONEN, VORLAGE_ANWEISUNG, ANBIETER_TAGS, CHAT_VORGABE, AUFGABEN, ANBIETER_VORLAGEN, ASSISTENT_ARTEN, AKTIONS_MODI, FORTLAUFEND_MODI, ASSISTENT_AUSLOESER, ASSISTENT_UMFAENGE, KOMMENTAR_ZUSATZ, KOMMENTAR_NUR, VORLAGEN_ASSISTENT, VORSCHLAG_BAUPLAN, assistent_normiert, KIKonfig, ist_lokale_url
+from framework.ki.konfiguration import (OLLAMA_URL, CLAUDE_URL, OLLAMA_MARKE, EIGEN_MARKE, ARGOS_MARKE, AUTO_MARKE, LERN_SCHWELLE, UMFAENGE, EMPFAENGER,
+    SPRACHEN, MODELLE_FEST, PREISE, TEXT_AKTIONEN, VORLAGE_ANWEISUNG, ANBIETER_TAGS, CHAT_VORGABE, AUFGABEN, ANBIETER_VORLAGEN, ASSISTENT_ARTEN, AKTIONS_MODI,
+    FORTLAUFEND_MODI, ASSISTENT_AUSLOESER, ASSISTENT_UMFAENGE, KOMMENTAR_ZUSATZ, KOMMENTAR_NUR, VORLAGEN_ASSISTENT, VORSCHLAG_BAUPLAN, assistent_normiert,
+    KIKonfig, ist_lokale_url)
 
 
 
-from framework.ki import chat as CA
-from framework.ki import anbieter as BG
-from framework.ki import chat as CK
-from framework.ki.anbieter import ki_claude_anfrage, ki_eigen_anfrage, ki_ollama_anfrage
-from framework.ki.dienst import ki_textaktionen as TA
-from framework.ki import anbieter as T
+import framework.ki.chat as CA
+import framework.ki.anbieter as BG
+import framework.ki.chat as CK
+from framework.ki.anbieter import claude_anfrage, eigen_anfrage, ollama_anfrage
+import framework.ki.dienst.ki_textaktionen as TA
+import framework.ki.transport as T
 
 # Die Bausteine der Anbieter bleiben unter dem bisherigen Importpfad verfügbar.
-from framework.ki.anbieter import json_dict as _json_dict, post_roh as _post, bilder_lesen, ohne_gruebeln
+from framework.ki.transport import json_dict as _json_dict, post_roh as post, bilder_lesen, ohne_gruebeln
 from framework.ki.anbieter import cent_fuer
 from framework.ki.anbieter import KEEP_ALIVE_MIN, KEEP_ALIVE_MAX, NUM_CTX_STUFEN, NUM_PREDICT_CHAT, NUM_PREDICT_MIN, NUM_PREDICT_MAX, ZEICHEN_JE_TOKEN, keep_alive_begrenzen, num_thread_begrenzen, num_ctx_begrenzen, num_predict_fuer, num_ctx_fuer
 
 # Anweisungen bleiben unter dem bisherigen Importpfad verfügbar.
-from framework.ki.dienst.ki_anweisungen import _NUR_ZEILEN, _zettel, steckbrief, anweisung_korrektur, anweisung_uebersetzung, anweisung_vorschlaege, ANWEISUNG_ZUSAMMENFASSUNG, ANWEISUNG_ANALYSE, anweisung_text_aktion
+from framework.ki.konfiguration import (NUR_ZEILEN as _NUR_ZEILEN, zettel as _zettel, steckbrief, anweisung_korrektur, anweisung_uebersetzung,
+    anweisung_vorschlaege, ANWEISUNG_ZUSAMMENFASSUNG, ANWEISUNG_ANALYSE, anweisung_text_aktion)
 
 
 
@@ -103,7 +107,7 @@ class KI:
 
     def _ollama_faehigkeiten_holen(self, name: str) -> set | None:
         try:
-            with _post(OLLAMA_URL + "/api/show", {}, {"model": name}, 3) as r:
+            with post(OLLAMA_URL + "/api/show", {}, {"model": name}, 3) as r:
                 f = _json_dict(r).get("capabilities")
             erg = {str(x) for x in f} if isinstance(f, list) else set()
         except (urllib.error.URLError, OSError, ValueError):
@@ -170,13 +174,13 @@ class KI:
     _stopp = staticmethod(T.stopp_liste)
 
     def _claude(self, anweisung, text, bauplan, modell, optionen=None) -> AnbieterAntwort:
-        return ki_claude_anfrage(CLAUDE_URL, self.k["apiKey"], anweisung, text, bauplan, modell, optionen)
+        return claude_anfrage(CLAUDE_URL, self.k["apiKey"], anweisung, text, bauplan, modell, optionen)
 
     def _ollama(self, anweisung, text, bauplan, modell, optionen=None) -> AnbieterAntwort:
-        return ki_ollama_anfrage(OLLAMA_URL, self.k.chat_optionen(), anweisung, text, bauplan, modell, optionen)
+        return ollama_anfrage(OLLAMA_URL, self.k.chat_optionen(), anweisung, text, bauplan, modell, optionen)
 
     def _eigen(self, a, anweisung, text, bauplan, optionen=None) -> AnbieterAntwort:
-        return ki_eigen_anfrage(a, anweisung, text, bauplan, optionen)
+        return eigen_anfrage(a, anweisung, text, bauplan, optionen)
 
     # ---- die Anwendungen
     def _als_text(self, r: AnbieterAntwort, methode: str = "") -> KiAntwort:
@@ -197,7 +201,7 @@ class KI:
     def uebersetzen(self, text, sprache) -> KiAntwort:
         """Je nach Modell der Aufgabe: Argos (lokal), KI oder Automatisch (KI wenn eingeschaltet, erlaubt und erreichbar, sonst lokal;
         schlägt die KI fehl, einmal lokal). Im Ergebnis steht ``methode`` („KI“ oder „Lokal“)."""
-        from framework.ki import anbieter as argos
+        import framework.ki.anbieter as argos
         m = self.modell("uebersetzung")
         if m.startswith(ARGOS_MARKE):
             return argos.uebersetze(text, sprache)
@@ -271,7 +275,7 @@ class KI:
 
     def _chat_werkzeuge(self, system: str, verlauf: Sequence[JsonObjekt], server: Sequence[McpServer], modell: str, optionen: KiOptionen) -> KiAntwort:
         """Chat mit MCP-Werkzeugen über die OpenAI-kompatible Schnittstelle (Ollama und eigene Anbieter), siehe ``ki_werkzeugschleife``."""
-        from framework.ki.dienst import ki_werkzeugschleife as WS
+        import framework.ki.dienst.ki_werkzeugschleife as WS
         ziel = self._chat_ziel(modell)
         if ziel is None:
             return KiAntwort(fehler="Der gewählte Anbieter ist nicht mehr da.")
@@ -327,4 +331,4 @@ def anbieter_modelle(url: str, schluessel: str = "") -> tuple[str, ...]:
 
 
 # Wort-Diff bleibt unter dem bisherigen Importpfad verfügbar.
-from framework.ki.dienst.ki_diff import _STUECKE, aenderungen, ersetze_ergebnis
+from framework.ki.aenderungen import STUECKE as _STUECKE, aenderungen, ersetze_ergebnis

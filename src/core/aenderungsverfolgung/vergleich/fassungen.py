@@ -10,7 +10,7 @@ from __future__ import annotations
 import copy
 
 from core.dokument import Dokument
-from core.bearbeitung import Bearbeitungssitzung
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 
 def _stuecke(dok: Dokument) -> list[tuple[str, str, str]]:

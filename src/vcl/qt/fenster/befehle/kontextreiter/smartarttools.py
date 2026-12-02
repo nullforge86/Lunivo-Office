@@ -1,4 +1,4 @@
-"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/rendering/formen/frei_objekt.py``, Art ``smartart``).
+"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``smartart``).
 
 Die Knoten stehen als Baum in den Daten (``core/objekte/smartart/``); die Befehle wirken auf den gewählten Knoten (``daten["auswahl"]``, gesetzt über
 ``smartartKnotenWaehlen`` oder die Mausbedienung). Zum Ausgrauen gibt es zu jedem Befehl mit Richtung einen eigenen Namen samt ``kann_…``.

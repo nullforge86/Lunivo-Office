@@ -4,7 +4,7 @@ from __future__ import annotations
 import re
 
 
-def quelle_tag(quellen: list[dict], q: dict) -> str:
+def quellen_kurzname(quellen: list[dict], q: dict) -> str:
     """Eindeutiger Kurzname (Nachname + Jahr)."""
     basis = re.sub(r"\W+", "", (q.get("autor", "").split(",")[0].split(";")[0] or q.get("titel", "Quelle")))[:20] or "Quelle"
     basis += re.sub(r"\D", "", q.get("jahr", ""))[:4]

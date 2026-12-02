@@ -17,8 +17,8 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 TITEL = {"text": "Textfeld", "auswahl": "Auswahlliste", "datum": "Datumsfeld", "kasten": "Kontrollkästchen", "knopf": "Schaltfläche"}
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from writer.funktionen.objekte import formular_aktionen
 class FormFeldDialog(PanelFaehig, QDialog):
     def __init__(self, fenster, art: str, bestehend: Feldbeschreibung | None = None):

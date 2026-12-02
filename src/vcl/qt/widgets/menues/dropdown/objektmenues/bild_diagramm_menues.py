@@ -36,7 +36,7 @@ def _form_bild(name: str) -> QIcon:
     pm = QPixmap(QSize(*GROESSE_FORMBILD_KACHEL)); pm.fill(Qt.transparent)
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     p.setPen(QPen(QColor(Farbe.AKZENT), STIFT_BILDCHEN_LINIE)); p.setBrush(Qt.NoBrush)
-    p.drawPath(K.formen_katalog_pfad(name, QRectF(4, 4, 20, 20)))
+    p.drawPath(K.form_pfad(name, QRectF(4, 4, 20, 20)))
     p.end()
     return QIcon(pm)
 
@@ -176,12 +176,12 @@ def diagramm_stile_galerie(b) -> dict:
 
 
 # Dem Band bekannt: Name im Plan → Baustein. Sie gehen vor die gleichnamigen ``menue_…``/``galerie_…`` des Befehlsbausteins.
-from vcl.qt.widgets.menues.dropdown.objektmenues import diagramm_popups as _dp                       # noqa: E402  die Popups am Diagramm
-from vcl.qt.widgets.menues.dropdown.objektmenues import form_menues as _fm                           # noqa: E402  (Form bearbeiten, Formstile)
-from vcl.qt.widgets.menues.dropdown.objektmenues import smartart_menues as _sm                       # noqa: E402  Menüs und Galerie für SmartArt
+import vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_popups as _dp  # noqa: E402  die Popups am Diagramm
+import vcl.qt.widgets.menues.dropdown.objektmenues.form_menues as _fm  # noqa: E402  (Form bearbeiten, Formstile)
+import vcl.qt.widgets.menues.dropdown.objektmenues.smartart_menues as _sm  # noqa: E402  Menüs und Galerie für SmartArt
 
 KLAPPEN = {"bildZuschneiden": zuschneiden_menue, **_dp.KLAPPEN, **_sm.KLAPPEN, **_fm.KLAPPEN}
-from vcl.qt.widgets.objektwerkzeuge.diagramme import stile_galerie_org as _sa_stile  # noqa: E402
+from .smartart_stil_kacheln import stile_galerie_org as _sa_stile  # noqa: E402
 from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell
 from writer.anbindung import diagrammtypen as _diagrammtypen
 

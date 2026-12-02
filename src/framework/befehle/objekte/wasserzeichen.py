@@ -8,7 +8,7 @@ VORGABEN: tuple[str, ...] = tuple(modell.VORGABEN)
 GROESSEN: tuple[int, ...] = tuple(modell.GROESSEN)
 ZOOMS: tuple[int, ...] = tuple(modell.ZOOMS)
 HORIZONTAL: tuple[tuple[str, str], ...] = tuple(modell.HORIZONTAL)
-VERTIKAL: tuple[tuple[str, str], ...] = tuple(modell.VERTIKAL)
+WASSERZEICHEN_VERTIKAL: tuple[tuple[str, str], ...] = tuple(modell.VERTIKAL)
 FORMATE: tuple[tuple[int, str], ...] = tuple(modell.FORMATE)
 STANDARD_FARBE: str = modell.STANDARD_FARBE
 

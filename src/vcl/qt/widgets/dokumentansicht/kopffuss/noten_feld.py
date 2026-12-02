@@ -7,7 +7,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QPlainTextEdit
 
 from writer.anbindung.zusatz import roemisch
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_NOTENFELD
 
 

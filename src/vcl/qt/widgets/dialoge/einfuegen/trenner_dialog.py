@@ -3,9 +3,9 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QSpinBox
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from writer.anbindung import tabelle_text as TT
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld

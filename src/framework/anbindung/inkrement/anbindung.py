@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 import core.korrektur as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def lohnt(laenge: int, von: int, bis: int) -> bool:

@@ -5,7 +5,7 @@ from collections.abc import Collection, Hashable, Mapping, Sequence
 from functools import cache
 
 import core.listen.mehrstufig as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

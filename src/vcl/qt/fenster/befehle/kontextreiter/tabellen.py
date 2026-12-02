@@ -91,8 +91,8 @@ class TabellenBefehle:
         e, t = self._tab()
         if not t:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
-        from vcl.qt.widgets.dialoge import TabellenEigenschaftenDialog
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+        from vcl.qt.widgets.dialoge.tabellen import TabellenEigenschaftenDialog
         d = TabellenEigenschaftenDialog(self.w, werte={"kopf": bool(t.tabelle.format.get("kopfzeilen"))})
         if ausfuehren(d):
             e.tabellenformat({"kopfzeilen": 1 if d.kopf.isChecked() else None})

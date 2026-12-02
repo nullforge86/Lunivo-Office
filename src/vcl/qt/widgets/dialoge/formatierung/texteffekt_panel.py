@@ -7,10 +7,10 @@ from PySide6.QtWidgets import QScrollArea, QLabel, QPushButton, QSizePolicy, QWi
 from vcl.qt.rendering import wordart as T
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as XV
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
@@ -29,7 +29,7 @@ def _linien_icon(art: str, form: str, groesse: QSize = QSize(*GROESSE_TEXTEFFEKT
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     from PySide6.QtGui import QPainterPath
     pf = QPainterPath(); pf.moveTo(4, groesse.height() / 2); pf.lineTo(groesse.width() - 4, groesse.height() / 2)
-    for f in X._kontur_pfade(pf, 1.6 if form == "einfach" else 1.2, form, art):
+    for f in X.kontur_pfade(pf, 1.6 if form == "einfach" else 1.2, form, art):
         p.fillPath(f, QColor(Farbe.AUSWAHL))
     p.end()
     return QIcon(pm)

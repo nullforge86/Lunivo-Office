@@ -1,9 +1,9 @@
 """Gemeinsame Kleinigkeiten der Befehls-Bausteine."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine import farb_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import farb_symbol
 
-_farbfeld = farb_symbol
+farbfeld = farb_symbol
 
 
 class FreiMenue:

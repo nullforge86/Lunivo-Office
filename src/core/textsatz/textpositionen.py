@@ -2,7 +2,7 @@
 Für ``Absatzsatz`` (``paragraph.py``)."""
 from __future__ import annotations
 
-from core.textsatz import bidi
+import core.textsatz.bidi as bidi
 from core.textsatz.wortumbruch import LEERZEICHEN
 
 

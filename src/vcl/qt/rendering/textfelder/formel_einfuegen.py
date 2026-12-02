@@ -48,7 +48,7 @@ def formel_bild(text: str, pt: int = 16, farbe: str = Farbe.SCHWARZ) -> QImage:
     return QImage(roh, breite, hoehe, breite * 4, QImage.Format_RGBA8888).copy()
 
 
-def formel_einfuegen(ed, text: str) -> None:
+def formel_als_text_einfuegen(ed, text: str) -> None:
     """Fügt die Formel als Text mit hoch- und tiefgestellten Teilen an der Schreibmarke ein."""
     with _bearbeiten.schritt(ed.kennung, "Formel"):
         for stueck, art in formel_teile(text):

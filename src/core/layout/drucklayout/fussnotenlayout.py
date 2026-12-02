@@ -5,7 +5,7 @@ from core.listen import nummer_text
 from core.geometrie import Rect, mm_to_px
 from core.textsatz import FontSpec
 from core.textsatz import Absatzsatz, absatz_setzen
-from core.layout.drucklayout import formatwerte as F
+import core.layout.drucklayout.formatwerte as F
 from core.layout.drucklayout.ergebnis import Platz, Seite
 from core.layout.drucklayout.geometrie import NOTEN_ABSTAND, NOTEN_TRENNER, NOTEN_SCHRIFT, NOTEN_SEITENANTEIL, NOTEN_LINIE_ANTEIL
 

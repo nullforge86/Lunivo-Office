@@ -7,7 +7,7 @@ from vcl.qt.rendering import formen as E
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 
 class DatumDialog(PanelFaehig, QDialog):
@@ -16,7 +16,7 @@ class DatumDialog(PanelFaehig, QDialog):
     def __init__(self, parent, sprache: str = "de_DE"):
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
-        from vcl.qt.widgets.bausteine.rahmen import fussleiste
+        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         self.setWindowTitle("Datum und Uhrzeit")
         v = _spalte("standard", self)
         g = FormularGitter(); v.addLayout(g)
@@ -62,7 +62,7 @@ class DatumDialog(PanelFaehig, QDialog):
     def __init__(self, parent, sprache: str = "de_DE"):
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
-        from vcl.qt.widgets.bausteine.rahmen import fussleiste
+        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         self.setWindowTitle("Datum und Uhrzeit")
         v = _spalte("standard", self)
         g = FormularGitter(); v.addLayout(g)

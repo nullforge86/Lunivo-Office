@@ -11,7 +11,7 @@ from PySide6.QtCore import QPointF, Qt, Signal
 from PySide6.QtGui import QPainterPath
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QWidget
 from vcl.qt.rendering import diagramme as F
-from vcl.qt.widgets.bausteine.rahmen import Linie
+from vcl.qt.widgets.bausteine.rahmen.linien import Linie
 from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -58,7 +58,7 @@ def _kombi_zeichner(form: str):
         import vcl.qt.rendering.wordart as X
         pf = QPainterPath(); pf.moveTo(r.left(), r.center().y()); pf.lineTo(r.right(), r.center().y())
         p.setPen(Qt.NoPen); p.setBrush(farbe)
-        for fl in X._kontur_pfade(pf, 3.0, form):
+        for fl in X.kontur_pfade(pf, 3.0, form):
             p.drawPath(fl)
     return z
 

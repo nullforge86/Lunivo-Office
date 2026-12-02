@@ -14,9 +14,9 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtWidgets import QButtonGroup, QDialog, QRadioButton
 
 from vcl.qt.schrift import SCHREIBWEISEN
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, RAND_PANEL_KLEIN
 
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QImage, QPainter
 
-from vcl.qt.rendering.formen import bilddaten as BD
+import vcl.qt.rendering.formen.bilddaten as BD
 from vcl.qt.rendering.formen.anzeige import _ausgerichtet
 from writer.funktionen.objekte import ist_metafile_emf, ist_metafile_wmf, metafile_rgba
 
@@ -25,7 +25,7 @@ def bild_lesen(blob: bytes) -> QImage:
             blob = BD.entpacken(blob)
         except BD.BildFehler:
             return QImage()
-    from vcl.qt.rendering.formen import bild_aus_daten
+    from .freie_bilder import bild_aus_daten
     if ist_metafile_emf(blob) or ist_metafile_wmf(blob):        # Metafile: zuerst als Vektor; leer gezeichnet → eingebettetes Bitmap (Rückfall)
         img = _qimage(metafile_rgba(blob)) or QImage()
         if not img.isNull() and not _leer(img):

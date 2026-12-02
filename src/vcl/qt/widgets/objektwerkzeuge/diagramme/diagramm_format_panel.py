@@ -27,13 +27,13 @@ from PySide6.QtWidgets import QLabel, QTabBar, QLineEdit, QRadioButton, QWidget
 from vcl.qt.widgets.bausteine.farben import Farbe
 import writer.funktionen.objekte as F
 from vcl.qt.rendering import wordart as T
-from vcl.qt.widgets.bausteine.symbole.medien import AlternativtextAbschnitt
+from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import AlternativtextAbschnitt
 from vcl.qt.widgets.dialoge.formatierung import AutoFelderMixin
 from vcl.qt.widgets.dialoge.formatierung import NurDreiEffekteMixin
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
-from vcl.qt.widgets.menues.dropdown import KopfMenueMixin
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.menues.dropdown.objektmenues import KopfMenueMixin
 from vcl.qt.widgets.menues.dropdown import TeilMenueKnopf
-from vcl.qt.widgets.bausteine.rahmen import Linie
+from vcl.qt.widgets.bausteine.rahmen.linien import Linie
 from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld

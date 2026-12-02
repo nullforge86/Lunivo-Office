@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass, field
 
-from core.textsatz import bidi
+import core.textsatz.bidi as bidi
 from core.textsatz.engine import FontSpec, LineBox, TextLayoutEngine
 from core.textsatz.wortumbruch import LEERZEICHEN
 from core.textsatz.zeilenumbruch import zeilen_umbrechen

@@ -168,7 +168,7 @@ def daten(dok) -> list[tuple[str, str]]:
 def nur_formulardaten(dok) -> int:
     """„Nur Formulardaten drucken“ in der KOPIE ``dok``: Text außerhalb der Felder wird unsichtbar, Bilder entfallen. → Zahl der Felder."""
     from core.dokument import Auswahl
-    from core.bearbeitung import Bearbeitungssitzung
+    from core.bearbeitung.sitzung import Bearbeitungssitzung
     from core.suche.textsuche import offset_zu_position
     s = Bearbeitungssitzung(dok)
     for oid in list(dok.objekte):

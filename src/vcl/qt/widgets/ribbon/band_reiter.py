@@ -6,7 +6,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QFrame, QWidget
 
-from writer.werkzeugleisten import plan_plan as plan
+from writer.werkzeugleisten.reiterplan import reiterplan as plan
 from writer.werkzeugleisten.gruppen import hat_uebersicht
 from vcl.qt.widgets.bausteine.abstaende import RAND_BANDREITER
 from vcl.qt.widgets.ribbon.band_bausteine import STANDARD_VERSTECKT, _BandSeite, _GruppenTrenner

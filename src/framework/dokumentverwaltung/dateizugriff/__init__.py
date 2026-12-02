@@ -1,67 +1,14 @@
-"""Tür des Pakets ``framework.dokumentverwaltung.dateizugriff``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
-
-Die Dateien werden erst beim ersten Zugriff auf einen ihrer Namen geladen. Gibt es einen Namen in mehreren Dateien, heißt er hier
-``<datei>_<name>``."""
+"""Tür des Pakets ``framework.dokumentverwaltung.dateizugriff``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier."""
 from __future__ import annotations
 
-_NAMEN: dict[str, tuple[str, str]] = {
-    "FORMATE": ("formate", "FORMATE"),
-    "FormatInfo": ("formate", "FormatInfo"),
-    "ModellGeladen": ("modell_laden", "ModellGeladen"),
-    "NICHT_UNTERSTUETZT": ("dateiformate", "NICHT_UNTERSTUETZT"),
-    "ODT_MIMETYPE": ("sicher_schreiben", "ODT_MIMETYPE"),
-    "OLE_KOPF": ("sicher_schreiben", "OLE_KOPF"),
-    "OPEN_FILTER": ("dateiformate", "OPEN_FILTER"),
-    "PDF_FILTER": ("dateiformate", "PDF_FILTER"),
-    "REST_ALTER_S": ("sicher_schreiben", "REST_ALTER_S"),
-    "SAVE_FILTERS": ("dateiformate", "SAVE_FILTERS"),
-    "SICHERUNGEN_JE_DOKUMENT": ("sicher_schreiben", "SICHERUNGEN_JE_DOKUMENT"),
-    "SICHERUNG_TAGE": ("sicher_schreiben", "SICHERUNG_TAGE"),
-    "SchreibKonflikt": ("sicher_schreiben", "SchreibKonflikt"),
-    "T": ("sicher_schreiben", "T"),
-    "UNGEPRUEFT": ("sicher_schreiben", "UNGEPRUEFT"),
-    "als_markdown": ("formate", "als_markdown"),
-    "bytes_schreiben": ("sicher_schreiben", "bytes_schreiben"),
-    "endung_zum_filter": ("dateiformate", "endung_zum_filter"),
-    "ext": ("dateiformate", "ext"),
-    "fehlertext": ("sicher_schreiben", "fehlertext"),
-    "finde": ("formate", "finde"),
-    "fremd_geoeffnet": ("sicher_schreiben", "fremd_geoeffnet"),
-    "lade_modell": ("modell_laden", "lade_modell"),
-    "lesbar": ("formate", "lesbar"),
-    "pruefe_format": ("sicher_schreiben", "pruefe_format"),
-    "save_docx_daten": ("dateiformate", "save_docx_daten"),
-    "schreiben": ("sicher_schreiben", "schreiben"),
-    "sicherungen": ("sicher_schreiben", "sicherungen"),
-    "sicherungen_aufraeumen": ("sicher_schreiben", "sicherungen_aufraeumen"),
-    "sicherungs_ordner": ("sicher_schreiben", "sicherungs_ordner"),
-    "sicherungskopie": ("sicher_schreiben", "sicherungskopie"),
-    "speicherbar": ("formate", "speicherbar"),
-    "dokumentdaten_schreiben": ("dateiformate", "dokumentdaten_schreiben"),
-    "sperre": ("sicher_schreiben", "sperre"),
-    "stand": ("sicher_schreiben", "stand"),
-    "ziel": ("sicher_schreiben", "ziel"),
-}
+from .dateiformate import NICHT_UNTERSTUETZT, OPEN_FILTER, PDF_FILTER, SAVE_FILTERS, dokumentdaten_schreiben, endung_zum_filter, ext, save_docx_daten
+from .formate import FORMATE, FormatInfo, als_markdown, finde, lesbar, speicherbar
+from .modell_laden import ModellGeladen, lade_modell
+from .sicher_schreiben import (ODT_MIMETYPE, OLE_KOPF, REST_ALTER_S, SICHERUNGEN_JE_DOKUMENT, SICHERUNG_TAGE, SchreibKonflikt, T, UNGEPRUEFT, bytes_schreiben,
+    fehlertext, fremd_geoeffnet, pruefe_format, schreiben, sicherungen, sicherungen_aufraeumen, sicherungs_ordner, sicherungskopie, sperre, stand, ziel)
 
-__all__ = sorted(_NAMEN)
-
-
-def __getattr__(name: str):
-    datei, original = _NAMEN.get(name, (None, None))
-    if datei == "dateiformate":
-        from . import dateiformate as _datei
-    elif datei == "formate":
-        from . import formate as _datei
-    elif datei == "modell_laden":
-        from . import modell_laden as _datei
-    elif datei == "sicher_schreiben":
-        from . import sicher_schreiben as _datei
-    else:
-        raise AttributeError(f"Das Paket {__name__!r} hat keinen Namen {name!r}")
-    wert = getattr(_datei, original)
-    globals()[name] = wert
-    return wert
-
-
-def __dir__() -> list[str]:
-    return __all__
+__all__ = ["FORMATE", "FormatInfo", "ModellGeladen", "NICHT_UNTERSTUETZT", "ODT_MIMETYPE", "OLE_KOPF", "OPEN_FILTER", "PDF_FILTER", "REST_ALTER_S",
+           "SAVE_FILTERS", "SICHERUNGEN_JE_DOKUMENT", "SICHERUNG_TAGE", "SchreibKonflikt", "T", "UNGEPRUEFT", "als_markdown", "bytes_schreiben",
+           "dokumentdaten_schreiben", "endung_zum_filter", "ext", "fehlertext", "finde", "fremd_geoeffnet", "lade_modell", "lesbar", "pruefe_format",
+           "save_docx_daten", "schreiben", "sicherungen", "sicherungen_aufraeumen", "sicherungs_ordner", "sicherungskopie", "speicherbar", "sperre", "stand",
+           "ziel"]

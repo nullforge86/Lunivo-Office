@@ -1,21 +1,21 @@
-"""Netzdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Netzdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 import math
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
-from core.diagramme.achsen import _skala
+from core.diagramme.achsen import achsenskala
 from core.diagramme.typen.kartesisch import _marke
-from core.layout.drucklayout.ausgabe.diagramm import _Z, _reihenfarbe
+from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, reihenfarbe
 
 
 # ---- Netz (Radar) -------------------------------------------------------------------------------------------------------------
-def _netz(z: _Z, f: Rect) -> None:
+def netz_zeichnen(z: Zeichenlauf, f: Rect) -> None:
     v, b = z.v, z.b
     kat, reihen = v["kat"], v["reihen"]
     namen = list(reihen)
     n = len(kat)
     alle = [w for nm in namen for w in reihen[nm]]
-    lo, hi, schritt = _skala(v["wert"], alle, False)
+    lo, hi, schritt = achsenskala(v["wert"], alle, False)
     radius = min(f.width, f.height) / 2 - 24
     mx, my = f.x + f.width / 2, f.y + f.height / 2
     z.teil("zeichnungsbereich", Rect(mx - radius, my - radius, 2 * radius, 2 * radius))
@@ -29,7 +29,7 @@ def _netz(z: _Z, f: Rect) -> None:
         b.draw_line(Point(mx, my), Point(mx + radius * math.cos(w), my + radius * math.sin(w)), Style(color=z.raster, width=1))
         z.text_(str(kat[k]), Rect(mx + (radius + 14) * math.cos(w) - 30, my + (radius + 10) * math.sin(w) - 7, 60, 14), "center")
     for i, nm in enumerate(namen):
-        farbe = _reihenfarbe(v, i, v["nummern"][i] if i < len(v["nummern"]) else i)
+        farbe = reihenfarbe(v, i, v["nummern"][i] if i < len(v["nummern"]) else i)
         pts = [(mx + radius * (reihen[nm][k] - lo) / (hi - lo) * math.cos(-math.pi / 2 + 2 * math.pi * k / n),
                 my + radius * (reihen[nm][k] - lo) / (hi - lo) * math.sin(-math.pi / 2 + 2 * math.pi * k / n)) for k in range(n) if k < len(reihen[nm])]
         if len(pts) < 2:

@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from functools import cache
 
 import core.layout.drucklayout.ausgabe.diagramm as _k
-from framework.anbindung import Daten, fest
+from framework.anbindung.festwerte import Daten, fest
 
 
 @cache

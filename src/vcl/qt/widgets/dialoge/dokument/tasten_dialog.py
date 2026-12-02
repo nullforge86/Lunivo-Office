@@ -15,7 +15,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QKeySequenceEdit, QLabel, QWidget
 
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
 
 

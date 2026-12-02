@@ -1,7 +1,7 @@
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage, QPainter
-from vcl.qt.rendering.formen import bilddaten as BD
+import vcl.qt.rendering.formen.bilddaten as BD
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.anbindung.freie_bilder_daten import rechteck as _objekt_rechteck
 from writer.anbindung.freie_bilder_daten import text_gerade
@@ -133,17 +133,17 @@ def fuell_pinsel(fuell: dict | None, r: QRectF, fuellbild: QImage | None = None)
         g = QLinearGradient(r.topLeft(), r.bottomLeft()); g.setColorAt(0, hell); g.setColorAt(1, dunkel)
         return QBrush(g)
     if art == "muster":
-        from vcl.qt.rendering.formen import muster as M
+        import vcl.qt.rendering.formen.muster as M
         return M.pinsel(fuell.get("key", "rein"), fuell.get("farbe", Farbe.SCHWARZ), fuell.get("grund") or Farbe.WEISS)
     if art == "textur":
-        from vcl.qt.rendering.formen.textur import textur
-        return QBrush(textur(fuell.get("key", "papier"), 64))
+        from vcl.qt.rendering.formen.textur import textur_bild
+        return QBrush(textur_bild(fuell.get("key", "papier"), 64))
     if art == "bild" and fuellbild is not None and not fuellbild.isNull():
         return QBrush(fuellbild.scaled(int(max(1, r.width())), int(max(1, r.height()))))
     return QBrush(Qt.NoBrush)
 
 
-def _stift(rand: dict):
+def linien_stift(rand: dict):
     """Die Kontur eines Bildes als Stift (Stärke in Bildpunkten, Art wie bei den Linien)."""
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QPen

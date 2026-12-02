@@ -30,7 +30,7 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_SPALTEN, P
 anmelden("optionen", "lesen", "optionen.seite.lesen", "_lesehilfe", 10)
 
 class LesenSeiten:
-    """Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
 
     # ================= Leichter lesen =================
@@ -161,7 +161,7 @@ class LesenSeiten:
 
 
     def _uebersetzung_oeffnen(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
         ausfuehren(KIEinstellungenDialog(self.w, 2))
         self.w.ki.geaendert.emit()

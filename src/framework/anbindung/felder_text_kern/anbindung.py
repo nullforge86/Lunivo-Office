@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 import core.dokument as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def ohne_schalter(anweisung: str) -> str:

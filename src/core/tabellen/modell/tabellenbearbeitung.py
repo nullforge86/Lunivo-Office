@@ -5,7 +5,7 @@ from core.dokument import pruefe, verschmelze
 from core.bearbeitung import alle_absaetze
 from core.bearbeitung import BearbeitungsFehler, schritt
 from core.tabellen.zeilen import zeilen_dehnen, zeilen_einfuegen, zeilen_loeschen
-from core.tabellen.zellen import _aufteilung, verbinden
+from core.tabellen.zellen import verbund_aufteilung, verbinden
 
 
 # ---- Gitterrechnung (reine Funktionen) -------------------------------------------------------------------------------
@@ -237,9 +237,9 @@ class TabellenTeil:
             for s in range(s0, s0 + breit):
                 gitter[z][s] = None
         z = z0
-        for i, h in enumerate(_aufteilung(hoch, zeilen)):
+        for i, h in enumerate(verbund_aufteilung(hoch, zeilen)):
             s = s0
-            for j, b in enumerate(_aufteilung(breit, spalten)):
+            for j, b in enumerate(verbund_aufteilung(breit, spalten)):
                 teil = zelle if (i, j) == (0, 0) else self._frische_zelle(zelle)
                 gitter[z][s] = dataclasses.replace(teil, zeilenspanne=h, spaltenspanne=b)
                 s += b

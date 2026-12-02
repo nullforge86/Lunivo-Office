@@ -28,7 +28,7 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
 
 class LunivoSeiten:
-    """Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
 
     # ================= Nur bei Lunivo =================
@@ -141,13 +141,13 @@ class LunivoSeiten:
             aufgaben_fuellen(); modell_fuellen(); anbieter_fuellen()
 
         def anbieter_neu():
-            from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
             from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
             ausfuehren(KIEinstellungenDialog(self.w, 0))
             alles_neu(); geaendert.emit()
 
         def modelle_bearbeiten():
-            from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
             from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
             ausfuehren(KIEinstellungenDialog(self.w, 0))
             alles_neu(); geaendert.emit()

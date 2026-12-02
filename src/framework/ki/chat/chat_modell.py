@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from framework.ki.chat import chat_antwort as CA
+import framework.ki.chat.chat_antwort as CA
 from framework.schnittstellen.datentypen import ChatBezug, ChatBild, ChatFehler, ChatGespraech, ChatNachricht, JsonFolge
 
 MAX_GESPRAECHE = 20          # so viele frühere Gespräche merkt sich „Verlauf“ (nur im Speicher)

@@ -22,7 +22,7 @@ import re
 import sys
 import threading
 
-from system import pfade
+import system.pfade as pfade
 
 NAME = "lunivo"
 DATEI = "lunivo.log"

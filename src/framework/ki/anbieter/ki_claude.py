@@ -5,9 +5,9 @@ import json
 import re
 import urllib.error
 
-from framework.ki.anbieter import ki_transport as T
-from framework.ki.anbieter import modellfaehigkeit as MF
-from framework.ki.dienst import PREISE
+import framework.ki.transport as T
+import framework.ki.transport as MF
+from framework.ki.konfiguration import PREISE
 from framework.schnittstellen.datentypen import AnbieterAntwort, JsonObjekt, KiOptionen
 
 FEHLER_HTTP = {401: "Der Schlüssel wird abgelehnt. Er wird bei der Erstellung nur einmal angezeigt — "
@@ -77,7 +77,7 @@ def antwort_lesen(daten: JsonObjekt, modell: str) -> AnbieterAntwort:
     return AnbieterAntwort(ergebnis=erg, cent=cent_fuer(daten.get("model") or modell, daten.get("usage")))
 
 
-def anfrage(url: str, schluessel: str, anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+def claude_anfrage(url: str, schluessel: str, anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> AnbieterAntwort:
     if not schluessel:
         return AnbieterAntwort(fehler="Es ist kein Schlüssel gespeichert. Optionen ▸ Schreibhilfe und KI.")
     bitte = bitte_bauen(anweisung, text, bauplan, modell, optionen)

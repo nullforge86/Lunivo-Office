@@ -15,10 +15,10 @@ from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QLineEdit, QListWid
 
 from writer.anbindung.zeichenzusatz import formen
 from writer.anbindung.zeichenzusatz import vorlagen
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_UMSCHLOSSEN, ANTEIL_SCHRIFT_UMSCHLOSSEN_GROSS
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_RUBY_VORSCHAU_PX, SCHRIFT_VORSCHAU, STIFT_BILDCHEN_LINIE

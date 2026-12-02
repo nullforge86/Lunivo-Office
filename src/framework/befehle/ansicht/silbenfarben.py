@@ -18,10 +18,10 @@ def _einstellung(k: dict) -> SilbenEinstellung:
                              mindestens=int(k["mindestens"]), nur_absatz=bool(k["nur_absatz"]), drucken=bool(k["drucken"]), sprache=k["sprache"])
 
 
-def katalog() -> SilbenKatalog:
+def silbenfarben_katalog() -> SilbenKatalog:
     """Paletten, Darstellungen, Beispieltext, Wortmuster und Standardwerte."""
     return SilbenKatalog(paletten=tuple(modell.PALETTEN), darstellungen=tuple(modell.DARSTELLUNGEN), beispiel=modell.BEISPIEL,
-                         wortmuster=modell._WORT.pattern, standard=_einstellung(modell.STANDARD))
+                         wortmuster=modell.SILBEN_WORT.pattern, standard=_einstellung(modell.STANDARD))
 
 
 def einstellung_lesen(e: Einstellungen) -> SilbenEinstellung:
@@ -50,7 +50,7 @@ def einstellung_speichern(e: Einstellungen, k: SilbenEinstellung) -> None:
 
 def neue_einstellung(**felder: object) -> SilbenEinstellung:
     """Eine Einstellung aus den Standardwerten, mit den angegebenen Feldern überschrieben."""
-    return replace(katalog().standard, **felder)
+    return replace(silbenfarben_katalog().standard, **felder)
 
 
 def farben(k: SilbenEinstellung) -> tuple[str, ...]:

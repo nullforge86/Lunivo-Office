@@ -10,7 +10,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QPen
 
-from vcl.qt.rendering.wordart import textfx
+import vcl.qt.rendering.wordart.textfx as textfx
 
 # Schlüssel → (Name, Qt-Strichart oder Strichmuster in Linienbreiten, DOCX-Wert ``a:prstDash``)
 from vcl.qt.widgets.bausteine.farben import Farbe
@@ -76,7 +76,7 @@ def _kontur_aus_stift(p, w: dict) -> None:
         w["kontur_art"] = next((k for k, v in KONTUR_ARTEN.items() if not isinstance(v[1], list) and v[1] == p.style()), "einfach")
 
 
-def als_text(w: dict | None) -> str:
+def texteffekt_als_text(w: dict | None) -> str:
     """Nur Transparenz und Kontur; ``""`` wenn weder noch."""
     if not w or not (w.get("kontur") or w.get("transparenz") or textfx.hat_effekt(w)):
         return ""
@@ -85,7 +85,7 @@ def als_text(w: dict | None) -> str:
     return basis + "|" + extra if extra else basis
 
 
-def aus_text(text: str | None, farbe: str = "") -> dict | None:
+def texteffekt_aus_text(text: str | None, farbe: str = "") -> dict | None:
     t = (text or "").split("|", 4)
     if len(t) not in (4, 5):
         return None

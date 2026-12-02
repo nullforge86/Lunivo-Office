@@ -5,7 +5,7 @@ Maßgeblich ist ``LayoutEngine`` (``seitenlayout.py``) über dem Modell aus ``co
 """
 from core.layout.drucklayout import AbsatzOrt, Ergebnis, Platz, Seite
 from core.layout.drucklayout import Ergebnis as LayoutErgebnis
-from core.layout.drucklayout import objekte_objekt_rechteck as objekt_rechteck
+from core.layout.drucklayout import objekt_rechteck
 from core.layout.drucklayout import LayoutEngine
 from core.textsatz import Absatzsatz, SatzZeile
 

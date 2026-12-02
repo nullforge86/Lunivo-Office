@@ -33,7 +33,7 @@ def ueberschriftsebene_an_marke(kennung: int) -> int:
 
 def tabellen_ohne_rahmen(kennung: int) -> tuple[tuple[int, int], ...]:
     """(Stelle des Tabellenanfangs, Tabellen-Id) aller Tabellen ohne Rahmen, nach der Stelle geordnet."""
-    from core.dokument import gehe_zu_stellen, gehe_zu_tabellen
+    from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     alle = sorted((p, t) for a in dok.abschnitte for t, p in gehe_zu_tabellen(a.bloecke, stellen) if float(t.format.get("rahmen_breite") or 0) <= 0)
@@ -66,7 +66,8 @@ def aehnlich_formatiert(kennung: int) -> tuple[tuple[int, int], ...]:
 
 def objekte_nach_stelle(kennung: int) -> tuple[tuple[int, str, int], ...]:
     """(Stelle, Art, Id) aller Objekte – ``text`` (im Text) oder ``frei`` (frei positioniert, Stelle des Ankerabsatzes) – nach der Stelle geordnet."""
-    from core.dokument import InlineObjekt, gehe_zu_stellen
+    from core.dokument import InlineObjekt
+    from core.suche.gehe_zu import gehe_zu_stellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     liste = []
@@ -113,7 +114,8 @@ def seitenzahl_setzen(kennung: int, bereich: str, erster_absatz: int | None, abs
 def objektliste(kennung: int) -> tuple[tuple[int, str, int, str], ...]:
     """(Stelle, ``text`` | ``frei``, Id, Objektart) aller Objekte: erst die Objekte im Text in Dokumentreihenfolge, dann die frei positionierten
     (Stelle des Ankerabsatzes)."""
-    from core.dokument import InlineObjekt, gehe_zu_stellen
+    from core.dokument import InlineObjekt
+    from core.suche.gehe_zu import gehe_zu_stellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     gefunden = []
@@ -131,7 +133,7 @@ def objektliste(kennung: int) -> tuple[tuple[int, str, int, str], ...]:
 
 def tabellenstellen(kennung: int) -> tuple[int, ...]:
     """Die Stellen der Tabellenanfänge aller Tabellen (auch geschachtelter), aufsteigend."""
-    from core.dokument import gehe_zu_stellen, gehe_zu_tabellen
+    from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     return tuple(p for p, _t in sorted((p, t) for a in dok.abschnitte for t, p in gehe_zu_tabellen(a.bloecke, stellen)))

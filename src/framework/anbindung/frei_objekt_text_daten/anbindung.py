@@ -5,12 +5,12 @@ from collections.abc import Mapping, Sequence
 from functools import cache
 
 import core.objekte.textfelder.modell as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache
 def arten() -> tuple[str, ...]:
-    return fest(_k.frei_objekt_text_daten_ARTEN)
+    return fest(_k.FREI_OBJEKT_ARTEN)
 
 
 @cache

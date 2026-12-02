@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from framework import pruefung as ausgang
+import framework.pruefung as ausgang
 from framework.schnittstellen.datentypen import Befehl, Ergebnis
 
 Ausfuehrung = Callable[[Befehl], Ergebnis]

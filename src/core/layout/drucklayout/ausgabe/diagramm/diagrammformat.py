@@ -30,7 +30,7 @@ def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
         return standard
 
 
-def _mit_deckkraft(c: tuple, transparenz) -> tuple:
+def mit_deckkraft(c: tuple, transparenz) -> tuple:
     return (c[0], c[1], c[2], int(c[3] * max(0.0, min(1.0, 1.0 - float(transparenz or 0) / 100.0))))
 
 
@@ -72,8 +72,8 @@ def fuell_style(f, rect: Rect) -> Style | None:
         return st
     fill = st.fill
     if isinstance(fill, LinearGradient):
-        fill = dataclasses.replace(fill, stops=tuple((p, _mit_deckkraft(c, t)) for p, c in fill.stops))
-    return dataclasses.replace(st, color=_mit_deckkraft(st.color, t), fill=fill)
+        fill = dataclasses.replace(fill, stops=tuple((p, mit_deckkraft(c, t)) for p, c in fill.stops))
+    return dataclasses.replace(st, color=mit_deckkraft(st.color, t), fill=fill)
 
 
 def linie_stile(linie, standard_farbe: tuple, standard_breite: float) -> list:
@@ -82,7 +82,7 @@ def linie_stile(linie, standard_farbe: tuple, standard_breite: float) -> list:
         return [Style(color=standard_farbe, width=standard_breite)] if standard_breite > 0 else []
     if linie.get("keine"):
         return []
-    farbe = _mit_deckkraft(_farbe(linie.get("farbe"), standard_farbe), linie.get("transparenz"))
+    farbe = mit_deckkraft(_farbe(linie.get("farbe"), standard_farbe), linie.get("transparenz"))
     breite = float(linie.get("breite", standard_breite / PX if standard_breite else 0.75)) * PX
     dash = _DASH.get(str(linie.get("art") or ""), None)
     cap = {"rund": "round", "quadrat": "square"}.get(str(linie.get("abschluss") or ""), "flat")
@@ -96,7 +96,7 @@ def linie_stile(linie, standard_farbe: tuple, standard_breite: float) -> list:
     return [dataclasses.replace(stil, width=max(0.5, breite * a)) for a, _o in teile] if teile else [stil]
 
 
-def _versatz(linie) -> list:
+def versatz(linie) -> list:
     k = str((linie or {}).get("kombiniert") or "einfach")
     return {"doppelt": [-0.33, 0.33], "dick_duenn": [-0.25, 0.4], "duenn_dick": [-0.4, 0.25], "dreifach": [-0.39, 0.0, 0.39]}.get(k, [0.0])
 
@@ -104,7 +104,7 @@ def _versatz(linie) -> list:
 def rahmen_zeichnen(b, rect: Rect, linie, standard_farbe: tuple = (0, 0, 0, 255), standard_breite: float = 0.0) -> None:
     stile = linie_stile(linie, standard_farbe, standard_breite)
     gesamt = float((linie or {}).get("breite", 0.75)) * PX
-    for st, off in zip(stile, _versatz(linie)):
+    for st, off in zip(stile, versatz(linie)):
         d = off * gesamt
         b.draw_rect(Rect(rect.x - d, rect.y - d, rect.width + 2 * d, rect.height + 2 * d), st)
 
@@ -145,15 +145,15 @@ def effekte_hinter(b, rect: Rect, fmt: dict, farbe: tuple) -> None:
         abst = float(s.get("abstand", 4)) * PX
         cx, cy = rect.x + rect.width / 2, rect.y + rect.height / 2
         ops = _rect_ops(Rect(cx - rect.width * sk / 2, cy - rect.height * sk / 2, rect.width * sk, rect.height * sk))
-        b.draw_shadow(ops, _mit_deckkraft(_farbe(s.get("farbe"), (0, 0, 0, 255)), s.get("transparenz", 60)), float(s.get("weich", 4)) * PX * 0.6, math.cos(a) * abst, math.sin(a) * abst)
+        b.draw_shadow(ops, mit_deckkraft(_farbe(s.get("farbe"), (0, 0, 0, 255)), s.get("transparenz", 60)), float(s.get("weich", 4)) * PX * 0.6, math.cos(a) * abst, math.sin(a) * abst)
     g = effekt(fmt, "leuchten")
     if g and float(g.get("groesse", 0)) > 0:
-        b.draw_shadow(_rect_ops(rect), _mit_deckkraft(_farbe(g.get("farbe")), g.get("transparenz", 60)), float(g["groesse"]) * PX, 0.0, 0.0)
+        b.draw_shadow(_rect_ops(rect), mit_deckkraft(_farbe(g.get("farbe")), g.get("transparenz", 60)), float(g["groesse"]) * PX, 0.0, 0.0)
     r = effekt(fmt, "reflektion")
     if r:
         hoch = rect.height * float(r.get("groesse", 50)) / 100.0
         y0 = rect.bottom + float(r.get("abstand", 0)) * PX
-        c = _mit_deckkraft(farbe, r.get("transparenz", 50))
+        c = mit_deckkraft(farbe, r.get("transparenz", 50))
         b.draw_rect(Rect(rect.x, y0, rect.width, hoch), Style(color=c, width=0, filled=True, fill=LinearGradient(Point(0, y0), Point(0, y0 + hoch), ((0.0, c), (1.0, (c[0], c[1], c[2], 0))))))
 
 

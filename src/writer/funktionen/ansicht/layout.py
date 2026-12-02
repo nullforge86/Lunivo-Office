@@ -108,17 +108,17 @@ class Layoutsicht:
         return _fw.layout_seite_von(self.kennung, absatz_id)
 
 
-def berechnen(kennung: int) -> Layoutsicht:
+def layout_berechnen(kennung: int) -> Layoutsicht:
     """Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet)."""
     return Layoutsicht(kennung)
 
 
-def verwerfen(kennung: int) -> None:
+def layout_verwerfen(kennung: int) -> None:
     """Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt."""
     _fw.layout_verwerfen(kennung)
 
 
-def option_setzen(kennung: int, name: str, wert) -> bool:
+def layout_option_setzen(kennung: int, name: str, wert) -> bool:
     """Eine Option des Layouts der Ansicht; → ob sie sich geändert hat."""
     return _fw.layout_option_setzen(kennung, name, wert)
 
@@ -141,6 +141,6 @@ def wort_bei(kennung: int, stelle: tuple[int, int]) -> tuple[Stelle, Stelle]:
     return Stelle(*von), Stelle(*bis)
 
 
-def silben_setzen(kennung: int, einstellung) -> bool:
+def layout_silben_setzen(kennung: int, einstellung) -> bool:
     """Lesehilfe „Silbenfarben“ für das Layout der Ansicht (``einstellung``: ``SilbenEinstellung`` vom Framework); → ob sich die Option geändert hat."""
     return _fw.layout_silben_setzen(kennung, einstellung)

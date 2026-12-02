@@ -32,7 +32,7 @@ class Integration:
 
 
 def _languagetool(_k: dict) -> tuple[str, str]:
-    from framework.dokumentverwaltung.integrationen import languagetool as LT
+    import framework.dokumentverwaltung.integrationen.languagetool as LT
     st = LT.status()
     if st.art == "eigen":
         return "läuft (eigener Prozess)", f"Text geht nur an 127.0.0.1:{st.port}, den Prozess von Lunivo"
@@ -42,7 +42,7 @@ def _languagetool(_k: dict) -> tuple[str, str]:
 
 
 def _vorlesen(_k: dict) -> tuple[str, str]:
-    from framework.dokumentverwaltung import dokumentpflege as vorlesen
+    import framework.dokumentverwaltung.dokumentpflege as vorlesen
     from system import plattform as sprachausgabe
     if vorlesen.verfuegbar():
         return "bereit", "Text bleibt auf diesem Rechner"

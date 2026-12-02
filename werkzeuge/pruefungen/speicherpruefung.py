@@ -67,7 +67,7 @@ def _kategorie(e: BaseException) -> str:
 
 def pruefen(formate: list[str], db: str) -> list[tuple]:
     from core.dokument import neues_dokument
-    from core.bearbeitung import Bearbeitungssitzung
+    from core.bearbeitung.sitzung import Bearbeitungssitzung
     from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell
     from filter.speichern import dokument_daten
     from framework.dokumentverwaltung.dateizugriff import dokumentdaten_schreiben

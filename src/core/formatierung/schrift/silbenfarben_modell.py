@@ -26,7 +26,7 @@ STANDARD = {"an": False, "palette": "Blau / Rot", "eigene": ["#1f5fbf", Farbe.RO
             "nur_absatz": False, "drucken": False, "sprache": "de_DE"}
 
 
-_WORT = re.compile(r"[^\W\d_]{2,}", re.UNICODE)
+SILBEN_WORT = re.compile(r"[^\W\d_]{2,}", re.UNICODE)
 
 
 def konfig_speichern(settings, k: dict) -> None:

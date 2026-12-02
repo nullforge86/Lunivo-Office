@@ -2,7 +2,7 @@
 Bearbeitungssitzung (``s``); wie die Änderung in den Editor gelangt, entscheidet der Aufrufer."""
 from __future__ import annotations
 
-from core.dokument import Dokument
+from core.dokument.dokument import Dokument
 from core.dokument.serienbrief.konstanten import FELD, FELD_FARBE, NAECHSTER, REGEL_FARBE
 
 

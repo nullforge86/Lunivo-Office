@@ -14,7 +14,7 @@ from typing import Callable
 
 from PySide6.QtCore import Qt, Signal
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from PySide6.QtWidgets import (
     QApplication, QCheckBox, QComboBox, QDialog, QFrame, QLabel, QLineEdit, QListWidget, QPushButton, QStackedWidget,
@@ -23,7 +23,7 @@ from PySide6.QtWidgets import (
 
 from writer.funktionen import bearbeiten as G
 from writer.anbindung import suche as _suche
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import SUCHEN_ELEMENTE_ZUGABE, SUCHEN_KNOPF_ZUGABE
@@ -83,7 +83,7 @@ class FormatvorlageWahl(QDialog):
     def __init__(self, parent=None, aktuell: str = ""):
         super().__init__(parent)
         from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.bausteine.rahmen import fussleiste
+        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         from vcl.qt.widgets.ribbon import STILE_KATALOG
         self.setWindowTitle("Formatvorlage suchen")
         v = _spalte("standard", self)
@@ -541,7 +541,7 @@ class SuchenFeld(QWidget):
 
     def _format_schrift(self) -> None:
         from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog
-        from vcl.qt.widgets.dialoge.formatierung import text_format_ZEICHEN as ZEICHEN, aus_zeichen, zu_zeichen
+        from vcl.qt.widgets.dialoge.formatierung import TEXTFORMAT_ZEICHEN as ZEICHEN, aus_zeichen, zu_zeichen
         d = SchriftartDialog(self)
         vorher = d.werte()
         if not self.unterfenster(d):

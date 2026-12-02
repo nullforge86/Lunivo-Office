@@ -22,7 +22,7 @@ DATEI = __file__                                               # der Ort dieser 
 
 from collections.abc import Sequence                           # noqa: E402
 
-from framework.ki.suche import dokumentensuche as DS             # noqa: E402
+import framework.ki.suche.dokumentensuche as DS  # noqa: E402
 from framework.schnittstellen.datentypen import JsonObjekt       # noqa: E402
 
 PROTOKOLL = "2024-11-05"
@@ -59,7 +59,7 @@ def aufrufen(name: str, argumente: JsonObjekt, index: DS.Index, ordner: Sequence
         if not frage.strip():
             return _text("Es fehlt die Frage.", True)
         treffer = index.suchen(frage, ordner, n)
-        return _text(DS.als_text(treffer) if treffer else "Keine passenden Abschnitte gefunden (ist der Index in Lunivo aufgebaut?).")
+        return _text(DS.fundstellen_als_text(treffer) if treffer else "Keine passenden Abschnitte gefunden (ist der Index in Lunivo aufgebaut?).")
     return _text(f"Unbekanntes Werkzeug: {name}", True)
 
 

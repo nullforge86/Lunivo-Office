@@ -5,8 +5,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine import weitere_farben
-from vcl.qt.widgets.dialoge import PageSetupDialog
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.widgets.dialoge.seite import PageSetupDialog
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER
 from vcl.qt.widgets.bausteine.abstaende import PROZENT_GANZ, SCHRIFT_OBERFLAECHE_MIN_PT
@@ -50,7 +50,7 @@ class BearbeitenBaustein:
         rtl = vorher["rtl"]
         vorher["tab_standard"] = e.standard_tab_mm()
         d = AbsatzDialog(self, vorher)
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         if ausfuehren(d):
             w = d.werte()
             if w["ebene"] != vorher["ebene"]:                       # die Gliederungsebene ist die Überschriftsebene des Absatzes
@@ -98,7 +98,7 @@ class BearbeitenBaustein:
 
 
     def mini_zeigen(self, ed, pos, rechtsklick: bool = False, menue=None):
-        from vcl.qt.widgets.bausteine.symbole.bauteile import MiniLeiste
+        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import MiniLeiste
         if getattr(self, "_mini", None) is None:
             self._mini = MiniLeiste(self)
         if ed is None:
@@ -185,10 +185,10 @@ class BearbeitenBaustein:
             f.setPointSizeF(max(SCHRIFT_OBERFLAECHE_MIN_PT, self._app_font0.pointSizeF() * prozent / PROZENT_GANZ))
         if f != app.font():
             app.setFont(f)
-        from vcl.qt.widgets.bausteine.symbole.bauteile import symbole
+        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         faktor = {"klein": 0.8, "mittel": 1.0, "gross": 1.3}.get(self.settings.get("ui/icongroesse", "mittel"), 1.0)
-        if abs(symbole.FAKTOR - faktor) > 1e-6:
-            symbole.FAKTOR = faktor
+        if abs(symbole.faktor() - faktor) > 1e-6:
+            symbole.faktor_setzen(faktor)
             symbole.leeren()
             symbole.alle_neu()
             self.neu_bauen_band()
@@ -308,9 +308,9 @@ class BearbeitenBaustein:
     def set_theme(self, wahl: str):
         from vcl.qt.widgets.bausteine.farben.thema import apply_theme
         import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-        from vcl.qt.widgets.bausteine.farben.thema import thema
+        from vcl.qt.widgets.bausteine.farben.thema import weich_setzen
         self.settings.set("theme", wahl)
-        thema.WEICH = self.settings.get_bool("ui/weich", False)
+        weich_setzen(self.settings.get_bool("ui/weich", False))
         QApplication.setOverrideCursor(Qt.WaitCursor)               # das Umstellen dauert einen Moment: Sanduhr statt scheinbarem Stillstand
         try:
             apply_theme(QApplication.instance(), wahl)

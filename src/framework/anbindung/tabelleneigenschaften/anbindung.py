@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from functools import cache
 
 import core.tabellen.modell as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

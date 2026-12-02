@@ -108,5 +108,5 @@ class _DreiDUntereinander:
         return fx
 
 
-class _TextPanel(_DreiDUntereinander, TexteffektPanel):
+class TextPanel(_DreiDUntereinander, TexteffektPanel):
     """Die Textoptionen: das Panel der Texteffekte mit dem schmalen 3D-Format."""

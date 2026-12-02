@@ -43,7 +43,7 @@ def _text(s: str) -> str:
     return "".join(out)
 
 
-def _ausrichtung_seite(align: str, n: int) -> str:
+def ausrichtung_seite(align: str, n: int) -> str:
     """„außen“: ungerade (rechte) Seiten rechts, gerade links; „innen“ umgekehrt. Andere Werte bleiben."""
     if align == "aussen":
         return "right" if n % 2 else "left"
@@ -86,7 +86,7 @@ class RtfBasis:
         for zeile in hf.text.split("\n"):
             t = _text(zeile).replace("{PAGES}", r"{\field{\*\fldinst NUMPAGES}{\fldrslt 1}}").replace("{PAGE}", r"\chpgn ")
             zeilen.append(t)
-        return ("{\\" + art + r"\pard\plain" + _AUSRICHTUNG.get(_ausrichtung_seite(hf.align, seite), r"\qc") + " " + r"\par ".join(zeilen) + r"\par}" + "\n")
+        return ("{\\" + art + r"\pard\plain" + _AUSRICHTUNG.get(ausrichtung_seite(hf.align, seite), r"\qc") + " " + r"\par ".join(zeilen) + r"\par}" + "\n")
 
     def _seite_rtf(self) -> str:
         """Seitengröße, Ränder, Nummernformat und Startnummer."""

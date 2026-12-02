@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from core.diagramme import formatierung as modell
 
-VERTIKAL: tuple[tuple[str, str], ...] = tuple((schluessel, name) for schluessel, name in modell.VERTIKAL)
+DIAGRAMM_VERTIKAL: tuple[tuple[str, str], ...] = tuple((schluessel, name) for schluessel, name in modell.VERTIKAL)
 STRICHTYPEN: tuple[tuple[str, str], ...] = tuple((schluessel, name) for schluessel, name in modell.STRICHTYPEN)
 PFEILE: tuple[tuple[str, str], ...] = tuple((schluessel, name) for schluessel, name in modell.PFEILE)
 PFEIL_GROESSEN: tuple[tuple[float, str], ...] = tuple((float(groesse), name) for groesse, name in modell.PFEIL_GROESSEN)

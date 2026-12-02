@@ -16,7 +16,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import QPoint, QSize, Qt, Signal
 from PySide6.QtWidgets import QButtonGroup, QFrame, QLabel, QPushButton, QRadioButton
 
-from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
 from vcl.qt.widgets.bausteine.symbole.medien import umbruch_zeichner
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, GROESSE_LAYOUTOPTIONEN_KACHEL, RAND_LAYOUTOPTIONEN
 from vcl.qt.widgets.menues.dropdown.popup_lage import PopupVerhalten

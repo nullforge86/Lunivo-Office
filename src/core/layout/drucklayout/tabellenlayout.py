@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from core.dokument import Tabelle
 from core.geometrie import Rect, mm_to_px
-from core.layout.drucklayout import formatwerte as F
+import core.layout.drucklayout.formatwerte as F
 from core.layout.drucklayout.ergebnis import Platz, Seite
 from core.layout.drucklayout.geometrie import ZELLEN_POLSTER, ZELLEN_ZWISCHENRAUM, MIN_TEILHOEHE, MIN_TABELLENBREITE, MIN_SPALTENBREITE, FREIE_TABELLE_ABSTAND, UMFLUSS_MINDESTBREITE, _Z
 

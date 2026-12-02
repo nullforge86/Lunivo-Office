@@ -8,7 +8,7 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import _Vorschau, _ok
 
 

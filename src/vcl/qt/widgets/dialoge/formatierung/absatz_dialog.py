@@ -18,9 +18,9 @@ from PySide6.QtWidgets import (
     QToolButton, QWidget,
 )
 
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
 from writer.anbindung import absatzoptionen as _absatzoptionen
-from vcl.qt.widgets.bausteine.interaktion.felder import _PT_MM, EinheitFeld, spin
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld, spin
 from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
 from vcl.qt.widgets.dialoge.formatierung.text_format import AUSRICHTUNG, zeichne_absaetze
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_ABSATZ, RAND_KEIN
@@ -34,8 +34,8 @@ _ZEILEN = (("faktor", 1.0, "Einfach"), ("faktor", 1.5, "1,5 Zeilen"), ("faktor",
            ("genau", 0.0, "Genau"), ("faktor", 0.0, "Mehrfach"))
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.farben import Farbe
@@ -105,8 +105,8 @@ class AbsatzDialog(PanelFaehig, QDialog):
         self.sonder_mass = EinheitFeld(0.0, 0.0, 300.0)
         g.reihe(("Vor Text:", self.links), ("Nach Text:", self.rechts), ("Sondereinzug:", self.sonder), ("Von:", self.sonder_mass))
         g.breit(abschnittstitel("Abstand"))
-        self.vor = EinheitFeld(0.0, 0.0, 200 * _PT_MM, ("pt", "Zeile", "mm", "cm", "in"), "pt")
-        self.nach = EinheitFeld(0.0, 0.0, 200 * _PT_MM, ("pt", "Zeile", "mm", "cm", "in"), "pt")
+        self.vor = EinheitFeld(0.0, 0.0, 200 * PT_MM, ("pt", "Zeile", "mm", "cm", "in"), "pt")
+        self.nach = EinheitFeld(0.0, 0.0, 200 * PT_MM, ("pt", "Zeile", "mm", "cm", "in"), "pt")
         self.zeilen_art = Auswahlfeld()
         for art, f, name in _ZEILEN:
             self.zeilen_art.addItem(name, (art, f))
@@ -165,7 +165,7 @@ class AbsatzDialog(PanelFaehig, QDialog):
         e = w["erste"]
         self.sonder.setCurrentIndex(1 if e > 0 else 2 if e < 0 else 0)
         self.sonder_mass.setValue(abs(e))
-        self.vor.setValue(w["vor"] * _PT_MM); self.nach.setValue(w["nach"] * _PT_MM)      # Werte in pt, Felder in mm
+        self.vor.setValue(w["vor"] * PT_MM); self.nach.setValue(w["nach"] * PT_MM)      # Werte in pt, Felder in mm
         z = w["zeilen"] or 1.0
         self.zeilen_pt.setValue(w["zeilen_pt"])
         daten = [tuple(self.zeilen_art.itemData(k)) for k in range(self.zeilen_art.count())]
@@ -200,7 +200,7 @@ class AbsatzDialog(PanelFaehig, QDialog):
         art = tuple(self.zeilen_art.currentData())[0]
         w = {"ausr": self.ausr.currentData(), "rtl": self.r_rtl.isChecked(), "ebene": self.ebene.currentData(), "einzug": self.links.value(),
              "rechts": self.rechts.value(), "erste": m if s == "erste" else -m if s == "haengend" else 0.0,
-             "vor": self.vor.value() / _PT_MM, "nach": self.nach.value() / _PT_MM, "zeilen": self.zeilen.value(), "zeilen_art": art,
+             "vor": self.vor.value() / PT_MM, "nach": self.nach.value() / PT_MM, "zeilen": self.zeilen.value(), "zeilen_art": art,
              "zeilen_pt": self.zeilen_pt.value(), "opt": self._opt(), "umbruch": self.umbruch.isChecked(), "tabs": list(self._tabs)}
         if self._tab_standard is not None:
             w["tab_standard"] = self._tab_standard
@@ -213,7 +213,7 @@ class AbsatzDialog(PanelFaehig, QDialog):
         return o
 
     def _tabstopps(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         d = TabstoppDialog(self, self._tabs, self._tab_standard)
 
         def fertig() -> None:

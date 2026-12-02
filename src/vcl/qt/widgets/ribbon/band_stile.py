@@ -19,11 +19,11 @@ from vcl.qt.widgets.dialoge.formatierung import groesse_feld, schrift_feld
 from vcl.qt.widgets.dokumentansicht.bearbeitung import STYLES
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
 from vcl.qt.widgets.bausteine.interaktion.felder import tabellen_gitter
 from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
 from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
-from writer.werkzeugleisten import plan_plan as plan
+from writer.werkzeugleisten.reiterplan import reiterplan as plan
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
@@ -87,7 +87,7 @@ class BandStileBaustein:
     def _stile_popup(self, unter: QWidget) -> None:
         """Alle Formatvorlagen als Galerie (Pfeil rechts neben der Reihe): Probe in der Vorlage, Name darunter; Überfahren zeigt live."""
         from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.bausteine import GalerieAuswahl
+        from vcl.qt.widgets.menues.dropdown import GalerieAuswahl
         w = self.b.w
         m = GalerieAuswahl(w, titel="Stile")
         e = w.current_editor()
@@ -119,7 +119,7 @@ class BandStileBaustein:
     def stile_aktualisieren(self) -> None:
         """Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (core/formatvorlagen/zeichen/stile.py)."""
         from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.bausteine.symbole.bauteile import Ueberfahren
+        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import Ueberfahren
         g = getattr(self, "_stile_gitter", None)
         if g is None:                                          # keine Galerie im Band (Start zeigt die Arbeitsleiste); die Auswahl füllt sich beim Öffnen selbst
             return

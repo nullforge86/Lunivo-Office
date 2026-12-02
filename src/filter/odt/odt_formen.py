@@ -10,7 +10,7 @@ import base64
 import math
 import xml.etree.ElementTree as ET
 
-from filter.docx import _GEOMETRIE
+from filter.docx import GEOMETRIE
 from filter.odt.odt_xml import _kurz, _px, _q
 
 _LO_GEOMETRIE = {"rectangle": "rechteck", "round-rectangle": "abgerundet", "ellipse": "ellipse", "circle": "ellipse", "isosceles-triangle": "dreieck",
@@ -226,7 +226,7 @@ def _textformat(leser, node: ET.Element) -> dict:
 def _geometrie(leser, node: ET.Element) -> str:
     eg = node.find(_q("draw:enhanced-geometry"))
     typ = (eg.get(_q("draw:type")) if eg is not None else "") or ""
-    art = _GEOMETRIE.get(typ[6:]) if typ.startswith("ooxml-") else _LO_GEOMETRIE.get(typ)
+    art = GEOMETRIE.get(typ[6:]) if typ.startswith("ooxml-") else _LO_GEOMETRIE.get(typ)
     if art is None and typ:
         leser.report.warn(f"Die Form „{typ}“ wird als Rechteck dargestellt.")
     return art or "rechteck"

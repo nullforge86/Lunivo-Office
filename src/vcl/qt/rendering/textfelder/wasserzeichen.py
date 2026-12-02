@@ -21,7 +21,7 @@ def bild_aus_text(text: str) -> QImage:
     return img
 
 
-def zeichnen(p: QPainter, w: dict | None, r: QRectF) -> None:
+def wasserzeichen_zeichnen(p: QPainter, w: dict | None, r: QRectF) -> None:
     """Das Wasserzeichen ``w`` auf die Seite ``r`` (96-dpi-Bildpunkte) zeichnen: Lage, Größe und Deckkraft rechnet ``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``, gezeichnet wird über das Backend."""
     from vcl.qt.rendering.formen import raster_malen
     raster_malen(p, r, lambda f: ZW.wasserzeichen(f, w, (r.x(), r.y(), r.width(), r.height())), rand=0.0)

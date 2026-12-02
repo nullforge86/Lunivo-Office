@@ -7,7 +7,7 @@ from __future__ import annotations
 from framework.schnittstellen import SeitenPort
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.ereignisse import Melder
-from framework.befehle.kopffuss import menues
+import framework.befehle.kopffuss.menues as menues
 from framework.befehle.kopffuss.typen import KopfFussOptionen, MenueEintrag
 from core.dokument import kopf_fusszeilen as kern_optionen
 

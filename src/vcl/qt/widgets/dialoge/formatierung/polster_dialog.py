@@ -5,8 +5,8 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog
 from vcl.qt.rendering.formen import Linie
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import _PT_MM, EinheitFeld
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_RAHMENABSTAND, HOEHE_BEREICH_MITTEL
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
@@ -26,7 +26,7 @@ class _PolsterDialog(QDialog):
         self.felder = {}
         paare = []
         for name, schl, wert in (("Oben:", "o", werte[0]), ("Unten:", "u", werte[1]), ("Links:", "l", werte[2]), ("Rechts:", "r", werte[3])):
-            f = EinheitFeld(wert * _PT_MM, 0.0, 31 * _PT_MM, einh, "pt"); self.felder[schl] = f
+            f = EinheitFeld(wert * PT_MM, 0.0, 31 * PT_MM, einh, "pt"); self.felder[schl] = f
             paare.append((name, f))
             f.valueChanged.connect(lambda *_: self.vorschau.update())
         g.reihe(*paare)                                              # je nach Breite 2 bis 4 nebeneinander
@@ -38,7 +38,7 @@ class _PolsterDialog(QDialog):
 
     def werte(self) -> tuple[float, float, float, float]:
         f = self.felder
-        return tuple(round(f[k].value() / _PT_MM, 2) for k in ("o", "u", "l", "r"))
+        return tuple(round(f[k].value() / PT_MM, 2) for k in ("o", "u", "l", "r"))
 
     def _male(self, p, rect) -> None:
         """Ein Blatt mit Textzeilen; der Rahmen um den Absatz hat die eingestellten Abstände zum Text."""

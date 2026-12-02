@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QDialog, QLabel, QPlainTextEdit, QSizePolicy, QWid
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_MINIATUR_LAYOUT, HOEHE_EINGABE_TEXT
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _ok
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
 

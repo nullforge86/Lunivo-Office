@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from functools import cache
 
 import core.objekte.formen as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache
@@ -15,7 +15,7 @@ def gruppen_abstand() -> int:
 
 @cache
 def standard() -> Mapping[str, float | str]:
-    return fest(_k.formen_daten_STANDARD)
+    return fest(_k.FORMEN_STANDARD)
 
 
 @cache

@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import re
 
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 
 PX_JE_TWIP = 1.0 / 15.0
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"

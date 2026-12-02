@@ -13,7 +13,8 @@ from __future__ import annotations
 import os
 from dataclasses import dataclass
 
-from . import benutzerorte, ressourcen_pfade
+import system.pfade.benutzerorte as benutzerorte
+import system.pfade.ressourcen_pfade as ressourcen_pfade
 
 UMGEBUNG = "LUNIVO_ZUSATZPAKETE"
 ARGOS = "argos"

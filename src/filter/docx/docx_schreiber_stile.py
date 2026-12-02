@@ -2,7 +2,7 @@
 Word-Stile anlegen."""
 from __future__ import annotations
 
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_schreiber_hilfen import PT_JE_PX, _STIL, _ZEICHEN, _Nicht, _StilHuelle, _farbe, _themenschrift_entfernen
 
 

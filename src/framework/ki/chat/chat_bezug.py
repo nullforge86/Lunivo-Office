@@ -3,7 +3,7 @@
 Der Bezug liegt nur im Speicher: ``alt`` (der markierte Text) wird nie gesendet, gespeichert oder protokolliert."""
 from __future__ import annotations
 
-from framework.ki import dienst as K
+import framework.ki.aenderungen as aenderungen
 from framework.schnittstellen.datentypen import ChatBezug, ChatNachricht
 from core import text as ki_markdown
 
@@ -48,7 +48,7 @@ def vorschau_stuecke(alt: str, neu: str) -> tuple[tuple[str, str], ...]:
     Bei zu großen Texten (``ki.aenderungen`` liefert None) zwei Blöcke: alt entfernt, neu neu."""
     if ki_markdown.hat_struktur(neu):         # formatierte Antwort: Wortvergleich der Klartexte statt des Markdown-Textes
         neu = ki_markdown.klartext(neu)
-    bl = K.aenderungen(alt, neu)
+    bl = aenderungen.aenderungen(alt, neu)
     if bl is None:
         return tuple(s for s in (("entfernt", alt), ("neu", neu)) if s[1])
     out: list[tuple[str, str]] = []
@@ -69,7 +69,7 @@ def vorschau_stuecke(alt: str, neu: str) -> tuple[tuple[str, str], ...]:
 def _aehnlichkeit(alt: str, neu: str) -> float:
     """Wortähnlichkeit 0..1 (Wörter und Zwischenräume wie in ``ki_diff``)."""
     import difflib
-    a, n = K._STUECKE.findall(alt), K._STUECKE.findall(neu)
+    a, n = aenderungen.STUECKE.findall(alt), aenderungen.STUECKE.findall(neu)
     if not a or not n or len(a) * len(n) > 400000:
         return 0.0
     return difflib.SequenceMatcher(None, a, n, autojunk=False).ratio()
@@ -85,7 +85,7 @@ def ersetz_schritte(alt: str, neu: str) -> tuple[tuple[int, int, str], ...] | No
         neu = ki_markdown.klartext(neu)
     if _aehnlichkeit(alt, neu) < ANLIEGEN_AEHNLICH:
         return None
-    bl = K.aenderungen(alt, neu)
+    bl = aenderungen.aenderungen(alt, neu)
     if bl is None:
         return None
     return tuple((b["von"], b["bis"], b["text"]) for b in reversed(bl))
@@ -94,7 +94,7 @@ def ersetz_schritte(alt: str, neu: str) -> tuple[tuple[int, int, str], ...] | No
 def vorher_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> str:
     """Text der Stelle zum Fragezeitpunkt, mit dem die Antwort verglichen wird: die Markierung (``alt``); ohne Markierung der ganze Dokumenttext (``ganz``),
     aber nur bei einer Überarbeitung (Marker in der Antwort oder Wortähnlichkeit ab ``ANLIEGEN_AEHNLICH``). Sonst "". Einzige Stelle dieser Entscheidung."""
-    from framework.ki.chat import chat_antwort as CA
+    import framework.ki.chat.chat_antwort as CA
     if not bezug:
         return ""
     if bezug.markiert and bezug.alt:
@@ -109,7 +109,7 @@ def vorher_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> s
 
 def vorschau_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> tuple[tuple[str, str], ...] | None:
     """Stücke Kern gegen die Stelle aus ``vorher_der_nachricht``; None, wenn es keine gibt. Prüft nicht, ob der Bezug noch passt."""
-    from framework.ki.chat import chat_antwort as CA
+    import framework.ki.chat.chat_antwort as CA
     vorher = vorher_der_nachricht(nachricht, bezug)
     return vorschau_stuecke(vorher, CA.kern_von(nachricht)) if vorher else None
 

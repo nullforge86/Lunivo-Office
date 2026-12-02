@@ -19,7 +19,7 @@ from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QLineEdit, QPushButton, QWidget
 
 from writer import vorlagenkatalog as stile
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.dialoge.formatierung.text_format import TextFormatLeiste, zeichne_absaetze, zu_zeichen
 
@@ -35,7 +35,7 @@ KEINE = "(keine)"
 GLEICHE = "(dieselbe Vorlage)"
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
 class FormatvorlageDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, *, start: dict | None = None, vorlagen: list[str] | None = None, name: str = "Formatvorlage1",
@@ -172,10 +172,11 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
 
     def _schriftart(self) -> None:
         """Format ▸ Schriftart …: dasselbe Fenster wie im Band, mit allen Feldern; die Vorlage merkt sie sich."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
-        from vcl.qt.widgets.dialoge.formatierung.schriftart_dialog import ZEICHEN, SchriftartDialog
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+        from vcl.qt.widgets.dialoge.formatierung.schriftart_dialog import SchriftartDialog
+        from vcl.qt.widgets.dialoge.formatierung.text_format import TEXTFORMAT_ZEICHEN
         w = self.leiste.werte()
-        d = SchriftartDialog(self, {**ZEICHEN, **{k: self._rs[k] for k in ZEICHEN_ZUSATZ}, "schrift": w["schrift"], "groesse": w["groesse"], "fett": w["fett"],
+        d = SchriftartDialog(self, {**TEXTFORMAT_ZEICHEN, **{k: self._rs[k] for k in ZEICHEN_ZUSATZ}, "schrift": w["schrift"], "groesse": w["groesse"], "fett": w["fett"],
                                     "kursiv": w["kursiv"], "farbe": self._farbe}, umfang="vorlage")
 
         def fertig() -> None:
@@ -191,7 +192,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         from writer.anbindung import absatzoptionen as absatzopt
         from writer.funktionen.bearbeiten import tabs_als_text as als_text, tabs_aus_text as aus_text
         from vcl.qt.widgets.dialoge.formatierung.absatz_dialog import AbsatzDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         w, r = self.leiste.werte(), self._rs
         d = AbsatzDialog(self, {"ausr": w["ausr"] or "links", "einzug": w["einzug"], "vor": w["vor"], "nach": w["nach"], "zeilen": w["zeilen"] or 1.0,
                                 "rechts": r["rechts"], "erste": r["erste"], "rtl": r["rtl"], "umbruch": r["umbruch"], "zeilen_art": r["zeilen_art"],
@@ -209,7 +210,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
     def _rahmen(self) -> None:
         """Format ▸ Rahmen …: das Fenster „Rahmen und Schattierung“ ohne den Reiter Seitenrand (der gehört nicht zu einer Vorlage)."""
         from vcl.qt.rendering.formen import Linie
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_dialog import RahmenSchattierungDialog
         r = self._rs
         d = RahmenSchattierungDialog(self, rahmen=Linie.aus_text(r["rahmen"]) if r["rahmen"] else None, fuell=r["fuell"] or None,
@@ -227,7 +228,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
     def _liste(self) -> None:
         """Format ▸ Nummerierung …: dasselbe Fenster wie im Band; die Vorlage merkt sich die gewählte Liste."""
         from writer.anbindung import mehrstufig as mehrstufig
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         from vcl.qt.widgets.dialoge.dokument import ListenDialog
         d = ListenDialog(self, mehrstufig.liste_aus_text(self._rs["liste"]))
 
@@ -239,7 +240,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
     def _effekte(self) -> None:
         """Format ▸ Texteffekte …: Füllung (Farbe der Vorlage, Transparenz) und Kontur."""
         from vcl.qt.rendering import wordart as texteffekt
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
         w = texteffekt.texteffekt_aus_text(self._rs["effekt"], self._farbe) or {**texteffekt.EFFEKT, "farbe": self._farbe}
         if w["transparenz"] >= 100:
@@ -257,7 +258,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
 
     def _tabs(self) -> None:
         """Format ▸ Tabstopps …: dasselbe Fenster wie im Absatz; die Vorlage merkt sich die Tabstopps."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         from writer.funktionen.bearbeiten import tabs_als_text as als_text, tabs_aus_text as aus_text
         from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
         d = TabstoppDialog(self, aus_text(self._rs["tabs"]), self._tab_std if self._tab_std is not None else 12.7)
@@ -273,7 +274,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         """Format ▸ Verknüpfung …: die Tastenkombination, die die Vorlage auf den Absatz anwendet."""
         from vcl.qt.widgets.dialoge.dokument import TastenDialog
         eigen = self.aendern or self.name.text()
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         d = TastenDialog(self, self._taste, belegt=(lambda t: self._belegt(t, eigen)) if self._belegt else None)
         zeige_unter(self, d, lambda: setattr(self, "_taste", d.taste()))
 

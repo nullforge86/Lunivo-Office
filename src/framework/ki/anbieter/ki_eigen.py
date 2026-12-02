@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import urllib.error
 
-from framework.ki.anbieter import ki_transport as T
+import framework.ki.transport as T
 from framework.schnittstellen.datentypen import AnbieterAntwort, JsonObjekt, KiAnbieter, KiOptionen
 
 
@@ -53,7 +53,7 @@ def _senden(a: KiAnbieter, bitte: JsonObjekt) -> AnbieterAntwort:
     return AnbieterAntwort(fehler="Es kam keine Antwort zurück.")
 
 
-def anfrage(a: KiAnbieter | None, anweisung, text, bauplan, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+def eigen_anfrage(a: KiAnbieter | None, anweisung, text, bauplan, optionen: KiOptionen | None = None) -> AnbieterAntwort:
     if not a:
         return AnbieterAntwort(fehler="Der gewählte Anbieter ist nicht mehr da. In den Optionen neu wählen oder anlegen.")
     if not a.modell:

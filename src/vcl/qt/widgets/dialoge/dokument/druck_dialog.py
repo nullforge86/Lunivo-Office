@@ -22,12 +22,12 @@ from PySide6.QtGui import QColor, QImage, QPainter, QPalette
 from PySide6.QtWidgets import QButtonGroup, QCheckBox, QComboBox, QDialog, QLabel, QLineEdit, QPushButton, QRadioButton, QSpinBox, QTabWidget, QWidget
 
 from vcl.qt.drucken import PAPIER, PRO_BLATT, blatt_zeichnen, papier_name, seiten_nach_wahl
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_MITTEL, BREITE_AB_ZWEISPALTER, BREITE_KNOPF_KLEIN, GROESSE_FENSTER_DRUCKEN, HOEHE_KNOPF_GROSS, ICON_GROSS, RAND_DRUCK_FUSS, RAND_DRUCK_SEITE, RAND_DRUCK_SPALTEN, RAND_FENSTER_DRUCKEN, RAND_FUSS_BACKSTAGE, RAND_KEIN, RAND_OBEN_SEITE

@@ -4,9 +4,9 @@ from writer.funktionen.objekte import formular_datumsformat, Feldbeschreibung, m
 
 
 # ---- Änderungen am Dokument: Befehle des Frameworks anhand der Kennung des Dokuments ------------------------------------------------------
-def einfuegen(ed, m: Feldbeschreibung, wert: str | None = None) -> None:
+def formularfeld_einfuegen(ed, m: Feldbeschreibung, wert: str | None = None) -> None:
     """Feld an der Schreibmarke (oder anstelle der Markierung) einfügen."""
-    ed.ansicht._befehl(lambda: FW.formular_einfuegen(ed.kennung, m, wert))
+    ed.ansicht._befehl(lambda: FW.formularfeld_einfuegen(ed.kennung, m, wert))
 
 
 def alle_zuruecksetzen(ed) -> int:

@@ -6,7 +6,10 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import anbieter as _anbieter, chat as _chat, dienst as _dienst
+from framework.ki import chat as _chat, dienst as _dienst
+import framework.ki.aenderungen as aenderungen
+import framework.ki.konfiguration as konfiguration
+import framework.ki.transport as _anbieter
 from framework.schnittstellen.datentypen import ChatBezug, ChatBild, ChatNachricht, ChatVorschlag, KiAntwort
 from writer.werte import unveraenderlich
 
@@ -15,22 +18,22 @@ from writer.werte import unveraenderlich
 
 def ollama_marke() -> str:
     """Vorsilbe der Modelle, die Ollama auf diesem Rechner ausführt."""
-    return str(_dienst.OLLAMA_MARKE)
+    return str(konfiguration.OLLAMA_MARKE)
 
 
 def eigen_marke() -> str:
     """Vorsilbe der Modelle eigener Anbieter."""
-    return str(_dienst.EIGEN_MARKE)
+    return str(konfiguration.EIGEN_MARKE)
 
 
 def auto_marke() -> str:
     """Vorsilbe der automatischen Modellwahl."""
-    return str(_dienst.AUTO_MARKE)
+    return str(konfiguration.AUTO_MARKE)
 
 
 def text_aktionen() -> tuple[tuple[str, str], ...]:
     """(Schlüssel, Name) der Textaktionen."""
-    return unveraenderlich(_dienst.TEXT_AKTIONEN)
+    return unveraenderlich(konfiguration.TEXT_AKTIONEN)
 
 
 def mindestabstand() -> float:
@@ -60,7 +63,7 @@ def chat_meldung(art: str) -> str:
 # ---- Dienstobjekte -------------------------------------------------------------------------------------------------------------------
 def ki_konfiguration(pfad: str):
     """Die KI-Einstellungen aus der Datei ``pfad`` (``KIKonfig`` des Frameworks)."""
-    return _dienst.KIKonfig(pfad)
+    return konfiguration.KIKonfig(pfad)
 
 
 def ki_anbinden(konfig, gelernt: dict | None = None):
@@ -90,7 +93,7 @@ def als_geld(cent) -> str:
 
 def ersetze_ergebnis(alt: str, neu: str):
     """→ (Ersetzungen (von, bis, Text) von hinten nach vorn, ganz, Absätze)."""
-    return _dienst.ersetze_ergebnis(alt, neu)
+    return aenderungen.ersetze_ergebnis(alt, neu)
 
 
 # ---- Chat-Bezug: Antwort und Stelle im Text ----------------------------------------------------------------------------------------------
@@ -132,7 +135,7 @@ def kern_von(nachricht: ChatNachricht) -> str:
 
 
 def chat_vorschlaege(auswahl: bool, leer: bool, konfig=None) -> tuple[ChatVorschlag, ...]:
-    return _chat.chat_vorschlaege_chat_vorschlaege(auswahl, leer, konfig)
+    return _chat.vorschlaege_fuer_chat(auswahl, leer, konfig)
 
 
 # ---- Modellfähigkeiten ---------------------------------------------------------------------------------------------------------------

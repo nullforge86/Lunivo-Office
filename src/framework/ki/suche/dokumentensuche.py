@@ -16,7 +16,7 @@ from collections.abc import Sequence
 from framework.schnittstellen.datentypen import Fundstelle, IndexBericht
 
 ENDUNGEN = (".docx", ".odt", ".rtf", ".txt", ".pdf")
-VORGABE = {"an": False, "ordner": [], "anzahl": 4}
+DOKUMENTENSUCHE_VORGABE = {"an": False, "ordner": [], "anzahl": 4}
 MAX_DATEIEN = 20000                      # je Aktualisierung
 MAX_DATEI_BYTES = 50 * 1024 * 1024
 MAX_ABSCHNITT = 1500                     # Zeichen je Abschnitt; längere werden an Absatzgrenzen geteilt
@@ -208,7 +208,7 @@ def fundstelle(t: Fundstelle) -> str:
     return f"{t.datei} — {t.ort}"
 
 
-def als_text(treffer: Sequence[Fundstelle]) -> str:
+def fundstellen_als_text(treffer: Sequence[Fundstelle]) -> str:
     """Die Auszüge als nummerierte Quellenliste für die Anweisung an die KI."""
     return "\n\n".join(f"[{i}] {fundstelle(t)}\n{t.text}" for i, t in enumerate(treffer, 1))
 

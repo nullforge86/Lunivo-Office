@@ -4,7 +4,7 @@ import math
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.rendering.formen import formen_katalog as K
+import vcl.qt.rendering.formen.formen_katalog as K
 
 
 # ---- Formen ---------------------------------------------------------------------------------------------------
@@ -33,12 +33,12 @@ def _polygon(punkte: list) -> list:
 def _form_pfad(art: str, r, adj, punkte):
     """(Umriss als Pfad, offen?) für Freiformen, Anpassungsformen und Katalogformen; ``None`` für die eingebauten Grundformen."""
     if punkte:
-        from vcl.qt.rendering.formen import freiform as FF
+        import vcl.qt.rendering.formen.freiform as FF
         return FF.pfad(punkte, r), not FF.geschlossen(punkte)
     if adj and K.anpassbar(art):
-        return K.pfad(art, r, adj), False
-    if art not in _GRUNDFORMEN and K.hat(art):
-        return K.pfad(art, r), bool(K.ist_linie(art))
+        return K.form_pfad(art, r, adj), False
+    if art not in _GRUNDFORMEN and K.form_vorhanden(art):
+        return K.form_pfad(art, r), bool(K.ist_linie(art))
     return None
 
 

@@ -11,7 +11,7 @@ vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddaten
 vcl.qt.rendering.formen.bildeffekte 
 vcl.qt.rendering.formen.formen 
 
-vcl.qt.rendering.formen.frei_objekt 
+vcl.qt.rendering.formen.freiobjekt.frei_objekt 
 
 vcl.qt.rendering.formen.muster vcl.qt.rendering.wordart.texteffekt
 
@@ -91,13 +91,13 @@ core.aenderungsverfolgung.vergleich.vergleich core.aenderungsverfolgung.vergleic
 core.diagramme.daten.diagramm_zusatz 
 vcl.qt.rendering.diagramme.diagramm_format core.diagramme.typen.diagramm_typen
 vcl.qt.rendering.textfelder.felder core.dokument.felder_text_kern 
-core.dokument.gehe_zu core.dokument.je_stand core.dokument.vorlagen core.dokument.zusatz
+core.suche.gehe_zu.gehe_zu core.dokument.je_stand core.dokument.vorlagen core.dokument.zusatz
 core.formatierung.absatz.absatzopt vcl.qt.rendering.wordart.texteffekt vcl.qt.rendering.formen.muster 
 
 core.formatierung.schrift.zeichenzusatz core.formatvorlagen.zeichen.designs core.formatvorlagen.zeichen.stile core.korrektur.fund
 core.korrektur.inkrement vcl.qt.eingabe.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
 core.korrektur.silbentrennung.silben_de core.korrektur.sprache.klang core.korrektur.sprache.phonetik core.korrektur.woerterbuecher.haeufig
-core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.rendering.formen.frei_objekt
+core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.rendering.formen.freiobjekt.frei_objekt
 vcl.qt.rendering.formen.bilddaten vcl.qt.rendering.formen.bildeffekte 
 
 vcl.qt.rendering.formen.formen 
@@ -107,7 +107,7 @@ core.tabellen.formatierung.tabellenstil core.tabellen.modell.tabelle_text
 core.tabellen.modell.tabelleneigenschaften core.tabellen.modell.tabellenzustand core.text.ki_markdown core.text.statistik core.text.wortextras
 core.text.zahlformat
 
-core.tabellen.modell.tabelle_einfuegen core.bearbeitung.einfuegen_hilfen core.korrektur.rechtschreibung.pruefung_hilfen core.korrektur.sprache.klangpruefung
+core.tabellen.modell.tabelle_einfuegen core.bearbeitung.einfuegen_hilfen core.korrektur.woerterbuecher.pruefung_hilfen core.korrektur.sprache.klangpruefung
 core.korrektur.grammatik.satzbau core.korrektur.grammatik.zusammenschreibung core.korrektur.rechtschreibung.pruefung
 framework.serienbriefe.datenquellen.serienquelle
 """.split())

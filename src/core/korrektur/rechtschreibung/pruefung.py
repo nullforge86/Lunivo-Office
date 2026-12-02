@@ -3,11 +3,12 @@ import re
 from core.korrektur.sprache import de_schluessel as _de_schluessel, gleicher_anfang, ist_teilfolge
 from core.korrektur.grammatik import pruefe_kongruenz, pruefe_satzbau, pruefe_satzende
 from core.korrektur.grammatik import pruefe_zusammengeschrieben, trenne_zusammen
-from core.korrektur.rechtschreibung.pruefung_hilfen import FORM_ZU_ZEITWORT, GROSS_ANFANG, SCHALTER_STANDARD, TRENN_KURZ, WOERTERBUCH, WORT_MUSTER, _REGELN, ist_adresse, lade_woerter, mach_fund, uebergehen, uebernimm_schreibweise, wort_abstand
-from core.korrektur.sprache import _klang_fund_wort, pruefe_klang
+from core.korrektur.woerterbuecher import (FORM_ZU_ZEITWORT, GROSS_ANFANG, SCHALTER_STANDARD, TRENN_KURZ, WOERTERBUCH, WORT_MUSTER, REGELN, ist_adresse,
+    lade_woerter, mach_fund, uebergehen, uebernimm_schreibweise, wort_abstand)
+from core.korrektur.sprache import klang_fund_wort, pruefe_klang
 
 
-_kette = lambda name: '|'.join(_REGELN[name])
+_kette = lambda name: '|'.join(REGELN[name])
 
 
 FUERWOERTER = _kette('FUERWOERTER')
@@ -31,13 +32,13 @@ STEIGERUNGEN = _kette('STEIGERUNGEN')
 FOLGT_NEBENSATZ = FUERWOERTER + '|' + _kette('FOLGT_NEBENSATZ_ZUSAETZLICH')
 
 
-NEBENSATZ_WOERTER = [tuple(e) for e in _REGELN['NEBENSATZ_WOERTER']]
+NEBENSATZ_WOERTER = [tuple(e) for e in REGELN['NEBENSATZ_WOERTER']]
 
 
-KEIN_KOMMA_DAVOR = set(_REGELN['KEIN_KOMMA_DAVOR'])
+KEIN_KOMMA_DAVOR = set(REGELN['KEIN_KOMMA_DAVOR'])
 
 
-KEIN_HAUPTWORT = set(_REGELN['KEIN_HAUPTWORT'])
+KEIN_HAUPTWORT = set(REGELN['KEIN_HAUPTWORT'])
 
 
 ABKUERZUNG = re.compile(
@@ -170,7 +171,7 @@ KOMMA_REGELN = [
 ]
 
 
-ZEITWOERTER = _REGELN['ZEITWOERTER']
+ZEITWOERTER = REGELN['ZEITWOERTER']
 
 
 for _zeile in ZEITWOERTER:
@@ -248,7 +249,7 @@ def _tippfehler_berechnen(w, woerter):
 def _tippfehler_fund(text, m, gelernt, schalter, klang_an):
     wort = m.group(0)
     # Hat der Klang-Prüfer das Wort schon, bleibt es bei ihm.
-    if klang_an and _klang_fund_wort(text, m, gelernt, schalter):
+    if klang_an and klang_fund_wort(text, m, gelernt, schalter):
         return None
     # Was eine andere Regel schon anfasst, bleibt hier außen vor.
     if WOERTERBUCH.get(wort.lower()) or trenne_zusammen(wort):

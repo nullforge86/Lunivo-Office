@@ -1,7 +1,7 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QDoubleSpinBox, QLabel
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
 
 

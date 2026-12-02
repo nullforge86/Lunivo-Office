@@ -9,7 +9,7 @@ _KLANGTAFEL = None
 
 
 def _pruefung():
-    from core.korrektur import rechtschreibung
+    import core.korrektur.rechtschreibung as rechtschreibung
     return rechtschreibung
 
 

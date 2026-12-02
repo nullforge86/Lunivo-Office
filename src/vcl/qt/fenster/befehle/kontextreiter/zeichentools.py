@@ -79,7 +79,7 @@ class ZeichenToolsBefehle:
         from vcl.qt.rendering import formen as BL
         e, z = self._zeichen()
         if z is not None and z[0] == "frei":
-            BL.frei_aendern(e, z, dreh=0.0) if grad == 0 else BL.bildlayout_drehen(e, z, float(grad))
+            BL.frei_aendern(e, z, dreh=0.0) if grad == 0 else BL.objekt_drehen(e, z, float(grad))
 
     def zeichenEbene(self, k=None, wo="vor"):
         from vcl.qt.rendering import formen as BL

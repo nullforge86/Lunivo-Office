@@ -21,10 +21,10 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QFont, QPalette
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QStyledItemDelegate
 
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, HOEHE_KNOPF, HOEHE_LISTE_REITER, RAND_PANEL_KLEIN

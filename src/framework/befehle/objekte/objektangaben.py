@@ -12,14 +12,14 @@ def _sitzung(kennung: int):
     return _steuerung._sitzungen[kennung].sitzung
 
 
-def angabe(kennung: int, objekt_id: int) -> Mapping[str, Daten] | None:
+def objektangabe(kennung: int, objekt_id: int) -> Mapping[str, Daten] | None:
     """Die Angabe des frei positionierten Objekts (unveränderliche Kopie); ``None``, wenn es das Objekt nicht gibt."""
     from core.dokument import angabe_von
     o = _sitzung(kennung).dokument.objekte.get(objekt_id)
     return None if o is None else fest(angabe_von(o))
 
 
-def angabe_speichern(kennung: int, objekt_id: int, neue_angabe: Mapping[str, Daten], bilder: Mapping[str, bytes]) -> bool:
+def objektangabe_speichern(kennung: int, objekt_id: int, neue_angabe: Mapping[str, Daten], bilder: Mapping[str, bytes]) -> bool:
     """Schreibt die Angabe eines freien Objekts zurück, mit den dafür bereitgelegten Bildern (Name → Daten), in einem Schritt."""
     from core.bearbeitung import BearbeitungsFehler
     from core.dokument import felder_aus_angabe
@@ -89,7 +89,7 @@ def inline_an(kennung: int, absatz_id: int, stellen: tuple[int, ...]) -> tuple[i
     return tuple(aus)
 
 
-def textfelder(kennung: int) -> tuple[tuple[tuple[str, int], Mapping[str, Daten]], ...]:
+def freie_textfelder(kennung: int) -> tuple[tuple[tuple[str, int], Mapping[str, Daten]], ...]:
     """Alle freien Textfelder des Dokuments: (Schlüssel ``("o", Id)``, Angabe) in Dokumentreihenfolge — frisch aus dem Modell gelesen."""
     from core.objekte.formen import textfelder as kern_textfelder
     return tuple((schluessel, fest(angabe_)) for schluessel, angabe_ in kern_textfelder(_sitzung(kennung).dokument))

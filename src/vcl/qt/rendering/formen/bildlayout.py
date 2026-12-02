@@ -16,7 +16,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtGui import QImage
 
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
-from vcl.qt.rendering.formen import freie_bilder as FB
+import vcl.qt.rendering.formen.freie_bilder as FB
 from vcl.qt.widgets.bausteine.farben import Farbe
 
 # Vorgabewerte des Fensters „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) – hier, damit der Editor nichts aus der Oberfläche braucht
@@ -40,7 +40,7 @@ UMBRUCH_FENSTER = {v: k for k, v in UMBRUCH_MODELL.items()}
 
 
 # ---- Ziel: das markierte Bild ---------------------------------------------------------------------------------------------
-def ziel(ed):
+def bildlayout_ziel(ed):
     """(„frei“, Schlüssel, Angabe, Bild) oder („text“, Objekt) für das markierte Bild; sonst None."""
     return ed.objekt_ziel()
 
@@ -67,7 +67,7 @@ def verschieben_wahl(a: dict) -> str | None:
     return "mit_text" if a.get("mit_text") else "fest"
 
 
-def lesen(ed, z) -> dict:
+def bildlayout_lesen(ed, z) -> dict:
     import copy
     w = copy.deepcopy(STANDARD)
     if z[0] == "frei":
@@ -120,7 +120,7 @@ def _mass(w: dict, page, waagerecht: bool, alt: float) -> float:
 
 def anwenden(ed, z, werte: dict) -> None:
     """Schreibt die Wahl des Fensters (oder eines Teils davon: nur die genannten Schlüssel) auf das Bild."""
-    alt = lesen(ed, z)
+    alt = bildlayout_lesen(ed, z)
     w = dict(alt)
     for k, v in werte.items():
         w[k] = {**alt[k], **v} if isinstance(v, dict) and isinstance(alt.get(k), dict) else v
@@ -257,7 +257,7 @@ def ausrichten(ed, z, wie: str) -> bool:
     return frei_aendern(ed, z, **{achse: wert, bezug[0]: "seite", bezug[1]: 0.0})
 
 
-def drehen(ed, z, grad: float) -> bool:
+def objekt_drehen(ed, z, grad: float) -> bool:
     if z is None or z[0] != "frei":
         return False
     return frei_aendern(ed, z, dreh=(float(z[2].get("dreh", 0.0)) + grad) % 360.0)
@@ -312,8 +312,8 @@ def format_uebertragen(ed, z, merk: dict) -> bool:
 # ---- Bildtools für frei positionierte Bilder (Zuschneiden, Farbe, Originalgröße, Alternativtext, Entfernen) ----------------------------
 def _hoehe_je_breite(img: QImage, a: dict) -> float:
     """Höhe je Breite des sichtbaren Ausschnitts von ``img`` (mit Zuschnitt ``zu`` der Angabe)."""
-    from vcl.qt.rendering.formen import bildzuschnitt as BZ
-    l, o, r, u = BZ.lesen(a)
+    import vcl.qt.rendering.formen.bildzuschnitt as BZ
+    l, o, r, u = BZ.zuschnitt_lesen(a)
     return img.height() * (1 - o - u) / max(1.0, img.width() * (1 - l - r))
 
 
@@ -350,8 +350,8 @@ def frei_original_groesse(ed, z) -> bool:
     img = ed.bild_ressource(z[2].get("n", "")) if z is not None and z[0] == "frei" else None
     if img is None:
         return False
-    from vcl.qt.rendering.formen import bildzuschnitt as BZ
-    l, o, r, u = BZ.lesen(z[2])                                      # der sichtbare Ausschnitt in Bildpunkten
+    import vcl.qt.rendering.formen.bildzuschnitt as BZ
+    l, o, r, u = BZ.zuschnitt_lesen(z[2])                                      # der sichtbare Ausschnitt in Bildpunkten
     return frei_aendern(ed, z, b=float(img.width()) * (1 - l - r), h=float(img.height()) * (1 - o - u))
 
 

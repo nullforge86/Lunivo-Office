@@ -45,7 +45,7 @@ class TextToolsAbsatz:
         return r
 
     def _tt_listendialog(self, seite: str) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.dokument import ListenDialog
         d = ListenDialog(self.w, self._wa().get("liste") if isinstance(self._wa().get("liste"), dict) else None, seite=seite)
         if ausfuehren(d):

@@ -12,7 +12,7 @@ from vcl.qt.eingabe.ki import KIAnfragenMixin
 from vcl.qt.eingabe.ki import KIAktionenMixin
 from vcl.qt.eingabe.ki import KIDauerbetriebMixin
 from vcl.qt.eingabe.ki import KIChatMixin
-from vcl.qt.eingabe.ki import _Sig
+from vcl.qt.eingabe.ki import ArbeitsSignale
 
 
 
@@ -38,7 +38,7 @@ class KIDienst(KIAnfragenMixin, KIAktionenMixin, KIDauerbetriebMixin, KIChatMixi
         self.chat_modell = KD.chat_verlauf()
         self.ergebnisse: list[dict] = []          # „Alle Ergebnisse anzeigen“: die KI-Antworten dieser Sitzung (neueste zuletzt)
         self._pool = QThreadPool(self)
-        self._sig = _Sig()
+        self._sig = ArbeitsSignale()
         self._sig.fertig.connect(self._fertig)
         self._sig.teil.connect(self._chat_teil)
         self._chat_abbruch = threading.Event()       # beendet eine streamende Ollama-Verbindung sofort

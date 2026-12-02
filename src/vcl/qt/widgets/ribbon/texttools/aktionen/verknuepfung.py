@@ -61,14 +61,14 @@ class TextToolsVerknuepfung:
 
     def ttVerknuepfen(self, k=None, ziel=None):
         """Das markierte Textfeld mit ``ziel`` verknüpfen: was nicht mehr hineinpasst, läuft dort weiter."""
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         if self.tt_art() != "textfeld" or ziel is None or not FO.verknuepfen(self.ed, self.ed._frei_sel, ziel):
             self.w.lbl_msg.setText("Verknüpfen geht nur von einem markierten Textfeld zu einem freien Textfeld ohne Vorgänger.")
             return
         self.w._sync_format()
 
     def ttVerknuepfungLoesen(self, k=None):
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         if self.tt_art() != "textfeld" or not FO.loesen(self.ed, self.ed._frei_sel):
             self.w.lbl_msg.setText("Bitte zuerst ein verknüpftes Textfeld markieren.")
             return

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 
-from vcl.qt.rendering import formen as FO
+import vcl.qt.rendering.formen.freiobjekt as FO
 
 ART = "diagramm"
 
@@ -20,7 +20,7 @@ class DiagrammAnzeige:
         return FO.daten_lesen(self._editor, ART)
 
     def diagramm_aendern(self, aenderung: Mapping) -> bool:
-        if not FO.frei_objekt_aendern(self._editor, ART, **dict(aenderung)):
+        if not FO.aendern(self._editor, ART, **dict(aenderung)):
             return False
         self._nach_aenderung()
         return True

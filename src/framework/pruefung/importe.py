@@ -8,7 +8,8 @@ from __future__ import annotations
 
 import sys
 
-from framework.pruefung import architektur as regeln, uebergang
+import framework.pruefung.architektur as regeln
+import framework.pruefung.uebergang as uebergang
 
 _EIGENE = "framework.pruefung"
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import os
-from core.dokument import orte
+import core.dokument.orte as orte
 import re
 
 
@@ -17,7 +17,7 @@ LUECKE = re.compile("«[^«»]*»")
 LUECKE_FARBE = "#fff3bf"
 
 
-def muster() -> list[dict]:
+def vorlagen_muster() -> list[dict]:
     pfad = os.path.join(orte.ressourcen(), "vorlagenmuster.json")
     with open(pfad, encoding="utf-8") as fh:
         return json.load(fh)
@@ -83,7 +83,7 @@ def vorlagenordner(settings) -> str:
     return settings.get("vorlagen/ordner", "") or orte.vorlagen_dir()
 
 
-def rubriken(ordner: str) -> tuple[dict[str, list[str]], list[str]]:
+def vorlagen_rubriken(ordner: str) -> tuple[dict[str, list[str]], list[str]]:
     """Der Vorlagenordner nach Rubriken: jeder Unterordner ist eine Rubrik (Name → Dateien); lose Dateien liegen im Ordner selbst."""
     rub: dict[str, list[str]] = {}
     try:

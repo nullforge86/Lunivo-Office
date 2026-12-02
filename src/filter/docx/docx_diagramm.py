@@ -1,7 +1,7 @@
 """Native Word-Diagramme (``c:chart`` in ``word/charts/``) lesen und als Bild darstellen.
 
 Gelesen werden Säulen/Balken (gruppiert, gestapelt, 100 %), Linien, Flächen und Kreise mit Rubriken, Reihennamen, Werten und Reihenfarben sowie der Titel.
-Gezeichnet wird im Kern (``core/layout/drucklayout/ausgabe/diagramm/diagrammzeichner.py``), ohne Qt. Hier steht nur das Lesen der Daten.
+Gezeichnet wird im Kern (``core/layout/drucklayout/ausgabe/diagramm/zeichner/diagrammzeichner.py``), ohne Qt. Hier steht nur das Lesen der Daten.
 Alles Weitere (Achsentitel, Datenbeschriftungen, Sekundärachsen, Datenquelle) bleibt unbeachtet; unbekannte Diagrammarten liefern ``None``."""
 from __future__ import annotations
 

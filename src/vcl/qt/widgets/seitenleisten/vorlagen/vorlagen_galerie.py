@@ -20,7 +20,7 @@ import os
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QPainter, QPixmap
-from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
 from PySide6.QtWidgets import QFrame, QLabel, QLineEdit, QPushButton, QScrollArea, QToolButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster

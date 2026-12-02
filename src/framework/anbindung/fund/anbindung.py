@@ -117,19 +117,19 @@ def abstimmen(funde: Sequence[Fund], geprueft: Mapping | None = None, in_ruhe: M
 
 def uebernimm_schreibweise(original: str, verbesserung: str) -> str:
     """Die Verbesserung in der Schreibweise (groß/klein) des Originals."""
-    from core.korrektur.rechtschreibung import uebernimm_schreibweise as uebernimm
+    from core.korrektur.woerterbuecher import uebernimm_schreibweise as uebernimm
     return uebernimm(original, verbesserung)
 
 
 def wort_muster() -> str:
     """Das Muster (regulärer Ausdruck), nach dem die Prüfung Wörter im Text findet."""
-    from core.korrektur.rechtschreibung import WORT_MUSTER
+    from core.korrektur.woerterbuecher import WORT_MUSTER
     return WORT_MUSTER.pattern
 
 
 def wort_bekannt(wort: str) -> bool:
     """Steht das Wort (klein geschrieben) in der Wörterliste?"""
-    from core.korrektur.rechtschreibung import lade_woerter
+    from core.korrektur.woerterbuecher import lade_woerter
     return wort in lade_woerter()
 
 

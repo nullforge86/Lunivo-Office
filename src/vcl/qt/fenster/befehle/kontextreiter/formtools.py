@@ -1,20 +1,21 @@
 """Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-Palette, Anpassungsgriff, Form tauschen, Punkte bearbeiten.
 
-Wirken auf die gewählte freie Form (``vcl/qt/rendering/formen/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
+Wirken auf die gewählte freie Form (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF
 
-from vcl.qt.fenster.befehle.hilfen import _farbfeld
+from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine import FarbPalette, weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from writer.anbindung import formen_daten as _formen_daten
 
 
 class FormToolsBefehle:
     def _form(self) -> dict | None:
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_lesen(self.ed, "form") if self.ed else None
 
     def _form_hinweis(self) -> bool:
@@ -30,11 +31,11 @@ class FormToolsBefehle:
     def formStilRaster(self, k=None, zeile=0, spalte=0):
         """Stil (Zeile, Spalte) des Rasters auf die gewählte Form: Füllung, Verlaufsart, Linie, Strichbreite und Effekt."""
         from vcl.qt.rendering import formen as S
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         if self._form() is None:
             return self._form_hinweis()
         w = S.formstil(int(zeile), int(spalte))
-        ok = FO.frei_objekt_aendern(self.ed, "form", form_fuell=w["fuell"], fuell_art=w["fuell_art"] or None, form_linie=w["linie"], form_strich=w["strich"],
+        ok = FO.aendern(self.ed, "form", form_fuell=w["fuell"], fuell_art=w["fuell_art"] or None, form_linie=w["linie"], form_strich=w["strich"],
                         form_effekt=w["effekt"])
         self.w.band.aktualisieren()
         return ok
@@ -100,7 +101,7 @@ class FormToolsBefehle:
 
     def _form_aendern(self, **kw):
         from vcl.qt.rendering import formen
-        if not (self.ed and formen.formen_aendern(self.ed, **kw)):
+        if not (self.ed and formen.form_aendern(self.ed, **kw)):
             self.w.lbl_msg.setText("Bitte zuerst eine Form auswählen (Schreibmarke vor der Form oder Form markieren).")
 
     def menue_formFuellung(self):
@@ -122,7 +123,7 @@ class FormToolsBefehle:
         from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for n, fu, li, _st in _formen_daten.vorlagen():
-            m.eintrag(n, lambda n=n: self._form_vorlage(n), symbol=_farbfeld(fu or Farbe.WEISS))
+            m.eintrag(n, lambda n=n: self._form_vorlage(n), symbol=farbfeld(fu or Farbe.WEISS))
         return m
 
     def _form_vorlage(self, name):

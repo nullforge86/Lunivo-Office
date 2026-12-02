@@ -9,7 +9,7 @@ from __future__ import annotations
 from writer.werkzeugleisten.reiter.baustein import alle, k as _k
 
 
-def bauen(register: dict) -> dict:
+def abschnitt_reiter_bauen(register: dict) -> dict:
     layout = alle(next(t for t in register["register"] if t["name"] == "Seitenlayout"))
     einfuegen = alle(next(t for t in register["register"] if t["name"] == "Einfügen"))
     umbrueche = layout["Umbrüche"]

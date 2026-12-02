@@ -20,7 +20,7 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
-        from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten
@@ -65,7 +65,7 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
-        from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten

@@ -3,8 +3,9 @@ import re
 from core.korrektur.sprache.phonetik import DE_ERSATZ as _DE_ERSATZ, de_schluessel as _de_schluessel
 from core.korrektur.woerterbuecher import HAEUFIG
 from core.korrektur.sprache.klang import klingt_wie
-from core.korrektur.grammatik import _ist_zusammensetzung, trenne_zusammen, verwechslungen
-from core.korrektur.rechtschreibung import GROSS_ANFANG, SCHALTER_STANDARD, WOERTERBUCH, WORT_MUSTER, ist_adresse, lade_woerter, mach_fund, uebergehen, uebernimm_schreibweise, wort_abstand
+from core.korrektur.grammatik import ist_zusammensetzung, trenne_zusammen, verwechslungen
+from core.korrektur.woerterbuecher import (GROSS_ANFANG, SCHALTER_STANDARD, WOERTERBUCH, WORT_MUSTER, ist_adresse, lade_woerter, mach_fund, uebergehen,
+    uebernimm_schreibweise, wort_abstand)
 
 
 # --------------------------------------------------------------------------
@@ -59,7 +60,7 @@ def _klang_bewertet(w):
         # Nur andere Selbstlaute („Lunivo“/„Lenovo“, Beugung) ist kein Hörfehler
         if _geruest(k) == _geruest(w):
             continue
-        if _ist_zusammensetzung(w):
+        if ist_zusammensetzung(w):
             return None
         d = wort_abstand(w, k)
         if d <= 3:
@@ -131,7 +132,7 @@ def _am_satzanfang(text, stelle):
     return j == 0 or (j < stelle and text[j - 1] in '.!?:')
 
 
-def _klang_fund_wort(text, m, gelernt, schalter):
+def klang_fund_wort(text, m, gelernt, schalter):
     """Die Verbesserung für das Wort, falls der Klang-Prüfer sicher genug ist, sonst None."""
     wort = m.group(0)
     if _klang_ausgeschlossen(text, m, gelernt, schalter):
@@ -156,7 +157,7 @@ def _klang_fund_wort(text, m, gelernt, schalter):
 
 def pruefe_klang(text, funde, gelernt=None, schalter=None):
     for m in WORT_MUSTER.finditer(text):
-        neu = _klang_fund_wort(text, m, gelernt, schalter)
+        neu = klang_fund_wort(text, m, gelernt, schalter)
         if not neu:
             continue
         wort = m.group(0)

@@ -19,11 +19,11 @@ from dataclasses import replace
 
 import writer.formatierungswerkzeuge.schrift as W
 from PySide6.QtGui import QBrush, QColor, QFont, QSyntaxHighlighter, QTextCharFormat
-from vcl.qt.widgets.bausteine import weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_SILBE, HOEHE_TEXT_NORMAL, RADIUS_FELD, RAND_KEIN, SCHRIFT_VORSCHAU
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_KURZ

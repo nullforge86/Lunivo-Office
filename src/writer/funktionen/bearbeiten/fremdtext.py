@@ -9,15 +9,15 @@ def fremdtext_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
     from framework.schnittstellen import Dateifehler as _Dateifehler
     from writer.werte import Dateifehler
     try:
-        return _befehle.fremdtext_datei_laden(pfad)
+        return _befehle.fremddatei_laden(pfad)
     except _Dateifehler as e:
         raise Dateifehler(str(e)) from e
 
 
 def fremdtext_verwerfen(nummer: int) -> None:
-    _befehle.fremdtext_datei_verwerfen(nummer)
+    _befehle.fremddatei_verwerfen(nummer)
 
 
 def fremdtext_einfuegen(kennung: int, nummer: int) -> bool:
     """Den Haupttext der geladenen Datei an der Schreibmarke einfügen; ``False``, wenn der Kern ablehnt."""
-    return _befehle.fremdtext_datei_einfuegen(kennung, nummer)
+    return _befehle.fremddatei_einfuegen(kennung, nummer)

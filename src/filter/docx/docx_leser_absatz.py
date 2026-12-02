@@ -3,7 +3,8 @@ Inhaltssteuerelemente im Text) und der Absatz selbst mit Format, Vorlage und Lis
 from __future__ import annotations
 
 from core.dokument import Absatz, Lauf, normalisiere
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 from filter.docx.docx_leser_hilfen import _R, _STIL_VORLAGE, _W, _Nicht, _bereinigt, _name, _val, _zahl
 
 

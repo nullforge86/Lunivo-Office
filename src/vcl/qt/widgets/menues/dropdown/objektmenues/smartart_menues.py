@@ -2,11 +2,11 @@
 
 Nur Aussehen: jede Wahl ruft einen Befehl des Bandes (``vcl/qt/fenster/befehle/kontextreiter/smartarttools.py``); gerechnet wird in ``core/objekte/smartart/``.
 
-``form_menue(b)``        Form einfügen unter / über / nach / vor, Assistent einfügen (grau, wenn das Layout keinen Assistenten kennt)
-``hierarchie_menue(b)``  Standard · Beide · Hängend links · Hängend rechts (grau bei anderen Layouts als Organigramm/Hierarchie)
-``level_menue(b)``       Level erhöhen / reduzieren, Vorwärts, Rückwärts (grau, wo es nicht geht)
+``smartart_form_menue(b)``        Form einfügen unter / über / nach / vor, Assistent einfügen (grau, wenn das Layout keinen Assistenten kennt)
+``smartart_hierarchie_menue(b)``  Standard · Beide · Hängend links · Hängend rechts (grau bei anderen Layouts als Organigramm/Hierarchie)
+``smartart_level_menue(b)``       Level erhöhen / reduzieren, Vorwärts, Rückwärts (grau, wo es nicht geht)
 ``stil_bild(nr)``        Kachel eines Formenstils (zwei Kästen übereinander), ``stile_galerie(b)`` die fünf Kacheln im Band, ``stile_menue(b)`` dasselbe als Popup
-``layout_menue(b)``      Layout ändern: die 15 Layouts des Katalogs mit Anzeigenamen
+``smartart_layout_menue(b)``      Layout ändern: die 15 Layouts des Katalogs mit Anzeigenamen
 ``miniatur(schluessel, grau)``  gezeichnete Miniatur eines Layouts (grau im Raster, blau in der Vorschau) für den Dialog
 ``KLAPPEN`` / ``GALERIEN``  melden die Bausteine dem Band (``bild_diagramm_menues.py`` fasst sie mit den übrigen zusammen)
 """
@@ -51,7 +51,7 @@ class _Auffrischend(MenueListe):
 
 
 # ---- Form einfügen, Level, Hierarchie ----------------------------------------------------------------------------------------------
-def form_menue(b) -> MenueListe:
+def smartart_form_menue(b) -> MenueListe:
     def bau(m: MenueListe) -> None:
         geht = bool(b.kann_smartartFormEinfuegen())
         hier = geht and bool(b._sa_kann("hierarchie"))
@@ -62,7 +62,7 @@ def form_menue(b) -> MenueListe:
     return _Auffrischend(bau)
 
 
-def level_menue(b) -> MenueListe:
+def smartart_level_menue(b) -> MenueListe:
     def bau(m: MenueListe) -> None:
         m.eintrag("Level erhöhen", lambda: b.smartartLevelErhoehen(), symbol=_sym("arrow-left"), aktiv=bool(b.kann_smartartLevelErhoehen()))
         m.eintrag("Level reduzieren", lambda: b.smartartLevelReduzieren(), symbol=_sym("arrow-right"), aktiv=bool(b.kann_smartartLevelReduzieren()))
@@ -71,7 +71,7 @@ def level_menue(b) -> MenueListe:
     return _Auffrischend(bau)
 
 
-def hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
+def smartart_hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
     """Die Layoutvarianten des Organigramms; ``mit_rechts_links``: oben noch „Layout von rechts nach links“ (Schnellleiste am Knoten)."""
     import writer.funktionen.objekte as SW
     sym = {"standard": "network", "beide": "workflow", "haengend_links": "list-tree", "haengend_rechts": "list-tree"}
@@ -87,7 +87,7 @@ def hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
     return _Auffrischend(bau)
 
 
-def layout_menue(b) -> MenueListe:
+def smartart_layout_menue(b) -> MenueListe:
     """„Layout ändern“: die 15 Layouts des Katalogs mit ihren Anzeigenamen; das gewählte trägt einen Haken."""
     import writer.funktionen.objekte as SW
 
@@ -435,6 +435,6 @@ def miniatur(schluessel: str, grau: bool = True, groesse: QSize = QSize(*GROESSE
 
 
 # ---- Dem Band melden ------------------------------------------------------------------------------------------------------------------
-KLAPPEN = {"smartartFormEinfuegen": form_menue, "smartartHierarchie": hierarchie_menue, "smartartLevel": level_menue,
-           "smartartStilKlappe": stile_menue, "smartartLayout": layout_menue}
+KLAPPEN = {"smartartFormEinfuegen": smartart_form_menue, "smartartHierarchie": smartart_hierarchie_menue, "smartartLevel": smartart_level_menue,
+           "smartartStilKlappe": stile_menue, "smartartLayout": smartart_layout_menue}
 GALERIEN = {"smartartStile": stile_galerie}

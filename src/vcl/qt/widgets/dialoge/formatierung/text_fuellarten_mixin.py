@@ -23,7 +23,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from vcl.qt.rendering import diagramme as DF
 import writer.funktionen.objekte as M
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.menues.dropdown.objektmenues import TEXTUREN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

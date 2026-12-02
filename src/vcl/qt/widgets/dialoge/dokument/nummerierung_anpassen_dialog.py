@@ -6,12 +6,12 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog, QLabel
 from writer.anbindung import listen as L
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_LISTENVORSCHAU, GROESSE_FENSTER_NUMMERIERUNG_ANPASSEN
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_LISTE_ZAHL_PX, STIFT_STARK
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe
 from vcl.qt.widgets.dialoge.dokument.liste_dialog_hilfen import _Zahlenformat
 from vcl.qt.widgets.dialoge.dokument.positionen import _Positionen

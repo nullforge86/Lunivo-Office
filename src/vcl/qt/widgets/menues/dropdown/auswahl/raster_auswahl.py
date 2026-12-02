@@ -19,7 +19,7 @@ from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_GRUPPENTITEL_PX, ABSTAND_
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 
 
-def _symbol(bild, groesse: QSize, blass: bool = False) -> QIcon:
+def raster_symbol(bild, groesse: QSize, blass: bool = False) -> QIcon:
     """Aus QIcon, QPixmap oder einer Zeichenfunktion ``f(QPainter, QRectF)`` ein Symbol machen; ``blass``: für Graues (nicht möglich)."""
     if bild is None:
         return QIcon()
@@ -104,7 +104,7 @@ class RasterAuswahl(MenueListe):
     def kachel(self, schluessel: str, beschriftung: str = "", bild=None, *, aktuell: bool = False, aktiv: bool = True) -> QToolButton:
         """``aktiv=False``: die Kachel bleibt sichtbar, aber grau (blass gezeichnet) und nicht wählbar."""
         b = werkzeugknopf("standard", flach=False)
-        b.setIcon(_symbol(bild, self._groesse, blass=not aktiv)); b.setIconSize(self._groesse); b.setEnabled(aktiv)
+        b.setIcon(raster_symbol(bild, self._groesse, blass=not aktiv)); b.setIconSize(self._groesse); b.setEnabled(aktiv)
         b.setToolTip(beschriftung or schluessel); b.setAccessibleName(beschriftung or schluessel); b.setCheckable(True); b.setChecked(aktuell)
         b.setFixedSize(self._groesse + QSize(*GROESSE_RASTERKACHEL_RAND))
         if self._beschriftet:
@@ -120,7 +120,7 @@ class RasterAuswahl(MenueListe):
     def bild_setzen(self, schluessel: str, bild, beschriftung: str = "") -> None:
         """Bild und Tipp einer vorhandenen Kachel wechseln (z. B. „zuletzt verwendet“ vor dem Aufklappen)."""
         b = self.knoepfe[schluessel]
-        b.setIcon(_symbol(bild, self._groesse)); b.setToolTip(beschriftung or schluessel); b.setAccessibleName(beschriftung or schluessel)
+        b.setIcon(raster_symbol(bild, self._groesse)); b.setToolTip(beschriftung or schluessel); b.setAccessibleName(beschriftung or schluessel)
 
     def abschnitt(self, titel: str) -> None:
         """Neuer Abschnitt mit eigener Überschrift und eigenem Raster darunter (z. B. „Benutzerdefinierte Symbole:“)."""

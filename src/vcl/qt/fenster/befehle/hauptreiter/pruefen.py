@@ -250,7 +250,7 @@ class PruefenBefehle:
         d = FormFeldDialog(self.w, art)
         if d.exec():
             m = d.meta()
-            FO.formular_einfuegen(self.ed, m)
+            FO.formularfeld_einfuegen(self.ed, m)
             if art == "kasten" and m.beschriftung:
                 self.ed.text_einfuegen(" " + m.beschriftung)
 

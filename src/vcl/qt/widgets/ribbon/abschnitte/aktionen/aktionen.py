@@ -32,7 +32,7 @@ class AbschnitteAktionen:
         t = self.w.current_tab()
         if not t:
             return
-        from vcl.qt.widgets.dialoge import PageSetupDialog
+        from vcl.qt.widgets.dialoge.seite import PageSetupDialog
         from vcl.qt.widgets.dialoge.dokument import EingabeFenster
         TYPEN = {"naechste": "Nächste Seite", "fortlaufend": "Fortlaufend", "gerade": "Gerade Seite", "ungerade": "Ungerade Seite"}
         e = t.editor

@@ -32,10 +32,10 @@ def form_bearbeiten_menue(b) -> MenueListe:
 
 def formstile_galerie(b) -> dict:
     from vcl.qt.widgets.menues.dropdown.objektmenues.objekt_menues import formstil_zeichner
-    from vcl.qt.widgets.menues.dropdown.auswahl import _symbol
+    from vcl.qt.widgets.menues.dropdown.auswahl import raster_symbol
     kacheln = []
     for z, s in BAND_STILE:
-        pm = _symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
+        pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
         kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda z=z, s=s: b.formStilRaster(None, z, s)))
     from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
     return {"kacheln": kacheln, "menue": F.frei_formstile_menue(None, None, lambda: b.ed), "name": "Formstile"}
@@ -48,15 +48,15 @@ def linien_galerie(b) -> dict:
     from PySide6.QtGui import QPalette, QPen
     from PySide6.QtWidgets import QApplication
     from vcl.qt.rendering import formen as K
-    from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, _symbol
+    from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, raster_symbol
     namen = list(dict(K.KATEGORIEN)["Linie"])
 
     def zeichner(name):
         def zeichne(p, r):
             p.setPen(QPen(QApplication.palette().color(QPalette.WindowText), STIFT_AUSWAHL)); p.setBrush(Qt.NoBrush)
-            p.drawPath(K.formen_katalog_pfad(name, R(r).adjusted(DROPDOWN_INNEN_FORM, DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM)))
+            p.drawPath(K.form_pfad(name, R(r).adjusted(DROPDOWN_INNEN_FORM, DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM)))
         return zeichne
-    kacheln = [(n, _symbol(zeichner(n), QSize(*GROESSE_FORMLINIE_KACHEL)).pixmap(QSize(*GROESSE_FORMLINIE_KACHEL)), lambda n=n: b.formEinfuegen(None, n)) for n in namen]
+    kacheln = [(n, raster_symbol(zeichner(n), QSize(*GROESSE_FORMLINIE_KACHEL)).pixmap(QSize(*GROESSE_FORMLINIE_KACHEL)), lambda n=n: b.formEinfuegen(None, n)) for n in namen]
     menue = RasterAuswahl(getattr(b, "w", None), titel="Linien", spalten=5, groesse=QSize(*GROESSE_FORMLINIE_KACHEL))
     for n in namen:
         menue.kachel(n, n, zeichner(n)).setCheckable(False)

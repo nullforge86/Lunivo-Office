@@ -42,7 +42,7 @@ def _pruefen_menue(e: dict) -> dict:
     return e
 
 
-def bauen(register: dict) -> dict:
+def ki_reiter_bauen(register: dict) -> dict:
     sh = dict(next(t for t in register["register"] if t["name"] == "Schreibhilfe"))
     reg = {k["name"]: dict(k) for g in sh["gruppen"] for k in g["knoepfe"]}
     pfeile = {g["name"]: g.get("pfeil") for g in sh["gruppen"]}

@@ -8,10 +8,10 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
 import writer.funktionen.objekte as M
 from vcl.qt.rendering import wordart as T
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
-from vcl.qt.widgets.bausteine.rahmen import Linie, LinienWahl
+from vcl.qt.widgets.bausteine.rahmen.linien import Linie, LinienWahl
 from vcl.qt.widgets.menues.dropdown.objektmenues import TEXTUREN
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt
@@ -20,7 +20,7 @@ from writer.anbindung.linie_daten import objekt_striche
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.dialoge.formatierung.objektformat_panel_hilfen import _DreiDUntereinander, _Felder, _TextPanel
+from vcl.qt.widgets.dialoge.formatierung.objektformat_panel_hilfen import _DreiDUntereinander, _Felder, TextPanel
 
 
 STRICHE = [k for k, _name in objekt_striche()]                                    # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
@@ -31,7 +31,7 @@ WEICH_STUFEN = (1, 2.5, 5, 10, 25, 50)
 
 class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
     MIT_ABSCHLUSS = True
-    TEXT_KLASSE = _TextPanel                      # die Textoptionen; ein Panel mit mehr Feldern (Diagramm) setzt eine eigene Klasse
+    TEXT_KLASSE = TextPanel                      # die Textoptionen; ein Panel mit mehr Feldern (Diagramm) setzt eine eigene Klasse
     TITEL = ("Füllung und Linie", "Effekte")
     bild_gewuenscht = Signal()                    # „Bild …“ als Füllung: der Aufrufer fragt nach der Datei
     text_geaendert = Signal(dict)                 # Änderung in den Textoptionen (Format von ``vcl/qt/rendering/wordart/texteffekt.py``)

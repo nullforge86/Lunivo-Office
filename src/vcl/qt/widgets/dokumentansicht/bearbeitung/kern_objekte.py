@@ -258,7 +258,7 @@ class KernObjekte:
 
         def nachfuehren(*_):
             if getattr(self, "_frei_edit", None) is not None:
-                from vcl.qt.widgets.dokumentansicht.bearbeitung import objekt_texteingabe as TE
+                import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
                 TE.edit_platzieren(self)
         a.zoomChanged.connect(nachfuehren)
         a.geaendert.connect(nachfuehren)
@@ -288,15 +288,15 @@ class KernObjekte:
 
     def freiform_ereignis(self, art: str, ev) -> bool:
         """Maus im Punktebearbeitungsmodus der Freiform (Zeichentools ▸ Form bearbeiten); ``True``, wenn das Ereignis dazu gehört."""
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import freiform_bedienung as FB
+        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         return FB.aktiv(self) and FB.maus(self, ev, art)
 
     def freiform_taste(self, ev) -> bool:
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import freiform_bedienung as FB
+        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         return FB.taste(self, ev)
 
     def freiform_zeichnen(self, p) -> None:
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import freiform_bedienung as FB
+        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         if FB.aktiv(self):
             t = FB._eintrag(self)
             if t is not None:
@@ -327,7 +327,7 @@ class KernObjekte:
                 self.bild_layout_dialog()
             return
         if o.art in ("form", "textfeld", "wordart"):
-            from vcl.qt.widgets.dokumentansicht.bearbeitung import objekt_texteingabe as TE
+            import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
             TE.bearbeiten_starten(self)
         else:
             self.bild_layout_dialog()
@@ -336,11 +336,11 @@ class KernObjekte:
         """Der Zuschnitt (links, oben, rechts, unten) als Anteile des freien Objekts."""
         from vcl.qt.rendering import formen as BZ
         o = _bearbeiten.dok_objekt(self.kennung, objekt_id)
-        return BZ.bildzuschnitt_lesen(OW.objekt_angabe(self.kennung, objekt_id)) if o is not None else (0.0, 0.0, 0.0, 0.0)
+        return BZ.zuschnitt_lesen(OW.objekt_angabe(self.kennung, objekt_id)) if o is not None else (0.0, 0.0, 0.0, 0.0)
 
     def objekt_zuschneiden(self, objekt_id: int, seite: int, rect, zu: tuple) -> None:
         """Zuschneiden-Modus: die Kanten sind gezogen; das Objekt bekommt den neuen sichtbaren Ausschnitt und seine Lage (ein Schritt)."""
         from vcl.qt.rendering import formen as BZ
         with _bearbeiten.schritt(self.kennung, "Zuschneiden"):
             self.objekt_verschieben(objekt_id, seite, rect)
-            BZ.bildzuschnitt_setzen(self, self.objekt_ziel(), zu=tuple(zu), b=float(rect.width), h=float(rect.height))
+            BZ.zuschnitt_setzen(self, self.objekt_ziel(), zu=tuple(zu), b=float(rect.width), h=float(rect.height))

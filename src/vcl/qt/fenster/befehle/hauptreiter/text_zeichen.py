@@ -5,7 +5,9 @@ from PySide6.QtGui import QColor  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from writer.anbindung.formatwerte import schrift as schrift_von
 from vcl.qt.rendering.formen import Linie  # noqa: F401
-from vcl.qt.widgets.bausteine import FarbPalette, RahmenMenue, RasterAuswahl  # noqa: F401
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
 from writer.funktionen import bearbeiten as _bearbeiten
@@ -65,7 +67,7 @@ class TextZeichenBefehle:
         """Wie in der Vorlage: die Linienarten als Bild, „Mehr Unterstreichungen …“ (Fenster Schriftart) und „Unterstreichungsfarbe“ mit der
         gemeinsamen Farbpalette."""
         from vcl.qt.rendering.wordart import unter_zeichnen
-        from vcl.qt.widgets.bausteine.rahmen import linien_menue_zeile
+        from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile
         from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for art in self.UNTER_MENUE:
@@ -138,7 +140,7 @@ class TextZeichenBefehle:
         """„Formatvorlagen und Formatierung“: die Liste aller Formatvorlagen in der rechten Seitenleiste (wie der Bereich der Vorlage)."""
         if not self.ed:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlagenBereich
         ausfuehren(FormatvorlagenBereich(self.w, self.w.current_editor, self.w.stil_anwenden, self.neueFormatvorlage))
 
@@ -297,7 +299,7 @@ class TextZeichenBefehle:
         """Das Fenster „Groß-/Kleinschreibung“ (Zusatzfenster in der Seitenleiste)."""
         if not self.ed:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.formatierung import SchreibweiseDialog
         d = SchreibweiseDialog(self.w, getattr(self, "_schreibweise", "satz"))
         if ausfuehren(d):
@@ -320,7 +322,7 @@ class TextZeichenBefehle:
         if not self.ed:
             return
         from writer.anbindung import zeichenzusatz as Z
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.formatierung import UmschlosseneZeichenDialog
         d = UmschlosseneZeichenDialog(self.w, self.ed.auswahl_text().replace("\u2029", " "))
         if not ausfuehren(d):
@@ -336,7 +338,7 @@ class TextZeichenBefehle:
         if not self.ed:
             return
         from writer.anbindung import zeichenzusatz as Z
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.formatierung import RubyDialog
         text = self.ed.auswahl_text().replace("\u2029", " ")
         if not text:
@@ -390,7 +392,7 @@ class TextZeichenBefehle:
         from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog, aus_zeichen, zu_zeichen
         w = aus_zeichen(self._zeichen_dict(), *self.ed.standardschrift())
         w["versteckt"] = self.ed.ist_versteckt()
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = SchriftartDialog(self.w, w)
         if ausfuehren(d):
             neu = d.werte()

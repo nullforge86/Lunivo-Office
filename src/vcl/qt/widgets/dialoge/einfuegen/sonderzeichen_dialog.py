@@ -8,11 +8,11 @@ from typing import Callable
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QFont, QFontMetrics, QKeySequence
 from PySide6.QtWidgets import QAbstractItemView, QApplication, QDialog, QHeaderView, QLabel, QScrollArea, QSizePolicy, QTreeWidget, QTreeWidgetItem, QWidget
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_SONDERZEICHEN_PX, SONDERZEICHEN_KOPF_ZEILEN, SONDERZEICHEN_SONDER_ZEILEN, SONDERZEICHEN_ZELLEN_REIHEN
 from vcl.qt.widgets.bausteine.abstaende import BREITE_FELD_ZEICHENCODE, BREITE_ZEILENHINWEIS, GROESSE_FENSTER_SONDERZEICHEN, HOEHE_ZEILE_SONDER, ZUGABE_LISTE_KOPF, ZUGABE_LISTE_SONDER, ZUGABE_RAHMEN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -56,7 +56,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self.bei_benutzer = knopf("standard", "Einfügen bei benutzerdefinierten Symbolen")
         self.bei_benutzer.clicked.connect(self._zu_benutzer)
         self.ok = fussleiste(self, v, self.bei_benutzer, bei_ok=self._einfuegen, ok_text="Einfügen", abbrechen_text="Abbrechen")
-        from vcl.qt.widgets.bausteine.rahmen import Knopfzeile
+        from vcl.qt.widgets.bausteine.rahmen.dialog import Knopfzeile
         self.abbrechen = self.findChild(Knopfzeile).abbrechen
         self.reiter.currentChanged.connect(self._reiter)
         self._schrift_neu()

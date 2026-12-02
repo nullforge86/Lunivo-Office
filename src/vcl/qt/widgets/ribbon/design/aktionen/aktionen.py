@@ -16,7 +16,7 @@ class DesignAktionen:
             self.ed.design_anwenden(None, None, D.ueberschrift_farbe(name))
 
     def _farbe_eigen(self):
-        from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
+        from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
         if self.ed and (c := weitere_farben(self.w, titel="Farbe der Überschriften")) is not None:
             self.ed.design_anwenden(None, None, c.name())
 

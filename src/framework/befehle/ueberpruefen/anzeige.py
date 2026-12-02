@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from core.aenderungsverfolgung import vergleich as fassungen
-from framework.befehle import lesen
+from framework.befehle.aenderung import lesen
 from framework.schnittstellen import VorschauPort
 from framework.sitzungen import sitzung as _steuerung
 

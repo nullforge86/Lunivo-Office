@@ -5,7 +5,7 @@ from collections.abc import Mapping, Sequence
 from functools import cache
 
 import core.korrektur.woerterbuecher as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

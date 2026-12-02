@@ -76,7 +76,7 @@ class BlasenBedienung:
         for bl, r, y_text, x_text in self.blasen_layout():
             if self.blasen_konfig.linien:
                 SB.verbindung(p, bl, x_text, y_text, r, rechts)                        # vom Ende der kommentierten Stelle quer über den Rand zur Blase
-            SB.sprechblasen_zeichnen(p, bl, r, font)
+            SB.sprechblase_zeichnen(p, bl, r, font)
             self._blasen_treffer.append((r, bl))
 
     def _blatt_kante(self, r: QRectF, rechts: bool) -> float:

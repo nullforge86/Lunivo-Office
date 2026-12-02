@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-from system.plattform import prozess
+import system.plattform.prozess as prozess
 
 LINUX = sys.platform.startswith("linux")
 

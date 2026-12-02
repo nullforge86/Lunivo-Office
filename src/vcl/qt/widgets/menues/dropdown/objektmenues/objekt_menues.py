@@ -17,8 +17,8 @@ from vcl.qt.rendering import formen as M
 import writer.funktionen.objekte as MW
 from writer.anbindung.linie_daten import linienbreiten
 from vcl.qt.rendering.formen import Linie
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
-from vcl.qt.widgets.bausteine.rahmen import linien_menue_zeile, linien_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile, linien_symbol
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
@@ -33,7 +33,7 @@ def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRI
     return linien_symbol(art, groesse, Farbe.TINTE, breite)                # der vorhandene Baustein
 
 
-from vcl.qt.rendering.formen import textur_textur as _textur  # noqa: E402
+from vcl.qt.rendering.formen import textur_bild as _textur  # noqa: E402
 from writer.anbindung import formen_stile_daten as _formen_stile_daten
 
 

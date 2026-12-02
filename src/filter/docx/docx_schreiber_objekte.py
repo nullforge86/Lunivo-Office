@@ -6,7 +6,7 @@ import io
 
 from core.dokument import InlineObjekt
 from core.objekte.bilder.modell import format_erkennen
-from filter.docx import docx_formen as F
+import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _FORMEN, _OBJEKT_DATEN, _RASTER, _Nicht
 
 

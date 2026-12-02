@@ -13,7 +13,7 @@ from vcl.qt.rendering import diagramme as D
 from vcl.qt.widgets.bausteine.abstaende import BREITE_ELEMENT_SINNBILD, GROESSE_DIAGRAMMTYP_KACHEL, GROESSE_ELEMENT_ZEILE, ICON_ELEMENT_MENUE, SPALTEN_DIAGRAMMTYP
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
-from vcl.qt.widgets.menues.dropdown.objektmenues import diagramm_sinnbild_sinnbild as diagramm_sinnbild
+from vcl.qt.widgets.menues.dropdown.objektmenues import diagramm_strichbild as diagramm_sinnbild
 from writer.anbindung import diagrammtypen
 from writer.werkzeugleisten.diagramm.band import TYP_KNOEPFE
 

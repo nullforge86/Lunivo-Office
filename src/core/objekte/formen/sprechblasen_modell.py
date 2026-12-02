@@ -157,7 +157,7 @@ def stapeln(anker_y: list[float], hoehen: list[float], unten: float, abstand: fl
     return ys
 
 
-def _ortszeit(iso: str) -> str:
+def ortszeit(iso: str) -> str:
     """„2026-10-22 12:11“ in der Ortszeit (die Datei speichert UTC; die Karte links zeigt auch Ortszeit)."""
     import datetime
     try:

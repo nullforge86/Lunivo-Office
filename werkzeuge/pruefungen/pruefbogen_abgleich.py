@@ -18,8 +18,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 app = QApplication([])
-from writer.werkzeugleisten.plan import plan  # noqa: E402
-from vcl.qt.widgets.menues.befehlsliste import Befehle  # noqa: E402
+from writer.werkzeugleisten.reiterplan.plan import reiterplan  # noqa: E402
+from vcl.qt.widgets.menues.befehle.befehlsliste import Befehle  # noqa: E402
 
 B = Befehle(None)
 bogen = json.load(open(os.path.join(WURZEL, "dokumentation/pruefbogen/pruefbogen.json"), encoding="utf-8"))
@@ -50,7 +50,7 @@ def namen(e):
 
 # Name im Band → fertig?
 band = {}
-alle = plan(reg)
+alle = reiterplan(reg)
 for t in alle:
     for g in t["gruppen"]:
         for e in g.get("knoepfe", []):

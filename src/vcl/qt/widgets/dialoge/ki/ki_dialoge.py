@@ -12,12 +12,12 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QSizePolicy, QDialog, QLabel, QPushButton, QWidget
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 
-from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_KI, RAND_OBEN_SEITE
 from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge_hilfen import AnbieterDialog, _Antwort
 from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge import KIKonfigurationDialog, ModellListeDialog

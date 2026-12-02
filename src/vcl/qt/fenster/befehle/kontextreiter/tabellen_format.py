@@ -7,7 +7,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.fenster.befehle.hilfen import _farbfeld
+from vcl.qt.fenster.befehle.hilfen import farbfeld
 
 
 class TabellenFormatBefehle:
@@ -26,7 +26,7 @@ class TabellenFormatBefehle:
         if not t:
             return
         from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = RahmenSchattierungDialog(self.w, rahmen=e.tabelle_rahmen_lesen(), fuell=e.zell_fuellung(), mit_seitenrand=False, innen_h=False, fuer=["Tabelle"])
         if ausfuehren(d):
             self._tabelle_rahmen_schattierung_anwenden(e, d.rahmen(), d.schattierung()[0])
@@ -72,7 +72,7 @@ class TabellenFormatBefehle:
         from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for n, (kopf, _s, streifen, _r) in TS.vorlagen().items():
-            m.eintrag(n, lambda n=n: self._tabelle_vorlage(n), symbol=_farbfeld(kopf or streifen or Farbe.WEISS))
+            m.eintrag(n, lambda n=n: self._tabelle_vorlage(n), symbol=farbfeld(kopf or streifen or Farbe.WEISS))
         return m
 
     def _tabelle_vorlage(self, name):

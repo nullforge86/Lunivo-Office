@@ -77,8 +77,8 @@ class _Zahlenformat(QWidget):
         self.zeichen = dict(zeichen or {})
 
     def _schriftart(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
-        from vcl.qt.widgets.dialoge.formatierung import schriftart_dialog_ZEICHEN as ZEICHEN, SchriftartDialog
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+        from vcl.qt.widgets.dialoge.formatierung import TEXTFORMAT_ZEICHEN as ZEICHEN, SchriftartDialog
         d = SchriftartDialog(self, {**ZEICHEN, **(self.zeichen or {})}, umfang="vorlage")
 
         def fertig() -> None:

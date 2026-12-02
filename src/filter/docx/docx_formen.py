@@ -1,7 +1,7 @@
 """DOCX: Formen, Textfelder, Seitenrahmen, Absatzrahmen und Wasserzeichen zwischen XML und Dokumentmodell (ohne Qt).
 
 Der native Leser und Schreiber (``docx_dokument_leser``, ``docx_modell_schreiber``) benutzen die Umwandlungen hier. Die Daten haben die Form, die der Renderer
-(``core/layout/drucklayout/ausgabe/objekte/objektrenderer.py``) schon liest:
+(``core/layout/drucklayout/ausgabe/objekte/renderer/objektrenderer.py``) schon liest:
 
 * Form und Textfeld: ``FreiesObjekt``/``InlineObjekt`` mit ``daten`` = Angabe wie bei frei positionierten Bildern (``dreh``, ``flipH``, ``fuell``, ``rand``, ``alt`` …) und
   darin ``daten["daten"]`` mit den Parametern der Form (``form``, ``fuell``, ``linie``, ``strich``, ``text``) bzw. des Textfelds (``text``, ``schrift``, ``pt``, ``farbe``, ``innen``).
@@ -33,12 +33,12 @@ _NACH_DOCX = {k: v[2] for k, v in STILE.items()}
 _RAHMEN_SEITEN = (("top", "t"), ("bottom", "b"), ("left", "l"), ("right", "r"))
 
 # Voreinstellung der Geometrie in DrawingML (``a:prstGeom``) ↔ Name der Form im Katalog des Programms (kleingeschrieben, wie der Renderer sie liest)
-_GEOMETRIE = {"rect": "rechteck", "roundRect": "abgerundet", "ellipse": "ellipse", "line": "linie", "straightConnector1": "linie",
+GEOMETRIE = {"rect": "rechteck", "roundRect": "abgerundet", "ellipse": "ellipse", "line": "linie", "straightConnector1": "linie",
               "triangle": "dreieck", "rtTriangle": "rechtwinkliges_dreieck", "diamond": "raute", "heptagon": "siebeneck", "plus": "kreuz", "cross": "kreuz",
               "homePlate": "pfeil_fuenfeck", "chevron": "chevron", "star4": "stern4", "star6": "stern6", "star8": "stern8", "can": "zylinder", "downArrow": "blockpfeil_unten",
               "upArrow": "blockpfeil_oben", "leftArrow": "blockpfeil_links", "rightArrow": "blockpfeil_rechts", "wedgeRectCallout": "rechteck", "hexagon": "sechseck", "pentagon": "fuenfeck", "octagon": "achteck", "star5": "stern", "heart": "herz",
               "parallelogram": "parallelogramm", "trapezoid": "trapez", "cloud": "wolke"}
-_GEOMETRIE_UMGEKEHRT = {v: k for k, v in _GEOMETRIE.items()}
+GEOMETRIE_UMGEKEHRT = {v: k for k, v in GEOMETRIE.items()}
 
 
 def _x(el, pfad: str):
@@ -458,7 +458,7 @@ def form_aus_zeichnung(drawing, huelle, thema: dict | None = None, bild_holen=No
                 pass
     else:
         art = "form"
-        innen = {"form": _GEOMETRIE.get(prst, "rechteck"), "fuell": fuell, "linie": linie or "", "strich": strich if linie else 0.0, "text": text}
+        innen = {"form": GEOMETRIE.get(prst, "rechteck"), "fuell": fuell, "linie": linie or "", "strich": strich if linie else 0.0, "text": text}
         if text:
             innen.update({"schrift": fmt.get("schrift", "Liberation Sans"), "pt": fmt.get("pt", 11), "farbe": fmt.get("farbe", "")})
             for k in ("fett", "kursiv"):
@@ -468,7 +468,7 @@ def form_aus_zeichnung(drawing, huelle, thema: dict | None = None, bild_holen=No
             innen["form"], innen["pfad_norm"] = "freiform", freiform["ops"]
             if freiform["offen"]:
                 innen["offen"] = True
-        elif prst not in _GEOMETRIE:
+        elif prst not in GEOMETRIE:
             innen["docx_geometrie"] = prst
         if pfeil:
             innen["pfeil"] = pfeil
@@ -586,7 +586,7 @@ def zeichnung_neu(art: str, breite: float, hoehe: float, daten: dict, nummer: in
     fuell_voll = daten.get("fuell") if isinstance(daten.get("fuell"), dict) and daten.get("fuell") else None
     fuell = (daten.get("fuell") or {}).get("farbe", "") if isinstance(daten.get("fuell"), dict) else ""
     if art == "form":
-        prst = innen.get("docx_geometrie") or _GEOMETRIE_UMGEKEHRT.get(str(innen.get("form", "rechteck")).casefold(), "rect")
+        prst = innen.get("docx_geometrie") or GEOMETRIE_UMGEKEHRT.get(str(innen.get("form", "rechteck")).casefold(), "rect")
         fuell = fuell or str(innen.get("fuell") or "")
         linie, strich = rand.get("farbe") or str(innen.get("linie") or ""), float(rand.get("b") or innen.get("strich") or 0)
         text = str(innen.get("text") or "")

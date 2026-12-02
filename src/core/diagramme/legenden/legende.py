@@ -1,23 +1,23 @@
-"""Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Rect
 from core.layout.drucklayout.ausgabe import Style
 from core.layout.drucklayout.ausgabe import diagramm as DF
 from core.layout.drucklayout.ausgabe.diagramm import ist_kreis
-from core.layout.drucklayout.ausgabe.diagramm import _Z, _reihenfarbe
+from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, reihenfarbe
 
 
 # ---- Legende ------------------------------------------------------------------------------------------------------------------
-def _eintraege(z: _Z) -> list:
+def _eintraege(z: Zeichenlauf) -> list:
     v = z.v
     if ist_kreis(v["art"]):
         return [(str(k), z.v["palette"][i % len(z.v["palette"])]) for i, k in enumerate(v["kat"])]
     if v["art"].startswith("kurs"):
         return []
-    return [(str(n), _reihenfarbe(v, i, v["nummern"][i] if i < len(v["nummern"]) else i)) for i, n in enumerate(v["reihen"])]
+    return [(str(n), reihenfarbe(v, i, v["nummern"][i] if i < len(v["nummern"]) else i)) for i, n in enumerate(v["reihen"])]
 
 
-def _legende(z: _Z, flaeche: Rect) -> Rect:
+def legende_zeichnen(z: Zeichenlauf, flaeche: Rect) -> Rect:
     v = z.v
     eintraege = _eintraege(z)
     if not v["legende"] or not eintraege:

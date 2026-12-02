@@ -1,4 +1,4 @@
-"""Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 import math
 
@@ -13,7 +13,7 @@ def _schritt(spanne: float) -> float:
     return 10 ** (exp + 1)
 
 
-def _skala(w: dict, werte: list, prozent: bool) -> tuple[float, float, float]:
+def achsenskala(w: dict, werte: list, prozent: bool) -> tuple[float, float, float]:
     """(Minimum, Maximum, Intervall) der Wertachse: Angaben der Datei, sonst wie Word."""
     if prozent:
         return 0.0, 1.0, w.get("intervall") or 0.1
@@ -27,14 +27,14 @@ def _skala(w: dict, werte: list, prozent: bool) -> tuple[float, float, float]:
     return lo, hi, schritt
 
 
-def _zahl(wert: float, stellen: int = 0) -> str:
+def zahl_text(wert: float, stellen: int = 0) -> str:
     if stellen:
         return f"{wert:.{stellen}f}".replace(".", ",")
     return str(int(round(wert))) if abs(wert - round(wert)) < 1e-9 else f"{wert:g}".replace(".", ",")
 
 
-def _printf(muster: str, wert: float) -> str:
+def printf_format(muster: str, wert: float) -> str:
     try:
         return (muster % wert).replace(".", ",")
     except (TypeError, ValueError):
-        return _zahl(wert)
+        return zahl_text(wert)

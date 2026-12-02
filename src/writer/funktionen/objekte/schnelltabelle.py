@@ -8,5 +8,5 @@ from writer.werte import unveraenderlich
 def schnelltabellen_namen() -> tuple[str, ...]:
     return unveraenderlich(befehle.SCHNELLTABELLEN)
 
-def einfuegen(kennung: int, name: str) -> bool:
+def schnelltabelle_einfuegen(kennung: int, name: str) -> bool:
     return befehle.einfuegen(kennung, name)

@@ -59,7 +59,7 @@ def nur_markierung(dokument, auswahl):
     Ressourcen bleiben; das Original bleibt unberührt). Der Ausschnitt kommt aus der zentralen Bearbeitung (``ausschnitt``)."""
     import copy
     from core.dokument import Absatz, Rahmen
-    from core.bearbeitung import Bearbeitungssitzung
+    from core.bearbeitung.sitzung import Bearbeitungssitzung
     kopie = copy.deepcopy(dokument)
     bloecke = Bearbeitungssitzung(kopie).ausschnitt(auswahl)
     if not bloecke:

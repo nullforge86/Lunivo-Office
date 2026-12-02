@@ -30,7 +30,7 @@ def meta(art: str, name: str = "", platzhalter: str = "", beschriftung: str = ""
     return befehle.meta(art, name, platzhalter, beschriftung, optionen, aufschrift, aktion)
 
 
-def einfuegen(kennung: int, m: Feldbeschreibung, wert: str | None = None) -> bool:
+def formularfeld_einfuegen(kennung: int, m: Feldbeschreibung, wert: str | None = None) -> bool:
     return befehle.einfuegen(kennung, m, wert)
 
 

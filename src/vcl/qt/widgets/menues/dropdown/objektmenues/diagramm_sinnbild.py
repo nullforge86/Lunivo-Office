@@ -115,7 +115,7 @@ def _trendlinie(p, fl, art: str, saeulen: list[QRectF], dunkel) -> None:
     p.drawPolyline(QPolygonF(zug))
 
 
-def sinnbild(angaben: dict, groesse: QSize = QSize(*GROESSE_SCHNELLLAYOUT_BILD)) -> QPixmap:
+def diagramm_strichbild(angaben: dict, groesse: QSize = QSize(*GROESSE_SCHNELLLAYOUT_BILD)) -> QPixmap:
     """Strichbild des Diagramms mit den Angaben ``angaben`` in der Größe ``groesse``: Titelbalken, Legende (Lage), Datenbeschriftungen,
     Achsen, Achsentitel, Gitternetz, Datentabelle, Fehlerindikatoren, Trendlinie."""
     voll = QSize(*GROESSE_SCHNELLLAYOUT_BILD)

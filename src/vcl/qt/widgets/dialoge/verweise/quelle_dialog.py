@@ -4,11 +4,11 @@ from __future__ import annotations
 from PySide6.QtWidgets import QDialog
 
 from writer.anbindung.verweise_konstanten import quellentypen
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 
 class QuelleDialog(PanelFaehig, QDialog):

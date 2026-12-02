@@ -100,7 +100,8 @@ def _vektor(daten: bytes, ziel_breite: float | None):
     """EMF, WMF und SVG (auch gepackt) über die Interpreter des Kerns, gerastert; ``None``, wenn es kein solches Bild ist."""
     if daten[:2] == b"\x1f\x8b":
         daten = _entpackt(daten) or b""
-    from core.layout.drucklayout.ausgabe.bild import metafile, svg
+    import core.layout.drucklayout.ausgabe.bild.metafile as metafile
+    import core.layout.drucklayout.ausgabe.bild.svg as svg
     if metafile.ist_emf(daten) or metafile.ist_wmf(daten):
         return metafile.metafile_rgba(daten)
     if svg.ist_svg(daten):

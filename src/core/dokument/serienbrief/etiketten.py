@@ -1,8 +1,8 @@
 """Etiketten: ein Bogen als Tabelle ohne Rahmen, je Etikett eine Zelle."""
 from __future__ import annotations
 
-from core.bearbeitung import Bearbeitungssitzung
-from core.dokument import Dokument, neues_dokument
+from core.bearbeitung.sitzung import Bearbeitungssitzung
+from core.dokument.dokument import Dokument, neues_dokument
 from core.dokument.abschnitte import PageSettings
 from core.geometrie import mm_to_px
 

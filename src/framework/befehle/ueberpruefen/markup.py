@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from core.aenderungsverfolgung import vergleich as fassungen
 from core.aenderungsverfolgung.vergleich import ist_gefiltert, ist_sichtbar
-from framework.befehle import im_kontext_lesen, lesen
-from framework.befehle.ueberpruefen import einstellungen as ueberpruefen_einstellungen
+from framework.befehle.aenderung import im_kontext_lesen, lesen
+import framework.befehle.ueberpruefen.einstellungen as ueberpruefen_einstellungen
 from framework.befehle.ueberpruefen.aenderungen import AenderungenBefehle
 from framework.befehle.ueberpruefen.schutz import SCHUTZ_HINWEIS, ist_geschuetzt
 from framework.befehle.ueberpruefen.typen import EntscheidenZustand, MarkupFilter

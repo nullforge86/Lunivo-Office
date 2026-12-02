@@ -23,7 +23,7 @@ def wasserzeichen_horizontal() -> tuple[tuple[str, str], ...]:
 
 
 def wasserzeichen_vertikal() -> tuple[tuple[str, str], ...]:
-    return unveraenderlich(befehle.wasserzeichen_VERTIKAL)
+    return unveraenderlich(befehle.WASSERZEICHEN_VERTIKAL)
 
 
 def wasserzeichen_formate() -> tuple[tuple[int, str], ...]:

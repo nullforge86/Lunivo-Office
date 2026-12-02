@@ -6,7 +6,7 @@ from vcl.qt.widgets.bausteine.farben import eigenschaft
 from PySide6.QtCore import QEvent, QObject, QSize
 from PySide6.QtWidgets import QToolButton
 
-from vcl.qt.widgets.bausteine.symbole.bauteile import symbole
+import vcl.qt.widgets.bausteine.symbole.bauteile.symbole as symbole
 
 
 from vcl.qt.widgets.bausteine.farben import Farbe

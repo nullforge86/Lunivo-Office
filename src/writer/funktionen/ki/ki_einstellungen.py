@@ -5,63 +5,64 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 from framework.ki import anbieter as _anbieter, dienst as _dienst, suche as _suche
+import framework.ki.konfiguration as konfiguration
 from framework.schnittstellen.datentypen import Sprachpakete, Sprachrichtung, WebsucheOptionen, Webtreffer
 from writer.werte import unveraenderlich
 
 
 def argos_marke() -> str:
     """Vorsilbe der Übersetzung mit Argos (offline)."""
-    return str(_dienst.ARGOS_MARKE)
+    return str(konfiguration.ARGOS_MARKE)
 
 
 def aufgaben() -> tuple[tuple[str, str], ...]:
     """(Schlüssel, Name) der KI-Aufgaben."""
-    return unveraenderlich(_dienst.AUFGABEN)
+    return unveraenderlich(konfiguration.AUFGABEN)
 
 
 def modelle_fest() -> tuple[tuple[str, str], ...]:
     """(Modell, Beschreibung) der festen Claude-Modelle."""
-    return unveraenderlich(_dienst.MODELLE_FEST)
+    return unveraenderlich(konfiguration.MODELLE_FEST)
 
 
 def anbieter_tags() -> tuple[tuple[str, str], ...]:
     """(Schlüssel, Name) der Fähigkeiten eines Anbieters."""
-    return unveraenderlich(_dienst.ANBIETER_TAGS)
+    return unveraenderlich(konfiguration.ANBIETER_TAGS)
 
 
 def anbieter_vorlagen() -> tuple[tuple[str, str, str], ...]:
     """(Schlüssel, Name, Adresse) bekannter Anbieter."""
-    return unveraenderlich(_dienst.ANBIETER_VORLAGEN)
+    return unveraenderlich(konfiguration.ANBIETER_VORLAGEN)
 
 
 def sprachen() -> tuple[str, ...]:
     """Zielsprachen der Übersetzung."""
-    return unveraenderlich(_dienst.SPRACHEN)
+    return unveraenderlich(konfiguration.SPRACHEN)
 
 
 def umfaenge() -> Mapping[str, str]:
     """Was an einen Anbieter gehen darf (Schlüssel → Beschreibung)."""
-    return unveraenderlich(_dienst.UMFAENGE)
+    return unveraenderlich(konfiguration.UMFAENGE)
 
 
 def assistent_ausloeser() -> tuple:
     """Auslöser fortlaufender Assistenten."""
-    return unveraenderlich(_dienst.ASSISTENT_AUSLOESER)
+    return unveraenderlich(konfiguration.ASSISTENT_AUSLOESER)
 
 
 def assistent_umfaenge() -> tuple:
     """Umfänge fortlaufender Assistenten."""
-    return unveraenderlich(_dienst.ASSISTENT_UMFAENGE)
+    return unveraenderlich(konfiguration.ASSISTENT_UMFAENGE)
 
 
 def fortlaufend_modi() -> tuple:
     """Wirkungen fortlaufender Assistenten."""
-    return unveraenderlich(_dienst.FORTLAUFEND_MODI)
+    return unveraenderlich(konfiguration.FORTLAUFEND_MODI)
 
 
 def vorlagen_assistent() -> tuple:
     """Vorlagen eigener Assistenten (Name, Anweisung, Wirkung, Erklärung)."""
-    return unveraenderlich(_dienst.VORLAGEN_ASSISTENT)
+    return unveraenderlich(konfiguration.VORLAGEN_ASSISTENT)
 
 
 def verzoegerung_min() -> float:
@@ -95,7 +96,7 @@ def websuche_anbieter() -> tuple[tuple[str, str], ...]:
 
 
 def ist_lokale_url(url: str) -> bool:
-    return _dienst.ist_lokale_url(url)
+    return konfiguration.ist_lokale_url(url)
 
 
 def anbieter_modelle(url: str, schluessel: str = "") -> tuple[str, ...]:

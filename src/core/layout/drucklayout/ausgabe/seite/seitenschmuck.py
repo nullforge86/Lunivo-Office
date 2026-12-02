@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 from core.geometrie import Rect
-from core.layout.drucklayout.ausgabe.seite import seitenrahmen as SR, wasserzeichen as WZ
+import core.layout.drucklayout.ausgabe.seite.seitenrahmen as SR
+import core.layout.drucklayout.ausgabe.seite.wasserzeichen as WZ
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
 from core.textsatz import TextLayoutEngine
 

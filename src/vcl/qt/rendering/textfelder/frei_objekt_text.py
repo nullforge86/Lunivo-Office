@@ -99,7 +99,7 @@ class _Satz:
         seite_malen(p, breite, hoehe, lambda faktor: ZW.textfeld_bild(self._nummer, faktor))
 
 
-def _text_passt(d: dict, laeufe: list[dict], b: float, h: float) -> int:
+def text_passt(d: dict, laeufe: list[dict], b: float, h: float) -> int:
     """Wie viele Zeichen der Läufe im Feld ``b`` x ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder."""
     return ZW.textfeld_passt(d, laeufe, b, h, Farbe.TEXT_STANDARD)
 

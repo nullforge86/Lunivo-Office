@@ -7,8 +7,8 @@ import os
 import time
 import urllib.error
 
-from framework.ki.anbieter import ki_transport as T
-from framework.ki.dienst import CHAT_VORGABE
+import framework.ki.transport as T
+from framework.ki.konfiguration import CHAT_VORGABE
 from framework.schnittstellen.datentypen import AnbieterAntwort, ChatOptionen, JsonObjekt, KiOptionen
 
 # ---- Tempo: Modell im Speicher halten, Kontext und Antwortlänge dem Auftrag anpassen
@@ -130,7 +130,7 @@ def _senden(url: str, bitte: JsonObjekt, strom, abbruch, modell: str) -> Anbiete
     return _leer()
 
 
-def anfrage(url: str, einst: ChatOptionen, anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+def ollama_anfrage(url: str, einst: ChatOptionen, anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> AnbieterAntwort:
     """``einst``: Chat-Einstellungen (keepAlive/numCtx/numThread/streaming gelten für alle Ollama-Aufgaben)."""
     if not modell:
         return AnbieterAntwort(fehler="Es ist noch kein Modell gewählt. In den Optionen nachholen.")

@@ -43,7 +43,7 @@ class BackstageObjektformatBaustein:
 
     def formatierung_seitenleiste(self, reiter: int = 0) -> None:
         """Zahnrad am Diagramm und „Formatieren“ im Rechtsklick-Menü: die Seitenleiste „Formatierung“ passend zum gewählten Objekt."""
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         art = FO.art_gewaehlt(self.current_editor()) if self.current_editor() is not None else None
         if art == "diagramm":
             self.diagrammformat_seitenleiste()
@@ -93,14 +93,14 @@ class BackstageObjektformatBaustein:
         """Die Werte für die Seitenleiste „Formatierung“ des gewählten Diagrammteils (None ohne markiertes Diagramm)."""
         import vcl.qt.rendering.diagramme as D
         from vcl.qt.rendering import diagramme as T
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         from writer.werte import px_zu_mm as px_to_mm
-        z = FO.frei_objekt_ziel(e) if e is not None else None
+        z = FO.ziel(e) if e is not None else None
         d = FO.daten_lesen(e, "diagramm") if e is not None else None
         if d is None or z is None:
             return None
         teil = T.teil_gewaehlt(e) or "diagrammbereich"
-        art = D._art(d)
+        art = D.diagramm_art(d)
         reihe = teil.startswith("reihe_")
         return {"teil": teil, "teile": self.befehle.diagrammTeile(), "name": T.teil_name(e) or "Diagrammbereich", "format": T.diagramm_teil_format_lesen(e, teil),
                 "linienreihe": reihe and D.hat_linien(art), "saeulen": reihe and art.startswith(("saeule", "balken")),
@@ -125,7 +125,7 @@ class BackstageObjektformatBaustein:
 
         def anwenden(angaben: dict):
             from vcl.qt.rendering import formen as BL
-            from vcl.qt.rendering import formen as FO
+            import vcl.qt.rendering.formen.freiobjekt as FO
             from writer.werte import mm_zu_px as mm_to_px
             angaben = dict(angaben)
             ed = self.current_editor()
@@ -133,7 +133,7 @@ class BackstageObjektformatBaustein:
             if ed is not None and obj:
                 self.befehle._dg_set(**obj)
             if ed is not None and gr:
-                FO.frei_objekt_aendern(ed, "diagramm", breite=mm_to_px(gr["breite_mm"]), hoehe=mm_to_px(gr["hoehe_mm"]))
+                FO.aendern(ed, "diagramm", breite=mm_to_px(gr["breite_mm"]), hoehe=mm_to_px(gr["hoehe_mm"]))
             if ed is not None and dreh is not None:
                 BL.frei_aendern(ed, BL.bildlayout_ziel(ed), dreh=float(dreh) % 360.0)
             if angaben:
@@ -174,8 +174,8 @@ class BackstageObjektformatBaustein:
 
 
     def _objekt_text_verbinden(self) -> None:
-        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/frei_objekt.py``)."""
-        from vcl.qt.rendering import formen as FO
+        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``)."""
+        import vcl.qt.rendering.formen.freiobjekt as FO
         panel = self.sidebar.objekt_panel
         if panel is None:
             return
@@ -237,7 +237,7 @@ class BackstageObjektformatBaustein:
         if e is None or not offen:
             return
         from vcl.qt.rendering import formen as BL
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         if getattr(e, "_frei_sel", None) is None:
             return
         art = FO.art_gewaehlt(e)

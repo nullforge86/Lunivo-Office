@@ -13,9 +13,9 @@ from PySide6.QtWidgets import (
 )
 
 from writer.ueberpruefung.korrektur.band import VORLESEN
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche
 from writer.anbindung.vorhersage import empfaenger as _empfaenger
-from vcl.qt.widgets.bausteine.symbole.medien import BildAlternativtextPanel
+from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import BildAlternativtextPanel
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel, TexteffektPanel
 from vcl.qt.widgets.objektwerkzeuge.diagramme import DiagrammFormatPanel, SmartArtFormatPanel
 from vcl.qt.widgets.seitenleisten.schreib_panel import FundKarte, HinweisKarte
@@ -186,7 +186,7 @@ class SchreibhilfePanel(QWidget):
     # ---- Werkbank --------------------------------------------------------------------------------
     def _werk_bauen(self) -> None:
         """Die Reiter Lesen, Schreiben und KI aus dem Katalog; der Reiter Prüfen sind die Funde plus die Wege dahin."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import Werkbank
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Werkbank
         self.ki_banner = QWidget()
         bl = _spalte("standard", self.ki_banner)
         bl.addWidget(self.ki_info); bl.addWidget(self.ki_aktion)
@@ -317,8 +317,8 @@ class SchreibhilfePanel(QWidget):
 
     def _formatierung_host(self, panel_klasse, menue_text: str, werte: dict):
         """Der gemeinsame Rahmen der Bereiche „Formatierung“: Kopf mit „Formatierung ▾“, Anheften und Schließen, darunter das Panel."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import FLACHE_REITER, zusatz_knopf
-        from vcl.qt.widgets.bausteine.zustaende.geruest import PANEL_INHALT_RAND, panel_kopf
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import FLACHE_REITER, zusatz_knopf
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PANEL_INHALT_RAND, panel_kopf
         host = QWidget(); eigenschaft(host, reiterart="flach")        # dieselben flachen Reiter wie in den anderen Seitenleistenfenstern
         v = _spalte("kein", host)
         titel = DropdownKnopf(); titel.setText("Formatierung"); titel.setAutoRaise(True)
@@ -336,7 +336,7 @@ class SchreibhilfePanel(QWidget):
         from vcl.qt.widgets.bausteine.interaktion.felder import felder_angleichen
         felder_angleichen(panel)                                                     # Felder und beschriftete Knöpfe gleich hoch (FELDHOEHE)
         rv.addWidget(panel, 1)
-        from vcl.qt.widgets.bausteine.interaktion.felder import alle_flach
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import alle_flach
         alle_flach(host)                                                             # alle Reiter: dieselbe flache Leiste wie in allen Seitenleisten-Fenstern
         return host, panel, anheften
 
@@ -418,7 +418,7 @@ class SchreibhilfePanel(QWidget):
 
     def zusatz_ausfuehren(self, d) -> bool:
         """Ein Zusatzfenster als Seite hier in der Seitenleiste zeigen, solange man es bearbeitet (wie ``d.exec()``). Die Breite bleibt."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ZusatzPanel, ausfuehren_in
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ZusatzPanel, ausfuehren_in
         if getattr(self, "_zusatz", None) is not None:                       # es ist schon eines offen: das neue legt sich als Seite darüber
             return self._zusatz.unter_ausfuehren(d)
         seite = ZusatzPanel()

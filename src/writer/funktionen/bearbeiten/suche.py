@@ -22,33 +22,33 @@ def suchangabe(text: str, *, gross: bool = False, ganz: bool = False, platzhalte
 
 def suche_zeichenformate(kennung: int) -> list[tuple[str, dict]]:
     """Die verschiedenen Zeichenformate der Textstücke des Dokuments als (Schlüssel, Format)."""
-    return [(k, eigene_kopie(f)) for k, f in _befehle.suche_zeichenformate(kennung)]
+    return [(k, eigene_kopie(f)) for k, f in _befehle.zeichenformate_im_dokument(kennung)]
 
 
 def suche_absaetze(kennung: int) -> list[Suchabsatz]:
     """Die Absätze des Dokuments mit dem Namen ihrer Formatvorlage."""
-    return [Suchabsatz(i, v) for i, v in _befehle.suche_absaetze(kennung)]
+    return [Suchabsatz(i, v) for i, v in _befehle.absatz_vorlagen(kennung)]
 
 
 def suche_gueltig(angabe: _befehle.Suchangabe) -> bool:
-    return _befehle.suche_gueltig(angabe)
+    return _befehle.suchtext_gueltig(angabe)
 
 
 def suche_treffer(kennung: int, angabe: _befehle.Suchangabe, von: int = 0, bis: int | None = None) -> list[tuple[int, int]]:
     """Alle Treffer im Bereich [von, bis) als (von, bis), Stellen im Rohtext."""
-    return list(_befehle.suche_treffer(kennung, angabe, von, bis))
+    return list(_befehle.alle_treffer(kennung, angabe, von, bis))
 
 
 def suche_naechster(kennung: int, angabe: _befehle.Suchangabe, ab: int, rueckwaerts: bool = False, von: int = 0, bis: int | None = None,
                     umlauf: bool = True) -> tuple[int, int] | None:
-    return _befehle.suche_naechster(kennung, angabe, ab, rueckwaerts, von, bis, umlauf)
+    return _befehle.naechster_treffer(kennung, angabe, ab, rueckwaerts, von, bis, umlauf)
 
 
 def suche_ersatz_text(angabe: _befehle.Suchangabe, ersatz: str, gefunden: str, zwischenablage: str = "") -> str:
-    return _befehle.suche_ersatz_text(angabe, ersatz, gefunden, zwischenablage)
+    return _befehle.ersatz_text(angabe, ersatz, gefunden, zwischenablage)
 
 
 def suche_alle_ersetzen(kennung: int, angabe: _befehle.Suchangabe, ersatz: str, von: int = 0, bis: int | None = None, zeichen: dict | None = None,
                         absatz: dict | None = None, zwischenablage: str = "") -> int:
     """Alle Treffer im Bereich ersetzen, als ein Schritt für Rückgängig. → Zahl der Ersetzungen; -1, wenn der Kern ablehnt."""
-    return _befehle.suche_alle_ersetzen(kennung, angabe, ersatz, von, bis, zeichen, absatz, zwischenablage)
+    return _befehle.alle_ersetzen(kennung, angabe, ersatz, von, bis, zeichen, absatz, zwischenablage)

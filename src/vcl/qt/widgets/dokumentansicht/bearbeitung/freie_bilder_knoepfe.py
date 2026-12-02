@@ -86,7 +86,7 @@ class FreieBilderKnoepfeMixin:
         m = formstile(parent)
         def waehlen(k: str) -> None:
             ed = E()
-            from vcl.qt.rendering import formen as FO
+            import vcl.qt.rendering.formen.freiobjekt as FO
             if FO.art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
                 ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))
             else:                                                                           # Bild, Textfeld, WordArt: Füllung und Rand

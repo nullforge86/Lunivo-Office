@@ -18,8 +18,8 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QGroupBox, Q
 from system import pfade
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import Kachelraster
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Kachelraster
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_MITTEL, ABSTAND_NORMAL, ABSTAND_PAAR, HOEHE_FELD, RAND_ABSCHNITT, RAND_KEIN, RAND_OPTIONEN_GRUPPE, RAND_SEITE_TITEL, RAND_ZEILE_LOCKER, RAND_ZEILE_PAAR, RAND_ZEILE_SPALTEN, SCHRIFT_UEBERSCHRIFT
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

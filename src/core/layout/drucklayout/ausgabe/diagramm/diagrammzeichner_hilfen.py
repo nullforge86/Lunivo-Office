@@ -1,9 +1,9 @@
-"""Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
-from core.layout.drucklayout.ausgabe.diagramm import diagrammformat as DF
+import core.layout.drucklayout.ausgabe.diagramm.diagrammformat as DF
 
 
 _SCHRIFT = "Liberation Sans"
@@ -16,36 +16,36 @@ STILE = [("Standard", "#ffffff", "#3c4043", True), ("Ohne Raster", "#ffffff", "#
 
 
 # ---- Daten vorbereiten ------------------------------------------------------------------------------------------------------
-def _hell(c: tuple, f: float) -> tuple:
+def heller(c: tuple, f: float) -> tuple:
     return tuple(int(c[i] + (255 - c[i]) * f) for i in range(3)) + (c[3],)
 
 
-def _dunkel(c: tuple, f: float) -> tuple:
+def dunkler(c: tuple, f: float) -> tuple:
     return tuple(int(c[i] * (1 - f)) for i in range(3)) + (c[3],)
 
 
-def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
+def farbe_rgba(text, standard=(0, 0, 0, 255)) -> tuple:
     try:
         return rgba(text)
     except (ValueError, IndexError, TypeError, AttributeError):
         return standard
 
 
-def _reihenfarbe(v: dict, i: int, nr: int) -> tuple:
+def reihenfarbe(v: dict, i: int, nr: int) -> tuple:
     fmt = (v["tf"].get(f"reihe_{nr}") or {}).get("fuell")
     if isinstance(fmt, dict) and fmt.get("farbe"):
-        return _farbe(fmt["farbe"])
+        return farbe_rgba(fmt["farbe"])
     return v["palette"][i % len(v["palette"])]
 
 
 # ---- Zeichenkontext ------------------------------------------------------------------------------------------------------------
-class _Z:
+class Zeichenlauf:
     def __init__(self, b: RenderTarget, v: dict, r: Rect, geo):
         self.b, self.v, self.r, self.geo = b, v, r, geo
         stil = STILE[v["stil"]]
-        self.grund, self.text, self.raster_an = _farbe(stil[1]), _farbe(stil[2]), stil[3]
-        self.raster = _farbe(v["ex"].get("raster_farbe") or ("#3a4a6b" if v["stil"] in (3, 10) else "#d9d9d9"))
-        self.achse = _hell(self.text, 0.45) if sum(self.text[:3]) < 400 else _dunkel(self.text, 0.35)
+        self.grund, self.text, self.raster_an = farbe_rgba(stil[1]), farbe_rgba(stil[2]), stil[3]
+        self.raster = farbe_rgba(v["ex"].get("raster_farbe") or ("#3a4a6b" if v["stil"] in (3, 10) else "#d9d9d9"))
+        self.achse = heller(self.text, 0.45) if sum(self.text[:3]) < 400 else dunkler(self.text, 0.35)
         self.schrift = FontSpec(_SCHRIFT, 9.5)
         self.ts = Style(color=self.text)
         self.tf = v["tf"]

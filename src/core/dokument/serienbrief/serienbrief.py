@@ -7,9 +7,9 @@ from __future__ import annotations
 import copy
 import re
 
-from core.bearbeitung import Bearbeitungssitzung
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 from core.suche.textsuche import position_zu_offset
-from core.dokument import Dokument, Position
+from core.dokument.dokument import Dokument, Position
 from core.dokument.serienbrief.konstanten import NAECHSTER
 
 

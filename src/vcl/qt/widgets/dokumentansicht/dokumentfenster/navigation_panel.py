@@ -10,7 +10,7 @@ from writer.ueberpruefung.korrektur.band import VORLESEN
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche
 from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
@@ -118,7 +118,7 @@ class NavigationPanel(QWidget):
 
     def unterfenster(self, d) -> bool:
         """Ein Unterfenster (Schriftart, Absatz … für „Format“) als Seite hier in der linken Leiste zeigen — die rechte Seitenleiste bleibt zu."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren_im_stapel
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren_im_stapel
         return ausfuehren_im_stapel(self.stapel, d, self.width() - 36, max(300, self.height() - 140))
 
     def suche_zeigen(self, text: str = "", reiter: str = "Suchen", element: str = "") -> None:
@@ -467,7 +467,7 @@ class NavigationPanel(QWidget):
     def _bau_vorlesen(self) -> PanelRahmen:
         r = PanelRahmen(TITEL["vorlesen"])
         if self.fenster is not None:
-            from vcl.qt.widgets.bausteine.zustaende.geruest import Werkbank
+            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Werkbank
             wb = Werkbank(self.fenster, "Lesen", nur=VORLESEN)
             r.inhalt.addWidget(wb, 1)
             self.vorlesen_zeilen = wb

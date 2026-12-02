@@ -8,7 +8,8 @@ from collections.abc import Mapping
 
 from framework.anbindung import diagramm_zusatz as _elemente
 from framework.anbindung import diagrammtypen as _typen
-from framework.befehle.diagramm import datentabelle, menues
+import framework.befehle.diagramm.datentabelle as datentabelle
+import framework.befehle.diagramm.menues as menues
 from framework.befehle.diagramm.typen import Typgruppe
 from framework.ereignisse import Melder
 from framework.schnittstellen import DiagrammPort

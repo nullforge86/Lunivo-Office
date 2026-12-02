@@ -2,7 +2,7 @@
 Erledigt-Zustand (``commentsExtended.xml``)."""
 from __future__ import annotations
 
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_schreiber_hilfen import _Nicht
 
 

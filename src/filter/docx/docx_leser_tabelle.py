@@ -3,7 +3,7 @@ Blöcke (Absätze, Tabellen), Inhaltssteuerelemente um Blöcke, Textmarken zwisc
 from __future__ import annotations
 
 from core.dokument import Absatz, Lauf, Tabelle, Zelle
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_leser_hilfen import PX_JE_TWIP, _W, _Nicht, _farbe, _name, _val, _zahl
 
 

@@ -5,7 +5,7 @@ from collections.abc import Mapping
 from functools import cache
 
 import core.diagramme.formatierung as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

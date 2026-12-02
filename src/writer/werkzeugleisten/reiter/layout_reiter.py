@@ -6,7 +6,7 @@ from __future__ import annotations
 from writer.werkzeugleisten.reiter.baustein import k as _k
 
 
-def bauen(register: dict) -> dict:
+def layout_reiter_bauen(register: dict) -> dict:
     tab = next(t for t in register["register"] if t["name"] == "Seitenlayout")
     alt = {g["name"]: g for g in tab["gruppen"]}
     knopf = {k["name"]: k for g in tab["gruppen"] for k in g.get("knoepfe", [])}

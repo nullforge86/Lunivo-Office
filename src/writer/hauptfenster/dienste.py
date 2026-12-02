@@ -6,7 +6,7 @@ from framework.befehle.korrektur import KorrekturEinstellungenAnbieter
 from framework.befehle.ueberpruefen import EntscheidenZustand
 from framework.befehle.verweise import IndexEintrag
 from framework.schnittstellen import ORGANISATION, PROGRAMM, Einstellungen
-from framework.sitzungen import DocumentManager
+from framework.dokumentverwaltung.dokumente import DocumentManager
 
 
 def einstellungen() -> Einstellungen:

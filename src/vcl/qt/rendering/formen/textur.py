@@ -6,7 +6,7 @@ from PySide6.QtGui import QColor, QPainter, QPixmap
 from vcl.qt.widgets.bausteine.farben import Farbe
 
 
-def textur(name: str, groesse: int = 26) -> QPixmap:
+def textur_bild(name: str, groesse: int = 26) -> QPixmap:
     """Eine kleine, selbst gezeichnete Textur (Vorschau und Füllung): ``papier``, ``granit``, ``holz``, ``stoff``, ``marmor``, ``sand``."""
     import random
     rnd = random.Random(name)

@@ -17,7 +17,7 @@ def _einstellung(k: dict) -> BlasenEinstellung:
                              linien=bool(k["linien"]), ausrichtung=k["ausrichtung"])
 
 
-def katalog() -> BlasenKatalog:
+def sprechblasen_katalog() -> BlasenKatalog:
     """Auswahlmöglichkeiten, Standardwerte und Maße."""
     return BlasenKatalog(verwenden=tuple(modell.VERWENDEN), rand=tuple(modell.RAND), ausrichtung=tuple(modell.AUSRICHTUNG),
                          standard=_einstellung(modell.STANDARD), luecke_mm=modell.LUECKE_MM, kopf_hoehe=modell.KOPF_HOEHE,
@@ -64,7 +64,7 @@ def sammeln(kennung: int, verwenden: str = "Nur für Kommentare") -> tuple[Sprec
 
 def _blasen(dokument, verwenden: str) -> tuple[Sprechblase, ...]:
     """Wie ``sammeln`` für ein Dokument ohne Kennung (Druckausgabe): gelesen auf einer eigenen Sitzung über dasselbe Dokument."""
-    from core.bearbeitung import Bearbeitungssitzung
+    from core.bearbeitung.sitzung import Bearbeitungssitzung
     return _beschreibungen(modell.sammeln_modell(Bearbeitungssitzung(dokument), verwenden))
 
 
@@ -84,4 +84,4 @@ def stapeln(anker_y: Sequence[float], hoehen: Sequence[float], unten: float, abs
 
 def ortszeit(iso: str) -> str:
     """Zeitangabe der Blase in der Ortszeit."""
-    return modell._ortszeit(iso)
+    return modell.ortszeit(iso)

@@ -1,6 +1,6 @@
 """Zusammenschreibung: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelöst."""
 import re
-from core.korrektur.rechtschreibung import GROSS_ANFANG, TRENN_KURZ, WORT_MUSTER, lade_woerter, mach_fund
+from core.korrektur.woerterbuecher import GROSS_ANFANG, TRENN_KURZ, WORT_MUSTER, lade_woerter, mach_fund
 
 
 def trenne_zusammen(wort):
@@ -58,7 +58,7 @@ def verwechslungen(wort):
     return aus
 
 
-def _ist_zusammensetzung(w):
+def ist_zusammensetzung(w):
     """Zwei bekannte Wörter (mindestens vier Buchstaben), auch mit Fugen-s: „Wortabstand“."""
     woerter = lade_woerter()
     for i in range(4, len(w) - 3):

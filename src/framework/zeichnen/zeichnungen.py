@@ -78,7 +78,7 @@ def wasserzeichen(flaeche: Flaeche, w: Mapping[str, str | int | float | bool | N
 
 def deckblatt(flaeche: Flaeche, name: str, r: Rechteck, mit_text: bool = True) -> Rasterbild:
     """Ein Deckblatt (mit oder ohne Beispieltext)."""
-    from core.dokument.abschnitte import zeichnen_mit
+    from core.dokument.abschnitte.deckblatt import zeichnen_mit
     from core.formatierung.schrift import standard_engine
     engine = standard_engine()
     return _malen(flaeche, lambda z: zeichnen_mit(z, name, _rect(r), mit_text, engine))
@@ -86,7 +86,7 @@ def deckblatt(flaeche: Flaeche, name: str, r: Rechteck, mit_text: bool = True) -
 
 def deckblatt_grafik(flaeche: Flaeche, name: str, r: Rechteck) -> Rasterbild:
     """Nur die Grafik eines Deckblatts."""
-    from core.dokument.abschnitte import grafik
+    from core.dokument.abschnitte.deckblatt import grafik
     return _malen(flaeche, lambda z: grafik(z, name, _rect(r)))
 
 
@@ -109,7 +109,7 @@ def svg(flaeche: Flaeche, daten: bytes, r: Rechteck) -> tuple[Rasterbild, bool]:
 
 def diagramm(flaeche: Flaeche, r: Rechteck, d: Mapping[str, Daten], mit_geo: bool = False) -> tuple[Rasterbild, Mapping[str, Daten]]:
     """Das Diagramm ``d`` in ``r``; → (Bild, Rechtecke der Teile als ``(x, y, Breite, Höhe)``, bei mehreren Balken als Liste; leer ohne ``mit_geo``)."""
-    from core.layout.drucklayout.ausgabe.diagramm import zeichne_diagramm
+    from core.layout.drucklayout.ausgabe.diagramm.zeichner import zeichne_diagramm
     geo = {} if mit_geo else None
     bild = _malen(flaeche, lambda z: zeichne_diagramm(z, _rect(r), d, geo))
     return bild, fest({k: [(x.x, x.y, x.width, x.height) for x in v] if isinstance(v, list) else (v.x, v.y, v.width, v.height) for k, v in (geo or {}).items()})

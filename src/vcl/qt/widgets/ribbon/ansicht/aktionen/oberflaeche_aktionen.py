@@ -22,13 +22,13 @@ class OberflaecheAktionen:
     def an_menueleisteZeigen(self): return self.w.menubar_wanted
 
     def registerAnpassen(self, k=None):
-        from vcl.qt.widgets.dialoge import RegisterAnpassenDialog
+        from vcl.qt.widgets.dialoge.optionen import RegisterAnpassenDialog
         if RegisterAnpassenDialog(self.w, self.w.settings, self.w.band.daten).exec():
             self.w.neu_bauen_band()
 
     def schnellzugriffAnpassen(self, k=None):
-        from vcl.qt.widgets.dialoge import SchnellzugriffDialog
-        from vcl.qt.widgets.dialoge import lade_json
+        from vcl.qt.widgets.dialoge.optionen import SchnellzugriffDialog
+        from vcl.qt.widgets.dialoge.optionen import lade_json
         from vcl.qt.widgets.ribbon.band_leiste import RegisterBand
         akt = lade_json(self.w.settings, "ui/schnellzugriff", None)
         if akt is None:
@@ -38,14 +38,14 @@ class OberflaecheAktionen:
 
     def symbolTauschen(self, k=None, name=None):
         """Symbol austauschen (Ansicht ▸ Oberfläche, Optionen — und Rechtsklick auf einen Knopf, dann mit dessen Symbol)."""
-        from vcl.qt.widgets.dialoge import SymbolTauschenDialog
+        from vcl.qt.widgets.dialoge.bild import SymbolTauschenDialog
         d = SymbolTauschenDialog(self.w, self.w.settings, name)
         d.exec()
         if d.geaendert:
             QTimer.singleShot(0, self.w.neu_bauen_band)             # nicht mitten im Klick auf den Knopf, der gerade neu gebaut wird
 
     def benutzeroberflaeche(self, k=None):
-        from vcl.qt.widgets.dialoge import OberflaecheDialog
+        from vcl.qt.widgets.dialoge.optionen import OberflaecheDialog
         d = OberflaecheDialog(self.w, self.w.settings)
         if d.exec():
             self.w.oberflaeche_aendern(d.wahl(), d.menue.isChecked())

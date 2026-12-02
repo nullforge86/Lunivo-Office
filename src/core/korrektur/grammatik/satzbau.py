@@ -1,10 +1,10 @@
 """Satzbau: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelöst."""
 from core.korrektur.korrektur import ProofingIssue
 import re
-from core.korrektur.rechtschreibung import FORM_ZU_ZEITWORT, _REGELN, mach_fund, uebernimm_schreibweise
+from core.korrektur.woerterbuecher import FORM_ZU_ZEITWORT, REGELN, mach_fund, uebernimm_schreibweise
 
 
-SPALTE = _REGELN['SPALTE']
+SPALTE = REGELN['SPALTE']
 
 
 KONGRUENZ_MUSTER = [

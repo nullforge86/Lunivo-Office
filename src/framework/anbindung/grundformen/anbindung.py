@@ -4,7 +4,7 @@ from __future__ import annotations
 from functools import cache
 
 import core.geometrie as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

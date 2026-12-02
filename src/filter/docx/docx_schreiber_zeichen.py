@@ -2,7 +2,7 @@
 als Stile der Datei, Schattierung (``w:shd``)."""
 from __future__ import annotations
 
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_schreiber_hilfen import _BETONUNG, _ERWEITERT, _NACH_SHD, _UNTER_ART, _ZEICHEN, _einfuegen, _farbe
 
 
@@ -100,7 +100,7 @@ class SchreiberZeichen:
         E.einsetzen(rpr, neu, "rPr")
         effekt = f.get("effekt")
         if effekt:
-            from filter.docx import docx_effekte
+            import filter.docx.docx_effekte as docx_effekte
             if isinstance(effekt, str):
                 effekt = {}
             docx_effekte.in_rpr(rpr, {**docx_effekte.EFFEKT, **effekt})

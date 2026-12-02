@@ -34,6 +34,6 @@ def dokument_als_pdf(dokument: Dokument, ziel: str, titel: str = "", autor: str 
     if hinweise is not None:
         hinweise.extend(dict.fromkeys(pdf.hinweise))
     if struktur and geschrieben:
-        from filter.pdf import pdf_struktur as PS
+        import filter.pdf.pdf_struktur as PS
         PS.struktur_schreiben(ziel, PS.struktur_sammeln(dokument, erg, struktur, erste, letzte))
     return geschrieben

@@ -8,7 +8,7 @@ from __future__ import annotations
 from writer.werkzeugleisten.reiter.baustein import alle, k as _k
 
 
-def bauen(register: dict) -> dict:
+def einfuegen_reiter_bauen(register: dict) -> dict:
     tab = next(t for t in register["register"] if t["name"] == "Einfügen")
     kn = alle(tab)
     benutzt: set = set()

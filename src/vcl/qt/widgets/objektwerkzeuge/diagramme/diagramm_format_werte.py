@@ -6,7 +6,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.diagramme as F
 import writer.funktionen.objekte as FW
-from vcl.qt.widgets.bausteine.rahmen import Linie
+from vcl.qt.widgets.bausteine.rahmen.linien import Linie
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import _OHNE, _optionen_name, _text_teil, _still
 from writer.anbindung import diagramm_format_daten as _diagramm_format_daten
 

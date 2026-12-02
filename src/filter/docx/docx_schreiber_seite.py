@@ -6,7 +6,8 @@ import re
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.objekte.bilder.modell import format_erkennen
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _ZAHLENART, _farbe
 
 

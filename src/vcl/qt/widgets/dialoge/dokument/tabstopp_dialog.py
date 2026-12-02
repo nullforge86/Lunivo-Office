@@ -17,8 +17,8 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QAbstractItemView, QButtonGroup, QDialog, QLabel, QListWidget
 
 from vcl.qt.widgets.bausteine.farben import als_karte
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld, einheit
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld, einheit
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_FENSTER_TABSTOPP, HOEHE_TABSTOPP_LISTE, PANEL_HOEHE_ABZUG, RAND_KEIN
 
 ARTEN = (("links", "Links"), ("mitte", "Zentriert"), ("rechts", "Rechts"), ("dezimal", "Dezimal"))
@@ -42,7 +42,7 @@ def _text(mm: float, art: str, fuell: str = "") -> str:
     return f"{mm * f:.2f} {kurz}".replace(".", ",") + "  ·  " + dict(ARTEN)[art] + (f"  ·  {_fuell()[fuell][1]}{_fuell()[fuell][1]}{_fuell()[fuell][1]}" if fuell else "")
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
 class TabstoppDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, stopps=(), standard_mm: float | None = None):

@@ -8,7 +8,7 @@ import math
 
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
-from core.layout.drucklayout.ausgabe.text import zeichenzusatz as Z
+import core.layout.drucklayout.ausgabe.text.zeichenzusatz as Z
 from core.layout.drucklayout.ausgabe.backend import LinearGradient, Style, rgba
 
 SS = 2                                                                # Zeichnen in doppelter Auflösung (scharf auch bei Zoom)

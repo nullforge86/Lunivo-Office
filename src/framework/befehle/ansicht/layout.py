@@ -97,20 +97,20 @@ def _position(stelle: Stelle):
     return Position(int(stelle[0]), int(stelle[1]))
 
 
-def berechnen(kennung: int) -> int:
+def layout_berechnen(kennung: int) -> int:
     """Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet); → Nummer des Standes."""
     _ergebnis(kennung)
     return _layout(kennung).stand
 
 
-def verwerfen(kennung: int) -> None:
+def layout_verwerfen(kennung: int) -> None:
     """Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt."""
     satz = _steuerung._sitzungen.get(kennung)
     if satz is not None and satz.ansichtslayout is not None:
         satz.ansichtslayout.erg = None
 
 
-def option_setzen(kennung: int, name: str, wert: Daten) -> bool:
+def layout_option_setzen(kennung: int, name: str, wert: Daten) -> bool:
     """Eine Option des Layouts der Ansicht (``buchstaben``, ``wort``, ``zeilenluft``, ``versteckt``, ``web``, ``gliederung`` …); → ob sie sich geändert hat."""
     l = _layout(kennung)
     if l.optionen.get(name) == wert:
@@ -119,7 +119,7 @@ def option_setzen(kennung: int, name: str, wert: Daten) -> bool:
     return True
 
 
-def silben_setzen(kennung: int, einstellung: SilbenEinstellung | None) -> bool:
+def layout_silben_setzen(kennung: int, einstellung: SilbenEinstellung | None) -> bool:
     """Lesehilfe „Silbenfarben“ für das Layout der Ansicht (reine Anzeige, das Dokument bleibt unverändert); → ob sich die Option geändert hat."""
     wert = None
     if einstellung and einstellung.an:
@@ -134,17 +134,17 @@ def silben_setzen(kennung: int, einstellung: SilbenEinstellung | None) -> bool:
     return True
 
 
-def seitenzahl(kennung: int) -> int:
+def layout_seitenzahl(kennung: int) -> int:
     return len(_ergebnis(kennung).seiten)
 
 
-def blattmasse(kennung: int) -> tuple[tuple[float, float, float | None, float | None, float], ...]:
+def layout_blattmasse(kennung: int) -> tuple[tuple[float, float, float | None, float | None, float], ...]:
     """Je Seite (Breite und Höhe in Bildpunkten im Weblayout, sonst 0; Blattbreite und -höhe in mm oder ``None``; y der Blattoberkante im Blattraum)."""
     return tuple((s.breite_px, s.hoehe_px, None if s.einrichtung is None else s.einrichtung.width_mm,
                   None if s.einrichtung is None else s.einrichtung.height_mm, s.oben) for s in _ergebnis(kennung).seiten)
 
 
-def seite(kennung: int, index: int) -> Seitenangabe:
+def layout_seite(kennung: int, index: int) -> Seitenangabe:
     """Die Seite ``index`` mit ihren Plätzen."""
     s = _ergebnis(kennung).seiten[index]
     e = s.einrichtung
@@ -154,55 +154,55 @@ def seite(kennung: int, index: int) -> Seitenangabe:
                         s.oben, s.nummer, s.breite_px, s.hoehe_px)
 
 
-def objekte(kennung: int) -> Mapping[int, tuple[int, Kasten]]:
+def layout_objekte(kennung: int) -> Mapping[int, tuple[int, Kasten]]:
     """Id eines freien Objekts → (Seitenindex, Rechteck)."""
     return MappingProxyType({oid: (seite_nr, _kasten(r)) for oid, (seite_nr, r) in _ergebnis(kennung).objekte.items()})
 
 
-def cursor(kennung: int, stelle: Stelle) -> tuple[int, tuple[float, float]] | None:
+def layout_cursor(kennung: int, stelle: Stelle) -> tuple[int, tuple[float, float]] | None:
     """(Seite, Punkt) der oberen linken Ecke der Zeile, in der die Schreibmarke vor der Stelle steht."""
     c = _ergebnis(kennung).cursor(stelle[0], stelle[1])
     return None if c is None else (c[0], (c[1].x, c[1].y))
 
 
-def cursor_rechteck(kennung: int, stelle: Stelle) -> tuple[int, Kasten] | None:
+def layout_cursor_rechteck(kennung: int, stelle: Stelle) -> tuple[int, Kasten] | None:
     """(Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist."""
     from core.layout.drucklayout import cursor_rechteck as _cursor_rechteck
     c = _cursor_rechteck(_ergebnis(kennung), _position(stelle))
     return None if c is None else (c[0], _kasten(c[1]))
 
 
-def treffer(kennung: int, seite_nr: int, x: float, y: float) -> Stelle | None:
+def layout_treffer(kennung: int, seite_nr: int, x: float, y: float) -> Stelle | None:
     """Die Textstelle für einen Punkt auf der Seite (die nächste Textzeile); ``None``, wenn die Seite keinen Text hat."""
     from core.geometrie import Point
     t = _ergebnis(kennung).treffer(seite_nr, Point(x, y))
     return None if t is None else (t[0], t[1])
 
 
-def objekt_bei(kennung: int, seite_nr: int, x: float, y: float) -> int | None:
+def layout_objekt_bei(kennung: int, seite_nr: int, x: float, y: float) -> int | None:
     """Id des obersten freien Objekts an dem Punkt der Seite, sonst ``None``."""
     from core.geometrie import Point
     return _ergebnis(kennung).objekt_bei(seite_nr, Point(x, y))
 
 
-def seite_von(kennung: int, absatz_id: int) -> int | None:
+def layout_seite_von(kennung: int, absatz_id: int) -> int | None:
     """Der Index der Seite, auf der der Absatz beginnt."""
     return _ergebnis(kennung).seite_von(absatz_id)
 
 
-def reihenfolge(kennung: int) -> tuple[int, ...]:
+def layout_reihenfolge(kennung: int) -> tuple[int, ...]:
     """Ids der gesetzten Absätze in Lesereihenfolge."""
     return tuple(_ergebnis(kennung).reihenfolge)
 
 
-def bewegen(kennung: int, stelle: Stelle, art: str, x: float | None = None) -> tuple[Stelle, float | None]:
+def layout_bewegen(kennung: int, stelle: Stelle, art: str, x: float | None = None) -> tuple[Stelle, float | None]:
     """Die Stelle nach der Bewegung ``art`` und der gemerkte x-Wert (Spalte bei „hoch“/„runter“)."""
     from core.layout.drucklayout import bewegen as _bewegen
     ziel, x_neu = _bewegen(_ergebnis(kennung), _position(stelle), art, x)
     return (ziel[0], ziel[1]), x_neu
 
 
-def wort_bei(kennung: int, stelle: Stelle) -> tuple[Stelle, Stelle]:
+def layout_wort_bei(kennung: int, stelle: Stelle) -> tuple[Stelle, Stelle]:
     """Anfang und Ende des Wortes an der Stelle (für den Doppelklick)."""
     from core.layout.drucklayout import wort_bei as _wort_bei
     von, bis = _wort_bei(_ergebnis(kennung), _position(stelle))

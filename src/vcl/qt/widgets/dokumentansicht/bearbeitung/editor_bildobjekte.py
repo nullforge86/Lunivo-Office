@@ -80,18 +80,18 @@ class BildObjekteTeil:
     # ---- Freie Objekte: Rückrufe der Kerndaten (der Kern kennt die Zeichenfunktionen nicht) ------------------------------------------------------------
     def frei_daten_lesen(self, art: str) -> dict | None:
         """Die Daten des gewählten freien Objekts dieser Art (WordArt, Form, SmartArt …) oder ``None``."""
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_lesen(self, art)
 
     def frei_daten_still(self, art: str, **kw) -> bool:
         """Daten des gewählten freien Objekts ändern, ohne das Bild neu zu zeichnen."""
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_still(self, art, **kw)
 
     def frei_einfuegen(self, art: str, daten: dict):
         """Ein freies Objekt dieser Art mit diesen Daten einfügen und auswählen. → Id."""
-        from vcl.qt.rendering import formen as FO
-        return FO.frei_objekt_einfuegen(self, art, daten)
+        import vcl.qt.rendering.formen.freiobjekt as FO
+        return FO.einfuegen(self, art, daten)
 
     # ---- Lage, Ebene, Löschen -----------------------------------------------------------------------------------------------------------------
     def objekt_verschieben(self, objekt_id: int, seite: int, rect) -> None:

@@ -12,7 +12,7 @@ from vcl.qt.widgets.bausteine.schrift import SERIF
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_EINFUEGEN_GROSS, HOEHE_BEREICH_MITTEL, HOEHE_LISTE_HOCH, RAND_ZEILE
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 
 class BausteinDialog(PanelFaehig, QDialog):
@@ -26,7 +26,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self.setWindowTitle("Textbausteine")
         self.resize(*GROESSE_FENSTER_EINFUEGEN_GROSS)
         v = _spalte("standard", self)
-        from vcl.qt.widgets.bausteine.rahmen import fussleiste
+        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
         felder = FormularGitter(); v.addLayout(felder)
         self.name = zeilenfeld("frei"); self.kuerzel = zeilenfeld("frei")
@@ -109,7 +109,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self.setWindowTitle("Textbausteine")
         self.resize(*GROESSE_FENSTER_EINFUEGEN_GROSS)
         v = _spalte("standard", self)
-        from vcl.qt.widgets.bausteine.rahmen import fussleiste
+        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
         felder = FormularGitter(); v.addLayout(felder)
         self.name = zeilenfeld("frei"); self.kuerzel = zeilenfeld("frei")

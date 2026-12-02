@@ -189,7 +189,7 @@ UNTERSTREICHUNG = (("", "(Keine)"), ("woerter", "Nur Wörter"), ("einfach", "Ein
                    ("lang", "Lang gestrichelt"), ("dick_lang", "Dick lang gestrichelt"), ("strichpunkt", "Strich-Punkt"), ("dick_strichpunkt", "Dick Strich-Punkt"),
                    ("strichpunktpunkt", "Strich-Punkt-Punkt"), ("dick_strichpunktpunkt", "Dick Strich-Punkt-Punkt"), ("wellig", "Wellenlinie"),
                    ("dick_wellig", "Dicke Wellenlinie"), ("doppelwellig", "Doppelte Wellenlinie"))
-ZEICHEN = {"schrift": "", "fett": False, "kursiv": False, "groesse": 0.0, "farbe": "", "unter": "", "unterfarbe": "",
+TEXTFORMAT_ZEICHEN = {"schrift": "", "fett": False, "kursiv": False, "groesse": 0.0, "farbe": "", "unter": "", "unterfarbe": "",
            "durch": False, "hoch": False, "tief": False, "kapital": False, "gross": False, "versteckt": False,
            "abstand": 0.0, "kerning": True, "doppelt": False, "betonung": "", "skala": 100.0, "position": 0.0, "kern_ab": 0.0, "raster": True,
            "schrift_asien": "", "schnitt_asien": "", "groesse_asien": 0.0, "schrift_komplex": "", "schnitt_komplex": "", "groesse_komplex": 0.0}
@@ -234,7 +234,7 @@ def zu_zeichen(w: dict) -> dict:
 def aus_zeichen(z: dict, standard_schrift: str = "", standard_groesse: float = 0.0) -> dict:
     """Die Werte eines Zeichenformats des Dokumentenmodells (zum Vorbelegen eines Zeichenfensters)."""
     from writer.anbindung import formatwerte as F
-    w = dict(ZEICHEN)
+    w = dict(TEXTFORMAT_ZEICHEN)
     fam = z.get("schrift")
     fam = fam[0] if isinstance(fam, (list, tuple)) and fam else fam
     w["schrift"] = (fam if isinstance(fam, str) else "") or standard_schrift

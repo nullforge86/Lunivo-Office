@@ -14,7 +14,7 @@ import difflib
 import re
 
 from core.dokument import Auswahl, Dokument, Lauf, Position
-from core.bearbeitung import Bearbeitungssitzung
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 TOKEN = re.compile(r"\s+|\w+|[^\w\s]", re.UNICODE)
 AEHNLICH = 0.4

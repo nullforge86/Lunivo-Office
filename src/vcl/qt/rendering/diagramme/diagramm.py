@@ -16,7 +16,7 @@ from PySide6.QtGui import QImage
 
 from writer.anbindung import diagramm_zusatz as Z
 # Katalog und Gestaltung stehen in eigenen Modulen; die Namen bleiben hier erreichbar (``diagramm.TYPEN``, ``diagramm.STILE`` …)
-from writer.anbindung.diagrammtypen import art as _art
+from writer.anbindung.diagrammtypen import art as diagramm_art
 from writer.anbindung.diagrammtypen import beispiel
 from writer.anbindung.diagrammtypen import hat_linien
 from writer.anbindung.diagrammtypen import ist_kreis
@@ -129,7 +129,7 @@ def teile(daten: dict) -> list[tuple[str, str]]:
     """Die wählbaren Teile des Diagramms (Schlüssel, Anzeigename), in der Reihenfolge des Feldes „Diagrammbereich“: Diagrammbereich,
     Zeichnungsbereich, Diagrammtitel, Legende, Achsen, Reihen, Legendeneinträge. Teile, die ausgeschaltet sind (Titel, Legende, Achsen,
     ausgeblendete Reihen), fehlen."""
-    u = _art(daten)
+    u = diagramm_art(daten)
     el = Z.elemente_wirksam(daten)
     kat = list(daten.get("kategorien") or beispiel_kategorien())
     reihen = dict(daten.get("reihen") or beispiel_reihen())

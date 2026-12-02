@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from core.dokument import abschnitte as modell
+from core.dokument.abschnitte import deckblatt as modell
 from framework.anbindung import Daten, fest
-from framework.befehle import ausfuehren
+from framework.befehle.aenderung import ausfuehren
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 
 NAMEN: tuple[str, ...] = tuple(modell.NAMEN)

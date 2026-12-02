@@ -10,7 +10,7 @@ _vorlagen: Callable[[], str] | None = None
 _schriften: Callable[[], tuple[str, ...]] | None = None
 
 
-def anmelden(ressourcen: str, vorlagen: Callable[[], str], schriften: Callable[[], tuple[str, ...]]) -> None:
+def orte_anmelden(ressourcen: str, vorlagen: Callable[[], str], schriften: Callable[[], tuple[str, ...]]) -> None:
     """Das Framework meldet den Ordner der Programmdaten und je einen Anbieter für den Vorlagenordner und die Schriftordner an."""
     global _ressourcen, _vorlagen, _schriften
     _ressourcen, _vorlagen, _schriften = ressourcen, vorlagen, schriften

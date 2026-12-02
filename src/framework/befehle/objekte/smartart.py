@@ -43,11 +43,11 @@ def text_aus_knoten(knoten: Sequence[Mapping]) -> str:
 
 def knotentext(knoten: Mapping) -> str:
     """Text eines Knotens mit seinen Aufzählungspunkten."""
-    return modell._knotentext(auftauen(knoten))
+    return modell.knotentext(auftauen(knoten))
 
 
 def knoten_index(knoten: Sequence[Mapping], ident: str | None) -> int | None:
-    return modell._index(auftauen(knoten), ident)
+    return modell.knoten_index(auftauen(knoten), ident)
 
 
 def knoten_gewaehlt(daten: Mapping | None) -> str | None:
@@ -70,7 +70,7 @@ def text_gegen_knoten(daten: Mapping | None, neu: Mapping) -> Daten:
 
 
 def format_mischen(fmt: Mapping, angaben: Mapping) -> Daten:
-    return einfrieren(modell._format_mischen(auftauen(fmt), auftauen(angaben)))
+    return einfrieren(modell.format_mischen(auftauen(fmt), auftauen(angaben)))
 
 
 def format_lesen(daten: Mapping | None) -> Daten | None:

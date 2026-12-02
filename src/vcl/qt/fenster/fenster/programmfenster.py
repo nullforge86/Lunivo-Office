@@ -18,7 +18,7 @@ from vcl.qt.widgets.statusleiste import StatusBar
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocTabs
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import NavigationPanel
 from vcl.qt.widgets.seitenleisten import SchreibhilfePanel
-from vcl.qt.widgets.menues import Befehle
+from vcl.qt.widgets.menues.befehle import Befehle
 
 from vcl.qt.fenster.dateien import DateienBaustein
 from vcl.qt.fenster.fenster.bearbeiten import BearbeitenBaustein
@@ -69,9 +69,9 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         self.ki = KIDienst(self.assistant, self)
         self.ki.status.connect(lambda t: self.lbl_msg.setText(t))
         self.ki.geaendert.connect(lambda: hasattr(self, "band") and self.ki_schnell_zeigen())
-        from vcl.qt.widgets.bausteine.interaktion.felder import set_einheit
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import set_einheit
         set_einheit(self.settings.get("ui/masseinheit", "Millimeter"))
-        from vcl.qt.widgets.bausteine.symbole.bauteile import LiveVorschau
+        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import LiveVorschau
         self.vorschau = LiveVorschau(self)
         self.dokumente = _dienste.dokumentverwaltung(self.settings)
         self.befehle = Befehle(self)
@@ -324,7 +324,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         if hasattr(self.band, "reiter") and hasattr(self.band, "stapel"):
             self.backstage_oeffnen("optionen", seite)
             return
-        from vcl.qt.widgets.dialoge import OptionenDialog
+        from vcl.qt.widgets.dialoge.optionen import OptionenDialog
         d = OptionenDialog(self, seite)
         d.exec()
         self.ki.geaendert.emit()

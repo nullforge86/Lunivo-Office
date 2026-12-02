@@ -5,7 +5,9 @@ from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from vcl.qt.rendering.formen import Linie  # noqa: F401
-from vcl.qt.widgets.bausteine import FarbPalette, RahmenMenue, RasterAuswahl  # noqa: F401
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
 
@@ -52,7 +54,7 @@ class TextAbsatzBefehle:
         if not self.ed:
             return
         from vcl.qt.widgets.dialoge.dokument import ListenDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = ListenDialog(self.w, self.ed.liste_spec(), seite=seite)
         if ausfuehren(d):
             self.ed.liste_setzen(d.ergebnis())
@@ -138,7 +140,7 @@ class TextAbsatzBefehle:
         if not e:
             return
         import vcl.qt.schrift as S
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.dokument import SortierenDialog
         paare = _bearbeiten.dok_sortierbare_absaetze(e.kennung)    # die Absätze der Auswahl, ohne Auswahl alle des ersten Textflusses
         ids = [i for i, _text in paare]
@@ -188,7 +190,7 @@ class TextAbsatzBefehle:
         if not self.ed:
             return
         from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         fuell, muster = self.ed.absatzschatten()
         alt_rand = self.ed.page.border
         d = RahmenSchattierungDialog(self.w, rahmen=self.ed.absatzrahmen(), fuell=fuell, muster=muster, seitenrand=alt_rand,

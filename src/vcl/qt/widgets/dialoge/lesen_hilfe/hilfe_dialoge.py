@@ -22,12 +22,12 @@ from system import pfade
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QLineEdit, QPushButton, QTextBrowser, QWidget
 
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel, gruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import Kachelraster
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Kachelraster
 from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 import vcl.qt.widgets.bausteine.tastaturnavigation as kuerzel
 

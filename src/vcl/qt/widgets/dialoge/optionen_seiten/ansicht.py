@@ -27,7 +27,7 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, HO
 anmelden("optionen", "anzeige", "optionen.seite.anzeige", "_ansicht", 20)
 
 class AnsichtSeiten:
-    """Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
 
     THEMEN = (("light", _t("optionen.ansicht.hell")), ("dark", _t("optionen.ansicht.dunkel")), ("mint", _t("optionen.ansicht.mint")), ("system", _t("optionen.ansicht.wie_das_system")))

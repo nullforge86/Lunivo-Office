@@ -1,8 +1,7 @@
 """Welche Aufgaben der Chat vorschlägt — je Zustand (Markierung / Dokument / leeres Dokument). Schicht 1: nur Daten aus ``ki``, kein Qt."""
 from __future__ import annotations
 
-from framework.ki import dienst as K
-from framework.ki import dienst as KK
+import framework.ki.konfiguration as K
 from framework.schnittstellen.datentypen import ChatVorschlag
 
 def _eintrag(id_: str, konfig) -> tuple[str, str] | None:
@@ -15,8 +14,8 @@ def _eintrag(id_: str, konfig) -> tuple[str, str] | None:
     if id_ == "uebersetzen":
         sprache = konfig["sprache"] if konfig is not None else "Englisch"
         return "Text übersetzen", K.anweisung_uebersetzung(sprache)
-    if id_ in KK._AKTION_SATZ:
-        return dict(K.TEXT_AKTIONEN).get(id_, id_), KK._AKTION_SATZ[id_]
+    if id_ in K.AKTION_SATZ:
+        return dict(K.TEXT_AKTIONEN).get(id_, id_), K.AKTION_SATZ[id_]
     return None
 
 
@@ -25,7 +24,7 @@ _VORLAGE = (("dokument_zusammenfassen", True), ("umschreiben", True), ("vereinfa
             ("zusammenfassung", True), ("uebersetzen", True), ("inhaltsverzeichnis", True), ("titel", True), ("kernpunkte", True))
 
 
-def chat_vorschlaege(auswahl: bool, leer: bool, konfig=None) -> tuple[ChatVorschlag, ...]:
+def vorschlaege_fuer_chat(auswahl: bool, leer: bool, konfig=None) -> tuple[ChatVorschlag, ...]:
     """Immer die zehn Chips der Vorlage. Jeder Eintrag trägt id, titel, anweisung, aktiv und hinweis; ``aktiv`` ist False, wenn der Chip Text braucht und das Dokument leer
     ist (``hinweis`` erklärt es für den Tooltip). Mit Markierung gilt der Chip für die Markierung. Eigene Assistenten (``konfig``) kommen dazu, wenn es Text gibt."""
     r = []

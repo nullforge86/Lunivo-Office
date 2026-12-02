@@ -5,8 +5,8 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog
 from vcl.qt.rendering.formen import Linie
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import _PT_MM, EinheitFeld
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SEITENRAND, HOEHE_BEREICH_MITTEL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -27,7 +27,7 @@ class _SeitenOptionenDialog(QDialog):
         self.felder = {}
         paare = []
         for name, schl, wert in (("Oben:", "o", o), ("Unten:", "u", u), ("Links:", "l", l), ("Rechts:", "r", r)):
-            f = EinheitFeld(wert * _PT_MM, 0.0, 31 * _PT_MM, einh, "pt"); self.felder[schl] = f
+            f = EinheitFeld(wert * PT_MM, 0.0, 31 * PT_MM, einh, "pt"); self.felder[schl] = f
             paare.append((name, f))
             f.valueChanged.connect(lambda *_: self.vorschau.update())
         g.reihe(*paare)
@@ -62,7 +62,7 @@ class _SeitenOptionenDialog(QDialog):
 
     def werte(self) -> dict:
         f = self.felder
-        return {"messen": self.messen.currentData(), "abstand": tuple(round(f[k].value() / _PT_MM, 2) for k in ("o", "u", "l", "r")),
+        return {"messen": self.messen.currentData(), "abstand": tuple(round(f[k].value() / PT_MM, 2) for k in ("o", "u", "l", "r")),
                 "ausrichten": self.ausrichten.isChecked(), "vordergrund": self.vordergrund.isChecked(), "kopf": self.kopf.isChecked(), "fuss": self.fuss.isChecked()}
 
     def _male(self, p, rect) -> None:

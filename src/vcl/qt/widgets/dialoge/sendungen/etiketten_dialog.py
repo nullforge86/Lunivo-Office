@@ -7,7 +7,7 @@ from writer.anbindung.sendungsformate import etiketten_boegen
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXT_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.sendungen.dialog_hilfen import hinweis, ok_zeile
 
 

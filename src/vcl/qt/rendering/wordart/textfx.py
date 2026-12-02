@@ -67,7 +67,7 @@ def fuell_pinsel_von(d: dict, rect: QRectF) -> QBrush | None:
         from vcl.qt.rendering import formen as M
         return M.pinsel(d.get("key", "rein"), d.get("farbe", Farbe.SCHWARZ), d.get("grund") or None)
     if art == "textur":
-        from vcl.qt.rendering.formen import textur_textur as textur
+        from vcl.qt.rendering.formen import textur_bild as textur
         return QBrush(textur(d.get("key", "papier"), 64))
     if art == "bild":
         from vcl.qt.rendering.diagramme import bild_dekodieren
@@ -141,7 +141,7 @@ def _versetzt(pfad: QPainterPath, abstand: float) -> QPainterPath:
     return aus
 
 
-def _kontur_pfade(pfad: QPainterPath, breite: float, form: str, art: str = "einfach") -> list[QPainterPath]:
+def kontur_pfade(pfad: QPainterPath, breite: float, form: str, art: str = "einfach") -> list[QPainterPath]:
     """Die Flächen einer Konturlinie: einfach ein Strich, doppelt zwei Streifen mit Lücke, dick–dünn/dünn–dick zwei ungleiche, dreifach drei Streifen."""
     from vcl.qt.rendering.wordart.texteffekt import KONTUR_ARTEN, KONTUR_ARTEN_PLUS
     rund = False
@@ -267,7 +267,7 @@ def _fx_kontur(p: QPainter, pfad: QPainterPath, fx: dict, rect: QRectF, kontur: 
         return
     farbe, breite, form, *rest = kontur if kontur else (QColor(Farbe.SCHWARZ), 0.75 * wordart_px(), fx.get("kontur_form", "einfach"))
     brush = QBrush(_verlauf(rect, fx["kontur_verlauf"])) if "kontur_verlauf" in fx else QBrush(farbe)
-    for flaeche in _kontur_pfade(pfad, breite, fx.get("kontur_form", form), rest[0] if rest else fx.get("kontur_art", "einfach")):
+    for flaeche in kontur_pfade(pfad, breite, fx.get("kontur_form", form), rest[0] if rest else fx.get("kontur_art", "einfach")):
         p.fillPath(flaeche, brush)
 
 

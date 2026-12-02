@@ -11,28 +11,9 @@ from core.formatierung.schrift.datenbank import SchriftDatenbank, Schnitt, stand
 from core.formatierung.schrift.engine import HarfBuzzEngine
 from core.formatierung.schrift.schrift import PX_JE_PT, Schrift
 from core.formatierung.schrift.textsatz_maschine import standard_engine
+from .silbenfarben_modell import BEISPIEL, DARSTELLUNGEN, PALETTEN, SILBEN_WORT, STANDARD, silben, silben_an
+from .zeichenzusatz import AUSRICHTUNGEN as ZUSATZ_AUSRICHTUNGEN, FORMEN as ZUSATZ_FORMEN, VORLAGEN as ZUSATZ_VORLAGEN, ruby_text, umschlossen_text
 
-__all__ = ["HarfBuzzEngine", "PX_JE_PT", "Schnitt", "Schrift", "SchriftDatenbank", "standard_datenbank", "standard_engine",
-           "ZUSATZ_AUSRICHTUNGEN", "ZUSATZ_FORMEN", "ZUSATZ_VORLAGEN", "ruby_text", "umschlossen_text",
-           "BEISPIEL", "DARSTELLUNGEN", "PALETTEN", "STANDARD", "_WORT", "silben", "silben_an"]
-
-# Erst beim ersten Zugriff geladen: Zeichenzusätze (Ruby, umschlossene Zeichen).
-_SPAET: dict[str, tuple[str, str]] = {"ZUSATZ_AUSRICHTUNGEN": ("zeichenzusatz", "AUSRICHTUNGEN"), "ZUSATZ_FORMEN": ("zeichenzusatz", "FORMEN"),
-                                      "ZUSATZ_VORLAGEN": ("zeichenzusatz", "VORLAGEN"), "ruby_text": ("zeichenzusatz", "ruby_text"),
-                                      "umschlossen_text": ("zeichenzusatz", "umschlossen_text"),
-                                      "BEISPIEL": ("silbenfarben_modell", "BEISPIEL"), "DARSTELLUNGEN": ("silbenfarben_modell", "DARSTELLUNGEN"),
-                                      "PALETTEN": ("silbenfarben_modell", "PALETTEN"), "STANDARD": ("silbenfarben_modell", "STANDARD"),
-                                      "_WORT": ("silbenfarben_modell", "_WORT"), "silben": ("silbenfarben_modell", "silben"),
-                                      "silben_an": ("silbenfarben_modell", "silben_an")}
-
-def __getattr__(name: str):
-    datei, original = _SPAET.get(name, (None, None))
-    if datei == "zeichenzusatz":
-        from . import zeichenzusatz as _datei
-    elif datei == "silbenfarben_modell":
-        from . import silbenfarben_modell as _datei
-    else:
-        raise AttributeError(f"Das Paket {__name__!r} hat keinen Namen {name!r}")
-    wert = getattr(_datei, original)
-    globals()[name] = wert
-    return wert
+__all__ = ["HarfBuzzEngine", "PX_JE_PT", "Schnitt", "Schrift", "SchriftDatenbank", "standard_datenbank", "standard_engine", "ZUSATZ_AUSRICHTUNGEN",
+           "ZUSATZ_FORMEN", "ZUSATZ_VORLAGEN", "ruby_text", "umschlossen_text", "BEISPIEL", "DARSTELLUNGEN", "PALETTEN", "STANDARD", "SILBEN_WORT", "silben",
+           "silben_an"]

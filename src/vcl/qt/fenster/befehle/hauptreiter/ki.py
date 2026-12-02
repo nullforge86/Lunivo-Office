@@ -22,7 +22,7 @@ class KIBefehle:
     def w_kiAssistentErstellen(self, k=None):
         """„Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (vcl/qt/widgets/dialoge/ki/ki_aktions_dialoge.py); ``werte()`` liefert die Felder für
         ``konfig.assistent_hinzufuegen(name, prompt, modus, **mehr)`` mit ``art="fortlaufend"``."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.ki import KIAssistentDialog
         d = KIAssistentDialog(self.w)
         if ausfuehren(d):
@@ -124,7 +124,7 @@ class KIBefehle:
     def w_chatUmschalten(self, k=None): self.w.chat_oeffnen("")
 
     def _ki_einstellungen(self, reiter: int) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
         ausfuehren(KIEinstellungenDialog(self.w, reiter))
 
@@ -140,8 +140,8 @@ class KIBefehle:
 
     def w_kiVergleich(self, k=None, nr=None):
         """Vorher/Nachher-Fenster einer KI-Antwort (Kennung ``nr`` der Chat-Nachricht) in der Seitenleiste."""
-        from vcl.qt.widgets.dialoge.dokument import AenderungsFenster
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.dialoge.dokument.aenderungen import AenderungsFenster
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         dienst = self.w.ki
         index = dienst.antwort_index(nr)
         if index is None:

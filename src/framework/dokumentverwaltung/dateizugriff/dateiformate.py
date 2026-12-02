@@ -6,7 +6,7 @@ from __future__ import annotations
 import logging
 import os
 
-from framework.dokumentverwaltung.dateizugriff import sicher_schreiben
+import framework.dokumentverwaltung.dateizugriff.sicher_schreiben as sicher_schreiben
 from core.dokument import DocumentIOError
 
 _log = logging.getLogger("lunivo.dateien")

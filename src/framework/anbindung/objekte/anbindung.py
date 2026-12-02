@@ -3,7 +3,7 @@ from __future__ import annotations
 
 
 import core.layout.drucklayout.ausgabe.objekte as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def dunkler(farbe: tuple[int, int, int, int], faktor: int = 200) -> tuple[int, int, int, int]:

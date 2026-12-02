@@ -4,7 +4,7 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
 
-from vcl.qt.widgets.bausteine import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
 from vcl.qt.widgets.bausteine.farben import KACHEL_GRUND, Farbe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen

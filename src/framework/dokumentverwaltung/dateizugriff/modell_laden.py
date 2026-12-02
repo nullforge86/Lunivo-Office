@@ -8,7 +8,7 @@ import os
 from dataclasses import dataclass
 
 from core.dokument import Dokument
-from framework.dokumentverwaltung.dateizugriff import dateiformate as D
+import framework.dokumentverwaltung.dateizugriff.dateiformate as D
 from core.dokument import DocumentIOError, IOReport
 
 

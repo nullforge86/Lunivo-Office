@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 import core.text as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def hat_struktur(text: str) -> bool:

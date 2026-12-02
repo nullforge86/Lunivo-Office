@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 import core.layout.drucklayout.ausgabe.text as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def pfad_verformen(ops: Sequence, fx: Mapping | None) -> Sequence:

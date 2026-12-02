@@ -66,7 +66,7 @@ def ausgabe_oeffnen(kennung: int, nur_formular: bool = False, versteckt: bool = 
 
 def ausgabe_aus_geruest(zeilen: Sequence[str], benutzer: Mapping[str, str], heute: str) -> int:
     """Die Ausgabe eines neuen Dokuments mit dem Gerüst einer Dokumentvorlage (für das Vorschaubild der Vorlage); → Nummer der Ausgabe."""
-    from core.bearbeitung import Bearbeitungssitzung
+    from core.bearbeitung.sitzung import Bearbeitungssitzung
     from core.dokument import geruest_schreiben, neues_dokument
     sitzung = Bearbeitungssitzung(neues_dokument())
     geruest_schreiben(sitzung, zeilen, benutzer, heute)

@@ -9,7 +9,7 @@ def menue_rect(r: QRectF) -> QRectF:
     return QRectF(r.right() - 28, r.y() + 6, 24, SBW.katalog().kopf_hoehe + 4)
 
 
-def zeichnen(p: QPainter, bl: SBW.Sprechblase, r: QRectF, font: SBW.BlasenSchrift, druck: bool = False) -> None:
+def sprechblase_zeichnen(p: QPainter, bl: SBW.Sprechblase, r: QRectF, font: SBW.BlasenSchrift, druck: bool = False) -> None:
     """Eine Blase zeichnen wie eine Karte: Kreis mit Initial, Name fett, Datum, Menüzeichen, darunter der Text — Farben des Designs, Kreis in der Farbe des Kommentars. Gezeichnet vom Kern."""
     from PySide6.QtGui import QGuiApplication, QPalette
     from vcl.qt.rendering.formen.anzeige import raster_malen

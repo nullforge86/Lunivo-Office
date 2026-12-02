@@ -12,8 +12,8 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
 
@@ -25,7 +25,7 @@ from vcl.qt.widgets.dialoge.ki.modell_zuweisung import modell_felder_fuellen
 
 
 from vcl.qt.widgets.seitenleisten.vorlagen import AufklappBereich
-from vcl.qt.widgets.dialoge.dokument import ErstellenFenster
+from vcl.qt.widgets.dialoge.dokument.erstellen import ErstellenFenster
 
 
 
@@ -97,7 +97,7 @@ class KIAssistentDialog(ErstellenFenster):
     def __init__(self, fenster):
         from writer.funktionen.ki import verzoegerung_max, verzoegerung_min, verzoegerung_vorgabe
         from vcl.qt.widgets.menues.dropdown.auswahl import SymbolWahl
-        from vcl.qt.widgets.bausteine.interaktion.felder import spin
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import spin
         t = TEXTE_ASSISTENT
         super().__init__(fenster, t["titel"], t["hinweis"], [e[0] for e in KD.vorlagen_assistent()], meldung=t["meldung"])
         g = self.gitter

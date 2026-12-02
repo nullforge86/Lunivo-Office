@@ -6,7 +6,8 @@ import re
 
 from core.dokument import Absatz, InlineObjekt, Lauf
 from core.formatvorlagen import wirksames_absatzformat, wirksames_zeichenformat
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import PT_JE_PX, _ABSATZ, _STIL, _Nicht, _farbe, _markenname
 
 

@@ -5,7 +5,7 @@ import re
 
 from core.dokument.abschnitte import PageSettings
 from core.dokument import DocumentIOError, IOReport
-from filter.rtf import bilder
+import filter.rtf.bilder as bilder
 from filter.rtf.gruppen import gruppe_ende, gruppentext, ziel_beginnen
 from filter.rtf.modell import Ziel
 from filter.rtf.steuerwoerter import steuerwort

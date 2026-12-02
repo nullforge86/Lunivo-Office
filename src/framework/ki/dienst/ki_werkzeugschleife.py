@@ -6,9 +6,9 @@ import json
 import urllib.error
 from collections.abc import Sequence
 
-from framework.ki import anbieter as T
-from framework.ki import anbieter as M
-from framework.ki import anbieter as MF
+import framework.ki.transport as T
+import framework.ki.anbieter as M
+import framework.ki.transport as MF
 from framework.schnittstellen.datentypen import JsonObjekt, KiAntwort, KiOptionen, McpServer
 
 MAX_RUNDEN = 6

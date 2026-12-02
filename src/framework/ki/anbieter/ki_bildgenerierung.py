@@ -7,8 +7,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-from framework.ki.anbieter import ki_transport as T
-from framework.ki.dienst import EIGEN_MARKE
+import framework.ki.transport as T
+from framework.ki.konfiguration import EIGEN_MARKE
 from framework.schnittstellen.datentypen import JsonObjekt, KiAnbieter, KiAntwort
 
 

@@ -13,7 +13,7 @@ from core.listen import nummer_text
 from core.geometrie import Rect, mm_to_px
 from core.textsatz import TextLayoutEngine
 from core.textsatz import absatz_setzen
-from core.layout.drucklayout import formatwerte as F
+import core.layout.drucklayout.formatwerte as F
 from core.layout.drucklayout.ergebnis import Ergebnis, Platz
 
 AUSRICHTUNG = {"left": "left", "center": "center", "right": "right"}

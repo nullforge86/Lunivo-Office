@@ -1,4 +1,4 @@
-"""Frei objekt daten: aus ``vcl.qt.rendering.formen.frei_objekt`` herausgelöst."""
+"""Frei objekt daten: aus ``vcl.qt.rendering.formen.freiobjekt.frei_objekt`` herausgelöst."""
 from __future__ import annotations
 
 from core.dokument import angabe_von

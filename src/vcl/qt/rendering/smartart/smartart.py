@@ -57,7 +57,7 @@ def kann(ed, was: str, richtung: str = "") -> bool:
 # ---- Zeichnen: gemeinsamer Zustand, Hilfen ---------------------------------------------------------------------------------------------
 def zeichnen_mit_knoten(daten: dict) -> tuple[QImage, dict[str, QRectF]]:
     """Das SmartArt als Bild und dazu die Rechtecke aller Knoten (id → QRectF in Bildpunkten dieses Bildes)."""
-    from vcl.qt.rendering.smartart import smartart_zeichnen as zeichner
+    import vcl.qt.rendering.smartart.smartart_zeichnen as zeichner
     from writer.anbindung import zeichnen as ZW
 
     kn = knoten_von(daten)
@@ -88,7 +88,7 @@ def knoten_rechtecke(daten: dict, b: float = 0, h: float = 0) -> dict[str, QRect
 
 def bild_rechtecke(daten: dict, b: float = 0, h: float = 0) -> dict[str, QRectF]:
     """id → QRectF des Bildfelds der Knoten (nur Layouts mit Bildfeld, sonst leer), umgerechnet wie ``knoten_rechtecke``."""
-    from vcl.qt.rendering.smartart import smartart_zeichnen as zeichner
+    import vcl.qt.rendering.smartart.smartart_zeichnen as zeichner
     img, _reg = zeichnen_mit_knoten(daten)
     felder = dict(zeichner._ZU["bildreg"])
     if not (b and h):
@@ -99,7 +99,7 @@ def bild_rechtecke(daten: dict, b: float = 0, h: float = 0) -> dict[str, QRectF]
 
 def punkt_rechtecke(daten: dict, b: float = 0, h: float = 0) -> dict[str, tuple[QRectF, bool]]:
     """id → (QRectF des Felds mit den Aufzählungspunkten des Knotens, Überschrift steht mit im Feld), umgerechnet wie ``knoten_rechtecke``."""
-    from vcl.qt.rendering.smartart import smartart_zeichnen as zeichner
+    import vcl.qt.rendering.smartart.smartart_zeichnen as zeichner
     img, _reg = zeichnen_mit_knoten(daten)
     felder = dict(zeichner._ZU["punktreg"])
     if not (b and h):
@@ -124,11 +124,11 @@ def _inline_aendern(ed, neu: dict) -> bool:
 def aendern(ed, **felder) -> bool:
     """Daten des gewählten SmartArt ändern und neu zeichnen (Breite bleibt, Seitenverhältnis folgt). Ein neuer ``text`` (anders als der zu den
     Knoten gehörende) ersetzt die Knoten; ``knoten=None``, ``auswahl=None``, ``hierarchie=None`` und ``rtl=None`` entfernen die Angabe."""
-    from vcl.qt.rendering import formen as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     neu = {k: v for k, v in felder.items() if v is not None or k in ("knoten", "auswahl", "hierarchie", "rtl", "format")}
     neu = SM.text_gegen_knoten(daten_der_auswahl(ed), neu)
     if FO.art_gewaehlt(ed) == "smartart":
-        return FO.frei_objekt_aendern(ed, "smartart", **neu) if neu else True
+        return FO.aendern(ed, "smartart", **neu) if neu else True
     return _inline_aendern(ed, neu)
 
 
@@ -154,8 +154,8 @@ def _knoten_rechtecke_gemerkt(ed, d: dict, b: float, h: float) -> dict:
 def knoten_bei(ed, pos) -> str | None:
     """Die Id des Knotens unter ``pos`` (QPointF im Editor, dieselben Koordinaten wie die Rechtecke von ``ed._frei_liste()``) im gewählten SmartArt;
     Drehung und Zoom sind berücksichtigt. Kein Treffer: None."""
-    from vcl.qt.rendering import formen as FO
-    z = FO.frei_objekt_ziel(ed)
+    import vcl.qt.rendering.formen.freiobjekt as FO
+    z = FO.ziel(ed)
     if z is None or z[0] != "smartart":
         return None
     _art, d, _oid, a, _bild_ = z
@@ -170,8 +170,8 @@ def knoten_bei(ed, pos) -> str | None:
 
 def bildfeld_bei(ed, pos) -> str | None:
     """Die Id des Knotens, dessen Bildfeld unter ``pos`` liegt (Koordinaten wie ``knoten_bei``), im gewählten SmartArt; sonst None."""
-    from vcl.qt.rendering import formen as FO
-    z = FO.frei_objekt_ziel(ed)
+    import vcl.qt.rendering.formen.freiobjekt as FO
+    z = FO.ziel(ed)
     if z is None or z[0] != "smartart":
         return None
     _art, d, _oid, a, _bild_ = z
@@ -184,8 +184,8 @@ def bildfeld_bei(ed, pos) -> str | None:
 
 def punktfeld_bei(ed, pos) -> str | None:
     """Die Id des Knotens, dessen Feld mit den Aufzählungspunkten unter ``pos`` liegt (Koordinaten wie ``knoten_bei``); sonst None."""
-    from vcl.qt.rendering import formen as FO
-    z = FO.frei_objekt_ziel(ed)
+    import vcl.qt.rendering.formen.freiobjekt as FO
+    z = FO.ziel(ed)
     if z is None or z[0] != "smartart":
         return None
     _art, d, _oid, a, _bild_ = z

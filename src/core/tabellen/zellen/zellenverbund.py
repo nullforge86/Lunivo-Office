@@ -5,7 +5,7 @@ from core.dokument import Absatz, Zelle
 from core.bearbeitung import BearbeitungsFehler
 
 
-def _anker(gitter: list):
+def verbund_anker(gitter: list):
     for z, zeile in enumerate(gitter):
         for s, c in enumerate(zeile):
             if c is not None and c.verdeckt_von is None:
@@ -19,7 +19,7 @@ def verbinden(gitter: list, zeile: int, spalte: int, zeilen: int, spalten: int) 
     g = [list(z) for z in gitter]
     inhalt: list = []
     weg: list = []
-    for z, s, c in list(_anker(g)):
+    for z, s, c in list(verbund_anker(g)):
         drin_z = zeile <= z and z + c.zeilenspanne <= zeile + zeilen
         drin_s = spalte <= s and s + c.spaltenspanne <= spalte + spalten
         beruehrt = z < zeile + zeilen and z + c.zeilenspanne > zeile and s < spalte + spalten and s + c.spaltenspanne > spalte
@@ -46,6 +46,6 @@ def ist_leer(zelle: Zelle) -> bool:
     return len(zelle.bloecke) == 1 and isinstance(zelle.bloecke[0], Absatz) and zelle.bloecke[0].laenge == 0
 
 
-def _aufteilung(gesamt: int, teile_: int) -> list:
+def verbund_aufteilung(gesamt: int, teile_: int) -> list:
     grund, rest = divmod(gesamt, teile_)
     return [grund + (1 if i < rest else 0) for i in range(teile_)]

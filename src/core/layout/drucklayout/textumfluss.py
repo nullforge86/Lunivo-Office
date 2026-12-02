@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from core.dokument import Rahmen
 from core.geometrie import Rect
-from core.layout.drucklayout import formatwerte as F
+import core.layout.drucklayout.formatwerte as F
 from core.layout.drucklayout.ergebnis import Platz
 from core.layout.drucklayout.geometrie import MIN_SPALTENBREITE
 

@@ -1,7 +1,7 @@
 """Befehle der Funktion „Felder“ (Formularfelder im Text): Textfeld, Kontrollkästchen, Schaltfläche und das Umschalten eines Kästchens per Klick."""
 from __future__ import annotations
 
-from core import dokument as formularfelder
+from core.objekte.textfelder import modell as formularfelder
 from framework.befehle.felder.formular import _geschuetzt, _sitzung
 
 

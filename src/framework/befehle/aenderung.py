@@ -8,7 +8,8 @@ from __future__ import annotations
 import datetime
 from collections.abc import Callable
 
-from core.bearbeitung import BearbeitungsFehler, Kontext
+from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.sitzung import Kontext
 from framework.ereignisse import melder
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.sitzungen import sitzung as _steuerung

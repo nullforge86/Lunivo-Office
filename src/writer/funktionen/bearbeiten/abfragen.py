@@ -6,76 +6,76 @@ from framework.befehle import bearbeiten as _befehle
 
 def rohtext(kennung: int) -> str:
     """Der Text des Dokuments mit U+2029 zwischen den Absätzen."""
-    return _befehle.abfragen_rohtext(kennung)
+    return _befehle.rohtext(kennung)
 
 
 def tab_abstand(kennung: int) -> float:
     """Der Standardabstand der Tabulatoren des Dokuments in Bildpunkten."""
-    return _befehle.abfragen_tab_abstand(kennung)
+    return _befehle.tab_abstand(kennung)
 
 
 def ueberschriftsebene_an_marke(kennung: int) -> int:
     """Die Gliederungsebene des Absatzes an der Schreibmarke (0 = Fließtext)."""
-    return _befehle.abfragen_ueberschriftsebene_an_marke(kennung)
+    return _befehle.ueberschriftsebene_an_marke(kennung)
 
 
 def tabellen_ohne_rahmen(kennung: int) -> list[tuple[int, int]]:
     """(Stelle des Tabellenanfangs, Tabellen-Id) aller Tabellen ohne Rahmen, nach der Stelle geordnet."""
-    return list(_befehle.abfragen_tabellen_ohne_rahmen(kennung))
+    return list(_befehle.tabellen_ohne_rahmen(kennung))
 
 
 def aehnlich_formatiert(kennung: int) -> list[tuple[int, int]]:
     """Alle Strecken (von, bis) mit derselben Zeichenformatierung wie das Zeichen an der Schreibmarke."""
-    return list(_befehle.abfragen_aehnlich_formatiert(kennung))
+    return list(_befehle.aehnlich_formatiert(kennung))
 
 
 def objekte_nach_stelle(kennung: int) -> list[tuple[int, str, int]]:
     """(Stelle, Art, Id) aller Objekte – ``text`` oder ``frei`` – nach der Stelle geordnet."""
-    return list(_befehle.abfragen_objekte_nach_stelle(kennung))
+    return list(_befehle.objekte_nach_stelle(kennung))
 
 
 def seitenzahl_setzen(kennung: int, bereich: str, erster_absatz: int | None, abschnitt: int, ort: str, ausrichtung: str, muster: str, zahlformat: str | None,
                       start: int | None = None, kapitel: tuple[int, str] | None = None, mit_start: bool = False) -> bool:
     """Seitenzahl in Kopf- oder Fußzeile für das Dokument, ab einem Absatz (neuer Abschnitt) oder einen Abschnitt."""
-    return _befehle.abfragen_seitenzahl_setzen(kennung, bereich, erster_absatz, abschnitt, ort, ausrichtung, muster, zahlformat, start, kapitel, mit_start)
+    return _befehle.seitenzahl_setzen(kennung, bereich, erster_absatz, abschnitt, ort, ausrichtung, muster, zahlformat, start, kapitel, mit_start)
 
 
 def objektliste(kennung: int) -> list[tuple[int, str, int, str]]:
     """(Stelle, ``text`` | ``frei``, Id, Objektart) aller Objekte: erst die im Text in Dokumentreihenfolge, dann die frei positionierten."""
-    return list(_befehle.abfragen_objektliste(kennung))
+    return list(_befehle.objektliste(kennung))
 
 
 def tabellenstellen(kennung: int) -> list[int]:
     """Die Stellen der Tabellenanfänge aller Tabellen (auch geschachtelter), aufsteigend."""
-    return list(_befehle.abfragen_tabellenstellen(kennung))
+    return list(_befehle.tabellenstellen(kennung))
 
 
 def barrierefreiheit_befund(kennung: int) -> _befehle.Barrierebefund:
     """Was die Prüfung der Barrierefreiheit im Dokument gezählt hat (unveränderliche Angaben des Frameworks)."""
-    return _befehle.abfragen_barrierefreiheit_befund(kennung)
+    return _befehle.barrierefreiheit_befund(kennung)
 
 
 def ueberschriften(kennung: int) -> list[tuple[int, int, str]]:
     """(Stelle des Absatzanfangs im Rohtext, Gliederungsebene, Text) aller Überschriften mit Text, in Dokumentreihenfolge."""
-    return list(_befehle.abfragen_ueberschriften(kennung))
+    return list(_befehle.ueberschriften(kennung))
 
 
 def seitenzahl_vorgabe_setzen(kennung: int, ort: str, ausrichtung: str) -> bool:
     """Seitenzahl nach einer Vorgabe der Galerie in Kopf- oder Fußzeile des Abschnitts an der Schreibmarke."""
-    return _befehle.abfragen_seitenzahl_vorgabe_setzen(kennung, ort, ausrichtung)
+    return _befehle.seitenzahl_vorgabe_setzen(kennung, ort, ausrichtung)
 
 
 def seitenzahlen_entfernen(kennung: int) -> bool | None:
     """Die Seitenzahlen aus Kopf- und Fußzeile des Abschnitts an der Schreibmarke nehmen; ``None``, wenn dort keine steht."""
-    return _befehle.abfragen_seitenzahlen_entfernen(kennung)
+    return _befehle.seitenzahlen_entfernen(kennung)
 
 
 def toc_optionen(kennung: int) -> dict | None:
     """Einstellungen des ersten Inhaltsverzeichnisses im Dokument (None, wenn es keines gibt)."""
     from writer.werte import eigene_kopie
-    return eigene_kopie(_befehle.abfragen_toc_optionen(kennung))
+    return eigene_kopie(_befehle.toc_optionen(kennung))
 
 
 def silbentrennung_verfuegbar(sprache: str) -> bool:
     """Gibt es für die Sprache eine Silbentrennung?"""
-    return _befehle.abfragen_silbentrennung_verfuegbar(sprache)
+    return _befehle.silbentrennung_verfuegbar(sprache)

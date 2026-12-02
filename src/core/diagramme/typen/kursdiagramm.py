@@ -1,13 +1,13 @@
-"""Kursdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Kursdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
-from core.diagramme.achsen import _skala, _zahl
-from core.layout.drucklayout.ausgabe.diagramm import _Z
+from core.diagramme.achsen import achsenskala, zahl_text
+from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf
 
 
 # ---- Kurs ---------------------------------------------------------------------------------------------------------------------
-def _kurs(z: _Z, f: Rect) -> None:
+def kurs_zeichnen(z: Zeichenlauf, f: Rect) -> None:
     v, b = z.v, z.b
     kat, reihen = v["kat"], v["reihen"]
     art = v["art"]
@@ -18,7 +18,7 @@ def _kurs(z: _Z, f: Rect) -> None:
     eroeff = holen("Eröffnung") if art in ("kurs_ohts", "kurs_vohts") else None
     volumen = holen("Volumen") if art in ("kurs_vhts", "kurs_vohts") else None
     n = len(kat)
-    lo, hi, schritt = _skala({}, hoch + tief + schluss, False)
+    lo, hi, schritt = achsenskala({}, hoch + tief + schluss, False)
     lo = min(lo, min(tief + schluss) if tief else lo)
     unten_h = 24.0
     vol_h = f.height * 0.22 if volumen else 0.0
@@ -28,7 +28,7 @@ def _kurs(z: _Z, f: Rect) -> None:
     for g in range(ringe + 1):
         y = p.bottom - p.height * g / ringe
         b.draw_line(Point(p.x, y), Point(p.right, y), Style(color=z.raster, width=1))
-        z.text_(_zahl(lo + g * (hi - lo) / ringe), Rect(f.x + 2, y - 7, 34, 14), "right")
+        z.text_(zahl_text(lo + g * (hi - lo) / ringe), Rect(f.x + 2, y - 7, 34, 14), "right")
     gruppe = p.width / max(1, n)
     for j in range(n):
         x = p.x + (j + 0.5) * gruppe

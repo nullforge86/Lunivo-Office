@@ -3,7 +3,7 @@ Eigenschaften (``docx_roh``) und die Stile der Datei als Formatvorlagen des Mode
 from __future__ import annotations
 
 from core.dokument import Formatvorlage
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_leser_hilfen import PX_JE_TWIP, _STIL_VORLAGE, _TAB_ART, _TAB_FUELL, _W, _Nicht, _bereinigt, _ppr_dict, _rpr_dict, _val
 
 

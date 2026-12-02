@@ -154,7 +154,7 @@ class Ausgabe:
             r = QRectF(x_blase, y, breite, hh)
             if k.linien:
                 SB.verbindung(p, bl, x_seite + b if rechts else x_seite, y_text, r, rechts)
-            SB.sprechblasen_zeichnen(p, bl, r, font, druck=True)
+            SB.sprechblase_zeichnen(p, bl, r, font, druck=True)
         p.restore()
 
     def bild(self, n: int, zoom: float = 1.0, wasserzeichen: str = "") -> QImage:
@@ -226,7 +226,7 @@ def _vektor_drucken(printer, a, seiten: list, ein: dict) -> bool:
             os.unlink(ziel)
 
 
-def drucken(printer, kennung: int, ein: dict) -> int:
+def dokument_drucken(printer, kennung: int, ein: dict) -> int:
     """Druckt das Dokument ``kennung`` nach der Wahl ``ein`` (Ergebnis des Druckfensters). → Zahl der gedruckten Blätter."""
     from PySide6.QtPrintSupport import QPrinter
     a = Ausgabe(kennung, nur_formular=bool(ein.get("nur_formular")), optionen=ein.get("optionen"))

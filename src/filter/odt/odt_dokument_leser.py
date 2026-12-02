@@ -12,7 +12,7 @@ import zipfile
 
 from core.dokument import Abschnitt, Absatz, FreiesObjekt, InlineObjekt, Kommentar, Lauf, ListenDefinition, ListenEbene, Note, Tabelle, Zelle, neues_dokument, normalisiere
 from core.formatvorlagen import eingebaute_vorlagen
-from filter.odt import odt_formen as OF
+import filter.odt.odt_formen as OF
 from filter.odt.odt_modell_leser import _Leser, _farbe, _xml
 from filter.odt.odt_xml import GRENZE_BYTES, _kurz, _px, _pt, _q
 from core.dokument import DocumentIOError

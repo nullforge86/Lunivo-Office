@@ -1,6 +1,6 @@
 """Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten). Keine Oberfläche.
 
-Eine Form bleibt ein freies Objekt der Art ``form`` (``vcl/qt/rendering/formen/frei_objekt.py``); bei der Freiform trägt ihre Angabe ``daten["punkte"]`` den
+Eine Form bleibt ein freies Objekt der Art ``form`` (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``); bei der Freiform trägt ihre Angabe ``daten["punkte"]`` den
 Pfad als Liste von Elementen ``[typ, x, y]`` (x, y als Anteil 0..1 des Zeichenrechtecks der Form, also unabhängig von der Größe):
 
     0 ``M`` Anfang eines Teilpfads · 1 ``L`` Gerade bis hierher · 2 ``C`` erster Kurven-Steuerpunkt · 3 ``D`` zweiter Steuerpunkt, danach der
@@ -56,13 +56,13 @@ def aus_pfad(pfad: QPainterPath, r: QRectF) -> list[list]:
 
 def aus_form(daten: dict, b: float, h: float) -> list[list]:
     """Die Punktliste der gewählten Form in ihrer Größe (Pfeilspitzen der Linien werden zu eigenen Teilpfaden)."""
-    from vcl.qt.rendering.formen import formen_katalog as K
+    import vcl.qt.rendering.formen.formen_katalog as K
     r = innen(daten, b, h)
     name = daten.get("form", "Rechteck")
     if daten.get("punkte"):
         return [list(e) for e in daten["punkte"]]
-    if K.hat(name):
-        p = K.pfad(name, r, daten.get("adj"))
+    if K.form_vorhanden(name):
+        p = K.form_pfad(name, r, daten.get("adj"))
     else:
         p = QPainterPath(); p.addRect(r)
     return aus_pfad(p, r)
@@ -205,7 +205,7 @@ def naechste_kante(punkte: list, x: float, y: float, b: float, h: float):
     return best
 
 
-def einfuegen(punkte: list, x: float, y: float, b: float, h: float, toleranz: float = 6.0) -> tuple[list[list], int] | None:
+def freiform_einfuegen(punkte: list, x: float, y: float, b: float, h: float, toleranz: float = 6.0) -> tuple[list[list], int] | None:
     """Einen Punkt auf der nächsten Kante einfügen (bei einer Kurve wird sie dort geteilt, ihre Form bleibt). → (neue Liste, Index des
     neuen Punkts) oder None, wenn keine Kante näher als ``toleranz`` Bildpunkte liegt."""
     k = naechste_kante(punkte, x, y, b, h)

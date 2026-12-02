@@ -142,7 +142,7 @@ def svg_datei(name: str, farbe: str) -> str:
     return datei.replace("\\", "/")
 
 
-def _pixmap(name: str, farbe: str, px: int) -> QPixmap:
+def symbol_pixmap(name: str, farbe: str, px: int) -> QPixmap:
     key = (name, farbe, px)
     if key in _CACHE:
         return _CACHE[key]
@@ -184,7 +184,7 @@ def _hybrid_pixmap(datei: str, px: int, aus: bool) -> QPixmap:
 
 def _hybrid_icon(name: str, px: int) -> QIcon | None:
     """Das Hybrid-Symbol zu ``name`` in hell oder dunkel — nur, wenn es eines gibt und das Symbol nicht vom Nutzer getauscht wurde."""
-    from vcl.qt.widgets.bausteine.symbole.bauteile import symbole_hybrid
+    import vcl.qt.widgets.bausteine.symbole.bauteile.symbole_hybrid as symbole_hybrid
     if pfade().get(name) != pfade_original().get(name):
         return None
     dunkel = QApplication.palette().color(QPalette.Window).lightness() < 128      # Grund dunkel (nicht die Schriftfarbe: Band und Knöpfe setzen sie teils eigens)
@@ -213,16 +213,16 @@ def icon(name: str, px: int = 20, farbe: str | None = None) -> QIcon:
         normal = Farbe.SYMBOL_HELL
     off = pal.color(QPalette.Disabled, QPalette.ButtonText).name()
     import vcl.qt.widgets.bausteine.farben.thema as _thema
-    if not farbe and not _thema._MINT:                   # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
+    if not farbe and not _thema.MINT:                   # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
         normal = SYMBOL_STRICH_HELL if QApplication.palette().color(QPalette.Window).lightness() < 128 else SYMBOL_STRICH_DUNKEL
     if farbe:                                            # feste Farbe, z. B. dunkle Symbole auf dem grünen Kopf im Thema Mint
         normal, off = farbe, Farbe.SYMBOL_AUS_AKZENT   # ausgegraut: gedämpftes Grün, bleibt auf dem Hellgrün sichtbar
     ic = QIcon()
-    ic.addPixmap(_pixmap(name, normal, px), QIcon.Normal)
-    ic.addPixmap(_pixmap(name, off, px), QIcon.Disabled)
+    ic.addPixmap(symbol_pixmap(name, normal, px), QIcon.Normal)
+    ic.addPixmap(symbol_pixmap(name, off, px), QIcon.Disabled)
     import vcl.qt.widgets.bausteine.farben.thema as thema
-    if thema._MINT and not farbe:                        # Mint: eingeschaltet = hellgrüner Grund, darauf immer dunkle Symbole
-        dunkel = _pixmap(name, Farbe.AUF_AKZENT, px)
+    if thema.MINT and not farbe:                        # Mint: eingeschaltet = hellgrüner Grund, darauf immer dunkle Symbole
+        dunkel = symbol_pixmap(name, Farbe.AUF_AKZENT, px)
         for modus in (QIcon.Normal, QIcon.Active, QIcon.Selected):
             ic.addPixmap(dunkel, modus, QIcon.On)
     return ic
@@ -254,7 +254,7 @@ def icon_aus_pfad(pfad: str, px: int = 20) -> QIcon:
         pm.setDevicePixelRatio(2)
         ic.addPixmap(pm, modus)
     import vcl.qt.widgets.bausteine.farben.thema as thema
-    if thema._MINT:                                      # Mint: eingeschaltet = hellgrüner Grund, darauf dunkle Symbole
+    if thema.MINT:                                      # Mint: eingeschaltet = hellgrüner Grund, darauf dunkle Symbole
         img = QImage(px * 2, px * 2, QImage.Format_ARGB32_Premultiplied)
         img.fill(Qt.transparent)
         p = QPainter(img)
@@ -265,6 +265,17 @@ def icon_aus_pfad(pfad: str, px: int = 20) -> QIcon:
         for modus in (QIcon.Normal, QIcon.Active, QIcon.Selected):
             ic.addPixmap(pm, modus, QIcon.On)
     return ic
+
+
+def faktor() -> float:
+    """Aktuelle Größe der Symbole."""
+    return FAKTOR
+
+
+def faktor_setzen(wert: float) -> None:
+    """Setzt die Größe der Symbole."""
+    global FAKTOR
+    FAKTOR = wert
 
 
 def leeren() -> None:

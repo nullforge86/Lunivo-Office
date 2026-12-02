@@ -5,7 +5,8 @@ from __future__ import annotations
 import re
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 from filter.docx.docx_leser_hilfen import _ABSCHNITT_ART, _NS, _W, _ZAHLENART, _Nicht, _name, _ppr_dict, _val, _zahl
 
 

@@ -84,7 +84,7 @@ def zuschneiden(img: QImage, links: int, oben: int, rechts: int, unten: int) -> 
     return img.copy(r) if r.width() > 0 and r.height() > 0 else img
 
 
-def drehen(img: QImage, art: str) -> QImage:
+def bild_drehen(img: QImage, art: str) -> QImage:
     from PySide6.QtGui import QTransform
     if art == "rechts":
         return img.transformed(QTransform().rotate(90))

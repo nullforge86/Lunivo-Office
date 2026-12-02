@@ -34,5 +34,5 @@ DATEI = {"name": "Datei", "gruppen": [
 ]}
 
 
-def bauen(register: dict) -> dict:
+def datei_reiter_bauen(register: dict) -> dict:
     return DATEI

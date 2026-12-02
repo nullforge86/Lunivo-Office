@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
-from core.bearbeitung import Bearbeitungssitzung
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 from core.dokument import neues_dokument
 from core.aenderungsverfolgung.vergleich import STANDARD as _MARKUP_STANDARD
 from core.formatvorlagen import eingebaute_vorlagen

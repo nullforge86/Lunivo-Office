@@ -4,7 +4,9 @@ from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from vcl.qt.rendering.formen import Linie  # noqa: F401
-from vcl.qt.widgets.bausteine import FarbPalette, RahmenMenue, RasterAuswahl  # noqa: F401
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
 
 
@@ -34,7 +36,7 @@ class TextVorlagenBefehle:
         """Fenster „Neue Formatvorlage“ (Baukasten); die Werte kommen vom Absatz an der Schreibmarke."""
         from writer import vorlagenkatalog as stile
         from vcl.qt.widgets.dialoge.formatierung import FormatvorlageDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = FormatvorlageDialog(self.w, start=(self.ed.stil_aus_auswahl() if self.ed else None), belegt=self._taste_belegt,
                                 standard_tab_mm=self.ed.standard_tab_mm() if self.ed else None)
         if not ausfuehren(d):
@@ -56,7 +58,7 @@ class TextVorlagenBefehle:
         """Rechtsklick auf eine Vorlage in der Galerie ▸ Ändern …: dasselbe Fenster, der Name steht fest."""
         from writer import vorlagenkatalog as stile
         from vcl.qt.widgets.dialoge.formatierung import FormatvorlageDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = FormatvorlageDialog(self.w, aendern=name, belegt=self._taste_belegt, standard_tab_mm=self.ed.standard_tab_mm() if self.ed else None)
         if not ausfuehren(d):
             return

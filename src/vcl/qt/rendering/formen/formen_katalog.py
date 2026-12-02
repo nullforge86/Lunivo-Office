@@ -253,7 +253,7 @@ def namen() -> list[str]:
     return list(_ALLE)
 
 
-def hat(name: str) -> bool:
+def form_vorhanden(name: str) -> bool:
     return name in _ALLE
 
 
@@ -263,13 +263,13 @@ def ist_linie(name: str) -> bool:
 
 def anpassbar(name: str) -> bool:
     """Hat die Form Anpassungsgriffe (siehe ``formen_anpassen``)?"""
-    from vcl.qt.rendering.formen import formen_anpassen as A
+    import vcl.qt.rendering.formen.formen_anpassen as A
     return name in _ALLE and A.anpassbar(name)
 
 
-def pfad(name: str, r: QRectF, adj=None) -> QPainterPath:
+def form_pfad(name: str, r: QRectF, adj=None) -> QPainterPath:
     """Der Pfad der Form in ``r``; ``adj`` = Parameter der Anpassungsgriffe (fehlt er oder hat die Form keine, gilt die Standardform)."""
     if adj and anpassbar(name):
-        from vcl.qt.rendering.formen import formen_anpassen as A
+        import vcl.qt.rendering.formen.formen_anpassen as A
         return A.pfad(name, r, adj)
     return _ALLE[name](r)

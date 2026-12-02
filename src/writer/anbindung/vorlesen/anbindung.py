@@ -51,7 +51,7 @@ def beenden() -> None:
 
 def vorlesetext(kennung: int, von: int = 0, bis: int | None = None) -> str:
     """Der Text des Dokuments ``kennung`` von ``von`` bis ``bis`` (Stellen im Rohtext) zum Vorlesen."""
-    return _befehle.abfragen_vorlesetext(kennung, von, bis)
+    return _befehle.vorlesetext(kennung, von, bis)
 
 
 def lies_vor(text: str, stimme: str = "", tempo: int = 0) -> bool:

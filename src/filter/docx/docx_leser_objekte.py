@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from core.dokument import FreiesObjekt, InlineObjekt
 from core.objekte.bilder.modell import format_erkennen
-from filter.docx import docx_erhalt as E, docx_formen as F
+import filter.docx.docx_erhalt as E
+import filter.docx.docx_formen as F
 from filter.docx.docx_bildeffekte import effekte_aus_element
 from filter.docx.docx_leser_hilfen import _BILDER, _NS, _R, _W, _Nicht, _val
 
@@ -40,7 +41,7 @@ class LeserObjekte:
 
     def _diagramm(self, daten, inline) -> InlineObjekt:
         """Natives Word-Diagramm als Objekt der Art „diagramm“: Rubriken, Reihen und Werte im Modell, gezeichnet vom Kern; der Diagrammteil bleibt zum Zurückschreiben erhalten."""
-        from filter.docx import docx_diagramm
+        import filter.docx.docx_diagramm as docx_diagramm
         chart = next((e for e in daten.iter() if isinstance(e.tag, str) and e.tag.endswith("}chart")), None)
         rid = chart.get(_R + "id") if chart is not None else None
         teil = self.d.part.related_parts.get(rid) if rid else None

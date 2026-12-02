@@ -82,7 +82,7 @@ class DateienDruckenBaustein:
     def drucke_nach_wahl(self, t, e: dict) -> None:
         """Druckt das Blatt `t` nach der Wahl `e` (Druckfenster oder Menü ▸ Drucken)."""
         from PySide6.QtPrintSupport import QPrinterInfo
-        from vcl.qt.drucken import drucken_drucken as drucken
+        from vcl.qt.drucken import dokument_drucken as drucken
         self.druck_merken(e)
         info = QPrinterInfo.printerInfo(e["drucker"]) if e["drucker"] else QPrinterInfo()
         pr = QPrinter(info, QPrinter.HighResolution if self.settings.get_bool("drucken/hoch", True) else QPrinter.ScreenResolution) \

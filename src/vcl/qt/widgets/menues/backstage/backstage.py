@@ -27,7 +27,7 @@ from vcl.qt.widgets.bausteine.skalierung import text as _t
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import befehlsseite_befehlsseite as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
 from vcl.qt.widgets.bausteine.symbole.medien import datei_symbol
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
@@ -179,7 +179,7 @@ class Backstage(QWidget):
         return ph
 
     def _optionen_zeigen(self) -> None:
-        from vcl.qt.widgets.dialoge import OptionenAnsicht
+        from vcl.qt.widgets.dialoge.optionen import OptionenAnsicht
         ph = self._seite_sicher("optionen")
         self._links.hide()                                           # die Optionen füllen die ganze Breite; das Menü ist für die Dauer weg
         if ph._ansicht is None:

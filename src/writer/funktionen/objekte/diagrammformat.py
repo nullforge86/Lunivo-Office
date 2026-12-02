@@ -6,7 +6,7 @@ from writer.werte import unveraenderlich
 
 
 def diagramm_vertikal_ausrichtungen() -> tuple[tuple[str, str], ...]:
-    return unveraenderlich(befehle.diagrammformat_VERTIKAL)
+    return unveraenderlich(befehle.DIAGRAMM_VERTIKAL)
 
 
 def diagramm_strichtypen() -> tuple[tuple[str, str], ...]:

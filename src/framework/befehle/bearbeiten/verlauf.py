@@ -75,7 +75,7 @@ def nachverfolgen_setzen(kennung: int, an: bool) -> None:
     _sitzung(kennung).nachverfolgen = bool(an)
 
 
-def geaendert(kennung: int) -> bool:
+def dokument_geaendert(kennung: int) -> bool:
     """Ob das Dokument seit dem letzten Merken geändert wurde."""
     return bool(_sitzung(kennung).geaendert)
 
@@ -108,7 +108,7 @@ def stempeln(kennung: int, autor: str) -> None:
     s.datum = datetime.datetime.now().replace(microsecond=0).isoformat()
 
 
-def beobachten(kennung: int) -> None:
+def aenderungen_beobachten(kennung: int) -> None:
     """Ab jetzt meldet das Framework jede Änderung des Dokuments als Ereignis ``GEAENDERT`` mit der Kennung in den Daten."""
     from framework.ereignisse import melder
     from framework.schnittstellen.datentypen import Art, Ereignis

@@ -2,7 +2,7 @@
 from __future__ import annotations
 import json
 from vcl.qt.widgets.dialoge.dokument import TastenDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_ZELLE_SONDER
 
 

@@ -1,11 +1,11 @@
-"""Kartesisch: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst."""
+"""Kartesisch: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 import math
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
 from core.layout.drucklayout.ausgabe import diagramm as DF
-from core.diagramme.achsen import _printf, _skala, _zahl
-from core.layout.drucklayout.ausgabe.diagramm import _Z, _farbe, _hell, _reihenfarbe
+from core.diagramme.achsen import printf_format, achsenskala, zahl_text
+from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, farbe_rgba, heller, reihenfarbe
 from core.diagramme.daten import elemente_aufgeloest
 from core.diagramme.typen.elementrechnung import FEHLER_ANTEIL, beschriftungsfeld, fehler_spanne, trend_punkte  # noqa: F401  (FEHLER_ANTEIL: Name an der Paket-Tür)
 from core.diagramme.typen.elementrechnung import gerade as trend  # noqa: F401  (Name an der Paket-Tür)
@@ -15,7 +15,7 @@ TABELLE_ZEILE = 20.0
 HILFSGITTER_TEILE = 5               # Hilfsgitter der Wertachse: so viele Teile je Hauptintervall, wenn die Achse kein Nebenintervall nennt
 
 
-def _marke(z: _Z, x: float, y: float, farbe: tuple, r: float = 3.5) -> None:
+def _marke(z: Zeichenlauf, x: float, y: float, farbe: tuple, r: float = 3.5) -> None:
     z.b.draw_ellipse(Point(x, y), r, r, Style(color=farbe, width=1, filled=True, outline=(255, 255, 255, 255)))
 
 
@@ -57,7 +57,7 @@ def _spezifikation(v: dict) -> list:
     return [("saeule", False, False, False, False, False, False)] * len(namen)
 
 
-def _kartesisch(z: _Z, flaeche: Rect) -> None:
+def kartesisch_zeichnen(z: Zeichenlauf, flaeche: Rect) -> None:
     v, b = z.v, z.b
     art, kat, reihen = v["art"], v["kat"], v["reihen"]
     namen = list(reihen)
@@ -104,14 +104,14 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
     sek = any(s[2] for s in spez)
     prim_w = [x for i, s in enumerate(spez) if not s[2] for x in oben[i] + unten[i]] or [1.0]
     sek_w = [x for i, s in enumerate(spez) if s[2] for x in oben[i] + unten[i]] or [1.0]
-    skalen = [_skala(wert, prim_w, prozent), _skala({}, sek_w, False)]
+    skalen = [achsenskala(wert, prim_w, prozent), achsenskala({}, sek_w, False)]
     stellen = int(wert.get("stellen") or 0)
     muster = wo.get("format")
 
     def beschr(m: float, k: int) -> str:
         if muster and k == 0 and not prozent:
-            return _printf(muster, m)
-        return (_zahl(m * 100) + " %") if prozent else _zahl(m, stellen if k == 0 else 0)
+            return printf_format(muster, m)
+        return (zahl_text(m * 100) + " %") if prozent else zahl_text(m, stellen if k == 0 else 0)
     lo, hi, schritt = skalen[0]
     marken = [lo + i * schritt for i in range(max(1, int(round((hi - lo) / schritt))) + 1)]
     texte = [beschr(m, 0) for m in marken]
@@ -158,7 +158,7 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
     wr, rr = ("v", "h") if waagrecht else ("h", "v")                                # Richtung der Linien an den Wertmarken / an den Rubrikgrenzen
     gitter_wert, gitter_rubrik = ev["gitter_" + wr], ev["gitter_" + rr]
     hilf_wert, hilf_rubrik = ev["gitter_hilf_" + wr], ev["gitter_hilf_" + rr]
-    hilfsstil = Style(color=_hell(z.raster, 0.5), width=0.75)
+    hilfsstil = Style(color=heller(z.raster, 0.5), width=0.75)
     neben_schritt = float(neben) if neben and float(neben) > 0 else (schritt / HILFSGITTER_TEILE if hilf_wert else 0.0)
     if (hilf_wert or (gitter_wert and neben)) and z.raster_an and neben_schritt > 0 and (hi - lo) / neben_schritt < 200:
         m = lo + neben_schritt
@@ -238,7 +238,7 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
         opt = fmt.get("reihe") or {}
         glatt = bool(opt["glatt"]) if "glatt" in opt else glatt
         punkte = bool(opt["punkte"]) if "punkte" in opt else punkte
-        farbe = _reihenfarbe(v, i, nr(i))
+        farbe = reihenfarbe(v, i, nr(i))
         gemerkt[i] = []
         if art_i == "saeule":
             spalte = gruppierte.index(i) if not gest else len(gruppierte) + stapel_achsen.index(sk)
@@ -294,15 +294,15 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
                         gl = DF.effekt(fmt, "leuchten")
                         if sch:
                             a_ = math.radians(float(sch.get("winkel", 45)))
-                            b.draw_shadow(ops, DF._mit_deckkraft(_farbe(sch.get("farbe")), sch.get("transparenz", 60)), float(sch.get("weich", 4)) * DF.PX * 0.6,
+                            b.draw_shadow(ops, DF.mit_deckkraft(farbe_rgba(sch.get("farbe")), sch.get("transparenz", 60)), float(sch.get("weich", 4)) * DF.PX * 0.6,
                                           math.cos(a_) * float(sch.get("abstand", 4)) * DF.PX, math.sin(a_) * float(sch.get("abstand", 4)) * DF.PX)
                         if gl:
-                            b.draw_shadow(ops, DF._mit_deckkraft(_farbe(gl.get("farbe")), gl.get("transparenz", 60)), float(gl.get("groesse", 8)) * DF.PX, 0.0, 0.0)
+                            b.draw_shadow(ops, DF.mit_deckkraft(farbe_rgba(gl.get("farbe")), gl.get("transparenz", 60)), float(gl.get("groesse", 8)) * DF.PX, 0.0, 0.0)
                     if fmt.get("reflektion") or fmt.get("d3") or fmt.get("weich"):
                         z.melden("Spiegelung, 3D-Format und weiche Kanten an Linienreihen werden in dieser Ausgabe nicht dargestellt.")
                 stile = lstil or [Style(color=farbe, width=2.5)]
                 gesamt_b = float((lf or {}).get("breite", 0.75)) * DF.PX
-                for st, off in zip(stile, DF._versatz(lf)):
+                for st, off in zip(stile, DF.versatz(lf)):
                     b.draw_path(ops, dataclasses_ersetzen(st, cap="round" if st.cap == "flat" and not lf else st.cap, join="round" if not lf else st.join), True, True)
                 if lf:                                                                  # Pfeile am Anfang und am Ende der Linie
                     gr_a = lf.get("pfeil_groesse_anfang", lf.get("pfeil_groesse", 1.0))
@@ -322,7 +322,7 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
     # Trendlinien, Fehlerindikatoren, Datenbeschriftungen
     if el.get("trendlinie") and not waagrecht:
         for i in range(len(namen)):
-            farbe = _reihenfarbe(v, i, nr(i))
+            farbe = reihenfarbe(v, i, nr(i))
             k = 1 if spez[i][2] else 0
             verlauf = [(p.x + (stelle + 0.5) * gruppe, y_von(w, k)) for stelle, w in trend_punkte(ev["trend_art"], werte[i])]
             if len(verlauf) > 1:
@@ -343,7 +343,7 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
         for i in range(len(namen)):
             for x, y, w, rect in gemerkt.get(i, []):
                 feld, waagr, senkr = beschriftungsfeld(ev["labels_lage"], x, y, rect, waagrecht)
-                felder.append(z.tx("datenbeschriftung", _zahl(w, stellen), feld, waagr, senkr))
+                felder.append(z.tx("datenbeschriftung", zahl_text(w, stellen), feld, waagr, senkr))
         if felder:
             z.teil("datenbeschriftung", Rect(min(f.x for f in felder), min(f.y for f in felder), max(f.right for f in felder) - min(f.x for f in felder), max(f.bottom for f in felder) - min(f.y for f in felder)))
     # Achsenlinien (Format der Achsenteile)
@@ -362,10 +362,10 @@ def _kartesisch(z: _Z, flaeche: Rect) -> None:
             y = ty + (i + 1) * TABELLE_ZEILE
             b.draw_line(Point(x0, y), Point(x0 + namens_b + n * sb, y), Style(color=z.raster, width=1))
             if ev["datentabelle_symbole"]:                                         # Legendensymbol vor dem Reihennamen
-                b.draw_rect(Rect(x0 + 4, y + 6, 8, 8), Style(color=_reihenfarbe(v, i, nr(i)), width=0, filled=True))
+                b.draw_rect(Rect(x0 + 4, y + 6, 8, 8), Style(color=reihenfarbe(v, i, nr(i)), width=0, filled=True))
             z.text_(nm, Rect(x0 + (17 if ev["datentabelle_symbole"] else 4), y, namens_b - 19, TABELLE_ZEILE), "left")
             for j in range(n):
-                z.text_(_zahl(werte[i][j]), Rect(x0 + namens_b + j * sb, y, sb, TABELLE_ZEILE), "center")
+                z.text_(zahl_text(werte[i][j]), Rect(x0 + namens_b + j * sb, y, sb, TABELLE_ZEILE), "center")
 
 
 def dataclasses_ersetzen(st: Style, **kw) -> Style:

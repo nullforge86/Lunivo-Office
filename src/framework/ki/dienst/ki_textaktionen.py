@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from framework.ki import anbieter as T
+import framework.ki.transport as T
 from framework.schnittstellen.datentypen import JsonWert, KiAntwort, KiVorschlag
 
 FEHLER_FORM = KiAntwort(fehler="Die Antwort kam nicht in der erwarteten Form.")

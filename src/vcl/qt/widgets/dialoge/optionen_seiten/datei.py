@@ -22,7 +22,7 @@ anmelden("optionen", "speichern", "optionen.seite.speichern", "_speichern", 40)
 anmelden("optionen", "drucken", "optionen.seite.drucken", "_drucken", 50)
 
 class DateiSeiten:
-    """Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
 
     def _schreiben(self, titel):
@@ -90,7 +90,7 @@ class DateiSeiten:
         f = p.gruppe(_t("optionen.datei.speichern"))
         p.wahl(f, "speichern/standard", _t("optionen.datei.dateien_als_standard_speichern"), [(_t("optionen.datei.docx_dokument_docx"), ".docx"), (_t("optionen.datei.textdatei_txt"), ".txt")], ".docx")
         p.pfad(f, "speichern/ordner", _t("optionen.datei.ordner_zum_speichern"), _t("optionen.datei.zuletzt_benutzter_ordner"))
-        from vcl.qt.widgets.bausteine.interaktion.felder import EINHEITEN, set_einheit
+        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EINHEITEN, set_einheit
         p.wahl(f, "ui/masseinheit", _t("optionen.datei.masseinheit"), [(n, n) for n in EINHEITEN], _t("optionen.datei.millimeter"), set_einheit)
         f = p.gruppe(_t("optionen.datei.sicherung"))
         p.wahl(f, "sicherung/aktiv", _t("optionen.datei.wann_gesichert_wird"), [(_t("optionen.datei.laufend_nach_jeder_aenderung"), True), (_t("optionen.datei.nie"), False)], True)

@@ -9,7 +9,7 @@ import os
 
 from PySide6.QtCore import Qt, QUrl
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine import weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
 
 HINWEIS = "Bitte zuerst ein Bild auswählen."
 
@@ -60,7 +60,7 @@ class BildToolsBefehle:
         from vcl.qt.rendering import formen as BZ
         z = self._bz()
         if z is not None:
-            BZ.bildzuschnitt_zuruecksetzen(self.ed, z)
+            BZ.zuschnitt_zuruecksetzen(self.ed, z)
             self.ed.__dict__["_frei_zuschnitt"] = False
 
     # ==== Größe, Seitenverhältnis ====================================================================================================
@@ -99,7 +99,7 @@ class BildToolsBefehle:
         z = self._bz()
         if z is None or z[3] is None:
             return False
-        from vcl.qt.widgets.bausteine.symbole.medien import BildZoomFenster
+        from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import BildZoomFenster
         BildZoomFenster(self.w, z[3]).exec()
         return True
 
@@ -150,7 +150,7 @@ class BildToolsBefehle:
         from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is not None:
-            BW.bildwerkzeuge_zuruecksetzen(self.ed, z)
+            BW.bild_zuruecksetzen(self.ed, z)
 
     # ---- Bild im Text und frei: Farbe, Zuschneiden, Drehen, Größe, Anordnen (aus dem Kontext-Reiter) ---------------------------------------------------
     # ---- Bild, Tabelle, Schrift, Seite: der Rest der Werkzeug-Reiter ----------------------------------------------
@@ -195,15 +195,15 @@ class BildToolsBefehle:
                 return
         from vcl.qt.rendering import formen as BL
         from vcl.qt.rendering import formen as E
-        from vcl.qt.widgets.dialoge import BildZuschneidenDialog
+        from vcl.qt.widgets.dialoge.seite import BildZuschneidenDialog
         d = BildZuschneidenDialog(self.w)
         if d.exec():
             l, o, r, u = d.werte()
             if z is not None:                                            # freies Bild: nicht zerstörend als Anteil (vcl/qt/rendering/formen/bildzuschnitt.py)
                 import vcl.qt.rendering.formen as BZ
-                q = BZ._quelle(e, z[2])
+                q = BZ.zuschnitt_quelle(e, z[2])
                 if q is not None:
-                    BZ.bildzuschnitt_setzen(e, z, (l / q.width(), o / q.height(), r / q.width(), u / q.height()))
+                    BZ.zuschnitt_setzen(e, z, (l / q.width(), o / q.height(), r / q.width(), u / q.height()))
             else:
                 E.bild_ersetzen(e, lambda img: E.zuschneiden(img, l, o, r, u))
 
@@ -215,7 +215,7 @@ class BildToolsBefehle:
         namen = {"90° nach rechts": "rechts", "90° nach links": "links", "Horizontal spiegeln": "horizontal", "Vertikal spiegeln": "vertikal"}
         n, ok = EingabeFenster.getItem(self.w, "Drehen", "Bild:", list(namen), 0, False)
         if ok:
-            E.bild_ersetzen(e, lambda img: E.bild_einfuegen_drehen(img, namen[n]))
+            E.bild_ersetzen(e, lambda img: E.bild_drehen(img, namen[n]))
 
     def objektAusrichten(self, k=None):
         e, f = self._bild()
@@ -238,7 +238,7 @@ class BildToolsBefehle:
         e, z = self._bild_frei()
         if z is not None:
             from vcl.qt.rendering import formen as BL
-            from vcl.qt.widgets.dialoge import BildGroesseDialog
+            from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
             d = BildGroesseDialog(z[2]["b"], z[2]["h"], self.w)
             if d.exec():
                 BL.frei_aendern(e, z, b=float(d.breite_px()), h=float(d.hoehe_px()))
@@ -246,7 +246,7 @@ class BildToolsBefehle:
         e, f = self._bild()
         if f is None:
             return
-        from vcl.qt.widgets.dialoge import BildGroesseDialog
+        from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
         d = BildGroesseDialog(f.width(), f.height(), self.w)
         if d.exec():
             e.bild_setzen(width=d.breite_px(), height=d.hoehe_px())

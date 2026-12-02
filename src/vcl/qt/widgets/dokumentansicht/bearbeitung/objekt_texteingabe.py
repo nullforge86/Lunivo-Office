@@ -7,8 +7,8 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPen, QTextCursor
 
-from vcl.qt.rendering.formen import frei_objekt_ziel as ziel
-from vcl.qt.rendering.formen import _aendern_innen, laeufe_zusammen
+from vcl.qt.rendering.formen.freiobjekt import ziel
+from vcl.qt.rendering.formen.freiobjekt import aendern_innen, laeufe_zusammen
 from writer.anbindung.frei_objekt_text_daten import text_arten
 from writer.anbindung.wordartobjekt import zeichen_schluessel
 from vcl.qt.widgets.bausteine.symbole.bauteile import absatz_fragmente
@@ -255,7 +255,7 @@ def edit_uebernehmen(ed) -> None:
     if text != ed._frei_edit_text or laeufe != ed._frei_edit_laeufe:
         ed._frei_edit_text, ed._frei_edit_laeufe = text, laeufe
         kw = {"text": text if art == "textfeld" else (text or " "), "laeufe": laeufe}
-        _aendern_innen(ed, art, **kw)
+        aendern_innen(ed, art, **kw)
 
 
 def bearbeiten_beenden(ed) -> None:

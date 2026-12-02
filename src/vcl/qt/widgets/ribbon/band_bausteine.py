@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QCheckBox, QScrollArea, QSizePolicy, QToolButton, 
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
 from vcl.qt.widgets.bausteine.abstaende import BANDTRENNER_ANTEIL, BANDTRENNER_MISCHUNG, BREITE_GRUPPENTRENNER, PADDING_BANDKNOPF, SCHRIFT_BANDKNOPF
 from vcl.qt.widgets.bausteine.farben.thema import kopf_grund
 

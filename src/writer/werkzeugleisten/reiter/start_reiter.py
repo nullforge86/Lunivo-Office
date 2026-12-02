@@ -5,7 +5,7 @@ from writer.werkzeugleisten.reiter.baustein import k as _k
 from writer.werkzeugleisten.reiter.start_leiste import arbeitsleiste
 
 
-def bauen(start: dict) -> dict:
+def start_reiter_bauen(start: dict) -> dict:
     """Reiter Start in der Anordnung der Vorlage: Zwischenablage (Einfügen, Ausschneiden/Kopieren, Format übertragen), Schriftart mit
     Name und Größe in einer Zeile, Absatz, Stile, dann die Gruppe Bearbeiten (Suchen, Auswählen, Wort-Extras, Einstellungen als Knöpfe mit Text neben dem Symbol); die Stile zeigen zwei Spalten, der Rest steht im Pfeil."""
     alt = {g["name"]: g for g in start["gruppen"]}

@@ -8,7 +8,7 @@ import json
 import os
 import threading
 
-from system import pfade
+import system.pfade as pfade
 
 DATEINAME = "einstellungen.json"
 

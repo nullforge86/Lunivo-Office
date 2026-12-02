@@ -2,7 +2,7 @@
 from core.layout.drucklayout.ausgabe.text import ZEICHEN_SCHLUESSEL
 
 
-ARTEN = ("wordart", "textfeld", "form", "diagramm", "smartart", "piktogramm", "zeichenbereich")
+FREI_OBJEKT_ARTEN = ("wordart", "textfeld", "form", "diagramm", "smartart", "piktogramm", "zeichenbereich")
 
 
 TEXT_ARTEN = ("wordart", "textfeld")                                 # Arten mit Text zum Schreiben (Texttools, Eingabefeld im Objekt)

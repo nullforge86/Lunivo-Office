@@ -1,4 +1,4 @@
-"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/rendering/formen/frei_objekt.py``, Art ``diagramm``).
+"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``diagramm``).
 
 Alle ``diagramm…``-Befehle ändern die Daten des gewählten Diagramms über ``FO.aendern`` und zeichnen es neu (``vcl/qt/rendering/diagramme/diagramm.py``).
 Gespeichert sind: ``art`` (Diagrammart), ``titel``, ``kategorien``, ``reihen``, ``kombi``, ``farben`` sowie die Darstellung
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QMenu
 
-from vcl.qt.fenster.befehle.hilfen import _farbfeld
+from vcl.qt.fenster.befehle.hilfen import farbfeld
 from writer.anbindung import diagramm_zusatz as Z
 from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell
 from writer.anbindung import diagrammtypen as _diagrammtypen
@@ -69,13 +69,13 @@ class DiagrammToolsBefehle:
     # ==== Hilfen =====================================================================================================================
     def _dg(self) -> dict | None:
         """Die Daten des gewählten Diagramms (Kopie) oder None."""
-        from vcl.qt.rendering import formen as FO
+        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_lesen(self.ed, "diagramm") if self.ed else None
 
     def _dg_set(self, **kw) -> bool:
         """Daten des gewählten Diagramms ändern (None entfernt die Angabe) und neu zeichnen; ohne Diagramm ein Hinweis in der Statuszeile."""
-        from vcl.qt.rendering import formen as FO
-        if not (self.ed and self._dg() is not None and FO.frei_objekt_aendern(self.ed, "diagramm", **kw)):
+        import vcl.qt.rendering.formen.freiobjekt as FO
+        if not (self.ed and self._dg() is not None and FO.aendern(self.ed, "diagramm", **kw)):
             self.w.lbl_msg.setText("Bitte zuerst ein Diagramm auswählen.")
             return False
         self.w.band.aktualisieren()
@@ -139,14 +139,14 @@ class DiagrammToolsBefehle:
         from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for schl, (_typ, farben) in _diagrammtypen.vorlagen().items():
-            m.eintrag(_diagrammtypen.namen().get(schl, schl), lambda f=list(farben): self._dg_set(farben=f), symbol=_farbfeld(farben[0]))
+            m.eintrag(_diagrammtypen.namen().get(schl, schl), lambda f=list(farben): self._dg_set(farben=f), symbol=farbfeld(farben[0]))
         return m
 
     def diagrammFarben(self, k=None, nr=None):
         """Farbzeile Nummer ``nr`` aus ``diagramm.farbschemen_flach()`` (Gruppen „Farbig“ dann „Monochrom“) anwenden — für Kacheln der Schnellleiste."""
         nr = _nummer(k, nr)
         import vcl.qt.rendering.diagramme as D
-        reihen = D.diagramm_farbschemen_flach()
+        reihen = D.farbschemen_flach()
         self._dg_set(farben=list(reihen[max(0, min(int(nr), len(reihen) - 1))][1]))
 
     # ---- Diagrammelemente (Liste mit Haken) ------------------------------------------------------------------------------------------

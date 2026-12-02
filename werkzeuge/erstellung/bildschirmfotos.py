@@ -141,7 +141,7 @@ def zusatzbilder(app):
     """Abschnitte, SmartArt, Form- und Tabellenwerkzeuge, Überprüfen (Vergleichen)."""
     from PySide6.QtCore import QEvent, Qt
     from PySide6.QtGui import QKeyEvent
-    from vcl.qt.rendering.formen import frei_objekt_aendern
+    from vcl.qt.rendering.formen.freiobjekt import aendern as frei_objekt_aendern
     from vcl.qt.rendering.smartart import smartart as SA
 
     w = fenster(app, "light")

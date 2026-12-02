@@ -19,9 +19,9 @@ import copy
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QDialog, QDoubleSpinBox, QGroupBox, QLabel, QPushButton, QRadioButton, QWidget
 
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld
 from vcl.qt.widgets.bausteine.symbole.medien import ARTEN, umbruch_zeichner
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KACHELFELD_STANDARD, RAND_DIALOG_GRUPPE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -52,9 +52,9 @@ def _zeile(g: FormularGitter, _r: int, radio: QRadioButton, *rest) -> None:
         g.zeile(rest[1], rest[2])
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 class LayoutDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, werte: dict | None = None):

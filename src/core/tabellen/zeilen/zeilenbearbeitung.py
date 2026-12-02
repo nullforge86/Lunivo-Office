@@ -1,12 +1,12 @@
 """Zeilenbearbeitung: aus ``core.tabellen.modell.tabellenbearbeitung`` herausgelöst."""
 from __future__ import annotations
 import dataclasses
-from core.tabellen.zellen import _anker
+from core.tabellen.zellen import verbund_anker
 
 
 def zeilen_einfuegen(gitter: list, index: int, anzahl: int) -> list:
     g = [list(zeile) for zeile in gitter]
-    for z, s, c in list(_anker(g)):
+    for z, s, c in list(verbund_anker(g)):
         if z < index < z + c.zeilenspanne:
             g[z][s] = dataclasses.replace(c, zeilenspanne=c.zeilenspanne + anzahl)
     spalten = len(g[0])
@@ -17,7 +17,7 @@ def zeilen_einfuegen(gitter: list, index: int, anzahl: int) -> list:
 def zeilen_loeschen(gitter: list, index: int, anzahl: int) -> list:
     g = [list(zeile) for zeile in gitter]
     ende = index + anzahl
-    for z, s, c in list(_anker(g)):
+    for z, s, c in list(verbund_anker(g)):
         unten = z + c.zeilenspanne
         if z < index and unten > index:
             g[z][s] = dataclasses.replace(c, zeilenspanne=c.zeilenspanne - (min(unten, ende) - index))

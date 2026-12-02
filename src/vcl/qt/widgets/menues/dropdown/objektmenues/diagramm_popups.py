@@ -35,14 +35,14 @@ from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
 from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE, abschnittsband, reiter_knopf_stil
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
-from vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_sinnbild import sinnbild
+from vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_sinnbild import diagramm_strichbild
 
 KACHEL = 36
 BREITE = 340
 
 
 def _dg(b) -> dict:
-    from vcl.qt.rendering import formen as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     return (FO.daten_lesen(b.ed, "diagramm") if getattr(b, "ed", None) else None) or {}
 
 
@@ -66,7 +66,7 @@ def _ueberschrift(text: str) -> QLabel:
 def layout_bild(nr: int, groesse: QSize = QSize(*GROESSE_SCHNELLLAYOUT_BILD)) -> QPixmap:
     """Strichbild eines Schnelllayouts aus dessen Einstellungen (``SCHNELLLAYOUTS[nr]``); gezeichnet vom gemeinsamen Sinnbild-Zeichner."""
     from vcl.qt.fenster.befehle.kontextreiter import SCHNELLLAYOUTS
-    return sinnbild(SCHNELLLAYOUTS[nr][1], groesse)
+    return diagramm_strichbild(SCHNELLLAYOUTS[nr][1], groesse)
 
 
 def _farbzeile(farben: list[str], gewaehlt: bool, klick) -> QWidget:
@@ -190,7 +190,7 @@ class DiagrammPopup(MenueListe):
         akt = [str(f).lower() for f in (_dg(self.b).get("farben") or [])]
         inhalt = QWidget(); v = _spalte("popup", inhalt)
         nr = 0
-        for gruppe, zeilen in D.diagramm_farbschemen_gruppen():
+        for gruppe, zeilen in D.farbschemen_gruppen():
             v.addWidget(_ueberschrift(gruppe))
             for name, farben in zeilen:
                 z = _farbzeile(farben, [f.lower() for f in farben[:len(akt)]] == akt and bool(akt), lambda _=False, n=nr: (self.close(), self.b.diagrammFarben(None, n)))

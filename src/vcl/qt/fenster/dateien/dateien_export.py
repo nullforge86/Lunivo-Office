@@ -58,7 +58,7 @@ class DateienExportBaustein:
     def bild_export_widget(self):
         """Baut die Bildexportseite des Datei-Menüs; schreibt Bilder ohne ein separates Exportfenster."""
         from vcl.qt.drucken import bilder_schreiben
-        from vcl.qt.widgets.bausteine.symbole.medien import BildExportAnsicht
+        from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import BildExportAnsicht
         t = self.current_tab()
         if not t:
             return QWidget()

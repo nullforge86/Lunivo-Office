@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from functools import cache
 
 import core.dokument.abschnitte as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

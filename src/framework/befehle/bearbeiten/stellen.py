@@ -21,13 +21,13 @@ def _stelle(pos) -> Stelle:
     return pos[0], pos[1]
 
 
-def auswahl(kennung: int) -> tuple[Stelle, Stelle]:
+def auswahl_stellen(kennung: int) -> tuple[Stelle, Stelle]:
     """(Anker, Kopf) der Auswahl; beide gleich: nur die Schreibmarke."""
     a = _sitzung(kennung).auswahl
     return _stelle(a.anker), _stelle(a.kopf)
 
 
-def bereich(kennung: int) -> tuple[Stelle, Stelle]:
+def auswahl_bereich(kennung: int) -> tuple[Stelle, Stelle]:
     """(Anfang, Ende) der Auswahl in Dokumentreihenfolge."""
     start, ende = _sitzung(kennung)._bereich()
     return _stelle(start), _stelle(ende)
@@ -37,7 +37,7 @@ def auswahl_setzen(kennung: int, anker: Stelle, kopf: Stelle) -> None:
     _sitzung(kennung).setze_auswahl(anker, kopf)
 
 
-def gehen(kennung: int, ziel: Stelle, auswaehlen: bool) -> None:
+def schreibmarke_setzen(kennung: int, ziel: Stelle, auswaehlen: bool) -> None:
     """Die Schreibmarke an ``ziel`` setzen; mit ``auswaehlen`` bleibt der Anker stehen."""
     s = _sitzung(kennung)
     s.setze_auswahl(s.auswahl.anker if auswaehlen else ziel, ziel)

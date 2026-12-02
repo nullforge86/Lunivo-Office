@@ -15,7 +15,7 @@ from vcl.qt.widgets.seitenleisten.chat import ChatEingabe, ChatEingabeKasten    
 from vcl.qt.widgets.seitenleisten.chat import ChatLeerzustand
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, ABSTAND_MITTEL, RAND_CHAT, RAND_KEIN
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 
 

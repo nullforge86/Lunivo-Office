@@ -6,7 +6,7 @@ from PySide6.QtCore import QObject, QRunnable, Signal
 from writer.funktionen.ki import ki_fehler
 
 
-class _Sig(QObject):
+class ArbeitsSignale(QObject):
     fertig = Signal(object, object)
     teil = Signal(int, str)
 

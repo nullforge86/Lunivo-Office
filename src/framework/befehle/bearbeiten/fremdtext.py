@@ -43,7 +43,7 @@ def _fremde_bloecke(s, fremd) -> list:
     return bloecke
 
 
-def datei_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
+def fremddatei_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
     """Eine Datei (DOCX, ODT, RTF, TXT …) zum Einfügen laden; → (Nummer, Hinweise über Nicht-Übernommenes). Eine Datei, die sich nicht lesen lässt,
     meldet ``Dateifehler``."""
     from core.dokument import DocumentIOError
@@ -58,11 +58,11 @@ def datei_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
     return nummer, tuple(geladen.report.warnings)
 
 
-def datei_verwerfen(nummer: int) -> None:
+def fremddatei_verwerfen(nummer: int) -> None:
     _GELADEN.pop(nummer, None)
 
 
-def datei_einfuegen(kennung: int, nummer: int) -> bool:
+def fremddatei_einfuegen(kennung: int, nummer: int) -> bool:
     """Den Haupttext der geladenen Datei ``nummer`` an der Schreibmarke einfügen (ein Schritt); ``False``, wenn der Kern ablehnt."""
     from core.bearbeitung import BearbeitungsFehler
     fremd = _GELADEN.pop(nummer)

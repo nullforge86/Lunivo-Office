@@ -1,33 +1,11 @@
-"""Tür des Pakets ``core.korrektur.woerterbuecher``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
-
-Die Dateien werden erst beim ersten Zugriff auf einen ihrer Namen geladen. Gibt es einen Namen in mehreren Dateien, heißt er hier
-``<datei>_<name>``."""
+"""Tür des Pakets ``core.korrektur.woerterbuecher``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier."""
 from __future__ import annotations
 
-_NAMEN: dict[str, tuple[str, str]] = {
-    "EMPFAENGER": ("vorhersage", "EMPFAENGER"),
-    "HAEUFIG": ("haeufig", "HAEUFIG"),
-    "faengt_an_mit": ("vorhersage", "faengt_an_mit"),
-    "thema_aufnehmen": ("vorhersage", "thema_aufnehmen"),
-    "thema_woerter": ("vorhersage", "thema_woerter"),
-    "themenwoerter": ("vorhersage", "themenwoerter"),
-}
+from .haeufig import HAEUFIG
+from .pruefung_hilfen import (ADR_A, ADR_B, ADR_C, FORM_ZU_ZEITWORT, GROSS_ANFANG, REGELN, SCHALTER_STANDARD, TRENN_KURZ, WOERTERBUCH, WORT_MUSTER,
+    daten_ordner, ist_adresse, lade_woerter, mach_fund, uebergehen, uebernimm_schreibweise, wort_abstand, wort_um)
+from .vorhersage import EMPFAENGER, faengt_an_mit, thema_aufnehmen, thema_woerter, themenwoerter
 
-__all__ = sorted(_NAMEN)
-
-
-def __getattr__(name: str):
-    datei, original = _NAMEN.get(name, (None, None))
-    if datei == "haeufig":
-        from . import haeufig as _datei
-    elif datei == "vorhersage":
-        from . import vorhersage as _datei
-    else:
-        raise AttributeError(f"Das Paket {__name__!r} hat keinen Namen {name!r}")
-    wert = getattr(_datei, original)
-    globals()[name] = wert
-    return wert
-
-
-def __dir__() -> list[str]:
-    return __all__
+__all__ = ["ADR_A", "ADR_B", "ADR_C", "EMPFAENGER", "FORM_ZU_ZEITWORT", "GROSS_ANFANG", "HAEUFIG", "REGELN", "SCHALTER_STANDARD", "TRENN_KURZ", "WOERTERBUCH",
+           "WORT_MUSTER", "daten_ordner", "faengt_an_mit", "ist_adresse", "lade_woerter", "mach_fund", "thema_aufnehmen", "thema_woerter", "themenwoerter",
+           "uebergehen", "uebernimm_schreibweise", "wort_abstand", "wort_um"]

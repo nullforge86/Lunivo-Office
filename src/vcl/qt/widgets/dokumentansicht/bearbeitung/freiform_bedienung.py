@@ -27,13 +27,13 @@ def aktiv(ed) -> bool:
 
 def starten(ed) -> bool:
     """Die gewählte Form in eine Freiform umwandeln (falls nötig; ein Schritt für Rückgängig) und den Modus einschalten."""
-    from vcl.qt.rendering import formen as FO
-    z = FO.frei_objekt_ziel(ed)
+    import vcl.qt.rendering.formen.freiobjekt as FO
+    z = FO.ziel(ed)
     if z is None or z[0] != "form":
         return False
     _art, d, _key, a, _bild = z
     if not d.get("punkte"):
-        if not FO.frei_objekt_aendern(ed, "form", form=FF.NAME, punkte=FF.aus_form(d, float(a["b"]), float(a["h"])), adj=None):
+        if not FO.aendern(ed, "form", form=FF.NAME, punkte=FF.aus_form(d, float(a["b"]), float(a["h"])), adj=None):
             return False
     ed.__dict__["_fp_key"] = ed._frei_sel
     ed.__dict__["_fp_sel"] = None
@@ -124,20 +124,20 @@ def zeichnen(ed, p, r: QRectF, a: dict) -> None:
 
 # ---- Maus und Tasten -------------------------------------------------------------------------------------------------------------
 def _speichern(ed, punkte: list) -> None:
-    from vcl.qt.rendering import formen as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     ed._frei_vorlaeufig.clear()
     ed.__dict__["_fp_arbeit"] = None
-    FO.frei_objekt_aendern(ed, "form", punkte=punkte)
+    FO.aendern(ed, "form", punkte=punkte)
     ed.ansicht.update()
 
 
 def _vorschau(ed, key, a, punkte) -> None:
     """Das Bild der Form mit den vorläufigen Punkten neu zeichnen — ohne Dokumentschritt."""
-    import vcl.qt.rendering.formen as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     d = {**_frei_objekt_text_daten.form_standard(), **(a.get("daten") or {}), "form": FF.NAME, "punkte": punkte}
     n = ed.__dict__.get("_fp_vz", 0) + 1
     ed.__dict__["_fp_vz"] = n
-    ed._frei_vorlaeufig[key] = {**a, "_vorschau": FO.frei_objekt_zeichnen("form", d, a["b"], a["h"]), "_vz": n}
+    ed._frei_vorlaeufig[key] = {**a, "_vorschau": FO.zeichnen("form", d, a["b"], a["h"]), "_vz": n}
     ed.ansicht.update()
 
 

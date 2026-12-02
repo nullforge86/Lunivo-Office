@@ -9,7 +9,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
 
 from PySide6.QtWidgets import QDialog, QScrollArea
 
-from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_NAME_KI, RAND_DIALOG_KI
 
@@ -17,7 +17,7 @@ from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_NAME_KI, RAND_DIA
 anmelden("optionen", "ki", "optionen.seite.ki", "_name_ki", 60)
 
 class NameKiSeiten:
-    """Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
     # Werkzeuge, die keine Einstellung sind: eigenes Fenster statt eigener Seite in der Liste
     FENSTER = {"menueband": (_t("optionen.name_ki.menueband_anpassen"), "_menueband"), "schnellzugriff": (_t("optionen.name_ki.symbolleiste_fuer_den_schnellzugriff"), "_schnellzugriff"),
@@ -46,7 +46,7 @@ class NameKiSeiten:
 
     def _anpassen(self, key: str) -> None:
         """Eines der Werkzeuge als Fenster zeigen; das Band wird danach neu gebaut, wenn es sich geändert hat."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         titel, bauer = self.FENSTER[key]
         d = QDialog(self)
         d.setWindowTitle(titel)

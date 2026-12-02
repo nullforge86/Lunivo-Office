@@ -42,8 +42,8 @@ class LunivoApplication:
         self.settings = _dienste.einstellungen()
         from vcl.qt.fenster.fenster.einstellungen_uebernahme import einmalig_uebernehmen
         einmalig_uebernehmen(self.settings)                               # einmalig: frühere QSettings-Werte ins JSON übernehmen
-        from vcl.qt.widgets.bausteine.farben.thema import thema
-        thema.WEICH = ansicht_einstellungen.weich(self.settings)
+        from vcl.qt.widgets.bausteine.farben.thema import weich_setzen
+        weich_setzen(ansicht_einstellungen.weich(self.settings))
         apply_theme(self.app, ansicht_einstellungen.thema(self.settings))
         from vcl.qt.widgets.bausteine.zustaende.geruest import NamenFilter
         NamenFilter.einhaengen(self.app)                                  # Symbolknöpfe ohne Namen bekommen ihren Tooltip als Namen

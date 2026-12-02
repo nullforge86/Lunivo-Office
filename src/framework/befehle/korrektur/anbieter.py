@@ -4,7 +4,7 @@ Der Dienst in ``korrektur/`` erwartet ``thema``, ``thema_setzen``, ``schalter``,
 ``vorschlaege_anzeigen`` und ``get_bool``; hier stehen sie, gestützt auf ``einstellungen.py`` dieser Funktion."""
 from __future__ import annotations
 
-from framework.befehle.korrektur import einstellungen as korrektur_einstellungen
+import framework.befehle.korrektur.einstellungen as korrektur_einstellungen
 from framework.schnittstellen import Einstellungen
 
 

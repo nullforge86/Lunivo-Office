@@ -24,7 +24,7 @@ from vcl.qt.widgets.menues.dropdown import DropdownTaste
 
 
 class BefehleSeiten:
-    """Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``)."""
+    """Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``)."""
 
 
     def _zwei_listen(self, p, links_kopf: str, rechts_kopf: str, hinzu: str, weg: str, kategorie: str):
@@ -70,9 +70,9 @@ class BefehleSeiten:
 
 
     def _menueband(self, titel):
-        from vcl.qt.widgets.dialoge.oberflaeche_dialoge import IMMER
-        from vcl.qt.widgets.dialoge.oberflaeche_dialoge_hilfen import lade_json
-        from writer.werkzeugleisten import plan_plan as plan
+        from vcl.qt.widgets.dialoge.optionen import IMMER
+        from vcl.qt.widgets.dialoge.optionen import lade_json
+        from writer.werkzeugleisten.reiterplan import reiterplan as plan
         from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
         p = _Seite(self.w, titel)
         links, rechts, suche, b_hinzu, b_weg, auf, ab, unten = self._zwei_listen(
@@ -127,7 +127,7 @@ class BefehleSeiten:
 
 
     def _schnellzugriff(self, titel):
-        from vcl.qt.widgets.dialoge.oberflaeche_dialoge_hilfen import lade_json
+        from vcl.qt.widgets.dialoge.optionen import lade_json
         from vcl.qt.widgets.ribbon import RegisterBand
         import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         p = _Seite(self.w, titel)

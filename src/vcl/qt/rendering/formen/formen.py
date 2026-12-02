@@ -2,9 +2,9 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage, QPainter
-from vcl.qt.rendering.formen import bild_einfuegen as BE
-from vcl.qt.rendering.formen import einfuegen as E
-from vcl.qt.rendering.formen import form_einfuegen as FE
+import vcl.qt.rendering.formen.bild_einfuegen as BE
+import vcl.qt.rendering.formen.einfuegen as E
+import vcl.qt.rendering.formen.form_einfuegen as FE
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.anbindung.formen_daten import fo_schluessel
 from writer.anbindung.formen_daten import gruppen_abstand
@@ -32,10 +32,10 @@ def _gruppe_zeichnen(kinder: list[dict]) -> QImage:
     return img
 
 
-def aendern(ed, **felder) -> bool:
+def form_aendern(ed, **felder) -> bool:
     """Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
-    gewählte Form (``vcl/qt/rendering/formen/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
-    from vcl.qt.rendering.formen import frei_objekt as FO
+    gewählte Form (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
+    import vcl.qt.rendering.formen.freiobjekt as FO
     if FO.art_gewaehlt(ed) == "form":
         schluessel = fo_schluessel()
         kw = {schluessel[k]: v for k, v in felder.items() if v is not None and k in schluessel}
@@ -53,7 +53,7 @@ def aendern(ed, **felder) -> bool:
 def vorlage(ed, name: str) -> bool:
     for n, fu, li, st in vorlagen():
         if n == name:
-            return aendern(ed, fuell=fu, linie=li, strich=st)
+            return form_aendern(ed, fuell=fu, linie=li, strich=st)
     return False
 
 
@@ -112,7 +112,7 @@ def zeichenbereich_bild(d: dict, skala: float = 1.0) -> QImage:
 def anpass_griffe(form: str, rect, adj=None) -> list:
     """Lage aller Anpassungsgriffe der Form im Rechteck ``rect`` (QRectF, beliebiges Koordinatensystem; Ergebnis im selben) — leer, wenn die Form
     keine hat. ``adj`` = Parameterliste aus ``daten["adj"]`` (fehlt sie: Standardwerte)."""
-    from vcl.qt.rendering.formen import formen_anpassen as A
+    import vcl.qt.rendering.formen.formen_anpassen as A
     return A.griffe(form, rect, adj)
 
 
@@ -124,13 +124,13 @@ def anpass_griff(form: str, rect, adj=None, index: int = 0):
 
 def anpassen(form: str, wert: float, adj=None, index: int = 0) -> list[float]:
     """Neue Parameterliste für ``daten["adj"]``: Parameter ``index`` = ``wert`` (begrenzt), die übrigen bleiben; leer bei einer Form ohne Griff."""
-    from vcl.qt.rendering.formen import formen_anpassen as A
+    import vcl.qt.rendering.formen.formen_anpassen as A
     return A.setzen(form, wert, adj, index)
 
 
 def anpass_setzen(ed, wert: float, index: int = 0) -> bool:
     """Parameter ``index`` der gewählten freien Form setzen und neu zeichnen."""
-    from vcl.qt.rendering.formen import frei_objekt as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     d = FO.daten_lesen(ed, "form")
     if d is None or not anpass_griffe(d.get("form", "Rechteck"), QRectF(0, 0, 1, 1)):
         return False
@@ -139,16 +139,16 @@ def anpass_setzen(ed, wert: float, index: int = 0) -> bool:
 
 def form_wechseln(ed, name: str) -> bool:
     """Die gewählte freie Form durch ``name`` ersetzen; Größe, Füllung und Kontur bleiben, die Anpassung (``adj``) fällt weg."""
-    from vcl.qt.rendering.formen import formen_katalog as K
-    from vcl.qt.rendering.formen import frei_objekt as FO
-    if FO.daten_lesen(ed, "form") is None or not (K.hat(name) or name in ("Rechteck", "Textfeld")):
+    import vcl.qt.rendering.formen.formen_katalog as K
+    import vcl.qt.rendering.formen.freiobjekt as FO
+    if FO.daten_lesen(ed, "form") is None or not (K.form_vorhanden(name) or name in ("Rechteck", "Textfeld")):
         return False
     return FO.aendern(ed, "form", form=name, adj=None, punkte=None)
 
 
 def frei_daten(ed) -> dict | None:
     """Die Parameter der gewählten Form als freies Objekt (Kopie) oder None."""
-    from vcl.qt.rendering.formen import frei_objekt as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     return FO.daten_lesen(ed, "form")
 
 
@@ -164,14 +164,14 @@ ZB_RAND = 8                                                       # Abstand der 
 
 def zeichenbereich_einfuegen(ed):
     """Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id."""
-    from vcl.qt.rendering.formen import frei_objekt as FO
+    import vcl.qt.rendering.formen.freiobjekt as FO
     return FO.einfuegen(ed, "zeichenbereich", {"kinder": []})
 
 
 def in_zeichenbereich(ed, form: str) -> bool:
     """Form in den gewählten Zeichenbereich setzen; False, wenn keiner gewählt ist (dann kommt die Form als eigenes Objekt aufs Blatt)."""
-    from vcl.qt.rendering.formen import formen_katalog as K
-    from vcl.qt.rendering.formen import frei_objekt as FO
+    import vcl.qt.rendering.formen.formen_katalog as K
+    import vcl.qt.rendering.formen.freiobjekt as FO
     z = FO.ziel(ed)
     if z is None or z[0] != "zeichenbereich":
         return False

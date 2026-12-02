@@ -158,7 +158,7 @@ def text_aus_knoten(kn: list[dict]) -> str:
     return "\n".join(zeilen)
 
 
-def _knotentext(k: dict) -> str:
+def knotentext(k: dict) -> str:
     return k["text"] + "".join("\n" + BULLET + b for b in k["bullets"])
 
 
@@ -167,7 +167,7 @@ def _neue_id(kn: list[dict]) -> str:
     return f"k{max(nummern, default=0) + 1}"
 
 
-def _index(kn: list[dict], ident) -> int | None:
+def knoten_index(kn: list[dict], ident) -> int | None:
     return next((i for i, k in enumerate(kn) if k["id"] == ident), None)
 
 
@@ -205,7 +205,7 @@ def form_einfuegen(kn: list[dict], ident, wie: str, text: str = "Text") -> tuple
     neu = {"id": _neue_id(kn), "text": text, "ebene": 0, "bullets": []}
     if not kn:
         return [neu], neu["id"]
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     if i is None:
         i = max((j for j, k in enumerate(kn) if k["ebene"] == 0), default=0)
         wie = "nach" if wie in ("vor", "ueber") else wie
@@ -233,7 +233,7 @@ def form_einfuegen(kn: list[dict], ident, wie: str, text: str = "Text") -> tuple
 def kann_level(kn: list[dict], ident, richtung: str) -> bool:
     """Ob ``level(..., "erhoehen")`` bzw. ``"reduzieren"`` für den Knoten geht (der erste Knoten und Knoten, die schon Kind ihres Vorgängers sind,
     lassen sich nicht erhöhen; Knoten der obersten Ebene nicht reduzieren)."""
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     if i is None:
         return False
     if richtung == "erhoehen":
@@ -246,7 +246,7 @@ def level(kn: list[dict], ident, richtung: str) -> list[dict] | None:
     if not kann_level(kn, ident, richtung):
         return None
     kn = copy.deepcopy(kn)
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     d = 1 if richtung == "erhoehen" else -1
     for k in kn[i:_ende(kn, i)]:
         k["ebene"] += d
@@ -255,7 +255,7 @@ def level(kn: list[dict], ident, richtung: str) -> list[dict] | None:
 
 
 def kann_verschieben(kn: list[dict], ident, richtung: str) -> bool:
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     return i is not None and _geschwister(kn, i, 1 if richtung == "zurueck" else -1) is not None
 
 
@@ -264,7 +264,7 @@ def verschieben(kn: list[dict], ident, richtung: str) -> list[dict] | None:
     if not kann_verschieben(kn, ident, richtung):
         return None
     kn = copy.deepcopy(kn)
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     ende = _ende(kn, i)
     teil = kn[i:ende]
     if richtung == "vor":
@@ -280,7 +280,7 @@ def verschieben(kn: list[dict], ident, richtung: str) -> list[dict] | None:
 
 def aufzaehlung(kn: list[dict], ident, text: str = "Text") -> list[dict] | None:
     """Einen Aufzählungspunkt an den Knoten hängen."""
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     if i is None:
         return None
     kn = copy.deepcopy(kn)
@@ -325,18 +325,18 @@ def text_gegen_knoten(d0: dict | None, neu: dict) -> None:
 def knoten_gewaehlt(d: dict | None) -> str | None:
     """Id des gewählten Knotens im SmartArt mit den Daten ``d`` oder None."""
     a = d.get("auswahl") if d else None
-    return a if a and _index(knoten_von(d), a) is not None else None
+    return a if a and knoten_index(knoten_von(d), a) is not None else None
 
 
 def knoten_waehlbar(d: dict | None, ident) -> bool:
     """Ob der Knoten gewählt werden kann (``ident`` leer: die Auswahl aufheben geht immer, sofern es ein SmartArt gibt)."""
-    return d is not None and not (ident and _index(knoten_von(d), ident) is None)
+    return d is not None and not (ident and knoten_index(knoten_von(d), ident) is None)
 
 
 def knoten_text(d: dict | None, ident) -> str | None:
     """Der Text des Knotens (ohne Aufzählungspunkte) oder None."""
     kn = knoten_von(d) if d else []
-    i = _index(kn, ident)
+    i = knoten_index(kn, ident)
     return kn[i]["text"] if i is not None else None
 
 
@@ -344,7 +344,7 @@ def knoten_text(d: dict | None, ident) -> str | None:
 FORMAT_SCHLUESSEL = ("fuell", "linie", "schatten", "leuchten", "reflektion", "weich", "d3", "drehung", "text")
 
 
-def _format_mischen(fmt: dict, kw: dict) -> dict:
+def format_mischen(fmt: dict, kw: dict) -> dict:
     """Angaben in ein Format einarbeiten: None/False entfernt, ``linie``/``text`` werden mit den vorhandenen Angaben zusammengeführt."""
     for k, v in kw.items():
         if k not in FORMAT_SCHLUESSEL:
@@ -368,7 +368,7 @@ def format_lesen(d: dict | None) -> dict | None:
     ident = knoten_gewaehlt(d)
     if ident:
         kn = knoten_von(d)
-        return {"teil": "diagrammbereich", "format": kn[_index(kn, ident)].get("format") or {}, "gewaehlt": ident}
+        return {"teil": "diagrammbereich", "format": kn[knoten_index(kn, ident)].get("format") or {}, "gewaehlt": ident}
     return {"teil": "diagrammbereich", "format": d.get("format") or {}, "gewaehlt": None}
 
 
@@ -381,7 +381,7 @@ def kann(d: dict | None, was: str, richtung: str = "") -> bool:
     if was == "hierarchie":
         return d.get("layout", "Liste") in HIERARCHIE_LAYOUTS
     if was == "knoten":
-        return _index(kn, a) is not None
+        return knoten_index(kn, a) is not None
     if was == "level":
         return kann_level(kn, a, richtung)
     if was == "verschieben":

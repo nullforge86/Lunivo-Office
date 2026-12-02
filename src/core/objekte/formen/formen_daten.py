@@ -3,7 +3,7 @@ from __future__ import annotations
 from core.formatierung.farben import Farbe
 
 
-STANDARD = {"fuell": Farbe.AKZENT_DUNKEL, "linie": "#1f3864", "strich": 2.0, "text": ""}
+FORMEN_STANDARD = {"fuell": Farbe.AKZENT_DUNKEL, "linie": "#1f3864", "strich": 2.0, "text": ""}
 
 
 VORLAGEN = [("Blau", Farbe.AKZENT_DUNKEL, "#1f3864", 2.0), ("Grün", "#6bbf59", "#2d6a1f", 2.0), ("Orange", "#f4a259", "#9c4f0a", 2.0),
@@ -15,7 +15,7 @@ GRUPPEN_ABSTAND = 8
 
 
 def form_daten(o: dict, breite: float, hoehe: float) -> dict:
-    d = dict(STANDARD); d.update(o.get("daten", {}))
+    d = dict(FORMEN_STANDARD); d.update(o.get("daten", {}))
     d["breite"], d["hoehe"] = int(round(breite)), int(round(hoehe))
     return d
 

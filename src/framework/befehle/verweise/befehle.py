@@ -7,10 +7,10 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import fields
 
-from core.bearbeitung import Kontext
+from core.bearbeitung.sitzung import Kontext
 from core.verzeichnisse import abbildungsverzeichnis as beschriftung
 from core.referenzen import querverweise as querverweis
-from core.referenzen.literaturverzeichnis import quelle_tag_quelle_tag, zitat_einfuegen
+from core.referenzen.literaturverzeichnis import quellen_kurzname, zitat_einfuegen
 from core.referenzen import querverweise as stichwort
 from core.referenzen import querverweise as textmarke
 from core.verzeichnisse import inhaltsverzeichnis as verzeichnis
@@ -18,7 +18,7 @@ from core.referenzen.querverweise import Eintrag
 from core.referenzen.literaturverzeichnis import eintrag as literatur_eintrag
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.befehle.aenderung import ausfuehren, bewegen, lesen
-from framework.befehle.verweise import einstellungen as verweise_einstellungen
+import framework.befehle.verweise.einstellungen as verweise_einstellungen
 from framework.befehle.verweise.typen import Beschriftung, BeschriftungsStart, IndexEintrag, IndexStart, Quelle, QuerverweisZiel, Textmarke
 from framework.schnittstellen import Einstellungen
 from framework.ereignisse import Melder
@@ -180,7 +180,7 @@ class VerweiseBefehle:
 
     def quelle_neu(self, *, typ: str, autor: str, titel: str, jahr: str, verlag: str, ort: str, url: str) -> None:
         q = {"autor": autor, "titel": titel, "jahr": jahr, "verlag": verlag, "ort": ort, "url": url, "typ": typ}
-        q["tag"] = quelle_tag_quelle_tag(self._quellen_roh(), q)
+        q["tag"] = quellen_kurzname(self._quellen_roh(), q)
         self._aendern(lambda k: k.sitzung.quelle_setzen(q))
 
     def quelle_aendern(self, tag: str, *, typ: str, autor: str, titel: str, jahr: str, verlag: str, ort: str, url: str) -> None:

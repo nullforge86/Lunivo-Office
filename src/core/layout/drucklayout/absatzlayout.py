@@ -5,7 +5,8 @@ import dataclasses
 from core.dokument import Absatz, InlineObjekt, Lauf, Rahmen
 from core.geometrie import Rect, mm_to_px
 from core.textsatz import OBJEKT, Absatzsatz, Objekt, absatz_setzen
-from core.layout.drucklayout import formatwerte as F, regeln
+import core.layout.drucklayout.formatwerte as F
+import core.layout.drucklayout.regeln as regeln
 from core.layout.drucklayout.ergebnis import AbsatzOrt, Platz, Seite
 from core.layout.drucklayout.objektlayout import OBJEKT_ABSTAND, UMBRUCH_MIT_UMFLUSS, objekt_rechteck
 from core.layout.drucklayout.geometrie import STANDARD_OBJEKT

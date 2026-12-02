@@ -11,8 +11,8 @@ from vcl.qt.rendering.formen import BildFehler
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from vcl.qt.widgets.dialoge import HeaderFooterDialog
-from vcl.qt.widgets.dialoge import TableDialog
+from vcl.qt.widgets.dialoge.seite import HeaderFooterDialog
+from vcl.qt.widgets.dialoge.tabellen import TableDialog
 
 
 class BackstageDokumentBaustein:

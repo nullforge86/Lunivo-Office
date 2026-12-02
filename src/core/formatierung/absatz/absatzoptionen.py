@@ -14,7 +14,7 @@ _DOCX = {"kontrolle": ("w:widowControl", "an"), "nicht_trennen": ("w:keepNext", 
          "kompr": ("w:topLinePunct", "keep"), "ade": ("w:autoSpaceDE", "an"), "adn": ("w:autoSpaceDN", "an"),
          "textausr": ("w:textAlignment", "text"), "rest_einzug": ("w:adjustRightInd", "an"), "raster": ("w:snapToGrid", "an"),
          "ohne_zeilennr": ("w:suppressLineNumbers", "keep")}         # Seitenlayout ▸ Zeilennummern ▸ Für aktuellen Absatz unterdrücken
-_FOLGE = ("w:pStyle", "w:keepNext", "w:keepLines", "w:pageBreakBefore", "w:framePr", "w:widowControl", "w:numPr", "w:suppressLineNumbers",
+ELEMENTFOLGE = ("w:pStyle", "w:keepNext", "w:keepLines", "w:pageBreakBefore", "w:framePr", "w:widowControl", "w:numPr", "w:suppressLineNumbers",
           "w:pBdr", "w:shd", "w:tabs", "w:suppressAutoHyphens", "w:kinsoku", "w:wordWrap", "w:overflowPunct", "w:topLinePunct", "w:autoSpaceDE",
           "w:autoSpaceDN", "w:bidi", "w:adjustRightInd", "w:snapToGrid", "w:spacing", "w:ind", "w:contextualSpacing", "w:mirrorIndents",
           "w:suppressOverlap", "w:jc", "w:textDirection", "w:textAlignment", "w:textboxTightWrap", "w:outlineLvl", "w:divId", "w:cnfStyle",
@@ -49,7 +49,7 @@ def in_ppr(ppr, w: dict) -> None:
             e.set(qn("w:val"), "1" if w[k] else "0")
         elif art == "umgekehrt":                              # w:wordWrap w:val="0" = Umbruch auch mitten im Wort
             e.set(qn("w:val"), "0" if w[k] else "1")
-        ppr.insert_element_before(e, *_FOLGE[_FOLGE.index(tag) + 1:])
+        ppr.insert_element_before(e, *ELEMENTFOLGE[ELEMENTFOLGE.index(tag) + 1:])
 
 
 def aus_ppr(ppr) -> dict:

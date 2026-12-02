@@ -11,7 +11,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRect, QRectF, Qt
 from PySide6.QtGui import QBrush, QImage, QPainter
 
-from vcl.qt.rendering.formen import formen_katalog as K
+import vcl.qt.rendering.formen.formen_katalog as K
 
 GRENZE = 0.95                                                       # so viel darf höchstens (je Achse) abgeschnitten werden
 VERHAELTNISSE = (("Frei", 0, 0), ("1:1", 1, 1), ("3:2", 3, 2), ("4:3", 4, 3), ("5:3", 5, 3), ("5:4", 5, 4), ("16:9", 16, 9), ("16:10", 16, 10),
@@ -24,7 +24,7 @@ def formen_kategorien() -> list[tuple[str, list[str]]]:
     return [(kat, [n for n in formen if not K.ist_linie(n)]) for kat, formen in K.KATEGORIEN if kat != "Linie"]
 
 
-def lesen(a: dict) -> tuple[float, float, float, float]:
+def zuschnitt_lesen(a: dict) -> tuple[float, float, float, float]:
     """(links, oben, rechts, unten) als Anteile; ohne Zuschnitt (0, 0, 0, 0)."""
     zu = a.get("zu") or (0, 0, 0, 0)
     try:
@@ -39,15 +39,15 @@ def lesen(a: dict) -> tuple[float, float, float, float]:
 
 
 def hat(a: dict) -> bool:
-    return any(lesen(a)) or bool(a.get("maske"))
+    return any(zuschnitt_lesen(a)) or bool(a.get("maske"))
 
 
 def anzeige(bild: QImage, a: dict) -> QImage:
     """Der sichtbare Ausschnitt von ``bild`` (mit Formmaske); ohne Zuschnitt und Maske das Bild selbst. Zwischengespeichert."""
     if bild is None or bild.isNull() or not hat(a):
         return bild
-    zu, maske = lesen(a), a.get("maske") or ""
-    if maske and (not K.hat(maske) or K.ist_linie(maske)):
+    zu, maske = zuschnitt_lesen(a), a.get("maske") or ""
+    if maske and (not K.form_vorhanden(maske) or K.ist_linie(maske)):
         maske = ""
     schl = (id(bild), bild.cacheKey(), zu, maske)
     if schl in _MERK:
@@ -59,7 +59,7 @@ def anzeige(bild: QImage, a: dict) -> QImage:
     if maske:
         out = QImage(teil.size(), QImage.Format_ARGB32_Premultiplied); out.fill(Qt.transparent)
         p = QPainter(out); p.setRenderHint(QPainter.Antialiasing); p.setPen(Qt.NoPen); p.setBrush(QBrush(teil))
-        p.drawPath(K.pfad(maske, QRectF(0, 0, teil.width(), teil.height())))
+        p.drawPath(K.form_pfad(maske, QRectF(0, 0, teil.width(), teil.height())))
         p.end()
         teil = out
     if len(_MERK) > 24:
@@ -69,28 +69,28 @@ def anzeige(bild: QImage, a: dict) -> QImage:
 
 
 # ---- Ändern ---------------------------------------------------------------------------------------------------------------------
-def _quelle(ed, a: dict) -> QImage | None:
+def zuschnitt_quelle(ed, a: dict) -> QImage | None:
     return ed.bild_ressource(a.get("n", ""))
 
 
 def _skalen(a: dict) -> tuple[float, float]:
     """Anzeigepunkte je Anteil des ganzen Bildes (waagerecht, senkrecht)."""
-    l, o, r, u = lesen(a)
+    l, o, r, u = zuschnitt_lesen(a)
     return float(a["b"]) / max(0.05, 1 - l - r), float(a["h"]) / max(0.05, 1 - o - u)
 
 
-def setzen(ed, z, zu="__nicht__", maske="__nicht__", b: float | None = None, h: float | None = None) -> bool:
+def zuschnitt_setzen(ed, z, zu="__nicht__", maske="__nicht__", b: float | None = None, h: float | None = None) -> bool:
     """Zuschnitt ``zu`` = (links, oben, rechts, unten) als Anteile (None: Zuschnitt entfernen) und/oder Formmaske (``""``: entfernen); was nicht
     angegeben ist, bleibt. Die Größe des Bildes passt sich so an, dass der sichtbare Teil gleich groß bleibt (nichts wird gestaucht); ``b``/``h``
     überschreiben das."""
-    from vcl.qt.rendering.formen import bildlayout as BL
+    import vcl.qt.rendering.formen.bildlayout as BL
     if z is None or z[0] != "frei":
         return False
     a = z[2]
     if a.get("art") not in (None, "piktogramm"):
         return False
     sx, sy = _skalen(a)
-    l0, o0, r0, u0 = lesen(a)
+    l0, o0, r0, u0 = zuschnitt_lesen(a)
     neu = dict(a)
     if isinstance(zu, str):                                         # nicht angegeben
         l, o, r, u = l0, o0, r0, u0
@@ -98,7 +98,7 @@ def setzen(ed, z, zu="__nicht__", maske="__nicht__", b: float | None = None, h: 
         l = o = r = u = 0.0
         neu.pop("zu", None)
     else:
-        l, o, r, u = lesen({"zu": zu})
+        l, o, r, u = zuschnitt_lesen({"zu": zu})
         if any((l, o, r, u)):
             neu["zu"] = [round(l, 5), round(o, 5), round(r, 5), round(u, 5)]
         else:
@@ -122,7 +122,7 @@ def skala(ed, z, breite: float, hoehe: float) -> bool:
     """Nach Skala (Seitenverhältnis) zuschneiden: der größte mittige Ausschnitt mit diesem Verhältnis; die Breite des Rahmens bleibt."""
     if z is None or z[0] != "frei" or breite <= 0 or hoehe <= 0:
         return False
-    q = _quelle(ed, z[2])
+    q = zuschnitt_quelle(ed, z[2])
     if q is None:
         return False
     w, h = float(q.width()), float(q.height())
@@ -133,7 +133,7 @@ def skala(ed, z, breite: float, hoehe: float) -> bool:
         fx, fy = 1.0, (w / ziel) / h
     ax, ay = (1 - fx) / 2, (1 - fy) / 2
     b = float(z[2]["b"])
-    return setzen(ed, z, (ax, ay, ax, ay), b=b, h=b * hoehe / breite)
+    return zuschnitt_setzen(ed, z, (ax, ay, ax, ay), b=b, h=b * hoehe / breite)
 
 
 def skala_text(ed, z, text) -> bool:
@@ -151,20 +151,20 @@ def skala_text(ed, z, text) -> bool:
 
 def form(ed, z, name: str) -> bool:
     """Nach Form zuschneiden: der Ausschnitt wird in die Form (Name aus dem Formenkatalog) eingepasst; Zuschnitt bleibt."""
-    if not K.hat(name) or K.ist_linie(name):
+    if not K.form_vorhanden(name) or K.ist_linie(name):
         return False
-    return setzen(ed, z, maske=name)
+    return zuschnitt_setzen(ed, z, maske=name)
 
 
-def zuruecksetzen(ed, z) -> bool:
+def zuschnitt_zuruecksetzen(ed, z) -> bool:
     """Form und Größe zurücksetzen: Maske und Zuschnitt weg, das ganze Bild in der bisherigen Breite im ursprünglichen Seitenverhältnis."""
     if z is None or z[0] != "frei":
         return False
-    q = _quelle(ed, z[2])
+    q = zuschnitt_quelle(ed, z[2])
     if q is None:
         return False
-    b = float(z[2]["b"]) / max(0.05, 1 - lesen(z[2])[0] - lesen(z[2])[2])
-    return setzen(ed, z, zu=None, maske="", b=b, h=b * q.height() / max(1, q.width()))
+    b = float(z[2]["b"]) / max(0.05, 1 - zuschnitt_lesen(z[2])[0] - zuschnitt_lesen(z[2])[2])
+    return zuschnitt_setzen(ed, z, zu=None, maske="", b=b, h=b * q.height() / max(1, q.width()))
 
 
 def aus_ziehen(a0: dict, neu: dict, griff: str) -> dict:
@@ -172,7 +172,7 @@ def aus_ziehen(a0: dict, neu: dict, griff: str) -> dict:
     Der Bildinhalt bleibt an seinem Platz; Ziehen nach innen schneidet ab, nach außen holt Abgeschnittenes zurück (höchstens bis zum Bildrand).
     → die Angabe mit neuem ``zu``, ``b``, ``h`` (und Versatz)."""
     sx, sy = _skalen(a0)
-    l, o, r, u = lesen(a0)
+    l, o, r, u = zuschnitt_lesen(a0)
     db, dh = float(a0["b"]) - float(neu["b"]), float(a0["h"]) - float(neu["h"])            # > 0: kleiner geworden
     out = dict(neu)
     if "w" in griff:

@@ -105,7 +105,7 @@ _VERKNUEPFUNG = {"rund": Qt.RoundJoin, "schraeg": Qt.BevelJoin, "spitz": Qt.Mite
 def stift(linie: dict | None, standard_farbe: str = Farbe.DIAGRAMM_LINIE, r: QRectF | None = None) -> QPen:
     """Der Stift einer ``linie`` (Breite in pt): Strichart über ``freie_bilder._stift``, dazu Transparenz, Abschluss, Verknüpfung und Farbverlauf."""
     linie = linie or {}
-    pen = FB._stift({"b": float(linie.get("breite", 1.0)) * px_pt(), "farbe": linie.get("farbe", standard_farbe), "art": linie.get("art", "einfach")})
+    pen = FB.linien_stift({"b": float(linie.get("breite", 1.0)) * px_pt(), "farbe": linie.get("farbe", standard_farbe), "art": linie.get("art", "einfach")})
     c = QColor(linie.get("farbe", standard_farbe))
     c.setAlphaF(max(0.0, min(1.0, 1.0 - float(linie.get("transparenz", 0) or 0) / 100.0)))
     pen.setColor(c)
@@ -147,7 +147,7 @@ def rahmen_zeichnen(p: QPainter, r: QRectF, linie: dict | None) -> None:
     form = linie.get("kombiniert", "einfach")
     if form != "einfach":
         brush = pen.brush()
-        for flaeche in X._kontur_pfade(pfad, pen.widthF(), form, "einfach"):
+        for flaeche in X.kontur_pfade(pfad, pen.widthF(), form, "einfach"):
             p.fillPath(flaeche, brush)
     else:
         p.setPen(pen); p.setBrush(Qt.NoBrush); p.drawPath(pfad)

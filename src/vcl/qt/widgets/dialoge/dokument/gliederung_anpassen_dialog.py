@@ -7,13 +7,13 @@ from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog, QLabel, QListView, QListWidget, QWidget
 import copy
 from writer.anbindung import mehrstufig as _mehrstufig
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_EBENENBILD, SCHRIFT_EBENENBILD_MIN_PX, STIFT_EBENENLINIE
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, GROESSE_EBENENZEILE, GROESSE_FENSTER_GLIEDERUNG_ANPASSEN, HOEHE_KNOPF_HOCH, RAND_DIALOG_GRUPPE, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.dialoge.dokument.liste_dialog_hilfen import _Zahlenformat
 from vcl.qt.widgets.dialoge.dokument.positionen import _Positionen

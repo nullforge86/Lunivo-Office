@@ -12,7 +12,7 @@ from collections.abc import Sequence
 from framework.schnittstellen.datentypen import WebsucheOptionen, Webtreffer
 
 ANBIETER = [("searxng", "SearXNG (Adresse der Instanz)"), ("brave", "Brave Search (API-Schlüssel)")]
-VORGABE = {"an": False, "anbieter": "searxng", "url": "", "schluessel": "", "anzahl": 5}
+WEBSUCHE_VORGABE = {"an": False, "anbieter": "searxng", "url": "", "schluessel": "", "anzahl": 5}
 
 
 def suche(einst: WebsucheOptionen, frage: str, zeit: float = 15.0) -> tuple[Webtreffer, ...]:
@@ -36,6 +36,6 @@ def suche(einst: WebsucheOptionen, frage: str, zeit: float = 15.0) -> tuple[Webt
     return tuple(Webtreffer(x.get("title", ""), x.get("url", ""), x.get("content", "")) for x in d.get("results", [])[:n])
 
 
-def als_text(treffer: Sequence[Webtreffer]) -> str:
+def webtreffer_als_text(treffer: Sequence[Webtreffer]) -> str:
     """Die Treffer als Quellenliste für die Anweisung an die KI."""
     return "\n".join(f"[{i}] {t.titel} — {t.url}\n{t.text}" for i, t in enumerate(treffer, 1))

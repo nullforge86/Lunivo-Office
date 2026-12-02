@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from functools import cache
 
 import core.korrektur.rechtschreibung as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 @cache

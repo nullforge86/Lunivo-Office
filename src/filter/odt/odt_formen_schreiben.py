@@ -9,7 +9,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 from core.objekte.bilder.modell import FORMATE, format_erkennen
-from filter.docx import _GEOMETRIE_UMGEKEHRT
+from filter.docx import GEOMETRIE_UMGEKEHRT
 from filter.odt.odt_basis import ATTR_QUOTE, AUSR_H, AUSR_V, BEZUG_H, BEZUG_V, ODT_BILDFORMATE, _laenge
 
 _DREH = {"h": ("0", "single"), "v": ("900", "single"), "ab": ("1350", "single"), "auf": ("450", "single"), "raster": ("0", "double"), "karo": ("450", "double")}
@@ -199,7 +199,7 @@ class FormenSchreiber:
             x1, y1, x2, y2 = (0.0, hoehe, breite, 0.0) if runter else (0.0, 0.0, breite, hoehe)
             versatz = (f' svg:x1="{_laenge(x + x1)}" svg:y1="{_laenge(y + y1)}" svg:x2="{_laenge(x + x2)}" svg:y2="{_laenge(y + y2)}"')
             return f'<draw:line draw:style-name="{stil}" draw:name="Linie{nr}" {verankerung}{versatz}>{beschr}</draw:line>'
-        prst = innen.get("docx_geometrie") or _GEOMETRIE_UMGEKEHRT.get(kind)
+        prst = innen.get("docx_geometrie") or GEOMETRIE_UMGEKEHRT.get(kind)
         if not prst:
             self._melden(f"Die Form „{kind}“ hat in ODT keinen Namen und wurde als Rechteck geschrieben.")
             return f'<draw:rect {gemeinsam} {masse}>{text}{beschr}</draw:rect>'

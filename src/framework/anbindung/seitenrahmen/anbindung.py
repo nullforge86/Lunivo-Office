@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 
 import core.layout.drucklayout.ausgabe.seite as _k
-from framework.anbindung import fest
+from framework.anbindung.festwerte import fest
 
 
 def abstaende_pt(b: Mapping) -> tuple[float, float, float, float]:

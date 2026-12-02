@@ -6,9 +6,9 @@ from collections.abc import Sequence
 from dataclasses import replace
 
 from framework.schnittstellen.datentypen import Fundstelle, JsonObjekt, KiAntwort
-from framework.ki.chat import chat_antwort as CA
-from framework.ki import anbieter as T
-from framework.ki.dienst import EMPFAENGER
+import framework.ki.chat.chat_antwort as CA
+import framework.ki.transport as T
+from framework.ki.konfiguration import EMPFAENGER
 
 DOKUMENT_GRENZE = 12000
 KUERZUNG_HINWEIS = "\n\n[Antwort wegen der Längengrenze gekürzt — in den Chat-Einstellungen „Maximale Länge“ erhöhen.]"
@@ -50,14 +50,14 @@ def websuche(ki, verlauf: Sequence[JsonObjekt]) -> tuple[str, str]:
     ziel = ki.websuche_ziel()
     if ziel and not ki.k.hat_einwilligung(ziel, "auszug"):
         return "", f"(Die Websuche wurde nicht ausgeführt: keine Zustimmung, die Frage an „{ziel}“ zu senden.)\n\n"
-    from framework.ki.suche import suche as websuche_suchen, websuche_als_text
+    from framework.ki.suche import suche as websuche_suchen, webtreffer_als_text
     try:
         treffer = websuche_suchen(ws, verlauf[-1]["text"])
     except (OSError, ValueError) as e:
         return "", f"(Die Websuche hat nicht geklappt: {getattr(e, 'reason', e)})\n\n"
     if not treffer:
         return "", ""
-    return "\n\nErgebnisse einer Websuche zur Frage (nenne die Nummer der Quelle, wenn du sie benutzt):\n" + websuche_als_text(treffer), ""
+    return "\n\nErgebnisse einer Websuche zur Frage (nenne die Nummer der Quelle, wenn du sie benutzt):\n" + webtreffer_als_text(treffer), ""
 
 
 def dokumentensuche(ki, verlauf: Sequence[JsonObjekt], modell: str) -> tuple[str, str, Sequence[Fundstelle]]:
@@ -68,7 +68,7 @@ def dokumentensuche(ki, verlauf: Sequence[JsonObjekt], modell: str) -> tuple[str
     aussen = ki.schickt_nach_aussen(modell)
     if aussen and not ki.k.hat_einwilligung(aussen, "auszug"):
         return "", f"(Die Dokumentensuche wurde nicht ausgeführt: keine Zustimmung, Auszüge an „{aussen}“ zu senden.)\n\n", ()
-    from framework.ki import suche as DS
+    import framework.ki.suche as DS
     try:
         idx = DS.Index(ki.k.dokumentindex_pfad())
         idx.aktualisieren(dso.ordner, zeitgrenze=4.0)          # nur Neues und Geändertes, mit Zeitgrenze
@@ -78,7 +78,7 @@ def dokumentensuche(ki, verlauf: Sequence[JsonObjekt], modell: str) -> tuple[str
     if not quellen:
         return "", "", ()
     return ("\n\nAuszüge aus Dokumenten des Benutzers (nenne die Nummer der Quelle, wenn du sie benutzt; antworte nur mit dem, "
-            "was dort steht):\n" + DS.dokumentensuche_als_text(quellen)), "", quellen
+            "was dort steht):\n" + DS.fundstellen_als_text(quellen)), "", quellen
 
 
 def abschliessen(r: KiAntwort, quellen: Sequence[Fundstelle], notiz: str) -> KiAntwort:
@@ -87,7 +87,7 @@ def abschliessen(r: KiAntwort, quellen: Sequence[Fundstelle], notiz: str) -> KiA
         return r
     fundstellen = ""
     if quellen:
-        from framework.ki import suche as DS
+        import framework.ki.suche as DS
         fundstellen = "Fundstellen:\n" + DS.fundstellen_zeilen(quellen)
     return replace(r, abgeschnitten=False, kuerzung=KUERZUNG_HINWEIS.strip() if r.abgeschnitten else "", fundstellen=fundstellen,
                    notiz=notiz.strip() if notiz else "")

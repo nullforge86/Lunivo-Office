@@ -6,8 +6,8 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QToolButton, QWidget
 from writer.anbindung.linie_daten import linienbreiten
 from vcl.qt.rendering.formen import STILE, Linie
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.rahmen import RahmenSeiten, rahmen_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.bausteine.rahmen.linien import RahmenSeiten, rahmen_symbol
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LINIENBREITE_BILD, GROESSE_LINIENBREITE_BILD_STANDARD, GROESSE_RAHMENART_BILD, GROESSE_RAHMENSEITE_KNOPF, ICON_KNOPF_GROSS, ICON_MITTEL, RAND_RAHMEN_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -219,7 +219,7 @@ class _RahmenSeite(QWidget):
         self.abstand_mm = sum(o["abstand"]) / 4 / 72 * 25.4 if o["messen"] == "seitenrand" else 6.0
 
     def _optionen(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         if self.seitenrand:                              # Rahmen um die Seite: Abstand, Gemessen von, Optionen
             d = _SeitenOptionenDialog(self, self.rand_optionen, self.linie_wert())
 

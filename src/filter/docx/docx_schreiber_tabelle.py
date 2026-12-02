@@ -3,7 +3,7 @@ Folge der Blöcke (Absätze, Tabellen) samt Inhaltssteuerelementen um Blöcke.""
 from __future__ import annotations
 
 from core.dokument import Absatz, Rahmen, Tabelle
-from filter.docx import docx_erhalt as E
+import filter.docx.docx_erhalt as E
 from filter.docx.docx_schreiber_hilfen import (EMU_JE_PX, PT_JE_PX, TWIP_FREIE_TABELLE, TWIP_JE_PX, _NACH_TBLBORDERS, _NACH_TCBORDERS, _Nicht, _einfuegen,
                                                _farbe)
 

@@ -17,7 +17,7 @@ import uharfbuzz as hb
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, RadialGradient, RenderBackend, Style, TextureFill, rgba
-from core.layout.drucklayout.ausgabe import bild as bildteile
+import core.layout.drucklayout.ausgabe.bild as bildteile
 from core.layout.drucklayout.ausgabe.bild import skaliert
 from core.layout.drucklayout.ausgabe.bild import bild_dekodieren
 from core.layout.drucklayout.ausgabe.bild import kachel_von

@@ -39,7 +39,7 @@ def linien_bild(spec: dict, groesse: QSize) -> QPixmap:
     if (spec.get("form") or "einfach") != "einfach":
         p.setClipRect(QRectF(3, 0, groesse.width() - 6, groesse.height()))          # die Enden der Mehrfachlinien bleiben offen (keine Kappen)
     dicke = min(max(float(spec.get("breite") or 0.75) * 96 / 72, 1.2), 3.2)
-    for fl in X._kontur_pfade(pf, dicke, spec.get("form") or "einfach", spec.get("art") or "einfach"):
+    for fl in X.kontur_pfade(pf, dicke, spec.get("form") or "einfach", spec.get("art") or "einfach"):
         p.fillPath(fl, QColor(spec.get("farbe") or Farbe.GRAU))
     p.end()
     return pm

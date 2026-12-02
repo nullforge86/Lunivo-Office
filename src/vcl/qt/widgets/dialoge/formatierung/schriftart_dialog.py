@@ -21,10 +21,10 @@ from PySide6.QtGui import QColor, QFontDatabase, QIcon
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFontComboBox, QGroupBox, QLabel, QPushButton, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import _PT_MM, EinheitFeld, spin
-from vcl.qt.widgets.dialoge.formatierung.text_format import BETONUNG, UNTERSTREICHUNG, ZEICHEN, groesse_feld, zeichne_absaetze, zu_zeichen
+from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld, spin
+from vcl.qt.widgets.dialoge.formatierung.text_format import BETONUNG, UNTERSTREICHUNG, TEXTFORMAT_ZEICHEN, groesse_feld, zeichne_absaetze, zu_zeichen
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SCHRIFTART, GROESSE_UNTERSTREICHUNG_BILD, GROESSE_UNTERSTREICHUNG_BILD_HOCH, RAND_DIALOG_GRUPPE, SCHRIFT_HINWEIS
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
@@ -37,7 +37,7 @@ _THEMA = {"+Textkörper": "", "+Überschrift": "", "+Textkörper asiatisch": "",
 def zeichen_waehlen(parent, zeichen: dict | None) -> dict | None:
     """Das Schriftart-Fenster für Nummern und Vorlagen. → die gewählten Werte (alle Felder von ``ZEICHEN``) oder None bei „Abbrechen“.
     Wer es aufruft, übernimmt das Ergebnis."""
-    d = SchriftartDialog(parent, {**ZEICHEN, **(zeichen or {})}, umfang="vorlage")
+    d = SchriftartDialog(parent, {**TEXTFORMAT_ZEICHEN, **(zeichen or {})}, umfang="vorlage")
     return d.werte() if d.exec() else None
 
 
@@ -56,9 +56,9 @@ def _schnitt_combo() -> QComboBox:
     return c
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.farben import Farbe
 def _ueberschrift(text: str) -> QLabel:
@@ -70,7 +70,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
         super().__init__(parent)
         self.setWindowTitle("Schriftart"); self.resize(*GROESSE_FENSTER_SCHRIFTART)
         self.umfang = umfang
-        w = {**ZEICHEN, **(werte or {})}
+        w = {**TEXTFORMAT_ZEICHEN, **(werte or {})}
         from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
         v = spalte("fenster", self)
         self.reiter = AngepassteReiter(); v.addWidget(self.reiter, 1)
@@ -113,9 +113,9 @@ class SchriftartDialog(PanelFaehig, QDialog):
         z = QWidget(); zg = FormularGitter(z)
         self.skala = Auswahlfeld(); self.skala.setEditable(True); self.skala.addItems(["200%", "150%", "100%", "90%", "80%", "66%", "50%", "33%"])
         self.abstand_art = Auswahlfeld(); self.abstand_art.addItems(["Normal", "Erweitert", "Schmal"])
-        self.abstand_wert = EinheitFeld(0.0, 0.0, 20 * _PT_MM, ("mm", "cm", "in", "pt"), "pt", leer_bei_null=True)
+        self.abstand_wert = EinheitFeld(0.0, 0.0, 20 * PT_MM, ("mm", "cm", "in", "pt"), "pt", leer_bei_null=True)
         self.pos_art = Auswahlfeld(); self.pos_art.addItems(["Normal", "Höher", "Tiefer"])
-        self.pos_wert = EinheitFeld(0.0, 0.0, 100 * _PT_MM, ("mm", "cm", "in", "pt"), "pt", leer_bei_null=True)
+        self.pos_wert = EinheitFeld(0.0, 0.0, 100 * PT_MM, ("mm", "cm", "in", "pt"), "pt", leer_bei_null=True)
         self.kerning = UmbruchSchalter("Einschalten"); self.kern_ab = spin(0.0, 0.0, 200.0, "", 0.5, 1)
         self.raster = UmbruchSchalter("Bei Dokumentrasterdefinition am Raster ausrichten")
         zg.reihe(("Skalieren:", self.skala), ("Abstand:", self.abstand_art), ("Von:", self.abstand_wert), ("Position:", self.pos_art), ("Von:", self.pos_wert))
@@ -125,7 +125,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
         # ---- Vorschau, Hinweis, Knöpfe
         v.addWidget(QLabel("Vorschau"))
         self.vorschau = VorschauFlaeche(self._male, 44); v.addWidget(self.vorschau)
-        self._w = dict(ZEICHEN)
+        self._w = dict(TEXTFORMAT_ZEICHEN)
         self.hinweis = QLabel(); self.hinweis.setWordWrap(True); hinweis_stil(self.hinweis, klein=True)
         v.addWidget(self.hinweis)
         self.standard_knopf = knopf("standard", "Standard …", name="Standard …", tooltip="Diese Schrift für neue Dokumente merken")
@@ -185,17 +185,17 @@ class SchriftartDialog(PanelFaehig, QDialog):
             c.setChecked(bool(w.get(k)))
         a = w["abstand"]
         self.abstand_art.setCurrentIndex(0 if not a else 1 if a > 0 else 2)
-        self.abstand_wert.setValue(abs(a) * _PT_MM)
+        self.abstand_wert.setValue(abs(a) * PT_MM)
         p_ = w["position"]
-        self.pos_art.setCurrentIndex(0 if not p_ else 1 if p_ > 0 else 2); self.pos_wert.setValue(abs(p_) * _PT_MM)
+        self.pos_art.setCurrentIndex(0 if not p_ else 1 if p_ > 0 else 2); self.pos_wert.setValue(abs(p_) * PT_MM)
         self.skala.setCurrentText(f"{w['skala']:g}%")
         self.kerning.setChecked(w["kern_ab"] > 0); self.kern_ab.setValue(w["kern_ab"]); self.raster.setChecked(bool(w["raster"]))
         self.farbe.setFarbe(w["farbe"]); self.unterfarbe.setFarbe(w["unterfarbe"])
 
     def werte(self) -> dict:
         fett, kursiv = self._schnitt_lesen(self.schnitt.currentText())
-        a = {0: 0.0, 1: 1.0, 2: -1.0}[self.abstand_art.currentIndex()] * self.abstand_wert.value() / _PT_MM
-        pos = {0: 0.0, 1: 1.0, 2: -1.0}[self.pos_art.currentIndex()] * self.pos_wert.value() / _PT_MM
+        a = {0: 0.0, 1: 1.0, 2: -1.0}[self.abstand_art.currentIndex()] * self.abstand_wert.value() / PT_MM
+        pos = {0: 0.0, 1: 1.0, 2: -1.0}[self.pos_art.currentIndex()] * self.pos_wert.value() / PT_MM
         name = self.schrift.currentText().strip()
         w = {"schrift": "" if (name in _THEMA or not name or not self._schrift_gesetzt) else name, "fett": fett, "kursiv": kursiv,
              "groesse": self._groesse_lesen(self.groesse.currentText()), "farbe": self.farbe.farbe, "unter": self.unter.currentData() or "",
@@ -218,7 +218,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
 
     def _texteffekte(self) -> None:
         from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         d = TexteffektDialog(self, {**(self._effekt or {}), "farbe": self.farbe.farbe})
 
         def fertig() -> None:

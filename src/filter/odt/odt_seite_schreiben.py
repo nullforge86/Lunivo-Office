@@ -7,7 +7,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
-from filter.rtf import _ausrichtung_seite
+from filter.rtf import ausrichtung_seite
 from filter.odt.odt_basis import _NS, _mm, frei_rahmen as _frei_rahmen, frei_stil as _frei_stil
 
 _AUSRICHTUNG = {"left": "start", "center": "center", "right": "end", "justify": "justify"}
@@ -96,7 +96,7 @@ def _ausrichtungs_stile(page: PageSettings) -> list[str]:
         for _tag, attr, stilname, _ort, _ort1, _kante in _KOPF_FUSS:
             hf = getattr(page, vorsatz + attr)
             stile.append(f'<style:style style:name="Lunivo{stilname}{ende}" style:family="paragraph"><style:paragraph-properties '
-                         f'fo:text-align="{_AUSRICHTUNG.get(_ausrichtung_seite(hf.align, n), "center")}"/></style:style>')
+                         f'fo:text-align="{_AUSRICHTUNG.get(ausrichtung_seite(hf.align, n), "center")}"/></style:style>')
     return stile
 
 

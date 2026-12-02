@@ -1,8 +1,8 @@
 """Umschlag: Absender klein oben links, Empfänger rechts darunter, auf einem Dokumentmodell mit der Seiteneinrichtung des Umschlags."""
 from __future__ import annotations
 
-from core.bearbeitung import Bearbeitungssitzung
-from core.dokument import Auswahl, Dokument, Position, neues_dokument
+from core.bearbeitung.sitzung import Bearbeitungssitzung
+from core.dokument.dokument import Auswahl, Dokument, Position, neues_dokument
 from core.dokument.abschnitte import PageSettings
 from core.dokument.serienbrief.konstanten import einzeilig
 from core.geometrie import mm_to_px

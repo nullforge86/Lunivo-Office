@@ -23,7 +23,7 @@ from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_GRIFF as GRIFF       # S
 
 def dunkel(symbol: str, px: int = 16) -> QIcon:
     """Symbol in dunkler Tinte für die hellen Knöpfe auf dem Papier."""
-    return QIcon(symbole._pixmap(symbol, Farbe.TINTE, max(10, px)))
+    return QIcon(symbole.symbol_pixmap(symbol, Farbe.TINTE, max(10, px)))
 from vcl.qt.widgets.menues.dropdown import DropdownKnopf
 
 OPTION = "ui/absatz_symbol"

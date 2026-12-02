@@ -18,7 +18,7 @@ from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
 from vcl.qt.widgets.menues.dropdown import KopfDropdown, keine_zeile
 from vcl.qt.widgets.dialoge.formatierung import TextfeldAbschnitt
 from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
-from vcl.qt.widgets.menues.dropdown import TextKopfMenueMixin
+from vcl.qt.widgets.menues.dropdown.objektmenues import TextKopfMenueMixin
 from vcl.qt.widgets.dialoge.formatierung import TextPanel as _TextPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
 from vcl.qt.widgets.dialoge.formatierung import TextFuellartenMixin
