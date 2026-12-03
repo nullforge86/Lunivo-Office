@@ -44,7 +44,7 @@ def messen(pfad: str) -> dict:
     """Eine Datei setzen und messen (läuft in einem eigenen Prozess), mit der Layout-Engine des Kerns."""
     sys.path.insert(0, os.path.join(WURZEL, "src"))
     from core.layout import LayoutEngine
-    from framework.dokumentverwaltung.dateizugriff import lade_modell
+    from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell
     geladen = lade_modell(pfad)
     dok = geladen.document
     erg = LayoutEngine().berechnen(dok)
@@ -54,7 +54,7 @@ def messen(pfad: str) -> dict:
 
 def _absaetze(bloecke: list):
     """Die Absätze eines Abschnitts in Dokumentreihenfolge (Tabellen- und Rahmeninhalt eingeschlossen)."""
-    from core.dokument import absaetze_in
+    from core.dokument.dokument import absaetze_in
     return list(absaetze_in(bloecke))
 
 

@@ -5,9 +5,10 @@ from __future__ import annotations
 import io
 
 from core.dokument import InlineObjekt
-from core.objekte.bilder.modell import format_erkennen
+from core.objekte.bilder.modell import format_erkennen, FORMATE
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _FORMEN, _OBJEKT_DATEN, _RASTER, _Nicht
+from filter.docx.docx_bildeffekte import effekte_zu_xml
 
 
 class SchreiberObjekte:
@@ -183,7 +184,6 @@ class SchreiberObjekte:
     def _bild_roh(self, para, roh: bytes, x: InlineObjekt) -> bool:
         """Ein Bild, das python-docx nicht kennt (EMF, WMF, SVG, WebP), unverändert als Bildteil schreiben — nichts geht verloren, nichts wird umgerechnet.
         Word zeigt EMF und WMF immer; SVG und WebP je nach Version (ältere Fassungen zeigen einen Platzhalter): darauf weist der Bericht hin."""
-        from core.objekte.bilder.modell import FORMATE
         fmt = format_erkennen(roh)
         if fmt not in FORMATE:
             return False
@@ -241,7 +241,6 @@ class SchreiberObjekte:
     def _bildeffekte(huelle, daten: dict) -> None:
         """Schatten, Leuchten, Spiegelung und weiche Kanten des Bildes als ``a:effectLst`` in ``pic:spPr``."""
         from docx.oxml import parse_xml
-        from filter.docx.docx_bildeffekte import effekte_zu_xml
         xml = effekte_zu_xml(daten.get("fx"))
         sp = huelle.find(".//{http://schemas.openxmlformats.org/drawingml/2006/picture}spPr") if xml else None
         if sp is not None:

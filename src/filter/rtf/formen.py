@@ -3,6 +3,7 @@
 Geometrie in Twips (``\\shpleft`` …), Farben als BGR-Ganzzahl (``fillColor``), Strichstärke in EMU (``lineWidth``), Winkel als 16.16-Festkomma (``rotation``, ``fillAngle``).
 Ergebnis wie bei DOCX und ODT: ``{"art", "breite", "hoehe", "daten", "ressource"?, "lage"}``; ``lage`` beschreibt die Verankerung (Bezug, Versatz, Umbruch)."""
 from __future__ import annotations
+from filter.rtf.modell import Absatz as RtfAbsatz
 
 _FORM = {1: "rechteck", 2: "abgerundet", 3: "ellipse", 4: "raute", 5: "dreieck", 6: "rechtwinkliges_dreieck", 7: "parallelogramm", 8: "trapez", 9: "sechseck",
          10: "achteck", 11: "kreuz", 12: "stern", 13: "blockpfeil_rechts", 15: "pfeil_fuenfeck", 20: "linie", 22: "zylinder", 56: "fuenfeck", 74: "herz", 179: "wolke"}
@@ -29,7 +30,6 @@ def _zahl(wert, standard: float = 0.0) -> float:
 
 def _text_von(z, ziel) -> tuple[str, dict]:
     """Text und Zeichenformat des ersten Laufs aus dem gesammelten Ziel der Form (``\\shptxt``)."""
-    from filter.rtf.modell import Absatz as RtfAbsatz
     zeilen, fmt = [], {}
     absaetze = [a for a in ziel.teile if isinstance(a, RtfAbsatz)] + ([RtfAbsatz({}, ziel.laeufe, None)] if ziel.laeufe else [])
     for a in absaetze:

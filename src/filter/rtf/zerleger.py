@@ -8,7 +8,7 @@ from core.dokument import DocumentIOError, IOReport
 import filter.rtf.bilder as bilder
 from filter.rtf.gruppen import gruppe_ende, gruppentext, ziel_beginnen
 from filter.rtf.modell import Ziel
-from filter.rtf.steuerwoerter import steuerwort
+from filter.rtf.steuerwoerter import steuerwort, sek_fertig
 
 MAX_TIEFE = 2000
 _TOKEN = re.compile(rb"\\([a-zA-Z]{1,32})(-?\d{1,10})? ?|\\'([0-9a-fA-F]{2})|\\(.)|([{}])|([^\\{}\r\n]+)|[\r\n]+", re.S)
@@ -84,7 +84,6 @@ class Zerleger:
             if self._token(*m.groups()):
                 break
         self.haupt.abschliessen(self._absatz)
-        from filter.rtf.steuerwoerter import sek_fertig
         self.sek_liste.append(sek_fertig(self.sek))
 
     def _token(self, wort, zahl, hexwert, symbol, klammer, text) -> bool:

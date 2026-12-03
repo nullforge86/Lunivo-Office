@@ -6,6 +6,7 @@ from core.layout import LayoutEngine
 from core.layout import drucklayout as F
 from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
 from core.layout.drucklayout.ausgabe.ziele import PdfZiel
+import filter.pdf.pdf_struktur as PS
 
 
 def dokument_als_pdf(dokument: Dokument, ziel: str, titel: str = "", autor: str = "", engine=None, erste: int = 1, letzte: int | None = None, struktur: dict | None = None,
@@ -34,6 +35,5 @@ def dokument_als_pdf(dokument: Dokument, ziel: str, titel: str = "", autor: str 
     if hinweise is not None:
         hinweise.extend(dict.fromkeys(pdf.hinweise))
     if struktur and geschrieben:
-        import filter.pdf.pdf_struktur as PS
         PS.struktur_schreiben(ziel, PS.struktur_sammeln(dokument, erg, struktur, erste, letzte))
     return geschrieben

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+from core.objekte.bilder.modell import format_erkennen, masse
 
 _ARTEN = ("pngblip", "jpegblip", "emfblip", "wmetafile", "dibitmap", "wbitmap", "macpict")
 _MASSE = {"picw": "w", "pich": "h", "picwgoal": "gw", "pichgoal": "gh", "picscalex": "sx", "picscaley": "sy"}
@@ -87,7 +88,6 @@ def bild_lauf_modell(b: dict) -> tuple | None:
     daten = bilddaten(b)
     if b.get("art") == "dibitmap" and daten:
         daten = dib_zu_png(daten) or daten
-    from core.objekte.bilder.modell import format_erkennen, masse
     art = format_erkennen(daten)
     if not daten or art not in ("png", "jpeg", "emf", "wmf"):
         return None

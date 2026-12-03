@@ -9,6 +9,7 @@ from core.formatvorlagen import wirksames_absatzformat, wirksames_zeichenformat
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import PT_JE_PX, _ABSATZ, _STIL, _Nicht, _farbe, _markenname
+from core.formatierung.absatz import ELEMENTFOLGE, aus_text as optionen_aus_text, in_ppr
 
 
 class SchreiberAbsatz:
@@ -60,13 +61,11 @@ class SchreiberAbsatz:
         if f.get("richtung") == "rtl":                                    # Schreibrichtung von rechts nach links: ``w:bidi``
             from docx.oxml import OxmlElement
             from docx.oxml.ns import qn
-            from core.formatierung.absatz import ELEMENTFOLGE
             ppr = para._p.get_or_add_pPr()
             if ppr.find(qn("w:bidi")) is None:
                 folge = tuple(ELEMENTFOLGE[ELEMENTFOLGE.index("w:bidi") + 1:])
                 ppr.insert_element_before(OxmlElement("w:bidi"), *folge)
         if f.get("optionen"):                                              # Absatzoptionen (Umbruchregeln, Raster …) als die zugehörigen Elemente
-            from core.formatierung.absatz import aus_text as optionen_aus_text, in_ppr
             in_ppr(para._p.get_or_add_pPr(), optionen_aus_text(f["optionen"] if isinstance(f["optionen"], str) else ""))
         if f.get(E.ROH):
             E.einsetzen(para._p.get_or_add_pPr(), f[E.ROH], "pPr")

@@ -68,10 +68,10 @@ def _kategorie(e: BaseException) -> str:
 def pruefen(formate: list[str], db: str) -> list[tuple]:
     from core.dokument import neues_dokument
     from core.bearbeitung.sitzung import Bearbeitungssitzung
-    from framework.dokumentverwaltung.dateizugriff import lade_modell
+    from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell
     from filter.speichern import dokument_daten
     from framework.dokumentverwaltung.dateizugriff import dokumentdaten_schreiben
-    from core.dokument.abschnitte import PageSettings
+    from core.dokument.abschnitte.seite import PageSettings
     from framework.dokumentverwaltung.dateizugriff import sicher_schreiben as S
     lauf = uuid.uuid4().hex[:12]
     zeilen = []

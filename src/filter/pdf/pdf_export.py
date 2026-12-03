@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import io
 from dataclasses import dataclass
+from core.dokument import Absatz, Rahmen
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 BEREICHE = ("alles", "aktuell", "markierung", "seiten")
 DRUCK = [("Freier Druck", "frei"), ("Nur niedrige Auflösung", "niedrig"), ("Kein Druck", "kein")]
@@ -58,8 +60,6 @@ def nur_markierung(dokument, auswahl):
     """Eine Kopie des ``Dokument``s, in der nur der markierte Teil steht (erster Abschnitt mit seiner Seiteneinrichtung, Vorlagen, Listen, Noten und
     Ressourcen bleiben; das Original bleibt unberührt). Der Ausschnitt kommt aus der zentralen Bearbeitung (``ausschnitt``)."""
     import copy
-    from core.dokument import Absatz, Rahmen
-    from core.bearbeitung.sitzung import Bearbeitungssitzung
     kopie = copy.deepcopy(dokument)
     bloecke = Bearbeitungssitzung(kopie).ausschnitt(auswahl)
     if not bloecke:

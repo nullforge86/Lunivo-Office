@@ -5,6 +5,10 @@ Hier entsteht nur der Inhalt der Datei. Geschrieben (sicherer Austausch, Sicheru
 from __future__ import annotations
 
 from core.dokument import Dokument, DocumentIOError, IOReport
+from filter.txt import dokument_als_text
+from filter.odt import odt_modell_daten
+from filter.rtf import rtf_modell_daten
+from filter.docx import docx_dokument_daten
 
 
 def meta_aus_dokument(neu: Dokument, meta: dict | None = None) -> dict:
@@ -26,22 +30,18 @@ def dokument_daten(path: str, modell: Dokument, page, meta: dict | None = None) 
     if endung == "pdf":
         raise DocumentIOError("PDF wird über die PDF-Ausgabe der Oberfläche geschrieben, nicht über das Speichern des Dokuments.")
     if endung == "txt":
-        from filter.txt import dokument_als_text
         daten, hinweise = dokument_als_text(modell, page)
         bericht = IOReport()
         for h in hinweise:
             bericht.warn(h)
         return daten, bericht, None
     if endung == "odt":
-        from filter.odt import odt_modell_daten
         daten, bericht = odt_modell_daten(modell, page, angaben)
         return daten, bericht, None
     if endung == "rtf":
-        from filter.rtf import rtf_modell_daten
         daten, bericht = rtf_modell_daten(modell, page, angaben)
         return daten, bericht, None
     if endung == "docx":
-        from filter.docx import docx_dokument_daten
         daten, bericht = docx_dokument_daten(modell, page, angaben)
         return daten, bericht, angaben.get("kennwort")
     raise DocumentIOError(f"Das Format „{endung}“ kann nicht gespeichert werden.")

@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 from filter.docx import GEOMETRIE
 from filter.odt.odt_xml import _kurz, _px, _q
+from filter.odt.odt_formate_lesen import _zeichen
 
 _LO_GEOMETRIE = {"rectangle": "rechteck", "round-rectangle": "abgerundet", "ellipse": "ellipse", "circle": "ellipse", "isosceles-triangle": "dreieck",
                  "right-triangle": "rechtwinkliges_dreieck", "diamond": "raute", "pentagon": "fuenfeck", "hexagon": "sechseck", "octagon": "achteck", "star4": "stern4",
@@ -200,7 +201,6 @@ def _text(node: ET.Element) -> str:
 
 def _textformat(leser, node: ET.Element) -> dict:
     """Schrift, Größe, Farbe und Fettdruck des ersten Textstücks (Zeichenstil oder Absatzstil)."""
-    from filter.odt.odt_dokument_leser import _zeichen
     p = next((p for p in node.iter() if p.tag in (_q("text:p"), _q("text:h"))), None)
     if p is None:
         return {}

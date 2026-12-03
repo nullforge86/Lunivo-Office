@@ -7,7 +7,7 @@ Original; anderes wird PNG), Seitengröße, Seitenränder, Kopf- und Fußzeile. 
 from __future__ import annotations
 
 from core.objekte.bilder.modell import format_erkennen
-from core.dokument import Absatz, Dokument, InlineObjekt, Rahmen, Tabelle
+from core.dokument import Absatz, Dokument, InlineObjekt, Rahmen, Tabelle, absaetze_in
 from core.formatvorlagen import ueberschriftsebene
 from core.listen import listenmarken
 from core.objekte.bilder.modell import masse
@@ -269,7 +269,6 @@ class _RtfModell(RtfBasis):
 
 
 def _absaetze(block):
-    from core.dokument import absaetze_in
     return list(absaetze_in([block]))
 
 

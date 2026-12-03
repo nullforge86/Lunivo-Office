@@ -18,7 +18,7 @@ Der Leser ist nach Dokumentteilen zerlegt, je Teil eine Datei ``docx_leser_*.py`
 Seite; die gemeinsamen Werte und Hilfen stehen in ``docx_leser_hilfen.py``. Hier stehen der Zustand eines Leselaufs und der Ablauf."""
 from __future__ import annotations
 
-from core.dokument import Abschnitt, Absatz, IOReport, Tabelle, neues_dokument
+from core.dokument import Abschnitt, Absatz, IOReport, Tabelle, neues_dokument, hinweis_erhalten, DocumentIOError
 from core.dokument.abschnitte import PageSettings
 from core.formatvorlagen import eingebaute_vorlagen
 from filter.docx.docx_leser_absatz import LeserAbsatz
@@ -29,6 +29,7 @@ from filter.docx.docx_leser_noten import LeserNoten
 from filter.docx.docx_leser_objekte import LeserObjekte
 from filter.docx.docx_leser_seite import LeserSeite
 from filter.docx.docx_leser_tabelle import LeserTabelle
+from filter.grenzen import pruefe_paket
 
 
 class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, LeserTabelle, LeserSeite):
@@ -121,7 +122,6 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
         kern = self.d.core_properties
         meta = {"title": kern.title or "", "author": kern.author or ""}
         dok.eigenschaften.update({k: v for k, v in meta.items() if v})
-        from core.dokument import hinweis_erhalten
         hinweis = hinweis_erhalten(dok)
         if hinweis:
             self.report.warn(hinweis)
@@ -131,8 +131,6 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
 def lese_docx_dokument(path: str):
     """→ ``(Dokument, PageSettings, meta, IOReport)``. Wirft ``DocumentIOError``, auch wenn die Datei etwas enthält, das dieser Leser noch nicht abbildet
     (es gibt keinen Rückfallweg; die Meldung nennt die Stelle, damit sie hier ergänzt werden kann)."""
-    from filter.grenzen import pruefe_paket
-    from core.dokument import DocumentIOError
     pruefe_paket(path, "DOCX")
     try:
         return _Leser(path).lesen()

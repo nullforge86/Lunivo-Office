@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
-from core.objekte.bilder.modell import format_erkennen
+from core.objekte.bilder.modell import format_erkennen, FORMATE
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _ZAHLENART, _farbe
@@ -45,7 +45,6 @@ class SchreiberSeite:
         Abschnitts davor und ist der Teil verknüpft, gelten die davor."""
         import io
         from docx.oxml import parse_xml
-        from core.objekte.bilder.modell import FORMATE
         teile = {"kopf": s.header, "fuss": s.footer, "kopf1": s.first_page_header if p.diff_first else None, "fuss1": s.first_page_footer if p.diff_first else None,
                  "kopf2": s.even_page_header if p.diff_even else None, "fuss2": s.even_page_footer if p.diff_even else None}
         for ort, teil in teile.items():

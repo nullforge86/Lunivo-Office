@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from .bild_diagramm_menues import FELDER, GALERIEN, KLAPPEN, zuschneiden_menue
-from .diagramm_popups import DiagrammPopup, elemente_popup, filter_popup, stile_popup
+from .diagramm_popups import elemente_popup, filter_popup, stile_popup
 from .diagramm_sinnbild import diagramm_strichbild
 from .fuell_voreinstellungen import FuellPalette, fuell_bild, fuell_menue, graduell_paar
 from .kopf_menue_mixin import KopfMenueMixin
@@ -14,7 +14,7 @@ from .smartart_menues import (miniatur, smartart_form_menue, smartart_hierarchie
 from .smartart_stil_kacheln import stile_galerie_org
 from .text_kopf_menue_mixin import TextKopfMenueMixin
 
-__all__ = ["DiagrammPopup", "FELDER", "FuellMenue", "FuellPalette", "GALERIEN", "KLAPPEN", "KonturMenue", "KopfMenueMixin", "LayoutOptionenObjekt", "TEXTUREN",
+__all__ = ["FELDER", "FuellMenue", "FuellPalette", "GALERIEN", "KLAPPEN", "KonturMenue", "KopfMenueMixin", "LayoutOptionenObjekt", "TEXTUREN",
            "TextKopfMenueMixin", "diagramm_strichbild", "elemente_popup", "filter_popup", "formstil_werte", "formstil_zeichner", "formstile", "fuell_bild",
            "fuell_menue", "graduell_paar", "linien_bild", "linien_menue", "linien_schluessel", "miniatur", "smartart_form_menue", "smartart_hierarchie_menue",
            "smartart_layout_menue", "smartart_level_menue", "stile_galerie_org", "stile_menue", "stile_popup", "zeichne_miniatur", "zuschneiden_menue"]

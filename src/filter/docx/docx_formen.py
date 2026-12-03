@@ -12,9 +12,11 @@ from __future__ import annotations
 
 from lxml import etree
 
-from core.layout.drucklayout.ausgabe.objekte import STILE
+from core.layout.drucklayout.ausgabe.objekte import STILE, rahmen_aus_text
 from filter.docx.docx_erhalt import Beziehung, W, W_NS, als_text, hat_beziehung
 from filter.docx.docx_fuellung import custgeom_lesen, custgeom_xml, fuellung_lesen, fuellung_xml, linie_lesen, linie_xml, pfeil_lesen, schatten_lesen, schatten_xml
+from core.layout.drucklayout.ausgabe.seite import abstaende_pt
+from filter.docx.docx_effekte import aus_rpr
 
 NS = {
     "w": W_NS,
@@ -78,7 +80,6 @@ def absatzrahmen_aus_xml(bdr) -> str | None:
 
 def absatzrahmen_zu_xml(text: str):
     """Rahmenangabe des Absatzes → ``w:pBdr``; ``None``, wenn die Angabe nicht lesbar ist."""
-    from core.layout.drucklayout.ausgabe.objekte import rahmen_aus_text
     a = rahmen_aus_text(text)
     if a is None:
         return None
@@ -139,7 +140,6 @@ def seitenrahmen_aus_xml(pb, einstellungen) -> dict | None:
 
 def seitenrahmen_zu_xml(b: dict):
     """``PageSettings.border`` → ``w:pgBorders``."""
-    from core.layout.drucklayout.ausgabe.seite import abstaende_pt
     if b.get("docx_roh"):
         from docx.oxml import parse_xml
         return parse_xml(b["docx_roh"])
@@ -431,7 +431,6 @@ def form_aus_zeichnung(drawing, huelle, thema: dict | None = None, bild_holen=No
     warp = bp0.find(_A + "prstTxWarp") if bp0 is not None else None
     wordart = warp is not None and warp.get("prst") not in (None, "textNoShape") and text.strip() != ""
     if wordart:                                                              # WordArt: der Text mit seinen Effekten (Füllung, Kontur, Schatten) als Pfad, keine Form mit Text
-        from filter.docx.docx_effekte import aus_rpr
         art = "wordart"
         rpr = txbx.find(f".//{W}r/{W}rPr") if txbx is not None else None
         eff = (aus_rpr(rpr) if rpr is not None else None) or {}

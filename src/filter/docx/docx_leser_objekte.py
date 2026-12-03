@@ -8,6 +8,8 @@ import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_bildeffekte import effekte_aus_element
 from filter.docx.docx_leser_hilfen import _BILDER, _NS, _R, _W, _Nicht, _val
+import filter.docx.docx_diagramm as docx_diagramm
+from filter.docx.docx_fuellung import thema_lesen
 
 
 class LeserObjekte:
@@ -41,7 +43,6 @@ class LeserObjekte:
 
     def _diagramm(self, daten, inline) -> InlineObjekt:
         """Natives Word-Diagramm als Objekt der Art „diagramm“: Rubriken, Reihen und Werte im Modell, gezeichnet vom Kern; der Diagrammteil bleibt zum Zurückschreiben erhalten."""
-        import filter.docx.docx_diagramm as docx_diagramm
         chart = next((e for e in daten.iter() if isinstance(e.tag, str) and e.tag.endswith("}chart")), None)
         rid = chart.get(_R + "id") if chart is not None else None
         teil = self.d.part.related_parts.get(rid) if rid else None
@@ -151,7 +152,6 @@ class LeserObjekte:
         if self._thema_cache is None:
             from lxml import etree
             from docx.opc.constants import RELATIONSHIP_TYPE as RT
-            from filter.docx.docx_fuellung import thema_lesen
             try:
                 wurzel = etree.fromstring(self.d.part.part_related_by(RT.THEME).blob)
             except (KeyError, etree.XMLSyntaxError, ValueError):

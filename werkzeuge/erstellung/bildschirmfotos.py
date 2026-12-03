@@ -26,8 +26,8 @@ from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from vcl.qt.widgets.dialoge.optionen import OptionenDialog  # noqa: E402
-from vcl.qt.fenster.fenster import MainWindow  # noqa: E402
-from vcl.qt.widgets.bausteine.farben.thema import apply_theme  # noqa: E402
+from vcl.qt.fenster.fenster.programmfenster import MainWindow  # noqa: E402
+from vcl.qt.widgets.bausteine.farben.thema.thema import apply_theme  # noqa: E402
 from vcl.qt.widgets.bausteine.symbole.bauteile import symbole  # noqa: E402
 
 BRIEF = """Anna Meyer

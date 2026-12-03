@@ -5,6 +5,7 @@ import re
 
 from filter.rtf.bilder import neues_bild
 from filter.rtf.modell import Ziel
+from filter.rtf.formen import form_aus_shp
 
 KOPF_FUSS = {"header": "header", "headerl": "header", "headerr": "header", "footer": "footer", "footerl": "footer",
              "footerr": "footer", "headerf": "first_header", "footerf": "first_footer"}
@@ -200,7 +201,6 @@ def gruppe_ende(z, g: dict) -> None:
         if n:
             g["shp"]["eig"][n] = "".join(g["puffer"]).strip()
     elif dest == "shp" and g.get("shp") is not None:
-        from filter.rtf.formen import form_aus_shp
         d = form_aus_shp(z, g["shp"])
         if d is not None:
             lg = d["lage"]

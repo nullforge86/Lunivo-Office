@@ -18,7 +18,7 @@ from __future__ import annotations
 
 import io
 
-from core.dokument import Dokument, IOReport
+from core.dokument import Dokument, IOReport, DocumentIOError
 from core.dokument.abschnitte import PageSettings
 from filter.docx.docx_schreiber_absatz import SchreiberAbsatz
 from filter.docx.docx_schreiber_hilfen import _Nicht, _pruefen
@@ -94,7 +94,6 @@ class _Schreiber(SchreiberZeichen, SchreiberAbsatz, SchreiberListen, SchreiberOb
 
 def docx_dokument_daten(dok: Dokument, page, meta: dict | None = None) -> tuple[bytes, IOReport]:
     """Baut die DOCX-Datei im Speicher. Wirft ``DocumentIOError``, wenn das Dokument etwas enthält, das dieser Schreiber nicht abbildet (kein Rückfallweg)."""
-    from core.dokument import DocumentIOError
     meta = meta or {}
     try:
         _pruefen(dok, page, meta)

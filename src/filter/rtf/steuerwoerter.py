@@ -1,5 +1,6 @@
 """RTF-Steuerwörter im Haupttext: Zeichen, Absatz, Zeichenformat, Seite und Farbtabelle (je eine kleine Stufe)."""
 from __future__ import annotations
+from filter.rtf.modell import Abschnittswechsel
 
 TWIP_PRO_MM = 1440 / 25.4
 ZEICHEN = {"emdash": "—", "endash": "–", "bullet": "•", "lquote": "‘", "rquote": "’",
@@ -105,7 +106,6 @@ def _absatz_wort(z, g, w, zahl, an) -> bool:
     ab, ziel = g["a"], g["ziel"]
     if w == "sect" and z.modell and ziel.haupt:                       # Abschnittsende: schließt den Absatz ab, danach beginnt ein neuer Abschnitt
         _seite_umbruch(ab, ziel, "par")
-        from filter.rtf.modell import Abschnittswechsel
         z.sek_liste.append(sek_fertig(z.sek))                                   # die Eigenschaften des Abschnitts, der hier endet (bleiben bis \sectd gültig)
         ziel.teile.append(Abschnittswechsel())
         return True

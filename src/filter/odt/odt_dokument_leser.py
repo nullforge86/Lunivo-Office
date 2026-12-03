@@ -16,50 +16,13 @@ import filter.odt.odt_formen as OF
 from filter.odt.odt_modell_leser import _Leser, _farbe, _xml
 from filter.odt.odt_xml import GRENZE_BYTES, _kurz, _px, _pt, _q
 from core.dokument import DocumentIOError
+from filter.grenzen import pruefe_paket
+from filter.odt.odt_formate_lesen import _absatz, _zeichen
 
 _ZAHLENART = {"1": "dezimal", "a": "klein", "A": "gross", "i": "roem_klein", "I": "roem_gross"}
 _PUNKT = {"◦": "circle", "○": "circle", "▪": "square", "■": "square"}
-_AUSRICHTUNG = {"center": "mitte", "end": "rechts", "right": "rechts", "justify": "block"}
 _BEZUG_H = {"page": "seite", "page-content": "rand", "paragraph": "spalte"}
 _BEZUG_V = {"page": "seite", "page-content": "rand", "paragraph": "absatz"}
-
-
-def _zeichen(p: dict, stile) -> dict:
-    f: dict = {}
-    familie = stile.schriften.get(p.get("style:font-name", ""), "") or p.get("fo:font-family", "").strip("'\"")
-    if familie:
-        f["schrift"] = familie
-    groesse = _pt(p.get("fo:font-size"))
-    if groesse:
-        f["groesse_pt"] = groesse
-    if p.get("fo:font-weight") in {"bold", "600", "700", "800", "900"}:
-        f["fett"] = True
-    if p.get("fo:font-style") in ("italic", "oblique"):
-        f["kursiv"] = True
-    if p.get("style:text-underline-style") not in (None, "none"):
-        f["unterstrichen"] = True
-    if p.get("style:text-line-through-style") not in (None, "none"):
-        f["durchgestrichen"] = True
-    for quelle, name in (("fo:color", "farbe"), ("fo:background-color", "marker")):
-        if _farbe(p.get(quelle)):
-            f[name] = p[quelle]
-    lage = p.get("style:text-position", "").split()
-    if lage and lage[0] in ("super", "sub"):
-        f["hoch_tief"] = "hoch" if lage[0] == "super" else "tief"
-    return f
-
-
-def _absatz(p: dict) -> dict:
-    f: dict = {}
-    if p.get("fo:text-align") in _AUSRICHTUNG:
-        f["ausrichtung"] = _AUSRICHTUNG[p["fo:text-align"]]
-    for quelle, name in (("fo:margin-left", "einzug_links"), ("fo:margin-right", "einzug_rechts"), ("fo:margin-top", "abstand_vor"),
-                         ("fo:margin-bottom", "abstand_nach"), ("fo:text-indent", "einzug_erste")):
-        if quelle in p and not p[quelle].endswith("%") and _px(p[quelle]):
-            f[name] = _px(p[quelle])
-    if p.get("fo:break-before") == "page":
-        f["seitenumbruch_vor"] = True
-    return f
 
 
 class _DokLeser(_Leser):
@@ -451,7 +414,6 @@ class _DokLeser(_Leser):
 
 def lese_odt_dokument(path: str, flach: bool = False):
     """→ ``(Dokument, PageSettings, meta, IOReport)``."""
-    from filter.grenzen import pruefe_paket
     if flach:
         try:
             with open(path, "rb") as f:
