@@ -15,6 +15,7 @@ import re
 
 from core.dokument import Auswahl, Dokument, Lauf, Position
 from core.bearbeitung.sitzung import Bearbeitungssitzung
+from core.aenderungsverfolgung.vergleich.vergleich_datum_kern import _jetzt as kernfunktion
 
 TOKEN = re.compile(r"\s+|\w+|[^\w\s]", re.UNICODE)
 AEHNLICH = 0.4
@@ -100,7 +101,6 @@ def zusammenlegen(listen: list[list[dict]]) -> tuple[list[dict], list[str]]:
 
 
 def _jetzt() -> str:
-    from core.aenderungsverfolgung.vergleich.vergleich_datum_kern import _jetzt as kernfunktion
     return kernfunktion()
 
 

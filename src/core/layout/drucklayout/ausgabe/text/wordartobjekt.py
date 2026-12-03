@@ -10,6 +10,7 @@ from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 import core.layout.drucklayout.ausgabe.text.zeichenzusatz as Z
 from core.layout.drucklayout.ausgabe.backend import LinearGradient, Style, rgba
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
 
 SS = 2                                                                # Zeichnen in doppelter Auflösung (scharf auch bei Zoom)
 PX = 96.0 / 72.0
@@ -235,7 +236,6 @@ def _spiegeln(rgba_, b: int, h: int, hoehe_gesamt: int) -> None:
 def wordart_rgba(d: dict, engine, vorlagen, ss: int = SS) -> dict:
     """Das WordArt-Objekt ``d`` als Bild in ``ss``-facher Auflösung. → ``{"rgba", "w", "h", "b", "hoehe", "ys", "asz", "hoehen", "faktor", "zeilen"}``: ``w``/``h`` Pixel des Bildes,
     ``b``/``hoehe`` logische Maße (ohne Spiegelung), ``ys``/``asz``/``hoehen`` je Zeile (logisch), ``faktor`` Zeilenabstand."""
-    from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
     laeufe = anzeige_laeufe(d)
     pt = float(d.get("pt", 36))
     f1, f2, kontur, kb, schatten = _stil(d, pt, vorlagen)

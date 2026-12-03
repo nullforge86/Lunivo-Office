@@ -18,7 +18,7 @@ class _Ausgabe:
     def __init__(self, dokument, versteckt: bool, blasen: BlasenEinstellung | None):
         from core.layout import LayoutEngine
         from core.layout.drucklayout import schrift
-        from core.layout.drucklayout.ausgabe import DokumentRenderer
+        from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
         self.dokument = dokument
         self.layout_opt = {"versteckt": True} if versteckt else None
         self.layout = LayoutEngine(None, self.layout_opt)
@@ -101,7 +101,7 @@ def ausgabe_blasen(nummer: int, index: int) -> tuple[tuple[Sprechblase, float], 
 def ausgabe_seitenbild(nummer: int, index: int, faktor: float, wasserzeichen: str = "", wasserzeichen_farbe: str = "") -> Rasterbild:
     """Die Seite ``index`` in der Auflösung ``faktor``; ``wasserzeichen``: Text, der schräg und blass über der Seite steht (Bildexport)."""
     from core.geometrie import Rect, mm_to_px
-    from core.layout.drucklayout.ausgabe import RasterZiel
+    from core.layout.drucklayout.ausgabe.ziele import RasterZiel
     a = _AUSGABEN[nummer]
     einr = a.erg.seiten[index].einrichtung
     b, h = (mm_to_px(einr.width_mm), mm_to_px(einr.height_mm)) if einr is not None else (mm_to_px(210), mm_to_px(297))

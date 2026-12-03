@@ -10,6 +10,7 @@ import core.layout.drucklayout.regeln as regeln
 from core.layout.drucklayout.ergebnis import AbsatzOrt, Platz, Seite
 from core.layout.drucklayout.objektlayout import OBJEKT_ABSTAND, UMBRUCH_MIT_UMFLUSS, objekt_rechteck
 from core.layout.drucklayout.geometrie import STANDARD_OBJEKT
+from core.korrektur.silbentrennung import trenner_fuer
 
 
 
@@ -96,7 +97,6 @@ class AbsatzLayout:
             return None
         sprache = str(self.opt.get("sprache") or getattr(getattr(self, "einr", None), "silben_sprache", None) or self.dok.eigenschaften.get("sprache") or "de_DE")
         if sprache not in self._trenner_cache:
-            from core.korrektur.silbentrennung import trenner_fuer
             self._trenner_cache[sprache] = trenner_fuer(sprache)
         return self._trenner_cache[sprache]
 

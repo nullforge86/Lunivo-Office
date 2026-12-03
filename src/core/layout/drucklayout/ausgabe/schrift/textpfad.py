@@ -2,7 +2,7 @@
 gefüllter Pfad an ``draw_path``. Schrift, Größe (auch Bruchgrößen), Vorschübe und Kerning bestimmt allein der Kern."""
 from __future__ import annotations
 
-from core.geometrie import Point
+from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.formatierung.schrift import HarfBuzzEngine
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
@@ -69,7 +69,6 @@ class TextAusKern:
             y += m.line_spacing
 
     def text_bounds(self, text: str, rect, font, align: str = "left", wrap: bool = True):
-        from core.geometrie import Rect
         if not isinstance(font, FontSpec):
             return Rect(rect.x, rect.y, 0.0, 0.0)
         zeilen = self._zeilen(text, font, rect.width, wrap)
@@ -80,7 +79,6 @@ class TextAusKern:
             self.draw_path(self.engine.glyphen_pfad(text, font, origin.x, origin.y), style)
 
     def draw_text_effects(self, text: str, font, origin: Point, color: tuple, effects, contour, highlight, width: float, line_height: float, ascent: float, underline: bool = False) -> None:
-        from core.geometrie import Rect
         if effects:
             self.hinweise.append("Texteffekte stehen in dieser Ausgabe als einfacher Text.")
         if highlight:

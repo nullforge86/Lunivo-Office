@@ -1,8 +1,10 @@
 """Formular daten: aus ``vcl.qt.rendering.textfelder.formular`` herausgelöst."""
 from __future__ import annotations
 import json
-from core.dokument import Position
+from core.dokument import Position, Auswahl
 from core.formatierung.farben import Farbe
+from core.suche.textsuche import offset_zu_position, roh_text
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 
 ARTEN = ("text", "auswahl", "datum", "kasten", "knopf")
@@ -109,8 +111,6 @@ def feld_an(dok, pos: int):
 
 
 def _auswahl(s, v: int, e: int):
-    from core.dokument import Auswahl
-    from core.suche.textsuche import offset_zu_position
     d = s.dokument
     return Auswahl(offset_zu_position(d, v), offset_zu_position(d, e))
 
@@ -153,7 +153,6 @@ def alle_zuruecksetzen(s) -> int:
 
 def daten(dok) -> list[tuple[str, str]]:
     """[(Name, Wert)] aller Felder mit Wert (ohne Platzhalter und Schaltflächen)."""
-    from core.suche.textsuche import roh_text
     text = roh_text(dok)
     out = []
     for v, e, m in bereiche(dok):
@@ -167,9 +166,6 @@ def daten(dok) -> list[tuple[str, str]]:
 
 def nur_formulardaten(dok) -> int:
     """„Nur Formulardaten drucken“ in der KOPIE ``dok``: Text außerhalb der Felder wird unsichtbar, Bilder entfallen. → Zahl der Felder."""
-    from core.dokument import Auswahl
-    from core.bearbeitung.sitzung import Bearbeitungssitzung
-    from core.suche.textsuche import offset_zu_position
     s = Bearbeitungssitzung(dok)
     for oid in list(dok.objekte):
         s.objekt_entfernen(oid)

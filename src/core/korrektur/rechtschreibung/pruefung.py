@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
-from core.korrektur.sprache import de_schluessel as _de_schluessel, gleicher_anfang, ist_teilfolge
+from core.korrektur.sprache import de_schluessel as _de_schluessel, gleicher_anfang, ist_teilfolge, ABC, nachbar_woerter
 from core.korrektur.grammatik import pruefe_kongruenz, pruefe_satzbau, pruefe_satzende
 from core.korrektur.grammatik import pruefe_zusammengeschrieben, trenne_zusammen
 from core.korrektur.woerterbuecher import (FORM_ZU_ZEITWORT, GROSS_ANFANG, SCHALTER_STANDARD, TRENN_KURZ, WOERTERBUCH, WORT_MUSTER, REGELN, ist_adresse,
@@ -177,24 +177,6 @@ ZEITWOERTER = REGELN['ZEITWOERTER']
 for _zeile in ZEITWOERTER:
     for _form in _zeile.values():
         FORM_ZU_ZEITWORT[_form] = _zeile
-
-
-ABC = 'abcdefghijklmnopqrstuvwxyzäöüß'
-
-
-def nachbar_woerter(w):
-    """Alle Wörter, die genau einen Handgriff entfernt sind."""
-    aus = set()
-    for i in range(len(w) + 1):
-        if i < len(w):
-            aus.add(w[:i] + w[i + 1:])                          # Buchstabe weg
-            for c in ABC:
-                aus.add(w[:i] + c + w[i + 1:])                  # ersetzt
-            if i < len(w) - 1:
-                aus.add(w[:i] + w[i + 1] + w[i] + w[i + 2:])    # vertauscht
-        for c in ABC:
-            aus.add(w[:i] + c + w[i:])                          # eingefügt
-    return aus
 
 
 def _tippfehler_treffer(w, woerter):

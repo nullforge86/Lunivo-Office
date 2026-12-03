@@ -17,16 +17,17 @@ from core.objekte.anordnung import ImageObject
 from core.objekte.anordnung import ShapeObject
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import RenderTarget
-from core.layout.drucklayout.ausgabe.objekte.objekte import zeichne_bild, zeichne_form, zeichne_platzhalter
+from core.layout.drucklayout.ausgabe.objekte.objekte import zeichne_bild, zeichne_form, zeichne_platzhalter, fuellstil, kontur_stil
 from core.layout.drucklayout.ausgabe.backend import Style, rgba
-from core.layout.drucklayout.ausgabe.text import zeichne_text_kontur
-from core.textsatz import FontSpec
+from core.layout.drucklayout.ausgabe.text import zeichne_zeile
+from core.layout.drucklayout.ausgabe.schrift import zeichne_text_kontur
+from core.textsatz import FontSpec, absatz_setzen
+from core.layout.drucklayout.ausgabe.diagramm.zeichner import zeichne_diagramm
 
 
 def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, rect: Rect, engine=None) -> None:
     """Ein Objekt in ``rect`` zeichnen. ``engine``: die Textsatz-Engine für den Text in Formen, Textfeldern und WordArt (ohne sie setzt das Backend den Text)."""
     if art == "diagramm" and isinstance(daten.get("diagramm"), dict):            # gelesenes Word-Diagramm: im Kern gezeichnet, ohne Qt
-        from core.layout.drucklayout.ausgabe.diagramm.zeichner import zeichne_diagramm
         zeichne_diagramm(b, rect, daten["diagramm"])
         return
     if art == "gruppe" and daten.get("elemente"):                                  # Gruppe: ihre Teile an ihren Stellen zeichnen (Maßstab der Gruppe auf ``rect``)
@@ -87,8 +88,6 @@ def _text_setzen(b: RenderTarget, engine, text: str, font, farbe, ausr: str, rec
     if engine is None:
         b.draw_text_box(text, rect, font, Style(color=farbe), align=ausr, wrap=True, valign=valign)
         return
-    from core.textsatz import absatz_setzen
-    from core.layout.drucklayout.ausgabe.text import zeichne_zeile
     saetze = [absatz_setzen(engine, [(zeile, font, {"color": farbe})] if zeile else [], max(1.0, rect.width), ausr, leer_schrift=font) for zeile in text.split("\n")]
     gesamt = sum(s.hoehe for s in saetze)
     y = rect.y + (0.0 if valign == "top" else max(0.0, (rect.height - gesamt) / 2))
@@ -102,8 +101,6 @@ def _text_setzen(b: RenderTarget, engine, text: str, font, farbe, ausr: str, rec
 
 def _absaetze_setzen(b: RenderTarget, engine, absaetze: list, standard, farbe, rect: Rect) -> None:
     """Die Absätze eines Textfelds mit ihren eigenen Schriften, Einzügen, Ausrichtungen und Zeilenabständen setzen und zeichnen."""
-    from core.textsatz import absatz_setzen
-    from core.layout.drucklayout.ausgabe.text import zeichne_zeile
     y = rect.y
     b.push_state(clip=rect)
     for a in absaetze:
@@ -130,8 +127,6 @@ _WARP_WELLE = ("textWave1", "textWave2", "textWave4", "textDoubleWave1")
 
 
 def _wordart_stil(d: dict, breite: float, hoehe: float):
-    from core.layout.drucklayout.ausgabe.objekte.objekte import fuellstil
-    from core.objekte.anordnung import FillStyle
     voll = FillStyle.aus_dict(d["fuell"]) if isinstance(d.get("fuell"), dict) and d.get("fuell") else FillStyle("farbe", str(d.get("farbe") or "#000000"))
     stil = fuellstil(voll, Rect(0.0, 0.0, breite, hoehe))
     kontur = d.get("kontur") if isinstance(d.get("kontur"), dict) else None
@@ -192,8 +187,6 @@ def zeichne_wordart(b: RenderTarget, engine, rect: Rect, d: dict) -> bool:
     ``fuell`` (Wörterbuch wie bei Formen), ``kontur`` ({"farbe", "b"}), ``schatten`` (Farbe)."""
     if engine is None:
         return False
-    from core.layout.drucklayout.ausgabe.objekte.objekte import fuellstil
-    from core.objekte.anordnung import FillStyle
     text = str(d.get("text") or "")
     font = FontSpec(str(d.get("schrift") or "Liberation Sans"), float(d.get("pt") or 36.0), 700 if d.get("fett", True) else 400, bool(d.get("kursiv")))
     m = engine.font_metrics(font)
@@ -253,7 +246,6 @@ def zeichne_textfeld(b: RenderTarget, obj: ImageObject, rect: Rect, daten: dict,
         return False
     if daten.get("richtung") not in (None, "", "waagerecht"):
         return False
-    from core.layout.drucklayout.ausgabe.objekte.objekte import fuellstil, kontur_stil
     font = FontSpec(str(daten.get("schrift") or "Liberation Sans"), float(daten.get("pt") or 11.0), 700 if daten.get("fett") else 400, bool(daten.get("kursiv")))
     style = Style(color=rgba(str(daten.get("farbe") or "#1f1f1f")))
     ausrichtung = {"mitte": "center", "rechts": "right", "block": "justify", "verteilt": "justify"}.get(str(daten.get("ausr") or "links"), "left")

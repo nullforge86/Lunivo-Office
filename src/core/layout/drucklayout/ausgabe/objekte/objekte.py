@@ -9,7 +9,7 @@ import math
 from core.objekte.anordnung import FillStyle, StrokeStyle, VectorPath
 from core.objekte.anordnung import ImageObject
 from core.objekte.anordnung import ShapeObject
-from core.geometrie import Point, Rect
+from core.geometrie import Point, Rect, grundform_pfad
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, RenderTarget, Style, TextureFill, rgba
 
 STRICH = {"einfach": None, "gepunktet": "dot", "fein_gestrichelt": (3.0, 2.0), "gestrichelt": "dash", "strichpunkt": "dashdot", "strichpunktpunkt": "dashdotdot"}
@@ -161,7 +161,6 @@ def form_pfad(s: ShapeObject, r: Rect) -> VectorPath | None:
         return _linie_pfad(s, r)
     if s.kind == "pfeil":
         return VectorPath.arrow(r.x, r.y + r.height / 2, r.right, r.y + r.height / 2, min(14.0, r.width / 3))
-    from core.geometrie import grundform_pfad
     ops = grundform_pfad(s.kind, r, s.adjust)
     return VectorPath(ops) if ops else None
 

@@ -6,6 +6,16 @@ from collections.abc import Mapping, Sequence
 
 from framework.anbindung import Daten
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
+from core.bearbeitung import WORDART_VORLAGEN
+from core.dokument import Absatz, Lauf, neues_dokument
+from core.dokument.abschnitte import PageSettings
+from core.layout import LayoutEngine
+from core.layout.drucklayout.ausgabe.text import listenmarken, zeilen_laeufe, laeufe_text, wordart_rgba
+from core.objekte.textfelder.modell import innen, zeichen_dict, SS
+from core.geometrie import mm_to_px, Point
+from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.formatierung.schrift import standard_engine
 
 
 class _Textsatz:
@@ -13,12 +23,6 @@ class _Textsatz:
     passt, steht auf Seite 2 — daran erkennen verknüpfte Felder, wie viel Text in ein Feld passt."""
 
     def __init__(self, d, laeufe, b: float, h: float, standard_farbe: str, farbe_ueber: str | None = None):
-        from core.bearbeitung import WORDART_VORLAGEN
-        from core.dokument import Absatz, Lauf, neues_dokument
-        from core.dokument.abschnitte import PageSettings
-        from core.layout import LayoutEngine
-        from core.layout.drucklayout.ausgabe.text import listenmarken, zeilen_laeufe
-        from core.objekte.textfelder.modell import innen, zeichen_dict
         vorlage = None
         if d.get("vorlage") is not None:
             vorlage = WORDART_VORLAGEN[int(d["vorlage"])]
@@ -92,14 +96,12 @@ def textfeld_farbe(nummer: int) -> str:
 
 def textfeld_blatt(nummer: int) -> tuple[float, float]:
     """Breite und Höhe des gesetzten Feldes in Bildpunkten (96 dpi)."""
-    from core.geometrie import mm_to_px
     einr = _SAETZE[nummer].erg.seiten[0].einrichtung
     return (mm_to_px(einr.width_mm), mm_to_px(einr.height_mm)) if einr is not None else (mm_to_px(210), mm_to_px(297))
 
 
 def textfeld_bild(nummer: int, faktor: float) -> Rasterbild:
     """Der gesetzte Text des Feldes (durchsichtiger Grund) in der Auflösung ``faktor``."""
-    from core.layout.drucklayout.ausgabe import DokumentRenderer, RasterZiel
     s = _SAETZE[nummer]
     b, h = textfeld_blatt(nummer)
     ziel = RasterZiel(s.layout.engine, b, h, faktor, (255, 255, 255, 0))
@@ -110,7 +112,6 @@ def textfeld_bild(nummer: int, faktor: float) -> Rasterbild:
 
 def textfeld_passt(d: Mapping[str, Daten], laeufe: Sequence[Mapping[str, Daten]], b: float, h: float, standard_farbe: str) -> int:
     """Wie viele Zeichen der Läufe im Feld ``b`` × ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder."""
-    from core.layout.drucklayout.ausgabe.text import laeufe_text
     satz = _Textsatz(d, laeufe, b, h, standard_farbe)
     vorher = 0                                                         # Zeichen der Absätze davor samt Zeilenwechsel
     for i, aid in enumerate(satz.absatz_ids):
@@ -125,10 +126,6 @@ def textfeld_passt(d: Mapping[str, Daten], laeufe: Sequence[Mapping[str, Daten]]
 
 def wordart_objekt(d: Mapping[str, Daten]) -> tuple[Rasterbild, tuple[tuple[int, int], ...]]:
     """Das WordArt-Objekt ``d`` (nach einer Vorlage der Galerie) als Bild in doppelter Auflösung; dazu (oben, Höhe) jeder Zeile in Bildpunkten des Bildes."""
-    from core.bearbeitung import WORDART_VORLAGEN
-    from core.layout.drucklayout.ausgabe.text import wordart_rgba
-    from core.objekte.textfelder.modell import SS
-    from core.formatierung.schrift import standard_engine
     erg = wordart_rgba(d, standard_engine(), WORDART_VORLAGEN, SS)
     ys, asz, hoehen, faktor = erg["ys"], erg["asz"], erg["hoehen"], erg["faktor"]
     return (Rasterbild(erg["w"], erg["h"], bytes(erg["rgba"])),
@@ -138,11 +135,6 @@ def wordart_objekt(d: Mapping[str, Daten]) -> tuple[Rasterbild, tuple[tuple[int,
 def absaetze(flaeche: Flaeche, r: Rechteck, texte: Sequence[tuple[Mapping[str, Daten], Mapping[str, Daten], str]], mittig: bool = False) -> Rasterbild:
     """Absätze (Absatzformat, Zeichenformat, Text) in das Rechteck ``r`` setzen und zeichnen: die Vorschau der Formatierungsfenster.
     ``mittig``: der Text steht senkrecht in der Mitte."""
-    from core.dokument import Absatz, Lauf, neues_dokument
-    from core.dokument.abschnitte import PageSettings
-    from core.geometrie import Point
-    from core.layout import LayoutEngine
-    from core.layout.drucklayout.ausgabe import DokumentRenderer
     px_mm = 25.4 / 96.0
     seite = PageSettings(width_mm=max(1.0, r[2] * px_mm), height_mm=max(1.0, r[3] * px_mm), margin_top_mm=0.0, margin_bottom_mm=0.0,
                          margin_left_mm=0.0, margin_right_mm=0.0)

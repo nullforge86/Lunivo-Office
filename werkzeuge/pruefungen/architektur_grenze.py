@@ -16,9 +16,13 @@ Prüft den Quellbaum ``src/`` statisch über den Syntaxbaum (``ast``), auch tran
     an_paket_vorbei         Import von außerhalb eines Pakets direkt in eine seiner Dateien statt über dessen ``__init__.py`` (je Datei und Zielmodul)
     weiterleitung           Weiterleitungsname in vcl/writer (``name = modul.name``, auch mit Typangabe ``name: Typ = …`` oder ``name = X`` mit X aus
                             framework/core): reicht Werte oder Objekte der unteren Schichten durch statt einer Funktion mit unveränderlichem Ergebnis
-    dynamischer_import      ``importlib.import_module`` / ``__import__``
+    dynamischer_import      ``importlib.import_module`` / ``__import__`` / Zugriff auf ``sys.modules``
+    lokaler_import          Import aus einer Projektschicht, der nicht auf oberster Ebene der Datei steht (in Funktion, Methode, Klasse,
+                            ``if``/``try``/``with``, auch ``if TYPE_CHECKING``); je Importanweisung gezählt
+    modul_getattr           ``__getattr__`` auf Modulebene (späte Paket-Tür oder verdeckter Zugriff)
     platzhalter             ``.gitkeep`` und Reste unter ``src/lunivo_writer``
-    zyklen                  Importzyklen (Anzahl und beteiligte Module)
+    zyklen                  Importzyklen (Anzahl und beteiligte Module), auch über übergeordnete Pakete, deren ``__init__.py`` beim Import
+                            mitgeladen wird
 
 Der festgehaltene Stand (``architektur_grenze_stand.json``) darf nur sinken. Jede Zahl über dem Stand und jede neue Fundstelle ist ein Verstoß.
 
@@ -125,6 +129,8 @@ def analysieren():
                 fn = n.func.attr if isinstance(n.func, ast.Attribute) else n.func.id if isinstance(n.func, ast.Name) else ""
                 if fn in ("import_module", "__import__"):
                     funde["dynamischer_import"][rel(m)] += 1
+            elif isinstance(n, ast.Attribute) and n.attr == "modules" and isinstance(n.value, ast.Name) and n.value.id == "sys":
+                funde["dynamischer_import"][rel(m)] += 1
             for basis, name in ziele:
                 if basis.startswith(QT):
                     qt_direkt.add(m)
@@ -314,7 +320,25 @@ def analysieren():
                 funde["platzhalter"][os.path.relpath(os.path.join(d, f), PROJEKT)] += 1
     if os.path.isdir(os.path.join(SRC, "lunivo_writer")):
         funde["platzhalter"]["src/lunivo_writer"] += 1
-    # Zyklen (Tarjan, nur direkte Importkanten)
+    # Lokale Projektimporte und __getattr__ auf Modulebene
+    for m, baum in baeume.items():
+        oben = {id(x) for x in baum.body}
+        for n in ast.walk(baum):
+            if isinstance(n, (ast.Import, ast.ImportFrom)) and id(n) not in oben:
+                if isinstance(n, ast.Import):
+                    projekt = any(schicht(a.name) for a in n.names)
+                else:
+                    projekt = bool(n.level) or bool(n.module and schicht(n.module))
+                if projekt:
+                    funde["lokaler_import"][rel(m)] += 1
+        for x in baum.body:
+            if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef)) and x.name == "__getattr__":
+                funde["modul_getattr"][rel(m)] += 1
+            elif isinstance(x, (ast.Assign, ast.AnnAssign)) and any(isinstance(z, ast.Name) and z.id == "__getattr__"
+                                                                     for z in (x.targets if isinstance(x, ast.Assign) else [x.target])):
+                funde["modul_getattr"][rel(m)] += 1
+    # Zyklen (Tarjan über die Ladekanten: direkte Importe auf Modulebene und die übergeordneten Pakete des Ziels, deren __init__.py
+    # Python beim Import mitlädt; Pakete, in denen die importierende Datei selbst liegt, sind beim Laden schon in Arbeit)
     lade_kanten: dict[str, set[str]] = collections.defaultdict(set)
     for m, baum in baeume.items():
         paket_l = m.split(".") if mods[m].endswith("__init__.py") else m.split(".")[:-1]
@@ -342,6 +366,11 @@ def analysieren():
                 r = aufloesen(z, mods)
                 if r and r != m:
                     lade_kanten[m].add(r)
+                    teile_r = r.split(".")
+                    for i in range(1, len(teile_r)):
+                        eltern = ".".join(teile_r[:i])
+                        if eltern in mods and eltern != m and not m.startswith(eltern + "."):
+                            lade_kanten[m].add(eltern)
     index, tief, stapel, auf, zaehler, sccs = {}, {}, [], set(), [0], []
     sys.setrecursionlimit(10000)
 

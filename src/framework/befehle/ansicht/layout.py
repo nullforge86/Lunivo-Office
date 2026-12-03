@@ -57,7 +57,7 @@ class _Layout:
 
     def __init__(self) -> None:
         from core.layout import LayoutEngine
-        from core.layout.drucklayout.ausgabe import DokumentRenderer
+        from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
         self.optionen: dict = {}
         self.rechner = LayoutEngine(None, self.optionen)
         self.renderer = DokumentRenderer(self.rechner.engine)

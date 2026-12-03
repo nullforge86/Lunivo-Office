@@ -5,6 +5,7 @@ auf ihre Zeichenfläche (``vcl.qt.rendering.formen.vektor_bilder``)."""
 from __future__ import annotations
 
 from core.layout.drucklayout.ausgabe import bild as _mf
+from core.layout.drucklayout.ausgabe.ziele import metafile_rgba as _metafile_rgba
 
 
 def ist_emf(blob: bytes) -> bool:
@@ -24,7 +25,7 @@ def masse_px(blob: bytes) -> tuple[float, float] | None:
 def metafile_rgba(blob: bytes, breite_px: int = 0, hoehe_px: int = 0) -> tuple[int, int, bytes] | None:
     """Das EMF oder WMF gerastert: ``(breite, hoehe, RGBA)`` – in der angegebenen Größe oder aus dem Rahmen (doppelt so fein wie 96 dpi,
     höchstens ``MAX_SEITE_PX``); ``None``, wenn es kein lesbares Metafile ist."""
-    erg = _mf.metafile_rgba(blob, breite_px, hoehe_px)
+    erg = _metafile_rgba(blob, breite_px, hoehe_px)
     if erg is None:
         return None
     b, h, roh = erg

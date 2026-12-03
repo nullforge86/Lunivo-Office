@@ -1,5 +1,6 @@
 """Diagramm format daten: aus ``vcl.qt.rendering.diagramme.diagramm_format`` herausgelöst."""
 from __future__ import annotations
+from core.textsatz import FontSpec
 
 
 FX_SCHLUESSEL = ("schatten", "reflektion", "leuchten", "weich", "d3", "drehung")
@@ -112,7 +113,6 @@ OBJEKT_DREH = 0.0              # Drehung des Diagramms auf dem Blatt (Grad), fü
 
 def schrift_aus(basis, t: dict | None):
     """Die Schrift (``FontSpec`` des Kerns) mit den Angaben des Textformats ``t`` (Name, Größe, fett, kursiv) über der Grundschrift ``basis``."""
-    from core.textsatz import FontSpec
     if not t:
         return basis
     return FontSpec(t.get("name") or basis.family, float(t["groesse"]) if t.get("groesse") else basis.size_pt,

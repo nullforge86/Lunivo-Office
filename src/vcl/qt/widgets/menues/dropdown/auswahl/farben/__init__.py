@@ -5,5 +5,6 @@ from .farb_feld import FarbFeld
 from .farb_knopf import FarbKnopf
 from .farb_palette import FarbPalette
 from .farbpalette import farb_symbol, weitere_farben
+from .farbpalette_hilfen import _Kachel
 
-__all__ = ["FarbFeld", "FarbKnopf", "FarbPalette", "farb_symbol", "weitere_farben"]
+__all__ = ["FarbFeld", "FarbKnopf", "FarbPalette", "_Kachel", "farb_symbol", "weitere_farben"]

@@ -31,7 +31,7 @@ class Rechteck(NamedTuple):
 
 def _malen(flaeche: Flaeche, zeichne) -> Rasterbild:
     from core.geometrie import Point
-    from core.layout.drucklayout.ausgabe import RasterZiel
+    from core.layout.drucklayout.ausgabe.ziele import RasterZiel
     from core.formatierung.schrift import standard_engine
     b, h, faktor, x, y, grund = flaeche
     ziel = RasterZiel(standard_engine(), b, h, faktor, tuple(grund))

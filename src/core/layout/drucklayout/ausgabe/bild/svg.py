@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import LinearGradient, RadialGradient, Style
+from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
 
 _FARBEN = {"black": "#000000", "white": "#ffffff", "red": "#ff0000", "green": "#008000", "blue": "#0000ff", "yellow": "#ffff00", "gray": "#808080", "grey": "#808080",
            "orange": "#ffa500", "purple": "#800080", "pink": "#ffc0cb", "brown": "#a52a2a", "cyan": "#00ffff", "magenta": "#ff00ff", "lime": "#00ff00", "navy": "#000080",
@@ -433,7 +434,6 @@ def svg_zeichnen(daten: bytes, b, ziel: Rect, engine=None) -> bool:
     if wurzel is None or _name(wurzel.tag) != "svg":
         return False
     if engine is None:
-        from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
         engine = gemeinsame_engine()
     vb = [float(x) for x in re.split(r"[\s,]+", (wurzel.get("viewBox") or "").strip()) if x]
     masse = svg_masse(daten)
@@ -451,21 +451,3 @@ def svg_zeichnen(daten: bytes, b, ziel: Rect, engine=None) -> bool:
     finally:
         b.pop_state()
     return True
-
-
-def svg_rgba(daten: bytes, breite_px: int = 0, engine=None):
-    """Das SVG gerastert: ``(breite, hoehe, RGBA)``; Größe aus ``width``/``height``/``viewBox`` (mindestens doppelt so fein wie 96 dpi, höchstens 3000 Pixel); sonst ``None``."""
-    from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
-    masse = svg_masse(daten) or (300.0, 150.0)
-    f = max(2.0, breite_px / masse[0]) if breite_px else 2.0
-    b, h = max(1, round(masse[0] * f)), max(1, round(masse[1] * f))
-    k = min(1.0, 3000 / max(b, h))
-    b, h = max(1, round(b * k)), max(1, round(h * k))
-    if engine is None:
-        from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
-        engine = gemeinsame_engine()
-    ziel = RasterZiel(engine, b, h, 1.0, (255, 255, 255, 0))
-    if not svg_zeichnen(daten, ziel, Rect(0, 0, b, h), engine):
-        return None
-    bb, hh, roh = ziel.als_rgba()
-    return bb, hh, bytearray(roh)

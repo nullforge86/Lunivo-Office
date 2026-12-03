@@ -2,6 +2,10 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from core.dokument import AUTOR_FARBEN
+from core.suche.textsuche import position_zu_offset, roh_text
+from core.layout.drucklayout import STANDARD_FAMILIE
+from core.textsatz import FontSpec
+from core.layout.drucklayout.ausgabe.objekte import messen as blase_messen
 
 
 EMPFOHLENE_BREITE_MM = 60.0
@@ -79,7 +83,6 @@ def _kuerzen(t: str, n: int = 90) -> str:
 
 def sammeln_modell(sitzung, verwenden: str = "Nur für Kommentare") -> list[Blase]:
     """Alle Blasen des Dokuments in Textreihenfolge (Stellen im Rohtext) aus dem Dokumentmodell."""
-    from core.suche.textsuche import position_zu_offset, roh_text
     if verwenden == "Nie":
         return []
     d = sitzung.dokument
@@ -129,14 +132,11 @@ KOPF_HOEHE = 24.0                                  # die Kopfzeile: Kreis mit In
 
 def blasen_schrift(px: float):
     """Die Schrift der Blasen als Beschreibung des Kerns: Grundschrift des Dokuments, Größe aus Bildpunkten (96 dpi) in Punkt. Keine Qt-Schrift."""
-    from core.layout.drucklayout import STANDARD_FAMILIE
-    from core.textsatz import FontSpec
     return FontSpec(STANDARD_FAMILIE, max(1.0, px) * 72.0 / 96.0, 400, False)
 
 
 def messen(engine, bl: Blase, breite: float, font) -> float:
     """Höhe der Blase bei gegebener Breite (alles in Bildpunkten des Zeichengeräts); gemessen vom Kern mit der Textsatz-Maschine ``engine`` des Aufrufers."""
-    from core.layout.drucklayout.ausgabe.objekte import messen as blase_messen
     return blase_messen(engine, bl.text or " ", breite, font)
 
 

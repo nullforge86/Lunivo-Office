@@ -5,24 +5,15 @@ Ein Effekt (``fx``) ist ein Wörterbuch (Schlüssel wie im Zeichenformat ``effek
 from __future__ import annotations
 
 import base64
-import json
 import math
 
-from core.geometrie import Point
+from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, Style, TextureFill, rgba
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
+from core.layout.drucklayout.ausgabe.bild import png_bytes, getoent, weichgezeichnet
 
 PX = 96.0 / 72.0
-
-
-def effekt_lesen(wert) -> dict:
-    """Der Effekt aus dem Zeichenformat (Wörterbuch oder JSON-Text); sonst leer."""
-    if isinstance(wert, dict):
-        return wert
-    try:
-        d = json.loads(wert) if wert else {}
-    except (TypeError, ValueError):
-        return {}
-    return d if isinstance(d, dict) else {}
 
 
 def _farbe(text, standard=(0, 0, 0, 255), transparenz: float = 0.0):
@@ -236,8 +227,6 @@ def _bahnen(ops: list, form: str, breite: float) -> list:
 
 def _ebene(b, schranken: tuple, rand: float, zeichne):
     """Das, was ``zeichne(ziel)`` zeichnet, als Alphaebene auf einer eigenen Fläche um die Schranken → ``(x0, y0, breite, hoehe, alpha, faktor)`` (Maße in Pixeln der Ebene)."""
-    from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
-    from core.layout.drucklayout.ausgabe.text.textpfad import gemeinsame_engine
     faktor = 2.0
     if hasattr(b, "_massstab"):
         faktor = max(1.0, min(4.0, float(b._massstab())))
@@ -251,8 +240,6 @@ def _ebene(b, schranken: tuple, rand: float, zeichne):
 
 
 def _ebene_zeichnen(b, x0: float, y0: float, w: int, h: int, rgba_puffer, faktor: float) -> None:
-    from core.layout.drucklayout.ausgabe.bild import png_bytes
-    from core.geometrie import Rect
     b.draw_image(png_bytes(w, h, rgba_puffer), Rect(x0, y0, w / faktor, h / faktor), True)
 
 
@@ -273,7 +260,6 @@ def _schieben(daten, w: int, h: int, sx: int, sy: int, fuell: int) -> bytearray:
 
 def _innerer_schatten(b, ops: list, s: dict, box: tuple) -> None:
     """Innerer Schatten: der Schatten der Fläche außerhalb des Textes, versetzt und weichgezeichnet, nur innerhalb der Buchstaben."""
-    from core.layout.drucklayout.ausgabe.bild import getoent, weichgezeichnet
     abst = float(s.get("abstand", 3)) * PX
     w_ = math.radians(float(s.get("winkel", 45)))
     weich = float(s.get("weich", 4)) * PX * 0.6

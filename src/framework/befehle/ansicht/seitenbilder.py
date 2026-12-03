@@ -9,6 +9,13 @@ from dataclasses import dataclass
 
 from framework.befehle.ansicht.layout import Kasten, _ergebnis, _kasten, _layout, _sitzung
 from framework.zeichnen import Rasterbild
+from core.geometrie import mm_to_px
+from core.layout.drucklayout import schrift, auswahl_rechtecke, cursor_rechteck
+from core.layout.drucklayout.ausgabe import rgba
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.dokument import teile, Auswahl
+from core.layout.drucklayout.ausgabe.seite import Ueberlagerung, rendere_ueberlagerung, rendere_cursor
+from core.suche.textsuche import offset_zu_position
 
 Farbe = tuple[int, int, int, int]
 
@@ -29,9 +36,6 @@ class Anzeige:
 
 def seitenbild(kennung: int, index: int, faktor: float, papier: str) -> Rasterbild:
     """Das Blatt ``index`` in der Auflösung ``faktor`` (Zoom mal Bildschirmfaktor) auf der Papierfarbe ``papier``."""
-    from core.geometrie import mm_to_px
-    from core.layout.drucklayout import schrift
-    from core.layout.drucklayout.ausgabe import RasterZiel, rgba
     l, erg, dok = _layout(kennung), _ergebnis(kennung), _sitzung(kennung).dokument
     einr = erg.seiten[index].einrichtung
     ziel = RasterZiel(l.rechner.engine, mm_to_px(einr.width_mm), mm_to_px(einr.height_mm), faktor, rgba(papier))
@@ -47,9 +51,6 @@ def _markup_flaechen(kennung: int, markup: bool, autor_farben: Sequence[str]):
         return l.markup[1]
     aus: dict = {}
     if markup:
-        from core.dokument import teile
-        from core.layout.drucklayout import auswahl_rechtecke
-        from core.layout.drucklayout.ausgabe import rgba
 
         def format_bei(pos):
             rest = teile(s.dokument.absatz(pos.absatz_id).inhalte, pos.versatz)[1]
@@ -70,10 +71,6 @@ def _markup_flaechen(kennung: int, markup: bool, autor_farben: Sequence[str]):
 def ueberlagerung_setzen(kennung: int, anzeige: Anzeige, wellen: Sequence[tuple[int, int, str]], treffer: Sequence[tuple[int, int]]) -> tuple[int, Kasten] | None:
     """Vor dem Zeichnen: was über dem Text liegt. ``wellen``: (von, bis, Farbe) der Funde der Schreibhilfe, ``treffer``: (von, bis) der Suchtreffer,
     jeweils als Stellen im Rohtext. → (Seite, Rechteck) der Schreibmarke oder ``None``."""
-    from core.dokument import Auswahl
-    from core.layout.drucklayout import auswahl_rechtecke, cursor_rechteck
-    from core.layout.drucklayout.ausgabe.seite import Ueberlagerung
-    from core.suche.textsuche import offset_zu_position
     erg, l, s = _ergebnis(kennung), _layout(kennung), _sitzung(kennung)
     dok = s.dokument
     if l.ueber_stand.get("stand") != l.stand:
@@ -118,7 +115,6 @@ def ueberlagerung_stand(kennung: int, index: int, faktor: float) -> tuple[int, b
 
 def ueberlagerungsbild(kennung: int, index: int, faktor: float) -> Rasterbild:
     """Die durchsichtige Ebene des Blattes ``index`` in Geräte-Pixeln (``faktor`` = Zoom mal Bildschirmfaktor)."""
-    from core.layout.drucklayout.ausgabe.seite import rendere_ueberlagerung
     l, u = _ueberlagerung(kennung, index)
     breite, hoehe, roh = rendere_ueberlagerung(l.rechner.engine, _ergebnis(kennung), index, u, faktor)
     return Rasterbild(breite, hoehe, bytes(roh))
@@ -126,8 +122,6 @@ def ueberlagerungsbild(kennung: int, index: int, faktor: float) -> Rasterbild:
 
 def cursorbild(kennung: int, faktor: float, farbe: str) -> tuple[int, int, Rasterbild] | None:
     """Die Schreibmarke als kleines Bild: (x, y, Bild) mit der Lage in Geräte-Pixeln des Blattes; ``None`` ohne Schreibmarke."""
-    from core.layout.drucklayout.ausgabe import rgba
-    from core.layout.drucklayout.ausgabe.seite import rendere_cursor
     l = _layout(kennung)
     marke = l.ueber[0].marke if l.ueber is not None else None
     if marke is None:

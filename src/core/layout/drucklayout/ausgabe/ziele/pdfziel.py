@@ -19,9 +19,9 @@ from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, RadialGradient, RenderBackend, Style, TextureFill, rgba
 import core.layout.drucklayout.ausgabe.bild as bildteile
 from core.layout.drucklayout.ausgabe.bild import skaliert
-from core.layout.drucklayout.ausgabe.bild import bild_dekodieren
 from core.layout.drucklayout.ausgabe.bild import kachel_von
-from core.layout.drucklayout.ausgabe.text import TextAusKern
+from core.layout.drucklayout.ausgabe.schrift import TextAusKern
+from core.layout.drucklayout.ausgabe.ziele.rasterziel import bild_dekodieren
 
 _PT = 0.75                                                                   # Punkte je Bildpunkt
 _KAPPA = 0.5522847498307936

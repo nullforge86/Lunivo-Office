@@ -9,7 +9,7 @@ from core.geometrie import Point, Rect, mm_to_px
 from core.layout.drucklayout.ausgabe.objekte import zeichne_auswahl, zeichne_cursor, zeichne_formatzeichen
 from core.layout.drucklayout.ausgabe.backend import Style, rgba
 from core.layout.drucklayout.ausgabe.objekte import zeichne_linie
-from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
 
 DURCHSICHTIG = (0, 0, 0, 0)
 TREFFER_FARBE = (255, 214, 0, 110)

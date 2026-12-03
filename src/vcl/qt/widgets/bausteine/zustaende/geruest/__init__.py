@@ -7,6 +7,6 @@ from .abschnitt_gruppe import EinzelOffen
 from .module import anmelden, liste
 from .rollen import anwenden, raender, reihe, spalte
 from .spalten import ZweiSpalter
-from .zugaenglichkeit import NamenFilter
+from .zugaenglichkeit import NamenFilter, name_fuer
 
-__all__ = ["EinzelOffen", "NamenFilter", "ZweiSpalter", "anmelden", "anwenden", "liste", "raender", "reihe", "spalte"]
+__all__ = ["EinzelOffen", "NamenFilter", "ZweiSpalter", "anmelden", "anwenden", "liste", "name_fuer", "raender", "reihe", "spalte"]

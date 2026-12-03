@@ -7,6 +7,5 @@ from core.layout.drucklayout import AbsatzOrt, Ergebnis, Platz, Seite
 from core.layout.drucklayout import Ergebnis as LayoutErgebnis
 from core.layout.drucklayout import objekt_rechteck
 from core.layout.drucklayout import LayoutEngine
-from core.textsatz import Absatzsatz, SatzZeile
 
-__all__ = ["AbsatzOrt", "Absatzsatz", "Ergebnis", "LayoutEngine", "LayoutErgebnis", "Platz", "SatzZeile", "Seite", "objekt_rechteck"]
+__all__ = ["AbsatzOrt", "Ergebnis", "LayoutEngine", "LayoutErgebnis", "Platz", "Seite", "objekt_rechteck"]

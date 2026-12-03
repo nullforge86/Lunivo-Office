@@ -2,6 +2,7 @@
 from __future__ import annotations
 import re
 from core.formatierung.farben import Farbe
+from core.korrektur.silbentrennung import silben as _silben
 
 
 PALETTEN = {
@@ -53,5 +54,4 @@ def silben_an(settings) -> bool:
 
 def silben(wort: str, sprache: str = "de_DE") -> tuple[str, ...]:
     """Das Wort in deutsche Sprechsilben (ein Eintrag, wenn es sich nicht teilen lässt)."""
-    from core.korrektur.silbentrennung import silben as _silben
     return _silben(wort)

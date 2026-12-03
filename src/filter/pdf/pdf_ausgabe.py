@@ -4,8 +4,8 @@ from __future__ import annotations
 from core.dokument import Dokument
 from core.layout import LayoutEngine
 from core.layout import drucklayout as F
-from core.layout.drucklayout.ausgabe import DokumentRenderer
-from core.layout.drucklayout.ausgabe import PdfZiel
+from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
+from core.layout.drucklayout.ausgabe.ziele import PdfZiel
 
 
 def dokument_als_pdf(dokument: Dokument, ziel: str, titel: str = "", autor: str = "", engine=None, erste: int = 1, letzte: int | None = None, struktur: dict | None = None,

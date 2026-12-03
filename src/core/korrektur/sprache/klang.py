@@ -1,23 +1,19 @@
 """Vorschläge für ein einzelnes Wort (Rechtsklick-Menü): Klangvergleich über die Kölner Phonetik und Rangfolge.
 
-Das Wörterbuch und die Nachbarwörter liefert pruefung.py; es wird erst beim Aufruf geholt (keine Kreisimporte).
+Das Wörterbuch kommt aus ``core.korrektur.woerterbuecher``, die Nachbarwörter aus ``nachbarn.py``.
 """
-from core.korrektur.woerterbuecher import HAEUFIG
+from core.korrektur.woerterbuecher import HAEUFIG, lade_woerter
 from core.korrektur.sprache.phonetik import abstand, de_schluessel, gleicher_anfang, ist_teilfolge, koelner_phonetik
+from core.korrektur.sprache.nachbarn import nachbar_woerter
 
 _KLANGTAFEL = None
-
-
-def _pruefung():
-    import core.korrektur.rechtschreibung as rechtschreibung
-    return rechtschreibung
 
 
 def _klangtafel():
     global _KLANGTAFEL
     if _KLANGTAFEL is None:
         _KLANGTAFEL = {}
-        for wort in _pruefung().lade_woerter():
+        for wort in lade_woerter():
             if len(wort) < 4:
                 continue
             k = koelner_phonetik(wort)
@@ -32,7 +28,7 @@ def _gewicht(w, k):
 
 def klingt_wie(wort, hoechstens=15):
     w = str(wort).lower()
-    if len(w) < 4 or not _pruefung().lade_woerter():
+    if len(w) < 4 or not lade_woerter():
         return []
     klang = koelner_phonetik(w)
     if not klang:
@@ -57,7 +53,7 @@ def _rang(w, k, eigen, klang_gleich):
 
 def _treffer_sammeln(w, woerter, gelernt):
     """Nachbarwörter, dann Klanggleiche, ein selbst Gelerntes zuvorderst. Liefert (Treffer, eigen)."""
-    treffer = [k for k in _pruefung().nachbar_woerter(w) if k in woerter]
+    treffer = [k for k in nachbar_woerter(w) if k in woerter]
     for k in klingt_wie(w):
         if k not in treffer:
             treffer.append(k)
@@ -68,7 +64,7 @@ def _treffer_sammeln(w, woerter, gelernt):
 
 
 def vorschlaege_fuer(wort, hoechstens=6, gelernt=None):
-    woerter = _pruefung().lade_woerter()
+    woerter = lade_woerter()
     if not woerter:
         return []
     w = str(wort).lower()

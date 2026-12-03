@@ -8,15 +8,17 @@ Alle Maße kommen aus dem Layout; der Renderer verändert weder Modell noch Layo
 from __future__ import annotations
 
 from core.dokument import Dokument, InlineObjekt
-from core.geometrie import Point, Rect
+from core.geometrie import Point, Rect, mm_to_px
 from core.layout.drucklayout.ergebnis import Ergebnis
 from core.textsatz import FontSpec, TextLayoutEngine
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
-from core.layout.drucklayout.ausgabe.objekte import zeichne_absatzrahmen
+from core.layout.drucklayout.ausgabe.objekte import zeichne_absatzrahmen, zeichne_bild
 from core.layout.drucklayout.ausgabe.objekte.renderer import zeichne_objekt
 from core.layout.drucklayout.ausgabe.seite.seitenschmuck import zeichne_seitenschmuck
 from core.layout.drucklayout.ausgabe.tabelle import zeichne_textrahmen, zeichne_zelle
 from core.layout.drucklayout.ausgabe.text import zeichne_listenmarke, zeichne_tabfuellung, zeichne_zeile, zeichne_zeilennummern
+from core.objekte.anordnung import ImageObject
+from core.layout.drucklayout.objekte import objekt_rechteck
 
 NOTENLINIE = Style(color=(128, 128, 128, 255), width=1.0)             # Trennstrich über Fuß- und Endnoten
 HINTER_DEM_TEXT = ("hinter",)
@@ -88,10 +90,6 @@ class SeitenRenderer:
     def _seitenbilder(b: RenderTarget, dok: Dokument, erg: Ergebnis, seite, hinten: bool) -> None:
         """Bilder der Kopf- und Fußzeilen (``PageSettings.bilder``): Angaben mit ``ort`` kopf/fuss (kopf1/fuss1 auf dem ersten Blatt bei „Erste Seite anders“) und
         ``ressource`` (Schlüssel der Bilddaten im Dokument); Lage und Größe in Bildpunkten wie bei frei positionierten Bildern."""
-        from core.objekte.anordnung import ImageObject
-        from core.geometrie import mm_to_px
-        from core.layout.drucklayout.objekte import objekt_rechteck
-        from core.layout.drucklayout.ausgabe.objekte import zeichne_bild
         einr = seite.einrichtung
         if einr is None or not einr.bilder:
             return

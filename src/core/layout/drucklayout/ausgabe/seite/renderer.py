@@ -6,7 +6,7 @@ from core.dokument import Dokument
 from core.layout.drucklayout.ergebnis import Ergebnis
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget
-from core.layout.drucklayout.ausgabe.seite import SeitenRenderer
+from core.layout.drucklayout.ausgabe.seite.seitenrenderer import SeitenRenderer
 
 
 class DokumentRenderer(SeitenRenderer):

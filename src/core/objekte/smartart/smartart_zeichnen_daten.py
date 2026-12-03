@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from core.diagramme.formatierung import schrift_aus
+from core.layout.drucklayout import STANDARD_FAMILIE
+from core.textsatz import FontSpec
 
 _ZU: dict = {"schrift": None, "knoten": [], "fmt": [], "fmt_alle": {}}
 
@@ -41,8 +43,6 @@ def schrift_uebernehmen(t: dict | None) -> None:
 
 def _grundschrift(pt: float):
     """Grundschrift des Dokuments als Beschreibung des Kerns; gesetzt und gezeichnet wird der Text vom Kern, nicht von Qt."""
-    from core.layout.drucklayout import STANDARD_FAMILIE
-    from core.textsatz import FontSpec
     return FontSpec(STANDARD_FAMILIE, pt, 400, False)
 
 

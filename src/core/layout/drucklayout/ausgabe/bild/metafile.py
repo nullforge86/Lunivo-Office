@@ -10,6 +10,9 @@ import struct
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import Style
+from core.layout.drucklayout.ausgabe.bild.bildeffekte import png_bytes
+from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
+from core.layout.drucklayout.ausgabe.bild.bilddecoder import raster_dekodieren
 
 _EMF_SIGNATUR = b" EMF"
 _KOPF_BYTES = 88
@@ -151,9 +154,7 @@ class _Zeichner:
         self.b.draw_text(t, Point(ax, ay), font, Style(color=self.textfarbe))
 
     def bild(self, datei: bytes, x: float, y: float, breite: float, hoehe: float) -> None:
-        from core.layout.drucklayout.ausgabe.bild.bildeffekte import png_bytes
-        from core.layout.drucklayout.ausgabe.bild.bilddecoder import bild_dekodieren
-        erg = bild_dekodieren(datei)
+        erg = raster_dekodieren(datei)
         if erg is None:
             return
         m = self.m()
@@ -197,7 +198,7 @@ def _rechteck(b: bytes, off: int) -> Rect:
     return Rect(l, t, r - l, u - t)
 
 
-def _emf_kopf(blob: bytes):
+def emf_kopf(blob: bytes):
     if not ist_emf(blob) or len(blob) < _KOPF_BYTES:
         return None
     grenzen, rahmen = _rechteck(blob, 8), _rechteck(blob, 24)
@@ -206,7 +207,7 @@ def _emf_kopf(blob: bytes):
 
 def masse_px(blob: bytes):
     """Die Größe, die das Metafile auf dem Blatt haben soll (96 dpi), aus Rahmen (EMF) bzw. Platzhalterkopf (WMF); sonst ``None``."""
-    kopf = _emf_kopf(blob)
+    kopf = emf_kopf(blob)
     if kopf is not None and kopf[1].width > 0 and kopf[1].height > 0:
         return kopf[1].width / 2540 * 96, kopf[1].height / 2540 * 96
     if blob[:4] == _PLACEABLE and len(blob) >= 22:
@@ -224,11 +225,10 @@ def begrenzt(breite: float, hoehe: float) -> tuple[int, int]:
 
 def emf_zeichnen(blob: bytes, b, ziel: Rect, engine=None) -> bool:
     """Das EMF als Vektorzeichnung in ``ziel`` auf ``b`` zeichnen (nichts außerhalb). ``False``, wenn es kein lesbares EMF ist."""
-    kopf = _emf_kopf(blob)
+    kopf = emf_kopf(blob)
     if kopf is None:
         return False
     if engine is None:
-        from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
         engine = gemeinsame_engine()
     b.push_state(clip=ziel)
     z = _Zeichner(b, engine, _basis(ziel, kopf[0]))
@@ -439,7 +439,7 @@ def _wmf_fenster(b: bytes, off: int):
     return r, (ext[0] < 0, ext[1] < 0)
 
 
-def _wmf_kopf(blob: bytes):
+def wmf_kopf(blob: bytes):
     """(Logische Grenzen, Beginn der Datensätze, Größe in px bei 96 dpi, Spiegelung waagerecht/senkrecht)."""
     if not ist_wmf(blob) or len(blob) < 40:
         return None
@@ -455,12 +455,11 @@ def _wmf_kopf(blob: bytes):
 
 def wmf_zeichnen(blob: bytes, b, ziel: Rect, engine=None) -> bool:
     """Das WMF als Vektorzeichnung in ``ziel`` auf ``b`` zeichnen. ``False``, wenn es kein lesbares WMF ist."""
-    kopf = _wmf_kopf(blob)
+    kopf = wmf_kopf(blob)
     if kopf is None:
         return False
     grenzen, start, _mass, spiegel = kopf
     if engine is None:
-        from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
         engine = gemeinsame_engine()
     b.push_state(clip=ziel)
     z = _Zeichner(b, engine, _basis(ziel, grenzen, spiegel))
@@ -600,32 +599,3 @@ def _wmf(b: bytes, off: int, z: _Zeichner) -> None:
         except (struct.error, IndexError, ValueError, OverflowError):
             pass
         off = ende
-
-
-def metafile_rgba(blob: bytes, breite_px: int = 0, hoehe_px: int = 0, engine=None):
-    """Das EMF oder WMF gerastert: ``(breite, hoehe, RGBA)`` (doppelt so fein wie 96 dpi, höchstens ``MAX_SEITE_PX``); ``None``, wenn es kein lesbares Metafile ist."""
-    from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
-    if ist_emf(blob):
-        kopf = _emf_kopf(blob)
-        if kopf is None:
-            return None
-        gross = (kopf[1].width / 2540 * 96 * 2, kopf[1].height / 2540 * 96 * 2) if kopf[1].width > 0 and kopf[1].height > 0 else (400.0, 400.0)
-        zeichne = emf_zeichnen
-    elif ist_wmf(blob):
-        kopf = _wmf_kopf(blob)
-        if kopf is None:
-            return None
-        gross = (kopf[2][0] * 2, kopf[2][1] * 2)
-        zeichne = wmf_zeichnen
-    else:
-        return None
-    if not breite_px or not hoehe_px:
-        breite_px, hoehe_px = begrenzt(*gross)
-    if engine is None:
-        from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
-        engine = gemeinsame_engine()
-    ziel = RasterZiel(engine, breite_px, hoehe_px, 1.0, (255, 255, 255, 0))
-    if not zeichne(blob, ziel, Rect(0, 0, breite_px, hoehe_px), engine):
-        return None
-    b, h, roh = ziel.als_rgba()
-    return b, h, bytearray(roh)

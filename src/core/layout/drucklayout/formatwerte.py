@@ -5,6 +5,8 @@ dann aus der Grundschrift des Dokuments (``Dokument.standardformat``), dann aus 
 """
 from __future__ import annotations
 
+import json
+
 from core.dokument import Absatz, Dokument
 from core.formatvorlagen import wirksames_absatzformat, wirksames_zeichenformat
 from core.geometrie import mm_to_px
@@ -105,7 +107,6 @@ def stil(z: dict) -> dict:
     if z.get("doppelt_durch"):
         aus["strike_double"] = True
     if z.get("effekt"):
-        from core.layout.drucklayout.ausgabe.text import effekt_lesen
         fx = effekt_lesen(z["effekt"])
         if fx:
             aus["effekt"] = fx                                      # Texteffekte (Verlauf, Schatten, Leuchten, Spiegelung, 3D …): das Rendering zeichnet sie über den Glyphenpfaden
@@ -229,3 +230,14 @@ def absatzrahmen(a: dict) -> str | None:
 def listen_einzug(ebene) -> tuple[float, float]:
     """(Beginn der Nummer, Beginn des Textes) einer Listenebene in Bildpunkten vom linken Rand."""
     return mm_to_px(ebene.ausr), mm_to_px(ebene.einzug)
+
+
+def effekt_lesen(wert) -> dict:
+    """Der Effekt aus dem Zeichenformat (Wörterbuch oder JSON-Text); sonst leer."""
+    if isinstance(wert, dict):
+        return wert
+    try:
+        d = json.loads(wert) if wert else {}
+    except (TypeError, ValueError):
+        return {}
+    return d if isinstance(d, dict) else {}

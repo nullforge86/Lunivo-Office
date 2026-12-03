@@ -8,6 +8,7 @@ from core.layout.drucklayout.ergebnis import Ergebnis
 from core.layout.drucklayout.kopf_fusslayout import kopf_fuss_setzen
 from core.layout.drucklayout.geometrie import WEB_RAND
 from core.layout.drucklayout.seitenlayout import _Fluss
+from core.formatierung.schrift import HarfBuzzEngine
 
 
 class LayoutEngine:
@@ -16,7 +17,6 @@ class LayoutEngine:
     def __init__(self, engine: TextLayoutEngine | None = None, optionen: dict | None = None):
         self.optionen = optionen if optionen is not None else {}      # Ansicht: buchstaben, wort, zeilenluft (Lesehilfe), versteckt (Text zeigen)
         if engine is None:
-            from core.formatierung.schrift import HarfBuzzEngine
             engine = HarfBuzzEngine()
         self.engine = engine
 

@@ -13,6 +13,9 @@ from core.dokument import Auswahl, Position
 from core.formatvorlagen import ueberschriftsebene
 from core.geometrie import mm_to_px
 from core.suche.textsuche import offset_zu_position, position_zu_offset
+from core.referenzen.querverweise import aus_text, lesezeichen_liste
+from core.verzeichnisse.inhaltsverzeichnis.verzeichnis_kern import index_zeilen_bilden
+from core.referenzen.literaturverzeichnis import literaturverzeichnis
 
 TOC_VORGABE = {"fuell": "punkt", "ebenen": 3, "seitenzahlen": True, "rechts": True, "links": True}
 TOC_FUELL = ("", "punkt", "strich", "linie")           # Auswahl im Fenster (Schlüssel aus core/formatierung/absatz/tabfuell.py)
@@ -109,7 +112,6 @@ def _toc_marken(k, ueberschriften: list) -> dict:
 
 def _stichwoerter(k):
     """[(Eintrag, Stelle)] aus den markierten Textstellen (eine Stelle je zusammenhängender Markierung)."""
-    from core.referenzen.querverweise import aus_text
     dok = k.sitzung.dokument
     aus = []
     for fund in k.sitzung.bereiche(lambda f: "index" in f, lambda f: (f["index"], f.get("index_opt", ""))):
@@ -128,7 +130,6 @@ def _stichwoerter(k):
 def _index_zeilen(k) -> list:
     """Zeilen des Stichwortverzeichnisses: Haupteinträge, darunter eingerückt die Untereinträge; „Siehe …“ statt Seitenzahl,
     Seitenbereiche aus Textmarken, fette/kursive Seitenzahlen als Stücke (Text, fett, kursiv)."""
-    from core.referenzen.querverweise import lesezeichen_liste
     eintraege = _stichwoerter(k)
     marken = {d["name"]: d for d in lesezeichen_liste(k)}
     pos = []
@@ -137,7 +138,6 @@ def _index_zeilen(k) -> list:
         if e.marke in marken:
             pos += [marken[e.marke]["von"], max(marken[e.marke]["von"], marken[e.marke]["bis"] - 1)]
     seiten = iter(k.seiten_von(pos)) if pos else iter(())
-    from core.verzeichnisse.inhaltsverzeichnis.verzeichnis_kern import index_zeilen_bilden
     return index_zeilen_bilden(eintraege, seiten, marken)
 
 
@@ -160,7 +160,6 @@ def zeilen_fuer(k, art: str, opt: dict | None = None) -> list[tuple]:
     if art == "index":
         return _index_zeilen(k)
     if art == "lit":
-        from core.referenzen.literaturverzeichnis import literaturverzeichnis
         return [(1, z, "") for z in literaturverzeichnis(k.quellen, k.zitierweise)]
     return []
 

@@ -5,8 +5,10 @@ ein Zeichen getrennt). Seitenzahlen kommen aus dem Druck-Layout des Kerns."""
 from __future__ import annotations
 
 from core.bearbeitung.verlauf import BearbeitungsFehler
-from core.dokument import teile
+from core.dokument import teile, Auswahl
 from core.suche.textsuche import offset_zu_position, position_zu_offset
+from core.layout import LayoutEngine
+from core.layout.drucklayout import absatzformat
 
 
 class Kontext:
@@ -56,7 +58,6 @@ class Kontext:
     def layout(self):
         """Das Layout des Dokuments (einmal je Kontext berechnet)."""
         if self._layout is None:
-            from core.layout import LayoutEngine
             self._layout = LayoutEngine(optionen=dict(self._optionen)).berechnen(self.sitzung.dokument)
         return self._layout
 
@@ -77,7 +78,6 @@ class Kontext:
 
     def absatzformat(self) -> dict:
         """Das wirksame Absatzformat des Absatzes an der Schreibmarke."""
-        from core.layout.drucklayout import absatzformat
         s = self.sitzung
         return absatzformat(s.dokument, s._absatz(s.auswahl.kopf.absatz_id))
 
@@ -134,7 +134,6 @@ class Kontext:
 
     def bereich(self, von: int, bis: int):
         """Die ``Auswahl`` zwischen zwei Stellen des Rohtextes."""
-        from core.dokument import Auswahl
         d = self.sitzung.dokument
         return Auswahl(offset_zu_position(d, von), offset_zu_position(d, bis))
 

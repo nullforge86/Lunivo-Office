@@ -8,7 +8,7 @@ from typing import Callable
 
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
-from core.layout.drucklayout.ausgabe.text import zeichne_text
+from core.layout.drucklayout.ausgabe.schrift import zeichne_text
 from core.textsatz import FontSpec, TextLayoutEngine
 
 PX_JE_PT = 96.0 / 72.0

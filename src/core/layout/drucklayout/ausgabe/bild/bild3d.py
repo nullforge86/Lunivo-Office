@@ -11,11 +11,11 @@ import colorsys
 import math
 
 from core.layout.drucklayout.ausgabe.bild.bildeffekte import PX_PT, form_alpha, weichgezeichnet
+from core.layout.drucklayout.ausgabe.backend import rgba
 
 
 # ---- Bausteine ---------------------------------------------------------------------------------------------------------------------
 def _rgb(text, standard: str) -> tuple:
-    from core.layout.drucklayout.ausgabe.backend import rgba
     try:
         return tuple(rgba(text or standard)[:3])
     except (ValueError, IndexError, TypeError):

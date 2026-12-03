@@ -14,6 +14,11 @@ import math
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import LinearGradient, Style, rgba
+from core.objekte.anordnung import FillStyle
+from core.layout.drucklayout.ausgabe.objekte import fuellstil
+from core.layout.drucklayout.ausgabe.bild import PX_PT, png_bytes, weiche_kanten
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.layout.drucklayout.ausgabe.text import zeichne_text_mit_effekt
 
 PX = 96.0 / 72.0
 VORGABEN = {"schatten": {"farbe": "#000000", "transparenz": 60, "groesse": 100, "weich": 4.0, "abstand": 4.0, "winkel": 45},
@@ -56,8 +61,6 @@ def fuell_style(f, rect: Rect) -> Style | None:
     d = fuell_dict(f)
     if not d or d.get("art") == "keine":
         return None
-    from core.objekte.anordnung import FillStyle
-    from core.layout.drucklayout.ausgabe.objekte import fuellstil
     bild = None
     if d.get("art") == "bild":
         try:
@@ -167,8 +170,6 @@ def teil_zeichnen(b, engine, rect: Rect, fmt: dict, grund: tuple = (255, 255, 25
         hinweise.append("Die 3D-Drehung eines Diagrammteils wird in dieser Ausgabe nicht dargestellt.")
     w = effekt(fmt, "weich")
     if w:
-        from core.layout.drucklayout.ausgabe.bild import PX_PT, png_bytes, weiche_kanten
-        from core.layout.drucklayout.ausgabe.rasterziel import RasterZiel
         sc = 2.0
         pw, ph = max(1, int(round(rect.width * sc))), max(1, int(round(rect.height * sc)))
         if pw * ph < 4_000_000:
@@ -211,7 +212,6 @@ def schrift(text_fmt: dict | None, standard: FontSpec, standard_farbe: tuple) ->
 def text_zeichnen(b, engine, text: str, rect: Rect, text_fmt: dict | None, standard: FontSpec, standard_farbe: tuple, ausr: str = "center", valign: str = "center",
                   raender_standard: dict | None = None, box: dict | None = None, objekt_dreh: float = 0.0) -> Rect:
     """Text in ``rect`` nach dem Textformat (Größe, Winkel, Ränder, Ausrichtung im Feld, Effekte). → das Feld um den Text (mit Rändern)."""
-    from core.layout.drucklayout.ausgabe.text import zeichne_text_mit_effekt
     f, farbe, fx = schrift(text_fmt, standard, standard_farbe)
     feld = (text_fmt or {}).get("feld") or {}
     rd = {**{"l": 0.0, "o": 0.0, "r": 0.0, "u": 0.0}, **(raender_standard or {}), **(feld.get("raender") or {})}

@@ -6,10 +6,11 @@ from __future__ import annotations
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ergebnis import Ergebnis
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
-from core.layout.drucklayout.ausgabe.text.textpfad import gemeinsame_engine as engine_fuer_standard, zeichne_text
+from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine as engine_fuer_standard, zeichne_text
 from core.textsatz import FontSpec, TextLayoutEngine
 from core.textsatz import LEERZEICHEN
 from core.textsatz import TAB, Absatzsatz, Objekt
+from core.layout.drucklayout.ausgabe.text.texteffekte import zeichne_text_mit_effekt
 
 PX_JE_PT = 96.0 / 72.0
 
@@ -51,7 +52,6 @@ def zeichne_zeile(b: RenderTarget, satz: Absatzsatz, zeile: int, rect: Rect, obj
 
         def _text(t: str, p: Point) -> None:
             if effekt:
-                from core.layout.drucklayout.ausgabe.text.texteffekte import zeichne_text_mit_effekt
                 zeichne_text_mit_effekt(b, engine_fuer(b), t, p, lauf.schrift, farbe, effekt)
             else:
                 zeichne_text(b, t, p, lauf.schrift, Style(color=farbe))
@@ -187,4 +187,3 @@ def zeichne_listenmarke(b: RenderTarget, engine: TextLayoutEngine, satz: Absatzs
         zeichne_text(b, marke, Point(x, grundlinie), erste.schrift, Style(color=farbe))
 
 
-from core.layout.drucklayout.ausgabe.objekte import zeichne_auswahl, zeichne_cursor, zeichne_formatzeichen  # noqa: E402,F401  (stehen in auswahlrenderer.py)

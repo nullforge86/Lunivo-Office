@@ -7,6 +7,7 @@ import math
 
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import Style
+from core.textsatz import FontSpec
 
 # Strichmuster der Unterstreichungen (in Linienbreiten) und ob sie dick (Faktor) oder wellig sind
 UNTER_MUSTER = {"einfach": ([], 1, False), "gepunktet": ([1.0, 1.0], 1, False), "gestrichelt": ([3.0, 2.0], 1, False),
@@ -86,7 +87,6 @@ def umschlossen(b, kasten: Rect, wie: tuple, farbe: tuple, groesse: float) -> No
 
 def ruby(b, engine, x0: float, x1: float, grundlinie: float, groesse: float, ruby_: dict, farbe: tuple, familie: str = "Liberation Sans") -> None:
     """Der Leittext über dem Basistext, in kleinerer Schrift, nach der gewählten Ausrichtung."""
-    from core.textsatz import FontSpec
     PX = 96.0 / 72.0
     f = FontSpec(familie, max(4, int(ruby_["groesse"] * PX)) * 72.0 / 96.0)
     text = ruby_["ruby"]

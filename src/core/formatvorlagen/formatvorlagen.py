@@ -1,7 +1,7 @@
 """Auflösen von Formatvorlagen (reine Funktionen über dem Dokumentmodell)."""
 from __future__ import annotations
 
-from core.dokument import Absatz, Dokument
+from core.dokument import Absatz, Dokument, Formatvorlage
 
 
 def vorlagenkette(dokument: Dokument, name: str) -> list:
@@ -54,7 +54,6 @@ PX_JE_PT = 96.0 / 72.0
 
 def eingebaute_vorlagen() -> dict:
     """Name → ``Formatvorlage`` für die eingebauten Stile; alle bauen auf „Standard“ auf, Überschriften folgt „Standard“."""
-    from core.dokument import Formatvorlage
     aus: dict = {}
     for name, ebene, groesse, fett, kursiv, davor, danach in EINGEBAUT:
         zeichen = {k: v for k, v in (("groesse_pt", float(groesse)) if groesse else (None, None), ("fett", True) if fett else (None, None),

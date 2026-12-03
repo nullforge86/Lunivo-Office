@@ -19,6 +19,7 @@ Das Verhalten von Word, LibreOffice und ONLYOFFICE ist hier nicht festgeschriebe
 from __future__ import annotations
 
 from dataclasses import dataclass
+from core.dokument.dokument import Absatz, Lauf
 
 ABGEBILDET, ERHALTEN, AUSSERHALB = "abgebildet", "erhalten", "ausserhalb"
 UMGAENGE = (ABGEBILDET, ERHALTEN, AUSSERHALB)
@@ -198,7 +199,6 @@ def erhaltene_elemente(dok) -> dict[str, int]:
             if r is None or r.wirkt:
                 zaehler[f"{art}/{name}"] = zaehler.get(f"{art}/{name}", 0) + 1
 
-    from core.dokument.dokument import Absatz, Lauf
     for ab in dok.abschnitte:
         zaehle("sectPr", getattr(ab.seite, "docx_roh", None))
     for a in dok.absaetze():

@@ -85,38 +85,7 @@ def rechteck_gesammelt(bw: int, daten, spalten: list, zeilen: list) -> bytes | N
         return None
 
 
-def _entpackt(daten: bytes) -> bytes | None:
-    """gzip-gepackte Vektorbilder (EMZ, WMZ, SVGZ) entpacken; höchstens 64 MB (Schutz vor gepackten Bomben)."""
-    import zlib as _z
-    try:
-        o = _z.decompressobj(16 + _z.MAX_WBITS)
-        roh = o.decompress(daten, 64_000_000)
-        return roh if not o.unconsumed_tail else None
-    except _z.error:
-        return None
-
-
-def _vektor(daten: bytes, ziel_breite: float | None):
-    """EMF, WMF und SVG (auch gepackt) über die Interpreter des Kerns, gerastert; ``None``, wenn es kein solches Bild ist."""
-    if daten[:2] == b"\x1f\x8b":
-        daten = _entpackt(daten) or b""
-    import core.layout.drucklayout.ausgabe.bild.metafile as metafile
-    import core.layout.drucklayout.ausgabe.bild.svg as svg
-    if metafile.ist_emf(daten) or metafile.ist_wmf(daten):
-        return metafile.metafile_rgba(daten)
-    if svg.ist_svg(daten):
-        return svg.svg_rgba(daten, int(ziel_breite or 0))
-    return None
-
-
-def bild_dekodieren(daten: bytes, ziel_breite: float | None = None):
-    if daten[:8] != b"\x89PNG\r\n\x1a\n" and daten[:2] != b"\xff\xd8":
-        try:
-            erg = _vektor(daten, ziel_breite)
-        except Exception:
-            erg = None
-        if erg is not None:
-            return erg
+def raster_dekodieren(daten: bytes, ziel_breite: float | None = None):
     erg = _pillow(daten, ziel_breite)
     if erg is not None:
         return erg

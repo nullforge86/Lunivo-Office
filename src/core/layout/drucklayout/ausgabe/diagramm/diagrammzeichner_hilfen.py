@@ -4,6 +4,7 @@ from core.geometrie import Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
 import core.layout.drucklayout.ausgabe.diagramm.diagrammformat as DF
+from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
 
 
 _SCHRIFT = "Liberation Sans"
@@ -51,7 +52,6 @@ class Zeichenlauf:
         self.tf = v["tf"]
         self.engine = getattr(b, "engine", None)
         if self.engine is None:
-            from core.layout.drucklayout.ausgabe.text import gemeinsame_engine
             self.engine = gemeinsame_engine()
         self.hinweise: list = []
 

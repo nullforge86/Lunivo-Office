@@ -114,7 +114,7 @@ def eine(docx: str, ref: str, aus: str) -> dict:
         from PySide6.QtWidgets import QApplication
         app = QApplication.instance() or QApplication([])  # noqa: F841
         from filter.pdf import dokument_als_pdf
-        from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell
+        from framework.dokumentverwaltung.dateizugriff import lade_modell
         t = time.time()
         g = lade_modell(docx)
         erg["laden_s"] = round(time.time() - t, 2)

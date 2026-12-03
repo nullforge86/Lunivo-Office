@@ -13,6 +13,7 @@ from __future__ import annotations
 import re
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
+from core.listen.mehrstufig import nummer_text
 
 # Liste „Format“ im Fenster „Seitenzahl einfügen“: (Muster, Zahlenart, Beschriftung)
 MUSTER = [("{PAGE}", "dezimal", "1, 2, 3 …"), ("- {PAGE} -", "dezimal", "-1-, -2-, -3- …"), ("{PAGE}", "klein", "a, b, c …"),
@@ -110,7 +111,6 @@ def seitenzahl_loeschen_bereich(page: PageSettings, art: str, blatt: int = 0) ->
 # ---- beim Zeichnen ---------------------------------------------------------------------------------------------------
 def nummer(n: int, page: PageSettings | None = None, kapitel: str = "") -> str:
     """Die Seitennummer ``n`` in der Zahlenart der Einrichtung, mit Kapitelnummer davor („2-1“)."""
-    from core.listen.mehrstufig import nummer_text
     z = nummer_text(page.seiten_format, n) if page is not None and n > 0 else str(n)
     if kapitel and page is not None and page.kapitel_ebene:
         return f"{kapitel}{page.kapitel_trenner}{z}"

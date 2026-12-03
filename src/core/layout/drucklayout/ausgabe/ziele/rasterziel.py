@@ -6,16 +6,19 @@ Verschiebung, Drehung und Spiegelung wirken über eine Matrix. Die Rasterung auf
 from __future__ import annotations
 
 import hashlib
+import zlib
 import math
 
 from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, RadialGradient, RenderBackend, Style, TextureFill, rgba
 import core.layout.drucklayout.ausgabe.bild as bildteile
-from core.layout.drucklayout.ausgabe.bild import skaliert
-from core.layout.drucklayout.ausgabe.bild import bild_dekodieren, rechteck_abgetastet
+from core.layout.drucklayout.ausgabe.bild import (
+    skaliert, raster_dekodieren, ist_emf, ist_wmf, ist_svg, emf_kopf, wmf_kopf, begrenzt, emf_zeichnen, wmf_zeichnen, svg_masse, svg_zeichnen,
+)
+from core.layout.drucklayout.ausgabe.bild import rechteck_abgetastet
 from core.layout.drucklayout.ausgabe.bild import kachel_von
-from core.layout.drucklayout.ausgabe.text import TextAusKern
+from core.layout.drucklayout.ausgabe.schrift import TextAusKern, gemeinsame_engine
 
 _TEIL = 4                                                                    # Teilzeilen je Pixelzeile
 _STRICH = {"dot": (1, 1), "dash": (4, 2), "dashdot": (4, 2, 1, 2), "dashdotdot": (4, 2, 1, 2, 1, 2)}
@@ -801,3 +804,80 @@ class RasterZiel(TextAusKern, RenderBackend):
             hoehe = max(1, int(h * refl.get("groesse", 50) / 100.0))
             W, H, puffer = bildteile.reflektion_bild(pix, w, h, ellipse, hoehe, max(0.0, min(1.0, 1 - refl.get("transparenz", 50) / 100)))
             self._puffer_zeichnen(W, H, puffer, Rect(rect.x, rect.y + rect.height + float(refl.get("abstand", 0.0)) * bildteile.PX_PT + boden, W / sc, H / sc))
+
+
+# ---- Bilder lesen: Rasterformate über den Decoder, Vektorformate (EMF, WMF, SVG) über ihre Interpreter auf ein eigenes Rasterziel ----
+
+def _entpackt(daten: bytes) -> bytes | None:
+    """gzip-gepackte Vektorbilder (EMZ, WMZ, SVGZ) entpacken; höchstens 64 MB (Schutz vor gepackten Bomben)."""
+    try:
+        o = zlib.decompressobj(16 + zlib.MAX_WBITS)
+        roh = o.decompress(daten, 64_000_000)
+        return roh if not o.unconsumed_tail else None
+    except zlib.error:
+        return None
+
+
+def _vektor(daten: bytes, ziel_breite: float | None):
+    """EMF, WMF und SVG (auch gepackt) über die Interpreter des Kerns, gerastert; ``None``, wenn es kein solches Bild ist."""
+    if daten[:2] == b"\x1f\x8b":
+        daten = _entpackt(daten) or b""
+    if ist_emf(daten) or ist_wmf(daten):
+        return metafile_rgba(daten)
+    if ist_svg(daten):
+        return svg_rgba(daten, int(ziel_breite or 0))
+    return None
+
+
+def bild_dekodieren(daten: bytes, ziel_breite: float | None = None):
+    if daten[:8] != b"\x89PNG\r\n\x1a\n" and daten[:2] != b"\xff\xd8":
+        try:
+            erg = _vektor(daten, ziel_breite)
+        except Exception:
+            erg = None
+        if erg is not None:
+            return erg
+    return raster_dekodieren(daten, ziel_breite)
+
+
+def metafile_rgba(blob: bytes, breite_px: int = 0, hoehe_px: int = 0, engine=None):
+    """Das EMF oder WMF gerastert: ``(breite, hoehe, RGBA)`` (doppelt so fein wie 96 dpi, höchstens ``MAX_SEITE_PX``); ``None``, wenn es kein lesbares Metafile ist."""
+    if ist_emf(blob):
+        kopf = emf_kopf(blob)
+        if kopf is None:
+            return None
+        gross = (kopf[1].width / 2540 * 96 * 2, kopf[1].height / 2540 * 96 * 2) if kopf[1].width > 0 and kopf[1].height > 0 else (400.0, 400.0)
+        zeichne = emf_zeichnen
+    elif ist_wmf(blob):
+        kopf = wmf_kopf(blob)
+        if kopf is None:
+            return None
+        gross = (kopf[2][0] * 2, kopf[2][1] * 2)
+        zeichne = wmf_zeichnen
+    else:
+        return None
+    if not breite_px or not hoehe_px:
+        breite_px, hoehe_px = begrenzt(*gross)
+    if engine is None:
+        engine = gemeinsame_engine()
+    ziel = RasterZiel(engine, breite_px, hoehe_px, 1.0, (255, 255, 255, 0))
+    if not zeichne(blob, ziel, Rect(0, 0, breite_px, hoehe_px), engine):
+        return None
+    b, h, roh = ziel.als_rgba()
+    return b, h, bytearray(roh)
+
+
+def svg_rgba(daten: bytes, breite_px: int = 0, engine=None):
+    """Das SVG gerastert: ``(breite, hoehe, RGBA)``; Größe aus ``width``/``height``/``viewBox`` (mindestens doppelt so fein wie 96 dpi, höchstens 3000 Pixel); sonst ``None``."""
+    masse = svg_masse(daten) or (300.0, 150.0)
+    f = max(2.0, breite_px / masse[0]) if breite_px else 2.0
+    b, h = max(1, round(masse[0] * f)), max(1, round(masse[1] * f))
+    k = min(1.0, 3000 / max(b, h))
+    b, h = max(1, round(b * k)), max(1, round(h * k))
+    if engine is None:
+        engine = gemeinsame_engine()
+    ziel = RasterZiel(engine, b, h, 1.0, (255, 255, 255, 0))
+    if not svg_zeichnen(daten, ziel, Rect(0, 0, b, h), engine):
+        return None
+    bb, hh, roh = ziel.als_rgba()
+    return bb, hh, bytearray(roh)

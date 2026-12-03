@@ -18,8 +18,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
 app = QApplication([])
-from writer.werkzeugleisten.reiterplan.plan import reiterplan  # noqa: E402
-from vcl.qt.widgets.menues.befehle.befehlsliste import Befehle  # noqa: E402
+from writer.werkzeugleisten.reiterplan import reiterplan  # noqa: E402
+from vcl.qt.widgets.menues.befehle import Befehle  # noqa: E402
 
 B = Befehle(None)
 bogen = json.load(open(os.path.join(WURZEL, "dokumentation/pruefbogen/pruefbogen.json"), encoding="utf-8"))

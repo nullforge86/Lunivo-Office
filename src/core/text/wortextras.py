@@ -2,6 +2,9 @@
 
 Texte in Tabellen bleiben unberührt; leere Absätze, Bilder und Zeilenumbrüche werden dort gesucht, wo sie im Fließtext stehen."""
 from __future__ import annotations
+from core.dokument import Auswahl, Position
+from core.formatvorlagen import ueberschriftsebene
+from core.layout import drucklayout as F
 
 
 ZEILENUMBRUCH = " "
@@ -37,12 +40,10 @@ def _schritt(s, arbeit) -> int:
 
 
 def _auswahl(a, von: int, bis: int):
-    from core.dokument import Auswahl, Position
     return Auswahl(Position(a.id, von), Position(a.id, bis))
 
 
 def leere_loeschen(s) -> int:
-    from core.dokument import Auswahl, Position
 
     def arbeit(s, bloecke):
         n = 0
@@ -55,7 +56,6 @@ def leere_loeschen(s) -> int:
 
 
 def leere_einfuegen(s) -> int:
-    from core.dokument import Position
 
     def arbeit(s, bloecke):
         n = 0
@@ -79,8 +79,6 @@ def zeilenumbruch_in_return(s) -> int:
 
 def absaetze_neu_anordnen(s) -> int:
     """Absätze, die mitten im Satz enden (hartes Return in einem Satz, etwa aus PDF-Text), werden zu einem Absatz."""
-    from core.dokument import Auswahl, Position
-    from core.formatvorlagen import ueberschriftsebene
 
     def arbeit(s, bloecke):
         n = 0
@@ -112,7 +110,6 @@ def leerzeichen_bereinigen(s) -> int:
 
 
 def _punkte(s, a) -> float:
-    from core.layout import drucklayout as F
     return float(F.zeichenformat(s.dokument, a, {}).get("groesse_pt") or 11.0)
 
 
@@ -171,8 +168,6 @@ def leerabsatz_modus_wechseln(s) -> int:
 
 def einzug_in_leerzeichen(s) -> int:
     """Den Erstzeileneinzug eines Absatzes in Leerzeichen am Absatzanfang umwandeln (gleich breit), der Einzug selbst wird 0."""
-    from core.dokument import Position
-    from core.layout import drucklayout as F
 
     def arbeit(s, bloecke):
         n = 0
