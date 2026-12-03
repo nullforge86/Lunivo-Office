@@ -6,7 +6,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
 from PySide6.QtGui import QActionGroup, QFont
 from PySide6.QtWidgets import QFrame, QTreeWidget, QTreeWidgetItem
 from PySide6.QtCore import Qt
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import SCHRIFT, TITEL
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation.werte import SCHRIFT, TITEL
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 

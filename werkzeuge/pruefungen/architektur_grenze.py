@@ -93,7 +93,7 @@ writer/serienbriefwerkzeuge writer/statusleiste writer/tabellenwerkzeuge writer/
 writer/dokumentansicht/{drucklayout,entwurfsansicht,gliederungsansicht,lineale,navigation,webansicht,zoom} writer/formatierungswerkzeuge/{absatz,formatvorlagen,schrift}
 writer/objektwerkzeuge/{diagramme,formen,smartart,textfelder,wordart}
 writer/seitenleisten/{formatvorlagen,kommentare,navigation,objektformatierung,tabellenformatierung,textfeldformatierung}
-filter/{docx,odt,pdf,rtf,txt} system/{dateisystem,konfiguration,plattform,ressourcen}
+filter/{docx,odt,pdf,rtf,txt,xlsx} system/{dateisystem,konfiguration,plattform,ressourcen}
 """
 GERUEST = ("pdf", "praesentation")
 ROLLENORDNER = re.compile(r"^(vcl/qt/widgets/ribbon|writer/werkzeugleisten)/[^/]+/(band|aktionen|felder)$")

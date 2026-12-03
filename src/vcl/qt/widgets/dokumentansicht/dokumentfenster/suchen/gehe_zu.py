@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from writer.dokumentansicht.navigation import gehe_zu_eingabe_titel, gehe_zu_element, gehe_zu_elemente, gehe_zu_hat_elemente
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import KNOPF_H
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen.werte import KNOPF_H
 from PySide6.QtWidgets import QLabel, QListWidget, QWidget
 from vcl.qt.widgets.bausteine.abstaende import SUCHEN_ELEMENTE_ZUGABE
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte

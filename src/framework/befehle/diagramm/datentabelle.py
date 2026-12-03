@@ -9,7 +9,7 @@ import shutil
 import tempfile
 from collections.abc import Mapping
 
-from filter.docx import XlsxFehler, tabelle_lesen, tabelle_schreiben
+from filter.xlsx import XlsxFehler, tabelle_lesen, tabelle_schreiben
 from framework.schnittstellen.datentypen import fest
 from system.pfade import cache_dir
 

@@ -7,7 +7,7 @@ from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
 from PySide6.QtWidgets import QFrame, QLabel
 from PySide6.QtCore import Qt
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation.werte import TITEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import _datum
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, marke_faerben

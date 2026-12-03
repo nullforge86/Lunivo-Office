@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from writer.funktionen import bearbeiten as G
 from vcl.qt.widgets.bausteine.farben import HERVORHEBUNG_GELB
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import _gleich
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen.werte import _gleich
 from vcl.qt.widgets.dialoge.formatierung import aus_zeichen, werte_von
 
 

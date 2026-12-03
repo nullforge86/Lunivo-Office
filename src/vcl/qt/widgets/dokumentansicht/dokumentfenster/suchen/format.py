@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.dialoge.formatierung import ABSATZ, AbsatzDialog, SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN, zu_zeichen
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import ABSATZ_NAMEN, _absatz_format, _gleich
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen.werte import ABSATZ_NAMEN, _absatz_format, _gleich
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget
 from PySide6.QtCore import Qt
 from writer.werkzeugleisten import STILE_KATALOG

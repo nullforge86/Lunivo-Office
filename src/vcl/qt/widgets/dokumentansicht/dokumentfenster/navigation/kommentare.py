@@ -1,7 +1,7 @@
 """Navigationsleiste, Feld Kommentare: Liste, Sortierung und Anzeige, Kommentar bearbeiten und neu anlegen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import ANZEIGE, SCHRIFT, SORTIERUNG, TITEL
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation.werte import ANZEIGE, SCHRIFT, SORTIERUNG, TITEL
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXT_MITTEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import KommentarKarte
 from vcl.qt.widgets.menues.dropdown import MenueListe
