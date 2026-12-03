@@ -9,6 +9,8 @@ from core.objekte.bilder.modell import format_erkennen, FORMATE
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _ZAHLENART, _farbe
+from filter.docx.docx_rahmen import seitenrahmen_einstellungen, seitenrahmen_zu_xml
+from filter.docx.docx_wasserzeichen import wasserzeichen_zu_xml, ist_wasserzeichen
 
 
 class SchreiberSeite:
@@ -103,11 +105,11 @@ class SchreiberSeite:
         for alt in sp.findall(qn("w:pgBorders")):
             sp.remove(alt)
         if p.border:
-            pb = F.seitenrahmen_zu_xml(p.border)
+            pb = seitenrahmen_zu_xml(p.border)
             if pb is not None:
                 sp.append(pb)
                 st = self.d.settings.element
-                for name, an in F.seitenrahmen_einstellungen(p.border).items():
+                for name, an in seitenrahmen_einstellungen(p.border).items():
                     for alt in st.findall(qn(f"w:{name}")):
                         st.remove(alt)
                     if an:
@@ -170,10 +172,10 @@ class SchreiberSeite:
                 continue                                                   # die Kopfzeile des Abschnitts davor gilt auch hier
             teil.is_linked_to_previous = False
             para = teil.paragraphs[0]
-            if any(F.ist_wasserzeichen(x) for x in para._p.iter("{" + E.W_NS + "}pict")):
+            if any(ist_wasserzeichen(x) for x in para._p.iter("{" + E.W_NS + "}pict")):
                 continue
             self.wz_zaehler += 1
-            lauf = F.wasserzeichen_zu_xml(w, self.wz_zaehler)
+            lauf = wasserzeichen_zu_xml(w, self.wz_zaehler)
             if lauf is not None:
                 para._p.append(lauf)
 

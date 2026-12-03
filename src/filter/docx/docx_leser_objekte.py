@@ -10,6 +10,8 @@ from filter.docx.docx_bildeffekte import effekte_aus_element
 from filter.docx.docx_leser_hilfen import _BILDER, _NS, _R, _W, _Nicht, _val
 import filter.docx.docx_diagramm as docx_diagramm
 from filter.docx.docx_fuellung import thema_lesen
+from filter.docx.docx_namensraeume import _A
+from filter.docx.docx_gruppen import _WPG, gruppe_elemente, GRUPPE_URI
 
 
 class LeserObjekte:
@@ -17,7 +19,7 @@ class LeserObjekte:
         daten = drawing.find(f".//{{{_NS['a']}}}graphicData")
         if daten is not None and daten.get("uri", "").endswith("/chart"):
             return self._diagramm(daten, inline)
-        if daten is not None and daten.get("uri", "") == F.GRUPPE_URI:
+        if daten is not None and daten.get("uri", "") == GRUPPE_URI:
             return self._gruppe(drawing, inline)
         if daten is None or not daten.get("uri", "").endswith("/picture"):
             raise _Nicht("zusammengesetztes Objekt")
@@ -172,14 +174,14 @@ class LeserObjekte:
 
     def _gruppe(self, drawing, huelle) -> InlineObjekt:
         """Eine Gruppe (``wpg:wgp``): ihre Teile (Formen, Textfelder, Bilder) zum Zeichnen; das Original bleibt für das Speichern erhalten."""
-        elemente = F.gruppe_elemente(drawing, self._gruppenbild, self._thema(), self.stile)
+        elemente = gruppe_elemente(drawing, self._gruppenbild, self._thema(), self.stile)
         roh = self._roh_objekt(drawing, "Gruppe", melden=False)
         ext = huelle.find(f"{{{_NS['wp']}}}extent")
         breite, hoehe = float(ext.get("cx")) / 9525.0, float(ext.get("cy")) / 9525.0
         docpr = huelle.find(f"{{{_NS['wp']}}}docPr")
         alt = (docpr.get("descr") or "") if docpr is not None else ""
         daten = {"elemente": elemente, "xml": roh.daten["xml"], "teile": roh.daten["teile"], "grund": "Gruppe"}
-        xf = drawing.find(f".//{F._WPG}grpSpPr/{F._A}xfrm")
+        xf = drawing.find(f".//{_WPG}grpSpPr/{_A}xfrm")
         if xf is not None:                                                             # Drehung und Spiegelung der ganzen Gruppe
             if xf.get("rot"):
                 grad = int(xf.get("rot")) / 60000.0

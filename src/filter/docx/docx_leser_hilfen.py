@@ -6,6 +6,7 @@ import re
 
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
+from filter.docx.docx_rahmen import absatzrahmen_aus_xml
 
 PX_JE_TWIP = 1.0 / 15.0
 _W = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -128,7 +129,7 @@ def _ppr_dict(ppr) -> dict:
     for kind in ppr:
         n = _name(kind)
         if n == "pBdr":
-            rahmen = F.absatzrahmen_aus_xml(kind)
+            rahmen = absatzrahmen_aus_xml(kind)
             if rahmen:
                 f["rahmen"] = rahmen
             continue

@@ -4,6 +4,7 @@ Drei Wege, je nach Verkleinerung und Glättung: nächster Nachbar, bilinear mit 
 from __future__ import annotations
 
 import math
+from core.layout.drucklayout.ausgabe.ziele.rastergeometrie import _pt
 
 
 def abtastpunkte(schritt: float) -> list:
@@ -79,7 +80,7 @@ def mehrfach(bild: tuple, inv: tuple, quelle: tuple, taps: list, weiss: float, g
     u0, v0, du, dv = quelle
 
     def abtasten(x, y):
-        u, v = (inv[0] * x + inv[2] * y + inv[4], inv[1] * x + inv[3] * y + inv[5])
+        u, v = _pt(inv, x, y)
         r = g = b_ = al = 0.0
         for tx, ty in taps:
             fx = (u0 + min(1.0, max(0.0, u)) * du) * bw - 0.5 + tx

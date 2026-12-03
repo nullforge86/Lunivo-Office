@@ -9,6 +9,7 @@ from core.objekte.bilder.modell import format_erkennen, FORMATE
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _FORMEN, _OBJEKT_DATEN, _RASTER, _Nicht
 from filter.docx.docx_bildeffekte import effekte_zu_xml
+from filter.docx.docx_formen_schreiben import zeichnung_neu, groesse_setzen
 
 
 class SchreiberObjekte:
@@ -99,9 +100,9 @@ class SchreiberObjekte:
             if zeichnung.tag.endswith("}pict"):                                  # Textfeld in VML: das erhaltene Original unverändert zurückschreiben
                 para.add_run()._r.append(zeichnung)
                 return
-            F.groesse_setzen(zeichnung, breite, hoehe, self.bilder)
+            groesse_setzen(zeichnung, breite, hoehe, self.bilder)
         else:
-            zeichnung = parse_xml(F.zeichnung_neu(art, breite, hoehe, daten, self.bilder, bild_rid=self._fuellbild_rid))
+            zeichnung = parse_xml(zeichnung_neu(art, breite, hoehe, daten, self.bilder, bild_rid=self._fuellbild_rid))
         if lage is not None:
             self._verankern(zeichnung, lage)
         para.add_run()._r.append(zeichnung)

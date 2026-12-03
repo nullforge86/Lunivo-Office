@@ -6,6 +6,7 @@ from core.dokument import Absatz, Lauf, normalisiere
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_leser_hilfen import _R, _STIL_VORLAGE, _W, _Nicht, _bereinigt, _name, _val, _zahl
+from filter.docx.docx_rahmen import absatzrahmen_aus_xml
 
 
 class LeserAbsatz:
@@ -219,7 +220,7 @@ class LeserAbsatz:
         format = _bereinigt(format)
         bdr = ppr.find(_W + "pBdr") if ppr is not None else None
         try:
-            roh = self._roh(ppr, "pPr", {"pBdr"} if bdr is not None and F.absatzrahmen_aus_xml(bdr) else ())
+            roh = self._roh(ppr, "pPr", {"pBdr"} if bdr is not None and absatzrahmen_aus_xml(bdr) else ())
         except _Nicht:                                                 # Eigenschaften mit Verweis auf andere Teile lassen sich nicht aufbewahren
             roh = []
             self.report.warn("Eine Absatzeigenschaft mit Verweis auf einen anderen Dateiteil wurde nicht übernommen.")

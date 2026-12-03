@@ -8,6 +8,8 @@ from core.dokument.abschnitte import HeaderFooter, PageSettings
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_leser_hilfen import _ABSCHNITT_ART, _NS, _W, _ZAHLENART, _Nicht, _name, _ppr_dict, _val, _zahl
+from filter.docx.docx_rahmen import seitenrahmen_aus_xml
+from filter.docx.docx_wasserzeichen import wasserzeichen_aus_xml, ist_wasserzeichen
 
 
 class LeserSeite:
@@ -66,8 +68,8 @@ class LeserSeite:
                         feld = (feld or "") + (k.text or "")
                     elif kn == "drawing" and ort:
                         self._hf_bild(k, ort, ausr)
-                    elif kn == "pict" and F.ist_wasserzeichen(k):
-                        self.wasserzeichen = F.wasserzeichen_aus_xml(k) or self._raise("Wasserzeichen")
+                    elif kn == "pict" and ist_wasserzeichen(k):
+                        self.wasserzeichen = wasserzeichen_aus_xml(k) or self._raise("Wasserzeichen")
                     elif kn not in ("rPr", "lastRenderedPageBreak"):
                         raise _Nicht(f"Kopf-/Fußzeileninhalt {kn}")
                 if erste and not fmt and (text.strip("{}PAGES") or True):
@@ -171,7 +173,7 @@ class LeserSeite:
             p.kopf_verknuepft, p.fuss_verknuepft = bool(s.header.is_linked_to_previous), bool(s.footer.is_linked_to_previous)
         if sp.find(_W + "pgBorders") is not None:
             try:
-                p.border = F.seitenrahmen_aus_xml(sp.find(_W + "pgBorders"), self.d.settings.element)
+                p.border = seitenrahmen_aus_xml(sp.find(_W + "pgBorders"), self.d.settings.element)
             except E.Beziehung:
                 self.report.warn("Ein Seitenrahmen mit Bildverweis wurde nicht übernommen.")
         self.hf_bilder = []

@@ -10,6 +10,7 @@ import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import PT_JE_PX, _ABSATZ, _STIL, _Nicht, _farbe, _markenname
 from core.formatierung.absatz import ELEMENTFOLGE, aus_text as optionen_aus_text, in_ppr
+from filter.docx.docx_rahmen import absatzrahmen_zu_xml
 
 
 class SchreiberAbsatz:
@@ -46,7 +47,7 @@ class SchreiberAbsatz:
         if _farbe(f.get("hintergrund")):
             self._schattierung(para._p.get_or_add_pPr(), _farbe(f["hintergrund"]))
         if f.get("rahmen"):
-            bdr = F.absatzrahmen_zu_xml(str(f["rahmen"]))
+            bdr = absatzrahmen_zu_xml(str(f["rahmen"]))
             if bdr is not None:
                 ppr = para._p.get_or_add_pPr()
                 E.einsetzen(ppr, [E.als_text(bdr)], "pPr")
