@@ -1,5 +1,5 @@
 """Frei positionierte Bilder im Editor: Teile eines Diagramms und Knoten eines SmartArt — Lage der Knoten, Teil bzw. Knoten per Klick wählen,
-Tooltip des Teils unter der Maus, Text im Knoten schreiben (Eingabefeld). Die Fachlogik liegt in ``vcl/qt/rendering/diagramme/diagramm_teile.py`` und
+Tooltip des Teils unter der Maus, Text im Knoten schreiben (Eingabefeld). Die Fachlogik liegt in ``vcl/qt/rendering/diagramme/bedienung/diagramm_teile.py`` und
 ``core/objekte/smartart/``; hier steht nur die Bedienung im Editor. Zusammengesetzt wird in ``freie_bilder_bedienung.py`` (``FreieBilderMixin``).
 """
 from __future__ import annotations

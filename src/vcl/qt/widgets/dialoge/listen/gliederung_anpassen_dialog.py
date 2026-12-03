@@ -1,4 +1,4 @@
-"""Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst."""
+"""Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte

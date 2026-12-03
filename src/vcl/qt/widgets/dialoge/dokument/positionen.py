@@ -1,4 +1,4 @@
-"""Positionen: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst."""
+"""Positionen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Signal

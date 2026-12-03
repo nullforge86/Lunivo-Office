@@ -1,4 +1,4 @@
-"""Listen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst."""
+"""Listen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 import json

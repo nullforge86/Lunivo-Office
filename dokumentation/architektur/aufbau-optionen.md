@@ -1,6 +1,6 @@
 # Der Aufbau der Optionen
 
-Der Dialog steht in `src/vcl/qt/widgets/dialoge/optionen.py`, seine Seiten in `optionen_seiten/`. Warum er so aufgebaut ist, erklärt [konzept-optionen.md](../konzepte/konzept-optionen.md).
+Der Dialog steht in `src/vcl/qt/widgets/dialoge/optionen/optionen.py`, seine Seiten in `optionen_seiten/`. Warum er so aufgebaut ist, erklärt [konzept-optionen.md](../konzepte/konzept-optionen.md).
 
 Du öffnest die Optionen mit **F9** oder über *☰ Menü ▸ Optionen*. Links oben sitzt die **Suche** (Strg+F), darunter die Liste der **sechs Seiten**, rechts die gerade gewählte Seite. Jede Seite zeigt zuerst das, was man häufig braucht. Der Rest steckt unter *Weitere Einstellungen*, eingeklappt, aber mit Tab und Leertaste erreichbar. Jede Änderung gilt sofort.
 

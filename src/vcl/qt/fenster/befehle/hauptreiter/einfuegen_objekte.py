@@ -80,7 +80,7 @@ class EinfuegenObjektBefehle:
 
 
     def zeichenbereich(self, k=None):
-        """Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/qt/rendering/formen/formen.py``)."""
+        """Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/qt/rendering/formen/bedienung/formen.py``)."""
         if self.ed and not self.ed.nur_lesen():
             zeichenbereich_einfuegen(self.ed)
 

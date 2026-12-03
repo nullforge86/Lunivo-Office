@@ -72,7 +72,7 @@ eigene `setStyleSheet`, Farbtexte, feste Zahlen (außer 0, 1, -1; Halbieren erla
 7. **Kein `QComboBox(` außerhalb von `auswahlfeld.py`:** Dropdowns sind `Auswahlfeld`/`Schriftauswahl`.
 ## Wer den Baukasten benutzt
 
-- **Band** (`vcl/qt/widgets/menues/befehlsliste.py`): Schriftfarbe, Hervorheben, Seitenfarbe, Absatz- und Tabellenschattierung, Formfüllung,
+- **Band** (`vcl/qt/widgets/menues/befehle/befehlsliste.py`): Schriftfarbe, Hervorheben, Seitenfarbe, Absatz- und Tabellenschattierung, Formfüllung,
   Formkontur, alle über `_farbmenue()` bzw. `FarbPalette`. Die Live-Vorschau hängt an `ueberfahren`/`verlassen`.
 - **Dialoge:** Wasserzeichen und Seitenrahmen (`DialogRahmen`, `FarbFeld`, `LinienWahl`, mit Vorschau), Formen/WordArt
   (`FarbFeld`), Silben farbig, Seite einrichten und Absatz (`MassSpin`).
@@ -170,29 +170,29 @@ Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorsch
 | Baustein | Datei | Aufgabe |
 |---|---|---|
 | Suchmaschine | `core/suche/textsuche/suche.py` | `Suchauftrag` (Groß/klein, ganzes Wort, Platzhalter, Präfix, Suffix, Satz- und Leerzeichen übergehen, Zeichen- und Absatzformat), Sonderzeichen-Codes (`SPEZIAL`, `^p ^t ^l …`), `naechster`, `treffer`, `ersatz_text`, `alle_ersetzen` (ein Rückgängig-Schritt). Keine Oberfläche |
-| Gehe zu | `core/dokument/gehe_zu.py` | `ELEMENTE` (Seite, Abschnitt, Zeile, Textmarke, …), `positionen`, `ziel(ed, element, eingabe, richtung)` |
+| Gehe zu | `core/suche/gehe_zu/gehe_zu.py` | `ELEMENTE` (Seite, Abschnitt, Zeile, Textmarke, …), `positionen`, `ziel(ed, element, eingabe, richtung)` |
 | Suchen-Feld | `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen_feld.py` | `SuchenFeld`: Reiter Suchen/Ersetzen/Gehe zu, Erweitern/Reduzieren, Format ▾ (Schriftart, Absatz, Tabstopps, Formatvorlage, Hervorheben), Spezial ▾, Lesehervorhebung, Suchen in. Sitzt in der linken Seitenleiste (`navigation.py`), Unterfenster über `ausfuehren_im_stapel` |
-| Auswählen | `core/auswahl/text/auswahl.py`, `vcl/qt/widgets/bausteine/interaktion/felder/auswahl_bereich.py` | Tabelle ohne Rahmen, ähnliche Formatierung (hervorgehoben, da Qt nur eine Markierung kennt); `AuswahlBereich` listet alle Objekte |
+| Auswählen | `core/auswahl/text/auswahl.py`, `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/auswahl_bereich.py` | Tabelle ohne Rahmen, ähnliche Formatierung (hervorgehoben, da Qt nur eine Markierung kennt); `AuswahlBereich` listet alle Objekte |
 | Formatvorlagen und Formatierung | `vcl/qt/widgets/seitenleisten/vorlagen/formatvorlagen_bereich.py` | `FormatvorlagenBereich`, `vorlagen_namen`, `vorlagen_schrift` |
 | Text sortieren | `vcl/qt/widgets/dialoge/dokument/sortieren_dialog.py`, `vcl/qt/schrift/schreibweise.py` | `SortierenDialog` (drei Schlüssel, Überschriftenzeile) mit `SortierOptionenDialog` (Feldtrenner, Groß/klein, Sortiersprache); `reihenfolge` (QCollator), `absaetze`, `umstellen` (behält Formate) |
 | Wort-Extras | `core/text/wortextras.py` | `MENUE`: verschachtelte Liste (Text, Symbol, Funktion) für das Menü; jede Funktion ein Rückgängig-Schritt |
-| Unterstreichungen | `vcl/qt/widgets/bausteine/rahmen/linien.py`, `vcl/qt/rendering/wordart/textfx.py` | `LinienZeile(…, maler=)` / `linien_menue_zeile(…, maler=unter_zeichnen)`: Menüzeilen mit gezeichneter Unterstreichung |
+| Unterstreichungen | `vcl/qt/widgets/bausteine/rahmen/linien/linien.py`, `vcl/qt/rendering/wordart/textfx.py` | `LinienZeile(…, maler=)` / `linien_menue_zeile(…, maler=unter_zeichnen)`: Menüzeilen mit gezeichneter Unterstreichung |
 | Absatzwerte | `vcl/qt/widgets/dialoge/formatierung/absatz_dialog.py` | `aus_block(bf)`: die Werte des Absatz-Fensters aus einem `QTextBlockFormat` |
 
 ## Bausteine des Reiters Einfügen
 
 | Baustein | Datei | Aufgabe |
 |---|---|---|
-| Klappmenüs | `vcl/qt/fenster/befehle/hauptreiter/einfuegen.py` | `menue_…Klappe` für Leere Seite, Umbrüche, Tabelle (10 × 10, Text ↔ Tabelle), Bild, Textfeld, Schnellbausteine, Symbol (zuletzt verwendet + eigene Symbole), gebaut aus `MenueListe`, `ZellenRaster`, `RasterAuswahl` |
+| Klappmenüs | `vcl/qt/widgets/ribbon/einfuegen/aktionen/` | `menue_…Klappe` für Leere Seite, Umbrüche, Tabelle (10 × 10, Text ↔ Tabelle), Bild, Textfeld, Schnellbausteine, Symbol (zuletzt verwendet + eigene Symbole), gebaut aus `MenueListe`, `ZellenRaster`, `RasterAuswahl` |
 | Zahlschreibweisen | `core/text/zahlformat.py` | `TYPEN`, `zahl_text(n, typ)` (1,2,3 · A,B,C · I,II,III · ①②③ · Zahlwort), `zahlwort`. Keine Oberfläche |
 | Text ↔ Tabelle | `core/tabellen/modell/tabelle_text.py` | `markierte_absaetze`, `zellen`, `text_zu_tabelle`, `tabelle_zu_text` (je ein Rückgängig-Schritt), `TRENNER` |
 | Felder | `vcl/qt/rendering/textfelder/felder.py` | `FELDER` (Name → Beschreibung, Feldanweisung), `ergebnis`, `feld_einfuegen` (Text mit `P_FELD`, im DOCX ein echtes Feld) |
-| Deckblatt | `vcl/qt/rendering/textfelder/deckblatt.py` | 17 Gestaltungen (Artikel, Firma, Lebenslauf, Abschlussarbeit), hoch und quer; eigener erster Abschnitt, Grafik als ganzseitiges Abschnitts-Wasserzeichen hinter dem Text (`"ganzseitig"` in `core/layout/drucklayout/ausgabe/seite/wasserzeichen.py`), `einfuegen`, `entfernen` |
-| Galerien | `vcl/qt/fenster/befehle/hauptreiter/einfuegen.py` | `menue_…Klappe` für Deckblatt, Formen, Seitenzahl, Wasserzeichen (eigene + Voreinstellung), WordArt, Gleichung, alle aus `RasterAuswahl` |
+| Deckblatt | `vcl/qt/rendering/textfelder/deckblatt/deckblatt.py` | 17 Gestaltungen (Artikel, Firma, Lebenslauf, Abschlussarbeit), hoch und quer; eigener erster Abschnitt, Grafik als ganzseitiges Abschnitts-Wasserzeichen hinter dem Text (`"ganzseitig"` in `core/layout/drucklayout/ausgabe/seite/wasserzeichen.py`), `einfuegen`, `entfernen` |
+| Galerien | `vcl/qt/fenster/befehle/hauptreiter/einfuegen_objekte.py`, `vcl/qt/widgets/ribbon/einfuegen/aktionen/` | `menue_…Klappe` für Deckblatt, Formen, Seitenzahl, Wasserzeichen (eigene + Voreinstellung), WordArt, Gleichung, alle aus `RasterAuswahl` |
 | Seitenbildchen | `vcl/qt/widgets/bausteine/symbole/medien/seiten_bildchen.py` | `seitenzahl_zeichner`, `wasserzeichen_zeichner`, `deckblatt_zeichner`, `plus_zeichner`: Zeichner `f(QPainter, QRectF)` für Kacheln und Vorschauen |
 | Seitenzahlen | `core/dokument/kopf_fusszeilen/seitenzahl.py` | `VORGABEN`, `MUSTER`, `seitenzahl_setzen(page, ort, ausrichtung, muster)`, `seitenzahlen_entfernen` (arbeiten auf `PageSettings`) |
 | Formenkatalog | `vcl/qt/rendering/formen/formen_katalog.py` | `KATEGORIEN` (Linie … Legenden), `pfad(name, r)`, `ist_linie`, `namen`; `editor.dokument.einfuegen.form_bild` zeichnet damit |
-| Gleichungen, WordArt | `vcl/qt/rendering/formen/einfuegen.py` | `GLEICHUNGEN`, `formel_bild`, `WORDART_VORGABEN`, `DECKBLATT_VORLAGEN` |
+| Gleichungen, WordArt | `vcl/qt/rendering/formen/bedienung/einfuegen.py` | `GLEICHUNGEN`, `formel_bild`, `WORDART_VORGABEN`, `DECKBLATT_VORLAGEN` |
 | Diagramme | `vcl/qt/rendering/diagramme/diagramm.py`, `core/diagramme/typen/kreisdiagramm.py` | `TYPEN` (Säule, Linie ×6, Kreis ×5, Balken, Fläche ×3, X Y ×7 mit Blase, Kurs ×4 mit Volumen, Netz, Kombination; „Vorlagen“ ist im Fenster eine leere Seite, `VORLAGEN` nur für alte Dokumente), `bild(untertyp, titel, kategorien, reihen)` → `QImage` über QtCharts in einer eigenen `QGraphicsScene`; `beispiel(untertyp)` liefert die Beispieldaten des Fensters; `namen_angewendet` setzt die Namensquelle (`zeile1`/`spalte_a`/`keine`, Befehl `diagrammNamenQuelle`); 3D-Kreis, Kreis von Kreis und Balken von Kreis zeichnet `diagramm_kreis.py` mit QPainter; `ALT` für frühere Namen |
 | Diagramm formatieren | `vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_format_panel.py`, `vcl/qt/rendering/diagramme/diagramm_format.py` | Seitenleiste „Formatierung“ je Diagrammteil: baut auf `ObjektFormatPanel` (Füllung, Linie, Effekte; Erweiterungspunkte `_zusatz_radios`/`_zusatz_felder`) und `TexteffektPanel` (Textoptionen + Schrift + Textfeld) auf; Optionen von Legende, Achse (Skala), Reihe (Lückenbreite, Glättung, Pfeile); Größe/Drehung/Alternativtext beim Diagrammbereich. Gezeichnet mit `freie_bilder` (Pinsel, Stift), `bildeffekte`, `textfx`; Datenmodell `daten["teil_format"][teil]` siehe Kopf von `diagramm_format.py` |
 | Fenster | `vcl/qt/widgets/dialoge/einfuegen/einfuegen_fenster.py` | `ZahlDialog`, `FelderDialog`, `TrennerDialog` (Text in Tabelle / Tabelle in Text), `SeitenzahlDialog`, `HyperlinkDialog` (Datei/Webseite, Stelle im Dokument, E-Mail; `ergebnis()`), `ObjektDialog` (aus Datei, als Symbol; `art()`). Sie ändern das Dokument nicht selbst |
@@ -206,7 +206,7 @@ Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorsch
 | Designbildchen | `vcl/qt/widgets/bausteine/symbole/medien/design_bildchen.py` | `design_zeichner`, `farbreihe_zeichner`, `schriftpaar_zeichner`, `effekt_zeichner` für die Galerien |
 | Seitenbildchen | `vcl/qt/widgets/bausteine/symbole/medien/seiten_bildchen.py` | dazu `raender_zeichner`, `format_zeichner` (hoch/quer), `papier_zeichner`, `textrichtung_zeichner` |
 | Listenzeile | `vcl/qt/widgets/menues/dropdown/auswahl/raster_auswahl.py` | `zeilenkachel(bild, titel, angaben, spalten)`: Bildchen + fetter Titel + Angaben (Ränder, Größe, Orientierung, Textrichtung); `RasterAuswahl(hoehe_max=…)` rollt lange Galerien, `trenner()` im Fuß, `kachel(aktiv=False)` bleibt blass sichtbar |
-| Klappmenüs | `vcl/qt/fenster/befehle/hauptreiter/seite.py` | `menue_…Klappe` für Designs, Farben, Schriftarten, Effekte, Ränder, Orientierung, Größe, Spalten, Textrichtung, Zeilennummern, Seitenfarbe (mit Wasserzeichen), Ausrichten; Haken werden in `aboutToShow` aufgefrischt |
+| Klappmenüs | `vcl/qt/widgets/ribbon/seitenlayout/aktionen/klappen.py`, `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/klappen.py`, `vcl/qt/widgets/ribbon/design/aktionen/klappen.py` | `menue_…Klappe` für Designs, Farben, Schriftarten, Effekte, Ränder, Orientierung, Größe, Spalten, Textrichtung, Zeilennummern, Seitenfarbe (mit Wasserzeichen), Ausrichten; Haken werden in `aboutToShow` aufgefrischt |
 | Effekte für alle | `vcl/qt/rendering/formen/bildlayout.py` | `fx_alle(ed, fx)`: Effekt an alle freien Bilder und Formen (sonst nur an das markierte) |
 | Zeilennummern | `core/layout/drucklayout/ausgabe/seite/seitenrenderer.py` | Zeilennummern fortlaufend oder je Seite neu; Absätze mit `absatzopt` „ohne_zeilennr“ (DOCX `w:suppressLineNumbers`) zählen nicht. `PageSettings.zeilennummern_neu`, DOCX `w:lnNumType w:restart` |
 
@@ -251,7 +251,7 @@ Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorsch
 | Beschriftung | `beschriftung.py` | Beschriftungen mit Schrifteigenschaften oder Markdown (`Qt.MarkdownText`) |
 | Bild vergrößern | `bild_zoom.py` | Fenster „Vergrößern“ (Lupe in der Schnellleiste am Bild): Bild in seiner Auflösung, Zoom mit Regler und Mausrad |
 | Dateisymbole | `datei_symbole.py` | lokale Dateityp-Symbole aus der zentralen Symbolsammlung |
-| Diagramm-Popups | `diagramm_popups.py` | Popups der Schnellleiste am Diagramm und Klappen der Diagrammtools; Band und Schnellleiste zeigen dasselbe; Schnelllayout: 11 Kacheln in der Reihenfolge des Fotos (`SCHNELLLAYOUT_ANZEIGE` → Nummer in `SCHNELLLAYOUTS`, `vcl/qt/fenster/befehle/kontextreiter/diagrammtools.py`; Nummern bleiben stabil); Filter, Reiter „Name“: Radiogruppen für die Namensquelle |
+| Diagramm-Popups | `diagramm_popups.py` | Popups der Schnellleiste am Diagramm und Klappen der Diagrammtools; Band und Schnellleiste zeigen dasselbe; Schnelllayout: 11 Kacheln in der Reihenfolge des Fotos (`SCHNELLLAYOUT_ANZEIGE` → Nummer in `SCHNELLLAYOUTS`, `vcl/qt/widgets/menues/dropdown/objektmenues/schnelllayouts.py`; Nummern bleiben stabil); Filter, Reiter „Name“: Radiogruppen für die Namensquelle |
 | Druckfenster | `druck_dialog.py` | eine Spalte: oben die Reiter „Standard“, „Lunivo-Office“ und „Drucker“, darunter die Vorschau; öffnet in der Seitenleiste (`PanelFaehig`) |
 | Druckvorschau | `druckvorschau.py` | Druckvorschau als ganzes Fenster: Blattwechsel, Ansicht (eine, zwei, alle Seiten), Zoom, Einpassen |
 | Einklappgruppe | `einklappgruppe.py` | eingeklappte Gruppe („Weitere Einstellungen“): Knopf mit Pfeil, darunter der Inhalt auf Wunsch |
@@ -283,16 +283,16 @@ Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorsch
 | Eingeschlossene Zeichen | `umschlossen_dialog.py` | Fenster „Eingeschlossene Zeichen“: Vorlage, Text und Form (Kreis, Quadrat, Dreieck, Raute) |
 | Vorlagengalerie | `vorlagen_galerie.py` | Seite „Neu“: leeres Dokument starten oder Standard- und eigene Vorlagen durchsuchen |
 | Werkbank | `werkbank.py` | die Funktionen eines Reiters der Schreibhilfe als große Zeilen (Symbol, Name, Hinweis, Tastenkürzel, „an/aus“) |
-| Alternativtext des Bildes | `vcl/qt/widgets/bausteine/symbole/medien/alternativtext_abschnitt.py`, `vcl/qt/widgets/bausteine/symbole/medien/bild_alternativtext_panel.py` | `AlternativtextAbschnitt(mit_titel, mit_dekorativ)` mit „Als dekorativ markieren“ (sperrt die Felder); `BildAlternativtextPanel` in der Seitenleiste (`zeige_bildalternativtext`, Befehl `bildAltText`). Eigenschaft `P_DEKORATIV` (Bild im Text) bzw. `dekor` (freies Bild); DOCX `wp:docPr/a:extLst/adec:decorative`; Vorlesen: `framework/dokumentverwaltung/dokumentpflege/vorlesen.py::vorlesetext`; ODT: `loext:decorative="true"` an der Rahmenvorlage (wie LibreOffice, an echter Datei belegt); auch im Diagramm-Panel |
+| Alternativtext des Bildes | `vcl/qt/widgets/objektwerkzeuge/bild/alternativtext_abschnitt.py`, `vcl/qt/widgets/objektwerkzeuge/bild/bild_alternativtext_panel.py` | `AlternativtextAbschnitt(mit_titel, mit_dekorativ)` mit „Als dekorativ markieren“ (sperrt die Felder); `BildAlternativtextPanel` in der Seitenleiste (`zeige_bildalternativtext`, Befehl `bildAltText`). Eigenschaft `P_DEKORATIV` (Bild im Text) bzw. `dekor` (freies Bild); DOCX `wp:docPr/a:extLst/adec:decorative`; Vorlesen: `framework/dokumentverwaltung/dokumentpflege/vorlesen.py::vorlesetext`; ODT: `loext:decorative="true"` an der Rahmenvorlage (wie LibreOffice, an echter Datei belegt); auch im Diagramm-Panel |
 | Seitenplan | `core/layout/seitenumbruch/seitenplan.py` | `Seitenplan.aus_dokument`, `Bereich`, `Spalte`, `spalten`, `gleiche_geometrie`: Gliederung in Bereiche und Spaltenraster; das Raster rechnet nur `PageSettings.spaltenraster_px` (siehe `dokumentation/architektur/layout-schicht.md`) |
 | Geometrie ohne Qt | `core/geometrie/` (`Point`, `Size`, `Rect`, `Margins`), `vcl/qt/rendering/formen/geometrie.py` | Bildpunkte bei 96 dpi, unveränderlich; Umrechnung `rect_from_qt`/`rect_to_qt` usw. nur in `vcl/qt`. Code außerhalb der Oberfläche nimmt diese Klassen (siehe `dokumentation/architektur/qt-entkopplung.md`) |
-| Dokumentenmodell ohne Qt | `core/dokument/dokument.py` (`Dokument`), `core/bearbeitung/bearbeitungssitzung.py` | `Dokument` mit `Bearbeitungssitzung` ist das einzige Dokumentmodell; die Dateifilter in `filter/` lesen und schreiben es direkt. Die Oberfläche erreicht es nur über das `framework` (siehe `dokumentation/architektur/qt-entkopplung.md`) |
+| Dokumentenmodell ohne Qt | `core/dokument/dokument.py` (`Dokument`), `core/bearbeitung/sitzung/bearbeitungssitzung.py` | `Dokument` mit `Bearbeitungssitzung` ist das einzige Dokumentmodell; die Dateifilter in `filter/` lesen und schreiben es direkt. Die Oberfläche erreicht es nur über das `framework` (siehe `dokumentation/architektur/qt-entkopplung.md`) |
 | Bilddateien (Filter) | `vcl/qt/widgets/bausteine/symbole/medien/bildformate.py` | `BILD_FILTER`, `BILD_MUSTER`, `BILD_ENDUNGEN`: die eine Dateiliste aller Bild-Fenster (Einfügen, Bild ändern, Füllung, Wasserzeichen); der Chat hat seine eigene |
 | Bild-Originaldaten | `vcl/qt/rendering/formen/bilddaten.py` | `BildQuelle` (Bytes, Format, Ersatz-PNG), `format_erkennen`, `merken`/`quelle_zu` (Ablage nach Pixelschlüssel: jede Pixeländerung verwirft das Original), `fuer_schreiben` (Original oder PNG), `bild_aus_datei` (50-MB-Grenze, gzip mit Grenze). Leser legen ab (`bild_aus_daten`, `bild_lesen`), DOCX/ODT/RTF schreiben das Original. SVG bleibt Vektor: `bild_aus_svg` (Rasterfassung 1200 px als Anzeige/Ersatz-PNG), `zeichnen` (QSvgRenderer, auch auf dem PDF-Painter; gebraucht von `freie_bilder._flaeche_zeichnen`), `anzeigegroesse`, `svg_bereinigen` (entfernt Dateiverweise). EMF/WMF/EMZ/WMZ: `vcl/qt/rendering/formen/vektor_bilder.py` (`emf_zeichnen`/`wmf_zeichnen` malen auf einen Painter, also scharf in jeder Größe; `masse_px` Startgröße; defekte Befehle werden übersprungen, Rasterseite höchstens `MAX_SEITE_PX`); das Original geht nach DOCX (eigener Bildteil `metafileN`), ODT und RTF (`\emfblip`). DOCX: `a:blip` zeigt auf das PNG, `asvg:svgBlip` auf das SVG; ODT: zwei `draw:image` (SVG, dann PNG) |
 
 ## Befehle nach Aufgaben
 
-`vcl/qt/widgets/menues/befehlsliste.py` enthält nur noch die Grundfunktionen von `Befehle` (Aktion suchen, ausführen, Zustand). Die Bandbefehle der Oberfläche stehen in
+`vcl/qt/widgets/menues/befehle/befehlsliste.py` enthält nur noch die Grundfunktionen von `Befehle` (Aktion suchen, ausführen, Zustand). Die Bandbefehle der Oberfläche stehen in
 `vcl/qt/fenster/befehle/`, je Aufgabe ein Baustein: `hauptreiter/` (`text`, `text_zeichen`, `text_absatz`, `text_vorlagen`, `einfuegen`, `einfuegen_objekte`, `seite`, `pruefen`, `serien`, `datei`, `ki`) und `kontextreiter/` (`kontext`, `tabellen`, `tabellen_format`, `bildtools`, `formtools`, `texttools`, `zeichentools`, `smartarttools`, `diagrammtools`). Was sie am Dokument tun, führt das `framework` aus (`framework/befehle/` je Funktion: `ansicht`, `bearbeiten`, `datei`, `diagramm`, `felder`, `ki`, `kopffuss`, `korrektur`, `objekte`, `ueberpruefen`, `verweise`).
 Ein neuer Befehl kommt in den Baustein seiner Aufgabe; `Befehle` setzt sie zusammen. Kein Baustein importiert `befehlsliste.py`.
 
@@ -303,10 +303,10 @@ Die drei großen Klassen sind nach Aufgaben in Bausteine (Mixins) geteilt. Die H
 
 | Klasse | Hauptdatei | Bausteine |
 |---|---|---|
-| `Befehle` | `vcl/qt/widgets/menues/befehlsliste.py` (Grundfunktionen) | `vcl/qt/fenster/befehle/hauptreiter/*.py`, `kontextreiter/*.py` |
+| `Befehle` | `vcl/qt/widgets/menues/befehle/befehlsliste.py` (Grundfunktionen) | `vcl/qt/fenster/befehle/hauptreiter/*.py`, `kontextreiter/*.py` |
 | `MainWindow` | `vcl/qt/fenster/fenster/programmfenster.py` | `vcl/qt/fenster/fenster/` (`bearbeiten`, `oberflaeche`, `dokument_sync`, `fenster_verwaltung`), `vcl/qt/fenster/dateien/`, `vcl/qt/widgets/menues/backstage/backstage_steuerung.py` |
 | `KernEditor` | `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_editor.py` | `kern_befehle.py`, `kern_objekte.py`, Bedienung freier Bilder (`freie_bilder_*.py`) und Freiformen; Zeichenfläche `vcl/qt/widgets/dokumentansicht/ansicht/dokument_ansicht.py` + `eingabe.py` |
-| `OptionenAnsicht` | `vcl/qt/widgets/dialoge/optionen.py` | `vcl/qt/widgets/dialoge/optionen_seiten/`: `lesen`, `ansicht`, `datei`, `befehle`, `lunivo`, `name_ki` |
+| `OptionenAnsicht` | `vcl/qt/widgets/dialoge/optionen/optionen.py` | `vcl/qt/widgets/dialoge/optionen_seiten/`: `lesen`, `ansicht`, `datei`, `befehle`, `lunivo`, `name_ki` |
 
 Regel: Ein neuer Befehl, eine neue Editor-Funktion oder eine neue Optionen-Seite kommt in den Baustein ihrer Aufgabe, nicht in die Hauptdatei.
 Bausteine kennen die Hauptdatei nicht (kein Import zurück); Werte, die mehrere brauchen, stehen in `gemeinsam.py` des jeweiligen Ordners.
@@ -333,7 +333,7 @@ Vorlage: die Fotos in `~/Schreibtisch/Illustrationen/Diagram/`; Abgleich Foto f�
 | Textfeld | `textfeld_abschnitt.py` | Ausrichtung, Textrichtung, Textwinkel, Ränder in Inch (intern pt), „Text nicht drehen“ | `geaendert()` |
 
 | `vcl/qt/widgets/dialoge/einfuegen/smartart_dialog_foto.py` | `SmartArtDialogFoto(SmartArtDialog)`: SmartArt einfügen nach der Vorlage (Reiter „Alle“, Kacheln 126 x 76 px, Vorschau darunter mit Name und Beschreibung, blauer OK-Knopf); `SmartArtDialog` bleibt für das Bearbeiten |
-| `vcl/qt/widgets/objektwerkzeuge/diagramme/smartart_stil_kacheln.py` | `stil_bild_org(nr, groesse)`, `stile_galerie_org(b)`: Stilkacheln im Band „SmartArt-Design“ mit Organigramm-Motiv, Galerie `smartartStile` |
+| `vcl/qt/widgets/menues/dropdown/objektmenues/smartart_stil_kacheln.py` | `stil_bild_org(nr, groesse)`, `stile_galerie_org(b)`: Stilkacheln im Band „SmartArt-Design“ mit Organigramm-Motiv, Galerie `smartartStile` |
 | `vcl/qt/widgets/dialoge/dokument/layout_dialog_objekt.py` | `LayoutDialogObjekt(LayoutDialog)`, Fabrik `layout_dialog_fuer(art)`: Fenster „Layout“ nach der Vorlage: Position bei „Im Textfluss“ grau, „Relativ“ immer grau, Abstand Oben/Unten/Links/Rechts, bei SmartArt Drehung, Original-Skalierung und Zurücksetzen gesperrt, Originalgröße leer; `LayoutDialog` bleibt für Absatz/Tabelle |
 | `vcl/qt/widgets/menues/dropdown/objektmenues/layout_optionen_objekt.py` | `LayoutOptionenObjekt(LayoutOptionen)`: Popup „Layoutoptionen“ mit ✕ im Kopf, Kacheln 50 px, Eigenschaft `verschieben_wahl` (`"mit_text"`, `"fest"`, None = beide Radios leer) |
 
@@ -345,7 +345,7 @@ Vorlage: die Fotos in `~/Schreibtisch/Illustrationen/Diagram/`; Abgleich Foto f�
 | Baustein | Datei | Aufgabe |
 |---|---|---|
 | Zeichnen | `core/layout/drucklayout/ausgabe/backend.py`, `ausgabe/objekte/objekte.py`, `rasterziel.py`, `pdfziel.py` | `RenderBackend` (Linie, Rechteck, Ellipse, Pfad, Text, Bild, Verlauf, Ausschnitt, Deckkraft, Drehung); `zeichne_bild`/`zeichne_form`; Ziele `RasterZiel` (Bildschirm) und `PdfZiel` (PDF, Druck) |
-| Textsatz | `core/formatierung/schrift/engine.py` (`HarfBuzzEngine`), `datenbank.py`, `core/textsatz/paragraph.py`; `framework/dokumentverwaltung/ausgabe/textsatz.py` (`standard_engine`) | HarfBuzz/FreeType: Maße, Formen, Umbruch, Absatzsatz, Cursor, Treffertest |
+| Textsatz | `core/formatierung/schrift/engine.py` (`HarfBuzzEngine`), `datenbank.py`, `core/textsatz/paragraph.py`; `framework/zeichnen/textsatz.py` (`standard_engine`) | HarfBuzz/FreeType: Maße, Formen, Umbruch, Absatzsatz, Cursor, Treffertest |
 | Seitenlayout | `core/layout/drucklayout/engine.py` (`LayoutEngine`), `seitenlayout.py`, `objektlayout.py` | Dokumentenmodell → Seiten; Lage von Bildern und Formen |
 | Objekte | `core/objekte/anordnung/` (`image_object.py`, `shape_object.py`, `objekte_hilfen.py`), `vcl/qt/rendering/formen/pfad.py` | `ImageObject`, `ShapeObject`, `VectorPath`, Bildformate erkennen und messen; Qt-Pfad ↔ Vektorpfad |
 | Platz im Seitenfluss | `core/layout/seitenumbruch/seitenplatz.py` | Blatt, Stand, Platzvergabe (Qt-frei, vom Seitenlayout genutzt) |

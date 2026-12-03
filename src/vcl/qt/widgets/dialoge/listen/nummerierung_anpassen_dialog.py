@@ -1,4 +1,4 @@
-"""Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst."""
+"""Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte

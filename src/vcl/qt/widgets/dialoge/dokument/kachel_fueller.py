@@ -1,4 +1,4 @@
-"""Kachel fueller: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst."""
+"""Kachel fueller: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QEvent, QObject, QSize, Qt
 from PySide6.QtWidgets import QListWidget

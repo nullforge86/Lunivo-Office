@@ -76,7 +76,7 @@ Heute (siehe Bildschirmfoto): „Thema der Benutzeroberfläche“ als Klappliste
 
 ## Umsetzung (modular, bestehende Bausteine)
 
-- Rahmen und Seiten bleiben in `vcl/qt/widgets/dialoge/optionen.py` und `vcl/qt/widgets/dialoge/optionen_seiten/`; die Seiten werden zusammengelegt, Schalter behalten ihre Schlüssel im Speicher (Einstellungsdatei bleibt kompatibel, nichts geht verloren, auch Gestrichenes behält seinen Standardwert).
+- Rahmen und Seiten bleiben in `vcl/qt/widgets/dialoge/optionen/optionen.py` und `vcl/qt/widgets/dialoge/optionen_seiten/`; die Seiten werden zusammengelegt, Schalter behalten ihre Schlüssel im Speicher (Einstellungsdatei bleibt kompatibel, nichts geht verloren, auch Gestrichenes behält seinen Standardwert).
 - Eingeklappte Gruppe, Erklärzeile und Suchfeld als neue Bausteine im Baukasten (`vcl/qt/widgets/bausteine/`), damit auch andere Dialoge sie nutzen.
 - Reihenfolge: (1) Schalter-Inventur mit Entscheidung behalten/streichen/verschieben, (2) Rahmen mit 6 Seiten und Suche, (3) Seiten nacheinander umziehen, (4) Barrierefreiheits-Prüfung per Tastatur und mit großer Schrift, (5) `dokumentation/architektur/aufbau-optionen.md` und `dokumentation/benutzerhandbuch/einstellungen.md` nachziehen.
 - Tests nur gezielt: Optionen-Dialog, Suche, Speicher-Schlüssel unverändert; Volltest erst am Schluss wegen der Änderung an einer zentralen Oberfläche.

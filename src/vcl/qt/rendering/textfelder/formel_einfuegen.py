@@ -1,4 +1,4 @@
-"""Formel einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst."""
+"""Formel einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst."""
 from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtGui import QImage

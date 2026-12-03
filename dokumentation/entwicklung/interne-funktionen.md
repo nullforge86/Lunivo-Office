@@ -2,45 +2,54 @@
 
 Vollständiges Inventar der Module, Klassen, Funktionen und Methoden unter `src/` (Schichten `core`, `framework`, `filter`, `system`, `vcl`, `writer`, `pdf`, `praesentation`). Erzeugt mit `werkzeuge/erstellung/inventar_bauen.py` aus dem Quelltext (`ast`, ohne Import); nicht von Hand ändern, sondern neu erzeugen. Die Beschreibung stammt aus der ersten Docstring-Zeile.
 
-Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
+Stand: 1550 Module, 875 Klassen, 8938 Funktionen und Methoden.
 
 ## Inhalt
 
 - `core` — 1 Module
 - `core/aenderungsverfolgung/vergleich` — 5 Module
 - `core/auswahl/text` — 3 Module
-- `core/bearbeitung` — 9 Module
+- `core/bearbeitung` — 7 Module
+- `core/bearbeitung/sitzung` — 3 Module
 - `core/diagramme` — 1 Module
 - `core/diagramme/achsen` — 2 Module
 - `core/diagramme/daten` — 3 Module
 - `core/diagramme/formatierung` — 3 Module
 - `core/diagramme/legenden` — 2 Module
 - `core/diagramme/typen` — 7 Module
-- `core/dokument` — 17 Module
-- `core/dokument/abschnitte` — 4 Module
+- `core/dokument` — 15 Module
+- `core/dokument/abschnitte` — 2 Module
+- `core/dokument/abschnitte/bearbeitung` — 2 Module
+- `core/dokument/abschnitte/deckblatt` — 2 Module
 - `core/dokument/kopf_fusszeilen` — 3 Module
-- `core/formatierung` — 2 Module
+- `core/dokument/serienbrief` — 6 Module
 - `core/formatierung/absatz` — 5 Module
+- `core/formatierung/bearbeitung` — 2 Module
 - `core/formatierung/farben` — 2 Module
-- `core/formatierung/schrift` — 10 Module
-- `core/formatvorlagen` — 3 Module
+- `core/formatierung/schrift` — 11 Module
+- `core/formatvorlagen` — 2 Module
+- `core/formatvorlagen/katalog` — 2 Module
 - `core/formatvorlagen/zeichen` — 3 Module
 - `core/geometrie` — 7 Module
 - `core/korrektur` — 4 Module
 - `core/korrektur/grammatik` — 3 Module
-- `core/korrektur/rechtschreibung` — 4 Module
+- `core/korrektur/rechtschreibung` — 3 Module
 - `core/korrektur/silbentrennung` — 3 Module
-- `core/korrektur/sprache` — 4 Module
-- `core/korrektur/woerterbuecher` — 3 Module
+- `core/korrektur/sprache` — 5 Module
+- `core/korrektur/woerterbuecher` — 4 Module
 - `core/layout` — 1 Module
 - `core/layout/drucklayout` — 16 Module
-- `core/layout/drucklayout/ausgabe` — 5 Module
+- `core/layout/drucklayout/ausgabe` — 2 Module
 - `core/layout/drucklayout/ausgabe/bild` — 7 Module
-- `core/layout/drucklayout/ausgabe/diagramm` — 5 Module
-- `core/layout/drucklayout/ausgabe/objekte` — 6 Module
-- `core/layout/drucklayout/ausgabe/seite` — 7 Module
+- `core/layout/drucklayout/ausgabe/diagramm` — 4 Module
+- `core/layout/drucklayout/ausgabe/diagramm/zeichner` — 2 Module
+- `core/layout/drucklayout/ausgabe/objekte` — 5 Module
+- `core/layout/drucklayout/ausgabe/objekte/renderer` — 2 Module
+- `core/layout/drucklayout/ausgabe/schrift` — 2 Module
+- `core/layout/drucklayout/ausgabe/seite` — 8 Module
 - `core/layout/drucklayout/ausgabe/tabelle` — 3 Module
-- `core/layout/drucklayout/ausgabe/text` — 7 Module
+- `core/layout/drucklayout/ausgabe/text` — 6 Module
+- `core/layout/drucklayout/ausgabe/ziele` — 3 Module
 - `core/layout/seitenumbruch` — 3 Module
 - `core/listen` — 2 Module
 - `core/listen/aufzaehlungen` — 2 Module
@@ -50,11 +59,12 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `core/objekte/bilder/modell` — 2 Module
 - `core/objekte/formen` — 9 Module
 - `core/objekte/smartart` — 3 Module
-- `core/objekte/textfelder/modell` — 4 Module
+- `core/objekte/textfelder/modell` — 5 Module
 - `core/objekte/wordart` — 4 Module
 - `core/referenzen/literaturverzeichnis` — 4 Module
 - `core/referenzen/querverweise` — 6 Module
 - `core/suche/ersetzen` — 2 Module
+- `core/suche/gehe_zu` — 2 Module
 - `core/suche/textsuche` — 2 Module
 - `core/tabellen/formatierung` — 2 Module
 - `core/tabellen/modell` — 6 Module
@@ -64,10 +74,12 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `core/textsatz` — 9 Module
 - `core/verzeichnisse/abbildungsverzeichnis` — 2 Module
 - `core/verzeichnisse/inhaltsverzeichnis` — 3 Module
-- `filter/docx` — 9 Module
-- `filter/odt` — 9 Module
+- `filter/docx` — 26 Module
+- `filter/grenzen` — 2 Module
+- `filter/odt` — 10 Module
 - `filter/pdf` — 4 Module
 - `filter/rtf` — 11 Module
+- `filter/speichern` — 2 Module
 - `filter/txt` — 2 Module
 - `filter/xlsx` — 2 Module
 - `framework` — 1 Module
@@ -131,25 +143,28 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `framework/befehle/objekte` — 12 Module
 - `framework/befehle/ueberpruefen` — 9 Module
 - `framework/befehle/verweise` — 5 Module
-- `framework/dokumentverwaltung/ausgabe` — 3 Module
-- `framework/dokumentverwaltung/dateizugriff` — 7 Module
+- `framework/dokumentverwaltung` — 2 Module
+- `framework/dokumentverwaltung/ausgabe` — 2 Module
+- `framework/dokumentverwaltung/dateizugriff` — 5 Module
+- `framework/dokumentverwaltung/dokumente` — 2 Module
 - `framework/dokumentverwaltung/dokumentpflege` — 5 Module
 - `framework/dokumentverwaltung/integrationen` — 3 Module
-- `framework/dokumentverwaltung` — 1 Module
 - `framework/ereignisse` — 2 Module
 - `framework/ki` — 1 Module
-- `framework/ki/anbieter` — 9 Module
+- `framework/ki/aenderungen` — 2 Module
+- `framework/ki/anbieter` — 7 Module
+- `framework/ki/assistent` — 2 Module
 - `framework/ki/chat` — 6 Module
-- `framework/ki/dienst` — 8 Module
-- `framework/ki/suche` — 5 Module
+- `framework/ki/dienst` — 4 Module
+- `framework/ki/konfiguration` — 3 Module
+- `framework/ki/suche` — 6 Module
+- `framework/ki/transport` — 3 Module
 - `framework/pruefung` — 5 Module
 - `framework/schnittstellen` — 12 Module
-- `framework/schnittstellen/datentypen` — 15 Module
+- `framework/schnittstellen/datentypen` — 23 Module
 - `framework/serienbriefe` — 3 Module
 - `framework/serienbriefe/datenquellen` — 2 Module
-- `framework/serienbriefe/erstellung` — 4 Module
-- `framework/serienbriefe/platzhalter` — 3 Module
-- `framework/sitzungen` — 3 Module
+- `framework/sitzungen` — 2 Module
 - `framework/zeichnen` — 6 Module
 - `pdf/anbindung` — 1 Module
 - `pdf/funktionen` — 1 Module
@@ -173,79 +188,113 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `vcl/qt/eingabe` — 4 Module
 - `vcl/qt/eingabe/ki` — 6 Module
 - `vcl/qt/fenster` — 2 Module
-- `vcl/qt/fenster/befehle` — 3 Module
-- `vcl/qt/fenster/befehle/hauptreiter` — 12 Module
-- `vcl/qt/fenster/befehle/kontextreiter` — 11 Module
+- `vcl/qt/fenster/befehle` — 2 Module
+- `vcl/qt/fenster/befehle/hauptreiter` — 10 Module
+- `vcl/qt/fenster/befehle/kontextreiter` — 10 Module
 - `vcl/qt/fenster/dateien` — 8 Module
 - `vcl/qt/fenster/fenster` — 10 Module
-- `vcl/qt/rendering/diagramme` — 5 Module
+- `vcl/qt/rendering/diagramme` — 4 Module
+- `vcl/qt/rendering/diagramme/bedienung` — 2 Module
 - `vcl/qt/rendering/formen` — 25 Module
+- `vcl/qt/rendering/formen/bedienung` — 4 Module
+- `vcl/qt/rendering/formen/freiobjekt` — 2 Module
 - `vcl/qt/rendering/smartart` — 3 Module
-- `vcl/qt/rendering/textfelder` — 7 Module
-- `vcl/qt/rendering/wordart` — 7 Module
+- `vcl/qt/rendering/smartart/bedienung` — 2 Module
+- `vcl/qt/rendering/textfelder` — 6 Module
+- `vcl/qt/rendering/textfelder/deckblatt` — 2 Module
+- `vcl/qt/rendering/wordart` — 8 Module
 - `vcl/qt/schrift` — 2 Module
-- `vcl/qt/widgets/bausteine` — 1 Module
 - `vcl/qt/widgets/bausteine/abstaende` — 6 Module
 - `vcl/qt/widgets/bausteine/drag_drop` — 2 Module
-- `vcl/qt/widgets/bausteine/farben` — 7 Module
+- `vcl/qt/widgets/bausteine/farben` — 8 Module
 - `vcl/qt/widgets/bausteine/farben/thema` — 2 Module
 - `vcl/qt/widgets/bausteine/interaktion/feld` — 5 Module
-- `vcl/qt/widgets/bausteine/interaktion/felder` — 25 Module
+- `vcl/qt/widgets/bausteine/interaktion/felder` — 16 Module
+- `vcl/qt/widgets/bausteine/interaktion/felder/dialoge` — 3 Module
+- `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder` — 8 Module
 - `vcl/qt/widgets/bausteine/interaktion/haken` — 5 Module
 - `vcl/qt/widgets/bausteine/interaktion/knopf` — 5 Module
 - `vcl/qt/widgets/bausteine/interaktion/option` — 5 Module
-- `vcl/qt/widgets/bausteine/rahmen` — 4 Module
+- `vcl/qt/widgets/bausteine/rahmen` — 2 Module
+- `vcl/qt/widgets/bausteine/rahmen/dialog` — 2 Module
+- `vcl/qt/widgets/bausteine/rahmen/linien` — 2 Module
 - `vcl/qt/widgets/bausteine/rahmen/rahmen` — 5 Module
 - `vcl/qt/widgets/bausteine/schrift` — 4 Module
 - `vcl/qt/widgets/bausteine/skalierung` — 2 Module
-- `vcl/qt/widgets/bausteine/symbole/bauteile` — 9 Module
-- `vcl/qt/widgets/bausteine/symbole/medien` — 11 Module
+- `vcl/qt/widgets/bausteine/symbole/bauteile` — 6 Module
+- `vcl/qt/widgets/bausteine/symbole/bauteile/leisten` — 2 Module
+- `vcl/qt/widgets/bausteine/symbole/medien` — 7 Module
 - `vcl/qt/widgets/bausteine/symbole/piktogramme` — 2 Module
 - `vcl/qt/widgets/bausteine/tastaturnavigation` — 2 Module
-- `vcl/qt/widgets/bausteine/zustaende/geruest` — 14 Module
+- `vcl/qt/widgets/bausteine/zustaende/geruest` — 6 Module
+- `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau` — 9 Module
 - `vcl/qt/widgets/bausteine/zustaende/pruefung` — 2 Module
-- `vcl/qt/widgets/dialoge` — 11 Module
-- `vcl/qt/widgets/dialoge/dokument` — 22 Module
+- `vcl/qt/widgets/dialoge/bild` — 4 Module
+- `vcl/qt/widgets/dialoge/dokument` — 15 Module
+- `vcl/qt/widgets/dialoge/dokument/aenderungen` — 2 Module
+- `vcl/qt/widgets/dialoge/dokument/erstellen` — 2 Module
 - `vcl/qt/widgets/dialoge/einfuegen` — 26 Module
-- `vcl/qt/widgets/dialoge/formatierung` — 26 Module
-- `vcl/qt/widgets/dialoge/ki` — 14 Module
+- `vcl/qt/widgets/dialoge/formatierung` — 25 Module
+- `vcl/qt/widgets/dialoge/formatvorlagen` — 2 Module
+- `vcl/qt/widgets/dialoge/ki` — 15 Module
 - `vcl/qt/widgets/dialoge/kopffuss` — 2 Module
 - `vcl/qt/widgets/dialoge/lesen_hilfe` — 5 Module
+- `vcl/qt/widgets/dialoge/listen` — 6 Module
+- `vcl/qt/widgets/dialoge/optionen` — 3 Module
+- `vcl/qt/widgets/dialoge/optionen_hilfen` — 2 Module
 - `vcl/qt/widgets/dialoge/optionen_seiten` — 8 Module
+- `vcl/qt/widgets/dialoge/seite` — 3 Module
 - `vcl/qt/widgets/dialoge/sendungen` — 9 Module
+- `vcl/qt/widgets/dialoge/tabellen` — 3 Module
 - `vcl/qt/widgets/dialoge/ueberpruefen` — 3 Module
 - `vcl/qt/widgets/dialoge/verweise` — 10 Module
 - `vcl/qt/widgets/dokumentansicht/ansicht` — 13 Module
-- `vcl/qt/widgets/dokumentansicht/bearbeitung` — 10 Module
+- `vcl/qt/widgets/dokumentansicht/bearbeitung` — 27 Module
 - `vcl/qt/widgets/dokumentansicht/dokumentfenster` — 7 Module
 - `vcl/qt/widgets/dokumentansicht/kopffuss` — 17 Module
-- `vcl/qt/widgets/menues` — 2 Module
 - `vcl/qt/widgets/menues/backstage` — 8 Module
-- `vcl/qt/widgets/menues/dropdown` — 17 Module
-- `vcl/qt/widgets/menues/dropdown/auswahl` — 11 Module
-- `vcl/qt/widgets/menues/dropdown/objektmenues` — 11 Module
-- `vcl/qt/widgets/objektwerkzeuge/diagramme` — 7 Module
+- `vcl/qt/widgets/menues/befehle` — 2 Module
+- `vcl/qt/widgets/menues/dropdown` — 15 Module
+- `vcl/qt/widgets/menues/dropdown/auswahl` — 5 Module
+- `vcl/qt/widgets/menues/dropdown/auswahl/farben` — 6 Module
+- `vcl/qt/widgets/menues/dropdown/auswahl/rahmen` — 2 Module
+- `vcl/qt/widgets/menues/dropdown/objektmenues` — 16 Module
+- `vcl/qt/widgets/menues/kontext` — 3 Module
+- `vcl/qt/widgets/menues/tabellen` — 2 Module
+- `vcl/qt/widgets/objektwerkzeuge/bild` — 5 Module
+- `vcl/qt/widgets/objektwerkzeuge/diagramme` — 6 Module
 - `vcl/qt/widgets/ribbon` — 14 Module
+- `vcl/qt/widgets/ribbon/abschnitte/aktionen` — 2 Module
+- `vcl/qt/widgets/ribbon/abschnitte/band` — 2 Module
 - `vcl/qt/widgets/ribbon/ansicht/aktionen` — 4 Module
 - `vcl/qt/widgets/ribbon/ansicht/band` — 2 Module
 - `vcl/qt/widgets/ribbon/bearbeiten/aktionen` — 4 Module
 - `vcl/qt/widgets/ribbon/bearbeiten/band` — 2 Module
+- `vcl/qt/widgets/ribbon/design/aktionen` — 3 Module
+- `vcl/qt/widgets/ribbon/design/band` — 2 Module
 - `vcl/qt/widgets/ribbon/diagramm` — 1 Module
 - `vcl/qt/widgets/ribbon/diagramm/aktionen` — 6 Module
 - `vcl/qt/widgets/ribbon/diagramm/band` — 2 Module
+- `vcl/qt/widgets/ribbon/einfuegen/aktionen` — 11 Module
+- `vcl/qt/widgets/ribbon/einfuegen/band` — 2 Module
 - `vcl/qt/widgets/ribbon/kopffuss/aktionen` — 3 Module
 - `vcl/qt/widgets/ribbon/kopffuss/band` — 2 Module
 - `vcl/qt/widgets/ribbon/kopffuss/felder` — 3 Module
+- `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen` — 3 Module
+- `vcl/qt/widgets/ribbon/seitenhintergrund/band` — 2 Module
+- `vcl/qt/widgets/ribbon/seitenlayout/aktionen` — 3 Module
+- `vcl/qt/widgets/ribbon/seitenlayout/band` — 2 Module
+- `vcl/qt/widgets/ribbon/texttools/aktionen` — 8 Module
+- `vcl/qt/widgets/ribbon/texttools/band` — 2 Module
 - `vcl/qt/widgets/ribbon/ueberpruefen/aktionen` — 5 Module
 - `vcl/qt/widgets/ribbon/ueberpruefen/band` — 4 Module
 - `vcl/qt/widgets/ribbon/ueberpruefen/felder` — 2 Module
 - `vcl/qt/widgets/ribbon/verweise/aktionen` — 3 Module
 - `vcl/qt/widgets/ribbon/verweise/band` — 2 Module
-- `vcl/qt/widgets/seitenleisten` — 5 Module
-- `vcl/qt/widgets/seitenleisten/chat` — 6 Module
+- `vcl/qt/widgets/seitenleisten/chat` — 5 Module
+- `vcl/qt/widgets/seitenleisten/panel` — 5 Module
 - `vcl/qt/widgets/seitenleisten/vorlagen` — 4 Module
 - `vcl/qt/widgets/statusleiste` — 4 Module
-- `vcl/rendering/seitenlayout` — 2 Module
 - `writer/anbindung` — 1 Module
 - `writer/anbindung/absatzoptionen` — 2 Module
 - `writer/anbindung/ansicht_einstellungen` — 2 Module
@@ -318,7 +367,7 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `writer/funktionen/bearbeiten` — 14 Module
 - `writer/funktionen/ki` — 4 Module
 - `writer/funktionen/kopffuss` — 5 Module
-- `writer/funktionen/korrektur` — 1 Module
+- `writer/funktionen/korrektur` — 2 Module
 - `writer/funktionen/objekte` — 14 Module
 - `writer/hauptfenster` — 3 Module
 - `writer/kontextmenues` — 4 Module
@@ -334,7 +383,6 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `writer/ueberpruefung/korrektur/band` — 2 Module
 - `writer/ueberpruefung/korrektur/einstellungen` — 2 Module
 - `writer/vorlagenkatalog` — 2 Module
-- `writer/werkzeugleisten` — 2 Module
 - `writer/werkzeugleisten/ansicht` — 1 Module
 - `writer/werkzeugleisten/ansicht/aktionen` — 6 Module
 - `writer/werkzeugleisten/ansicht/band` — 3 Module
@@ -344,18 +392,24 @@ Stand: 1406 Module, 773 Klassen, 9362 Funktionen und Methoden.
 - `writer/werkzeugleisten/diagramm` — 1 Module
 - `writer/werkzeugleisten/diagramm/aktionen` — 2 Module
 - `writer/werkzeugleisten/diagramm/band` — 3 Module
+- `writer/werkzeugleisten/einfuegen/aktionen` — 2 Module
 - `writer/werkzeugleisten/gruppen` — 2 Module
 - `writer/werkzeugleisten/kopffuss` — 1 Module
 - `writer/werkzeugleisten/kopffuss/aktionen` — 3 Module
 - `writer/werkzeugleisten/kopffuss/band` — 3 Module
+- `writer/werkzeugleisten/register` — 2 Module
 - `writer/werkzeugleisten/reiter` — 9 Module
+- `writer/werkzeugleisten/reiterplan` — 2 Module
+- `writer/werkzeugleisten/seitenhintergrund/aktionen` — 3 Module
+- `writer/werkzeugleisten/seitenlayout/aktionen` — 3 Module
+- `writer/werkzeugleisten/texttools/aktionen` — 3 Module
 - `writer/werte` — 7 Module
 
 ## `core`
 
 ### `core/__init__.py`
 
-Qt-unabhängiger Kern von Lunivo: Geometrie, später Dokumentenmodell, Textlayout, Layout und Rendering.
+Qt-unabhängiger Kern von Lunivo: Dokumentmodell, Bearbeitung, Geometrie, Textsatz, Seitenlayout und Ausgabe.
 
 
 ## `core/aenderungsverfolgung/vergleich`
@@ -364,8 +418,6 @@ Qt-unabhängiger Kern von Lunivo: Geometrie, später Dokumentenmodell, Textlayou
 
 Tür des Pakets ``core.aenderungsverfolgung.vergleich``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/aenderungsverfolgung/vergleich/fassungen.py`
 
@@ -404,7 +456,7 @@ Dokumente vergleichen und zusammenführen — das Ergebnis sind verfolgte Änder
 
 ### `core/auswahl/text/__init__.py`
 
-Paket.
+Tür des Pakets ``core.auswahl.text``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/auswahl/text/auswahl.py`
@@ -435,7 +487,6 @@ Gemeinsame Positionsangaben innerhalb eines Dokuments.
 
 Bearbeiten des Dokumentmodells ohne Qt.
 
-- `__getattr__(name)`
 
 ### `core/bearbeitung/anmeldung.py`
 
@@ -444,49 +495,10 @@ Ereignis-Anmeldung im Kern: Der Kern meldet Ereignisse an Empfänger, die nur da
 - `anmelden(empfaenger)`
 - `melden(art, daten)`
 
-### `core/bearbeitung/bearbeitungssitzung.py`
-
-Die zentrale Bearbeitungssitzung — der eine Weg, auf dem ein ``Dokument`` fachlich geändert wird. Ohne Qt.
-
-- **class `Bearbeitungssitzung`**(TextTeil, SuchTeil, ZwischenablageTeil, FormatTeil, TabellenTeil, ObjektTeil, AbschnittTeil, ZusatzTeil, ErsatzTeil, AuswahlTeil, Verlauf)
-  - `__init__(dokument)`
-  - `pruefe()` — Prüft den Aufbau des Dokuments; gibt die gefundenen Fehler als Texte zurück (leer = in Ordnung).
-  - `dokument_ersetzen(neu)` — Setzt den ganzen Inhalt des Dokuments (Abschnitte, Vorlagen, Listen, Zusatzdaten …) auf den von ``neu`` — etwa nach dem
-
 ### `core/bearbeitung/einfuegen_hilfen.py`
 
-Einfuegen hilfen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Einfuegen hilfen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
-
-### `core/bearbeitung/kontext.py`
-
-Kontext einer Kern-Funktion: was sie über das Dokument an der Schreibmarke braucht – berechnet aus der Bearbeitungssitzung, ohne Oberfläche.
-
-- **class `Kontext`**
-  - `__init__(sitzung, layout_optionen)`
-  - `aendern(arbeit)` — Führt ``arbeit(sitzung)`` aus; ``False``, wenn der Kern die Änderung ablehnt.
-  - `auswaehlen(von, bis)`
-  - `springe(bereiche, delta)` — Wählt den nächsten (``delta`` 1) oder vorigen (-1) Bereich hinter bzw. vor der Schreibmarke (mit Umlauf); ``None``, wenn es keinen gibt.
-  - `position()` — Stelle der Schreibmarke (Kopf der Auswahl).
-  - `auswahl_stellen()`
-  - `layout()` — Das Layout des Dokuments (einmal je Kontext berechnet).
-  - `aktuelle_seite()` — Seite der Schreibmarke (ab 1).
-  - `seiten_von(stellen)` — Die Seitenzahlen der Stellen (``"?"``, wenn eine Stelle nirgends steht) – aus dem Druck-Layout.
-  - `absatzformat()` — Das wirksame Absatzformat des Absatzes an der Schreibmarke.
-  - `auswahl_text()`
-  - `quellen()`
-  - `zitierweise()`
-  - `noten()`
-  - `kommentare()`
-  - `_format_bei(pos)`
-  - `kommentar_bereiche()` — [{"von", "bis", "wert"}] der kommentierten Bereiche (``wert``: Kommentar-Id).
-  - `kommentar_am_zeiger()` — Id des Kommentars, in dem die Schreibmarke steht (sonst ``None``).
-  - `aenderungen()` — Die nachverfolgten Änderungen: [{"von", "bis", "wert" ("ins"/"del"), "autor", "datum"}] in Dokumentreihenfolge.
-  - `aenderung_am_zeiger()` — Die Änderung, in der die Schreibmarke steht oder die die Auswahl berührt (sonst ``None``).
-  - `bereich(von, bis)` — Die ``Auswahl`` zwischen zwei Stellen des Rohtextes.
-  - `noten_stellen()`
-  - `seite()` — Die Seiteneinrichtung des Abschnitts an der Schreibmarke.
-  - `tabelle_an_marke()` — Die Tabelle, in der die Schreibmarke steht (sonst ``None``).
 
 ### `core/bearbeitung/texteingabe.py`
 
@@ -611,6 +623,52 @@ Ausschnitte der Sitzung: Bereiche als Blockliste kopieren und einfügen (Zwische
   - `ausschnitt_einfuegen(bloecke, pos)` — Fügt eine Blockliste (aus ``ausschnitt`` oder selbst gebaut) ein. Ein einzelner Absatz fließt in den Text; bei mehreren
   - `_neue_ids(bloecke)`
 
+## `core/bearbeitung/sitzung`
+
+### `core/bearbeitung/sitzung/__init__.py`
+
+Tür des Pakets ``core.bearbeitung.sitzung``: die Bearbeitungssitzung, die alle Bearbeitungen des Kerns zusammenführt, und der Kontext an der Schreibmarke. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/bearbeitung/sitzung/bearbeitungssitzung.py`
+
+Die zentrale Bearbeitungssitzung — der eine Weg, auf dem ein ``Dokument`` fachlich geändert wird. Ohne Qt.
+
+- **class `Bearbeitungssitzung`**(TextTeil, SuchTeil, ZwischenablageTeil, FormatTeil, TabellenTeil, ObjektTeil, AbschnittTeil, ZusatzTeil, ErsatzTeil, AuswahlTeil, Verlauf)
+  - `__init__(dokument)`
+  - `pruefe()` — Prüft den Aufbau des Dokuments; gibt die gefundenen Fehler als Texte zurück (leer = in Ordnung).
+  - `dokument_ersetzen(neu)` — Setzt den ganzen Inhalt des Dokuments (Abschnitte, Vorlagen, Listen, Zusatzdaten …) auf den von ``neu`` — etwa nach dem
+
+### `core/bearbeitung/sitzung/kontext.py`
+
+Kontext einer Kern-Funktion: was sie über das Dokument an der Schreibmarke braucht – berechnet aus der Bearbeitungssitzung, ohne Oberfläche.
+
+- **class `Kontext`**
+  - `__init__(sitzung, layout_optionen)`
+  - `aendern(arbeit)` — Führt ``arbeit(sitzung)`` aus; ``False``, wenn der Kern die Änderung ablehnt.
+  - `auswaehlen(von, bis)`
+  - `springe(bereiche, delta)` — Wählt den nächsten (``delta`` 1) oder vorigen (-1) Bereich hinter bzw. vor der Schreibmarke (mit Umlauf); ``None``, wenn es keinen gibt.
+  - `position()` — Stelle der Schreibmarke (Kopf der Auswahl).
+  - `auswahl_stellen()`
+  - `layout()` — Das Layout des Dokuments (einmal je Kontext berechnet).
+  - `aktuelle_seite()` — Seite der Schreibmarke (ab 1).
+  - `seiten_von(stellen)` — Die Seitenzahlen der Stellen (``"?"``, wenn eine Stelle nirgends steht) – aus dem Druck-Layout.
+  - `absatzformat()` — Das wirksame Absatzformat des Absatzes an der Schreibmarke.
+  - `auswahl_text()`
+  - `quellen()`
+  - `zitierweise()`
+  - `noten()`
+  - `kommentare()`
+  - `_format_bei(pos)`
+  - `kommentar_bereiche()` — [{"von", "bis", "wert"}] der kommentierten Bereiche (``wert``: Kommentar-Id).
+  - `kommentar_am_zeiger()` — Id des Kommentars, in dem die Schreibmarke steht (sonst ``None``).
+  - `aenderungen()` — Die nachverfolgten Änderungen: [{"von", "bis", "wert" ("ins"/"del"), "autor", "datum"}] in Dokumentreihenfolge.
+  - `aenderung_am_zeiger()` — Die Änderung, in der die Schreibmarke steht oder die die Auswahl berührt (sonst ``None``).
+  - `bereich(von, bis)` — Die ``Auswahl`` zwischen zwei Stellen des Rohtextes.
+  - `noten_stellen()`
+  - `seite()` — Die Seiteneinrichtung des Abschnitts an der Schreibmarke.
+  - `tabelle_an_marke()` — Die Tabelle, in der die Schreibmarke steht (sonst ``None``).
+
 ## `core/diagramme`
 
 ### `core/diagramme/__init__.py`
@@ -622,17 +680,17 @@ Zeichnen, Geometrie und Formatierung von Diagrammen.
 
 ### `core/diagramme/achsen/__init__.py`
 
-Paket.
+Tür des Pakets ``core.diagramme.achsen``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/diagramme/achsen/skala.py`
 
-Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
 - `_schritt(spanne)`
-- `_skala(w, werte, prozent)` — (Minimum, Maximum, Intervall) der Wertachse: Angaben der Datei, sonst wie Word.
-- `_zahl(wert, stellen)`
-- `_printf(muster, wert)`
+- `achsenskala(w, werte, prozent)` — (Minimum, Maximum, Intervall) der Wertachse: Angaben der Datei, sonst wie Word.
+- `zahl_text(wert, stellen)`
+- `printf_format(muster, wert)`
 
 ## `core/diagramme/daten`
 
@@ -640,8 +698,6 @@ Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausg
 
 Tür des Pakets ``core.diagramme.daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/diagramme/daten/diagramm_zusatz.py`
 
@@ -664,8 +720,6 @@ Diagrammelemente mit ihren Varianten: was das Menü „Diagrammelement hinzufüg
 
 Tür des Pakets ``core.diagramme.formatierung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/diagramme/formatierung/diagramm_format_daten.py`
 
@@ -696,15 +750,15 @@ Diagramm stile modell: aus ``vcl.qt.rendering.diagramme.diagramm_stile`` herausg
 
 ### `core/diagramme/legenden/__init__.py`
 
-Paket.
+Tür des Pakets ``core.diagramme.legenden``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/diagramme/legenden/legende.py`
 
-Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
 - `_eintraege(z)`
-- `_legende(z, flaeche)`
+- `legende_zeichnen(z, flaeche)`
 
 ## `core/diagramme/typen`
 
@@ -712,12 +766,10 @@ Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herau
 
 Tür des Pakets ``core.diagramme.typen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/diagramme/typen/diagramm_typen.py`
 
-Diagrammarten: Katalog der Untertypen, Kombinationen, Vorlagen, Altnamen, Beispieldaten. Der Katalog liegt Qt-frei im Kern (``core/rendering/diagrammtypen.py``);
+Diagrammarten: Katalog der Untertypen, Kombinationen, Vorlagen, Altnamen, Beispieldaten. Der Katalog liegt Qt-frei im Kern (``core/layout/drucklayout/ausgabe/diagramm/diagrammtypen.py``);
 
 
 ### `core/diagramme/typen/elementrechnung.py`
@@ -731,32 +783,32 @@ Rechnung zu den Varianten der Diagrammelemente: Verlauf der Trendlinie, Spanne d
 
 ### `core/diagramme/typen/kartesisch.py`
 
-Kartesisch: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Kartesisch: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
 - `_marke(z, x, y, farbe, r)`
 - `_glatt(pts)` — Geglättete Linie (Catmull-Rom) als Pfadanweisungen durch die Punkte.
 - `_spezifikation(v)` — Je Reihe: (Art ``saeule``/``linie``/``flaeche``, gestapelt, Sekundärachse, Punkte, Linie, glatt, Blase).
-- `_kartesisch(z, flaeche)`
+- `kartesisch_zeichnen(z, flaeche)`
 - `dataclasses_ersetzen(st, **kw)`
 
 ### `core/diagramme/typen/kreisdiagramm.py`
 
-Kreisdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Kreisdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
 - `_sektor(b, mx, my, rx, ry, w0, w1, farbe, innen, tiefe)`
-- `_kreis(z, f)`
+- `kreis_zeichnen(z, f)`
 
 ### `core/diagramme/typen/kursdiagramm.py`
 
-Kursdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Kursdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
-- `_kurs(z, f)`
+- `kurs_zeichnen(z, f)`
 
 ### `core/diagramme/typen/netzdiagramm.py`
 
-Netzdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Netzdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
-- `_netz(z, f)`
+- `netz_zeichnen(z, f)`
 
 ## `core/dokument`
 
@@ -764,7 +816,6 @@ Netzdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` 
 
 Dokumentenmodell ohne Qt.
 
-- `__getattr__(name)`
 
 ### `core/dokument/bericht.py`
 
@@ -826,7 +877,7 @@ Das maßgebliche Dokumentmodell — reine Python-Daten, ohne Qt.
 
 ### `core/dokument/felder_text_kern.py`
 
-- `_ohne_schalter(anweisung)`
+- `ohne_schalter(anweisung)`
 
 ### `core/dokument/formate.py`
 
@@ -835,41 +886,6 @@ Formate des Dokumentmodells: Zeichen, Absatz, Tabelle, Zelle, Rahmen — als ein
 - **class `FormatFehler`**(ValueError) — Ein Format enthält einen unbekannten Namen oder einen Wert der falschen Art.
 - `pruefe(art, werte, *, leer_erlaubt)` — Prüft ``werte`` gegen das Schema ``art`` und gibt eine Kopie zurück. ``None`` ist nur mit ``leer_erlaubt`` zulässig
 - `verschmelze(basis, aenderung)` — Neues Format: ``basis`` mit den Werten aus ``aenderung``; ein Wert ``None`` entfernt die Eigenschaft.
-
-### `core/dokument/formularfelder.py`
-
-Formularfelder im Text: Textfeld, Kontrollkästchen, Schaltfläche. Arbeitet auf einer Bearbeitungssitzung (``s``); die Änderung gelangt über den Aufrufer
-
-- `form_textfeld(s, text)`
-- `form_kasten(s, beschriftung)`
-- `form_knopf(s, aufschrift)`
-- `kasten_ziel(s, pos)` — Die Auswahl und der neue Text für den Klick auf ein Kontrollkästchen ☐/☒ an Zeichenstelle ``pos``; ``None``, wenn dort keines steht.
-
-### `core/dokument/gehe_zu.py`
-
-„Gehe zu“: Sprungziele im Dokument — Seite, Zeile (Absatz), Überschrift, Textmarke, Kommentar, Fußnote, Endnote, Tabelle, Bild,
-
-- `_kurz(t, n)`
-- `_stellen(dok)` — Absatz-Id → Stelle des Absatzanfangs im Rohtext.
-- `_seitenzahl(k)`
-- `maximum(k, art)` — Obergrenze für Seite und Zeile.
-- `seitenstart(k, n)` — Stelle des ersten Textes auf der Seite ``n`` (ab 1); hat die Seite keinen Text, der Anfang der nächsten mit Text.
-- `zeilenstart(k, n)`
-- `_ziele_ueberschrift(k)`
-- `_ziele_textmarke(k)`
-- `_ziele_beschriftung(k)`
-- `_ziele_kommentar(k)`
-- `_ziele_note(art)`
-- `_tabellen(bloecke, stellen)` — (Tabelle, Stelle des Tabellenanfangs) aller Tabellen in Dokumentreihenfolge (auch geschachtelte).
-- `_ziele_tabelle(k)`
-- `_objekte(k, nur_art)` — [(Stelle, Art)] aller Objekte (im Text und frei positioniert) in Dokumentreihenfolge.
-- `_ziele_bild(k)`
-- `_ziele_abschnitt(k)`
-- `ziele(k, art)` — [(Beschriftung, Position)] für die Listen-Arten.
-- `springen(k, pos)` — Setzt die Schreibmarke an ``pos``; die Oberfläche zeigt die Stelle auf die Meldung des Frameworks hin.
-- `positionen(k, element)` — Die Anfänge aller Elemente einer Art, der Reihe nach.
-- `_ziel_index_leer(alle, element, i, hier, richtung)` — Index für „Weiter“/„Zurück“ ohne Eingabe.
-- `ziel(k, element, eingabe, richtung)` — Wohin „Weiter“ (``richtung`` 1) oder „Zurück“ (-1) springt. ``eingabe``: leer = nächstes/voriges Element, „4“ = das vierte,
 
 ### `core/dokument/je_stand.py`
 
@@ -908,7 +924,7 @@ Die „Angabe“ eines frei positionierten Objekts: Wörterbuch mit den Schlüss
 
 Orte außerhalb des Kerns, die er braucht: Programmdaten, Vorlagenordner und Schriftordner.
 
-- `anmelden(ressourcen, vorlagen, schriften)` — Das Framework meldet den Ordner der Programmdaten und je einen Anbieter für den Vorlagenordner und die Schriftordner an.
+- `orte_anmelden(ressourcen, vorlagen, schriften)` — Das Framework meldet den Ordner der Programmdaten und je einen Anbieter für den Vorlagenordner und die Schriftordner an.
 - `_angemeldet()`
 - `ressourcen()` — Ordner der Programmdaten (Wortschatz, Vorlagenmuster, Texte).
 - `vorlagen_dir()` — Standardordner der eigenen Vorlagen.
@@ -950,12 +966,12 @@ Neutrale Werte für Formateigenschaften (ohne Qt): was eine Eigenschaft eines Ze
 
 Die mitgelieferten Gerüste (Brief, Bewerbung, Lebenslauf …) und eigene Vorlagen.
 
-- `muster()`
+- `vorlagen_muster()`
 - `_benutzer_zeilen(b, mit_name)`
 - `_ersetze(text, b)`
 - `geruest_schreiben(s, zeilen, benutzer, heute)` — Schreibt das Gerüst einer Dokumentvorlage über die zentrale Bearbeitung (``Bearbeitungssitzung`` ``s``) in das leere Dokument: Absätze,
 - `vorlagenordner(settings)`
-- `rubriken(ordner)` — Der Vorlagenordner nach Rubriken: jeder Unterordner ist eine Rubrik (Name → Dateien); lose Dateien liegen im Ordner selbst.
+- `vorlagen_rubriken(ordner)` — Der Vorlagenordner nach Rubriken: jeder Unterordner ist eine Rubrik (Name → Dateien); lose Dateien liegen im Ordner selbst.
 - `eigene_vorlagen(ordner)`
 
 ### `core/dokument/zusatz.py`
@@ -973,10 +989,37 @@ Zusatzdaten am Text: Kommentare, Fuß-/Endnoten, nachverfolgte Änderungen.
 
 Tür des Pakets ``core.dokument.abschnitte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
-### `core/dokument/abschnitte/abschnittsbearbeitung.py`
+### `core/dokument/abschnitte/seite.py`
+
+Seiteneinrichtung: Papier, Ränder, Ausrichtung, Kopf- und Fußzeile.
+
+- **class `HeaderFooter`** — Text mit Platzhalter {PAGE} und {PAGES}. Ausrichtung: left\|center\|right, dazu aussen\|innen (ungerade Seiten rechts bzw. links,
+  - `kopie(text, align)`
+  - `laeufe()` — (Text, Zeichenformat)-Stücke in Reihenfolge. Ohne gültige eigene Läufe gilt ein Stück: der ganze Text mit ``fmt``.
+  - `is_empty()`
+- **class `PageSettings`**
+  - `landscape()`
+  - `set_orientation(landscape)`
+  - `set_paper(name)`
+  - `paper_name()`
+  - `content_width_px()`
+  - `content_height_px()` — Höhe der Textfläche einer Seite, im Raster des Seitenumbruchs (``umbruchraster``).
+  - `kopf_fuss_art(blatt, nummer)` — Welche Kopf-/Fußzeile ein Blatt trägt: "first" (Blatt 1 bei „Erste Seite anders“), "even" (gerade angezeigte Seitenzahl bei
+  - `kopf_fuss(blatt, nummer)` — (Kopfzeile, Fußzeile) für das Blatt, siehe ``kopf_fuss_art``.
+  - `erste_seite_versatz_px()` — Wie weit der Text der ersten Seite nach unten rückt, weil die Kopfzeile länger ist als der obere Rand: Der Text beginnt erst unter der
+  - `copy()`
+  - `spaltenraster_px()` — Das Spaltenraster der Textfläche: [(x, Breite)] je Spalte in Bildpunkten, x vom linken Textrand. Gleich breit oder — mit
+  - `spalten_breite_px()` — Breite einer Textspalte (bei einer Spalte: die ganze Textbreite).
+
+## `core/dokument/abschnitte/bearbeitung`
+
+### `core/dokument/abschnitte/bearbeitung/__init__.py`
+
+Tür des Pakets ``core.dokument.abschnitte.bearbeitung``: Bearbeitung der Abschnitte über den Verlauf der Bearbeitungssitzung. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/dokument/abschnitte/bearbeitung/abschnittsbearbeitung.py`
 
 Abschnittsoperationen der Sitzung: Abschnittswechsel, Seiteneinrichtung, Kopf- und Fußzeilen, Dokumenteigenschaften. Ohne Qt.
 
@@ -992,7 +1035,14 @@ Abschnittsoperationen der Sitzung: Abschnittswechsel, Seiteneinrichtung, Kopf- u
   - `kopf_fuss_setzen(index, welche, text, align, fmt)` — Setzt Text, Ausrichtung oder Format einer Kopf-/Fußzeile (``welche``: header, footer, first_header, first_footer,
   - `eigenschaft_setzen(name, wert)` — Titel, Autor, Sprache, Zitierweise, Kennwort … — ``None`` entfernt die Eigenschaft.
 
-### `core/dokument/abschnitte/deckblatt_vorlagen.py`
+## `core/dokument/abschnitte/deckblatt`
+
+### `core/dokument/abschnitte/deckblatt/__init__.py`
+
+Tür des Pakets ``core.dokument.abschnitte.deckblatt``: Vorlagen für Deckblätter, gebaut aus freien Textobjekten. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/dokument/abschnitte/deckblatt/deckblatt_vorlagen.py`
 
 Deckblatt vorlagen: aus ``vcl.qt.rendering.textfelder.deckblatt`` herausgelöst.
 
@@ -1028,30 +1078,11 @@ Deckblatt vorlagen: aus ``vcl.qt.rendering.textfelder.deckblatt`` herausgelöst.
 - `_grafik(b, name, r)` — Die Grafik einer Gestaltung (ohne Text) auf das Blatt ``r``.
 - `_schrift(f, blatt_hoehe_px, quer)` — Schrift eines Feldes im Maßstab des Blattes (Original: A4 hoch = 1123 Bildpunkte; quer etwas kleiner).
 - `zeichnen_mit(b, name, r, mit_text, engine)` — Gestaltung ``name`` auf das Blatt ``r`` (weißer Grund, Grafik, auf Wunsch die Platzhalter) über ein beliebiges Rendering-Backend.
+- **class `Textfeld`** — Ein Platzhalter als freies Textfeld: die Angaben des Textfelds und seine Lage auf dem Blatt (Bildpunkte ab der linken oberen Blattecke).
+- `_bloecke(felder)` — Aufeinanderfolgende Felder gleicher Schrift, Ausrichtung und Lage mit gleichem Zeilenabstand bilden einen Block (z. B. die Kontaktzeilen).
+- `textfelder(name, blatt_b, blatt_h, quer, engine)` — Die Platzhalter der Gestaltung ``name`` als frei platzierbare Textfelder für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte): jedes steht
 - `hat_deckblatt(dok)` — Beginnt das Dokument mit einem Deckblatt (erster Absatz trägt die Angabe ``deckblatt``)?
 - `entfernen(s)` — Das Deckblatt (erster Abschnitt) der Bearbeitungssitzung ``s`` herausnehmen; das Dokument bekommt die Einrichtung des zweiten Abschnitts.
-
-### `core/dokument/abschnitte/seite.py`
-
-Seiteneinrichtung: Papier, Ränder, Ausrichtung, Kopf- und Fußzeile.
-
-- **class `HeaderFooter`** — Text mit Platzhalter {PAGE} und {PAGES}. Ausrichtung: left\|center\|right, dazu aussen\|innen (ungerade Seiten rechts bzw. links,
-  - `kopie(text, align)`
-  - `laeufe()` — (Text, Zeichenformat)-Stücke in Reihenfolge. Ohne gültige eigene Läufe gilt ein Stück: der ganze Text mit ``fmt``.
-  - `is_empty()`
-- **class `PageSettings`**
-  - `landscape()`
-  - `set_orientation(landscape)`
-  - `set_paper(name)`
-  - `paper_name()`
-  - `content_width_px()`
-  - `content_height_px()` — Höhe der Textfläche einer Seite, im Raster des Seitenumbruchs (``umbruchraster``).
-  - `kopf_fuss_art(blatt, nummer)` — Welche Kopf-/Fußzeile ein Blatt trägt: "first" (Blatt 1 bei „Erste Seite anders“), "even" (gerade angezeigte Seitenzahl bei
-  - `kopf_fuss(blatt, nummer)` — (Kopfzeile, Fußzeile) für das Blatt, siehe ``kopf_fuss_art``.
-  - `erste_seite_versatz_px()` — Wie weit der Text der ersten Seite nach unten rückt, weil die Kopfzeile länger ist als der obere Rand: Der Text beginnt erst unter der
-  - `copy()`
-  - `spaltenraster_px()` — Das Spaltenraster der Textfläche: [(x, Breite)] je Spalte in Bildpunkten, x vom linken Textrand. Gleich breit oder — mit
-  - `spalten_breite_px()` — Breite einer Textspalte (bei einer Spalte: die ganze Textbreite).
 
 ## `core/dokument/kopf_fusszeilen`
 
@@ -1059,8 +1090,6 @@ Seiteneinrichtung: Papier, Ränder, Ausrichtung, Kopf- und Fußzeile.
 
 Tür des Pakets ``core.dokument.kopf_fusszeilen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/dokument/kopf_fusszeilen/optionen.py`
 
@@ -1089,37 +1118,51 @@ Seitenzahlen in Kopf- oder Fußzeile setzen und entfernen (Einfügen ▸ Seitenz
 - `absatz_oben(lay, b)` — y der ersten Zeile des Absatzes im Textfluss — danach richtet sich, auf welcher Seite er beginnt. Nicht ``blockBoundingRect(b).top()``:
 - `seitenwechsel(d, seitenhoehe)` — Zeichenstellen, an denen eine neue Seite beginnt (erste Zeile der Seiten 2, 3, …), nach der Höhe einer Seite im Layout.
 
-## `core/formatierung`
+## `core/dokument/serienbrief`
 
-### `core/formatierung/__init__.py`
+### `core/dokument/serienbrief/__init__.py`
 
-Paket.
+Sendungen auf dem Dokumentmodell: Serienbrief, Umschlag, Etiketten und die Seriendruckfelder im Text.
 
 
-### `core/formatierung/formatbearbeitung.py`
+### `core/dokument/serienbrief/etiketten.py`
 
-Formatoperationen der Sitzung: Zeichen- und Absatzformat, Formatvorlagen, Listen und Nummerierung. Ohne Qt.
+Etiketten: ein Bogen als Tabelle ohne Rahmen, je Etikett eine Zelle.
 
-- **class `FormatTeil`**
-  - `zeichenformat_anwenden(aenderung, auswahl, ersetzen)` — Setzt Eigenschaften im Bereich (``None`` als Wert entfernt eine). Ohne markierten Text gilt das Format für den Text, der
-  - `zeichenformat_bei(pos)` — Das Zeichenformat an der Schreibmarke (das Tippformat, wenn eines gesetzt ist).
-  - `absatzformat_anwenden(aenderung, auswahl, absatz_ids, ersetzen)`
-  - `absatz_zeichenformat_anwenden(aenderung, auswahl, absatz_ids, ersetzen)` — Das Zeichenformat der Absatzmarke (gilt für Text, der in den leeren Absatz getippt wird).
-  - `vorlage_setzen(vorlage)` — Legt eine Formatvorlage an oder ersetzt die gleichnamige.
-  - `vorlage_loeschen(name)` — Entfernt die Vorlage; Text, der sie trägt, fällt auf ihre Basisvorlage zurück.
-  - `vorlage_umbenennen(alt, neu)`
-  - `_absaetze_mit_vorlage(name)`
-  - `_vorlage_umhaengen(alt, neu)`
-  - `vorlage_anwenden(name, auswahl, absatz_ids)` — Weist eine Vorlage zu. Absatzvorlage: das Absatzformat wird auf die Vorlage zurückgesetzt (Ortsangaben wie Seitenumbruch
-  - `liste_anlegen(ebenen, name)` — Legt eine Listendefinition an. ``ebenen``: Liste von ``ListenEbene`` oder der Name einer Zahlen-/Aufzählungsart für eine
-  - `_ebenen(ebenen)`
-  - `liste_aendern(liste_id, ebenen, name)`
-  - `_liste_holen(liste_id)`
-  - `liste_anwenden(liste_id, auswahl, absatz_ids, ebene)`
-  - `liste_entfernen(auswahl, absatz_ids)`
-  - `listenebene_aendern(schritte, auswahl, absatz_ids)` — Stuft Listenabsätze tiefer (``+1``) oder höher (``-1``).
-  - `liste_neu_beginnen(absatz_id, start)` — Die Zählung beginnt an diesem Absatz mit ``start``; ``None`` setzt die Zählung wieder fort.
-  - `listenmarken()`
+- `etiketten_erstellen(bogen, text, gleich)` — Das Dokument des Etikettenbogens und seine Seiteneinrichtung; die Übernahme in das offene Dokument ist Sache des Frameworks
+
+### `core/dokument/serienbrief/konstanten.py`
+
+Gemeinsame Werte der Sendungen: Farben der Seriendruckfelder und Regeln, das Feld „Nächster Datensatz“, die Form eines Feldes ``{{Name}}``.
+
+- `einzeilig(text)`
+
+### `core/dokument/serienbrief/serienbrief.py`
+
+Serienbrief: Briefe entstehen als Kopien des Dokuments, die über eine eigene Bearbeitungssitzung gefüllt werden; die Vorlage bleibt unverändert.
+
+- `_satz_einsetzen(s, satz, von_bis)` — Felder und Regeln mit den Werten von ``satz`` füllen (``von_bis``: nur in diesem Bereich, Stellen im Rohtext).
+- `brief_fuer(vorlage, satz)` — Ein Brief (Kopie der Vorlage). Steht „Nächster Datensatz“ im Text, gilt hinter jeder solchen Stelle der nächste Satz der Liste ``satz``.
+- `saetze_je_brief(vorlage)` — Wie viele Datensätze ein Brief verbraucht (1 + Zahl der Felder „Nächster Datensatz“).
+- `gruppen(vorlage, saetze)`
+- `serienbrief_erzeugen(quelle, saetze)` — Alle Briefe in EIN Dokument, durch Seitenumbrüche getrennt. → (Dokument, Zahl der Briefe).
+
+### `core/dokument/serienbrief/serienfelder.py`
+
+Seriendruckfelder im Text: finden, einfügen (Feld, Adressblock, Regel, „Nächster Datensatz“) und hervorheben. Die Einfügefunktionen arbeiten auf einer
+
+- `felder_im_text(dok)` — Die Namen der Seriendruckfelder im Dokument, sortiert.
+- `feld_einfuegen(s, name)` — Fügt ``{{name}}`` mit Feldfarbe ein; dahinter geht es ohne Feldfarbe weiter.
+- `adressblock_einfuegen(s, was)`
+- `regel_einfuegen(s, feld, wert, dann, sonst)`
+- `felder_hervorheben(s, an)` — Hintergrund der Felder {{…}} an oder aus (ein Schritt).
+- `naechster_einfuegen(s)` — Feld „Nächster Datensatz“: dahinter füllt der nächste Satz die Felder (z. B. mehrere Etiketten auf einem Blatt).
+
+### `core/dokument/serienbrief/umschlag.py`
+
+Umschlag: Absender klein oben links, Empfänger rechts darunter, auf einem Dokumentmodell mit der Seiteneinrichtung des Umschlags.
+
+- `umschlag_erstellen(format_name, absender, empfaenger)` — Das Dokument des Umschlags und seine Seiteneinrichtung; die Übernahme in das offene Dokument ist Sache des Frameworks
 
 ## `core/formatierung/absatz`
 
@@ -1127,12 +1170,10 @@ Formatoperationen der Sitzung: Zeichen- und Absatzformat, Formatvorlagen, Listen
 
 Tür des Pakets ``core.formatierung.absatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/formatierung/absatz/absatzopt.py`
 
-Absatzoptionen des Absatz-Fensters: Die Logik liegt Qt-frei im Kern (``core/document/absatzoptionen.py``); dieses Modul bleibt für die Oberfläche erreichbar.
+Absatzoptionen des Absatz-Fensters: Die Logik liegt Qt-frei im Kern (``core/formatierung/absatz/absatzoptionen.py``); dieses Modul bleibt für die Oberfläche erreichbar.
 
 
 ### `core/formatierung/absatz/absatzoptionen.py`
@@ -1157,11 +1198,43 @@ Tabstopps als Text, wie Formatvorlagen des Katalogs sie speichern: ``30.0:rechts
 - `tabs_als_text(stopps)`
 - `tabs_aus_text(text)`
 
+## `core/formatierung/bearbeitung`
+
+### `core/formatierung/bearbeitung/__init__.py`
+
+Tür des Pakets ``core.formatierung.bearbeitung``: Bearbeitung der Formatierung über den Verlauf der Bearbeitungssitzung. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/formatierung/bearbeitung/formatbearbeitung.py`
+
+Formatoperationen der Sitzung: Zeichen- und Absatzformat, Formatvorlagen, Listen und Nummerierung. Ohne Qt.
+
+- **class `FormatTeil`**
+  - `zeichenformat_anwenden(aenderung, auswahl, ersetzen)` — Setzt Eigenschaften im Bereich (``None`` als Wert entfernt eine). Ohne markierten Text gilt das Format für den Text, der
+  - `zeichenformat_bei(pos)` — Das Zeichenformat an der Schreibmarke (das Tippformat, wenn eines gesetzt ist).
+  - `absatzformat_anwenden(aenderung, auswahl, absatz_ids, ersetzen)`
+  - `absatz_zeichenformat_anwenden(aenderung, auswahl, absatz_ids, ersetzen)` — Das Zeichenformat der Absatzmarke (gilt für Text, der in den leeren Absatz getippt wird).
+  - `vorlage_setzen(vorlage)` — Legt eine Formatvorlage an oder ersetzt die gleichnamige.
+  - `vorlage_loeschen(name)` — Entfernt die Vorlage; Text, der sie trägt, fällt auf ihre Basisvorlage zurück.
+  - `vorlage_umbenennen(alt, neu)`
+  - `_absaetze_mit_vorlage(name)`
+  - `_vorlage_umhaengen(alt, neu)`
+  - `vorlage_anwenden(name, auswahl, absatz_ids)` — Weist eine Vorlage zu. Absatzvorlage: das Absatzformat wird auf die Vorlage zurückgesetzt (Ortsangaben wie Seitenumbruch
+  - `liste_anlegen(ebenen, name)` — Legt eine Listendefinition an. ``ebenen``: Liste von ``ListenEbene`` oder der Name einer Zahlen-/Aufzählungsart für eine
+  - `_ebenen(ebenen)`
+  - `liste_aendern(liste_id, ebenen, name)`
+  - `_liste_holen(liste_id)`
+  - `liste_anwenden(liste_id, auswahl, absatz_ids, ebene)`
+  - `liste_entfernen(auswahl, absatz_ids)`
+  - `listenebene_aendern(schritte, auswahl, absatz_ids)` — Stuft Listenabsätze tiefer (``+1``) oder höher (``-1``).
+  - `liste_neu_beginnen(absatz_id, start)` — Die Zählung beginnt an diesem Absatz mit ``start``; ``None`` setzt die Zählung wieder fort.
+  - `listenmarken()`
+
 ## `core/formatierung/farben`
 
 ### `core/formatierung/farben/__init__.py`
 
-Paket.
+Tür des Pakets ``core.formatierung.farben``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/formatierung/farben/farben.py`
@@ -1176,7 +1249,6 @@ Die Grundfarben des Programms mit Namen — der eine Ort, an dem ein Farbwert st
 
 Die Schrift im Dokumentenkern, von der Datei bis zum Pixel — ohne Oberfläche und ohne fremde Textsatz-Systeme.
 
-- `__getattr__(name)`
 
 ### `core/formatierung/schrift/datenbank.py`
 
@@ -1261,6 +1333,12 @@ Silbenfarben modell: aus ``vcl.qt.schrift.silbenfarben`` herausgelöst.
 - `silben_an(settings)` — Ist die Lesehilfe „Silben farbig“ eingeschaltet? (Nur dieser eine Schlüssel; alle Werte liest ``konfig_lesen`` in der Anzeige.)
 - `silben(wort, sprache)` — Das Wort in deutsche Sprechsilben (ein Eintrag, wenn es sich nicht teilen lässt).
 
+### `core/formatierung/schrift/textsatz_maschine.py`
+
+Die Textsatz-Maschine der Anwendung: eine Stelle, die sagt, welche ``TextLayoutEngine`` Schriftmaße und Umbruch liefert.
+
+- `standard_engine()` — Die Qt-freie HarfBuzz/FreeType-Engine für Kernlayout und Modellrendering.
+
 ### `core/formatierung/schrift/zeichenzusatz.py`
 
 Zeichenzusätze der Gruppe „Schriftart“ ▸ Groß-/Kleinschreibung: Eingeschlossene Zeichen und Phonetisches Leitzeichen.
@@ -1276,8 +1354,6 @@ Zeichenzusätze der Gruppe „Schriftart“ ▸ Groß-/Kleinschreibung: Eingesch
 
 Tür des Pakets ``core.formatvorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/formatvorlagen/formatvorlagen.py`
 
@@ -1289,11 +1365,18 @@ Auflösen von Formatvorlagen (reine Funktionen über dem Dokumentmodell).
 - `ueberschriftsebene(dokument, absatz)` — 1…9 für Überschriften, 0 für Fließtext.
 - `eingebaute_vorlagen()` — Name → ``Formatvorlage`` für die eingebauten Stile; alle bauen auf „Standard“ auf, Überschriften folgt „Standard“.
 
-### `core/formatvorlagen/katalog.py`
+## `core/formatvorlagen/katalog`
+
+### `core/formatvorlagen/katalog/__init__.py`
+
+Tür des Pakets ``core.formatvorlagen.katalog``: der Katalog der Formatvorlagen mit ihren wirksamen Formatwerten. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/formatvorlagen/katalog/katalog.py`
 
 Formatvorlagen des Katalogs (``core.formatvorlagen.zeichen.stile``) und des Dokumentmodells ineinander umrechnen; eine Katalogvorlage im
 
-- `katalog_zu_vorlage(name, d)` — Eine Formatvorlage des Katalogs (``editor/text/stile.py``) als Vorlage des Dokumentmodells.
+- `katalog_zu_vorlage(name, d)` — Eine Formatvorlage des Katalogs (``core/formatvorlagen/zeichen/stile.py``) als Vorlage des Dokumentmodells.
 - `vorlage_zu_katalog(v)` — Die Felder einer Katalogvorlage (``stile.VORLAGE``), soweit das Modell sie führt — für das Fenster „Formatvorlage“.
 - `vorlage_abgleichen(s, name)` — Legt die Katalogvorlage ``name`` in der Bearbeitungssitzung ``s`` an oder aktualisiert sie, wenn sie dort anders steht. → 1 bei Änderung.
 - `vorlage_anwenden(s, name)` — Wendet die Vorlage ``name`` auf die Auswahl an („Fließtext“ heißt im Dokument „Standard“); vorher aus dem Katalog angleichen.
@@ -1305,8 +1388,6 @@ Formatvorlagen des Katalogs (``core.formatvorlagen.zeichen.stile``) und des Doku
 
 Tür des Pakets ``core.formatvorlagen.zeichen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/formatvorlagen/zeichen/designs.py`
 
@@ -1340,9 +1421,8 @@ Formatvorlagen des Katalogs (Start ▸ Stile) — Vorgaben und eigene Änderunge
 
 ### `core/geometrie/__init__.py`
 
-Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``adapter/qt/geometrie.py``.
+Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``vcl/qt/rendering/formen/geometrie.py``.
 
-- `__getattr__(name)`
 
 ### `core/geometrie/grundformen.py`
 
@@ -1367,7 +1447,7 @@ Ränder (links, oben, rechts, unten) in Bildpunkten (96 dpi).
 
 ### `core/geometrie/point.py`
 
-Punkt in Bildpunkten (96 dpi, wie ``modelle/seite.py``), y wächst nach unten.
+Punkt in Bildpunkten (96 dpi, wie ``core/dokument/abschnitte/seite.py``), y wächst nach unten.
 
 - **class `Point`**
   - `translated(dx, dy)`
@@ -1418,8 +1498,6 @@ Einheiten der Qt-freien Geometrie: Seiteneinstellungen in Millimetern, Layoutkoo
 
 Tür des Pakets ``core.korrektur``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/korrektur/fund.py`
 
@@ -1471,7 +1549,7 @@ Gemeinsames Datenmodell eines Fundes der Schreibhilfe (Rechtschreibung, Grammati
 
 ### `core/korrektur/grammatik/__init__.py`
 
-Paket.
+Tür des Pakets ``core.korrektur.grammatik``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/korrektur/grammatik/satzbau.py`
@@ -1490,7 +1568,7 @@ Zusammenschreibung: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelös
 - `trenne_zusammen(wort)`
 - `pruefe_zusammengeschrieben(text, funde)`
 - `verwechslungen(wort)` — Wörter, bei denen genau ein Buchstabe gegen sein Spiegelbild getauscht ist (b/d, p/q). Eigene Hilfe, die
-- `_ist_zusammensetzung(w)` — Zwei bekannte Wörter (mindestens vier Buchstaben), auch mit Fugen-s: „Wortabstand“.
+- `ist_zusammensetzung(w)` — Zwei bekannte Wörter (mindestens vier Buchstaben), auch mit Fugen-s: „Wortabstand“.
 
 ## `core/korrektur/rechtschreibung`
 
@@ -1498,8 +1576,6 @@ Zusammenschreibung: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelös
 
 Tür des Pakets ``core.korrektur.rechtschreibung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/korrektur/rechtschreibung/autokorrektur.py`
 
@@ -1515,7 +1591,6 @@ AutoKorrektur beim Tippen. Greift erst, wenn ein Wort abgeschlossen ist.
 - `gross_dahinter(m, text)`
 - `regel(muster, bau, grund, art, gruppe, pruefe, flags)`
 - `wende_regeln_an(text, regeln, funde)`
-- `nachbar_woerter(w)` — Alle Wörter, die genau einen Handgriff entfernt sind.
 - `_tippfehler_treffer(w, woerter)`
 - `tippfehler_vorschlag(wort)`
 - `_tippfehler_berechnen(w, woerter)`
@@ -1528,28 +1603,12 @@ AutoKorrektur beim Tippen. Greift erst, wenn ein Wort abgeschlossen ist.
 - `pruefer_aktiv(name, schalter)` — Ist der Prüfer eingeschaltet? Ohne Angabe sind alle an.
 - `finde_probleme(text, gelernt, schalter)` — Alle Stellen, die auffällig sind — in derselben Reihenfolge wie am Handy.
 
-### `core/korrektur/rechtschreibung/pruefung_hilfen.py`
-
-Pruefung hilfen: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelöst.
-
-- `daten_ordner()` — Wo regeln.json und woerter.txt liegen.
-- `_lies_regeln()` — Holt den gemeinsamen Wortschatz aus regeln.json.
-- `uebernimm_schreibweise(original, verbesserung)`
-- `mach_fund(von, bis, alt, neu, grund, art, wort_ebene)`
-- `wort_um(text, stelle)`
-- `ist_adresse(text, stelle)`
-- `lade_woerter(pfad)` — Liest die deutsche Wörterliste. Sie liegt neben dieser Datei; fehlt sie,
-- `wort_abstand(a, b)` — Wie viele Handgriffe liegen zwischen zwei Wörtern? Zwei vertauschte
-- `uebergehen(wort, text, stelle, schalter)`
-
 ## `core/korrektur/silbentrennung`
 
 ### `core/korrektur/silbentrennung/__init__.py`
 
 Tür des Pakets ``core.korrektur.silbentrennung``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/korrektur/silbentrennung/silben_de.py`
 
@@ -1574,14 +1633,13 @@ Silbentrennung für den Zeilenumbruch, ohne Qt: Trennstellen langer Wörter aus 
 
 ### `core/korrektur/sprache/__init__.py`
 
-Paket.
+Tür des Pakets ``core.korrektur.sprache``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/korrektur/sprache/klang.py`
 
 Vorschläge für ein einzelnes Wort (Rechtsklick-Menü): Klangvergleich über die Kölner Phonetik und Rangfolge.
 
-- `_pruefung()`
 - `_klangtafel()`
 - `_gewicht(w, k)`
 - `klingt_wie(wort, hoechstens)`
@@ -1603,8 +1661,14 @@ Klangpruefung: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelöst.
 - `klang_vorschlag(wort)` — Das eine Wort, das gemeint sein muss, oder None. Nur kleingeschrieben, ohne Rücksicht auf Satzstellung.
 - `_klang_ausgeschlossen(text, m, gelernt, schalter)` — Wörter, bei denen der Klang-Prüfer nicht rät (Name, Adresse, schon bekannt, zusammengeschrieben ...).
 - `_am_satzanfang(text, stelle)` — Steht davor nur Leerraum oder ein Satzzeichen (. ! ? :) mit Leerraum? Schaut nur rückwärts bis zum ersten Zeichen, das kein Leerraum
-- `_klang_fund_wort(text, m, gelernt, schalter)` — Die Verbesserung für das Wort, falls der Klang-Prüfer sicher genug ist, sonst None.
+- `klang_fund_wort(text, m, gelernt, schalter)` — Die Verbesserung für das Wort, falls der Klang-Prüfer sicher genug ist, sonst None.
 - `pruefe_klang(text, funde, gelernt, schalter)`
+
+### `core/korrektur/sprache/nachbarn.py`
+
+Nachbarwörter eines Wortes: alle Schreibungen, die genau einen Handgriff (weg, ersetzt, vertauscht, eingefügt) entfernt sind.
+
+- `nachbar_woerter(w)` — Alle Wörter, die genau einen Handgriff entfernt sind.
 
 ### `core/korrektur/sprache/phonetik.py`
 
@@ -1625,13 +1689,25 @@ Lautvergleich für die Rechtschreibprüfung: Kölner Phonetik, Editierabstand, W
 
 Tür des Pakets ``core.korrektur.woerterbuecher``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/korrektur/woerterbuecher/haeufig.py`
 
 Häufige deutsche Wörter.
 
+
+### `core/korrektur/woerterbuecher/pruefung_hilfen.py`
+
+Pruefung hilfen: aus ``core.korrektur.rechtschreibung.pruefung`` herausgelöst.
+
+- `daten_ordner()` — Wo regeln.json und woerter.txt liegen.
+- `_lies_regeln()` — Holt den gemeinsamen Wortschatz aus regeln.json.
+- `uebernimm_schreibweise(original, verbesserung)`
+- `mach_fund(von, bis, alt, neu, grund, art, wort_ebene)`
+- `wort_um(text, stelle)`
+- `ist_adresse(text, stelle)`
+- `lade_woerter(pfad)` — Liest die deutsche Wörterliste. Sie liegt neben dieser Datei; fehlt sie,
+- `wort_abstand(a, b)` — Wie viele Handgriffe liegen zwischen zwei Wörtern? Zwei vertauschte
+- `uebergehen(wort, text, stelle, schalter)`
 
 ### `core/korrektur/woerterbuecher/vorhersage.py`
 
@@ -1656,8 +1732,6 @@ Layout ohne Qt: Absatzzeilen, Objektpositionen und Seitenumbruch des Dokumentenm
 
 Tür des Pakets ``core.layout.drucklayout``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/absatzlayout.py`
 
@@ -1700,7 +1774,7 @@ Das Ergebnis der Layoutberechnung: Seiten mit ihren Plätzen (Zeilen, Zellen, Ra
 
 ### `core/layout/drucklayout/formatwerte.py`
 
-Fachliche Zugriffe auf die Formate des Dokumentmodells (``core/document/formate.py``) für Textsatz und Layout. Ohne Qt.
+Fachliche Zugriffe auf die Formate des Dokumentmodells (``core/dokument/formate.py``) für Textsatz und Layout. Ohne Qt.
 
 - `_zahl(v, standard)`
 - `farbwert(text)` — ``#rrggbb`` oder ``#rrggbbaa`` als (r, g, b, a); sonst ``None``.
@@ -1726,6 +1800,7 @@ Fachliche Zugriffe auf die Formate des Dokumentmodells (``core/document/formate.
 - `hintergrund(a)`
 - `absatzrahmen(a)`
 - `listen_einzug(ebene)` — (Beginn der Nummer, Beginn des Textes) einer Listenebene in Bildpunkten vom linken Rand.
+- `effekt_lesen(wert)` — Der Effekt aus dem Zeichenformat (Wörterbuch oder JSON-Text); sonst leer.
 
 ### `core/layout/drucklayout/fussnotenlayout.py`
 
@@ -1780,7 +1855,7 @@ Lage frei positionierter Objekte auf dem Blatt, ohne Qt: aus Verankerung und Gr�
 
 ### `core/layout/drucklayout/regeln.py`
 
-Umbruchregeln eines Absatzes (Witwen/Waisen, Absatz zusammenhalten, mit dem nächsten Absatz zusammen), ohne Qt: die eine Stelle, die der Qt-freie Seitenumbruch (``seitenumbruch.py``)
+Umbruchregeln eines Absatzes (Witwen/Waisen, Absatz zusammenhalten, mit dem nächsten Absatz zusammen), ohne Qt: die eine Stelle, die das Seitenlayout
 
 - `umbruch_stelle(hs, regeln, rest, ganz, oben, folge)` — Vor welcher Zeile (0 = vor dem ganzen Absatz) beginnt die nächste Spalte oder Seite, damit die Regeln gelten? ``None``: kein Umbruch nötig.
 
@@ -1832,9 +1907,8 @@ Rahmen im Fluss und Flächen, um die der Text läuft (schwebende Objekte). Ohne 
 
 ### `core/layout/drucklayout/ausgabe/__init__.py`
 
-Rendering-Schnittstelle ohne Qt (Phase 8 der Qt-Entkopplung). Die Layout-Schicht liefert Zeichenanweisungen, ein Backend setzt sie um.
+Rendering-Schnittstelle ohne Qt. Die Layout-Schicht liefert Zeichenanweisungen, ein Backend setzt sie um:
 
-- `__getattr__(name)`
 
 ### `core/layout/drucklayout/ausgabe/backend.py`
 
@@ -1882,109 +1956,12 @@ Die Schnittstelle des Zeichnens. Koordinaten in Bildpunkten (96 dpi), y nach unt
   - `draw_ellipse(center, rx, ry, style)`
   - `draw_line(start, end, style)`
 
-### `core/layout/drucklayout/ausgabe/pdfziel.py`
-
-PDF-Zeichenfläche des Kerns: ein ``RenderBackend``, das Seiten direkt als PDF schreibt, ohne Qt und ohne weitere Bibliothek.
-
-- `_mal(m, a)` — Matrix ``m`` nach ``a`` angewendet (zuerst ``a``, dann ``m``).
-- `_z(v)`
-- `_hex_text(s)`
-- **class `_Bild`**
-  - `__init__(nr, breite, hoehe)`
-- **class `_Schriftobjekt`**
-  - `__init__(name, schrift, datei)`
-- **class `PdfZiel`**(TextAusKern, RenderBackend)
-  - `__init__(engine, titel, autor)`
-  - `neue_seite(breite_px, hoehe_px)`
-  - `_seite_abschliessen()`
-  - `_neu(inhalt)`
-  - `als_bytes()`
-  - `speichern(pfad)`
-  - `push_state(opacity, translate, rotate, clip, antialias, clip_ellipse, flip_h, flip_v)`
-  - `pop_state()`
-  - `_gs_name(ca, cs)`
-  - `_farbe(c)`
-  - `_paint(pfad, style)` — Pfad (PDF-Anweisungen) nach ``style`` füllen und/oder umranden.
-  - `_schranken(pfad)`
-  - `_verlauf(f)`
-  - `_kachelmuster(fuellung)` — Ein Kachelmuster (PDF ``PatternType 1``) mit der Kachel der Füllung, verankert im Benutzerkoordinatensystem; → Name in den Seitenressourcen.
-  - `_ellipse(cx, cy, rx, ry)`
-  - `_ops(ops)`
-  - `draw_path(ops, style, antialias, union)`
-  - `draw_rect(rect, style)`
-  - `draw_ellipse(center, rx, ry, style)`
-  - `draw_line(start, end, style)`
-  - `draw_shadow(ops, color, blur, dx, dy)` — Schatten: PDF kennt keinen Weichzeichner; die Kante wird aus mehreren, nach außen wachsenden und schwächer werdenden Schichten gestuft.
-  - `_schriftobjekt(font)`
-  - `draw_text(text, position, font, style)`
-  - `_schrift_schreiben(f)`
-  - `_xobjekt_rgba(w, h, puffer)` — Ein RGBA-Puffer als Bild-XObject (Farbe flach, Alpha als weiche Maske).
-  - `_puffer_zeichnen(w, h, puffer, rect)`
-  - `_bild_in_groesse(data, rect)`
-  - `apply_image_effects(data, rect, ellipse, effects)`
-  - `draw_effects_behind(data, rect, ellipse, effects)` — Leuchten, Schatten und Spiegelung hinter dem Bild: dieselben Puffer wie im Rasterer, als Bilder mit Alpha eingebettet.
-  - `draw_image(data, rect, smooth, wash, source_rect)`
-  - `_bild_lesen(daten)`
-  - `_jpeg(d)`
-  - `_png(d)`
-- `_entfiltern(roh, w, bpp, h)` — PNG-Zeilenfilter rückgängig machen (8 Bit je Kanal).
-
-### `core/layout/drucklayout/ausgabe/rasterziel.py`
-
-Rasterzeichenfläche des Kerns: ein ``RenderBackend``, das Seiten ohne Qt und ohne weitere Bibliothek in ein RGBA-Bild zeichnet (Editor-Ansicht, Druck, Bildexport).
-
-- `_pt(m, x, y)`
-- `_mal(m, a)` — Matrix ``m`` nach ``a`` angewendet (zuerst ``a``, dann ``m``).
-- `_invers(m)`
-- `_flaeche(poly)`
-- `_kreis(cx, cy, r, n)`
-- `_ellipse(cx, cy, rx, ry, n)`
-- **class `RasterZiel`**(TextAusKern, RenderBackend)
-  - `__init__(engine, breite_px, hoehe_px, massstab, papier)`
-  - `als_rgba()`
-  - `push_state(opacity, translate, rotate, clip, antialias, clip_ellipse, flip_h, flip_v)`
-  - `pop_state()`
-  - `_ausschnitt(user_poly, ist_rechteck)`
-  - `_abdecken(polys, gerade, grenze)`
-  - `_zeile(y, x0, cov, farbe, shader)`
-  - `_fuellen(polys, gerade, farbe, shader)`
-  - `_flach(ops)`
-  - `_paint(teile, style, rechteck, gerade)`
-  - `draw_path(ops, style, antialias, union)`
-  - `draw_rect(rect, style)`
-  - `draw_ellipse(center, rx, ry, style)`
-  - `draw_line(start, end, style)`
-  - `draw_shadow(ops, color, blur, dx, dy)` — Schatten: die Abdeckung der Form, um (dx, dy) versetzt und mit Radius ``blur`` (Bildpunkte) weichgezeichnet (dreimal Kastenfilter ≈ Gauß).
-  - `draw_text(text, position, font, style)` — Waagerechter Text wird in Gerätegröße gerastert (scharf, Grundlinie auf ganzer Pixelzeile); gedrehter oder gespiegelter Text füllt die Glyphenpfade.
-  - `_strich(teile, breite, kappe, ecke, muster)`
-  - `_gestrichelt(pts, muster, geschlossen)`
-  - `_linie(pts, hw, kappe, ecke, geschlossen)`
-  - `_kachel_shader(fuellung)` — Farbe je Ausgabepixel aus der Kachel; die Kachel liegt im Benutzerkoordinatensystem (sie folgt Drehung und Zoom der Zeichenfläche).
-  - `_verlauf(f)`
-  - `_bild(daten, ziel_breite)`
-  - `draw_image(data, rect, smooth, wash, source_rect)`
-  - `_bild_fuellen(data, rect, polys, gerade, smooth, wash, source_rect, fertig)`
-  - `_massstab()`
-  - `_bild_in_groesse(data, rect)`
-  - `_puffer_zeichnen(w, h, puffer, rect)`
-  - `apply_image_effects(data, rect, ellipse, effects)`
-  - `draw_effects_behind(data, rect, ellipse, effects)` — Leuchten, Schatten und Spiegelung hinter dem Bild (in dieser Reihenfolge).
-
-### `core/layout/drucklayout/ausgabe/renderer.py`
-
-Der Dokument-Renderer: zeichnet Seiten des Layout-Ergebnisses über das Dokumentmodell auf ein ``RenderTarget``. Seitenaufbau in ``seitenrenderer.py``, Text in
-
-- **class `DokumentRenderer`**(SeitenRenderer)
-  - `zeichne_seiten(b, dok, erg, indizes, zeilennummern_schrift)` — Mehrere Seiten nacheinander auf dasselbe Ziel (der Ursprung liegt für jede Seite an ihrer linken oberen Ecke; das Ziel richtet das der Aufrufer ein).
-
 ## `core/layout/drucklayout/ausgabe/bild`
 
 ### `core/layout/drucklayout/ausgabe/bild/__init__.py`
 
 Tür des Pakets ``core.layout.drucklayout.ausgabe.bild``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/ausgabe/bild/bild3d.py`
 
@@ -2017,9 +1994,9 @@ Tür des Pakets ``core.layout.drucklayout.ausgabe.bild``: alle öffentlichen Nam
 Bilder lesen ohne Qt: zuerst über Pillow (alle gängigen Formate, schnell, mit Verkleinerung und EXIF-Drehung); ohne Pillow oder bei einem Fehler über die eigenen Decoder
 
 - `_pillow(daten, ziel_breite)` — Alle gängigen Formate (JPEG auch progressiv, GIF, BMP, WebP, TIFF, PNG mit Zeilensprung …) über Pillow, ohne Qt; ``None``, wenn Pillow fehlt oder das Bild unlesbar ist.
-- `_entpackt(daten)` — gzip-gepackte Vektorbilder (EMZ, WMZ, SVGZ) entpacken; höchstens 64 MB (Schutz vor gepackten Bomben).
-- `_vektor(daten, ziel_breite)` — EMF, WMF und SVG (auch gepackt) über die Interpreter des Kerns, gerastert; ``None``, wenn es kein solches Bild ist.
-- `bild_dekodieren(daten, ziel_breite)`
+- `rechteck_abgetastet(bw, bh, daten, breite, hoehe, ax, cx, ay, cy)` — Ein deckendes RGBA-Bild bilinear auf ``breite`` × ``hoehe`` Pixel abgetastet (über Pillow, ohne Qt): der Mittelpunkt des Zielpixels (x, y) liegt im
+- `rechteck_gesammelt(bw, daten, spalten, zeilen)` — Ein deckendes RGBA-Bild hart abgetastet: je Abtastung die Bildspalte jedes Zielpixels einer Zeile (``spalten``) und die Bildzeile jeder Zielzeile
+- `raster_dekodieren(daten, ziel_breite)`
 - `_png(d)`
 - `_bits_lesen(z, n, tiefe)`
 - `_basis(n)` — Orthonormale DCT-Basis der Größe n: ``c[x][u]``.
@@ -2090,16 +2067,15 @@ Windows-Metafiles (EMF und WMF) ohne Qt: die Datensätze für Linien, Rechtecke,
 - `_poly_ops(punkte, geschlossen)`
 - `_norm(l, t, r, u)`
 - `_rechteck(b, off)`
-- `_emf_kopf(blob)`
+- `emf_kopf(blob)`
 - `masse_px(blob)` — Die Größe, die das Metafile auf dem Blatt haben soll (96 dpi), aus Rahmen (EMF) bzw. Platzhalterkopf (WMF); sonst ``None``.
 - `begrenzt(breite, hoehe)`
 - `emf_zeichnen(blob, b, ziel, engine)` — Das EMF als Vektorzeichnung in ``ziel`` auf ``b`` zeichnen (nichts außerhalb). ``False``, wenn es kein lesbares EMF ist.
 - `_emf(b, z)`
 - `_wmf_fenster(b, off)`
-- `_wmf_kopf(blob)` — (Logische Grenzen, Beginn der Datensätze, Größe in px bei 96 dpi, Spiegelung waagerecht/senkrecht).
+- `wmf_kopf(blob)` — (Logische Grenzen, Beginn der Datensätze, Größe in px bei 96 dpi, Spiegelung waagerecht/senkrecht).
 - `wmf_zeichnen(blob, b, ziel, engine)` — Das WMF als Vektorzeichnung in ``ziel`` auf ``b`` zeichnen. ``False``, wenn es kein lesbares WMF ist.
 - `_wmf(b, off, z)`
-- `metafile_rgba(blob, breite_px, hoehe_px, engine)` — Das EMF oder WMF gerastert: ``(breite, hoehe, RGBA)`` (doppelt so fein wie 96 dpi, höchstens ``MAX_SEITE_PX``); ``None``, wenn es kein lesbares Metafile ist.
 
 ### `core/layout/drucklayout/ausgabe/bild/svg.py`
 
@@ -2125,7 +2101,6 @@ SVG ohne Qt: ein häufig gebrauchter Teil des Formats wird auf eine ``RenderTarg
 - `ist_svg(daten)`
 - `svg_masse(daten)` — Die natürliche Größe in Bildpunkten (Breite, Höhe) aus ``width``/``height`` oder ``viewBox``; ``None``, wenn keine Größe gefunden wird.
 - `svg_zeichnen(daten, b, ziel, engine)` — Das SVG in ``ziel`` auf ``b`` zeichnen (Seitenverhältnis bleibt, zentriert, nichts außerhalb). ``False``, wenn es kein lesbares SVG ist.
-- `svg_rgba(daten, breite_px, engine)` — Das SVG gerastert: ``(breite, hoehe, RGBA)``; Größe aus ``width``/``height``/``viewBox`` (mindestens doppelt so fein wie 96 dpi, höchstens 3000 Pixel); sonst ``None``.
 
 ## `core/layout/drucklayout/ausgabe/diagramm`
 
@@ -2133,21 +2108,19 @@ SVG ohne Qt: ein häufig gebrauchter Teil des Formats wird auf eine ``RenderTarg
 
 Tür des Pakets ``core.layout.drucklayout.ausgabe.diagramm``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/ausgabe/diagramm/diagrammformat.py`
 
 Formate der Diagrammteile ohne Qt (``daten["teil_format"][teil]``): Füllung, Linie, Effekte, Text, Pfeile. Gezeichnet über das Rendering-Backend.
 
 - `_farbe(text, standard)`
-- `_mit_deckkraft(c, transparenz)`
+- `mit_deckkraft(c, transparenz)`
 - `fuell_dict(f)`
 - `ist_keine(f)`
 - `hauptfarbe(f)`
 - `fuell_style(f, rect)` — Der Stil der Füllung eines Teils in ``rect``; ``None`` bei keiner Füllung oder wenn nichts gesetzt ist.
 - `linie_stile(linie, standard_farbe, standard_breite)` — Die Linienstile eines Teils (mehrere bei ``kombiniert``: doppelt, dick-dünn …); leer bei „keine Linie“.
-- `_versatz(linie)`
+- `versatz(linie)`
 - `rahmen_zeichnen(b, rect, linie, standard_farbe, standard_breite)`
 - `effekt(fmt, name)`
 - `hat_effekte(fmt)`
@@ -2169,21 +2142,15 @@ Diagrammarten: Katalog der Untertypen (Gruppen der linken Liste im Fenster), Kom
 - `kombi_vorgabe(untertyp, anzahl)` — Belegung der Kombinationstabelle für eine fertige Kombination (die letzte Reihe ist Linie bzw. Säule).
 - `art(daten)`
 
-### `core/layout/drucklayout/ausgabe/diagramm/diagrammzeichner.py`
-
-- `namen_angewendet(kategorien, reihen, ausgeblendet, quelle)` — Namensquelle des Diagrammfilters anwenden, ohne die Daten zu ändern (``zeile1``, ``spalte_a``, ``keine``).
-- `_vorbereiten(d)`
-- `zeichne_diagramm(b, r, d, geo)` — Das Diagramm in ``r`` zeichnen. ``geo`` (optional) füllt sich mit den Rechtecken der Teile; → Hinweise zu dem, was nicht dargestellt wird.
-
 ### `core/layout/drucklayout/ausgabe/diagramm/diagrammzeichner_hilfen.py`
 
-Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.diagrammzeichner`` herausgelöst.
+Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst.
 
-- `_hell(c, f)`
-- `_dunkel(c, f)`
-- `_farbe(text, standard)`
-- `_reihenfarbe(v, i, nr)`
-- **class `_Z`**
+- `heller(c, f)`
+- `dunkler(c, f)`
+- `farbe_rgba(text, standard)`
+- `reihenfarbe(v, i, nr)`
+- **class `Zeichenlauf`**
   - `__init__(b, v, r, geo)`
   - `textformat(schluessel)`
   - `tx(schluessel, t, rect, ausr, valign, box, raender)` — Text nach dem Textformat des Teils ``schluessel`` (Größe, Winkel, Ränder, Effekte); → das Feld um den Text.
@@ -2192,14 +2159,25 @@ Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.diagramm
   - `text_(t, rect, ausr, valign, f, farbe)`
   - `teil(schluessel, rect)`
 
+## `core/layout/drucklayout/ausgabe/diagramm/zeichner`
+
+### `core/layout/drucklayout/ausgabe/diagramm/zeichner/__init__.py`
+
+Tür des Pakets ``core.layout.drucklayout.ausgabe.diagramm.zeichner``: der Diagrammzeichner, der die Diagrammarten aus ``core.diagramme`` zu einem Bild zusammensetzt. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/layout/drucklayout/ausgabe/diagramm/zeichner/diagrammzeichner.py`
+
+- `namen_angewendet(kategorien, reihen, ausgeblendet, quelle)` — Namensquelle des Diagrammfilters anwenden, ohne die Daten zu ändern (``zeile1``, ``spalte_a``, ``keine``).
+- `_vorbereiten(d)`
+- `zeichne_diagramm(b, r, d, geo)` — Das Diagramm in ``r`` zeichnen. ``geo`` (optional) füllt sich mit den Rechtecken der Teile; → Hinweise zu dem, was nicht dargestellt wird.
+
 ## `core/layout/drucklayout/ausgabe/objekte`
 
 ### `core/layout/drucklayout/ausgabe/objekte/__init__.py`
 
 Tür des Pakets ``core.layout.drucklayout.ausgabe.objekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/ausgabe/objekte/auswahlrenderer.py`
 
@@ -2246,7 +2224,14 @@ Bilder und Formen über das Rendering-Backend zeichnen (ohne Qt): Füllung, Bild
 - `form_pfad(s, r)` — Der Umriss der einfachen Grundformen in ``r``; ``None`` für Katalogformen, die das Backend nicht aus Grundformen baut.
 - `zeichne_form(b, s, rect, fuellbild, nachher)` — Eine Form in ``rect`` zeichnen (Schatten, Füllung, Kontur, Drehung, Deckkraft). ``False``, wenn die Art nur das Qt-Zeichnen der Anwendung kennt.
 
-### `core/layout/drucklayout/ausgabe/objekte/objektrenderer.py`
+## `core/layout/drucklayout/ausgabe/objekte/renderer`
+
+### `core/layout/drucklayout/ausgabe/objekte/renderer/__init__.py`
+
+Tür des Pakets ``core.layout.drucklayout.ausgabe.objekte.renderer``: der Objektrenderer, der Formen, Bilder, Diagramme und Text in Objekten zusammen zeichnet. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/layout/drucklayout/ausgabe/objekte/renderer/objektrenderer.py`
 
 Objekte des Dokumentmodells (``InlineObjekt``, ``FreiesObjekt``) über das Rendering-Backend zeichnen, ohne Qt.
 
@@ -2259,14 +2244,33 @@ Objekte des Dokumentmodells (``InlineObjekt``, ``FreiesObjekt``) über das Rende
 - `_form_text(b, rect, innen, form, engine)` — Der Text einer Form, mittig in ihr; ohne eigene Farbe weiß auf dunkler und schwarz auf heller Füllung.
 - `zeichne_textfeld(b, obj, rect, daten, engine)` — Ein Klartextfeld mit einem Format nativ zeichnen; für Runs, Ketten und Effekte bleibt das Bild der Rückfall.
 
+## `core/layout/drucklayout/ausgabe/schrift`
+
+### `core/layout/drucklayout/ausgabe/schrift/__init__.py`
+
+Tür des Pakets ``core.layout.drucklayout.ausgabe.schrift``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/layout/drucklayout/ausgabe/schrift/textpfad.py`
+
+Dokumenttext zeichnen, ohne dass die Zeichenfläche Schriften kennt: Die Glyphenkonturen kommen aus der Textsatz-Engine des Kerns (FreeType, HarfBuzz) und gehen als
+
+- `gemeinsame_engine()` — Die Engine, deren Schriftcache alle Zeichenvorgänge teilen.
+- `zeichne_text(b, text, position, font, style, engine)` — ``text`` mit der Grundlinie bei ``position.y`` ab ``position.x`` als gefüllte Glyphenpfade zeichnen.
+- `zeichne_text_kontur(b, text, font, origin, style, engine)` — Wie ``zeichne_text``, aber mit dem Stil des Aufrufers (Füllung und Kontur, zum Beispiel für WordArt).
+- **class `TextAusKern`** — Textkasten, Textmaße und Texteffekte für Zeichenflächen des Kerns, allein aus der Engine (``self.engine``) und ``draw_text`` / ``draw_path`` der Fläche.
+  - `_zeilen(text, font, breite, wrap)`
+  - `draw_text_box(text, rect, font, style, align, wrap, valign)`
+  - `text_bounds(text, rect, font, align, wrap)`
+  - `draw_text_path(text, font, origin, style)`
+  - `draw_text_effects(text, font, origin, color, effects, contour, highlight, width, line_height, ascent, underline)`
+
 ## `core/layout/drucklayout/ausgabe/seite`
 
 ### `core/layout/drucklayout/ausgabe/seite/__init__.py`
 
 Tür des Pakets ``core.layout.drucklayout.ausgabe.seite``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/ausgabe/seite/kopffuss.py`
 
@@ -2275,6 +2279,13 @@ Kopf- und Fußzeile einer Seite zeichnen, ohne Qt: Textstücke mit eigener Schri
 - `schrift(grund, fmt)` — Schrift einer Kopf-/Fußzeile aus ihrem Zeichenformat (``family``, ``size_pt``, ``bold``, ``italic``, ``script`` hoch/tief verkleinert).
 - `_mit_effekt(hf)`
 - `zeichne_zeile(b, engine, hf, rect, text_fn, ausrichtung, grund)` — Eine Kopf- oder Fußzeile in ``rect``. ``text_fn`` ersetzt Felder (Seitenzahl …) im Text. ``False``, wenn sie Texteffekte trägt und der Aufrufer sie anders zeichnen muss.
+
+### `core/layout/drucklayout/ausgabe/seite/renderer.py`
+
+Der Dokument-Renderer: zeichnet Seiten des Layout-Ergebnisses über das Dokumentmodell auf ein ``RenderTarget``. Seitenaufbau in ``seitenrenderer.py``, Text in
+
+- **class `DokumentRenderer`**(SeitenRenderer)
+  - `zeichne_seiten(b, dok, erg, indizes, zeilennummern_schrift)` — Mehrere Seiten nacheinander auf dasselbe Ziel (der Ursprung liegt für jede Seite an ihrer linken oberen Ecke; das Ziel richtet das der Aufrufer ein).
 
 ### `core/layout/drucklayout/ausgabe/seite/seitenrahmen.py`
 
@@ -2331,6 +2342,8 @@ Wasserzeichen einer Seite ohne Qt: Text oder Bild mit Lage, Größe, Drehung und
 
 ### `core/layout/drucklayout/ausgabe/tabelle/__init__.py`
 
+Tür des Pakets ``core.layout.drucklayout.ausgabe.tabelle``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `core/layout/drucklayout/ausgabe/tabelle/tabelle.py`
 
@@ -2344,7 +2357,7 @@ Füllung und Rahmen einer Tabellenzelle (und eines Rahmens im Text) als Zeichena
 
 ### `core/layout/drucklayout/ausgabe/tabelle/tabellenrenderer.py`
 
-Füllung und Rahmen von Tabellenzellen und Textrahmen des Dokumentmodells, ohne Qt: aus den Formaten (``core/document/formate.py``) entstehen
+Füllung und Rahmen von Tabellenzellen und Textrahmen des Dokumentmodells, ohne Qt: aus den Formaten (``core/dokument/formate.py``) entstehen
 
 - `_fuellung(text)`
 - `_kante(angabe)` — (Farbe, Breite in Bildpunkten, Art) einer Kantenangabe „Farbe\|Breite pt\|Art“; ``None`` ohne gültige Angabe.
@@ -2358,14 +2371,11 @@ Füllung und Rahmen von Tabellenzellen und Textrahmen des Dokumentmodells, ohne 
 
 Tür des Pakets ``core.layout.drucklayout.ausgabe.text``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/layout/drucklayout/ausgabe/text/texteffekte.py`
 
 Texteffekte im Kern, ohne Qt: Farbverlauf, Muster-/Textur-/Bildfüllung, Kontur, Schatten, Leuchten, Spiegelung und 3D-Tiefe über den Glyphenpfaden des Textes.
 
-- `effekt_lesen(wert)` — Der Effekt aus dem Zeichenformat (Wörterbuch oder JSON-Text); sonst leer.
 - `_farbe(text, standard, transparenz)`
 - `_abbilden(ops, a, b, c, d, e, f)` — Die Pfadanweisungen affin abgebildet: x' = a·x + c·y + e, y' = b·x + d·y + f.
 - `_schranken(ops)`
@@ -2385,20 +2395,6 @@ Texteffekte im Kern, ohne Qt: Farbverlauf, Muster-/Textur-/Bildfüllung, Kontur,
 - `_innerer_schatten(b, ops, s, box)` — Innerer Schatten: der Schatten der Fläche außerhalb des Textes, versetzt und weichgezeichnet, nur innerhalb der Buchstaben.
 - `_verlauf_kontur(b, bahnen, fx, box, breite)` — Konturlinie mit Farbverlauf: die Striche (auch Mehrfachlinien) als Maske, gefüllt mit dem Verlauf.
 - `zeichne_text_mit_effekt(b, engine, text, position, font, farbe, fx, kontur)` — Das Textstück ``text`` mit Grundlinie bei ``position.y`` samt Effekten: erst, was hinter dem Text liegt (Spiegelung, 3D-Tiefe, Schatten, Leuchten), dann der Text, dann
-
-### `core/layout/drucklayout/ausgabe/text/textpfad.py`
-
-Dokumenttext zeichnen, ohne dass die Zeichenfläche Schriften kennt: Die Glyphenkonturen kommen aus der Textsatz-Engine des Kerns (FreeType, HarfBuzz) und gehen als
-
-- `gemeinsame_engine()` — Die Engine, deren Schriftcache alle Zeichenvorgänge teilen.
-- `zeichne_text(b, text, position, font, style, engine)` — ``text`` mit der Grundlinie bei ``position.y`` ab ``position.x`` als gefüllte Glyphenpfade zeichnen.
-- `zeichne_text_kontur(b, text, font, origin, style, engine)` — Wie ``zeichne_text``, aber mit dem Stil des Aufrufers (Füllung und Kontur, zum Beispiel für WordArt).
-- **class `TextAusKern`** — Textkasten, Textmaße und Texteffekte für Zeichenflächen des Kerns, allein aus der Engine (``self.engine``) und ``draw_text`` / ``draw_path`` der Fläche.
-  - `_zeilen(text, font, breite, wrap)`
-  - `draw_text_box(text, rect, font, style, align, wrap, valign)`
-  - `text_bounds(text, rect, font, align, wrap)`
-  - `draw_text_path(text, font, origin, style)`
-  - `draw_text_effects(text, font, origin, color, effects, contour, highlight, width, line_height, ascent, underline)`
 
 ### `core/layout/drucklayout/ausgabe/text/textrenderer.py`
 
@@ -2454,11 +2450,114 @@ Zeichenzusätze am Text ohne Qt: Unterstreichungsarten, doppelt Durchgestrichene
 - `umschlossen(b, kasten, wie, farbe, groesse)` — Die Form um die Zeichen: „reduzieren“ legt sie eng an, „erweitern“ lässt dem Symbol Raum.
 - `ruby(b, engine, x0, x1, grundlinie, groesse, ruby_, farbe, familie)` — Der Leittext über dem Basistext, in kleinerer Schrift, nach der gewählten Ausrichtung.
 
+## `core/layout/drucklayout/ausgabe/ziele`
+
+### `core/layout/drucklayout/ausgabe/ziele/__init__.py`
+
+Tür des Pakets ``core.layout.drucklayout.ausgabe.ziele``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/layout/drucklayout/ausgabe/ziele/pdfziel.py`
+
+PDF-Zeichenfläche des Kerns: ein ``RenderBackend``, das Seiten direkt als PDF schreibt, ohne Qt und ohne weitere Bibliothek.
+
+- `_mal(m, a)` — Matrix ``m`` nach ``a`` angewendet (zuerst ``a``, dann ``m``).
+- `_z(v)`
+- `_hex_text(s)`
+- **class `_Bild`**
+  - `__init__(nr, breite, hoehe)`
+- **class `_Schriftobjekt`**
+  - `__init__(name, schrift, datei)`
+- **class `PdfZiel`**(TextAusKern, RenderBackend)
+  - `__init__(engine, titel, autor)`
+  - `neue_seite(breite_px, hoehe_px)`
+  - `_seite_abschliessen()`
+  - `_neu(inhalt)`
+  - `als_bytes()`
+  - `speichern(pfad)`
+  - `push_state(opacity, translate, rotate, clip, antialias, clip_ellipse, flip_h, flip_v)`
+  - `pop_state()`
+  - `_gs_name(ca, cs)`
+  - `_farbe(c)`
+  - `_paint(pfad, style)` — Pfad (PDF-Anweisungen) nach ``style`` füllen und/oder umranden.
+  - `_schranken(pfad)`
+  - `_verlauf(f)`
+  - `_kachelmuster(fuellung)` — Ein Kachelmuster (PDF ``PatternType 1``) mit der Kachel der Füllung, verankert im Benutzerkoordinatensystem; → Name in den Seitenressourcen.
+  - `_ellipse(cx, cy, rx, ry)`
+  - `_ops(ops)`
+  - `draw_path(ops, style, antialias, union)`
+  - `draw_rect(rect, style)`
+  - `draw_ellipse(center, rx, ry, style)`
+  - `draw_line(start, end, style)`
+  - `draw_shadow(ops, color, blur, dx, dy)` — Schatten: PDF kennt keinen Weichzeichner; die Kante wird aus mehreren, nach außen wachsenden und schwächer werdenden Schichten gestuft.
+  - `_schriftobjekt(font)`
+  - `draw_text(text, position, font, style)`
+  - `_schrift_schreiben(f)`
+  - `_xobjekt_rgba(w, h, puffer)` — Ein RGBA-Puffer als Bild-XObject (Farbe flach, Alpha als weiche Maske).
+  - `_puffer_zeichnen(w, h, puffer, rect)`
+  - `_bild_in_groesse(data, rect)`
+  - `apply_image_effects(data, rect, ellipse, effects)`
+  - `draw_effects_behind(data, rect, ellipse, effects)` — Leuchten, Schatten und Spiegelung hinter dem Bild: dieselben Puffer wie im Rasterer, als Bilder mit Alpha eingebettet.
+  - `draw_image(data, rect, smooth, wash, source_rect)`
+  - `_bild_lesen(daten)`
+  - `_jpeg(d)`
+  - `_png(d)`
+- `_entfiltern(roh, w, bpp, h)` — PNG-Zeilenfilter rückgängig machen (8 Bit je Kanal).
+
+### `core/layout/drucklayout/ausgabe/ziele/rasterziel.py`
+
+Rasterzeichenfläche des Kerns: ein ``RenderBackend``, das Seiten ohne Qt und ohne weitere Bibliothek in ein RGBA-Bild zeichnet (Editor-Ansicht, Druck, Bildexport).
+
+- `_fertig_merken(schluessel, zeilen)` — Merkt die Pixelzeilen eines abgetasteten Bildes; die am längsten nicht gebrauchten weichen, wenn der Speicher voll ist.
+- `_pt(m, x, y)`
+- `_mal(m, a)` — Matrix ``m`` nach ``a`` angewendet (zuerst ``a``, dann ``m``).
+- `_invers(m)`
+- `_flaeche(poly)`
+- `_kreis(cx, cy, r, n)`
+- `_ellipse(cx, cy, rx, ry, n)`
+- **class `RasterZiel`**(TextAusKern, RenderBackend)
+  - `__init__(engine, breite_px, hoehe_px, massstab, papier)`
+  - `als_rgba()`
+  - `push_state(opacity, translate, rotate, clip, antialias, clip_ellipse, flip_h, flip_v)`
+  - `pop_state()`
+  - `_ausschnitt(user_poly, ist_rechteck)`
+  - `_abdecken(polys, gerade, grenze)`
+  - `_zeile(y, x0, cov, farbe, shader)`
+  - `_fuellen(polys, gerade, farbe, shader)`
+  - `_flach(ops)`
+  - `_paint(teile, style, rechteck, gerade)`
+  - `draw_path(ops, style, antialias, union)`
+  - `draw_rect(rect, style)`
+  - `draw_ellipse(center, rx, ry, style)`
+  - `draw_line(start, end, style)`
+  - `draw_shadow(ops, color, blur, dx, dy)` — Schatten: die Abdeckung der Form, um (dx, dy) versetzt und mit Radius ``blur`` (Bildpunkte) weichgezeichnet (dreimal Kastenfilter ≈ Gauß).
+  - `draw_text(text, position, font, style)` — Waagerechter Text wird in Gerätegröße gerastert (scharf, Grundlinie auf ganzer Pixelzeile); gedrehter oder gespiegelter Text füllt die Glyphenpfade.
+  - `_strich(teile, breite, kappe, ecke, muster)`
+  - `_gestrichelt(pts, muster, geschlossen)`
+  - `_linie(pts, hw, kappe, ecke, geschlossen)`
+  - `_kachel_shader(fuellung)` — Farbe je Ausgabepixel aus der Kachel; die Kachel liegt im Benutzerkoordinatensystem (sie folgt Drehung und Zoom der Zeichenfläche).
+  - `_verlauf(f)`
+  - `_bild(daten, ziel_breite)`
+  - `draw_image(data, rect, smooth, wash, source_rect)`
+  - `_bild_kasten(data, rect, smooth, wash, source_rect)` — Für ein gerade liegendes Bild ohne Maske und Durchsicht: (Schlüssel, berührter Pixelkasten im Ausschnitt, Kästen der angeschnittenen Randpixel);
+  - `_bild_innen_schnell(bild, rect, smooth, wash, source_rect, innen, geraet, data)` — Ein deckendes Bild: die voll gedeckten Pixel ``innen`` in einem Zug abtasten und setzen (dieselben Abtastpunkte wie in ``_bild_fuellen``), die
+  - `_bild_fuellen(data, rect, polys, gerade, smooth, wash, source_rect, fertig)`
+  - `_massstab()`
+  - `_bild_in_groesse(data, rect)`
+  - `_puffer_zeichnen(w, h, puffer, rect)`
+  - `apply_image_effects(data, rect, ellipse, effects)`
+  - `draw_effects_behind(data, rect, ellipse, effects)` — Leuchten, Schatten und Spiegelung hinter dem Bild (in dieser Reihenfolge).
+- `_entpackt(daten)` — gzip-gepackte Vektorbilder (EMZ, WMZ, SVGZ) entpacken; höchstens 64 MB (Schutz vor gepackten Bomben).
+- `_vektor(daten, ziel_breite)` — EMF, WMF und SVG (auch gepackt) über die Interpreter des Kerns, gerastert; ``None``, wenn es kein solches Bild ist.
+- `bild_dekodieren(daten, ziel_breite)`
+- `metafile_rgba(blob, breite_px, hoehe_px, engine)` — Das EMF oder WMF gerastert: ``(breite, hoehe, RGBA)`` (doppelt so fein wie 96 dpi, höchstens ``MAX_SEITE_PX``); ``None``, wenn es kein lesbares Metafile ist.
+- `svg_rgba(daten, breite_px, engine)` — Das SVG gerastert: ``(breite, hoehe, RGBA)``; Größe aus ``width``/``height``/``viewBox`` (mindestens doppelt so fein wie 96 dpi, höchstens 3000 Pixel); sonst ``None``.
+
 ## `core/layout/seitenumbruch`
 
 ### `core/layout/seitenumbruch/__init__.py`
 
-Die Layout-Schicht von Lunivo Writer (Seitenplan, später Layout-Baum, Seitenaufteilung, Display-Liste). Siehe dokumentation/architektur/layout-schicht.md.
+Seitenplan und Platzvergabe der Layout-Schicht (Bereiche, Blattgröße, Ränder, Spalten). Siehe dokumentation/architektur/layout-schicht.md.
 
 
 ### `core/layout/seitenumbruch/seitenplan.py`
@@ -2523,8 +2622,6 @@ Platz im Seitenfluss ohne Qt: Blätter, gesetzte Zellen, Stand und Ergebnis des 
 
 Tür des Pakets ``core.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/listen/listen.py`
 
@@ -2539,8 +2636,6 @@ Listen und Nummerierung: Zahlenarten und die Marken (Nummer oder Aufzählungszei
 
 Tür des Pakets ``core.listen.aufzaehlungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/listen/aufzaehlungen/listen.py`
 
@@ -2556,8 +2651,6 @@ Aufzählungen und Nummerierungen: die Arten, die Lunivo zeichnet und in DOCX sch
 
 Tür des Pakets ``core.listen.mehrstufig``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/listen/mehrstufig/mehrstufig.py`
 
@@ -2586,8 +2679,6 @@ Mehrstufige Nummerierung („Gliederung nummeriert“: 1. / 1.1. / 1.1.1.): Defi
 
 Tür des Pakets ``core.objekte.anordnung``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/anordnung/image_object.py`
 
@@ -2638,6 +2729,8 @@ Shape object: aus ``core.objekte.anordnung.objekte`` herausgelöst.
 
 ### `core/objekte/basis/__init__.py`
 
+Tür des Pakets ``core.objekte.basis``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `core/objekte/basis/objektbearbeitung.py`
 
@@ -2670,8 +2763,6 @@ Objektoperationen der Sitzung: Bilder, Formen, Textfelder und andere grafische O
 
 Tür des Pakets ``core.objekte.bilder.modell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/bilder/modell/bildformat.py`
 
@@ -2694,8 +2785,6 @@ Bilddateien erkennen und vermessen, ohne Qt und ohne Bildbibliothek: Format am D
 
 Tür des Pakets ``core.objekte.formen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/formen/bildeffekte_daten.py`
 
@@ -2709,18 +2798,18 @@ Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildeffekte`` herausgelöst.
 
 ### `core/objekte/formen/formen_daten.py`
 
-Formen daten: aus ``vcl.qt.rendering.formen.formen`` herausgelöst.
+Formen daten: aus ``vcl.qt.rendering.formen.bedienung.formen`` herausgelöst.
 
 - `form_daten(o, breite, hoehe)`
 
 ### `core/objekte/formen/formen_stile_daten.py`
 
-Formen stile daten: aus ``vcl.qt.rendering.formen.formen_stile`` herausgelöst.
+Formen stile daten: aus ``vcl.qt.rendering.formen.bedienung.formen_stile`` herausgelöst.
 
 
 ### `core/objekte/formen/frei_objekt_daten.py`
 
-Frei objekt daten: aus ``vcl.qt.rendering.formen.frei_objekt`` herausgelöst.
+Frei objekt daten: aus ``vcl.qt.rendering.formen.freiobjekt.frei_objekt`` herausgelöst.
 
 - `form_daten_setzen(d, k, v)` — Bei einer Form: Farben der Form selbst, kein Kasten ums Bild.
 - `nach_groesse(neu)` — Nach dem Ziehen der Griffe: Textfeld, Form und Diagramm werden in der neuen Größe frisch gezeichnet; SmartArt skaliert nur.
@@ -2773,7 +2862,7 @@ Sprechblasen modell: aus ``vcl.qt.rendering.formen.sprechblasen`` herausgelöst.
 - `blasen_schrift(px)` — Die Schrift der Blasen als Beschreibung des Kerns: Grundschrift des Dokuments, Größe aus Bildpunkten (96 dpi) in Punkt. Keine Qt-Schrift.
 - `messen(engine, bl, breite, font)` — Höhe der Blase bei gegebener Breite (alles in Bildpunkten des Zeichengeräts); gemessen vom Kern mit der Textsatz-Maschine ``engine`` des Aufrufers.
 - `stapeln(anker_y, hoehen, unten, abstand)` — Obere Kanten der Blasen: so nah wie möglich an ihrem Anker, ohne sich zu überlappen (und nicht unter `unten`).
-- `_ortszeit(iso)` — „2026-10-22 12:11“ in der Ortszeit (die Datei speichert UTC; die Karte links zeigt auch Ortszeit).
+- `ortszeit(iso)` — „2026-10-22 12:11“ in der Ortszeit (die Datei speichert UTC; die Karte links zeigt auch Ortszeit).
 
 ## `core/objekte/smartart`
 
@@ -2781,21 +2870,19 @@ Sprechblasen modell: aus ``vcl.qt.rendering.formen.sprechblasen`` herausgelöst.
 
 Tür des Pakets ``core.objekte.smartart``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/smartart/smartart_daten.py`
 
-Smartart daten: aus ``vcl.qt.rendering.smartart.smartart`` herausgelöst.
+Smartart daten: aus ``vcl.qt.rendering.smartart.bedienung.smartart`` herausgelöst.
 
 - `punkte(text)` — [(Ebene, Text)] — die Ebene ergibt sich aus der Einrückung (je zwei Leerzeichen oder ein Tabulator).
 - `knoten_aus_text(text)` — Der Knotenbaum (flach, in Reihenfolge) aus dem eingerückten Text; Zeilen mit „• “ werden Aufzählungspunkte des Knotens davor.
 - `_glatt(kn)` — Ebenen so begrenzen, dass kein Knoten mehr als eine Ebene unter seinem Vorgänger steht (der erste steht auf Ebene 0).
 - `knoten_von(daten)` — Die Knoten des SmartArt als Kopie: aus ``daten["knoten"]``, sonst aus ``daten["text"]``.
 - `text_aus_knoten(kn)` — Der eingerückte Text zu den Knoten (Aufzählungspunkte als „• “-Zeilen eine Ebene tiefer).
-- `_knotentext(k)`
+- `knotentext(k)`
 - `_neue_id(kn)`
-- `_index(kn, ident)`
+- `knoten_index(kn, ident)`
 - `_ende(kn, i)` — Index hinter dem letzten Nachkommen von Knoten ``i`` (Ende seines Teilbaums).
 - `_geschwister(kn, i, richtung)` — Beginn des vorigen (-1) bzw. nächsten (+1) Geschwisters von ``i`` (gleiche Ebene, gleicher Elternknoten) oder None.
 - `form_einfuegen(kn, ident, wie, text)` — Neuen Knoten einfügen relativ zu ``ident`` (ohne gültige Auswahl: hinter den letzten obersten Knoten): ``nach`` (Geschwister dahinter), ``vor``
@@ -2811,7 +2898,7 @@ Smartart daten: aus ``vcl.qt.rendering.smartart.smartart`` herausgelöst.
 - `knoten_gewaehlt(d)` — Id des gewählten Knotens im SmartArt mit den Daten ``d`` oder None.
 - `knoten_waehlbar(d, ident)` — Ob der Knoten gewählt werden kann (``ident`` leer: die Auswahl aufheben geht immer, sofern es ein SmartArt gibt).
 - `knoten_text(d, ident)` — Der Text des Knotens (ohne Aufzählungspunkte) oder None.
-- `_format_mischen(fmt, kw)` — Angaben in ein Format einarbeiten: None/False entfernt, ``linie``/``text`` werden mit den vorhandenen Angaben zusammengeführt.
+- `format_mischen(fmt, kw)` — Angaben in ein Format einarbeiten: None/False entfernt, ``linie``/``text`` werden mit den vorhandenen Angaben zusammengeführt.
 - `format_lesen(d)` — Werte für die Seitenleiste: ``{"format": …, "gewaehlt": Id \| None}`` — das Format des gewählten Knotens, ohne Auswahl das von allen Knoten.
 - `kann(d, was, richtung)` — Ob ein Knotenbefehl gerade geht (zum Ausgrauen): ``level`` (erhoehen/reduzieren), ``verschieben`` (vor/zurueck), ``knoten`` (ein Knoten ist
 
@@ -2834,8 +2921,6 @@ Smartart zeichnen daten: aus ``vcl.qt.rendering.smartart.smartart_zeichnen`` her
 
 Tür des Pakets ``core.objekte.textfelder.modell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/textfelder/modell/formular_daten.py`
 
@@ -2857,6 +2942,15 @@ Formular daten: aus ``vcl.qt.rendering.textfelder.formular`` herausgelöst.
 - `alle_zuruecksetzen(s)` — Alle Felder der Sitzung ``s`` auf ihren Anfangswert (Platzhalter, leeres Kästchen) zurücksetzen. → Zahl der zurückgesetzten Felder.
 - `daten(dok)` — [(Name, Wert)] aller Felder mit Wert (ohne Platzhalter und Schaltflächen).
 - `nur_formulardaten(dok)` — „Nur Formulardaten drucken“ in der KOPIE ``dok``: Text außerhalb der Felder wird unsichtbar, Bilder entfallen. → Zahl der Felder.
+
+### `core/objekte/textfelder/modell/formularfelder.py`
+
+Formularfelder im Text: Textfeld, Kontrollkästchen, Schaltfläche. Arbeitet auf einer Bearbeitungssitzung (``s``); die Änderung gelangt über den Aufrufer
+
+- `form_textfeld(s, text)`
+- `form_kasten(s, beschriftung)`
+- `form_knopf(s, aufschrift)`
+- `kasten_ziel(s, pos)` — Die Auswahl und der neue Text für den Klick auf ein Kontrollkästchen ☐/☒ an Zeichenstelle ``pos``; ``None``, wenn dort keines steht.
 
 ### `core/objekte/textfelder/modell/frei_objekt_text_daten.py`
 
@@ -2880,8 +2974,6 @@ Wasserzeichen daten: aus ``vcl.qt.rendering.textfelder.wasserzeichen`` herausgel
 
 Tür des Pakets ``core.objekte.wordart``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/objekte/wordart/textfx_daten.py`
 
@@ -2911,6 +3003,8 @@ Textfx zeichen daten: aus ``vcl.qt.rendering.wordart.textfx_zeichen`` herausgel�
 
 ### `core/referenzen/literaturverzeichnis/__init__.py`
 
+Tür des Pakets ``core.referenzen.literaturverzeichnis``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `core/referenzen/literaturverzeichnis/literatur.py`
 
@@ -2926,7 +3020,7 @@ Quellen und Zitierweisen (APA, Harvard, IEEE, Chicago, DIN ISO 690).
 
 Eindeutiger Kurzname einer Quelle (Nachname + Jahr).
 
-- `quelle_tag(quellen, q)` — Eindeutiger Kurzname (Nachname + Jahr).
+- `quellen_kurzname(quellen, q)` — Eindeutiger Kurzname (Nachname + Jahr).
 
 ### `core/referenzen/literaturverzeichnis/zitat.py`
 
@@ -2937,6 +3031,8 @@ Zitate im Text einfügen: der Zitattext je Zitierweise, die Quelle wird bei Beda
 ## `core/referenzen/querverweise`
 
 ### `core/referenzen/querverweise/__init__.py`
+
+Tür des Pakets ``core.referenzen.querverweise``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/referenzen/querverweise/indexeintrag.py`
@@ -2995,7 +3091,7 @@ Textmarken (Lesezeichen): Liste, Namen prüfen, setzen, löschen, hinspringen un
 
 ### `core/suche/ersetzen/__init__.py`
 
-Paket.
+Tür des Pakets ``core.suche.ersetzen``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/suche/ersetzen/ersatzbearbeitung.py`
@@ -3006,14 +3102,45 @@ Ersetzen ganzer Absatzfolgen und der Zusatzdaten als je ein Schritt (Übernahme 
   - `absatzfolge_ersetzen(erste_id, anzahl, neue, listen, ressourcen, tippen, anhaengen, objekte)` — Ersetzt ``anzahl`` aufeinanderfolgende Absätze ab ``erste_id`` (im selben Textfluss) durch ``neue``.
   - `zusatzdaten_ersetzen(kommentare, noten, quellen, eigenschaften, anhaengen)` — Setzt Kommentare, Noten, Quellen und Dokumenteigenschaften (so wie sie die Oberfläche in ihrem Meta-Wörterbuch führt).
 
+## `core/suche/gehe_zu`
+
+### `core/suche/gehe_zu/__init__.py`
+
+Tür des Pakets ``core.suche.gehe_zu``: Sprungziele im Dokument („Gehe zu“). Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `core/suche/gehe_zu/gehe_zu.py`
+
+„Gehe zu“: Sprungziele im Dokument — Seite, Zeile (Absatz), Überschrift, Textmarke, Kommentar, Fußnote, Endnote, Tabelle, Bild,
+
+- `_kurz(t, n)`
+- `gehe_zu_stellen(dok)` — Absatz-Id → Stelle des Absatzanfangs im Rohtext.
+- `_seitenzahl(k)`
+- `maximum(k, art)` — Obergrenze für Seite und Zeile.
+- `seitenstart(k, n)` — Stelle des ersten Textes auf der Seite ``n`` (ab 1); hat die Seite keinen Text, der Anfang der nächsten mit Text.
+- `zeilenstart(k, n)`
+- `_ziele_ueberschrift(k)`
+- `_ziele_textmarke(k)`
+- `_ziele_beschriftung(k)`
+- `_ziele_kommentar(k)`
+- `_ziele_note(art)`
+- `gehe_zu_tabellen(bloecke, stellen)` — (Tabelle, Stelle des Tabellenanfangs) aller Tabellen in Dokumentreihenfolge (auch geschachtelte).
+- `_ziele_tabelle(k)`
+- `_objekte(k, nur_art)` — [(Stelle, Art)] aller Objekte (im Text und frei positioniert) in Dokumentreihenfolge.
+- `_ziele_bild(k)`
+- `_ziele_abschnitt(k)`
+- `ziele(k, art)` — [(Beschriftung, Position)] für die Listen-Arten.
+- `springen(k, pos)` — Setzt die Schreibmarke an ``pos``; die Oberfläche zeigt die Stelle auf die Meldung des Frameworks hin.
+- `sprungpositionen(k, element)` — Die Anfänge aller Elemente einer Art, der Reihe nach.
+- `_ziel_index_leer(alle, element, i, hier, richtung)` — Index für „Weiter“/„Zurück“ ohne Eingabe.
+- `sprungziel(k, element, eingabe, richtung)` — Wohin „Weiter“ (``richtung`` 1) oder „Zurück“ (-1) springt. ``eingabe``: leer = nächstes/voriges Element, „4“ = das vierte,
+
 ## `core/suche/textsuche`
 
 ### `core/suche/textsuche/__init__.py`
 
 Tür des Pakets ``core.suche.textsuche``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/suche/textsuche/suche.py`
 
@@ -3048,8 +3175,6 @@ Suchen und Ersetzen im Dokumentmodell, ohne Qt.
 
 Tür des Pakets ``core.tabellen.formatierung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/tabellen/formatierung/tabellenstil.py`
 
@@ -3063,12 +3188,10 @@ Tabellenformatvorlagen und Formatoptionen (Kopfzeile, gebänderte Zeilen, erste 
 
 Tür des Pakets ``core.tabellen.modell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/tabellen/modell/tabelle_einfuegen.py`
 
-Tabelle einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Tabelle einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `_tabelle(aendern, zeilen, kopf, breit)` — Fügt eine Tabelle mit Rahmen und dem Text je Zelle ein (erste Zeile als Kopfzeile, wenn ``kopf``).
 - `schnelltabelle(aendern, name)`
@@ -3128,7 +3251,7 @@ Der Zustand der Schreibmarke gegenüber einer Tabelle - an einer Stelle festgele
 
 ### `core/tabellen/zeilen/__init__.py`
 
-Paket.
+Tür des Pakets ``core.tabellen.zeilen``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/tabellen/zeilen/zeilenbearbeitung.py`
@@ -3143,17 +3266,17 @@ Zeilenbearbeitung: aus ``core.tabellen.modell.tabellenbearbeitung`` herausgelös
 
 ### `core/tabellen/zellen/__init__.py`
 
-Paket.
+Tür des Pakets ``core.tabellen.zellen``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `core/tabellen/zellen/zellenverbund.py`
 
 Zellenverbund: aus ``core.tabellen.modell.tabellenbearbeitung`` herausgelöst.
 
-- `_anker(gitter)`
+- `verbund_anker(gitter)`
 - `verbinden(gitter, zeile, spalte, zeilen, spalten)` — Verbindet das Rechteck zu einer Zelle. Gibt (Gitter, weggefallene leere Absätze) zurück.
 - `ist_leer(zelle)`
-- `_aufteilung(gesamt, teile_)`
+- `verbund_aufteilung(gesamt, teile_)`
 
 ## `core/text`
 
@@ -3161,8 +3284,6 @@ Zellenverbund: aus ``core.tabellen.modell.tabellenbearbeitung`` herausgelöst.
 
 Tür des Pakets ``core.text``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/text/ki_markdown.py`
 
@@ -3217,7 +3338,7 @@ Zahlen in anderer Schreibweise (Einfügen ▸ Zahl): 1,2,3 · A,B,C · I,II,III 
 
 ### `core/textsatz/__init__.py`
 
-Textsatz-Schnittstelle ohne Qt (Phase 6 der Qt-Entkopplung, siehe ``dokumentation/architektur/qt-entkopplung.md``).
+Textsatz-Schnittstelle ohne Qt (siehe ``dokumentation/architektur/qt-entkopplung.md``).
 
 
 ### `core/textsatz/bidi.py`
@@ -3300,6 +3421,8 @@ Zeilenumbruch aus den Vorschüben der Zeichen: Wortumbruch, zu lange Wörter bre
 
 ### `core/verzeichnisse/abbildungsverzeichnis/__init__.py`
 
+Tür des Pakets ``core.verzeichnisse.abbildungsverzeichnis``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `core/verzeichnisse/abbildungsverzeichnis/beschriftung.py`
 
@@ -3318,8 +3441,6 @@ Beschriftungen („Abbildung 1: Text“): Nummern, Liste der Beschriftungen und 
 
 Tür des Pakets ``core.verzeichnisse.inhaltsverzeichnis``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `core/verzeichnisse/inhaltsverzeichnis/verzeichnis.py`
 
@@ -3352,6 +3473,8 @@ Qt-freie Indexverarbeitung.
 
 ### `filter/docx/__init__.py`
 
+Tür des Pakets ``filter.docx``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `filter/docx/docx_bildeffekte.py`
 
@@ -3378,70 +3501,10 @@ Native Word-Diagramme (``c:chart`` in ``word/charts/``) lesen und als Bild darst
 
 ### `filter/docx/docx_dokument_leser.py`
 
-DOCX direkt in das Dokumentmodell (``core.document.Dokument``) lesen — ohne ``QTextDocument`` und ohne das bisherige Modell als Zwischenschritt.
+DOCX direkt in das Dokumentmodell (``core.dokument.Dokument``) lesen — ohne ``QTextDocument`` und ohne das bisherige Modell als Zwischenschritt.
 
-- **class `_Nicht`**(Exception) — Etwas, das dieser Leser nicht abbildet: der Aufrufer nimmt den bisherigen Weg.
-- `_name(e)`
-- `_val(e, attr)`
-- `_an(e, attr)` — Ein- und Ausschalter wie ``w:b``: vorhanden und nicht ausdrücklich aus.
-- `_zahl(wert, standard)`
-- `_farbe(wert)`
-- **class `_Stile`** — Docdefaults und Formatvorlagen (mit ``basedOn``-Kette) aus ``styles.xml``.
-  - `__init__(wurzel)`
-  - `kette(stil_id)`
-- `_rpr_dict(rpr)`
-- `_ppr_dict(ppr)`
-- `_bereinigt(f)`
-- **class `_Leser`**
+- **class `_Leser`**(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, LeserTabelle, LeserSeite)
   - `__init__(pfad)`
-  - `_teil(endung)` — Der Dokumentteil zu einer Beziehung (``footnotes``, ``endnotes``, ``comments``) als XML-Wurzel, sonst ``None``.
-  - `_noten_lesen(endung)`
-  - `_kommentare_lesen()`
-  - `_kommentare_erledigt()` — Die ``paraId``s der als erledigt markierten Kommentare (``word/commentsExtended.xml``, ``w15:done``).
-  - `_kommentar_id(nummer)`
-  - `_note(kind, art, f, aus)`
-  - `_zeichenformat(stil_id, run_stil, rpr)`
-  - `_roh(eltern, art, extra, ausser)` — Die Kinder von ``eltern``, die der Leser nicht abbildet, als XML-Texte (siehe ``docx_erhalt``).
-  - `_stilkette_xml(stil_id)` — Der Stil und seine Basisstile (der allgemeinste zuerst) als XML-Texte.
-  - `_zeichenvorlage(stil_id)` — Ein Zeichenstil der Datei als ``Formatvorlage`` der Art ``zeichen`` (einmal je Stil); ``None`` für den Standard-Absatzstil und unbekannte Stile.
-  - `_tabellenvorlage(stil_id)` — Ein Tabellenstil der Datei als ``Formatvorlage`` der Art ``tabelle`` (einmal je Stil); der Standardtabellenstil gilt als keiner.
-  - `_absatzformat(stil_id, ppr)` — Wirksames Absatzformat (Docdefaults, Stilkette, direkte Angaben) und die direkten Angaben allein. Tabulatoren der Stufen werden vereinigt, ``clear`` entfernt einen.
-  - `_nummerierung()`
-  - `_liste(num_id)`
-  - `_bild(drawing, inline)`
-  - `_diagramm(daten, inline)` — Natives Word-Diagramm als Objekt der Art „diagramm“: Rubriken, Reihen und Werte im Modell, gezeichnet vom Kern; der Diagrammteil bleibt zum Zurückschreiben erhalten.
-  - `_vml_textfeld(pict)` — Textfeld in VML, das in der Zeile steht, als Objekt der Art „textfeld“ (wie ein Textfeld in DrawingML); Schrift, Größe und Fettdruck aus der Absatzvorlage,
-  - `_zeichnung(drawing, aus)` — Eine Zeichnung im Lauf: im Text (``wp:inline``) oder frei verankert (``wp:anchor``).
-  - `_objekt(drawing, huelle)` — Bild, Form oder Textfeld der Zeichnung als Objekt des Modells (``huelle``: ``wp:inline`` oder ``wp:anchor``).
-  - `_frei_objekt(drawing, anker)` — Ein am Absatz oder an der Seite verankertes Bild als ``FreiesObjekt`` (Lage, Größe, Textumbruch).
-  - `_laeufe(absatz_el, stil_id, aus)`
-  - `_sdt_laeufe(sdt, stil_id, aus)` — Ein Inhaltssteuerelement im Text: die Läufe darin tragen ``docx_sdt`` (Gruppe und ``w:sdtPr``); der Schreiber fasst gleiche Gruppen wieder zusammen.
-  - `_sdt_bloecke(sdt)` — Ein Inhaltssteuerelement zwischen Absätzen (Block): die Absätze darin, jeder mit ``docx_sdt`` (Gruppe, ``w:sdtPr``, ``w:sdtEndPr``).
-  - `_lauf(r, stil_id, aus, link, marke)`
-  - `_alternativinhalt(kind, aus)`
-  - `_oder_roh(element, aus, versuch)` — Das Objekt abbilden; gelingt das nicht (Gruppen, SmartArt, VML außerhalb der Zeile, Formen mit besonderer Lage …), bleibt es als ``roh``-Objekt erhalten.
-  - `_thema()` — Die Farben des Dokumentdesigns (für Farben aus dem Farbschema); ohne Designdatei die Standardwerte von Office.
-  - `_gruppenbild(rid)` — Das Bild einer Gruppe als Ressource des Dokuments (Schlüssel), ``None`` wenn es fehlt oder kein bekanntes Rasterformat ist.
-  - `_gruppe(drawing, huelle)` — Eine Gruppe (``wpg:wgp``): ihre Teile (Formen, Textfelder, Bilder) zum Zeichnen; das Original bleibt für das Speichern erhalten.
-  - `_roh_objekt(element, grund, melden)` — Ein Objekt, das das Modell nicht abbildet, unverändert aufbewahren: der Quelltext (XML) und die Datenteile, auf die er verweist (Bilder, SmartArt-Daten …).
-  - `_laenge(aus)`
-  - `_text(text, f, aus)`
-  - `_vorlage(stil_id)` — Eine eigene Formatvorlage der Datei als ``Formatvorlage`` des Modells (einmal je Stil); ``None`` bei Zeichen- und Tabellenstilen.
-  - `absatz(p, ende_ok)`
-  - `_rahmen(tblpr, stil_id)`
-  - `_sechs_gleich(bd)` — Ob ``w:tblBorders`` alle sechs Kanten mit derselben Linie nennt (nur dann fasst das Modell sie vollständig).
-  - `tabelle(tbl)`
-  - `_zelle(tc)`
-  - `_textmarke_auf_blockebene(kind, n)` — Textmarke zwischen Absätzen (Anfang vor, Ende nach einem Absatz): wie im Absatz verfolgt; sie umschließt dann den Absatzinhalt. Versteckte (``_…``) bleiben außen vor.
-  - `bloecke(eltern)`
-  - `_tabelle_sicher(tbl)` — Die Tabelle als Block; lässt sie sich nicht abbilden, bleibt ihr Text (eine Zeile je Tabellenzeile, Zellen durch Tabulatoren getrennt).
-  - `_fremder_block(kind, n)` — Blockelemente ohne eigene Behandlung: Hüllen (Änderungen, Smarttags, eigenes XML) geben ihren Inhalt weiter, alles andere entfällt mit einer Meldung.
-  - `_text_hf(teil, vorher, ort)`
-  - `_text_hf_lesen(teil, ort)`
-  - `_verknuepft(s, ort)` — Gilt der Kopf-/Fußteil ``ort`` des Abschnitts als verknüpft (dann gelten die Bilder des Abschnitts davor)?
-  - `_hf_bild(drawing, ort, ausrichtung)` — Ein Bild in einer Kopf- oder Fußzeile als Seitenbild (``PageSettings.bilder``): im Text steht es oben bzw. unten am Rand der Zeile, verankert mit seiner Lage.
-  - `_raise(grund)`
-  - `seite(index, vorher)` — Seiteneinrichtung und Beginn des Abschnitts ``index`` (``w:sectPr`` in Dokumentreihenfolge).
   - `_ordnen(bloecke)` — Vor jeder Tabelle und am Ende eines Abschnitts steht ein Absatz.
   - `lesen()`
 - `lese_docx_dokument(path)` — → ``(Dokument, PageSettings, meta, IOReport)``. Wirft ``DocumentIOError``, auch wenn die Datei etwas enthält, das dieser Leser noch nicht abbildet
@@ -3536,9 +3599,142 @@ Füllungen und Linien von DrawingML-Formen (``a:spPr``): Farbe, Verlauf, Muster 
 - `custgeom_lesen(sp)` — Freie Geometrie (``a:custGeom``) als normalisierte Pfadanweisungen (0…1 der Zeichnungsgröße): ``{"ops": [...], "offen": bool}``; ``None``, wenn keine vorhanden ist.
 - `custgeom_xml(ops)` — Normalisierte Pfadanweisungen als ``a:custGeom`` (Pfad im 100000er-Raster).
 
+### `filter/docx/docx_leser_absatz.py`
+
+DOCX-Leser, Teil Absatz: der Inhalt eines Absatzes (Läufe, Verweise, Felder, Textmarken, Kommentarbereiche, Änderungen,
+
+- **class `LeserAbsatz`**
+  - `_laeufe(absatz_el, stil_id, aus)`
+  - `_sdt_laeufe(sdt, stil_id, aus)` — Ein Inhaltssteuerelement im Text: die Läufe darin tragen ``docx_sdt`` (Gruppe und ``w:sdtPr``); der Schreiber fasst gleiche Gruppen wieder zusammen.
+  - `_lauf(r, stil_id, aus, link, marke)`
+  - `_laenge(aus)`
+  - `_text(text, f, aus)`
+  - `absatz(p, ende_ok)`
+
+### `filter/docx/docx_leser_formate.py`
+
+DOCX-Leser, Teil Formate: wirksames Zeichen- und Absatzformat (Docdefaults, Stilkette, direkte Angaben), die erhaltenen
+
+- **class `LeserFormate`**
+  - `_zeichenformat(stil_id, run_stil, rpr)`
+  - `_roh(eltern, art, extra, ausser)` — Die Kinder von ``eltern``, die der Leser nicht abbildet, als XML-Texte (siehe ``docx_erhalt``).
+  - `_stilkette_xml(stil_id)` — Der Stil und seine Basisstile (der allgemeinste zuerst) als XML-Texte.
+  - `_zeichenvorlage(stil_id)` — Ein Zeichenstil der Datei als ``Formatvorlage`` der Art ``zeichen`` (einmal je Stil); ``None`` für den Standard-Absatzstil und unbekannte Stile.
+  - `_tabellenvorlage(stil_id)` — Ein Tabellenstil der Datei als ``Formatvorlage`` der Art ``tabelle`` (einmal je Stil); der Standardtabellenstil gilt als keiner.
+  - `_absatzformat(stil_id, ppr)` — Wirksames Absatzformat (Docdefaults, Stilkette, direkte Angaben) und die direkten Angaben allein. Tabulatoren der Stufen werden vereinigt, ``clear`` entfernt einen.
+  - `_vorlage(stil_id)` — Eine eigene Formatvorlage der Datei als ``Formatvorlage`` des Modells (einmal je Stil); ``None`` bei Zeichen- und Tabellenstilen.
+
+### `filter/docx/docx_leser_hilfen.py`
+
+DOCX-Leser, gemeinsame Werte und Hilfen: Namensräume, Zuordnungstabellen, das Zeichen für „nicht abbildbar“, kleine Lesehilfen für
+
+- **class `_Nicht`**(Exception) — Etwas, das dieser Leser nicht abbildet: der Aufrufer nimmt den bisherigen Weg.
+- `_name(e)`
+- `_val(e, attr)`
+- `_an(e, attr)` — Ein- und Ausschalter wie ``w:b``: vorhanden und nicht ausdrücklich aus.
+- `_zahl(wert, standard)`
+- `_farbe(wert)`
+- **class `_Stile`** — Docdefaults und Formatvorlagen (mit ``basedOn``-Kette) aus ``styles.xml``.
+  - `__init__(wurzel)`
+  - `kette(stil_id)`
+- `_rpr_dict(rpr)`
+- `_ppr_dict(ppr)`
+- `_bereinigt(f)`
+
+### `filter/docx/docx_leser_listen.py`
+
+DOCX-Leser, Teil Listen: ``numbering.xml`` lesen und die Listen der Datei mit allen Ebenen als ``ListenDefinition`` des
+
+- **class `LeserListen`**
+  - `_nummerierung()`
+  - `_liste(num_id)`
+
+### `filter/docx/docx_leser_noten.py`
+
+DOCX-Leser, Teil Noten und Kommentare: die Texte aus ``footnotes.xml``, ``endnotes.xml`` und ``comments.xml``, der
+
+- **class `LeserNoten`**
+  - `_teil(endung)` — Der Dokumentteil zu einer Beziehung (``footnotes``, ``endnotes``, ``comments``) als XML-Wurzel, sonst ``None``.
+  - `_noten_lesen(endung)`
+  - `_kommentare_lesen()`
+  - `_kommentare_erledigt()` — Die ``paraId``s der als erledigt markierten Kommentare (``word/commentsExtended.xml``, ``w15:done``).
+  - `_kommentar_id(nummer)`
+  - `_note(kind, art, f, aus)`
+
+### `filter/docx/docx_leser_objekte.py`
+
+DOCX-Leser, Teil Objekte: Bilder, Diagramme, Formen, Textfelder (DrawingML und VML) und Gruppen, im Text oder frei verankert;
+
+- **class `LeserObjekte`**
+  - `_bild(drawing, inline)`
+  - `_diagramm(daten, inline)` — Natives Word-Diagramm als Objekt der Art „diagramm“: Rubriken, Reihen und Werte im Modell, gezeichnet vom Kern; der Diagrammteil bleibt zum Zurückschreiben erhalten.
+  - `_vml_textfeld(pict)` — Textfeld in VML, das in der Zeile steht, als Objekt der Art „textfeld“ (wie ein Textfeld in DrawingML); Schrift, Größe und Fettdruck aus der Absatzvorlage,
+  - `_zeichnung(drawing, aus)` — Eine Zeichnung im Lauf: im Text (``wp:inline``) oder frei verankert (``wp:anchor``).
+  - `_objekt(drawing, huelle)` — Bild, Form oder Textfeld der Zeichnung als Objekt des Modells (``huelle``: ``wp:inline`` oder ``wp:anchor``).
+  - `_frei_objekt(drawing, anker)` — Ein am Absatz oder an der Seite verankertes Bild als ``FreiesObjekt`` (Lage, Größe, Textumbruch).
+  - `_alternativinhalt(kind, aus)`
+  - `_oder_roh(element, aus, versuch)` — Das Objekt abbilden; gelingt das nicht (Gruppen, SmartArt, VML außerhalb der Zeile, Formen mit besonderer Lage …), bleibt es als ``roh``-Objekt erhalten.
+  - `_thema()` — Die Farben des Dokumentdesigns (für Farben aus dem Farbschema); ohne Designdatei die Standardwerte von Office.
+  - `_gruppenbild(rid)` — Das Bild einer Gruppe als Ressource des Dokuments (Schlüssel), ``None`` wenn es fehlt oder kein bekanntes Rasterformat ist.
+  - `_gruppe(drawing, huelle)` — Eine Gruppe (``wpg:wgp``): ihre Teile (Formen, Textfelder, Bilder) zum Zeichnen; das Original bleibt für das Speichern erhalten.
+  - `_roh_objekt(element, grund, melden)` — Ein Objekt, das das Modell nicht abbildet, unverändert aufbewahren: der Quelltext (XML) und die Datenteile, auf die er verweist (Bilder, SmartArt-Daten …).
+
+### `filter/docx/docx_leser_seite.py`
+
+DOCX-Leser, Teil Seite: Seiteneinrichtung je Abschnitt (Größe, Ränder, Spalten, Seitenfarbe, Zeilennummern, Seitenzahlformat,
+
+- **class `LeserSeite`**
+  - `_text_hf(teil, vorher, ort)`
+  - `_text_hf_lesen(teil, ort)`
+  - `_verknuepft(s, ort)` — Gilt der Kopf-/Fußteil ``ort`` des Abschnitts als verknüpft (dann gelten die Bilder des Abschnitts davor)?
+  - `_hf_bild(drawing, ort, ausrichtung)` — Ein Bild in einer Kopf- oder Fußzeile als Seitenbild (``PageSettings.bilder``): im Text steht es oben bzw. unten am Rand der Zeile, verankert mit seiner Lage.
+  - `_raise(grund)`
+  - `seite(index, vorher)` — Seiteneinrichtung und Beginn des Abschnitts ``index`` (``w:sectPr`` in Dokumentreihenfolge).
+
+### `filter/docx/docx_leser_tabelle.py`
+
+DOCX-Leser, Teil Tabellen und Blöcke: Tabellen mit Rahmen, Lage, Gitter, verbundenen Zellen und Zeilenhöhen, die Folge der
+
+- **class `LeserTabelle`**
+  - `_rahmen(tblpr, stil_id)`
+  - `_sechs_gleich(bd)` — Ob ``w:tblBorders`` alle sechs Kanten mit derselben Linie nennt (nur dann fasst das Modell sie vollständig).
+  - `tabelle(tbl)`
+  - `_zelle(tc)`
+  - `_sdt_bloecke(sdt)` — Ein Inhaltssteuerelement zwischen Absätzen (Block): die Absätze darin, jeder mit ``docx_sdt`` (Gruppe, ``w:sdtPr``, ``w:sdtEndPr``).
+  - `_textmarke_auf_blockebene(kind, n)` — Textmarke zwischen Absätzen (Anfang vor, Ende nach einem Absatz): wie im Absatz verfolgt; sie umschließt dann den Absatzinhalt. Versteckte (``_…``) bleiben außen vor.
+  - `bloecke(eltern)`
+  - `_tabelle_sicher(tbl)` — Die Tabelle als Block; lässt sie sich nicht abbilden, bleibt ihr Text (eine Zeile je Tabellenzeile, Zellen durch Tabulatoren getrennt).
+  - `_fremder_block(kind, n)` — Blockelemente ohne eigene Behandlung: Hüllen (Änderungen, Smarttags, eigenes XML) geben ihren Inhalt weiter, alles andere entfällt mit einer Meldung.
+
 ### `filter/docx/docx_modell_schreiber.py`
 
-DOCX direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben — ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
+DOCX direkt aus dem Dokumentmodell (``core.dokument.Dokument``) schreiben — ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
+
+- **class `_Schreiber`**(SchreiberZeichen, SchreiberAbsatz, SchreiberListen, SchreiberObjekte, SchreiberNoten, SchreiberTabelle, SchreiberSeite, SchreiberStile)
+  - `__init__(dok, page, meta)`
+  - `schreiben()`
+- `docx_dokument_daten(dok, page, meta)` — Baut die DOCX-Datei im Speicher. Wirft ``DocumentIOError``, wenn das Dokument etwas enthält, das dieser Schreiber nicht abbildet (kein Rückfallweg).
+
+### `filter/docx/docx_schreiber_absatz.py`
+
+DOCX-Schreiber, Teil Absatz: Absatzformat, Läufe (mit Änderungsverfolgung und Verknüpfungen), umschlossene Zeichen, phonetische
+
+- **class `SchreiberAbsatz`**
+  - `_absatzformat(para, f)`
+  - `_umschlossen(para, text, f)` — Umschlossene Zeichen (``umschlossen``: „Form\|Vorlage“) als Feld ``EQ \o\ac(Form,Zeichen)``, wie Word sie schreibt; das Feldergebnis ist das Zeichen.
+  - `_ruby(run, f)` — Phonetisches Leitzeichen (``ruby``: „Leittext\|Ausrichtung\|Abstand\|Größe“) als ``w:ruby``: der Text des Laufs ist der Grundtext, der Leittext steht darüber.
+  - `_lauf(para, x, a)`
+  - `_marken(para, namen)` — Textmarken öffnen und schließen, damit genau die Läufe von ``namen`` in ihnen stehen.
+  - `_marke_ende(para, name)`
+  - `_feld(para, anweisung, laeufe, a)` — Ein Feld: Anfang, Anweisung, Trenner, das Ergebnis (die Läufe des Modells) und Ende.
+  - `absatz(container, a)`
+  - `_sdt_gruppe(x)` — Die Gruppe des Inhaltssteuerelements, in dem der Lauf oder das Objekt steht (``None``: in keinem).
+  - `_inhalte_schreiben(para, inhalte, a)` — Läufe, Objekte und Felder eines Stücks des Absatzes.
+  - `_sdt_umhuellen(eltern, vorher, marke)` — Alles, was seit ``vorher`` in ``eltern`` hinzugekommen ist, in ein ``w:sdt`` mit den erhaltenen Angaben (``w:sdtPr``, ggf. ``w:sdtEndPr``) setzen.
+
+### `filter/docx/docx_schreiber_hilfen.py`
+
+Gemeinsame Werte und Hilfen des DOCX-Schreibers: Maßumrechnung, die Namen der abgebildeten Formate, die Reihenfolge der Elemente nach
 
 - `_markenname(name)` — Textmarken in Word: Buchstaben, Ziffern und Unterstrich, höchstens 40 Zeichen, nicht mit einer Ziffer beginnend.
 - **class `_StilHuelle`** — Ein Stil als Ziel für ``_absatzformat`` (das ``paragraph_format`` und das Element, an dem ``w:pPr`` hängt).
@@ -3548,33 +3744,37 @@ DOCX direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben — oh
 - `_einfuegen(eltern, element, nachfolger)` — ``element`` vor das erste vorhandene Nachfolgerelement setzen (Reihenfolge nach dem Schema), sonst ans Ende.
 - `_themenschrift_entfernen(stil)` — Die Schriftart eines Stils gilt nur, wenn keine Themenschrift (``asciiTheme`` …) darüber steht.
 - `_farbe(wert)`
-- **class `_Schreiber`**
-  - `__init__(dok, page, meta)`
-  - `_zeichen(run, f)`
-  - `_zeichen_erweitert(run, f)` — Unterstreichungsart und -farbe, doppelt Durchgestrichen, Zeichenabstand, Skalierung, Position, Unterschneidung, Verstecktes, Raster, asiatische und komplexe
-  - `_stil_xml_einsetzen(v)` — Die Stile (Basisstile zuerst), die der Leser als XML erhalten hat, in ``styles.xml`` setzen, soweit es ihre Kennung dort noch nicht gibt.
-  - `_zeichenstil(name)` — Eine Zeichenvorlage des Modells als Zeichenstil der Datei anlegen (einmal).
-  - `_tabellenstil(name)` — Eine Tabellenvorlage des Modells als Tabellenstil der Datei anlegen (einmal); ``True``, wenn es sie jetzt gibt.
-  - `_schattierung(eltern, fuell)` — ``w:shd`` an die schemagerechte Stelle von ``w:rPr``, ``w:pPr`` oder ``w:tcPr`` setzen.
-  - `_absatzformat(para, f)`
+- `_xml(s)`
+
+### `filter/docx/docx_schreiber_listen.py`
+
+DOCX-Schreiber, Teil Listen: die Listen des Modells als ``w:abstractNum`` und ``w:num`` in ``numbering.xml``.
+
+- **class `SchreiberListen`**
   - `_numbering_teil()`
   - `_abstrakte_liste(lid)`
   - `_num(lid, neu_bei)`
-  - `_umschlossen(para, text, f)` — Umschlossene Zeichen (``umschlossen``: „Form\|Vorlage“) als Feld ``EQ \o\ac(Form,Zeichen)``, wie Word sie schreibt; das Feldergebnis ist das Zeichen.
-  - `_ruby(run, f)` — Phonetisches Leitzeichen (``ruby``: „Leittext\|Ausrichtung\|Abstand\|Größe“) als ``w:ruby``: der Text des Laufs ist der Grundtext, der Leittext steht darüber.
-  - `_lauf(para, x, a)`
+
+### `filter/docx/docx_schreiber_noten.py`
+
+DOCX-Schreiber, Teil Noten und Kommentare: Notenverweise im Text, ``footnotes.xml`` und ``endnotes.xml``, Kommentare und ihr
+
+- **class `SchreiberNoten`**
+  - `_notenreferenz(para, marke, f)` — Das Notenzeichen im Text als Verweis auf die Fuß- oder Endnote (Text der Note steht in ``footnotes.xml`` bzw. ``endnotes.xml``).
+  - `_noten_teile()` — ``footnotes.xml`` und ``endnotes.xml`` mit den Texten der Noten; Trennlinien haben die Nummern −1 und 0, die Noten zählen ab 1.
+  - `_kommentare()`
+  - `_kommentare_erweitert(kommentare)` — Gelöste Kommentare als ``word/commentsExtended.xml`` (``w15:done``), verknüpft über die ``w14:paraId`` des letzten Absatzes des Kommentars.
+
+### `filter/docx/docx_schreiber_objekte.py`
+
+DOCX-Schreiber, Teil Objekte: Bilder im Text und frei verankert, Formen und Textfelder, Diagramme, erhaltene Objekte, Verankerung
+
+- **class `SchreiberObjekte`**
   - `_frei(para, o)` — Ein frei verankertes Bild als ``wp:anchor`` (Lage, Größe, Textumbruch) im Absatz.
   - `_form_lauf(para, art, breite, hoehe, daten, lage)` — Form oder Textfeld als Lauf mit ``w:drawing``: das erhaltene Original (mit Größe aus dem Modell) oder, ohne Original, eine neu erzeugte Zeichnung.
   - `_fuellbild_rid(name)` — Die Beziehung (``rId``) zu einem Füllbild der Form; das Bild kommt aus den Ressourcen des Dokuments. ``None``, wenn es fehlt oder kein Rasterbild ist.
   - `_form_frei(para, o)`
   - `_verankern(zeichnung, o)` — Die Verankerung der Zeichnung (``wp:anchor``) mit Lage und Umbruch des Modells: Ein erhaltenes ``wp:anchor`` bekommt nur die Lage, ein ``wp:inline`` wird zum Anker.
-  - `_marken(para, namen)` — Textmarken öffnen und schließen, damit genau die Läufe von ``namen`` in ihnen stehen.
-  - `_marke_ende(para, name)`
-  - `_feld(para, anweisung, laeufe, a)` — Ein Feld: Anfang, Anweisung, Trenner, das Ergebnis (die Läufe des Modells) und Ende.
-  - `_notenreferenz(para, marke, f)` — Das Notenzeichen im Text als Verweis auf die Fuß- oder Endnote (Text der Note steht in ``footnotes.xml`` bzw. ``endnotes.xml``).
-  - `_noten_teile()` — ``footnotes.xml`` und ``endnotes.xml`` mit den Texten der Noten; Trennlinien haben die Nummern −1 und 0, die Noten zählen ab 1.
-  - `_kommentare()`
-  - `_kommentare_erweitert(kommentare)` — Gelöste Kommentare als ``word/commentsExtended.xml`` (``w15:done``), verknüpft über die ``w14:paraId`` des letzten Absatzes des Kommentars.
   - `_bildbytes(roh, breite)` — Die Bytes eines Rasterbildes für python-docx (JPEG, PNG, GIF, BMP, TIFF im Original). Andere Formate (SVG, WebP, Metafile) schreibt ``_bild_roh`` im
   - `_bild_roh(para, roh, x)` — Ein Bild, das python-docx nicht kennt (EMF, WMF, SVG, WebP), unverändert als Bildteil schreiben — nichts geht verloren, nichts wird umgerechnet.
   - `_diagramm_lauf(para, x)` — Ein beim Lesen erkanntes Word-Diagramm wieder als echtes Diagramm schreiben (Diagrammteil in ``word/charts``); ohne Erfolg bleibt es ein Bild.
@@ -3582,15 +3782,12 @@ DOCX direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben — oh
   - `_ohne_effekte(daten)` — Angaben eines Bildes, die DOCX hier nicht trägt (Effekte wie Schatten, Leuchten, Spiegelung, Zuschnitt), nicht still verwerfen: Der Bericht nennt sie.
   - `_roh_lauf(para, x, lage)` — Ein beim Lesen aufbewahrtes Objekt (``roh``: Gruppe, SmartArt, VML …) mit seinen Datenteilen unverändert zurückschreiben.
   - `_bild(para, x)`
-  - `absatz(container, a)`
-  - `_sdt_gruppe(x)` — Die Gruppe des Inhaltssteuerelements, in dem der Lauf oder das Objekt steht (``None``: in keinem).
-  - `_inhalte_schreiben(para, inhalte, a)` — Läufe, Objekte und Felder eines Stücks des Absatzes.
-  - `_sdt_umhuellen(eltern, vorher, marke)` — Alles, was seit ``vorher`` in ``eltern`` hinzugekommen ist, in ein ``w:sdt`` mit den erhaltenen Angaben (``w:sdtPr``, ggf. ``w:sdtEndPr``) setzen.
-  - `_kante(angabe)`
-  - `tabelle(container, t)`
-  - `_block_sdt(b)`
-  - `_block(container, b)`
-  - `bloecke(container, bloecke, erste_leer)` — Blöcke schreiben; in Zellen gehört der vorhandene leere Absatz dem ersten Block.
+
+### `filter/docx/docx_schreiber_seite.py`
+
+DOCX-Schreiber, Teil Seite: Seiteneinrichtung je Abschnitt, Bilder in Kopf- und Fußzeile, Seitenrahmen, Zeilennummern und
+
+- **class `SchreiberSeite`**
   - `seite_einrichten(s, p, beginn, k, vorher)` — Seiteneinrichtung des Abschnitts ``k`` (``s``: ``Section``); Kopf- und Fußzeilen, die denen des Abschnitts davor gleichen, bleiben mit ihnen verknüpft.
   - `_seitenbilder(s, p, k, vorher)` — Bilder der Kopf- und Fußzeilen (``PageSettings.bilder``) als verankerte Bilder in den Kopf- und Fußteilen des Abschnitts; gleichen sie denen des
   - `_seitenschmuck(s, p)` — Seitenrahmen (``w:pgBorders`` samt Einstellungen des Dokuments) und die erhaltenen Eigenschaften des Abschnitts.
@@ -3601,15 +3798,64 @@ DOCX direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben — oh
   - `_abschnittsende(ab, k, vorher)` — Der Abschnitt ``k`` endet: seine Einrichtung kommt als ``w:sectPr`` in den letzten Absatz.
   - `kopf_fuss(teil, hf, davor)`
   - `_kopf_format(run, fmt)`
+
+### `filter/docx/docx_schreiber_stile.py`
+
+DOCX-Schreiber, Teil Stile: die eingebauten Vorlagen des Modells auf die Word-Stile übertragen und eigene Absatzvorlagen als
+
+- **class `SchreiberStile`**
   - `stile()` — Die Eigenschaften der benutzten eingebauten Vorlagen aus dem Modell auf die Word-Stile übertragen.
   - `_eigener_stil(name)` — Eine eigene Absatzvorlage des Modells als Word-Stil anlegen (einmal) und ihren Namen geben.
-  - `schreiben()`
-- `_xml(s)`
-- `docx_dokument_daten(dok, page, meta)` — Baut die DOCX-Datei im Speicher. Wirft ``DocumentIOError``, wenn das Dokument etwas enthält, das dieser Schreiber nicht abbildet (kein Rückfallweg).
+
+### `filter/docx/docx_schreiber_tabelle.py`
+
+DOCX-Schreiber, Teil Tabellen und Blöcke: Tabellen mit Rahmen, Lage, Spaltenbreiten, Zeilenhöhen, verbundenen Zellen und die
+
+- **class `SchreiberTabelle`**
+  - `_kante(angabe)`
+  - `tabelle(container, t)`
+  - `_block_sdt(b)`
+  - `_block(container, b)`
+  - `bloecke(container, bloecke, erste_leer)` — Blöcke schreiben; in Zellen gehört der vorhandene leere Absatz dem ersten Block.
+
+### `filter/docx/docx_schreiber_zeichen.py`
+
+DOCX-Schreiber, Teil Zeichenformat: Schrift und Auszeichnungen eines Laufs, erweiterte Zeichenformate, Zeichen- und Tabellenvorlagen
+
+- **class `SchreiberZeichen`**
+  - `_zeichen(run, f)`
+  - `_zeichen_erweitert(run, f)` — Unterstreichungsart und -farbe, doppelt Durchgestrichen, Zeichenabstand, Skalierung, Position, Unterschneidung, Verstecktes, Raster, asiatische und komplexe
+  - `_stil_xml_einsetzen(v)` — Die Stile (Basisstile zuerst), die der Leser als XML erhalten hat, in ``styles.xml`` setzen, soweit es ihre Kennung dort noch nicht gibt.
+  - `_zeichenstil(name)` — Eine Zeichenvorlage des Modells als Zeichenstil der Datei anlegen (einmal).
+  - `_tabellenstil(name)` — Eine Tabellenvorlage des Modells als Tabellenstil der Datei anlegen (einmal); ``True``, wenn es sie jetzt gibt.
+  - `_schattierung(eltern, fuell)` — ``w:shd`` an die schemagerechte Stelle von ``w:rPr``, ``w:pPr`` oder ``w:tcPr`` setzen.
+
+## `filter/grenzen`
+
+### `filter/grenzen/__init__.py`
+
+Tür des Pakets ``filter.grenzen``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `filter/grenzen/import_grenzen.py`
+
+Grenzen für fremde Dokumente: werden geprüft, bevor ein Leser (DOCX, ODT, RTF) das Dokument verarbeitet.
+
+- **class `Grenzen`**
+- `_mb(n)`
+- `pruefe_dateigroesse(pfad, art, grenze)` — Größe der Datei gegen die Grenze prüfen. → Größe in Byte.
+- `_zu_gross(art, was)`
+- `pruefe_paket(pfad, art)` — Prüft ein ZIP-Paket, bevor irgendetwas daraus gelesen wird. Wirft DocumentIOError, sonst Rückkehr ohne Wert.
+- `_entpacken_zaehlen(z, info, art, grenze, rest, dtd_pruefen)` — Entpackt einen Eintrag nur zum Zählen. Prüft Größe, Gesamtgröße, Verhältnis und (bei XML) DTD/Entitäten.
+- `_tiefe_pruefen(daten)`
+- `sicheres_xml(daten)` — XML lesen wie ``ET.fromstring``, aber ohne DTD und Entitäten und mit Tiefengrenze. Wirft DocumentIOError.
+- `lxml_parser()` — lxml-Parser für selbst gelesene Teile: keine Entitäten, kein Netz, keine DTD, keine Riesenknoten.
 
 ## `filter/odt`
 
 ### `filter/odt/__init__.py`
+
+Tür des Pakets ``filter.odt``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `filter/odt/odt_basis.py`
@@ -3639,10 +3885,8 @@ Gemeinsame Bausteine zum Schreiben von ODT aus dem Dokumentmodell — ohne Qt: N
 
 ### `filter/odt/odt_dokument_leser.py`
 
-ODT/FODT direkt in das Dokumentmodell (``core.document.Dokument``) lesen — ohne das bisherige Modell und ohne ``QTextDocument`` als Zwischenschritt.
+ODT/FODT direkt in das Dokumentmodell (``core.dokument.Dokument``) lesen — ohne das bisherige Modell und ohne ``QTextDocument`` als Zwischenschritt.
 
-- `_zeichen(p, stile)`
-- `_absatz(p)`
 - **class `_DokLeser`**(_Leser)
   - `__init__(*args, **kwargs)`
   - `_bytes(element)`
@@ -3663,6 +3907,13 @@ ODT/FODT direkt in das Dokumentmodell (``core.document.Dokument``) lesen — ohn
   - `_tabelle(node)`
   - `dokument()`
 - `lese_odt_dokument(path, flach)` — → ``(Dokument, PageSettings, meta, IOReport)``.
+
+### `filter/odt/odt_formate_lesen.py`
+
+ODT lesen: Zeichen- und Absatzeigenschaften eines Stils in die Formate des Dokumentmodells umsetzen. Gebraucht vom Dokumentleser und von den Formen.
+
+- `_zeichen(p, stile)`
+- `_absatz(p)`
 
 ### `filter/odt/odt_formen.py`
 
@@ -3724,9 +3975,9 @@ Gemeinsame Hilfen der ODT-Leser, ohne Qt: Stile (``_Stile``), Seiteneinrichtung 
 
 ### `filter/odt/odt_modell_schreiber.py`
 
-ODT direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben — ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
+ODT direkt aus dem Dokumentmodell (``core.dokument.Dokument``) schreiben — ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
 
-- **class `_InhaltModell`**(_Inhalt) — ``content.xml`` aus dem Modell: überschreibt die Teile von ``_Inhalt``, die am QTextDocument hängen.
+- **class `_InhaltModell`**(_Inhalt) — ``content.xml`` aus dem Modell: überschreibt die Teile von ``_Inhalt``, die das Modell betreffen.
   - `__init__(dok, rep)`
   - `_absatz_stil_modell(f)`
   - `_text_stil_modell(f)`
@@ -3773,12 +4024,10 @@ Gemeinsame XML-Namensräume und Hilfsfunktionen für ODT/FODT.
 
 Tür des Pakets ``filter.pdf``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `filter/pdf/pdf_ausgabe.py`
 
-PDF-Ausgabe des Dokuments ohne Qt: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.pdfziel``.
+PDF-Ausgabe des Dokuments ohne Qt: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.ziele.pdfziel``.
 
 - `dokument_als_pdf(dokument, ziel, titel, autor, engine, erste, letzte, struktur, hinweise, seiten, layout_optionen)` — Das Dokument als PDF schreiben, ein Blatt je Seite. ``erste`` und ``letzte``: Seitenbereich (1-basiert, einschließlich). ``struktur``: Lesezeichen, Kommentarnotizen,
 
@@ -3886,7 +4135,7 @@ Gemeinsame Bausteine zum Schreiben von RTF aus dem Dokumentmodell — ohne Qt: M
 - `_mm(wert)`
 - `_px(wert)`
 - `_text(s)` — Text RTF-sicher: Steuerzeichen maskiert, alles außerhalb von ASCII als \uN? (UTF-16, mit Ersatzpaaren).
-- `_ausrichtung_seite(align, n)` — „außen“: ungerade (rechte) Seiten rechts, gerade links; „innen“ umgekehrt. Andere Werte bleiben.
+- `ausrichtung_seite(align, n)` — „außen“: ungerade (rechte) Seiten rechts, gerade links; „innen“ umgekehrt. Andere Werte bleiben.
 - `verluste_melden(rep, page, fmt)` — Was das Schreiben nach ``fmt`` (RTF, ODT) nicht mitnimmt — damit nichts still verloren geht.
 - **class `RtfBasis`** — Zustand und Tabellen eines RTF-Schreibers (Schriften, Farben, Bericht) sowie Seite, Kopf- und Fußzeile.
   - `_warn(text)`
@@ -3898,7 +4147,7 @@ Gemeinsame Bausteine zum Schreiben von RTF aus dem Dokumentmodell — ohne Qt: M
 
 ### `filter/rtf/rtf_dokument_leser.py`
 
-RTF direkt in das Dokumentmodell (``core.document.Dokument``) lesen — ohne das bisherige Modell als Zwischenschritt.
+RTF direkt in das Dokumentmodell (``core.dokument.Dokument``) lesen — ohne das bisherige Modell als Zwischenschritt.
 
 - `_hex(wert)`
 - `_zeichenformat(z, roh)`
@@ -3924,7 +4173,7 @@ RTF direkt in das Dokumentmodell (``core.document.Dokument``) lesen — ohne das
 
 ### `filter/rtf/rtf_modell_schreiber.py`
 
-RTF direkt aus dem Dokumentmodell (``core.document.Dokument``) schreiben, ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
+RTF direkt aus dem Dokumentmodell (``core.dokument.Dokument``) schreiben, ohne ``QTextDocument`` und ohne Umwandlung ins bisherige Modell.
 
 - **class `_RtfModell`**(RtfBasis)
   - `__init__(dok, page)`
@@ -3977,14 +4226,30 @@ RTF-Zerleger: zerlegt den Bytestrom in Tokens und führt Gruppenstapel, Textzeic
   - `_unicode_wort(g, w, z)`
   - `_tabellen_wort(g, w, z)`
 
+## `filter/speichern`
+
+### `filter/speichern/__init__.py`
+
+Tür des Pakets ``filter.speichern``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `filter/speichern/umwandlung.py`
+
+Das ``core.dokument.Dokument`` in die Bytes einer Datei umwandeln (DOCX, ODT, RTF, TXT) über die Qt-freien Schreiber. Es gibt keinen Rückfallweg.
+
+- `meta_aus_dokument(neu, meta)` — Das Meta-Wörterbuch der Schreiber aus den Zusatzdaten des Dokuments; Einträge, die das Dokument nicht kennt, bleiben aus ``meta`` erhalten.
+- `dokument_daten(path, modell, page, meta)` — Der Inhalt der Datei ``path`` (das Format folgt der Endung): → (Bytes, Bericht des Schreibers, Kennwort zum Verschlüsseln oder ``None``).
+
 ## `filter/txt`
 
 ### `filter/txt/__init__.py`
 
+Tür des Pakets ``filter.txt``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `filter/txt/txt_modell.py`
 
-Qt-freie Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core.document.Dokument``).
+Qt-freie Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core.dokument.Dokument``).
 
 - `textdatei_lesen(path)` — UTF-8 (mit BOM), Windows-1252 oder Latin-1 wie der bisherige Textleser dekodieren.
 - `dokument_laden(path)` — Eine Textdatei als ``Dokument`` (ein Abschnitt, ein Absatz je Zeile) laden → (Dokument, Seiteneinrichtung).
@@ -3996,8 +4261,6 @@ Qt-freie Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core
 
 Filter XLSX: ein einfaches Tabellenblatt schreiben und lesen (Austausch kleiner Datentabellen mit einem Tabellenprogramm).
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `filter/xlsx/tabellenblatt.py`
 
@@ -4027,8 +4290,6 @@ Anwendungskern: Befehle (commands), Pfade — ohne Oberflächenlogik.
 
 Tür des Pakets ``framework.anbindung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/festwerte.py`
 
@@ -4044,8 +4305,6 @@ Unveränderliche Kopien reiner Daten des Kerns: Was das Framework an die Oberfl�
 
 Tür des Pakets ``framework.anbindung.absatzoptionen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/absatzoptionen/anbindung.py`
 
@@ -4061,8 +4320,6 @@ Anbindung an ``core.formatierung.absatz.absatzoptionen``: reine Daten und Rechen
 
 Tür des Pakets ``framework.anbindung.autokorrektur``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/autokorrektur/anbindung.py`
 
@@ -4076,8 +4333,6 @@ Anbindung an ``core.korrektur.rechtschreibung.autokorrektur``: reine Daten und R
 
 Tür des Pakets ``framework.anbindung.bildeffekte_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/bildeffekte_daten/anbindung.py`
 
@@ -4094,8 +4349,6 @@ Anbindung an ``core.objekte.formen.bildeffekte_daten``: reine Daten und Rechenfu
 
 Tür des Pakets ``framework.anbindung.bildformat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/bildformat/anbindung.py`
 
@@ -4113,8 +4366,6 @@ Anbindung an ``core.objekte.bilder.modell.bildformat``: reine Daten und Rechenfu
 
 Tür des Pakets ``framework.anbindung.diagramm_format_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/diagramm_format_daten/anbindung.py`
 
@@ -4134,8 +4385,6 @@ Anbindung an ``core.diagramme.formatierung.diagramm_format_daten``: reine Daten 
 
 Tür des Pakets ``framework.anbindung.diagramm_stile_modell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/diagramm_stile_modell/anbindung.py`
 
@@ -4151,8 +4400,6 @@ Anbindung an ``core.diagramme.formatierung.diagramm_stile_modell``: reine Daten 
 
 Tür des Pakets ``framework.anbindung.diagramm_zusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/diagramm_zusatz/anbindung.py`
 
@@ -4175,8 +4422,6 @@ Anbindung an ``core.diagramme.daten.diagramm_zusatz``: reine Daten und Rechenfun
 
 Tür des Pakets ``framework.anbindung.diagrammtypen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/diagrammtypen/anbindung.py`
 
@@ -4202,8 +4447,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.diagramm.diagrammtypen``: reine D
 
 Tür des Pakets ``framework.anbindung.dokument``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/dokument/anbindung.py`
 
@@ -4218,8 +4461,6 @@ Anbindung an ``core.dokument.dokument``: reine Daten und Rechenfunktionen des Ke
 
 Tür des Pakets ``framework.anbindung.einfuegen_hilfen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/einfuegen_hilfen/anbindung.py`
 
@@ -4233,8 +4474,6 @@ Anbindung an ``core.bearbeitung.einfuegen_hilfen``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.felder_text_kern``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/felder_text_kern/anbindung.py`
 
@@ -4248,8 +4487,6 @@ Anbindung an ``core.dokument.felder_text_kern``: reine Daten und Rechenfunktione
 
 Tür des Pakets ``framework.anbindung.formatwerte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/formatwerte/anbindung.py`
 
@@ -4270,8 +4507,6 @@ Anbindung an ``core.layout.drucklayout.formatwerte``: reine Daten und Rechenfunk
 
 Tür des Pakets ``framework.anbindung.formen_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/formen_daten/anbindung.py`
 
@@ -4293,8 +4528,6 @@ Anbindung an ``core.objekte.formen.formen_daten``: reine Daten und Rechenfunktio
 
 Tür des Pakets ``framework.anbindung.formen_stile_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/formen_stile_daten/anbindung.py`
 
@@ -4309,8 +4542,6 @@ Anbindung an ``core.objekte.formen.formen_stile_daten``: reine Daten und Rechenf
 
 Tür des Pakets ``framework.anbindung.frei_objekt_text_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/frei_objekt_text_daten/anbindung.py`
 
@@ -4333,8 +4564,6 @@ Anbindung an ``core.objekte.textfelder.modell.frei_objekt_text_daten``: reine Da
 
 Tür des Pakets ``framework.anbindung.freie_bilder_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/freie_bilder_daten/anbindung.py`
 
@@ -4351,8 +4580,6 @@ Anbindung an ``core.objekte.formen.freie_bilder_daten``: reine Daten und Rechenf
 
 Tür des Pakets ``framework.anbindung.fund``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/fund/anbindung.py`
 
@@ -4389,8 +4616,6 @@ Funde der Schreibhilfe für die Oberfläche: ein eigener, unveränderlicher Fund
 
 Tür des Pakets ``framework.anbindung.geometrie``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/geometrie/anbindung.py`
 
@@ -4404,8 +4629,6 @@ Anbindung an ``core.layout.drucklayout.geometrie``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.grundformen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/grundformen/anbindung.py`
 
@@ -4419,8 +4642,6 @@ Anbindung an ``core.geometrie.grundformen``: reine Daten und Rechenfunktionen de
 
 Tür des Pakets ``framework.anbindung.inkrement``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/inkrement/anbindung.py`
 
@@ -4436,8 +4657,6 @@ Anbindung an ``core.korrektur.inkrement``: reine Daten und Rechenfunktionen des 
 
 Tür des Pakets ``framework.anbindung.ki_markdown``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/ki_markdown/anbindung.py`
 
@@ -4453,8 +4672,6 @@ Anbindung an ``core.text.ki_markdown``: reine Daten und Rechenfunktionen des Ker
 
 Tür des Pakets ``framework.anbindung.linie_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/linie_daten/anbindung.py`
 
@@ -4470,8 +4687,6 @@ Anbindung an ``core.objekte.formen.linie_daten``: reine Daten und Rechenfunktion
 
 Tür des Pakets ``framework.anbindung.linien``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/linien/anbindung.py`
 
@@ -4485,8 +4700,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.objekte.linien``: reine Daten und
 
 Tür des Pakets ``framework.anbindung.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/listen/anbindung.py`
 
@@ -4504,8 +4717,6 @@ Anbindung an ``core.listen.aufzaehlungen.listen``: reine Daten und Rechenfunktio
 
 Tür des Pakets ``framework.anbindung.listen_listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/listen_listen/anbindung.py`
 
@@ -4520,8 +4731,6 @@ Anbindung an ``core.listen.listen``: reine Daten und Rechenfunktionen des Kerns,
 
 Tür des Pakets ``framework.anbindung.mehrstufig``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/mehrstufig/anbindung.py`
 
@@ -4545,8 +4754,6 @@ Anbindung an ``core.listen.mehrstufig.mehrstufig``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.objekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/objekte/anbindung.py`
 
@@ -4561,8 +4768,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.objekte.objekte``: reine Daten un
 
 Tür des Pakets ``framework.anbindung.pruefung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/pruefung/anbindung.py`
 
@@ -4576,8 +4781,6 @@ Anbindung an ``core.korrektur.rechtschreibung.pruefung``: reine Daten und Rechen
 
 Tür des Pakets ``framework.anbindung.schriften``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/schriften/anbindung.py`
 
@@ -4592,8 +4795,6 @@ Anbindung an die Schriftdatenbank des Kerns (``core.formatierung.schrift``): wel
 
 Tür des Pakets ``framework.anbindung.seite``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/seite/anbindung.py`
 
@@ -4611,8 +4812,6 @@ Anbindung an ``core.dokument.abschnitte.seite``: reine Daten und Rechenfunktione
 
 Tür des Pakets ``framework.anbindung.seitenrahmen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/seitenrahmen/anbindung.py`
 
@@ -4626,8 +4825,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.seite.seitenrahmen``: reine Daten
 
 Tür des Pakets ``framework.anbindung.seitenzahl``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/seitenzahl/anbindung.py`
 
@@ -4644,8 +4841,6 @@ Anbindung an ``core.dokument.kopf_fusszeilen.seitenzahl``: reine Daten und Reche
 
 Tür des Pakets ``framework.anbindung.statistik``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/statistik/anbindung.py`
 
@@ -4659,8 +4854,6 @@ Anbindung an ``core.text.statistik``: reine Daten und Rechenfunktionen des Kerns
 
 Tür des Pakets ``framework.anbindung.suche``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/suche/anbindung.py`
 
@@ -4675,8 +4868,6 @@ Anbindung an ``core.suche.textsuche.suche``: reine Daten und Rechenfunktionen de
 
 Tür des Pakets ``framework.anbindung.tabelle_text``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/tabelle_text/anbindung.py`
 
@@ -4691,8 +4882,6 @@ Anbindung an ``core.tabellen.modell.tabelle_text``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.tabelleneigenschaften``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/tabelleneigenschaften/anbindung.py`
 
@@ -4706,8 +4895,6 @@ Anbindung an ``core.tabellen.modell.tabelleneigenschaften``: reine Daten und Rec
 
 Tür des Pakets ``framework.anbindung.tabellenstil``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/tabellenstil/anbindung.py`
 
@@ -4722,8 +4909,6 @@ Anbindung an ``core.tabellen.formatierung.tabellenstil``: reine Daten und Rechen
 
 Tür des Pakets ``framework.anbindung.tabfuell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/tabfuell/anbindung.py`
 
@@ -4737,8 +4922,6 @@ Anbindung an ``core.formatierung.absatz.tabfuell``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.texteffekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/texteffekte/anbindung.py`
 
@@ -4752,8 +4935,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.text.texteffekte``: reine Daten u
 
 Tür des Pakets ``framework.anbindung.textfx_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/textfx_daten/anbindung.py`
 
@@ -4769,8 +4950,6 @@ Anbindung an ``core.objekte.wordart.textfx_daten``: reine Daten und Rechenfunkti
 
 Tür des Pakets ``framework.anbindung.verzeichnis``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/verzeichnis/anbindung.py`
 
@@ -4784,8 +4963,6 @@ Anbindung an ``core.verzeichnisse.inhaltsverzeichnis.verzeichnis``: reine Daten 
 
 Tür des Pakets ``framework.anbindung.vorhersage``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/vorhersage/anbindung.py`
 
@@ -4801,8 +4978,6 @@ Anbindung an ``core.korrektur.woerterbuecher.vorhersage``: reine Daten und Reche
 
 Tür des Pakets ``framework.anbindung.vorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/vorlagen/anbindung.py`
 
@@ -4817,8 +4992,6 @@ Anbindung an ``core.dokument.vorlagen``: reine Daten und Rechenfunktionen des Ke
 
 Tür des Pakets ``framework.anbindung.wordartobjekt``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/wordartobjekt/anbindung.py`
 
@@ -4835,8 +5008,6 @@ Anbindung an ``core.layout.drucklayout.ausgabe.text.wordartobjekt``: reine Daten
 
 Tür des Pakets ``framework.anbindung.zahlformat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/zahlformat/anbindung.py`
 
@@ -4851,8 +5022,6 @@ Anbindung an ``core.text.zahlformat``: reine Daten und Rechenfunktionen des Kern
 
 Tür des Pakets ``framework.anbindung.zeichenzusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/zeichenzusatz/anbindung.py`
 
@@ -4870,8 +5039,6 @@ Anbindung an ``core.formatierung.schrift.zeichenzusatz``: reine Daten und Rechen
 
 Tür des Pakets ``framework.anbindung.zusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/anbindung/zusatz/anbindung.py`
 
@@ -4887,8 +5054,6 @@ Anbindung an ``core.dokument.zusatz``: reine Daten und Rechenfunktionen des Kern
 
 Tür des Pakets ``framework.befehle``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/aenderung.py`
 
@@ -4915,8 +5080,6 @@ Verteiler: ordnet den Namen eines Befehls seiner Ausführung zu. Jede Funktion (
 
 Tür des Pakets ``framework.befehle.ansicht``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/ansicht/ausgabe.py`
 
@@ -4983,22 +5146,22 @@ Das gesetzte Dokument der Ansicht: Das Framework rechnet und hält das Layout je
 - `_ergebnis(kennung)`
 - `_kasten(r)`
 - `_position(stelle)`
-- `berechnen(kennung)` — Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet); → Nummer des Standes.
-- `verwerfen(kennung)` — Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt.
-- `option_setzen(kennung, name, wert)` — Eine Option des Layouts der Ansicht (``buchstaben``, ``wort``, ``zeilenluft``, ``versteckt``, ``web``, ``gliederung`` …); → ob sie sich geändert hat.
-- `silben_setzen(kennung, einstellung)` — Lesehilfe „Silbenfarben“ für das Layout der Ansicht (reine Anzeige, das Dokument bleibt unverändert); → ob sich die Option geändert hat.
-- `seitenzahl(kennung)`
-- `blattmasse(kennung)` — Je Seite (Breite und Höhe in Bildpunkten im Weblayout, sonst 0; Blattbreite und -höhe in mm oder ``None``; y der Blattoberkante im Blattraum).
-- `seite(kennung, index)` — Die Seite ``index`` mit ihren Plätzen.
-- `objekte(kennung)` — Id eines freien Objekts → (Seitenindex, Rechteck).
-- `cursor(kennung, stelle)` — (Seite, Punkt) der oberen linken Ecke der Zeile, in der die Schreibmarke vor der Stelle steht.
-- `cursor_rechteck(kennung, stelle)` — (Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist.
-- `treffer(kennung, seite_nr, x, y)` — Die Textstelle für einen Punkt auf der Seite (die nächste Textzeile); ``None``, wenn die Seite keinen Text hat.
-- `objekt_bei(kennung, seite_nr, x, y)` — Id des obersten freien Objekts an dem Punkt der Seite, sonst ``None``.
-- `seite_von(kennung, absatz_id)` — Der Index der Seite, auf der der Absatz beginnt.
-- `reihenfolge(kennung)` — Ids der gesetzten Absätze in Lesereihenfolge.
-- `bewegen(kennung, stelle, art, x)` — Die Stelle nach der Bewegung ``art`` und der gemerkte x-Wert (Spalte bei „hoch“/„runter“).
-- `wort_bei(kennung, stelle)` — Anfang und Ende des Wortes an der Stelle (für den Doppelklick).
+- `layout_berechnen(kennung)` — Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet); → Nummer des Standes.
+- `layout_verwerfen(kennung)` — Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt.
+- `layout_option_setzen(kennung, name, wert)` — Eine Option des Layouts der Ansicht (``buchstaben``, ``wort``, ``zeilenluft``, ``versteckt``, ``web``, ``gliederung`` …); → ob sie sich geändert hat.
+- `layout_silben_setzen(kennung, einstellung)` — Lesehilfe „Silbenfarben“ für das Layout der Ansicht (reine Anzeige, das Dokument bleibt unverändert); → ob sich die Option geändert hat.
+- `layout_seitenzahl(kennung)`
+- `layout_blattmasse(kennung)` — Je Seite (Breite und Höhe in Bildpunkten im Weblayout, sonst 0; Blattbreite und -höhe in mm oder ``None``; y der Blattoberkante im Blattraum).
+- `layout_seite(kennung, index)` — Die Seite ``index`` mit ihren Plätzen.
+- `layout_objekte(kennung)` — Id eines freien Objekts → (Seitenindex, Rechteck).
+- `layout_cursor(kennung, stelle)` — (Seite, Punkt) der oberen linken Ecke der Zeile, in der die Schreibmarke vor der Stelle steht.
+- `layout_cursor_rechteck(kennung, stelle)` — (Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist.
+- `layout_treffer(kennung, seite_nr, x, y)` — Die Textstelle für einen Punkt auf der Seite (die nächste Textzeile); ``None``, wenn die Seite keinen Text hat.
+- `layout_objekt_bei(kennung, seite_nr, x, y)` — Id des obersten freien Objekts an dem Punkt der Seite, sonst ``None``.
+- `layout_seite_von(kennung, absatz_id)` — Der Index der Seite, auf der der Absatz beginnt.
+- `layout_reihenfolge(kennung)` — Ids der gesetzten Absätze in Lesereihenfolge.
+- `layout_bewegen(kennung, stelle, art, x)` — Die Stelle nach der Bewegung ``art`` und der gemerkte x-Wert (Spalte bei „hoch“/„runter“).
+- `layout_wort_bei(kennung, stelle)` — Anfang und Ende des Wortes an der Stelle (für den Doppelklick).
 
 ### `framework/befehle/ansicht/lesehilfe.py`
 
@@ -5025,7 +5188,7 @@ Die Bilder der Ansicht: Blatt, durchsichtige Ebene darüber (Auswahl, Markup, We
 Silbenfarben (Lesehilfe): Abfragen und Befehle. Die Einstellungen liegen im JSON-Speicher, die Silben und Farben berechnet der Kern.
 
 - `_einstellung(k)`
-- `katalog()` — Paletten, Darstellungen, Beispieltext, Wortmuster und Standardwerte.
+- `silbenfarben_katalog()` — Paletten, Darstellungen, Beispieltext, Wortmuster und Standardwerte.
 - `einstellung_lesen(e)` — Die Einstellungen als eine Beschreibung mit allen Feldern (fehlende oder ungültige Werte bekommen den Standard).
 - `einstellung_speichern(e, k)`
 - `neue_einstellung(**felder)` — Eine Einstellung aus den Standardwerten, mit den angegebenen Feldern überschrieben.
@@ -5038,7 +5201,7 @@ Silbenfarben (Lesehilfe): Abfragen und Befehle. Die Einstellungen liegen im JSON
 Sprechblasen (Kommentare und Änderungen im Seitenrand): Abfragen. Einstellungen, Blasen, Maße und Stapelung berechnet der Kern; die Oberfläche
 
 - `_einstellung(k)`
-- `katalog()` — Auswahlmöglichkeiten, Standardwerte und Maße.
+- `sprechblasen_katalog()` — Auswahlmöglichkeiten, Standardwerte und Maße.
 - `konfig_lesen(e)` — Die Einstellungen der Sprechblasen (fehlende oder ungültige Werte bekommen den Standard).
 - `breite_mm(konfig)`
 - `aktiv(konfig)`
@@ -5074,8 +5237,6 @@ Vorschau im Dokumentfenster: abgeleitete Fassungen eines Dokuments als Nebendoku
 
 Tür des Pakets ``framework.befehle.bearbeiten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/bearbeiten/abbilder.py`
 
@@ -5240,18 +5401,20 @@ Abfragen und Befehle des Editors über das ganze Dokument (Rohtext, Stellen von 
 - `seite_setzen(kennung, index, **felder)` — Einzelne Felder der Seiteneinrichtung des Abschnitts setzen.
 - `leere_seite(kennung, letzter_absatz, blatt, einrichtung)` — Ein leeres Blatt hinter dem Absatz ``letzter_absatz``; mit ``blatt`` (eigene Seiteneinrichtung) bekommt es einen eigenen Abschnitt, und
 - `titelblatt_einfuegen(kennung, teile)` — Ein einfaches Deckblatt an den Anfang setzen: je Zeile (Text, Absatzformat, Zeichenformat); danach beginnt der Text auf einer neuen Seite.
-- `deckblatt_einfuegen(kennung, felder, deck, rest)` — Ein Deckblatt als ersten Abschnitt an den Anfang setzen: je Feld (Text, Absatzformat, Zeichenformat), die Seiteneinrichtung ``deck``
+- `deckblatt_einfuegen(kennung, felder, deck, rest, textfelder, bilder)` — Ein Deckblatt als ersten Abschnitt an den Anfang setzen: je Feld (Text, Absatzformat, Zeichenformat), die Seiteneinrichtung ``deck``
 
 ### `framework/befehle/bearbeiten/bausteine.py`
 
 Textbausteine (AutoText) am Dokument: die Markierung als Baustein merken und einen Baustein an der Schreibmarke einfügen – anhand der Kennung.
 
-- `bausteine_eigene()` — Die eigenen Textbausteine (unveränderliche Kopien).
-- `bausteine_standard()` — Die mitgelieferten Textbausteine (unveränderliche Kopien).
-- `baustein_fuer_kuerzel(kuerzel)`
+- `_lauf_von(r)`
+- `_baustein_von(b)` — Der gespeicherte Eintrag als unveränderlicher Wert für die Oberfläche (Name, Kürzel, Text, Vorschau).
+- `bausteine_eigene()` — Die eigenen Textbausteine.
+- `bausteine_standard()` — Die mitgelieferten Textbausteine.
+- `baustein_fuer_kuerzel(kuerzel)` — Der Baustein zu einem Kürzel (Eigene gehen vor den mitgelieferten); ``None``, wenn es keinen gibt.
 - `baustein_merken(kennung, name, kuerzel)` — Die Auswahl des Dokuments als eigenen Baustein ``name`` speichern.
 - `baustein_entfernen(name)`
-- `baustein_einfuegen(kennung, baustein)` — Fügt den Baustein mit seiner Formatierung an der Schreibmarke ein; ein Eintrag ohne Blockdaten kommt als einfacher Text.
+- `baustein_einfuegen(kennung, name, standard)` — Fügt den Baustein ``name`` (``standard``: den mitgelieferten, sonst den eigenen) mit seiner Formatierung an der Schreibmarke ein;
 
 ### `framework/befehle/bearbeiten/befehle.py`
 
@@ -5299,9 +5462,9 @@ Formatvorlagen anwenden (Start ▸ Formatvorlagen, Tastenkürzel, Gliederungsebe
 Text aus einer Datei in ein Dokument einfügen: Die Datei wird geladen und bereitgehalten, dann fügt ein Befehl ihren Haupttext an der Schreibmarke ein.
 
 - `_fremde_bloecke(s, fremd)` — Die Blöcke des Haupttextes eines geladenen Dokuments für die Sitzung ``s``: Listen werden angelegt, Bilddaten unter neuen Namen abgelegt.
-- `datei_laden(pfad)` — Eine Datei (DOCX, ODT, RTF, TXT …) zum Einfügen laden; → (Nummer, Hinweise über Nicht-Übernommenes). Eine Datei, die sich nicht lesen lässt,
-- `datei_verwerfen(nummer)`
-- `datei_einfuegen(kennung, nummer)` — Den Haupttext der geladenen Datei ``nummer`` an der Schreibmarke einfügen (ein Schritt); ``False``, wenn der Kern ablehnt.
+- `fremddatei_laden(pfad)` — Eine Datei (DOCX, ODT, RTF, TXT …) zum Einfügen laden; → (Nummer, Hinweise über Nicht-Übernommenes). Eine Datei, die sich nicht lesen lässt,
+- `fremddatei_verwerfen(nummer)`
+- `fremddatei_einfuegen(kennung, nummer)` — Den Haupttext der geladenen Datei ``nummer`` an der Schreibmarke einfügen (ein Schritt); ``False``, wenn der Kern ablehnt.
 
 ### `framework/befehle/bearbeiten/gehe_zu.py`
 
@@ -5327,10 +5490,10 @@ Textstellen und Auswahl eines Dokuments für die Ansicht: Abfragen und Sprünge 
 
 - `_sitzung(kennung)`
 - `_stelle(pos)`
-- `auswahl(kennung)` — (Anker, Kopf) der Auswahl; beide gleich: nur die Schreibmarke.
-- `bereich(kennung)` — (Anfang, Ende) der Auswahl in Dokumentreihenfolge.
+- `auswahl_stellen(kennung)` — (Anker, Kopf) der Auswahl; beide gleich: nur die Schreibmarke.
+- `auswahl_bereich(kennung)` — (Anfang, Ende) der Auswahl in Dokumentreihenfolge.
 - `auswahl_setzen(kennung, anker, kopf)`
-- `gehen(kennung, ziel, auswaehlen)` — Die Schreibmarke an ``ziel`` setzen; mit ``auswaehlen`` bleibt der Anker stehen.
+- `schreibmarke_setzen(kennung, ziel, auswaehlen)` — Die Schreibmarke an ``ziel`` setzen; mit ``auswaehlen`` bleibt der Anker stehen.
 - `alles_auswaehlen(kennung)`
 - `zeichenformat_bei(kennung, stelle)` — Das Zeichenformat an der Stelle (unveränderliche Kopie).
 - `lauf_format_bei(kennung, stelle)` — Das eigene Format des Textstücks, das an der Stelle beginnt bzw. sie enthält (leer am Absatzende).
@@ -5364,11 +5527,11 @@ Suchen und Ersetzen im Dokument anhand der Kennung. Der Suchauftrag der Oberflä
   - `leer()`
 - `_schluessel(format)`
 - `_auftrag(a)`
-- `zeichenformate(kennung)` — Die verschiedenen Zeichenformate der Textstücke des Dokuments als (Schlüssel, Format).
-- `absaetze(kennung)` — Die Absätze des Dokuments als (Id, Name der Formatvorlage).
-- `gueltig(angabe)` — Lässt sich der Suchtext (mit Platzhaltern) auswerten?
-- `treffer(kennung, angabe, von, bis)` — Alle Treffer im Bereich [von, bis) als (von, bis), Stellen im Rohtext.
-- `naechster(kennung, angabe, ab, rueckwaerts, von, bis, umlauf)` — Der nächste Treffer ab der Stelle ``ab`` oder ``None``.
+- `zeichenformate_im_dokument(kennung)` — Die verschiedenen Zeichenformate der Textstücke des Dokuments als (Schlüssel, Format).
+- `absatz_vorlagen(kennung)` — Die Absätze des Dokuments als (Id, Name der Formatvorlage).
+- `suchtext_gueltig(angabe)` — Lässt sich der Suchtext (mit Platzhaltern) auswerten?
+- `alle_treffer(kennung, angabe, von, bis)` — Alle Treffer im Bereich [von, bis) als (von, bis), Stellen im Rohtext.
+- `naechster_treffer(kennung, angabe, ab, rueckwaerts, von, bis, umlauf)` — Der nächste Treffer ab der Stelle ``ab`` oder ``None``.
 - `ersatz_text(angabe, ersatz, gefunden, zwischenablage)` — Der Text, der für die Fundstelle ``gefunden`` eingesetzt wird (Sonderzeichen und Platzhalter des Ersatztextes aufgelöst).
 - `alle_ersetzen(kennung, angabe, ersatz, von, bis, zeichen, absatz, zwischenablage)` — Alle Treffer im Bereich ersetzen, als ein Schritt für Rückgängig. → Zahl der Ersetzungen; -1, wenn der Kern ablehnt.
 
@@ -5388,12 +5551,12 @@ Verlauf eines Dokuments anhand der Kennung: mehrere Befehle zu einem Schritt zus
 - `vorschau_beenden(kennung, schritte)` — Die Live-Vorschau zurücknehmen: mit Schritten der Stand davor, sonst nur das Format am Zeiger.
 - `nachverfolgen(kennung)`
 - `nachverfolgen_setzen(kennung, an)`
-- `geaendert(kennung)` — Ob das Dokument seit dem letzten Merken geändert wurde.
+- `dokument_geaendert(kennung)` — Ob das Dokument seit dem letzten Merken geändert wurde.
 - `als_gespeichert_merken(kennung)`
 - `auswahl_text(kennung)` — Der Text der Auswahl.
 - `textmarke_anspringen(kennung, name)` — Die Textmarke ``name`` auswählen; ``False``, wenn es sie nicht gibt.
 - `stempeln(kennung, autor)` — Vor einer Änderung: Bearbeiter und Zeit für nachverfolgte Änderungen und Kommentare setzen.
-- `beobachten(kennung)` — Ab jetzt meldet das Framework jede Änderung des Dokuments als Ereignis ``GEAENDERT`` mit der Kennung in den Daten.
+- `aenderungen_beobachten(kennung)` — Ab jetzt meldet das Framework jede Änderung des Dokuments als Ereignis ``GEAENDERT`` mit der Kennung in den Daten.
 
 ### `framework/befehle/bearbeiten/vorlagenkatalog.py`
 
@@ -5434,8 +5597,6 @@ Wort-Extras (Start ▸ Wort-Extras): Absätze aufräumen – über die Markierun
 
 Tür des Pakets ``framework.befehle.datei``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/datei/einstellungen.py`
 
@@ -5475,8 +5636,6 @@ PDF-Export eines Dokuments: Exportwahl anlegen und prüfen, die PDF-Datei sicher
 
 Tür des Pakets ``framework.befehle.diagramm``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/diagramm/befehle.py`
 
@@ -5533,8 +5692,6 @@ Eigene, unveränderliche Datentypen der Funktion „Diagramm“ für die Oberfl�
 
 Tür des Pakets ``framework.befehle.felder``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/felder/befehle.py`
 
@@ -5581,8 +5738,6 @@ Der Zettel für die KI (was sie über den Schreibenden wissen soll): seine Grenz
 
 Tür des Pakets ``framework.befehle.kopffuss``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/kopffuss/befehle.py`
 
@@ -5661,8 +5816,6 @@ Kopf- und Fußzeile eines Abschnitts als Text mit Ausrichtung setzen (Fenster �
 
 Tür des Pakets ``framework.befehle.korrektur``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/korrektur/anbieter.py`
 
@@ -5705,8 +5858,6 @@ Vorschläge für ein unbekanntes Wort (Wörterbuch und Klang). Gesucht wird im K
 
 Tür des Pakets ``framework.befehle.objekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/objekte/bildeffekte.py`
 
@@ -5720,8 +5871,9 @@ Bildeffekte (Schatten, Spiegelung, Leuchten, weiche Kanten, 3D-Format, 3D-Drehun
 
 Deckblätter: die Namen der Gestaltungen in der Reihenfolge der Galerie. Die Fachdaten liegen im Kern; die Oberfläche erhält unveränderliche Werte.
 
+- `kennzeichen(name)` — Der Absatz eines Deckblatts als (Text, Absatzformat, Zeichenformat): ein leerer Absatz, der das Blatt als Deckblatt ``name`` kennzeichnet
+- `textfelder(name, blatt_b, blatt_h, quer)` — Die Platzhalter der Gestaltung ``name`` als frei platzierbare Textfelder für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte).
 - `entfernen(kennung)` — Nimmt das Deckblatt des Dokuments heraus (ein Rückgängig-Schritt). → ``False``, wenn es keines gab oder das Dokument schreibgeschützt ist.
-- `felder_formate(name, blatt_b, blatt_h, quer, oben_px, links_px, rechts_px)` — Die Textfelder der Gestaltung ``name`` für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte): je Feld (Text, Absatzformat, Zeichenformat), so dass
 - `gruppe(name)` — Die Gruppe der Galerie, zu der die Gestaltung ``name`` gehört.
 
 ### `framework/befehle/objekte/diagrammformat.py`
@@ -5749,12 +5901,12 @@ Muster der Schattierung und der Musterfüllung: Auswahlliste und Anzeigenamen. D
 Angaben der Objekte eines Dokuments für die Bedienung: die „Angabe“ eines frei positionierten Objekts (Wörterbuch mit Lage, Größe und Gestaltung)
 
 - `_sitzung(kennung)`
-- `angabe(kennung, objekt_id)` — Die Angabe des frei positionierten Objekts (unveränderliche Kopie); ``None``, wenn es das Objekt nicht gibt.
-- `angabe_speichern(kennung, objekt_id, neue_angabe, bilder)` — Schreibt die Angabe eines freien Objekts zurück, mit den dafür bereitgelegten Bildern (Name → Daten), in einem Schritt.
+- `objektangabe(kennung, objekt_id)` — Die Angabe des frei positionierten Objekts (unveränderliche Kopie); ``None``, wenn es das Objekt nicht gibt.
+- `objektangabe_speichern(kennung, objekt_id, neue_angabe, bilder)` — Schreibt die Angabe eines freien Objekts zurück, mit den dafür bereitgelegten Bildern (Name → Daten), in einem Schritt.
 - `inline_gewaehlt(kennung)` — Id des Objekts im Text, das die Auswahl genau umfasst (ein Zeichen), sonst ``None``.
 - `inline_der_auswahl(kennung)` — Ids der Objekte im Text, wenn die Auswahl nur aus Objekten (und Leerraum) besteht; sonst ``None``.
 - `inline_an(kennung, absatz_id, stellen)` — Ids der Objekte im Text des Absatzes, die an einer der Zeichenstellen ``stellen`` stehen, in Textreihenfolge.
-- `textfelder(kennung)` — Alle freien Textfelder des Dokuments: (Schlüssel ``("o", Id)``, Angabe) in Dokumentreihenfolge — frisch aus dem Modell gelesen.
+- `freie_textfelder(kennung)` — Alle freien Textfelder des Dokuments: (Schlüssel ``("o", Id)``, Angabe) in Dokumentreihenfolge — frisch aus dem Modell gelesen.
 
 ### `framework/befehle/objekte/schnelltabelle.py`
 
@@ -5820,8 +5972,6 @@ WordArt und Texteffekte: Vorgaben, Auswahllisten und die Umwandlung der Effekte 
 
 Tür des Pakets ``framework.befehle.ueberpruefen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/ueberpruefen/aenderungen.py`
 
@@ -5922,14 +6072,14 @@ Eigene, unveränderliche Datentypen der Funktion „Überprüfen“ für die Obe
 
 Tür des Pakets ``framework.befehle.verweise``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/befehle/verweise/befehle.py`
 
 Befehle der Funktion „Verweise“: Beschriftungen, Verzeichnisse, Textmarken, Querverweise, Index, Fuß-/Endnoten, Quellen und Zitate.
 
-- `_frei(d)`
+- `_ziel_von(z)` — Das Ziel des Kerns als unveränderlicher Wert; was der Kern nicht nennt, bleibt ``None``.
+- `_ziel_daten(ziel)` — Das Ziel in der Form des Kerns: nur die Felder, die es hat.
+- `_quelle_von(q)`
 - **class `VerweiseBefehle`**
   - `__init__(kennung, einstellungen, melder)`
   - `_melden(text, dauer_ms)`
@@ -5950,19 +6100,22 @@ Befehle der Funktion „Verweise“: Beschriftungen, Verzeichnisse, Textmarken, 
   - `lesezeichen_setzen(name)`
   - `lesezeichen_loeschen(name)`
   - `lesezeichen_gehe(name)`
-  - `querverweis_ziele()`
+  - `querverweis_ziele()` — Die möglichen Ziele: nummerierte Absätze, Überschriften, Beschriftungen, Textmarken, Fuß- und Endnoten.
+  - `dokumentanfang()` — Das Ziel „Anfang des Dokuments“ für einen internen Hyperlink.
   - `marke_sichern(ziel)` — Name der Textmarke am Ziel (legt bei Bedarf eine verborgene an).
   - `querverweis_einfuegen(ziel, wie, link, oben_unten)`
   - `index_vorbereiten()`
   - `index_markieren(eintrag, alle)`
   - `gliederungsebene()`
   - `note_springen(delta, art, titel)`
-  - `quellen()`
-  - `quelle_beschreibung(quelle)`
+  - `_quellen_roh()` — Die Quellen in der Form des Kerns (eigene Kopien), nur für die Befehle dieser Klasse.
+  - `_quelle_roh(tag)`
+  - `quellen()` — Die Literaturquellen des Dokuments.
+  - `quelle_beschreibung(tag)` — Der Eintrag der Quelle ``tag`` in der Zitierweise des Dokuments („“: die Quelle gibt es nicht).
   - `zitierweise()`
   - `zitierweise_setzen(name)`
-  - `quelle_neu(quelle)`
-  - `quelle_aendern(tag, werte)`
+  - `quelle_neu(*, typ, autor, titel, jahr, verlag, ort, url)`
+  - `quelle_aendern(tag, *, typ, autor, titel, jahr, verlag, ort, url)`
   - `quelle_entfernen(tag)`
   - `zitat_einfuegen(tag)`
 
@@ -5984,8 +6137,25 @@ Auswahlwerte der Verweise-Fenster (Quellentypen, Zitierweisen, Inhaltsverzeichni
 Eigene, unveränderliche Datentypen der Funktion „Verweise“ für die Oberfläche.
 
 - **class `BeschriftungsStart`** — Ausgangswerte des Fensters „Beschriftung“.
+- **class `Beschriftung`** — Ein Beschriftungsabsatz: ``pos`` ist die Stelle im Rohtext, ``block`` die Kennung des Absatzes.
+- **class `Textmarke`** — Eine Textmarke mit ihrem Bereich im Rohtext.
+- **class `QuerverweisZiel`** — Ein mögliches Ziel eines Querverweises oder internen Hyperlinks. ``art``: „Überschrift“, „Nummeriertes Element“, „Textmarke“,
+- **class `Quelle`** — Eine Literaturquelle des Dokuments; ``tag`` ist ihr Kürzel.
 - **class `IndexStart`** — Ausgangswerte des Fensters „Indexeintrag festlegen“.
 - **class `IndexEintrag`** — Ein Indexeintrag wie im DOCX-Feld XE (Haupt- und Untereintrag, Lesung, „Siehe …“, Seitenbereich, fett/kursiv).
+
+## `framework/dokumentverwaltung`
+
+### `framework/dokumentverwaltung/__init__.py`
+
+Tür des Pakets ``framework.dokumentverwaltung``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/dokumentverwaltung/kernorte.py`
+
+Meldet dem Kern die Orte an, die er braucht (Programmdaten, Vorlagenordner, Schriftordner); der Kern liest nicht aus ``system``.
+
+- `anmelden()`
 
 ## `framework/dokumentverwaltung/ausgabe`
 
@@ -5993,15 +6163,6 @@ Eigene, unveränderliche Datentypen der Funktion „Verweise“ für die Oberfl�
 
 Tür des Pakets ``framework.dokumentverwaltung.ausgabe``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `framework/dokumentverwaltung/ausgabe/textsatz.py`
-
-Die Textsatz-Maschine der Anwendung: eine Stelle, die sagt, welche ``TextLayoutEngine`` Schriftmaße und Umbruch liefert.
-
-- `standard_engine()` — Die Qt-freie HarfBuzz/FreeType-Engine für Kernlayout und Modellrendering.
-- `engine_setzen(engine)` — Andere Engine einsetzen (Tests, Qt-freie Umsetzung); ``None`` = Standard.
 
 ### `framework/dokumentverwaltung/ausgabe/vektor_bilder.py`
 
@@ -6018,8 +6179,6 @@ Vektorbilder aus Textprogrammen (EMF und WMF, Windows-Metafiles): erkennen, Grö
 
 Tür des Pakets ``framework.dokumentverwaltung.dateizugriff``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/dokumentverwaltung/dateizugriff/dateiformate.py`
 
@@ -6030,7 +6189,8 @@ Dateiformat-Hilfen ohne Qt: Filtertexte, Kopfprüfung, Kennwort (Ent-/Verschlüs
 - `_verschluesselt(path)`
 - `_entschluesseln(path, kennwort, ziel)`
 - `_kopf_pruefen(path, e)` — Ein falsch benanntes oder kaputtes Dokument wird als solches gemeldet, nicht „irgendwie“ geöffnet.
-- `save_docx_daten(path, data, report, meta, sicherung, erwartet)` — Schreibt bereits gebaute DOCX-Bytes mit demselben Kennwort- und sicheren Austauschweg wie ``save``.
+- `save_docx_daten(path, data, kennwort, sicherung, erwartet)` — Schreibt bereits gebaute DOCX-Bytes: mit ``kennwort`` verschlüsselt, immer über den sicheren Austauschweg.
+- `dokumentdaten_schreiben(path, daten, kennwort, sicherung, erwartet)` — Schreibt die fertigen Bytes eines Dokuments (``filter.speichern.dokument_daten``) nach ``path``: sicherer Austausch, auf Wunsch mit
 - `_als_docx(path, ziel)` — DOTX (Vorlage) und DOCM (mit Makros) sind DOCX-Pakete mit anderem Inhaltstyp des Hauptteils; für den DOCX-Leser wird nur
 - `_verschluesseln(data, kennwort)`
 
@@ -6044,34 +6204,13 @@ Verzeichnis der Dateiformate: was Lunivo öffnen und speichern kann, was dabei u
 - `speicherbar()`
 - `als_markdown()` — Tabelle für Handbuch und Dokumentation (Markdown, kein HTML).
 
-### `framework/dokumentverwaltung/dateizugriff/import_grenzen.py`
-
-Grenzen für fremde Dokumente: werden geprüft, bevor ein Leser (DOCX, ODT, RTF) das Dokument verarbeitet.
-
-- **class `Grenzen`**
-- `_mb(n)`
-- `pruefe_dateigroesse(pfad, art, grenze)` — Größe der Datei gegen die Grenze prüfen. → Größe in Byte.
-- `_zu_gross(art, was)`
-- `pruefe_paket(pfad, art)` — Prüft ein ZIP-Paket, bevor irgendetwas daraus gelesen wird. Wirft DocumentIOError, sonst Rückkehr ohne Wert.
-- `_entpacken_zaehlen(z, info, art, grenze, rest, dtd_pruefen)` — Entpackt einen Eintrag nur zum Zählen. Prüft Größe, Gesamtgröße, Verhältnis und (bei XML) DTD/Entitäten.
-- `_tiefe_pruefen(daten)`
-- `sicheres_xml(daten)` — XML lesen wie ``ET.fromstring``, aber ohne DTD und Entitäten und mit Tiefengrenze. Wirft DocumentIOError.
-- `lxml_parser()` — lxml-Parser für selbst gelesene Teile: keine Entitäten, kein Netz, keine DTD, keine Riesenknoten.
-
 ### `framework/dokumentverwaltung/dateizugriff/modell_laden.py`
 
-Dateien als ``core.document.Dokument`` laden — ausschließlich über die Qt-freien Leser (DOCX, ODT, RTF, TXT).
+Dateien als ``core.dokument.Dokument`` laden — ausschließlich über die Qt-freien Leser (DOCX, ODT, RTF, TXT).
 
 - **class `ModellGeladen`**
 - `lade_modell(path, kennwort)` — Datei laden und als Dokument liefern. Wirft ``DocumentIOError``.
 - `_docx(path, endung, kennwort)` — DOCX (auch DOTX, DOCM und kennwortgeschützt) mit dem Qt-freien Leser; ohne Rückfall.
-
-### `framework/dokumentverwaltung/dateizugriff/modell_speichern.py`
-
-Das ``core.document.Dokument`` als Datei speichern (DOCX, ODT, RTF, TXT) über die Qt-freien Schreiber. Es gibt keinen Rückfallweg.
-
-- `meta_aus_dokument(neu, meta)` — Das Meta-Wörterbuch der Schreiber aus den Zusatzdaten des Dokuments; Einträge, die das Dokument nicht kennt, bleiben aus ``meta`` erhalten.
-- `speichere_modell(path, modell, page, meta, sicherung, erwartet)` — Wirft ``DocumentIOError``; liefert den ``IOReport`` des Schreibens.
 
 ### `framework/dokumentverwaltung/dateizugriff/sicher_schreiben.py`
 
@@ -6109,26 +6248,48 @@ Ein sicherer Schreibweg für alle Dokumentdateien (DOCX, ODT, DOC, RTF, TXT, PDF
 - `schreiben(path, erzeugen, *, endung, sicherung, erwartet)` — Schreibt eine Datei sicher: `erzeugen(temp_pfad)` legt die neue Fassung an, der Rest geschieht hier.
 - `bytes_schreiben(path, daten, *, endung, sicherung, erwartet)`
 
+## `framework/dokumentverwaltung/dokumente`
+
+### `framework/dokumentverwaltung/dokumente/__init__.py`
+
+Tür des Pakets ``framework.dokumentverwaltung.dokumente``: der ``DocumentManager`` – Öffnen, Speichern und Sichern der Dokumente über Sitzung und Datei-Einstellungen. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/dokumentverwaltung/dokumente/dokumentverwaltung.py`
+
+Dokumentverwaltung ohne Oberfläche: Laden, Speichern, automatische Sicherung, Wiederherstellung, zuletzt benutzte Dateien.
+
+- **class `DocumentManager`**
+  - `__init__(settings)`
+  - `laden(path, kennwort)` — Liest eine Datei; Fehler (DocumentIOError, PasswortNoetig) gehen an den Aufrufer.
+  - `meta_fuer_speichern(meta)` — Dokument-Metadaten plus Einstellungen: Verfasser (Benutzername oder gelöscht). Liefert eine eigene Kopie.
+  - `speichern_dokument(kennung, path, abschnitt, meta, erwartet)` — Schreibt das Dokument ``kennung`` nach ``path`` (mit der Seiteneinrichtung des Abschnitts ``abschnitt``); → Hinweise über nicht Übernommenes. ``erwartet``: der zuletzt gesehene ``stand`` der
+  - `zuletzt()`
+  - `gelesen(path)`
+  - `vergessen(path)`
+  - `sichern(eintraege)` — Automatische Sicherung der geänderten Dokumente: je Dokument (Kennung, Abschnitt der Schreibmarke, Metadaten, Sicherungsmarke,
+  - `wiederherstellbar(offene_token)`
+  - `verwerfen(token)`
+
 ## `framework/dokumentverwaltung/dokumentpflege`
 
 ### `framework/dokumentverwaltung/dokumentpflege/__init__.py`
 
 Tür des Pakets ``framework.dokumentverwaltung.dokumentpflege``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/dokumentverwaltung/dokumentpflege/bausteine.py`
 
 Textbausteine: markierter Text mit Formatierung unter einem Namen merken und später einfügen.
 
 - `_pfad()`
-- `laden()`
+- `laden()` — Die eigenen Bausteine, frisch aus der Datei gelesen.
 - `speichern(liste)`
 - `standard()` — Die mitgelieferten Bausteine (Briefe, Bewerbungen …); sie lassen sich einfügen, aber nicht ändern.
 - `alle()` — Mitgelieferte und eigene Bausteine (Eigene zuletzt).
 - `finde_kuerzel(kuerzel)` — Der Baustein zu einem Kürzel (Eigene gehen vor den mitgelieferten).
-- `hinzufuegen(name, bloecke, kuerzel)` — Merkt den Ausschnitt (``Bearbeitungssitzung.ausschnitt``: Blöcke des Dokumentmodells) unter ``name``.
+- `hinzufuegen(name, bloecke_daten, text, kuerzel)` — Merkt den Ausschnitt unter ``name``: ``bloecke_daten`` sind die Blöcke als Daten (``blockdaten``), ``text`` ihr reiner Text.
+- `blockdaten(bloecke)` — Die Blöcke des Dokumentmodells als Daten und ihr reiner Text — so, wie ``hinzufuegen`` sie speichert.
 - `entfernen(name)`
 - `_alte_bloecke(absaetze)` — Bausteine im älteren Format (``absaetze``: Textstücke mit ``fett``, ``kursiv`` … je Absatz) als Absätze des Dokumentmodells.
 - `bloecke_von(baustein)` — Die Blöcke des Bausteins mit seiner Formatierung; ``None`` für einen Eintrag ohne Blockdaten (einfacher Text).
@@ -6144,7 +6305,7 @@ Das Gedächtnis der Prüfung: was dieser Mensch korrigiert oder stehen gelassen 
   - `wort_ebene(fund)`
   - `gewaehlt(fund)`
   - `merke_gezeigt(funde)` — Beim ausdrücklichen Prüfen: wer denselben Fund fünfmal stehen lässt, meint es so (Wort kommt in Ruhe).
-  - `ki_vermerken(vorschlag, angenommen)` — Die Sicherheit (konfidenz) eines KI-Vorschlags und ob er angenommen wurde — für die Trefferquote je Sicherheitsstufe.
+  - `ki_vermerken(konfidenz, angenommen)` — Die Sicherheit (``konfidenz``, 0…1) eines KI-Vorschlags und ob er angenommen wurde — für die Trefferquote je Sicherheitsstufe.
   - `ki_trefferquote(stufe)`
   - `vergessen()`
 
@@ -6186,8 +6347,6 @@ Automatische Wiederherstellung.
 
 Tür des Pakets ``framework.dokumentverwaltung.integrationen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/dokumentverwaltung/integrationen/languagetool.py`
 
@@ -6216,15 +6375,8 @@ Verzeichnis der Anbindungen an andere Programme und Dienste — eine Stelle, die
 - `_argos(_k)`
 - `_ki(k)`
 - `_mcp(k)`
-- `uebersicht(kontext)` — Für die Datenschutzanzeige: je Integration Name, Art, Zustand, Datenweg und Zustimmung.
-
-## `framework/dokumentverwaltung`
-
-### `framework/dokumentverwaltung/kernorte.py`
-
-Meldet dem Kern die Orte an, die er braucht (Programmdaten, Vorlagenordner, Schriftordner); der Kern liest nicht aus ``system``.
-
-- `anmelden()`
+- **class `IntegrationsStand`** — Eine Zeile der Datenschutzanzeige: was die Integration ist (``art`` als Text), ihr Zustand, wohin Daten gehen und welche Zustimmung gilt.
+- `uebersicht(kontext)` — Für die Datenschutzanzeige: je Integration Name, Art, Zustand, Datenweg und Zustimmung. ``kontext``: unter „ki“ der KI-Dienst.
 
 ## `framework/ereignisse`
 
@@ -6232,8 +6384,6 @@ Meldet dem Kern die Orte an, die er braucht (Programmdaten, Vorlagenordner, Schr
 
 Tür des Pakets ``framework.ereignisse``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/ereignisse/ereignissteuerung.py`
 
@@ -6252,14 +6402,26 @@ Melder: Die Oberfläche abonniert Ereignisse ausschließlich hier; das Framework
 KI-Ebene: Anbieter, Aufgaben, Dienst.
 
 
+## `framework/ki/aenderungen`
+
+### `framework/ki/aenderungen/__init__.py`
+
+Tür des Pakets ``framework.ki.aenderungen``: wortgenaue Änderungen zwischen KI-Ergebnis und Ausgangstext. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/ki/aenderungen/ki_diff.py`
+
+Wortgenaue Änderungen zwischen KI-Ergebnis und Ausgangstext.
+
+- `aenderungen(alt, neu)` — Welche Wörter haben sich geändert? → [{von, bis, text}] in „alt"-Zeichenstellen; None, wenn zu groß.
+- `ersetze_ergebnis(alt, neu)` — → (liste_von_ersetzungen (von, bis, text) von hinten nach vorn, ganz: bool, absaetze).
+
 ## `framework/ki/anbieter`
 
 ### `framework/ki/anbieter/__init__.py`
 
 Tür des Pakets ``framework.ki.anbieter``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/ki/anbieter/argos.py`
 
@@ -6271,10 +6433,10 @@ Lokale Offline-Übersetzung mit argostranslate. Der Text verlässt den Rechner n
 - `_bibliothek()` — (package, translate) oder None, wenn argostranslate fehlt. Speicherort der Pakete vorher auf einen beschreibbaren Ordner legen.
 - `_mitgelieferte_installieren(package)` — Beim ersten Bedarf einmalig alle .argosmodel-Dateien aus den Suchorten installieren (bereits Installierte überspringt Argos nicht,
 - `_suche(translate, von, nach)` — Übersetzer von→nach, direkt oder über Englisch; sonst None.
-- `uebersetze(text, sprache, quelle)` — {"text": …, "methode": "Lokal"} oder {"fehler": …}. ``sprache`` ist der deutsche Name (oder ISO-Code) der Zielsprache.
+- `uebersetze(text, sprache, quelle)` — Die Übersetzung (``methode`` „Lokal“) oder ein Fehler. ``sprache`` ist der deutsche Name (oder ISO-Code) der Zielsprache.
 - `_name(code)`
-- `installierte_richtungen()` — Bereits installierte Richtungen: [{"von", "nach", "name"}]. Leer, wenn Argos fehlt. Kein Netz.
-- `verfuegbare_richtungen()` — Noch nicht installierte Richtungen aus dem Argos-Paketindex: {"richtungen": [{"von","nach","name","groesse_mb"}]} oder {"fehler"}.
+- `installierte_richtungen()` — Bereits installierte Richtungen. Leer, wenn Argos fehlt. Kein Netz.
+- `verfuegbare_richtungen()` — Noch nicht installierte Richtungen aus dem Argos-Paketindex (mit Größe) oder ein Fehler.
 - `richtung_installieren(von, nach)` — Lädt das Paket von→nach herunter und installiert es. Nur auf ausdrücklichen Wunsch, im Hintergrund; nie automatisch.
 - `_netzfehler(e)`
 
@@ -6282,7 +6444,7 @@ Lokale Offline-Übersetzung mit argostranslate. Der Text verlässt den Rechner n
 
 Bild aus Text: nur eigene Anbieter mit „Bilder“, OpenAI-Schnittstelle POST <URL>/images/generations.
 
-- `anbieter_pruefen(konfig, modell)` — (Anbieter, None) oder (None, Fehler).
+- `anbieter_pruefen(konfig, modell)` — (Anbieter, None) oder (None, Fehler als ``KiAntwort``).
 - `_bild_aus(a, daten)`
 - `_http_fehler(a, e)`
 - `erzeugen(a, beschreibung)`
@@ -6297,7 +6459,7 @@ Claude (Anthropic-API): Anfrage bauen, senden, Antwort und Fehler lesen. Die Adr
 - `_meldung(e)`
 - `fehler_http(e)`
 - `antwort_lesen(daten, modell)`
-- `anfrage(url, schluessel, anweisung, text, bauplan, modell, optionen)`
+- `claude_anfrage(url, schluessel, anweisung, text, bauplan, modell, optionen)`
 
 ### `framework/ki/anbieter/ki_eigen.py`
 
@@ -6307,7 +6469,7 @@ Eigener Anbieter (OpenAI-kompatible Schnittstelle): Anfrage bauen, senden, Antwo
 - `bitte_bauen(a, anweisung, text, bauplan, optionen)`
 - `antwort_lesen(daten)`
 - `_senden(a, bitte)`
-- `anfrage(a, anweisung, text, bauplan, optionen)`
+- `eigen_anfrage(a, anweisung, text, bauplan, optionen)`
 
 ### `framework/ki/anbieter/ki_ollama.py`
 
@@ -6321,37 +6483,18 @@ Ollama (läuft auf diesem Rechner): Tempo-Einstellungen, Anfrage bauen, senden, 
 - `num_ctx_fuer(eingestellt, zeichen, vorhersage)` — Eingestellte Größe, aber nie kleiner als Gespräch plus Antwort brauchen — der Verlauf wird nie abgeschnitten.
 - `_optionen_bauen(o, einst, zeichen, denkt)`
 - `bitte_bauen(modell, anweisung, text, bauplan, o, einst, strom)`
-- `_http_fehler(e, bitte, modell)` — Fehlertext als Wörterbuch; None = „think“ wurde entfernt, noch einmal senden.
+- `_http_fehler(e, bitte, modell)` — Fehler als ``AnbieterAntwort``; None = „think“ wurde entfernt, noch einmal senden.
 - `antwort_lesen(daten)`
 - `_senden(url, bitte, strom, abbruch, modell)`
-- `anfrage(url, einst, anweisung, text, bauplan, modell, optionen)` — ``einst``: Chat-Einstellungen (keepAlive/numCtx/numThread/streaming gelten für alle Ollama-Aufgaben).
+- `ollama_anfrage(url, einst, anweisung, text, bauplan, modell, optionen)` — ``einst``: Chat-Einstellungen (keepAlive/numCtx/numThread/streaming gelten für alle Ollama-Aufgaben).
 - `_abgebrochen(abbruch)`
 - `_json_teil(zeile)` — Eine Zeile des Stroms als Wörterbuch; leere, kaputte und fremde Zeilen sind None.
 - **class `_Strom`** — Sammelt den Text des Stroms; ``strom(text)`` bekommt den bisherigen Text (ohne Grübeln), gedrosselt.
   - `__init__(strom)`
-  - `zeile(zeile)` — Fehler als Wörterbuch, sonst None.
+  - `zeile(zeile)` — Fehler als ``AnbieterAntwort``, sonst None.
   - `_inhalt(teil)`
   - `ergebnis()`
 - `strom_lesen(r, strom, abbruch)` — Liest die Antwortzeilen (NDJSON) von Ollama; ``abbruch`` (threading.Event) beendet die Verbindung sofort.
-
-### `framework/ki/anbieter/ki_transport.py`
-
-Gemeinsames der Anbieter-Anfragen: HTTP-Aufruf, Antwort als Wörterbuch, Nachrichten- und Bildformat, Denkstufe, Stoppwörter.
-
-- `json_dict(r)` — Antwort eines Anbieters als Wörterbuch. Alles andere (kein JSON, keine Zeichenfolge, Liste statt Objekt) ist ein ValueError und wird als
-- `post(url, kopf, body, timeout)` — Sendet über ``ki._post`` (so bleibt der Transport für Tests und Anbindungen austauschbar).
-- `post_roh(url, kopf, body, timeout)`
-- `bearer_kopf(schluessel)` — Kopfzeile für OpenAI-kompatible Anbieter (leer, wenn kein Schlüssel eingetragen ist).
-- `stufe(optionen)`
-- `stopp_liste(optionen)`
-- `erste_nachricht(daten)` — ``choices[0].message`` einer OpenAI-kompatiblen Antwort, sonst ein leeres Wörterbuch.
-- `json_nach_marken(roh)` — JSON aus einer Modellantwort, auch wenn sie in ```-Marken steht.
-- `ohne_gruebeln(roh)`
-- `bild_block(b, anbieter)` — Ein Bildanhang im Format des Anbieters: „claude“, „ollama“ oder „openai“ (eigene Anbieter). ``b["b64"]`` ist beim Senden schon gelesen.
-- `_bild_inhalt(text, bilder, anbieter)`
-- `nachricht(z, anbieter, letzte)`
-- `nachrichten(text, anbieter)`
-- `bilder_lesen(verlauf)` — Liest und kodiert (Base64) nur die Bilder der LETZTEN Nachricht, erst beim Senden. Liefert (Kopie des Verlaufs, Fehlertext).
 
 ### `framework/ki/anbieter/mcp.py`
 
@@ -6365,108 +6508,20 @@ MCP-Server (Model Context Protocol) über die Standard-Ein-/Ausgabe: Werkzeuge a
   - `_lesen()`
   - `_senden(nachricht)`
   - `_antwort(nr)`
-  - `werkzeuge()` — [{name, description, inputSchema}] des Servers.
+  - `werkzeuge()` — ({name, description, inputSchema}, …) des Servers.
   - `aufrufen(name, argumente)`
   - `schliessen()`
 - `pruefen(befehl)` — Verbindung testen: die Werkzeuge des Servers (für „Testen“ im Fenster KI-Einstellungen).
 - `art_des_werkzeugs(werkzeug)` — Grobe Einstufung eines Werkzeugs für die Rückfrage: „lesen“, „schreiben“, „löschen“, „netzwerk“ oder „unbekannt“.
 
-### `framework/ki/anbieter/modellfaehigkeit.py`
+## `framework/ki/assistent`
 
-Was ein KI-Modell kann und was erlaubt ist — reine Logik ohne Qt. Schicht 1: kennt weder Dienst noch Oberfläche.
+### `framework/ki/assistent/__init__.py`
 
-- `denkstufe(schluessel)`
-- `claude_faehig(modell)` — (denken, bild) für ein Claude-Modell.
-- `bildtyp_aus_inhalt(kopf)` — Medientyp nach den ersten Bytes der Datei (nicht nach der Endung).
-- `bild_pruefen(pfad)` — Prüft einen Bildanhang. Liefert {pfad, typ, bytes} oder {fehler}.
-- `werkzeug_erlaubt(modus, art)` — Darf ein Werkzeug dieser Art ohne Rückfrage laufen? Nur im Modus „automatisch“ und nur für Lesen und Schreiben.
+Tür des Pakets ``framework.ki.assistent``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-## `framework/ki/chat`
 
-### `framework/ki/chat/__init__.py`
-
-Tür des Pakets ``framework.ki.chat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
-
-- `__getattr__(name)`
-- `__dir__()`
-
-### `framework/ki/chat/chat_antwort.py`
-
-Chat-Antwort der KI in Einleitung, Kern (der eigentliche Text) und Erklärung teilen. Reine Logik, ohne Qt.
-
-- `_ohne_marke(text)`
-- `teilen(text)` — (einleitung, kern, erklaerung); alle drei zusammen ergeben bis auf Marker und Leerraum den Text.
-- `strom_text(teil)` — Zwischentext einer laufenden Antwort ohne Marker, auch ohne halb eingetroffene Marker am Ende.
-- `felder(text)` — Die Felder ``einleitung``, ``kern``, ``erklaerung`` für eine Nachricht.
-- `kern_von(nachricht)` — Kern einer Nachricht; ältere Nachrichten ohne Felder: der ganze Text.
-
-### `framework/ki/chat/chat_bezug.py`
-
-Woran sich eine Chat-Antwort bezieht (Markierung/Schreibmarke zum Sendezeitpunkt) und ob sie noch passt. Reine Logik, ohne Qt.
-
-- `bezug_bauen(von, bis, markiert, revision, alt, kennung, ganz)` — Die Stelle im Text zum Sendezeitpunkt. ``kennung``: das Dokument (Kennung des Frameworks) – keine Objekte der Oberfläche.
-- `bezug_angewendet()` — Marke für Aktionen, die ihr Ergebnis selbst schon ins Dokument geschrieben haben (Wirkung „ersetzen“/„anhängen“).
-- `bezug_pruefen(bezug, revision_jetzt, kennung_jetzt)` — (ok, Grund). Dasselbe Dokument (Kennung) und dieselbe Revision wie beim Senden.
-- `vorschau_stuecke(alt, neu)` — Alt → neu als Stücke (art, text); art: „gleich“, „entfernt“, „neu“. Ohne Farben und Markup.
-- `_aehnlichkeit(alt, neu)` — Wortähnlichkeit 0..1 (Wörter und Zwischenräume wie in ``ki_diff``).
-- `ersetz_schritte(alt, neu)` — Ersetzen als Wortänderungen [(von, bis, text)] in „alt“-Zeichenstellen, von hinten nach vorn — so bleibt die Formatierung des Dokuments
-- `vorher_der_nachricht(nachricht, bezug)` — Text der Stelle zum Fragezeitpunkt, mit dem die Antwort verglichen wird: die Markierung (``alt``); ohne Markierung der ganze Dokumenttext (``ganz``),
-- `vorschau_der_nachricht(nachricht, bezug)` — Stücke Kern gegen die Stelle aus ``vorher_der_nachricht``; None, wenn es keine gibt. Prüft nicht, ob der Bezug noch passt.
-- `vorschau_einfuegen(neu)` — Einfache Vorschau fürs Einfügen: nur der neue Text.
-
-### `framework/ki/chat/chat_modell.py`
-
-Zustand des KI-Chats ohne Oberfläche: Nachrichten, Phase, Anfragekennung, Gesprächsliste. Schicht 1 — kennt weder Dienst noch Qt.
-
-- `fehler_objekt(text)` — Aus einer Fehlermeldung des Dienstes {titel, art, text}; ``art`` steuert die Darstellung.
-- `gespraechstitel(text)`
-- **class `ChatModell`**
-  - `__init__()`
-  - `phase()`
-  - `titel()`
-  - `verlauf()` — Was an die KI geht: ohne Fehler, im Format des Dienstes.
-  - `_neu(rolle, text, cent, fehler, bilder, bezug)`
-  - `anfrage(text, bilder, bezug)` — Nutzernachricht (mit geprüften Bildanhängen {pfad, typ, bytes}) aufnehmen und eine Anfrage beginnen; liefert deren Kennung.
-  - `beginnen(bezug)`
-  - `teil_setzen(kennung, text)` — Zwischenstand der Antwort; veraltete Anfragen werden verworfen.
-  - `antwort(kennung, text, cent, zusatz)`
-  - `fehler(kennung, text)`
-  - `aktion(name, text, cent, bezug)` — Ergebnis einer Schnellen KI-Aktion: Verlauf und Anzeige führen dieselben zwei Nachrichten.
-  - `bezug_von(index)` — Bezug der KI-Nachricht ``index`` (None, wenn es keinen gibt).
-  - `index_von_nr(nr)` — Aktueller Platz der Nachricht mit Kennung ``nr`` (None, wenn sie nicht mehr im Gespräch ist; Nachrichten ohne Feld haben keine).
-  - `abbrechen()` — Die Antwort der laufenden Anfrage wird nicht mehr angenommen.
-  - `wiederholen()` — Letzte Nutzernachricht erneut senden: davor liegende Antwort/Fehler fällt weg. Liefert den Text oder None; danach ``beginnen()``.
-  - `neues_gespraech()`
-  - `gespraech_laden(index)`
-
-### `framework/ki/chat/chat_vorschlaege.py`
-
-Welche Aufgaben der Chat vorschlägt — je Zustand (Markierung / Dokument / leeres Dokument). Schicht 1: nur Daten aus ``ki``, kein Qt.
-
-- `_eintrag(id_, konfig)`
-- `chat_vorschlaege(auswahl, leer, konfig)` — Immer die zehn Chips der Vorlage. Jeder Eintrag: {id, titel, anweisung, aktiv, hinweis}; ``aktiv`` ist False, wenn der Chip Text braucht und das Dokument leer
-
-### `framework/ki/chat/ki_chat_kontext.py`
-
-Was dem Chat vor dem Senden mitgegeben wird: Systemtext mit Dokument, Websuche, Dokumentensuche, Bildanhänge; und die Nachbearbeitung der Antwort.
-
-- `system_text(ki, dokumenttext)`
-- `sperre(ki, modell, verlauf, dokumenttext, markiert)` — Fehlende Zustimmung (Text, dann Bildinhalt) als Wörterbuch, sonst None. ``markiert``: nur die Markierung geht raus.
-- `bilder(ki, modell, verlauf)` — (Verlauf mit gelesenen Bildern, Fehler oder None). Lesen und Base64 erst hier, im Arbeitsfaden.
-- `websuche(ki, verlauf)` — (Zusatz für den Systemtext, Notiz für den Benutzer).
-- `dokumentensuche(ki, verlauf, modell)` — (Zusatz für den Systemtext, Notiz, Fundstellen).
-- `abschliessen(r, quellen, notiz)` — Kürzungshinweis, Fundstellen und Notiz als eigene Felder (``kuerzung``, ``fundstellen``, ``notiz``) neben ``text`` legen.
-
-## `framework/ki/dienst`
-
-### `framework/ki/dienst/__init__.py`
-
-Tür des Pakets ``framework.ki.dienst``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
-
-- `__getattr__(name)`
-- `__dir__()`
-
-### `framework/ki/dienst/assistent_lauf.py`
+### `framework/ki/assistent/assistent_lauf.py`
 
 Fortlaufende KI-Assistenten: reine Regeln ohne Qt — wann ein Absatz neu geschickt wird, wie gedrosselt wird, was ein Ergebnis wert ist.
 
@@ -6481,6 +6536,88 @@ Fortlaufende KI-Assistenten: reine Regeln ohne Qt — wann ein Absatz neu geschi
   - `erlaubt()`
   - `gesendet()`
   - `stundengrenze()`
+
+## `framework/ki/chat`
+
+### `framework/ki/chat/__init__.py`
+
+Tür des Pakets ``framework.ki.chat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/ki/chat/chat_antwort.py`
+
+Chat-Antwort der KI in Einleitung, Kern (der eigentliche Text) und Erklärung teilen. Reine Logik, ohne Qt.
+
+- `_ohne_marke(text)`
+- `teilen(text)` — (einleitung, kern, erklaerung); alle drei zusammen ergeben bis auf Marker und Leerraum den Text.
+- `strom_text(teil)` — Zwischentext einer laufenden Antwort ohne Marker, auch ohne halb eingetroffene Marker am Ende.
+- `kern_von(nachricht)` — Kern einer Nachricht; Nachrichten ohne Felder: der ganze Text.
+
+### `framework/ki/chat/chat_bezug.py`
+
+Woran sich eine Chat-Antwort bezieht (Markierung/Schreibmarke zum Sendezeitpunkt) und ob sie noch passt. Reine Logik, ohne Qt.
+
+- `bezug_bauen(von, bis, markiert, revision, alt, kennung, ganz)` — Die Stelle im Text zum Sendezeitpunkt. ``kennung``: das Dokument (Kennung des Frameworks) – keine Objekte der Oberfläche.
+- `bezug_angewendet()` — Marke für Aktionen, die ihr Ergebnis selbst schon ins Dokument geschrieben haben (Wirkung „ersetzen“/„anhängen“).
+- `bezug_pruefen(bezug, revision_jetzt, kennung_jetzt)` — (ok, Grund). Dasselbe Dokument (Kennung) und dieselbe Revision wie beim Senden.
+- `vorschau_stuecke(alt, neu)` — Alt → neu als Stücke (art, text); art: „gleich“, „entfernt“, „neu“. Ohne Farben und Markup.
+- `_aehnlichkeit(alt, neu)` — Wortähnlichkeit 0..1 (Wörter und Zwischenräume wie in ``ki_diff``).
+- `ersetz_schritte(alt, neu)` — Ersetzen als Wortänderungen ((von, bis, text), …) in „alt“-Zeichenstellen, von hinten nach vorn — so bleibt die Formatierung des Dokuments
+- `vorher_der_nachricht(nachricht, bezug)` — Text der Stelle zum Fragezeitpunkt, mit dem die Antwort verglichen wird: die Markierung (``alt``); ohne Markierung der ganze Dokumenttext (``ganz``),
+- `vorschau_der_nachricht(nachricht, bezug)` — Stücke Kern gegen die Stelle aus ``vorher_der_nachricht``; None, wenn es keine gibt. Prüft nicht, ob der Bezug noch passt.
+- `vorschau_einfuegen(neu)` — Einfache Vorschau fürs Einfügen: nur der neue Text.
+
+### `framework/ki/chat/chat_modell.py`
+
+Zustand des KI-Chats ohne Oberfläche: Nachrichten, Phase, Anfragekennung, Gesprächsliste. Schicht 1 — kennt weder Dienst noch Qt.
+
+- `fehler_objekt(text)` — Aus einer Fehlermeldung des Dienstes Titel, Art und Text; ``art`` steuert die Darstellung.
+- `gespraechstitel(text)`
+- **class `ChatModell`**
+  - `__init__()`
+  - `nachrichten()` — Die Nachrichten des laufenden Gesprächs.
+  - `gespraeche()` — Frühere Gespräche, neuestes zuerst.
+  - `phase()`
+  - `titel()`
+  - `verlauf()` — Was an die KI geht: ohne Fehler, im Format des Dienstes.
+  - `_neu(rolle, text, cent, fehler, bilder, bezug, zusatz)`
+  - `anfrage(text, bilder, bezug)` — Nutzernachricht (mit geprüften Bildanhängen) aufnehmen und eine Anfrage beginnen; liefert deren Kennung.
+  - `beginnen(bezug)`
+  - `teil_setzen(kennung, text)` — Zwischenstand der Antwort; veraltete Anfragen werden verworfen.
+  - `antwort(kennung, text, cent, notiz, kuerzung, fundstellen)`
+  - `fehler(kennung, text)`
+  - `aktion(name, text, cent, bezug)` — Ergebnis einer Schnellen KI-Aktion: Verlauf und Anzeige führen dieselben zwei Nachrichten.
+  - `bezug_von(index)` — Bezug der KI-Nachricht ``index`` (None, wenn es keinen gibt).
+  - `index_von_nr(nr)` — Aktueller Platz der Nachricht mit Kennung ``nr`` (None, wenn sie nicht mehr im Gespräch ist).
+  - `abbrechen()` — Die Antwort der laufenden Anfrage wird nicht mehr angenommen.
+  - `wiederholen()` — Letzte Nutzernachricht erneut senden: davor liegende Antwort/Fehler fällt weg. Liefert den Text oder None; danach ``beginnen()``.
+  - `neues_gespraech()`
+  - `gespraech_laden(index)`
+
+### `framework/ki/chat/chat_vorschlaege.py`
+
+Welche Aufgaben der Chat vorschlägt — je Zustand (Markierung / Dokument / leeres Dokument). Schicht 1: nur Daten aus ``ki``, kein Qt.
+
+- `_eintrag(id_, konfig)` — (Titel, Anweisung) der Aufgabe ``id_``; None, wenn es sie nicht gibt.
+- `vorschlaege_fuer_chat(auswahl, leer, konfig)` — Immer die zehn Chips der Vorlage. Jeder Eintrag trägt id, titel, anweisung, aktiv und hinweis; ``aktiv`` ist False, wenn der Chip Text braucht und das Dokument leer
+
+### `framework/ki/chat/ki_chat_kontext.py`
+
+Was dem Chat vor dem Senden mitgegeben wird: Systemtext mit Dokument, Websuche, Dokumentensuche, Bildanhänge; und die Nachbearbeitung der Antwort.
+
+- `system_text(ki, dokumenttext)`
+- `sperre(ki, modell, verlauf, dokumenttext, markiert)` — Fehlende Zustimmung (Text, dann Bildinhalt) als Meldung, sonst None. ``markiert``: nur die Markierung geht raus.
+- `bilder(ki, modell, verlauf)` — (Verlauf mit gelesenen Bildern, Fehlermeldung oder None). Lesen und Base64 erst hier, im Arbeitsfaden.
+- `websuche(ki, verlauf)` — (Zusatz für den Systemtext, Notiz für den Benutzer).
+- `dokumentensuche(ki, verlauf, modell)` — (Zusatz für den Systemtext, Notiz, Fundstellen).
+- `abschliessen(r, quellen, notiz)` — Kürzungshinweis, Fundstellen und Notiz als eigene Felder (``kuerzung``, ``fundstellen``, ``notiz``) neben ``text`` legen.
+
+## `framework/ki/dienst`
+
+### `framework/ki/dienst/__init__.py`
+
+Tür des Pakets ``framework.ki.dienst``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `framework/ki/dienst/ki.py`
 
@@ -6504,6 +6641,7 @@ Die KI-Ebene: Korrigieren, Vorschläge, Übersetzen, Zusammenfassen, Text bearbe
   - `_claude(anweisung, text, bauplan, modell, optionen)`
   - `_ollama(anweisung, text, bauplan, modell, optionen)`
   - `_eigen(a, anweisung, text, bauplan, optionen)`
+  - `_als_text(r, methode)` — Die Antwort des Anbieters als Ergebnis der Aufgabe; die Kosten werden dabei verbucht.
   - `_text(anweisung, text, aufgabe, optionen)`
   - `_kosten(cent)`
   - `korrigieren(text)`
@@ -6524,61 +6662,6 @@ Die KI-Ebene: Korrigieren, Vorschläge, Übersetzen, Zusammenfassen, Text bearbe
   - `ollama_modelle()`
 - `anbieter_modelle(url, schluessel)` — GET <URL>/models — so fragen OpenAI und die meisten OpenAI-kompatiblen Dienste (auch Ollama unter /v1).
 
-### `framework/ki/dienst/ki_anweisungen.py`
-
-Prompt-Vorlagen und Anweisungen für KI-Textaufgaben.
-
-- `_zettel(z)`
-- `steckbrief(gelernt)`
-- `anweisung_korrektur(k, gelernt)`
-- `anweisung_uebersetzung(sprache)`
-- `anweisung_vorschlaege(k)`
-- `anweisung_text_aktion(k, aktion)`
-
-### `framework/ki/dienst/ki_diff.py`
-
-Wortgenaue Änderungen zwischen KI-Ergebnis und Ausgangstext.
-
-- `aenderungen(alt, neu)` — Welche Wörter haben sich geändert? → [{von, bis, text}] in „alt"-Zeichenstellen; None, wenn zu groß.
-- `ersetze_ergebnis(alt, neu)` — → (liste_von_ersetzungen (von, bis, text) von hinten nach vorn, ganz: bool, absaetze).
-
-### `framework/ki/dienst/ki_konfiguration.py`
-
-Konstanten, Assistentenvorlagen und persistente KI-Konfiguration.
-
-- `assistent_normiert(a)` — Ein Assistenteneintrag mit allen Feldern und gültigen Werten; fehlende Felder (ältere Einträge) bekommen ihre Vorgabe.
-- **class `KIKonfig`**
-  - `__init__(pfad)`
-  - `speichern()`
-  - `__getitem__(k)`
-  - `setze(k, v)`
-  - `einwilligungen()` — [{anbieter, umfang, seit}]; ältere Einträge (nur der Name) gelten als Umfang „dokument“, wie damals gefragt wurde.
-  - `hat_einwilligung(anbieter, umfang)` — „dokument“ schließt „auszug“ ein, nicht umgekehrt; „bild“ wird von keinem anderen Umfang abgedeckt.
-  - `einwilligung_geben(anbieter, umfang)`
-  - `einwilligung_widerrufen(anbieter, umfang)` — Ohne Angaben: alle. Mit ``anbieter`` (und ``umfang``): nur diese.
-  - `anbieter_holen(id_)`
-  - `anbieter_hinzufuegen(name, url, schluessel, modell, verwendung)`
-  - `anbieter_aktualisieren(id_, name, url, schluessel, modell, verwendung)`
-  - `chat_optionen()` — Die erweiterten Einstellungen des KI-Chats (Länge, Temperatur, Top P, Stoppfolgen, Antwort direkt einfügen) mit ihren Vorgaben.
-  - `websuche_optionen()`
-  - `dokumentsuche_optionen()` — Lokale Dokumentensuche: ``an``, freigegebene ``ordner`` (nur existierende, absolut), ``anzahl`` der Abschnitte je Frage.
-  - `dokumentsuche_setzen(**teile)`
-  - `dokumentindex_pfad()`
-  - `websuche_setzen(**teile)`
-  - `mcp_speichern(id_, name, befehl, an)` — MCP-Server anlegen (``id_`` None) oder ändern.
-  - `suchdienst_eintragen()` — Die Dokumentensuche als KI-Werkzeug (MCP-Server ``ki/suchdienst.py``) eintragen oder aktualisieren — mit den jetzt freigegebenen Ordnern.
-  - `mcp_entfernen(id_)`
-  - `chat_setzen(**teile)`
-  - `aufgabe_setzen(aufgabe, modell)`
-  - `assistent_hinzufuegen(name, prompt, modus, zugriff, **mehr)` — Eine „Schnelle KI-Aktion“ (art „aktion“): ``modus`` = ersetzen \| anhaengen \| hinweis; ``zugriff`` = kontext (Rechtsklick-Menü) \| schnell
-  - `assistent_holen(id_)`
-  - `assistent_aendern(id_, **teile)` — Felder eines Assistenten ändern (der Eintrag bleibt dasselbe Objekt, Werte werden geprüft).
-  - `assistenten(art)` — Alle Assistenten (``art`` None) oder nur die einer Art; ältere Einträge ohne Art gelten als „aktion“.
-  - `assistent_entfernen(id_)`
-  - `anbieter_entfernen(id_)`
-  - `alle_modelle()` — Eine Liste für alle Felder „welches Modell?“: Claude, eigene Anbieter (mit Fähigkeiten und ‚lokal‘).
-- `ist_lokale_url(url)` — Nur der Rechner selbst: der Rechnername wird aus der Adresse gelesen (nicht per Muster), damit „http://127.0.0.1:80@fremd.de“ nicht durchgeht.
-
 ### `framework/ki/dienst/ki_textaktionen.py`
 
 Auswertung der KI-Antworten für Vorschläge und Synonyme (Thesaurus): Antwort lesen, prüfen, bereinigen. Die Anfrage selbst stellt ``KI``.
@@ -6595,7 +6678,7 @@ Chat mit MCP-Werkzeugen über die OpenAI-kompatible Schnittstelle (Ollama und ei
 
 - **class `_Sitzung`** — Die gestarteten Werkzeug-Server und ihre Werkzeuge (``wo``: Name -> (Client, Werkzeugname, Servername, Art)).
   - `__init__()`
-  - `starten(ki, server)` — Startet jeden erlaubten Server. Fehler als Wörterbuch, sonst None.
+  - `starten(ki, server)` — Startet jeden erlaubten Server. Fehler als ``KiAntwort``, sonst None.
   - `_erlaubnis(ki, sv)`
   - `_werkzeuge_aufnehmen(c, servername)`
   - `schliessen()`
@@ -6609,14 +6692,81 @@ Chat mit MCP-Werkzeugen über die OpenAI-kompatible Schnittstelle (Ollama und ei
 - `_fehler_http(e, verlauf)`
 - `chat(ki, system, verlauf, server, ziel, optionen)` — ``ziel``: (Adresse der Chat-Schnittstelle, Modellname beim Anbieter, Kopfzeilen).
 
+## `framework/ki/konfiguration`
+
+### `framework/ki/konfiguration/__init__.py`
+
+Tür des Pakets ``framework.ki.konfiguration``: die KI-Konfiguration und die daraus gebauten Anweisungen (Prompt-Vorlagen). Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/ki/konfiguration/ki_anweisungen.py`
+
+Prompt-Vorlagen und Anweisungen für KI-Textaufgaben.
+
+- `zettel(z)`
+- `steckbrief(gelernt)`
+- `anweisung_korrektur(k, gelernt)`
+- `anweisung_uebersetzung(sprache)`
+- `anweisung_vorschlaege(k)`
+- `anweisung_text_aktion(k, aktion)`
+
+### `framework/ki/konfiguration/ki_konfiguration.py`
+
+Konstanten, Assistentenvorlagen und persistente KI-Konfiguration.
+
+- `assistent_normiert(a)` — Ein Assistent mit allen Feldern und gültigen Werten aus einem Eintrag der Konfigurationsdatei; fehlende Felder (ältere Einträge) bekommen
+- `_anbieter_von(e)`
+- `_server_von(e)`
+- **class `KIKonfig`**
+  - `__init__(pfad)`
+  - `speichern()`
+  - `__getitem__(k)`
+  - `setze(k, v)`
+  - `einwilligungen()` — Die erteilten Einwilligungen; ältere Einträge (nur der Name) gelten als Umfang „dokument“, wie damals gefragt wurde.
+  - `_einwilligungen_setzen(liste)`
+  - `hat_einwilligung(anbieter, umfang)` — „dokument“ schließt „auszug“ ein, nicht umgekehrt; „bild“ wird von keinem anderen Umfang abgedeckt.
+  - `einwilligung_geben(anbieter, umfang)`
+  - `einwilligung_widerrufen(anbieter, umfang)` — Ohne Angaben: alle. Mit ``anbieter`` (und ``umfang``): nur diese.
+  - `_anbieter(id_)` — Der gespeicherte Eintrag selbst (nur für Änderungen in dieser Klasse).
+  - `anbieter()` — Die eigenen Anbieter.
+  - `anbieter_holen(id_)` — Der Anbieter ``id_``; None, wenn es ihn nicht gibt.
+  - `anbieter_hinzufuegen(name, url, schluessel, modell, verwendung)`
+  - `anbieter_aktualisieren(id_, name, url, schluessel, modell, verwendung)`
+  - `aufgabe(name)` — Das Modell, das der Aufgabe ``name`` zugewiesen ist („“ = Standardmodell).
+  - `chat_optionen()` — Die erweiterten Einstellungen des KI-Chats (Länge, Temperatur, Top P, Stoppfolgen, Antwort direkt einfügen) mit ihren Vorgaben.
+  - `websuche_optionen()`
+  - `dokumentsuche_optionen()` — Lokale Dokumentensuche: ``an``, freigegebene ``ordner`` (nur existierende, absolut), ``anzahl`` der Abschnitte je Frage.
+  - `dokumentsuche_setzen(**teile)`
+  - `dokumentindex_pfad()`
+  - `websuche_setzen(**teile)`
+  - `mcp_server()` — Die eingetragenen KI-Werkzeuge (MCP-Server).
+  - `mcp_speichern(id_, name, befehl, an)` — MCP-Server anlegen (``id_`` None) oder ändern.
+  - `suchdienst_eintragen()` — Die Dokumentensuche als KI-Werkzeug (MCP-Server ``ki/suchdienst.py``) eintragen oder aktualisieren — mit den jetzt freigegebenen Ordnern.
+  - `mcp_entfernen(id_)`
+  - `chat_setzen(**teile)`
+  - `aufgabe_setzen(aufgabe, modell)`
+  - `assistent_hinzufuegen(name, prompt, modus, zugriff, **mehr)` — Eine „Schnelle KI-Aktion“ (art „aktion“): ``modus`` = ersetzen \| anhaengen \| hinweis; ``zugriff`` = kontext (Rechtsklick-Menü) \| schnell
+  - `_assistent(id_)` — Der gespeicherte Eintrag selbst (nur für Änderungen in dieser Klasse).
+  - `assistent_holen(id_)` — Der Assistent ``id_``; None, wenn es ihn nicht gibt.
+  - `assistent_aendern(id_, **teile)` — Felder eines Assistenten ändern (Werte werden geprüft); liefert den geänderten Assistenten.
+  - `assistenten(art)` — Alle Assistenten (``art`` None) oder nur die einer Art; ältere Einträge ohne Art gelten als „aktion“.
+  - `assistent_entfernen(id_)`
+  - `anbieter_entfernen(id_)`
+  - `alle_modelle()` — Eine Liste für alle Felder „welches Modell?“: Claude, eigene Anbieter (mit Fähigkeiten und ‚lokal‘).
+- `ist_lokale_url(url)` — Nur der Rechner selbst: der Rechnername wird aus der Adresse gelesen (nicht per Muster), damit „http://127.0.0.1:80@fremd.de“ nicht durchgeht.
+
 ## `framework/ki/suche`
 
 ### `framework/ki/suche/__init__.py`
 
 Tür des Pakets ``framework.ki.suche``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
+
+### `framework/ki/suche/abschnitte.py`
+
+Abschnitte für die Dokumentensuche: aus den Absätzen eines Dokuments durchsuchbare Stücke mit Titel bilden.
+
+- `abschnitte_bilden(zeilen)` — Aus ``(ebene, text)`` je Absatz (ebene > 0 = Überschrift) die Abschnitte ``(titel, text)``: ein neuer Abschnitt beginnt bei jeder Überschrift
 
 ### `framework/ki/suche/dokument_abschnitte.py`
 
@@ -6631,7 +6781,6 @@ Dateien für die Dokumentensuche in Abschnitte zerlegen: ``lesen(pfad) → [(ort
 
 Lokale Dokumentensuche: Dateien aus vom Benutzer freigegebenen Ordnern in Abschnitte zerlegen, mit SQLite FTS5 durchsuchbar machen
 
-- `abschnitte_bilden(zeilen)` — Aus ``(ebene, text)`` je Absatz (ebene > 0 = Überschrift) die Abschnitte ``(titel, text)``: ein neuer Abschnitt beginnt bei jeder Überschrift
 - `frage_zu_fts(frage)` — FTS5-Abfrage aus einer Frage in ganzen Sätzen: Füllwörter fallen weg, die übrigen Wörter gelten als Anfang (Wortstamm) und werden mit ODER
 - `_ohne_versteckte(namen)`
 - `dateien_in(ordner)` — (Pfad, Änderungszeit, Größe) aller lesbaren Dokumente unter ``ordner``; Links werden nicht verfolgt.
@@ -6641,10 +6790,10 @@ Lokale Dokumentensuche: Dateien aus vom Benutzer freigegebenen Ordnern in Abschn
   - `__init__(pfad)`
   - `_db()`
   - `aktualisieren(ordner, lesen, zeitgrenze, abbruch)` — Neue und geänderte Dateien lesen, entfernte (und nicht mehr freigegebene) vergessen. ``lesen(pfad)`` liefert ``[(ort, titel, text)]``
-  - `suchen(frage, ordner, anzahl)` — [{datei, pfad, ort, titel, text}] der besten Abschnitte, nur aus Dateien unterhalb der freigegebenen ``ordner``.
+  - `suchen(frage, ordner, anzahl)` — Die besten Abschnitte, nur aus Dateien unterhalb der freigegebenen ``ordner``.
   - `anzahl()` — (Dateien, Abschnitte) im Index.
 - `fundstelle(t)`
-- `als_text(treffer)` — Die Auszüge als nummerierte Quellenliste für die Anweisung an die KI.
+- `fundstellen_als_text(treffer)` — Die Auszüge als nummerierte Quellenliste für die Anweisung an die KI.
 - `fundstellen_zeilen(treffer)` — Kurzliste für die Anzeige unter der Antwort.
 
 ### `framework/ki/suche/suchdienst.py`
@@ -6660,8 +6809,44 @@ Die lokale Dokumentensuche als MCP-Server (Standard-Ein-/Ausgabe, JSON-RPC 2.0, 
 
 Websuche für den KI-Chat: Treffer holen und als Quellenliste an die Frage hängen.
 
-- `suche(einst, frage, zeit)` — [{titel, url, text}] zur Frage; Fehler werden als Ausnahme gemeldet (OSError, ValueError).
-- `als_text(treffer)` — Die Treffer als Quellenliste für die Anweisung an die KI.
+- `suche(einst, frage, zeit)` — Die Treffer zur Frage; Fehler werden als Ausnahme gemeldet (OSError, ValueError).
+- `webtreffer_als_text(treffer)` — Die Treffer als Quellenliste für die Anweisung an die KI.
+
+## `framework/ki/transport`
+
+### `framework/ki/transport/__init__.py`
+
+Tür des Pakets ``framework.ki.transport``: der HTTP-Transport zu den KI-Anbietern und die Fähigkeiten der Modelle – die Grundlage, auf der Konfiguration, Anbieter, Chat und Dienst aufbauen. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `framework/ki/transport/ki_transport.py`
+
+Gemeinsames der Anbieter-Anfragen: HTTP-Aufruf, Antwort als Wörterbuch, Nachrichten- und Bildformat, Denkstufe, Stoppwörter.
+
+- `json_dict(r)` — Antwort eines Anbieters als Wörterbuch. Alles andere (kein JSON, keine Zeichenfolge, Liste statt Objekt) ist ein ValueError und wird als
+- `post(url, kopf, body, timeout)` — Sendet über ``post_roh`` dieses Moduls (so bleibt der Transport für Tests und Anbindungen austauschbar).
+- `post_roh(url, kopf, body, timeout)`
+- `bearer_kopf(schluessel)` — Kopfzeile für OpenAI-kompatible Anbieter (leer, wenn kein Schlüssel eingetragen ist).
+- `stufe(optionen)` — Die Werte der gewählten Denkstufe je Anbieter, als eigene Kopie.
+- `stopp_liste(optionen)`
+- `erste_nachricht(daten)` — ``choices[0].message`` einer OpenAI-kompatiblen Antwort, sonst ein leeres Wörterbuch.
+- `json_nach_marken(roh)` — JSON aus einer Modellantwort, auch wenn sie in ```-Marken steht.
+- `ohne_gruebeln(roh)`
+- `bild_block(b, anbieter)` — Ein Bildanhang im Format des Anbieters: „claude“, „ollama“ oder „openai“ (eigene Anbieter). ``b["b64"]`` ist beim Senden schon gelesen.
+- `_bild_inhalt(text, bilder, anbieter)`
+- `nachricht(z, anbieter, letzte)`
+- `nachrichten(text, anbieter)`
+- `bilder_lesen(verlauf)` — Liest und kodiert (Base64) nur die Bilder der LETZTEN Nachricht, erst beim Senden. Liefert (Kopie des Verlaufs, Fehlertext).
+
+### `framework/ki/transport/modellfaehigkeit.py`
+
+Was ein KI-Modell kann und was erlaubt ist — reine Logik ohne Qt. Schicht 1: kennt weder Dienst noch Oberfläche.
+
+- `denkstufe(schluessel)`
+- `claude_faehig(modell)` — (denken, bild) für ein Claude-Modell.
+- `bildtyp_aus_inhalt(kopf)` — Medientyp nach den ersten Bytes der Datei (nicht nach der Endung).
+- `bild_pruefen(pfad)` — Prüft einen Bildanhang. Liefert Pfad, Typ und Größe oder einen Fehler.
+- `werkzeug_erlaubt(modus, art)` — Darf ein Werkzeug dieser Art ohne Rückfrage laufen? Nur im Modus „automatisch“ und nur für Lesen und Schreiben.
 
 ## `framework/pruefung`
 
@@ -6684,7 +6869,7 @@ Richtungsregeln der Architektur – eine einzige Quelle für den Importwächter 
 
 Ausgang des Frameworks: Prüfung aller Objekte, die an die Oberfläche gehen (Befehlsergebnisse, Ereignisdaten).
 
-- **class `KernObjektAmAusgang`**(TypeError) — Ein Objekt aus ``lunivo_writer.kern`` sollte an die Oberfläche gehen.
+- **class `KernObjektAmAusgang`**(TypeError) — Ein Objekt aus ``core`` sollte an die Oberfläche gehen.
 - `pruefe(objekt, pfad)` — Gibt ``objekt`` unverändert zurück oder wirft ``KernObjektAmAusgang``. Prüft Behälter und Datenklassen rekursiv.
 
 ### `framework/pruefung/importe.py`
@@ -6708,8 +6893,6 @@ Startwächter der Schichtensperre: ein ``sys.meta_path``-Finder, der bei jedem e
 
 Tür des Pakets ``framework.schnittstellen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/schnittstellen/diagramm_port.py`
 
@@ -6721,44 +6904,26 @@ Anzeige-Port für Befehle am gewählten Diagramm: Was die Oberfläche dem Framew
 
 ### `framework/schnittstellen/dokument.py`
 
-Anzeige-Port für Befehle, die am Dokument im Editor arbeiten: der Editor, wie ihn die Programmkern-Funktionen unter ``editor/`` erwarten.
+Anzeige-Port für Befehle, die am Dokument im Editor arbeiten: was die Befehle „Ansicht“ und „Bearbeiten“ vom Editor der Oberfläche brauchen.
 
-- **class `EditorPort`**(Protocol)
-  - `quelle_hinzufuegen(quelle)`
-  - `quelle_entfernen(tag)`
-  - `document()` — Das Dokument des Editors (Änderungsstatus ``setModified``).
-  - `textCursor()` — Die Schreibmarke (Auswahl, Tabelle an der Marke).
-  - `apply_style(name)`
-  - `absatzformat()`
-  - `note_springen(delta, art)`
-  - `note_neu(art, text)`
-  - `kommentar_springen(delta)`
-  - `kommentar_am_cursor()`
-  - `kommentar_loeschen(kid)`
-  - `kommentare_alle_loeschen()`
-  - `set_verfolgen(an)`
-  - `set_markup(an)`
-  - `aenderung_springen(delta)`
-  - `aenderung_am_cursor()`
-  - `aenderung_annehmen(aenderung, annehmen)`
-  - `alle_aenderungen(annehmen)`
-  - `angezeigte_aenderungen(annehmen)`
-  - `aenderungen()`
-  - `aenderung_sichtbar(aenderung)`
-  - `kommentar_bereiche()`
-  - `markup_filter_setzen(**werte)`
+- **class `EingabefeldPort`**(Protocol) — Ein Eingabefeld der Oberfläche mit eigener Zwischenablage (Kopf- und Fußzeile).
   - `paste()`
   - `cut()`
   - `copy()`
-  - `selectAll()`
+- **class `KopfFussFeldPort`**(Protocol) — Die Kopf- oder Fußzeile, während dort bearbeitet wird.
+- **class `EditorPort`**(Protocol)
+  - `einsetzen()`
+  - `ausschneiden()`
+  - `kopieren()`
+  - `alles_waehlen()`
   - `_kf()` — Das Eingabefeld der Kopf- und Fußzeile, wenn dort gerade bearbeitet wird, sonst ``None``.
   - `tabelle_ohne_rahmen_waehlen()`
-  - `aehnlich_formatiert()`
-  - `set_suchtreffer(treffer)`
-  - `select_range(von, bis)`
-  - `set_zoom(wert)`
-  - `set_gliederung(an)`
-  - `set_versteckt(an)`
+  - `aehnlich_formatiert()` — Die Bereiche (von, bis) mit derselben Zeichenformatierung wie an der Schreibmarke.
+  - `suchtreffer_setzen(treffer)`
+  - `bereich_waehlen(von, bis)`
+  - `zoom_setzen(wert)`
+  - `gliederung_setzen(an)`
+  - `versteckt_setzen(an)`
   - `ist_versteckt()`
 
 ### `framework/schnittstellen/einheiten.py`
@@ -6801,10 +6966,20 @@ Fehler, die das Framework an seinen Schnittstellen meldet: Fehler des Kerns werd
 
 Anzeige-Port für Befehle, die Seiteneinrichtungen ändern: Was die Qt-Ansicht des Editors dem Framework zur Verfügung stellt.
 
+- **class `SeiteneinrichtungPort`**(Protocol) — Die Kopie der Seiteneinrichtung eines Abschnitts, soweit die Befehle der Kopf- und Fußzeile sie selbst lesen.
+- **class `KopfFussBearbeiterPort`**(Protocol) — Der Bearbeiter der Kopf- und Fußzeile direkt auf der Seite.
+  - `starte(zone, blatt)`
+  - `beende()`
+  - `wechseln()`
+  - `speichern()`
+  - `_laden()`
+  - `ausrichtung_setzen(ausrichtung)`
+  - `abschnitt_springen(richtung)`
+  - `tabstopp_einfuegen()`
 - **class `SeitenPort`**(Protocol)
   - `abschnitt_nr()` — Nummer des Abschnitts an der Schreibmarke (ab 0).
   - `abschnitt_seite(nr)` — Kopie der Seiteneinrichtung des Abschnitts (ohne Angabe: an der Schreibmarke) zum Ändern.
-  - `page_settings_changed(seite)` — Übernimmt die geänderte Seiteneinrichtung des Abschnitts an der Schreibmarke.
+  - `seiteneinrichtung_geaendert(seite)` — Übernimmt die geänderte Seiteneinrichtung des Abschnitts an der Schreibmarke.
   - `kopffuss()` — Bearbeiter der Kopf- und Fußzeile (Zustand ``aktiv``, Zone, Navigation); ``None``, wenn es keinen gibt.
 
 ### `framework/schnittstellen/silbenfarben.py`
@@ -6851,8 +7026,15 @@ Anzeige-Port für die Vorschau im Dokumentfenster (Original ohne Markup, Seriend
 
 Tür des Pakets ``framework.schnittstellen.datentypen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
+
+### `framework/schnittstellen/datentypen/bausteindaten.py`
+
+Textbausteine (AutoText) und Vorlesestimmen als unveränderliche Übergabetypen für die Oberfläche.
+
+- **class `BausteinLauf`** — Ein Textstück der Vorschau eines mitgelieferten Bausteins. Leere Farbe, Schrift und Größe 0 heißen: keine Angabe.
+- **class `BausteinAbsatz`** — Ein Absatz der Vorschau; ``ausr``: „mitte“, „rechts“, „block“ oder leer (links).
+- **class `Baustein`** — Ein Textbaustein. ``standard``: mitgeliefert (einfügbar, nicht änderbar). Name und ``standard`` zusammen bezeichnen ihn eindeutig;
+- **class `Stimme`** — Eine wählbare Vorlesestimme: ``kennung`` für die Einstellung, ``name`` für die Anzeige.
 
 ### `framework/schnittstellen/datentypen/befehlsdaten.py`
 
@@ -6860,6 +7042,17 @@ Befehl und Ergebnis: der Hinweg von der Oberfläche zum Framework. Beides sind u
 
 - **class `Befehl`**
 - **class `Ergebnis`**
+
+### `framework/schnittstellen/datentypen/chatdaten.py`
+
+Der KI-Chat als unveränderliche Übergabetypen: Nachricht, Bildanhang, Fehler, Bezug zur Stelle im Text, Gespräch, Vorschlag.
+
+- **class `ChatBild`** — Ein geprüfter Bildanhang. ``fehler`` ist ``None``, wenn das Bild taugt; sonst steht dort die Meldung und die übrigen Felder sind leer.
+- **class `ChatFehler`** — Fehlermeldung des Dienstes für die Anzeige; ``art`` („zustimmung“, „konfiguration“, „fehler“) steuert die Darstellung.
+- **class `ChatBezug`** — Die Stelle im Text zum Sendezeitpunkt. ``dokument``: Kennung des Frameworks. ``angewendet``: Die Aktion hat ihr Ergebnis schon selbst
+- **class `ChatNachricht`** — Eine Nachricht des Gesprächs. ``rolle``: „mensch“ oder „ki“; ``nr``: fortlaufende Kennung (der Platz in der Liste ist nicht stabil).
+- **class `ChatGespraech`** — Ein früheres Gespräch für „Verlauf“.
+- **class `ChatVorschlag`** — Eine Aufgabe, die der Chat vorschlägt (Chip und Vorlagenmenü). ``aktiv`` ist False, wenn sie Text braucht und das Dokument leer ist.
 
 ### `framework/schnittstellen/datentypen/cursordaten.py`
 
@@ -6913,6 +7106,32 @@ Ergebnis des Öffnens einer Datei: die Kennung der neuen Sitzung und die Hinweis
 
 - **class `Geoeffnet`**
 
+### `framework/schnittstellen/datentypen/jsondaten.py`
+
+JSON-Werte als neutrale, schreibgeschützte Übergabetypen: Anfragen an KI-Anbieter und deren Antworten.
+
+
+### `framework/schnittstellen/datentypen/kidaten.py`
+
+Ergebnisse der KI als unveränderliche Übergabetypen: die Antwort eines Anbieters und das Ergebnis einer KI-Aufgabe.
+
+- **class `AnbieterAntwort`** — Was ein Anbieter (Claude, Ollama, eigener Anbieter) auf eine Anfrage geliefert hat.
+- **class `KiVorschlag`** — Ein Vorschlag der KI: ``alt`` steht zeichengenau im Text, ``neu`` soll an seine Stelle.
+- **class `KiAntwort`** — Ergebnis einer KI-Aufgabe für die Oberfläche. Je nach Aufgabe ist ``text``, ``vorschlaege``, ``woerter`` oder ``bild`` gefüllt.
+
+### `framework/schnittstellen/datentypen/kikonfigdaten.py`
+
+Die KI-Konfiguration als unveränderliche Übergabetypen: eigene Anbieter, Assistenten, KI-Werkzeuge (MCP-Server), Einwilligungen, Modelle
+
+- **class `KiAnbieter`** — Ein eigener Anbieter (OpenAI-kompatible Schnittstelle). ``verwendungFuer``: Etiketten wie „text“, „bilder“, „visuell“.
+- **class `KiAssistent`** — Eine Schnelle KI-Aktion (``art`` „aktion“) oder ein fortlaufender Assistent (``art`` „fortlaufend“).
+- **class `McpServer`** — Ein KI-Werkzeug: ein Programm, das der Benutzer einträgt (``befehl``) und das Lunivo nur für die Dauer einer Frage startet.
+- **class `Einwilligung`** — Wer (``anbieter``) welchen Umfang an Text bekommen darf, und seit wann (Datum als Text).
+- **class `KiModell`** — Ein wählbares Modell für die Felder „welches Modell?“.
+- **class `ChatOptionen`** — Die erweiterten Einstellungen des KI-Chats. ``werkzeuge``: „fragen“ oder (nur für die Sitzung) „automatisch“.
+- **class `WebsucheOptionen`**
+- **class `DokumentsucheOptionen`** — Lokale Dokumentensuche: ``ordner`` sind die freigegebenen Ordner (absolut), ``anzahl`` die Abschnitte je Frage.
+
 ### `framework/schnittstellen/datentypen/layoutdaten.py`
 
 Seitenübersicht für die Anzeige: Lage und Größe der Seiten im Dokumentfenster, Seitenzahl.
@@ -6931,8 +7150,34 @@ Menüs als Daten: Das Framework beschreibt, was ein Menü anbietet; die Oberflä
 
 Unveränderliche Vorgaben neuer freier Objekte (Textfeld, WordArt) für die Oberfläche.
 
+- **class `DeckblattTextfeld`** — Ein Platzhalter eines Deckblatts als freies Textfeld: die Angaben des Textfelds, seine Lage auf dem Blatt (Bildpunkte ab der linken
 - **class `TextfeldVorgabe`** — Womit ein neues Textfeld beginnt: Text, Schrift, Schriftgröße in Punkt und Schriftfarbe.
 - **class `WordartVorgabe`** — Womit ein neues WordArt beginnt: Text, Nummer der Formatvorlage, Schriftgröße in Punkt und Schrift.
+
+### `framework/schnittstellen/datentypen/pruefdaten.py`
+
+Neutrale Übergabetypen der Schreibprüfung: was das Lern-Gedächtnis von einem Fund braucht, und der Zustand der Grammatikprüfung.
+
+- **class `WortFund`**(Protocol) — Die Angaben eines Fundes, aus denen das Gedächtnis lernt: das beanstandete Wort, der Vorschlag und ob der Fund ein einzelnes Wort betrifft.
+  - `alt()`
+  - `neu()`
+  - `wort_ebene()`
+- **class `PruefdienstStatus`** — Wer die Grammatikprüfung bedient: ``art`` ist „eigen“ (Prozess von Lunivo), „fremd“ (erlaubter lokaler Dienst) oder „keiner“.
+
+### `framework/schnittstellen/datentypen/sprachdaten.py`
+
+Sprachpakete der lokalen Übersetzung (Argos) als unveränderliche Übergabetypen.
+
+- **class `Sprachrichtung`** — Eine Übersetzungsrichtung: Sprachcodes ``von``/``nach``, Anzeigename, bei ladbaren Paketen die Größe in MB (None = unbekannt).
+- **class `Sprachpakete`** — Antwort auf eine Abfrage oder Installation. ``fehler`` ist ``None``, wenn es geklappt hat. ``richtungen``: die noch ladbaren Richtungen
+
+### `framework/schnittstellen/datentypen/suchdaten.py`
+
+Ergebnisse der Suchen für den KI-Chat als unveränderliche Übergabetypen: Fundstellen der Dokumentensuche, Treffer der Websuche, Indexbericht.
+
+- **class `Fundstelle`** — Ein Abschnitt aus einem freigegebenen Dokument.
+- **class `Webtreffer`** — Ein Treffer der Websuche.
+- **class `IndexBericht`** — Was eine Aktualisierung des Dokumentindex getan hat (Zahl der Dateien je Art; ``offen``: wegen Zeitgrenze oder Abbruch noch nicht gelesen).
 
 ### `framework/schnittstellen/datentypen/wasserzeichendaten.py`
 
@@ -6953,8 +7198,6 @@ Zeichenliste: die Zeichenbefehle einer Seite als eigene, unveränderliche Datent
 
 Tür des Pakets ``framework.serienbriefe``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/serienbriefe/befehle.py`
 
@@ -6984,8 +7227,6 @@ Auswahllisten der Sendungen für die Oberfläche: Umschlagformate und Etikettenb
 
 Tür des Pakets ``framework.serienbriefe.datenquellen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/serienbriefe/datenquellen/serienquelle.py`
 
@@ -6995,69 +7236,12 @@ Datenquelle des Seriendrucks: Empfängerliste aus Text lesen und Spalten den Fel
 - `quelle_lesen(pfad)` — Empfängerliste aus einer Textdatei (CSV mit ; oder , oder Tabulator; erste Zeile = Spaltennamen). → (Spalten, Sätze) oder None.
 - `zugeordnet(satz, zuordnung)` — Satz mit den Namen der Felder im Text: ``zuordnung`` {Feld im Text: Spalte der Quelle}; ohne Eintrag gilt der gleiche Name.
 
-## `framework/serienbriefe/erstellung`
-
-### `framework/serienbriefe/erstellung/__init__.py`
-
-Tür des Pakets ``framework.serienbriefe.erstellung``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
-
-- `__getattr__(name)`
-- `__dir__()`
-
-### `framework/serienbriefe/erstellung/etiketten.py`
-
-Etiketten: ein Bogen als Tabelle ohne Rahmen, je Etikett eine Zelle.
-
-- `etiketten_erstellen(bogen, text, gleich)` — Das Dokument des Etikettenbogens und seine Seiteneinrichtung; die Übernahme in den Editor ist Sache des Aufrufers.
-
-### `framework/serienbriefe/erstellung/serienbrief.py`
-
-Serienbrief: Briefe entstehen als Kopien des Dokuments, die über eine eigene Bearbeitungssitzung gefüllt werden; die Vorlage bleibt unverändert.
-
-- `_satz_einsetzen(s, satz, von_bis)` — Felder und Regeln mit den Werten von ``satz`` füllen (``von_bis``: nur in diesem Bereich, Stellen im Rohtext).
-- `brief_fuer(vorlage, satz)` — Ein Brief (Kopie der Vorlage). Steht „Nächster Datensatz“ im Text, gilt hinter jeder solchen Stelle der nächste Satz der Liste ``satz``.
-- `saetze_je_brief(vorlage)` — Wie viele Datensätze ein Brief verbraucht (1 + Zahl der Felder „Nächster Datensatz“).
-- `gruppen(vorlage, saetze)`
-- `serienbrief_erzeugen(quelle, saetze)` — Alle Briefe in EIN Dokument, durch Seitenumbrüche getrennt. → (Dokument, Zahl der Briefe).
-
-### `framework/serienbriefe/erstellung/umschlag.py`
-
-Umschlag: Absender klein oben links, Empfänger rechts darunter, auf einem Dokumentmodell mit der Seiteneinrichtung des Umschlags.
-
-- `umschlag_erstellen(format_name, absender, empfaenger)` — Das Dokument des Umschlags und seine Seiteneinrichtung; die Übernahme in den Editor ist Sache des Aufrufers.
-
-## `framework/serienbriefe/platzhalter`
-
-### `framework/serienbriefe/platzhalter/__init__.py`
-
-Paket.
-
-
-### `framework/serienbriefe/platzhalter/konstanten.py`
-
-Gemeinsame Werte der Sendungen: Farben der Seriendruckfelder und Regeln, das Feld „Nächster Datensatz“, die Form eines Feldes ``{{Name}}``.
-
-- `einzeilig(text)`
-
-### `framework/serienbriefe/platzhalter/serienfelder.py`
-
-Seriendruckfelder im Text: finden, einfügen (Feld, Adressblock, Regel, „Nächster Datensatz“) und hervorheben. Die Einfügefunktionen arbeiten auf einer
-
-- `felder_im_text(dok)`
-- `feld_einfuegen(s, name)` — Fügt ``{{name}}`` mit Feldfarbe ein; dahinter geht es ohne Feldfarbe weiter.
-- `adressblock_einfuegen(s, was)`
-- `regel_einfuegen(s, feld, wert, dann, sonst)`
-- `felder_hervorheben(s, an)` — Hintergrund der Felder {{…}} an oder aus (ein Schritt).
-- `naechster_einfuegen(s)` — Feld „Nächster Datensatz“: dahinter füllt der nächste Satz die Felder (z. B. mehrere Etiketten auf einem Blatt).
-
 ## `framework/sitzungen`
 
 ### `framework/sitzungen/__init__.py`
 
-Tür des Pakets ``framework.sitzungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``framework.sitzungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier. Nicht in der Tür: altlast.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/sitzungen/dokumentsteuerung.py`
 
@@ -7085,31 +7269,12 @@ Sitzung: offene Dokumente und das aktive Dokument. Nach außen gibt es nur Numme
   - `aktiv()`
   - `offene()`
 
-### `framework/sitzungen/dokumentverwaltung.py`
-
-Dokumentverwaltung ohne Oberfläche: Laden, Speichern, automatische Sicherung, Wiederherstellung, zuletzt benutzte Dateien.
-
-- **class `DocumentManager`**
-  - `__init__(settings)`
-  - `laden(path, kennwort)` — Liest eine Datei; Fehler (DocumentIOError, PasswortNoetig) gehen an den Aufrufer.
-  - `meta_fuer_speichern(meta)` — Dokument-Metadaten plus Einstellungen: Verfasser (Benutzername oder gelöscht).
-  - `speichern(path, dokument, seite, meta, erwartet)` — Schreibt das Dokument; gibt den Bericht über nicht Übernommenes zurück. ``erwartet``: der zuletzt gesehene ``stand`` der Zieldatei
-  - `speichern_dokument(kennung, path, abschnitt, meta, erwartet)` — Schreibt das Dokument ``kennung`` nach ``path`` (mit der Seiteneinrichtung des Abschnitts ``abschnitt``); → Hinweise über nicht Übernommenes. ``erwartet``: der zuletzt gesehene ``stand`` der
-  - `zuletzt()`
-  - `gelesen(path)`
-  - `vergessen(path)`
-  - `sichern(eintraege)` — Automatische Sicherung der geänderten Dokumente: je Dokument (Kennung, Abschnitt der Schreibmarke, Metadaten, Sicherungsmarke,
-  - `wiederherstellbar(offene_token)`
-  - `verwerfen(token)`
-
 ## `framework/zeichnen`
 
 ### `framework/zeichnen/__init__.py`
 
 Tür des Pakets ``framework.zeichnen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `framework/zeichnen/einfuegen.py`
 
@@ -7283,6 +7448,8 @@ Alles, was vom Betriebssystem abhängt, an einer Stelle.
 
 ### `system/dateisystem/__init__.py`
 
+Tür des Pakets ``system.dateisystem``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `system/dateisystem/dateisystem.py`
 
@@ -7337,8 +7504,6 @@ JSON-Speicher der Einstellungen: eine Datei ``$XDG_CONFIG_HOME/lunivo/einstellun
 
 Tür des Pakets ``system.pfade``: der eine Eingang für alle Orte des Programms.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `system/pfade/benutzerorte.py`
 
@@ -7385,6 +7550,8 @@ Zusatzpakete (Offline-Übersetzung, Stimmen, Lese-Schriften): Suchorte und Erken
 ## `system/plattform`
 
 ### `system/plattform/__init__.py`
+
+Tür des Pakets ``system.plattform``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `system/plattform/protokoll.py`
@@ -7471,7 +7638,7 @@ Drucken und Druckvorschau des Dokuments: dieselbe Layoutberechnung und derselbe 
 - `seitenzahl(kennung)`
 - `vorschau_bild(kennung, nummern, breite_px, optionen)` — Die Seiten ``nummern`` (ab 1) auf die gewünschte Breite gerastert — für die Vorschau im Druckfenster.
 - `_vektor_drucken(printer, a, seiten, ein)` — Druck als Vektor-PDF des Kerns (``PdfZiel``): bei einem Drucker mit Zieldatei (PDF) direkt in die Datei, sonst über CUPS (``lp``) mit Kopien, Sortierung und beidseitigem
-- `drucken(printer, kennung, ein)` — Druckt das Dokument ``kennung`` nach der Wahl ``ein`` (Ergebnis des Druckfensters). → Zahl der gedruckten Blätter.
+- `dokument_drucken(printer, kennung, ein)` — Druckt das Dokument ``kennung`` nach der Wahl ``ein`` (Ergebnis des Druckfensters). → Zahl der gedruckten Blätter.
 
 ## `vcl/qt/eingabe`
 
@@ -7520,7 +7687,7 @@ Die Schreibhilfe: prüft im Hintergrund, hält den Stand, setzt Korrekturen ein.
   - `_eigene_funde_uebernehmen(roh)` — Eigene Funde (ganz oder nur die geprüfte Region) einsetzen; LanguageTool/KI gehen dabei nicht verloren.
   - `_fertig(rev, roh, doc)`
   - `_abstimmen(funde)` — Konsens zwischen den Quellen (``fund.abstimmen``) mit den gelernten Daten und dem Schalter der Gegenprobe.
-  - `_text()` — Dokumenttext, je Dokumentrevision nur einmal gebildet (``toPlainText`` kopiert das ganze Dokument).
+  - `_text()` — Dokumenttext, je Dokumentrevision nur einmal gebildet (``dokumenttext`` kopiert das ganze Dokument).
   - `_key(f)`
   - `_zeigen(meldung)`
   - `anzeigen(funde)`
@@ -7555,7 +7722,7 @@ Paket.
 
 Kleine Worker-Hüllen für asynchrone KI-Aufträge.
 
-- **class `_Sig`**(QObject)
+- **class `ArbeitsSignale`**(QObject)
 - **class `_Lauf`**(QRunnable)
   - `__init__(auftrag, arbeit, sig)`
   - `run()`
@@ -7597,7 +7764,7 @@ KIAnfragen: fachlich abgegrenzte KI-Dienstlogik.
   - `zettel(text)`
   - `_einwilligung(modell, umfang, zeichen)` — Fragt vor dem ersten Senden an einen Dienst im Internet. Gespeichert wird je Anbieter und Umfang („auszug“ oder „dokument“), mit Datum;
   - `_eingabe()`
-  - `starte(meldung, arbeit, danach, eing, aufgabe, modell)` — arbeit(text) → Ergebnisdict (im Hintergrund); danach(ergebnis, eingabe) im Hauptthread.
+  - `starte(meldung, arbeit, danach, eing, aufgabe, modell)` — arbeit(text) → Ergebnis (``KiAntwort``, im Hintergrund); danach(ergebnis, eingabe) im Hauptthread.
   - `_eingabe_binden(eing, meldung)` — Der Eingabe ihr Dokument (für die Prüfung beim Zurückkommen) und den Titel der Aufgabe mitgeben. → False, wenn der Editor schon weg ist.
   - `_fertig(auftrag, r)` — Ergebnis einer Hintergrundanfrage im Hauptthread: ``danach`` ist „bild“, „dauer“, „chat“ oder die Funktion der Textaufgabe.
   - `_fertig_bild(r, eing)` — Das erzeugte Bild nur einfügen, wenn Dokument und Schreibposition noch die vom Sendezeitpunkt sind.
@@ -7658,7 +7825,7 @@ KIDauerbetrieb: fachlich abgegrenzte KI-Dienstlogik.
   - `dauerbetrieb_setzen(an)` — Hauptschalter ein-/ausschalten; False, wenn das Einschalten abgelehnt wurde oder nicht möglich ist.
   - `assistent_an_setzen(id_, an)` — Einen fortlaufenden Assistenten an-/ausschalten (läuft erst, wenn auch ``dauerbetrieb()`` an ist); False bei Ablehnung.
   - `_dauer_aus(a, grund)` — Fehler oder fehlende Erlaubnis: den Assistenten ausschalten und es sagen — nie stumm wiederholen.
-  - `dauer_geaendert(art)` — Von Dokument-/Markierungssignalen gerufen (oberflaeche/programmfenster.py): startet die Ruhezeit des Assistenten neu.
+  - `dauer_geaendert(art)` — Von Dokument-/Markierungssignalen gerufen (vcl/qt/fenster/fenster/programmfenster.py): startet die Ruhezeit des Assistenten neu.
   - `_dauer_eingabe(a)`
   - `_dauer_editor_passt()` — Der Timer gehört zu dem Editor, dessen Änderung ihn ausgelöst hat; ein Tabwechsel darf keinen Assistenten im neuen Tab starten.
   - `_dauer_drossel_frei()` — False, wenn die Drossel noch wartet (Timer neu gestellt) oder die Stundengrenze erreicht ist (Pause gemeldet).
@@ -7680,7 +7847,7 @@ Paket.
 
 ### `vcl/qt/fenster/app.py`
 
-Einstieg: python -m lunivo_writer [Datei …]
+Einstieg der Qt-Oberfläche, gestartet über ``main.py [Datei …]`` bzw. ``lunivo-writer``.
 
 - `main(argv)`
 
@@ -7688,7 +7855,7 @@ Einstieg: python -m lunivo_writer [Datei …]
 
 ### `vcl/qt/fenster/befehle/__init__.py`
 
-Paket.
+Befehle des Bandes, die am Hauptfenster hängen.
 
 
 ### `vcl/qt/fenster/befehle/hilfen.py`
@@ -7700,17 +7867,11 @@ Gemeinsame Kleinigkeiten der Befehls-Bausteine.
   - `fuell(cmd)`
   - `kontur(cmd)`
 
-### `vcl/qt/fenster/befehle/tabellenaktionen.py`
-
-Die Tabellenaktionen „Einfügen“ und „Löschen“ - eine gemeinsame Definition für Tabellentools, Mini-Leiste und Kontextmenü.
-
-- **class `Tabellenaktion`**(NamedTuple)
-
 ## `vcl/qt/fenster/befehle/hauptreiter`
 
 ### `vcl/qt/fenster/befehle/hauptreiter/__init__.py`
 
-Unterpaket ``hauptreiter`` von ``framework.befehle``.
+Befehle der Hauptreiter des Bandes.
 
 
 ### `vcl/qt/fenster/befehle/hauptreiter/datei.py`
@@ -7748,58 +7909,6 @@ Befehle: Datei, Vorlagen, Schutz.
   - `druckerWaehlen(k)`
   - `menue_zuletzt()`
 
-### `vcl/qt/fenster/befehle/hauptreiter/einfuegen.py`
-
-Befehle: Einfügen.
-
-- **class `EinfuegenBefehle`**(EinfuegenObjektBefehle) — Befehle des Bandes: Einfügen. Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``).
-  - `seitenumbruch(k)`
-  - `tabelleRaster(k)`
-  - `tabelleZeichnen(k)` — Stift: Rechteck aufziehen, die Tabelle kommt dorthin (``tabellen_bedienung.py`` der Zeichenfläche); Esc beendet.
-  - `tabelleRadierer(k)` — Radiergummi: Klick auf eine Zellenlinie verbindet die Zellen daneben (``tabellen_bedienung.py``); Esc beendet.
-  - `bild(k)`
-  - `hyperlink(k)` — Fenster „Hyperlink“ (Datei oder Webseite, Aktuelles Dokument, E-Mail-Adresse).
-  - `objekt(k, als_symbol)` — Fenster „Objekt einfügen“: Inhalt einer Datei (Text, Bild) oder ein Dateisymbol mit Link.
-  - `_datei_einsetzen(pfad, art)` — Bild ins Dokument, Text (DOCX, ODT, RTF, TXT, MD) mit seinem Inhalt, alles andere als Dateisymbol mit Link.
-  - `dateiObjekt(k)` — „Datei-Objekt“ wie in der Vorlage: gleich das Fenster „Dateiobjekt einfügen“ (Lunivos Dateifenster); die gewählte Datei kommt
-  - `menue_objektKlappe()`
-  - `kopfFussZeigen(k)`
-  - `menue_seitenzahlKlappe()` — Seitenzahl wie in der Vorlage: zehn Vorgaben (Kopf-/Fußzeile links, Mitte, rechts, außen, innen), darunter Einfügen … und Entfernen.
-  - `_seitenzahl_vorgabe(schl)`
-  - `seitenzahlEinfuegen(k)` — Fenster „Seitenzahl einfügen“; „Übernehmen für“ entscheidet, welche Abschnitte es trifft. „Von aktueller Seite“ beginnt am
-  - `seitenzahlenEntfernen(k)`
-  - `_eigene_wasserzeichen()` — Eigene Wasserzeichen (Text oder Bild) aus den Einstellungen.
-  - `menue_wasserzeichenKlappe()` — Wasserzeichen wie in der Vorlage: „Benutzerdefiniert“ (eigene + Hinzufügen), „Voreinstellung“, darunter Einfügen … und Entfernen.
-  - `seitenzahlKlappe(k)`
-  - `leereSeite(k, quer)` — Leere Seite: ein neues Blatt hinter der Seite der Schreibmarke (Vertikal/Horizontal; ohne Angabe wie die Seite davor).
-  - `sonderzeichen(k)` — Fenster „Symbol“ (Weitere Symbole …) in der Seitenleiste; „Einfügen“ setzt das Zeichen an die Schreibmarke.
-  - `_symbol_daten()` — Die eine Datenbasis von Klappe und Fenster „Symbol“: zuletzt verwendet, benutzerdefinierte Liste, Tastenkombinationen.
-  - `symbol_tasten_anwenden()` — Tastenkombinationen der benutzerdefinierten Symbole als Kürzel des Hauptfensters setzen (alte werden ersetzt).
-  - `_sym(name)`
-  - `menue_umbruecheKlappe()` — Umbrüche wie in der Vorlage: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche.
-  - `menue_leereSeiteKlappe()`
-  - `menue_tabelleKlappe()` — Tabelle wie in der Vorlage: 10 × 10 Zellen (fügt an der Schreibmarke ein), darunter Einfügen, Zeichnen, Text ↔ Tabelle;
-  - `menue_bildKlappe()`
-  - `menue_textfeldKlappe()`
-  - `textfeldVertikal(k)` — Textfeld mit senkrecht laufendem Text: dasselbe freie Objekt wie das waagerechte (Rahmen, Griffe, Schnellleiste), Richtung vertikal.
-  - `textfeldMehrzeilig(k)`
-  - `menue_schnellbausteineKlappe()` — Schnellbausteine wie in der Vorlage: AutoText-Liste ▸ und Felder …
-  - `_bausteine_fuellen(m)` — AutoText-Liste wie in der Vorlage: die vier Seitenzahl-Texte, dann die eigenen und mitgelieferten Bausteine, zuletzt
-  - `_autotext_seite(teile)`
-  - `autotextHinzufuegen(k)` — Die Markierung als AutoText (Textbaustein) speichern; der Name kommt aus dem Fenster „AutoText erstellen“.
-  - `schnellbausteine(k)`
-  - `felder(k)` — Fenster „Felder“ (Schnellbausteine ▸ Felder …). TOC fügt ein echtes Inhaltsverzeichnis ein, TC einen ausgeblendeten
-  - `menue_symbolKlappe()` — Symbol wie in der Vorlage: zuletzt verwendete und benutzerdefinierte Symbole als Kacheln, darunter „Weitere Symbole …“.
-  - `_symbole_zuletzt()`
-  - `_symbol_merken(z)`
-  - `_symbol_einfuegen(z)`
-  - `symbol(k)`
-  - `zahl(k)`
-  - `textInTabelle(k)`
-  - `tabelleInText(k)`
-  - `inhaltsverzeichnis(k)` — Fenster „Inhaltsverzeichnis“ (Füllzeichen, Ebenen, Seitenzahlen, Verknüpfungen); OK fügt es ein oder schreibt das
-  - `verzeichnisseAktualisieren(k)`
-
 ### `vcl/qt/fenster/befehle/hauptreiter/einfuegen_objekte.py`
 
 Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
@@ -7809,7 +7918,7 @@ Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
   - `formenGalerie(k)`
   - `menue_formenKlappe()` — Formen wie in der Vorlage: Gruppen (Linie, Rechteck, Standardformen, Blockpfeile, …) mit kleinen Umrissbildern.
   - `formEinfuegen(k, name)` — Die Form ``name`` (Katalog ``formen_katalog``, auch Linien und Pfeile) einfügen: im Zeichenbereich dort, sonst als freies Objekt.
-  - `zeichenbereich(k)` — Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``editor/objekte/formen.py``).
+  - `zeichenbereich(k)` — Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/qt/rendering/formen/bedienung/formen.py``).
   - `zeichnen(k)`
   - `smartart(k)`
   - `smartartText(k)`
@@ -7821,8 +7930,9 @@ Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
   - `textfeldBearbeiten(k)` — Im gewählten Textfeld direkt schreiben (Doppelklick, Enter oder F2 auf das Textfeld).
   - `menue_wordartKlappe()` — Galerie „Formatvorlage“: 15 Stile als „A“ auf hellem Kachelgrund (wie in der Vorlage, auch im dunklen Thema gut zu erkennen).
   - `menue_gleichungKlappe()` — Gleichung wie in der Vorlage: eingebaute Gleichungen als große Kacheln mit Namen, darunter „Neue Gleichung einfügen …“.
-  - `menue_deckblattKlappe()` — Deckblätter wie in der Vorlage: Kopf „Stil“ mit Hochformat/Querformat, darunter die Gestaltungen als Seitenbilder in vier Spalten
+  - `menue_deckblattKlappe()` — Deckblätter wie in der Vorlage: die Gestaltungen als Seitenbilder in vier Spalten (rollend), darunter der Knopf für ein eigenes
   - `deckblattVorlage(k, vorlage, quer)` — Aus der Galerie (``gewaehlt`` liefert den Namen als ``k``) oder als Befehl ``deckblattVorlage:["Sonne"]``.
+  - `deckblattAusDatei(k, quer)` — Eine eigene Bilddatei (z. B. eine heruntergeladene Deckblattvorlage) als Deckblatt an den Anfang setzen (ersetzt ein vorhandenes).
   - `menue_diagrammKlappe()` — Klappe am Diagramm-Knopf: Diagramm … (Fenster) und Neuer Zeichenbereich.
   - `diagramm(k)`
   - `piktogramm(k)`
@@ -7847,7 +7957,7 @@ Befehle: KI, Vorlesen.
 
 - **class `KIBefehle`** — Befehle des Bandes: KI, Vorlesen. Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``).
   - `w_schnelleAktionErstellen(k)` — „Schnelle KI-Aktion erstellen“: ein Eintrag (art „aktion“) in der Liste der Assistenten.
-  - `w_kiAssistentErstellen(k)` — „Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (oberflaeche/dialoge/ki/ki_dialoge.py); ``werte()`` liefert die Felder für
+  - `w_kiAssistentErstellen(k)` — „Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (vcl/qt/widgets/dialoge/ki/ki_aktions_dialoge.py); ``werte()`` liefert die Felder für
   - `menue_assistenten()` — Das Menü „KI-Aktionen“: Schnelle KI-Aktionen und fortlaufende Assistenten (mit Haken an/aus) getrennt, neu anlegen, entfernen, Ergebnisse.
   - `menue_silbenTrennungMenue()` — Zur Silbentrennung: wo man die Trennstriche sieht (die Bearbeitungsansicht zeigt sie nicht) und die Einstellungen.
   - `silbentrennungVorschau(k)`
@@ -7927,84 +8037,6 @@ Befehle: Überprüfen, Schreibhilfe, Vergleichen.
   - `pruefsprache(k)`
   - `pruefsprache_aktuell()`
   - `pruefsprache_setzen(kennung)` — Die Sprache des Dokuments für die Korrekturhilfen (wird in der Datei vermerkt) — vom Band und vom Fenster „KI-Einstellungen“ benutzt.
-
-### `vcl/qt/fenster/befehle/hauptreiter/seite.py`
-
-Befehle: Seite, Abschnitte, Spalten.
-
-- `_abschnitt_wasserzeichen(ps, i, nr, bereich, w, alt)` — Das Wasserzeichen, das der Abschnitt Nummer ``i`` nach „Übernehmen für“ bekommt; ``_UNVERAENDERT``, wenn er es behält.
-- **class `SeiteBefehle`** — Befehle des Bandes: Seite, Abschnitte, Spalten. Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``).
-  - `w_setzeRandVorgabe(k, art)`
-  - `galerie_randVorgaben()` — Die Randvorgaben der Galerie im Band: ``[(art, Beschriftung), ...]``.
-  - `randVorgabeWaehlen(art)`
-  - `setzeRaender(oben, unten, links, rechts)`
-  - `w_randVorgabeJetzt()`
-  - `seitenraender(k, *_)`
-  - `spaltenSetzen(k, n)`
-  - `w_spaltenJetzt()`
-  - `spalten(k)`
-  - `spaltenumbruch(k)` — Der Text danach beginnt in der nächsten Spalte (bei einer Spalte: auf der nächsten Seite).
-  - `w_setzePapier(k, art)`
-  - `w_papierJetzt()`
-  - `w_querJetzt()`
-  - `w_setzeQuer(k, quer)` — Hochformat (False) oder Querformat (True) für den Abschnitt am Zeiger.
-  - `querformat(k)`
-  - `w_setzeThema(k, wahl)`
-  - `w_themaJetzt()`
-  - `_haken_auffrischen(m, jetzt)` — Vor dem Aufklappen die aktuelle Kachel markieren (die Menüs werden nur einmal gebaut).
-  - `menue_raenderKlappe()`
-  - `menue_ausrichtungKlappe()`
-  - `menue_groesseKlappe()`
-  - `menue_spaltenKlappe()`
-  - `menue_textrichtungKlappe()` — Textrichtung wie in der Vorlage. Lunivo setzt Text nur waagerecht; die senkrechten Richtungen bleiben grau.
-  - `menue_zeilennummernKlappe()`
-  - `zeilennummernArt(k, art)` — ``art``: None = keine, "" = fortlaufend, "seite" = jede Seite neu.
-  - `_ohne_zeilennr()`
-  - `zeilennummernUnterdruecken(k)` — Der Absatz an der Schreibmarke (oder die markierten) bekommt keine Zeilennummern — oder wieder welche.
-  - `menue_ausrichtenKlappe()` — Ausrichten wie in der Vorlage: die Form oder das freie Bild am Blatt ausrichten; was eine Mehrfachauswahl braucht, bleibt grau.
-  - `_seite_aendern(**felder)`
-  - `menue_seitenfarbe()`
-  - `menue_seitenfarbeKlappe()` — Seitenfarbe wie in der Vorlage: Palette, darunter Hintergrundbild und anderer Hintergrund (in Lunivo noch grau) und das
-  - `seitenfarbe(k)`
-  - `wasserzeichen(k)`
-  - `_wasserzeichen_setzen(w, bereich)` — Wasserzeichen für das ganze Dokument oder nur den Abschnitt mit der Schreibmarke („Übernehmen für“).
-  - `seitenrahmen(k)`
-  - `netzlinien(k)`
-  - `an_netzlinien()`
-  - `absatzabstand(k)`
-  - `_abstand_setzen(vor, nach)`
-  - `zeilennummern(k)`
-  - `an_zeilennummern()`
-  - `silbentrennung(k)`
-  - `an_silbentrennung()`
-  - `textrichtung(k)`
-  - `textrichtungLinks(k)`
-  - `textrichtungRechts(k)`
-  - `zeilenumbruch(k)` — Zeilenumbruch ohne neuen Absatz (Umschalt+Enter).
-  - `an_textrichtung()`
-  - `menue_designsKlappe()`
-  - `designSetzen(k, name)` — Design: Schrift der Überschriften und des Textes, Farbe der Überschriften — für das ganze Dokument (ein Schritt).
-  - `menue_farbenKlappe()`
-  - `farbschemaSetzen(k, name)`
-  - `_farbe_eigen()`
-  - `menue_schriftartenKlappe()`
-  - `schriftpaarSetzen(k, name)`
-  - `menue_effekteKlappe()`
-  - `effektSetzen(k, name)` — Effekt an die markierte Form bzw. das markierte freie Bild; ist nichts markiert, an alle im Dokument.
-  - `designs(k)`
-  - `farbschema(k)`
-  - `designSchriften(k)`
-  - `designEffekte(k)`
-  - `abschnittsumbruch(k, art)`
-  - `abschnittLoeschen(k)`
-  - `abschnittVorher(k)`
-  - `abschnittNaechster(k)`
-  - `abschnittNavigation(k)`
-  - `abschnittEinstellungen(k)`
-  - `schriftartMehr(k)`
-  - `papierformatFenster(k)`
-  - `fusszeileBearbeiten(k)`
-  - `tabelleSortieren(k)`
 
 ### `vcl/qt/fenster/befehle/hauptreiter/serien.py`
 
@@ -8156,6 +8188,7 @@ TextZeichenBefehle: fachlich abgegrenzte Bandbefehle.
   - `menue_schriftfarbeKlappe()`
   - `hervorhebenJetzt(k)`
   - `menue_hervorhebenKlappe()`
+  - `schriftartMehr(k)`
 
 ## `vcl/qt/fenster/befehle/kontextreiter`
 
@@ -8201,7 +8234,7 @@ Befehle: Kontext-Reiter „Bildtools“ für frei positionierte Bilder (Datei, B
 
 ### `vcl/qt/fenster/befehle/kontextreiter/diagrammtools.py`
 
-Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``editor/objekte/frei_objekt.py``, Art ``diagramm``).
+Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``diagramm``).
 
 - `_nummer(k, nr)` — Bandbefehle mit Angabe (``diagrammStil:[2]``) bekommen (Knopf, Nummer); direkte Aufrufe dürfen die Nummer als erstes Argument geben.
 - **class `DiagrammToolsBefehle`**
@@ -8245,13 +8278,13 @@ Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-P
 - **class `FormToolsBefehle`**
   - `_form()`
   - `_form_hinweis()`
-  - `formstileRaster(k)` — Daten der Galerie „Formstile“: 6 Zeilen × 7 Spalten (``editor/objekte/formen_stile.formstile_raster``).
+  - `formstileRaster(k)` — Daten der Galerie „Formstile“: 6 Zeilen × 7 Spalten (``vcl/qt/rendering/formen/formen_stile.formstile_raster``).
   - `formStilRaster(k, zeile, spalte)` — Stil (Zeile, Spalte) des Rasters auf die gewählte Form: Füllung, Verlaufsart, Linie, Strichbreite und Effekt.
-  - `zeichenFuellungDaten(k)` — Daten des Füllungs-Popups aus dem Baustein ``oberflaeche/baukasten/basis/farben.py``: {"thema": Zeilen × 10 Spalten, "standard": [Farben],
+  - `zeichenFuellungDaten(k)` — Daten des Füllungs-Popups aus dem Baustein ``vcl/qt/widgets/bausteine/farben/farben.py``: {"thema": Zeilen × 10 Spalten, "standard": [Farben],
   - `formAnpassen(k, wert, index)` — Parameter ``index`` des Anpassungsgriffs der gewählten Form auf ``wert`` setzen (``formen.anpass_setzen``).
   - `kann_formAnpassen()`
   - `formAendern(k, name)` — „Form bearbeiten ▸ Form ändern“: die gewählte Form durch ``name`` (Katalogname) ersetzen; Größe, Füllung und Kontur bleiben.
-  - `formPunkteBearbeiten(k)` — „Punkte bearbeiten“: die gewählte Form wird zur Freiform (``editor/objekte/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
+  - `formPunkteBearbeiten(k)` — „Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/qt/rendering/formen/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
   - `kann_formPunkteBearbeiten()`
   - `kann_formText()`
   - `kann_klappe_formVorlagen()`
@@ -8287,7 +8320,7 @@ Befehle: Zustand des gewählten SmartArt-Knotens – seine Maße fürs Band und 
 
 ### `vcl/qt/fenster/befehle/kontextreiter/smartarttools.py`
 
-Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``editor/objekte/frei_objekt.py``, Art ``smartart``).
+Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``smartart``).
 
 - **class `SmartArtToolsBefehle`**
   - `_sa()`
@@ -8342,6 +8375,7 @@ Befehle: Kontext-Reiter „Tabellentools“, Aufbau: Zeilen/Spalten einfügen un
   - `_tabellen_aktionsmenue(name)` — Menü „Einfügen“ bzw. „Löschen“ aus der gemeinsamen Definition (``kern/tabellenaktionen.py``): Band, Mini-Leiste und Kontextmenü.
   - `menue_tabelleEinfuegenAktionen()`
   - `menue_tabelleLoeschenAktionen()`
+  - `tabelleSortieren(k)`
 
 ### `vcl/qt/fenster/befehle/kontextreiter/tabellen_format.py`
 
@@ -8383,93 +8417,6 @@ Befehle: Kontext-Reiter „Tabellentools“, Gestaltung: Rahmen, Schattierung, V
   - `tabelleTextrichtung(k)` — Auswahl der Textrichtung der Zelle (waagrecht / rechts nach links).
   - `_tabelle_richtung(richtung)` — Textrichtung der Zelle der Schreibmarke bzw. aller markierten Zellen setzen.
 
-### `vcl/qt/fenster/befehle/kontextreiter/texttools.py`
-
-Befehle: Kontext-Reiter „Texttools“ (und die Galerien von „Zeichentools“) für die freien Objekte WordArt und Textfeld.
-
-- **class `TextToolsBefehle`**
-  - `tt_art()` — Welches freie Textobjekt ist markiert? ``wordart`` \| ``textfeld`` \| None.
-  - `_wa()`
-  - `_wa_set(**kw)` — Angaben des markierten WordArt/Textfelds ändern; ohne Auswahl ein Hinweis in der Statuszeile.
-  - `ttSchriftart(name)`
-  - `ttGroesse(pt)`
-  - `_tt_pt(delta)`
-  - `ttGroesser(k)`
-  - `ttKleiner(k)`
-  - `ttSchlicht(k)` — Formatierung löschen: Schrift, Auszeichnungen, Hervorhebung, Effekte, Liste und Absatzwerte zurück auf die Vorgabe der Vorlage.
-  - `_tt_umschalten(schl, standard)`
-  - `ttFett(k)`
-  - `an_ttFett()`
-  - `ttKursiv(k)`
-  - `an_ttKursiv()`
-  - `ttUnter(k)`
-  - `an_ttUnter()`
-  - `ttDurch(k)`
-  - `an_ttDurch()`
-  - `ttHoch(k)`
-  - `an_ttHoch()`
-  - `ttTief(k)`
-  - `an_ttTief()`
-  - `menue_ttUnter()` — Wie bei Start: die Linienarten als Bild, „Mehr Unterstreichungen …“ und die Unterstreichungsfarbe; wirkt auf das Objekt.
-  - `_tt_unter_dialog()` — Das Fenster „Schriftart“ mit der Unterstreichung des Objekts; übernommen werden Art und Farbe der Linie.
-  - `menue_ttDurch()`
-  - `ttHervorJetzt(k)`
-  - `menue_ttHervor()`
-  - `ttSchriftfarbeJetzt(k)`
-  - `menue_ttSchriftfarbe()`
-  - `_tt_liste_setzen(spec)` — Aufzählung/Nummerierung des Objekts: dieselben Angaben wie im Start-Reiter (``editor/text/listen``), ``None`` = keine Liste.
-  - `_tt_liste_ist(aufzaehlung)`
-  - `ttPunkte(k)`
-  - `an_ttPunkte()`
-  - `ttZahlen(k)`
-  - `an_ttZahlen()`
-  - `_tt_listenraster(art, titel)` — Dieselbe Auswahl wie bei Start (alle Aufzählungszeichen und Nummerierungen), gilt für den Text im Objekt.
-  - `_tt_listendialog(seite)`
-  - `menue_ttPunkte()`
-  - `menue_ttZahlen()`
-  - `ttEinzugMehr(k)`
-  - `ttEinzugWeniger(k)`
-  - `ttSortieren(k)` — Zeilen des WordArt-Textes sortieren (A–Z, beim nächsten Mal Z–A).
-  - `menue_ttTextrichtung()` — Textrichtung wie in der Vorlage (dieselben sechs Einträge mit Bildchen wie bei Start), wirkt auf den Text im Objekt.
-  - `_tt_ausr(wie)`
-  - `ttLinks(k)`
-  - `ttMitte(k)`
-  - `ttRechts(k)`
-  - `ttBlock(k)`
-  - `ttVerteilt(k)`
-  - `an_ttLinks()`
-  - `an_ttMitte()`
-  - `an_ttRechts()`
-  - `an_ttBlock()`
-  - `an_ttVerteilt()`
-  - `menue_ttZeilenabstand()`
-  - `ttStil(nr)` — WordArt-Formatvorlage (0–14) auf das markierte WordArt anwenden; die Textfüllung, Kontur und Effekte setzen sich neu.
-  - `galerie_ttWordartStile()`
-  - `_wa_kachel(i)`
-  - `menue_ttStile()` — Alle 15 Stile als „A“ auf hellem Grund (wie das Menü neben Einfügen ▸ WordArt), wirkt auf das markierte WordArt.
-  - `menue_ttTextfuellung()`
-  - `menue_ttTextkontur()`
-  - `menue_ttTexteffekte()`
-  - `_wa_effekt(**teile)`
-  - `_effekt_menue(setzen, _schl)` — Schatten, Spiegelung und Leuchteffekt mit Bildchen (wie bei Start ▸ Texteffekte); ``setzen(**teil)`` schreibt den Teil.
-  - `ttFormstil(schl)`
-  - `galerie_ttFormstile()` — Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und das Menü mit allen 42 Formstilen.
-  - `menue_ttFormFuellung()`
-  - `menue_ttFormKontur()`
-  - `ttFormEffekte(k)` — Weitere Formeffekte: die Seitenleiste „Formatierung“ auf dem Reiter Effekte (Schatten, Reflektion, Leuchten, Weiche Kanten).
-  - `menue_ttFormEffekte()` — Schatten, Spiegelung und Leuchteffekt der Form (wie die Voreinstellungen der Seitenleiste), darunter „Weitere Effekte …“.
-  - `ttFormatUebertragen(k)` — Format des markierten WordArt/Textfelds (Schrift, Auszeichnungen, Farben, Effekte, Form) aufnehmen; beim nächsten markierten Objekt
-  - `an_ttFormatUebertragen()`
-  - `_tt_felder()` — Die Textfelder, mit denen das markierte verknüpft werden kann (Schlüssel, Anzeigename): nicht es selbst, keins mit Vorgänger.
-  - `menue_ttVerknuepfung()` — Das markierte Textfeld mit einem anderen verknüpfen (der Text läuft weiter) oder die Verknüpfung lösen.
-  - `ttVerknuepfen(k, ziel)` — Das markierte Textfeld mit ``ziel`` verknüpfen: was nicht mehr hineinpasst, läuft dort weiter.
-  - `ttVerknuepfungLoesen(k)`
-  - `menue_ttEinstellungen()` — Einstellungen wie in der Vorlage: die Fenster zum markierten Objekt (Seitenleiste „Formatierung“, Layout, Text).
-  - `ttTextBearbeiten(k)`
-  - `_tt_gehe(richtung)` — Das vorige/nächste WordArt oder Textfeld des Dokuments markieren (am Ende springt es an den Anfang).
-  - `ttVoriges(k)`
-  - `ttNaechstes(k)`
-
 ### `vcl/qt/fenster/befehle/kontextreiter/zeichentools.py`
 
 Befehle: Kontext-Reiter „Zeichentools“ für frei positionierte Bilder und Formen: Ausrichten, Drehen, Ebene, Umbruch, Layout, Maße.
@@ -8506,7 +8453,7 @@ Paket.
 
 Dateien, Vorlagen, Wiederherstellung.
 
-- **class `DateienBaustein`**(DateienOeffnenBaustein, DateienVorlagenBaustein, DateienSpeichernBaustein, DateienExportBaustein, DateienDruckenBaustein, DateienReiterBaustein) — Dateien, Vorlagen, Wiederherstellung. Baustein von ``MainWindow`` (siehe ``lunivo_writer/oberflaeche/programmfenster.py``).
+- **class `DateienBaustein`**(DateienOeffnenBaustein, DateienVorlagenBaustein, DateienSpeichernBaustein, DateienExportBaustein, DateienDruckenBaustein, DateienReiterBaustein) — Dateien, Vorlagen, Wiederherstellung. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
 
 ### `vcl/qt/fenster/dateien/dateien_drucken.py`
 
@@ -8614,7 +8561,7 @@ Anwendungsstart: QApplication einrichten, Einstellungen und Theme laden, Hauptfe
 
 Bearbeiten, Einfügen, Seite.
 
-- **class `BearbeitenBaustein`** — Bearbeiten, Einfügen, Seite. Baustein von ``MainWindow`` (siehe ``lunivo_writer/oberflaeche/programmfenster.py``).
+- **class `BearbeitenBaustein`** — Bearbeiten, Einfügen, Seite. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
   - `paste_plain()`
   - `choose_color()`
   - `choose_highlight()`
@@ -8630,7 +8577,7 @@ Bearbeiten, Einfügen, Seite.
   - `marken_setzen(absatz, leer)` — Absatzmarken und/oder Leerzeichen und Tabstopps ein- oder ausschalten (None = unverändert).
   - `ansicht_optionen_anwenden()` — Statusleiste, QuickInfo, Bedienschrift, Symbolgröße — aus den Optionen.
   - `lesehilfe_anwenden()`
-  - `set_marken(an)`
+  - `textbegrenzungen_setzen(an)`
   - `chat_oeffnen(vorlage)`
   - `vorlesen(ab_hier)`
   - `stimme_waehlen()`
@@ -8679,7 +8626,7 @@ Einmalige Übernahme der früheren QSettings-Werte in die JSON-Einstellungen.
 
 Mehrere Hauptfenster: Liste, Neues Fenster, Anordnen, Fensterliste, Schließen.
 
-- **class `FensterVerwaltungMixin`** — Baustein von ``MainWindow`` (siehe ``lunivo_writer/oberflaeche/programmfenster.py``).
+- **class `FensterVerwaltungMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
   - `alle_fenster()` — Alle sichtbaren Programmfenster (``MainWindow`` ist das einzige Fenster mit diesem Baustein).
   - `neues_fenster()` — Das aktuelle Dokument in einem zweiten Fenster öffnen (eigene Kopie, keine Synchronisation).
   - `fenster_anordnen(art)`
@@ -8698,7 +8645,7 @@ Gemeinsame Werte der Bausteine.
 
 Oberfläche: Register oder Symbolleisten.
 
-- **class `OberflaecheBaustein`** — Oberfläche: Register oder Symbolleisten. Baustein von ``MainWindow`` (siehe ``lunivo_writer/oberflaeche/programmfenster.py``).
+- **class `OberflaecheBaustein`** — Oberfläche: Register oder Symbolleisten. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
   - `_symbole_anwenden()`
   - `_band_erzeugen()`
   - `oberflaeche_aendern(art, menueleiste)`
@@ -8727,7 +8674,7 @@ Hauptfenster: Menüleiste, Schnellzugriff, Ribbon, Dokumentreiter, Statusleiste.
 
 Aktives Dokument und Reiter des Hauptfensters: Zugriff, Titel, Umschalten, Verdrahtung neuer Reiter.
 
-- **class `ReiterZustandMixin`** — Baustein von ``MainWindow`` (siehe ``lunivo_writer/oberflaeche/programmfenster.py``).
+- **class `ReiterZustandMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
   - `current_tab()`
   - `current_editor()`
   - `_ed(fn)`
@@ -8751,8 +8698,6 @@ Aktives Dokument und Reiter des Hauptfensters: Zugriff, Titel, Umschalten, Verdr
 
 Tür des Pakets ``vcl.qt.rendering.diagramme``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/rendering/diagramme/diagramm.py`
 
@@ -8773,8 +8718,6 @@ Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``c
 
 ### `vcl/qt/rendering/diagramme/diagramm_format.py`
 
-- `bild_kodieren(img, laengste_seite)` — Ein Füllbild für die Daten des Diagramms: höchstens ``laengste_seite`` Bildpunkte, PNG, als Text (steckt im „lunivo:“-Titel der DOCX-Datei).
-- `bild_dekodieren(text)`
 - `pinsel(fuell, r)` — (Pinsel, Deckkraft 0…1) der Füllung; ``r`` ist das Rechteck, das gefüllt wird (ohne: der Pinsel gilt für das jeweils gezeichnete Objekt,
 - `flaeche_zeichnen(p, r, fuell)`
 - `flaeche_bild(fuell, w, h, aufl)` — Die Füllung als Bild (für die Effekte, die mit einem Bild arbeiten).
@@ -8795,7 +8738,14 @@ Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``c
 - `farbschemen_gruppen()` — Die Gruppen „Farbig“ und „Monochrom“ mit ihren Farbzeilen (Kopie von ``FARBSCHEMEN``).
 - `farbschemen_flach()` — Alle Farbzeilen hintereinander (Nummer = Argument von ``diagrammFarben``).
 
-### `vcl/qt/rendering/diagramme/diagramm_teile.py`
+## `vcl/qt/rendering/diagramme/bedienung`
+
+### `vcl/qt/rendering/diagramme/bedienung/__init__.py`
+
+Tür des Pakets ``vcl.qt.rendering.diagramme.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/rendering/diagramme/bedienung/diagramm_teile.py`
 
 Diagrammteile am gewählten Diagramm (freies Objekt): Auswahl, Treffer beim Mausklick und Formate je Teil. Keine Oberfläche.
 
@@ -8821,8 +8771,6 @@ Diagrammteile am gewählten Diagramm (freies Objekt): Auswahl, Treffer beim Maus
 
 Tür des Pakets ``vcl.qt.rendering.formen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/rendering/formen/anzeige.py`
 
@@ -8832,10 +8780,11 @@ Anzeige fertig gerenderter Bilder des Kerns: Der Kern rendert (ohne Qt, erreichb
 - `seite_malen(p, breite_px, hoehe_px, erzeuge, hoechst)` — Ein vom Kern gesetztes Blatt der Größe ``breite_px`` × ``hoehe_px`` (Bildpunkte bei 96 dpi) mit dem Ursprung links oben auf ``p`` legen; die Auflösung
 - `raster_malen(p, bereich, erzeuge, rand, hoechst, ueber)` — Was der Kern über ``writer.anbindung.zeichnen`` zeichnet, als fertiges Rasterbild auf ``p`` legen: ``erzeuge(flaeche)`` → ``(breite, hoehe, rgba)``; ``flaeche``
 - `raster_bild(breite_px, hoehe_px, erzeuge, grund, faktor)` — Das Bild, das der Kern über ``writer.anbindung.zeichnen`` zeichnet (Fläche der Größe ``breite_px`` × ``hoehe_px``, Ursprung links oben), als ``QImage``:
+- `_leer(w, h)`
 
 ### `vcl/qt/rendering/formen/bild_einfuegen.py`
 
-Bild einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Bild einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `qimage_einfuegen(ed, img, alt, art, daten)` — Bild an der Schreibmarke einfügen. art/daten (Form, WordArt, Diagramm, …) bleiben am Bild, damit es sich wieder bearbeiten
 - `piktogramm_bild(name, px, farbe)`
@@ -8844,7 +8793,22 @@ Bild einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
 - `bild_original(ed)`
 - `farbe_anwenden(img, modus)`
 - `zuschneiden(img, links, oben, rechts, unten)`
-- `drehen(img, art)`
+- `bild_drehen(img, art)`
+
+### `vcl/qt/rendering/formen/bild_kodierung.py`
+
+Füllbilder als Text in den Objektdaten: ein Bild verkleinert als PNG kodieren und wieder lesen.
+
+- `bild_kodieren(img, laengste_seite)` — Ein Füllbild für die Daten des Diagramms: höchstens ``laengste_seite`` Bildpunkte, PNG, als Text (steckt im „lunivo:“-Titel der DOCX-Datei).
+- `bild_dekodieren(text)`
+
+### `vcl/qt/rendering/formen/bild_lesen.py`
+
+Bilder lesen: aus einer Datei oder aus eingebetteten Daten; Pixelformate direkt, EMF/WMF über den Interpreter des Kerns.
+
+- `bild_aus_datei(pfad, still)` — Eine Bilddatei als QImage laden und ihr Original ablegen. Leeres QImage, wenn sie sich nicht lesen lässt;
+- `_aus_datei(pfad)`
+- `bild_lesen(blob)` — Ein eingebettetes Bild lesen: Pixelformate direkt, EMF/WMF über den Interpreter des Kerns (auch gepackt als EMZ/WMZ). Leeres QImage, wenn es sich nicht lesen lässt.
 
 ### `vcl/qt/rendering/formen/bilddaten.py`
 
@@ -8870,8 +8834,6 @@ Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
 - `BD_svg_daten(q)` — Die SVG-Bytes der Quelle, von Skripten und fremden Verweisen bereinigt (wie vor dem Zeichnen mit Qt).
 - `zeichnen(p, r, img)` — Das Bild in ``r`` zeichnen; ein unverändertes SVG als Vektor (scharf in jeder Zoomstufe, auch im PDF), sonst die Bildpunkte.
 - `platzhalter(breite, hoehe)` — Ersatz für ein Bild, dessen Daten fehlen oder nicht lesbar sind: graue Fläche mit Rahmen und Kreuz in der Größe des Bildes (gezeichnet über das Rendering-Backend).
-- `bild_aus_datei(pfad, still)` — Eine Bilddatei als QImage laden und ihr Original ablegen. Leeres QImage, wenn sie sich nicht lesen lässt;
-- `_aus_datei(pfad)`
 
 ### `vcl/qt/rendering/formen/bildeffekte.py`
 
@@ -8896,12 +8858,12 @@ Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
 
 ### `vcl/qt/rendering/formen/bildlayout.py`
 
-Das Fenster „Layout“ (oberflaeche/baukasten/dokument/layout_dialog.py) mit einem Bild verbinden: Werte vom Bild lesen, die Wahl auf das Bild anwenden.
+Das Fenster „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) mit einem Bild verbinden: Werte vom Bild lesen, die Wahl auf das Bild anwenden.
 
-- `ziel(ed)` — („frei“, Schlüssel, Angabe, Bild) oder („text“, Objekt) für das markierte Bild; sonst None.
+- `bildlayout_ziel(ed)` — („frei“, Schlüssel, Angabe, Bild) oder („text“, Objekt) für das markierte Bild; sonst None.
 - `_achse_lesen(a, waagerecht)`
 - `verschieben_wahl(a)` — Vorwahl der Radios „Mit Text verschieben“ / „Fester Text“ im Popup Layoutoptionen eines freien Objekts: ``"mit_text"``, ``"fest"`` oder
-- `lesen(ed, z)`
+- `bildlayout_lesen(ed, z)`
 - `_box(page, bezug, waagerecht)`
 - `_achse_schreiben(a, w, page, waagerecht)`
 - `_mass(w, page, waagerecht, alt)`
@@ -8914,7 +8876,7 @@ Das Fenster „Layout“ (oberflaeche/baukasten/dokument/layout_dialog.py) mit e
 - `fuellbild_setzen(ed, z, bild)` — „Füllung ▸ Bild“: das Bild als Füllung; es liegt als Ressource des Dokuments.
 - `frei_aendern(ed, z, **teile)` — Einzelne Angaben des markierten freien Bildes ersetzen (Schlüssel der Angabe: ``dreh``, ``hinter`` …).
 - `ausrichten(ed, z, wie)` — Das freie Bild am Blatt ausrichten (links/mitte/rechts, oben/mittig/unten).
-- `drehen(ed, z, grad)`
+- `objekt_drehen(ed, z, grad)`
 - `ebene(ed, z, vorn)` — „Eine Ebene nach vorne/hinten“: das Bild liegt vor oder hinter dem Text (frei positioniert).
 - `masse_lesen(ed, z)` — Breite und Höhe des markierten Bildes in mm.
 - `masse_setzen(ed, z, breite_mm, hoehe_mm)`
@@ -8942,63 +8904,33 @@ Weitere Bildtools für frei positionierte Bilder (Datei, Bildschirmfoto, Piktogr
 - `korrigiert(bild, hell, kontrast)` — Das Bild mit Helligkeit und Kontrast (Prozent): Kontrast streckt die Werte um die Mitte, Helligkeit verschiebt sie; Alpha bleibt.
 - `korrektur_setzen(ed, z, hell, kontrast)` — Helligkeit und/oder Kontrast (begrenzt auf -100 bis 100) des freien Bildes setzen; 0 entfernt die Angabe.
 - `korrektur_schritt(ed, z, hell, kontrast)` — Helligkeit/Kontrast um die Schritte ``hell``/``kontrast`` (Prozent) ändern.
-- `zuruecksetzen(ed, z)` — Bild zurücksetzen: ursprüngliches Bild (vor Farbänderungen), kein Zuschnitt, keine Maske, Rahmen, Füllung, Effekte und Drehung weg;
+- `bild_zuruecksetzen(ed, z)` — Bild zurücksetzen: ursprüngliches Bild (vor Farbänderungen), kein Zuschnitt, keine Maske, Rahmen, Füllung, Effekte und Drehung weg;
 
 ### `vcl/qt/rendering/formen/bildzuschnitt.py`
 
 Zuschneiden frei positionierter Bilder — nicht zerstörend (die Bilddaten bleiben unverändert).
 
 - `formen_kategorien()` — Die Formen zum Zuschneiden: (Kategorie, [Formnamen]) aus dem Formenkatalog, ohne Linien — für die Galerie.
-- `lesen(a)` — (links, oben, rechts, unten) als Anteile; ohne Zuschnitt (0, 0, 0, 0).
 - `hat(a)`
 - `anzeige(bild, a)` — Der sichtbare Ausschnitt von ``bild`` (mit Formmaske); ohne Zuschnitt und Maske das Bild selbst. Zwischengespeichert.
-- `_quelle(ed, a)`
+- `zuschnitt_quelle(ed, a)`
 - `_skalen(a)` — Anzeigepunkte je Anteil des ganzen Bildes (waagerecht, senkrecht).
-- `setzen(ed, z, zu, maske, b, h)` — Zuschnitt ``zu`` = (links, oben, rechts, unten) als Anteile (None: Zuschnitt entfernen) und/oder Formmaske (``""``: entfernen); was nicht
+- `zuschnitt_setzen(ed, z, zu, maske, b, h)` — Zuschnitt ``zu`` = (links, oben, rechts, unten) als Anteile (None: Zuschnitt entfernen) und/oder Formmaske (``""``: entfernen); was nicht
 - `skala(ed, z, breite, hoehe)` — Nach Skala (Seitenverhältnis) zuschneiden: der größte mittige Ausschnitt mit diesem Verhältnis; die Breite des Rahmens bleibt.
 - `skala_text(ed, z, text)` — ``"16:9"`` (oder ``(16, 9)``) → ``skala``. „Frei“ (kein festes Verhältnis) ändert nichts und gilt als gelungen.
 - `form(ed, z, name)` — Nach Form zuschneiden: der Ausschnitt wird in die Form (Name aus dem Formenkatalog) eingepasst; Zuschnitt bleibt.
-- `zuruecksetzen(ed, z)` — Form und Größe zurücksetzen: Maske und Zuschnitt weg, das ganze Bild in der bisherigen Breite im ursprünglichen Seitenverhältnis.
+- `zuschnitt_zuruecksetzen(ed, z)` — Form und Größe zurücksetzen: Maske und Zuschnitt weg, das ganze Bild in der bisherigen Breite im ursprünglichen Seitenverhältnis.
 - `aus_ziehen(a0, neu, griff)` — Zuschneiden durch Ziehen an einem Griff: ``a0`` die Angabe vor dem Ziehen, ``neu`` die mit der gezogenen Größe (``b``, ``h``).
-
-### `vcl/qt/rendering/formen/einfuegen.py`
-
-- `_leer(w, h)`
-- `diagramm_bild(art, titel, kategorien, reihen, b, h)` — ``art``: Untertyp aus ``editor.diagramme.diagramm.TYPEN`` oder einer der früheren Namen (Säulen, Balken, Linie, Kreis).
-- `deckblatt_einfuegen(ed, vorlage, titel, untertitel, autor, datum)` — Setzt ein Deckblatt an den Anfang des Dokuments; danach beginnt der Text auf einer neuen Seite.
-- `text_aus_datei(ed, pfad)` — Fügt den Inhalt einer Datei (DOCX, ODT, RTF, TXT …) an der Schreibmarke ein; → Hinweise über Nicht-Übernommenes. Eine Datei, die sich nicht
-- `datum_feldanweisung(fmt)` — Qt-Datumsformat → DOCX-Feld (DATE, bei reinen Uhrzeiten TIME) für „Automatisch aktualisieren“.
-- `datum_text(fmt, sprache)`
-- `initiale(ed, zeilen)` — Erster Buchstabe des Absatzes groß und fett (im Absatz, in der Zeile).
-- `textfeld(ed, text, breite)` — Ein Textfeld als einzellige Tabelle mit Rahmen.
 
 ### `vcl/qt/rendering/formen/form_einfuegen.py`
 
-Form einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Form einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `_abgerundet(x, y, w, h, rad)`
 - `_polygon(punkte)`
 - `_form_pfad(art, r, adj, punkte)` — (Umriss als Pfad, offen?) für Freiformen, Anpassungsformen und Katalogformen; ``None`` für die eingebauten Grundformen.
 - `_grundform_ops(art, x, y, w, h)` — (Umriss, offen?) einer eingebauten Grundform im Rechteck (x, y, w, h).
 - `form_bild(art, breite, hoehe, fuell, linie, strich, text, skala, adj, fuell_art, punkte)` — ``skala``: Bild in dieser Auflösung (Maße und Strich bleiben logisch, das Bild ist ``skala``-mal so groß) — für scharfe freie Formen.
-
-### `vcl/qt/rendering/formen/formen.py`
-
-- `_zeichnen(d)`
-- `_gruppe_zeichnen(kinder)`
-- `aendern(ed, **felder)` — Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
-- `vorlage(ed, name)`
-- `gruppieren(ed)` — → '' bei Erfolg, sonst die Begründung.
-- `gruppe_aufheben(ed)`
-- `zeichenbereich_bild(d, skala)` — Der Bereich ``d`` (``breite``, ``hoehe``, ``kinder``) als Bild, ``skala``-fach aufgelöst (Maße bleiben logisch).
-- `anpass_griffe(form, rect, adj)` — Lage aller Anpassungsgriffe der Form im Rechteck ``rect`` (QRectF, beliebiges Koordinatensystem; Ergebnis im selben) — leer, wenn die Form
-- `anpass_griff(form, rect, adj, index)` — Lage des Griffs ``index`` (QPointF) oder None, wenn die Form keinen hat.
-- `anpassen(form, wert, adj, index)` — Neue Parameterliste für ``daten["adj"]``: Parameter ``index`` = ``wert`` (begrenzt), die übrigen bleiben; leer bei einer Form ohne Griff.
-- `anpass_setzen(ed, wert, index)` — Parameter ``index`` der gewählten freien Form setzen und neu zeichnen.
-- `form_wechseln(ed, name)` — Die gewählte freie Form durch ``name`` ersetzen; Größe, Füllung und Kontur bleiben, die Anpassung (``adj``) fällt weg.
-- `frei_daten(ed)` — Die Parameter der gewählten Form als freies Objekt (Kopie) oder None.
-- `zeichenbereich_einfuegen(ed)` — Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id.
-- `in_zeichenbereich(ed, form)` — Form in den gewählten Zeichenbereich setzen; False, wenn keiner gewählt ist (dann kommt die Form als eigenes Objekt aufs Blatt).
 
 ### `vcl/qt/rendering/formen/formen_anpassen.py`
 
@@ -9050,47 +8982,10 @@ Die Formen der Galerie Einfügen ▸ Formen, nach Gruppen wie in der Vorlage: Li
 - `_tropfen(r)` — Kreis mit einer Ecke oben rechts (Tropfen).
 - `_rechteck(r)`
 - `namen()`
-- `hat(name)`
+- `form_vorhanden(name)`
 - `ist_linie(name)`
 - `anpassbar(name)` — Hat die Form Anpassungsgriffe (siehe ``formen_anpassen``)?
-- `pfad(name, r, adj)` — Der Pfad der Form in ``r``; ``adj`` = Parameter der Anpassungsgriffe (fehlt er oder hat die Form keine, gilt die Standardform).
-
-### `vcl/qt/rendering/formen/formen_stile.py`
-
-- `formstil(zeile, spalte)` — Die Werte des Stils: {"fuell": Farbe oder "" (keine), "fuell_art": "" \| verlauf \| abgestuft \| glanz, "linie": Farbe, "strich": pt,
-- `formstile_raster()` — Das Raster für die Galerie: [Zeile][Spalte] = {"zeile", "spalte", "name" (z. B. „Voll – Blau“), **Werte von ``formstil``}.
-
-### `vcl/qt/rendering/formen/frei_objekt.py`
-
-- `_pfad_festhalten(d, k)` — Eine Katalogform behält ihren Umriss als Vektorpfad (0…1) in den Parametern des Modells; der Kern zeichnet sie damit selbst (scharf in jeder Größe, im Editor und im PDF
-- `_form_zeichnen(d, b, h)` — Eine Form (``editor/objekte/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung.
-- `_diagramm_zeichnen(d, b, h)` — Ein Diagramm (``editor/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung.
-- `_smartart_zeichnen(d, _b, _h)`
-- `_piktogramm_zeichnen(d, _b, _h)`
-- `_zeichenbereich_zeichnen(d, b, h)` — Zeichenbereich (``editor/objekte/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung.
-- `zeichnen(art, d, b, h)`
-- `_anzeige_mass(art, img, b, h)` — Größe auf dem Blatt in Bildpunkten: WordArt aus dem Bild (ohne Überbreite), SmartArt wie das Bild (sofern keine Größe vorgegeben),
-- `einfuegen(ed, art, daten, b, h)` — Fügt das Objekt als freies Objekt am Absatz der Schreibmarke ein und wählt es aus. → Id des Objekts.
-- `bild_einfuegen(ed, img, bb, hh, art, daten, alt)` — Der gemeinsame Weg aller freien Bilder und Objekte: ``img`` als Darstellung, Größe auf die Inhaltsbreite begrenzt, danach ausgewählt.
-- `ziel(ed)` — (Art, Daten, Id, Angabe, Bild) des gewählten Objekts (WordArt, Textfeld, Form, Diagramm, SmartArt) oder None.
-- `art_gewaehlt(ed)`
-- `daten_lesen(ed, art)`
-- `aendern(ed, art, **kw)` — Parameter des gewählten Objekts ändern (siehe ``_aendern_innen``).
-- `_daten_vorbereiten(d, kw)` — Vor dem Ändern: Vorlage und neuer Text setzen Altes zurück, ein Zeichenformat fürs ganze Objekt löscht gleiche Angaben der Läufe.
-- `_kasten_setzen(neu, a, k, v)` — Füllung, Strichstärke, Effekt und Linie des Kastens ums Objekt.
-- `_eintrag_setzen(art, k, v, d, neu, a)` — Ein Schlüssel von ``kw`` (außer Größe) in ``daten`` oder in den Kasten schreiben.
-- `_aendern_innen(ed, art, **kw)` — Parameter des gewählten Objekts ändern und neu zeichnen. ``breite``/``hoehe`` (px) ändern die Größe; ``form_fuell`` (Farbe oder ``""``)
-- `daten_still(ed, art, **kw)` — Daten des gewählten Objekts ändern, ohne das Bild neu zu zeichnen (z. B. die Auswahl eines Diagrammteils); None entfernt den Schlüssel.
-- `text_bereich(a, bild)` — Wo der Text im Objekt liegt, als Anteil (0..1) von Breite/Höhe — für die graue Textmarkierung wie in der Vorlage (nur WordArt).
-- `text_werte_lesen(ed)` — Die Textoptionen (Format von ``texteffekt.py``) des gewählten Objekts.
-- `text_werte_anwenden(ed, werte)` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten Objekt: Füllung (Farbe, Transparenz), Kontur (Farbe, Breite).
-- `_speichern_angabe(ed, key, a)`
-- `_neu_setzen(ed, key, a)` — Das Bild des Textfelds aus seinen Daten neu zeichnen und die Angabe sichern.
-- `_text_uebernehmen(da, db)` — Den Text (und die Läufe) von ``db`` an ``da`` hängen; ``db`` wird leer.
-- `verknuepfen(ed, von_key, nach_key)` — Textfeld ``von`` mit Textfeld ``nach`` verknüpfen: was in ``von`` nicht mehr passt, läuft in ``nach`` weiter (wie „Verknüpfung erstellen“).
-- `loesen(ed, key)` — Die Verknüpfung des Textfelds zu seinem Nachfolger lösen (steht ``key`` am Ende einer Kette, die zu seinem Vorgänger): der Nachfolger
-- `_kette_verteilen(ed, kette, voll, hat_laeufe, gesehen)` — Den vollen Text auf die Felder der Kette verteilen; nur Felder mit geändertem Anteil neu setzen.
-- `kette_aktualisieren(ed)` — Jede Kette neu verteilen: der Text des ersten Feldes (mit seinen Zeichenformaten) füllt ein Feld nach dem anderen; geändert werden nur
+- `form_pfad(name, r, adj)` — Der Pfad der Form in ``r``; ``adj`` = Parameter der Anpassungsgriffe (fehlt er oder hat die Form keine, gilt die Standardform).
 
 ### `vcl/qt/rendering/formen/freie_bilder.py`
 
@@ -9100,7 +8995,7 @@ Die Formen der Galerie Einfügen ▸ Formen, nach Gruppen wie in der Vorlage: Li
 - `duoton(img, dunkel, hell)` — Das Bild in zwei Farben: Schwarz wird ``dunkel``, Weiß wird ``hell``, dazwischen Verlauf (DrawingML ``a:duotone``). Durchsicht bleibt.
 - `rechteck(a, blatt_b, blatt_h, ml, mt, inhalt_b, inhalt_h, absatz_y, spalte_x, seite)` — Das Rechteck des Bildes auf dem Blatt. ``absatz_y``: oberer Rand des Absatzes (Blattkoordinate), ``spalte_x``: linker Rand der Spalte.
 - `fuell_pinsel(fuell, r, fuellbild)` — Der Pinsel für die Füllung eines Bildes (hinter durchsichtigen Stellen): ``farbe``, ``verlauf``, ``graduell`` (zwei Farben), ``muster``,
-- `_stift(rand)` — Die Kontur eines Bildes als Stift (Stärke in Bildpunkten, Art wie bei den Linien).
+- `linien_stift(rand)` — Die Kontur eines Bildes als Stift (Stärke in Bildpunkten, Art wie bei den Linien).
 - `_png_daten(bild)` — Die Bildpunkte als PNG für das Backend (kleine Ablage nach ``cacheKey``, damit nicht bei jedem Zeichnen neu kodiert wird).
 - `_ueber_backend(p, bild, r, ellipse, rand, dreh, fuell, fuellbild, fx)` — Bild mit Füllung, Kontur, Drehung und Effekten über ``core.layout.drucklayout.ausgabe`` zeichnen. Vektorbilder (SVG, EMF/WMF) gehen mit ihren Originalbytes an das Backend.
 - `bild_zeichnen(p, bild, r, ellipse, rand, dreh, fuell, fuellbild, fx)` — Bild in ``r``; ``ellipse``: in einer Ellipse beschnitten; ``rand``: {"b": px, "farbe": "#rrggbb", "art": Linienart} eine Linie um die Form;
@@ -9123,7 +9018,7 @@ Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bea
 - `_kubisch(p0, p1, p2, p3, t)`
 - `_kanten(punkte)` — Alle Kanten als (Index des Elements, Art, Stützpunkte): Art ``"L"`` (p0, p1), ``"C"`` (p0, c1, c2, p1) oder ``"Z"`` (letzter Punkt → Anfang).
 - `naechste_kante(punkte, x, y, b, h)` — Die Kante, die (x, y) (Anteile) am nächsten liegt: (Abstand in Bildpunkten b × h, Index, Art, Stützpunkte, t) oder None.
-- `einfuegen(punkte, x, y, b, h, toleranz)` — Einen Punkt auf der nächsten Kante einfügen (bei einer Kurve wird sie dort geteilt, ihre Form bleibt). → (neue Liste, Index des
+- `freiform_einfuegen(punkte, x, y, b, h, toleranz)` — Einen Punkt auf der nächsten Kante einfügen (bei einer Kurve wird sie dort geteilt, ihre Form bleibt). → (neue Liste, Index des
 
 ### `vcl/qt/rendering/formen/geometrie.py`
 
@@ -9140,7 +9035,7 @@ Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße
 
 ### `vcl/qt/rendering/formen/linie.py`
 
-- `_bauen()` — Die Linienarten der Auswahl „Formatvorlage“: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Die Tabelle steht Qt-frei in ``core/rendering/linien.py``;
+- `_bauen()` — Die Linienarten der Auswahl „Formatvorlage“: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Die Tabelle steht Qt-frei in ``core/layout/drucklayout/ausgabe/objekte/linien.py``;
 - `docx_wert(art)` — Wert von ``w:val`` für eine Linienart (unbekannt: einfach).
 - `art_aus_docx(wert)`
 - **class `Linie`**
@@ -9150,7 +9045,7 @@ Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße
   - `mit_seiten(seiten)`
   - `stift(massstab)` — QPen der Linie (bei Mehrfachlinien die Gesamtbreite); ``massstab`` rechnet pt in Bildpunkte um (96/72 am Bildschirm, mal Zoom).
   - `_bahn_stift(w, dicke, strich)`
-  - `zeichne(p, x1, y1, x2, y2, massstab)` — Eine einzelne Linie in ihrer Art: einfach, gestrichelt, mehrfach (Bahnen nebeneinander) oder wellig (gezeichnet über ``core/rendering/linien.py``).
+  - `zeichne(p, x1, y1, x2, y2, massstab)` — Eine einzelne Linie in ihrer Art: einfach, gestrichelt, mehrfach (Bahnen nebeneinander) oder wellig (gezeichnet über ``core/layout/drucklayout/ausgabe/objekte/linien.py``).
   - `rahmen_zeichnen(p, r, massstab, innen_y)` — Zeichnet die gemeinten Seiten eines Rechtecks in der Linienart. ``innen_y``: Höhen der Linien zwischen Absätzen (nur wenn ``h`` gesetzt ist).
 
 ### `vcl/qt/rendering/formen/muster.py`
@@ -9177,21 +9072,20 @@ Der Rahmen um die Seite („Rahmen und Schattierung“ ▸ Seitenrand): Lage, Ab
 ### `vcl/qt/rendering/formen/sprechblasen.py`
 
 - `menue_rect(r)` — Die Fläche des Menüzeichens „☰“ oben rechts in der Blase (für den Klick).
-- `zeichnen(p, bl, r, font, druck)` — Eine Blase zeichnen wie eine Karte: Kreis mit Initial, Name fett, Datum, Menüzeichen, darunter der Text — Farben des Designs, Kreis in der Farbe des Kommentars. Gezeichnet vom Kern.
+- `sprechblase_zeichnen(p, bl, r, font, druck)` — Eine Blase zeichnen wie eine Karte: Kreis mit Initial, Name fett, Datum, Menüzeichen, darunter der Text — Farben des Designs, Kreis in der Farbe des Kommentars. Gezeichnet vom Kern.
 - `verbindung(p, bl, x_text, y_text, r, rechts)` — Linie vom Text zur Blase: waagerecht aus dem Seitenrand, dann zur Mitte der Kopfzeile.
 
 ### `vcl/qt/rendering/formen/textur.py`
 
 Kleine, selbst gezeichnete Texturen für Vorschau und Füllung. Ohne Oberfläche.
 
-- `textur(name, groesse)` — Eine kleine, selbst gezeichnete Textur (Vorschau und Füllung): ``papier``, ``granit``, ``holz``, ``stoff``, ``marmor``, ``sand``.
+- `textur_bild(name, groesse)` — Eine kleine, selbst gezeichnete Textur (Vorschau und Füllung): ``papier``, ``granit``, ``holz``, ``stoff``, ``marmor``, ``sand``.
 
 ### `vcl/qt/rendering/formen/vektor_bilder.py`
 
 Vektorbilder aus Textprogrammen auf Qt legen: EMF und WMF (Windows-Metafiles). Ausgewertet und gerastert wird vom Kern über
 
 - `_qimage(erg)` — ``(breite, hoehe, RGBA)`` des Kerns als ``QImage``.
-- `bild_lesen(blob)` — Ein eingebettetes Bild lesen: Pixelformate direkt, EMF/WMF über den Interpreter des Kerns (auch gepackt als EMZ/WMZ). Leeres QImage, wenn es sich nicht lesen lässt.
 - `_leer(img)` — Ist das Bild ganz durchsichtig? (zur Probe auf 16 × 16 verkleinert)
 - `emf_bild(blob, hoehe_px, breite_px)` — Das EMF gezeichnet in ein Bild (Größe: ``breite_px``/``hoehe_px`` oder aus dem Rahmen, doppelt so fein wie 96 dpi, höchstens ``MAX_SEITE_PX``); ``None``, wenn unlesbar.
 - `wmf_bild(blob, breite_px, hoehe_px)`
@@ -9199,48 +9093,112 @@ Vektorbilder aus Textprogrammen auf Qt legen: EMF und WMF (Windows-Metafiles). A
 - `emf_zeichnen(blob, p, ziel)` — Das EMF in ``ziel`` legen (der Kern zeichnet in der Auflösung des Zeichners). ``False``, wenn es kein lesbares EMF ist.
 - `wmf_zeichnen(blob, p, ziel)`
 
+### `vcl/qt/rendering/formen/zeichenbereich.py`
+
+Zeichenbereich und Formgruppen als Bild zeichnen.
+
+- `_zeichnen(d)`
+- `_gruppe_zeichnen(kinder)`
+- `zeichenbereich_bild(d, skala)` — Der Bereich ``d`` (``breite``, ``hoehe``, ``kinder``) als Bild, ``skala``-fach aufgelöst (Maße bleiben logisch).
+
+### `vcl/qt/rendering/formen/zuschnitt_werte.py`
+
+Zuschnitt eines Bildes als Werte: die Anteile (links, oben, rechts, unten) aus den Angaben lesen.
+
+- `zuschnitt_lesen(a)` — (links, oben, rechts, unten) als Anteile; ohne Zuschnitt (0, 0, 0, 0).
+
+## `vcl/qt/rendering/formen/bedienung`
+
+### `vcl/qt/rendering/formen/bedienung/__init__.py`
+
+Tür des Pakets ``vcl.qt.rendering.formen.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/rendering/formen/bedienung/einfuegen.py`
+
+- `diagramm_bild(art, titel, kategorien, reihen, b, h)` — ``art``: Untertyp aus ``editor.diagramme.diagramm.TYPEN`` oder einer der früheren Namen (Säulen, Balken, Linie, Kreis).
+- `deckblatt_einfuegen(ed, vorlage, titel, untertitel, autor, datum)` — Setzt ein Deckblatt an den Anfang des Dokuments; danach beginnt der Text auf einer neuen Seite.
+- `text_aus_datei(ed, pfad)` — Fügt den Inhalt einer Datei (DOCX, ODT, RTF, TXT …) an der Schreibmarke ein; → Hinweise über Nicht-Übernommenes. Eine Datei, die sich nicht
+- `datum_feldanweisung(fmt)` — Qt-Datumsformat → DOCX-Feld (DATE, bei reinen Uhrzeiten TIME) für „Automatisch aktualisieren“.
+- `datum_text(fmt, sprache)`
+- `initiale(ed, zeilen)` — Erster Buchstabe des Absatzes groß und fett (im Absatz, in der Zeile).
+- `textfeld(ed, text, breite)` — Ein Textfeld als einzellige Tabelle mit Rahmen.
+
+### `vcl/qt/rendering/formen/bedienung/formen.py`
+
+- `form_aendern(ed, **felder)` — Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
+- `vorlage(ed, name)`
+- `gruppieren(ed)` — → '' bei Erfolg, sonst die Begründung.
+- `gruppe_aufheben(ed)`
+- `anpass_griffe(form, rect, adj)` — Lage aller Anpassungsgriffe der Form im Rechteck ``rect`` (QRectF, beliebiges Koordinatensystem; Ergebnis im selben) — leer, wenn die Form
+- `anpass_griff(form, rect, adj, index)` — Lage des Griffs ``index`` (QPointF) oder None, wenn die Form keinen hat.
+- `anpassen(form, wert, adj, index)` — Neue Parameterliste für ``daten["adj"]``: Parameter ``index`` = ``wert`` (begrenzt), die übrigen bleiben; leer bei einer Form ohne Griff.
+- `anpass_setzen(ed, wert, index)` — Parameter ``index`` der gewählten freien Form setzen und neu zeichnen.
+- `form_wechseln(ed, name)` — Die gewählte freie Form durch ``name`` ersetzen; Größe, Füllung und Kontur bleiben, die Anpassung (``adj``) fällt weg.
+- `frei_daten(ed)` — Die Parameter der gewählten Form als freies Objekt (Kopie) oder None.
+- `zeichenbereich_einfuegen(ed)` — Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id.
+- `in_zeichenbereich(ed, form)` — Form in den gewählten Zeichenbereich setzen; False, wenn keiner gewählt ist (dann kommt die Form als eigenes Objekt aufs Blatt).
+
+### `vcl/qt/rendering/formen/bedienung/formen_stile.py`
+
+- `formstil(zeile, spalte)` — Die Werte des Stils: {"fuell": Farbe oder "" (keine), "fuell_art": "" \| verlauf \| abgestuft \| glanz, "linie": Farbe, "strich": pt,
+- `formstile_raster()` — Das Raster für die Galerie: [Zeile][Spalte] = {"zeile", "spalte", "name" (z. B. „Voll – Blau“), **Werte von ``formstil``}.
+
+## `vcl/qt/rendering/formen/freiobjekt`
+
+### `vcl/qt/rendering/formen/freiobjekt/__init__.py`
+
+Tür des Pakets ``vcl.qt.rendering.formen.freiobjekt``: das freie Objekt, das Formen, Bilder, Diagramme, SmartArt und Text in Objekten zusammenführt.
+
+
+### `vcl/qt/rendering/formen/freiobjekt/frei_objekt.py`
+
+- `_pfad_festhalten(d, k)` — Eine Katalogform behält ihren Umriss als Vektorpfad (0…1) in den Parametern des Modells; der Kern zeichnet sie damit selbst (scharf in jeder Größe, im Editor und im PDF
+- `_form_zeichnen(d, b, h)` — Eine Form (``vcl/qt/rendering/formen/bedienung/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung.
+- `_diagramm_zeichnen(d, b, h)` — Ein Diagramm (``vcl/qt/rendering/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung.
+- `_smartart_zeichnen(d, _b, _h)`
+- `_piktogramm_zeichnen(d, _b, _h)`
+- `_zeichenbereich_zeichnen(d, b, h)` — Zeichenbereich (``vcl/qt/rendering/formen/bedienung/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung.
+- `zeichnen(art, d, b, h)`
+- `_anzeige_mass(art, img, b, h)` — Größe auf dem Blatt in Bildpunkten: WordArt aus dem Bild (ohne Überbreite), SmartArt wie das Bild (sofern keine Größe vorgegeben),
+- `einfuegen(ed, art, daten, b, h)` — Fügt das Objekt als freies Objekt am Absatz der Schreibmarke ein und wählt es aus. → Id des Objekts.
+- `bild_einfuegen(ed, img, bb, hh, art, daten, alt)` — Der gemeinsame Weg aller freien Bilder und Objekte: ``img`` als Darstellung, Größe auf die Inhaltsbreite begrenzt, danach ausgewählt.
+- `ziel(ed)` — (Art, Daten, Id, Angabe, Bild) des gewählten Objekts (WordArt, Textfeld, Form, Diagramm, SmartArt) oder None.
+- `art_gewaehlt(ed)`
+- `daten_lesen(ed, art)`
+- `aendern(ed, art, **kw)` — Parameter des gewählten Objekts ändern (siehe ``aendern_innen``).
+- `_daten_vorbereiten(d, kw)` — Vor dem Ändern: Vorlage und neuer Text setzen Altes zurück, ein Zeichenformat fürs ganze Objekt löscht gleiche Angaben der Läufe.
+- `_kasten_setzen(neu, a, k, v)` — Füllung, Strichstärke, Effekt und Linie des Kastens ums Objekt.
+- `_eintrag_setzen(art, k, v, d, neu, a)` — Ein Schlüssel von ``kw`` (außer Größe) in ``daten`` oder in den Kasten schreiben.
+- `aendern_innen(ed, art, **kw)` — Parameter des gewählten Objekts ändern und neu zeichnen. ``breite``/``hoehe`` (px) ändern die Größe; ``form_fuell`` (Farbe oder ``""``)
+- `daten_still(ed, art, **kw)` — Daten des gewählten Objekts ändern, ohne das Bild neu zu zeichnen (z. B. die Auswahl eines Diagrammteils); None entfernt den Schlüssel.
+- `text_bereich(a, bild)` — Wo der Text im Objekt liegt, als Anteil (0..1) von Breite/Höhe — für die graue Textmarkierung wie in der Vorlage (nur WordArt).
+- `text_werte_lesen(ed)` — Die Textoptionen (Format von ``texteffekt.py``) des gewählten Objekts.
+- `text_werte_anwenden(ed, werte)` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten Objekt: Füllung (Farbe, Transparenz), Kontur (Farbe, Breite).
+- `_speichern_angabe(ed, key, a)`
+- `_neu_setzen(ed, key, a)` — Das Bild des Textfelds aus seinen Daten neu zeichnen und die Angabe sichern.
+- `_text_uebernehmen(da, db)` — Den Text (und die Läufe) von ``db`` an ``da`` hängen; ``db`` wird leer.
+- `verknuepfen(ed, von_key, nach_key)` — Textfeld ``von`` mit Textfeld ``nach`` verknüpfen: was in ``von`` nicht mehr passt, läuft in ``nach`` weiter (wie „Verknüpfung erstellen“).
+- `loesen(ed, key)` — Die Verknüpfung des Textfelds zu seinem Nachfolger lösen (steht ``key`` am Ende einer Kette, die zu seinem Vorgänger): der Nachfolger
+- `_kette_verteilen(ed, kette, voll, hat_laeufe, gesehen)` — Den vollen Text auf die Felder der Kette verteilen; nur Felder mit geändertem Anteil neu setzen.
+- `kette_aktualisieren(ed)` — Jede Kette neu verteilen: der Text des ersten Feldes (mit seinen Zeichenformaten) füllt ein Feld nach dem anderen; geändert werden nur
+
 ## `vcl/qt/rendering/smartart`
 
 ### `vcl/qt/rendering/smartart/__init__.py`
 
 Tür des Pakets ``vcl.qt.rendering.smartart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
-### `vcl/qt/rendering/smartart/smartart.py`
+### `vcl/qt/rendering/smartart/smartart_bild.py`
 
-- `_inline_daten(ed)` — Daten eines SmartArt, das als Bild im Text sitzt.
-- `daten_der_auswahl(ed)` — Daten des gewählten SmartArt: zuerst das freie Objekt, sonst ein älteres Bild im Text.
-- `einfuegen(ed, daten)` — Fügt das SmartArt als freies Objekt ein: Rahmen, Griffe und Schnellleiste wie bei WordArt. ``daten`` = Daten, ein Katalogeintrag oder dessen Schlüssel.
-- `knoten_gewaehlt(ed)` — Id des gewählten Knotens des gewählten SmartArt (freies Objekt) oder None.
-- `knoten_waehlen(ed, ident)` — Knoten wählen (None: Auswahl aufheben). Das Bild wird nicht neu gezeichnet.
-- `knoten_text(ed, ident)` — Der Text des Knotens (ohne Aufzählungspunkte) oder None.
-- `format_lesen(ed)` — Werte für die Seitenleiste (siehe Framework): Format des gewählten Knotens, ohne Auswahl das von allen Knoten.
-- `kann(ed, was, richtung)` — Ob ein Knotenbefehl gerade geht (zum Ausgrauen); siehe Framework.
+SmartArt als Bild: zeichnen und die Rechtecke der Knoten, Bildfelder und Punkte bestimmen.
+
 - `zeichnen_mit_knoten(daten)` — Das SmartArt als Bild und dazu die Rechtecke aller Knoten (id → QRectF in Bildpunkten dieses Bildes).
 - `zeichnen(daten)`
 - `knoten_rechtecke(daten, b, h)` — id → QRectF der Knoten aus dem Zeichnen. Mit ``b``/``h`` (Größe des Objekts auf dem Blatt) umgerechnet in dessen Bildpunkte, sonst in
 - `bild_rechtecke(daten, b, h)` — id → QRectF des Bildfelds der Knoten (nur Layouts mit Bildfeld, sonst leer), umgerechnet wie ``knoten_rechtecke``.
 - `punkt_rechtecke(daten, b, h)` — id → (QRectF des Felds mit den Aufzählungspunkten des Knotens, Überschrift steht mit im Feld), umgerechnet wie ``knoten_rechtecke``.
-- `_inline_aendern(ed, neu)` — Ein SmartArt, das als Bild im Text steht: Daten ändern, neu zeichnen, Breite behalten.
-- `aendern(ed, **felder)` — Daten des gewählten SmartArt ändern und neu zeichnen (Breite bleibt, Seitenverhältnis folgt). Ein neuer ``text`` (anders als der zu den
-- `_im_objekt(pos, r, a)` — ``pos`` (Editor) in den Koordinaten des ungedrehten Objekts der Größe ``a["b"]`` x ``a["h"]``; ``r`` ist sein Rechteck im Editor.
-- `_knoten_rechtecke_gemerkt(ed, d, b, h)` — ``knoten_rechtecke``, gemerkt am Editor, solange Daten (ohne Auswahl) und Größe gleich bleiben.
-- `knoten_bei(ed, pos)` — Die Id des Knotens unter ``pos`` (QPointF im Editor, dieselben Koordinaten wie die Rechtecke von ``ed._frei_liste()``) im gewählten SmartArt;
-- `bildfeld_bei(ed, pos)` — Die Id des Knotens, dessen Bildfeld unter ``pos`` liegt (Koordinaten wie ``knoten_bei``), im gewählten SmartArt; sonst None.
-- `punktfeld_bei(ed, pos)` — Die Id des Knotens, dessen Feld mit den Aufzählungspunkten unter ``pos`` liegt (Koordinaten wie ``knoten_bei``); sonst None.
-- `knoten_zeilen(ed, ident, mit_kopf)` — Die Zeilen des Knotens zum Schreiben im Feld: (mit ``mit_kopf`` zuerst die Überschrift, dann) je Aufzählungspunkt eine Zeile.
-- `knoten_zeilen_setzen(ed, ident, zeilen, mit_kopf)` — Die im Feld geschriebenen Zeilen in den Knoten übernehmen (Gegenstück zu ``knoten_zeilen``; leere Zeilen fallen weg) und neu zeichnen.
-- `knoten_bild(ed, ident)` — Das Bild des Knotens (kodierter Text) oder leer.
-- `knoten_bild_setzen(ed, ident, img)` — Das Bild im Bildfeld eines Knotens setzen (``None`` oder leeres Bild: entfernen) und neu zeichnen.
-- `knoten_text_setzen(ed, ident, text)` — Den Text eines Knotens setzen (Eintippen im Knoten) und neu zeichnen.
-- `_knoten_schreiben(ed, kn, auswahl)`
-- `format_setzen(ed, **kw)` — Format des gewählten Knotens (ohne Auswahl: aller Knoten) ändern; ``kw`` wie ``teil_format`` des Diagramms (``fuell``, ``linie``, ``schatten`` …, ``text``).
-- `befehl_form(ed, wie)` — ``smartartFormEinfuegen``: neuen Knoten relativ zum gewählten (``wie`` siehe ``form_einfuegen``); der neue Knoten wird gewählt.
-- `befehl_level(ed, richtung)`
-- `befehl_verschieben(ed, richtung)`
-- `befehl_aufzaehlung(ed)`
 
 ### `vcl/qt/rendering/smartart/smartart_zeichnen.py`
 
@@ -9294,21 +9252,48 @@ Tür des Pakets ``vcl.qt.rendering.smartart``: alle öffentlichen Namen des Pake
 - `_kreisbeziehung(daten, pts, b)`
 - `_segmentzyklus(daten, pts, b)`
 
+## `vcl/qt/rendering/smartart/bedienung`
+
+### `vcl/qt/rendering/smartart/bedienung/__init__.py`
+
+Tür des Pakets ``vcl.qt.rendering.smartart.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/rendering/smartart/bedienung/smartart.py`
+
+- `_inline_daten(ed)` — Daten eines SmartArt, das als Bild im Text sitzt.
+- `daten_der_auswahl(ed)` — Daten des gewählten SmartArt: zuerst das freie Objekt, sonst ein älteres Bild im Text.
+- `einfuegen(ed, daten)` — Fügt das SmartArt als freies Objekt ein: Rahmen, Griffe und Schnellleiste wie bei WordArt. ``daten`` = Daten, ein Katalogeintrag oder dessen Schlüssel.
+- `knoten_gewaehlt(ed)` — Id des gewählten Knotens des gewählten SmartArt (freies Objekt) oder None.
+- `knoten_waehlen(ed, ident)` — Knoten wählen (None: Auswahl aufheben). Das Bild wird nicht neu gezeichnet.
+- `knoten_text(ed, ident)` — Der Text des Knotens (ohne Aufzählungspunkte) oder None.
+- `format_lesen(ed)` — Werte für die Seitenleiste (siehe Framework): Format des gewählten Knotens, ohne Auswahl das von allen Knoten.
+- `kann(ed, was, richtung)` — Ob ein Knotenbefehl gerade geht (zum Ausgrauen); siehe Framework.
+- `_inline_aendern(ed, neu)` — Ein SmartArt, das als Bild im Text steht: Daten ändern, neu zeichnen, Breite behalten.
+- `aendern(ed, **felder)` — Daten des gewählten SmartArt ändern und neu zeichnen (Breite bleibt, Seitenverhältnis folgt). Ein neuer ``text`` (anders als der zu den
+- `_im_objekt(pos, r, a)` — ``pos`` (Editor) in den Koordinaten des ungedrehten Objekts der Größe ``a["b"]`` x ``a["h"]``; ``r`` ist sein Rechteck im Editor.
+- `_knoten_rechtecke_gemerkt(ed, d, b, h)` — ``knoten_rechtecke``, gemerkt am Editor, solange Daten (ohne Auswahl) und Größe gleich bleiben.
+- `knoten_bei(ed, pos)` — Die Id des Knotens unter ``pos`` (QPointF im Editor, dieselben Koordinaten wie die Rechtecke von ``ed._frei_liste()``) im gewählten SmartArt;
+- `bildfeld_bei(ed, pos)` — Die Id des Knotens, dessen Bildfeld unter ``pos`` liegt (Koordinaten wie ``knoten_bei``), im gewählten SmartArt; sonst None.
+- `punktfeld_bei(ed, pos)` — Die Id des Knotens, dessen Feld mit den Aufzählungspunkten unter ``pos`` liegt (Koordinaten wie ``knoten_bei``); sonst None.
+- `knoten_zeilen(ed, ident, mit_kopf)` — Die Zeilen des Knotens zum Schreiben im Feld: (mit ``mit_kopf`` zuerst die Überschrift, dann) je Aufzählungspunkt eine Zeile.
+- `knoten_zeilen_setzen(ed, ident, zeilen, mit_kopf)` — Die im Feld geschriebenen Zeilen in den Knoten übernehmen (Gegenstück zu ``knoten_zeilen``; leere Zeilen fallen weg) und neu zeichnen.
+- `knoten_bild(ed, ident)` — Das Bild des Knotens (kodierter Text) oder leer.
+- `knoten_bild_setzen(ed, ident, img)` — Das Bild im Bildfeld eines Knotens setzen (``None`` oder leeres Bild: entfernen) und neu zeichnen.
+- `knoten_text_setzen(ed, ident, text)` — Den Text eines Knotens setzen (Eintippen im Knoten) und neu zeichnen.
+- `_knoten_schreiben(ed, kn, auswahl)`
+- `format_setzen(ed, **kw)` — Format des gewählten Knotens (ohne Auswahl: aller Knoten) ändern; ``kw`` wie ``teil_format`` des Diagramms (``fuell``, ``linie``, ``schatten`` …, ``text``).
+- `befehl_form(ed, wie)` — ``smartartFormEinfuegen``: neuen Knoten relativ zum gewählten (``wie`` siehe ``form_einfuegen``); der neue Knoten wird gewählt.
+- `befehl_level(ed, richtung)`
+- `befehl_verschieben(ed, richtung)`
+- `befehl_aufzaehlung(ed)`
+
 ## `vcl/qt/rendering/textfelder`
 
 ### `vcl/qt/rendering/textfelder/__init__.py`
 
 Tür des Pakets ``vcl.qt.rendering.textfelder``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `vcl/qt/rendering/textfelder/deckblatt.py`
-
-- `zeichnen(p, name, r, mit_text)` — Gestaltung ``name`` auf das Blatt ``r`` (QPainter, QRectF): für die Galerie.
-- `grafik_bild(name, breite_px, hoehe_px)`
-- `einfuegen(ed, name, quer)` — Deckblatt ``name`` als ersten Abschnitt an den Anfang setzen (ersetzt ein vorhandenes).
-- `_bild_text(img)`
 
 ### `vcl/qt/rendering/textfelder/felder.py`
 
@@ -9332,15 +9317,15 @@ Felder einfügen (Einfügen ▸ Schnellbausteine ▸ Felder …) wie in Kays Vor
 
 ### `vcl/qt/rendering/textfelder/formel_einfuegen.py`
 
-Formel einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Formel einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `formel_teile(text)` — Einfache Schreibweise → [(Text, "normal"\|"hoch"\|"tief")]:  a^2  x_{12}  sqrt(x)  frac(a,b)  \alpha
 - `formel_bild(text, pt, farbe)` — Die Formel als Bild (Vorschau im Fenster „Formel“ und in der Gleichungsgalerie): kursive Stücke, Hoch- und Tiefgestelltes verkleinert und versetzt; gezeichnet vom Kern.
-- `formel_einfuegen(ed, text)` — Fügt die Formel als Text mit hoch- und tiefgestellten Teilen an der Schreibmarke ein.
+- `formel_als_text_einfuegen(ed, text)` — Fügt die Formel als Text mit hoch- und tiefgestellten Teilen an der Schreibmarke ein.
 
 ### `vcl/qt/rendering/textfelder/formular.py`
 
-- `einfuegen(ed, m, wert)` — Feld an der Schreibmarke (oder anstelle der Markierung) einfügen.
+- `formularfeld_einfuegen(ed, m, wert)` — Feld an der Schreibmarke (oder anstelle der Markierung) einfügen.
 - `alle_zuruecksetzen(ed)` — Alle Felder auf ihren Anfangswert (Platzhalter, leeres Kästchen) zurücksetzen. → Zahl der zurückgesetzten Felder.
 - `nur_formulardaten(kennung)` — „Nur Formulardaten drucken“ in der KOPIE hinter ``anschluss`` (Änderungs-Port). → Zahl der Felder.
 - `wert_von(ed, v, e)`
@@ -9361,13 +9346,13 @@ Formel einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
 
 - `richtung_anwenden(img, richtung, zeilenbaender)` — Die Textrichtung am fertigen (waagerecht gesetzten) Bild: senkrecht_rl und dreh90 laufen von oben nach unten (Zeilen von rechts nach links),
 - `effekte_auf_text(img, ef, text_hoehe, farbe)` — Leuchten und Spiegelung am fertig gezeichneten Text (durchsichtiges Bild in doppelter Auflösung).
-- `wordart_zeichnen(d)` — Das WordArt-Objekt als Bild in doppelter Auflösung; Satz und Zeichnung kommen vom Kern (``core/rendering/wordartobjekt.py``), hier wird nur die Textrichtung am Bild angewendet.
+- `wordart_zeichnen(d)` — Das WordArt-Objekt als Bild in doppelter Auflösung; Satz und Zeichnung kommen vom Kern (``core/layout/drucklayout/ausgabe/text/wordartobjekt.py``), hier wird nur die Textrichtung am Bild angewendet.
 - **class `_Satz`** — Das gesetzte Textfeld: Der Kern setzt den Text in einem eigenen kleinen Dokument in der Größe des Feldes (Innenabstand = Seitenrand); das Framework
   - `__init__(d, laeufe, b, h, farbe_ueber)`
   - `zeilen_seite1()`
   - `text_hoehe()` — Obere Kante des Innenraums bis zur Unterkante der letzten Zeile auf dem Feld.
   - `malen(p)`
-- `_text_passt(d, laeufe, b, h)` — Wie viele Zeichen der Läufe im Feld ``b`` x ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder.
+- `text_passt(d, laeufe, b, h)` — Wie viele Zeichen der Läufe im Feld ``b`` x ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder.
 - `_text_malen(img, d, satz, b, h)` — Den gesetzten Text ins Bild malen; mit dem Effekt „Schatten“ darunter derselbe Text in der Schattenfarbe, leicht versetzt.
 - `_zeilenbaender(satz, hoehe)` — (oben, Höhe) jeder Textzeile in Bildpunkten des Bildes; dazu der Rand darüber und darunter als eigene Bänder, damit nichts verloren geht.
 - `textfeld_zeichnen(d, b, h)` — Nur der Text (durchsichtig); Füllung und Rand legt die Angabe des Bildes darum (so wirken Füllung und Kontur der Schnellleiste).
@@ -9376,7 +9361,24 @@ Formel einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
 
 - `bild_zu_text(img)`
 - `bild_aus_text(text)`
-- `zeichnen(p, w, r)` — Das Wasserzeichen ``w`` auf die Seite ``r`` (96-dpi-Bildpunkte) zeichnen: Lage, Größe und Deckkraft rechnet ``core/rendering/wasserzeichen.py``, gezeichnet wird über das Backend.
+- `wasserzeichen_zeichnen(p, w, r)` — Das Wasserzeichen ``w`` auf die Seite ``r`` (96-dpi-Bildpunkte) zeichnen: Lage, Größe und Deckkraft rechnet ``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``, gezeichnet wird über das Backend.
+
+## `vcl/qt/rendering/textfelder/deckblatt`
+
+### `vcl/qt/rendering/textfelder/deckblatt/__init__.py`
+
+Tür des Pakets ``vcl.qt.rendering.textfelder.deckblatt``: das Deckblatt, gebaut aus freien Objekten. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/rendering/textfelder/deckblatt/deckblatt.py`
+
+- `zeichnen(p, name, r, mit_text)` — Gestaltung ``name`` auf das Blatt ``r`` (QPainter, QRectF): für die Galerie.
+- `grafik_bild(name, breite_px, hoehe_px)`
+- `einfuegen(ed, name, quer)` — Deckblatt ``name`` als ersten Abschnitt an den Anfang setzen (ersetzt ein vorhandenes). Die Platzhalter stehen als frei platzierbare
+- `einfuegen_bild(ed, pfad, quer)` — Die Bilddatei ``pfad`` (z. B. eine heruntergeladene Deckblattvorlage) als Deckblatt an den Anfang setzen (ersetzt ein vorhandenes).
+- `_auf_blatt(img, blatt_b, blatt_h)` — Der mittige Ausschnitt von ``img`` im Seitenverhältnis des Blattes: das Bild füllt das Blatt unverzerrt, in seiner eigenen Auflösung.
+- `_setzen(ed, quer, bild_name, bild, kennzeichen, textfelder_fuer)` — Ein Deckblatt als ersten Abschnitt an den Anfang setzen: ``bild(breite_px, hoehe_px)`` liefert die Grafik des Blattes, ``kennzeichen``
+- `_bild_text(img)`
 
 ## `vcl/qt/rendering/wordart`
 
@@ -9384,8 +9386,6 @@ Formel einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
 
 Tür des Pakets ``vcl.qt.rendering.wordart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/rendering/wordart/effekt_umwandlung.py`
 
@@ -9396,6 +9396,11 @@ Umwandlung zwischen den unveränderlichen Effektbeschreibungen des Frameworks un
 - `_wert_zu_daten(w)`
 - `zu_daten(d)` — Die unveränderliche Beschreibung zu einem Effekt-Wörterbuch (``None`` bleibt ``None``).
 
+### `vcl/qt/rendering/wordart/kontur_arten.py`
+
+Konturarten der Texteffekte: Strichmuster je Art.
+
+
 ### `vcl/qt/rendering/wordart/texteffekt.py`
 
 Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und Kontur (Farbe, Breite, Linienart).
@@ -9405,8 +9410,8 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 - `zu_zeichen(w)` — Die Änderung des Zeichenformats, die den Effekt setzt (nur was von der Vorgabe abweicht; kein Effekt: ``effekt`` wird entfernt).
 - `_fuellart_ableiten(w)` — Füllart und Kontur aus den gelesenen Effekten ableiten: ein Verlauf, ein Muster oder Bild als Füllung; eine Kontur mit Verlauf oder Form.
 - `_kontur_aus_stift(p, w)` — Farbe, Breite (pt) und Strichart der Textkontur aus dem Stift des Zeichenformats.
-- `als_text(w)` — Nur Transparenz und Kontur; ``""`` wenn weder noch.
-- `aus_text(text, farbe)`
+- `texteffekt_als_text(w)` — Nur Transparenz und Kontur; ``""`` wenn weder noch.
+- `texteffekt_aus_text(text, farbe)`
 
 ### `vcl/qt/rendering/wordart/textfx.py`
 
@@ -9426,7 +9431,7 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 - `_normale(a, q, b)` — Die Einheitsnormale am Eckpunkt ``q`` zwischen Vorgänger ``a`` und Nachfolger ``b`` (fehlende Nachbarn zählen nicht).
 - `_linienzug_versetzt(pts, zu, abstand)` — Die Eckpunkte eines Linienzugs entlang ihrer Normalen um ``abstand`` verschoben (``zu``: geschlossen).
 - `_versetzt(pfad, abstand)` — Der Pfad seitlich um ``abstand`` verschoben (Eckpunkte entlang ihrer Normalen, mit begrenzter Spitze); für Linien und geschlossene Formen.
-- `_kontur_pfade(pfad, breite, form, art)` — Die Flächen einer Konturlinie: einfach ein Strich, doppelt zwei Streifen mit Lücke, dick–dünn/dünn–dick zwei ungleiche, dreifach drei Streifen.
+- `kontur_pfade(pfad, breite, form, art)` — Die Flächen einer Konturlinie: einfach ein Strich, doppelt zwei Streifen mit Lücke, dick–dünn/dünn–dick zwei ungleiche, dreifach drei Streifen.
 - `_basisname(basis_farbe)`
 - `_fx_reflektion(p, pfad, aussen, r, grundlinie, schrift_px, basis_farbe)` — Spiegelung unter der Grundlinie, nur außerhalb der Buchstaben.
 - `_tiefe_farbe(basis, f, licht)`
@@ -9461,9 +9466,9 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 
 ### `vcl/qt/rendering/wordart/wordart_einfuegen.py`
 
-Wordart einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst.
+Wordart einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
-- `wordart_vorlage_bild(text, nr, schrift, pt)` — WordArt nach einem der 15 Stile der Galerie: Füllverlauf, Kontur und Schatten (gezeichnet über ``core/rendering/wordart.py``).
+- `wordart_vorlage_bild(text, nr, schrift, pt)` — WordArt nach einem der 15 Stile der Galerie: Füllverlauf, Kontur und Schatten (gezeichnet über ``core/layout/drucklayout/ausgabe/text/wordart.py``).
 - `wordart_bild(text, stil, schrift, pt, farbe, vorlage)` — WordArt in einem der älteren Stile (Verlauf, Schatten, Umriss, Regenbogen, Welle) oder nach einer Vorlage der Galerie; gezeichnet vom Kern.
 
 ## `vcl/qt/schrift`
@@ -9485,21 +9490,12 @@ Groß-/Kleinschreibung und Sortierreihenfolge als reine Textfunktionen (ohne Obe
 - `feldzahl(texte, trenner)`
 - `reihenfolge(texte, schluessel, *, trenner, gross_klein, sprache, kopfzeile)` — Neue Reihenfolge der Absätze (Indizes). ``schluessel``: bis zu drei (Feld oder None für den ganzen Absatz, Typ, absteigend) — der erste
 
-## `vcl/qt/widgets/bausteine`
-
-### `vcl/qt/widgets/bausteine/__init__.py`
-
-Wiederverwendbare Bausteine der Lunivo-Oberfläche, nach Zuständigkeit in Unterpaketen:
-
-
 ## `vcl/qt/widgets/bausteine/abstaende`
 
 ### `vcl/qt/widgets/bausteine/abstaende/__init__.py`
 
 Abstände, Maße und Raster der Oberfläche.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/bausteine/abstaende/mass.py`
 
@@ -9612,8 +9608,6 @@ Zwischenablage: Text in die Zwischenablage legen — die eine Stelle dafür im B
 
 Farben der Oberfläche.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/bausteine/farben/darstellung.py`
 
@@ -9670,14 +9664,19 @@ Oberflächen-Regeln — die EINE Quelle für das Aussehen aller Rollen außerhal
 
 - `oberflaeche_regeln(f, fehler)` — QSS-Text der Rollen; ``f`` sind die Themenfarben aus ``thema.py``, ``fehler`` die Fehlerfarbe des Themas.
 
+### `vcl/qt/widgets/bausteine/farben/thema_zustand.py`
+
+Zustand des Themas, den auch Bausteine unterhalb des Themas lesen (zum Beispiel die Symbole): ob das Thema „Mint“ aktiv ist.
+
+- `mint_aktiv()`
+- `mint_setzen(wert)`
+
 ## `vcl/qt/widgets/bausteine/farben/thema`
 
 ### `vcl/qt/widgets/bausteine/farben/thema/__init__.py`
 
 Thema und Stil der Oberfläche.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/bausteine/farben/thema/thema.py`
 
@@ -9695,6 +9694,7 @@ Hell/Dunkel über Qt-Paletten (Stil „Fusion“) — keine Stylesheets für das
 - `mint_abstaende(fenster)` — Thema-Hook für das Hauptfenster: im Thema Mint Außenränder um Arbeitsbereich und Band, Band als Karte, Dokumentfläche mit runden Ecken;
 - `apply_theme(app, mode)`
 - `_ist_dunkel(app)`
+- `weich_setzen(wert)` — Schaltet die weichen Farben ein oder aus.
 - `kennfarbe(dunkel)` — Akzentfarbe und helle Akzentfläche der laufenden Anwendung für das helle oder dunkle Thema.
 - `_pfeile(farbe)` — Dropdown-Pfeile aus dem zentralen Lucide-Katalog für Qt-Stylesheets.
 - `_kreuz(farbe)`
@@ -9743,20 +9743,6 @@ Verhalten des Eingabefeldes: nur lesen, Rückruf bei Änderung und bei Eingabeta
 Wiederverwendbare Bedienelemente.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/angepasste_reiter.py`
-
-Angepasste reiter: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
-
-- **class `AngepassteReiter`**(QTabWidget) — Reiter, deren Höhe dem gewählten Reiter folgt (ein ``QTabWidget`` richtet sich sonst nach dem höchsten und lässt kürzeren Reitern leeren Platz).
-  - `__init__(parent)`
-  - `_aktuelle_seite(_i)` — Nur die gewählte Seite bestimmt die Höhe: die anderen zählen für das Layout nicht mit (sonst bleibt unter kürzeren Reitern leerer Platz).
-  - `tabInserted(index)`
-  - `_mass(minimum)`
-  - `hasHeightForWidth()`
-  - `heightForWidth(breite)` — Die Höhe der gewählten Seite bei dieser Breite (Seiten aus ``FormularGitter`` brechen um): so bleibt unter kürzeren Reitern kein leerer Platz.
-  - `sizeHint()`
-  - `minimumSizeHint()`
-
 ### `vcl/qt/widgets/bausteine/interaktion/felder/assistenten_liste.py`
 
 Die Liste der Assistenten (Schnelle KI-Aktionen und fortlaufende Assistenten) mit Hauptschalter — EIN Baustein für KI-Einstellungen und Optionen.
@@ -9765,16 +9751,6 @@ Die Liste der Assistenten (Schnelle KI-Aktionen und fortlaufende Assistenten) mi
   - `__init__(fenster, parent)`
   - `_haupt_geklickt(an)`
   - `neu_lesen()`
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/auswahl_bereich.py`
-
-Der Bereich „Auswahl“ (Start ▸ Auswählen ▸ Auswahlbereich) als Baustein: alle Bilder, Formen, Diagramme und Tabellen des Dokuments in einer
-
-- `objekte(ed)` — [(Beschriftung, Ziel)] aller Objekte in Dokumentreihenfolge; Ziel ``("text", von, bis)``, ``("frei", Id)`` oder ``("tabelle", von, bis)``.
-- **class `AuswahlBereich`**(PanelFaehig, QDialog)
-  - `__init__(parent, ed)`
-  - `fuellen()`
-  - `_markieren(it)`
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/auswahl_liste.py`
 
@@ -9787,18 +9763,6 @@ Auswahlliste mit Rahmen und hohen Zeilen — der eine Baustein für „Eintrag a
   - `findData(daten)`
   - `setCurrentIndex(i)`
   - `setCurrentText(text)`
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/farben_dialog.py`
-
-Farben dialog: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
-
-- **class `FarbenDialog`**(PanelFaehig, QDialog) — Das Fenster „Farben“ (öffnet sich in der Seitenleiste). ``farbe()`` gibt nach OK die gewählte Farbe zurück.
-  - `__init__(parent, start, titel)`
-  - `_transparenz_zeile()` — „Transparenz“: Schieber und Zahlenfeld in Prozent (100 % = deckend) — beide halten dieselbe Zahl.
-  - `_deckkraft_zeigen()`
-  - `passe_an(breite, hoehe)` — Das Standard-Raster so groß machen, wie die Seitenleiste Platz hat (Breite für 17 Spalten, Höhe für 18 Zeilen samt Reitern und Probe).
-  - `farbe()` — Die gewählte Farbe samt Transparenz (Alpha); ohne Änderung am Schieber ist sie deckend.
-  - `deckkraft()`
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/farbwaehler_hilfen.py`
 
@@ -9824,49 +9788,6 @@ Farbwaehler hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehle
   - `ordne()`
 - **class `_ProbeBlock`**(QWidget) — Die Probe mit „Neu“ oben und „Aktuell“ unten daneben.
   - `__init__(probe)`
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/flache_reiter_leiste.py`
-
-- `_gross(text)`
-- `_mische(a, b, anteil)` — Farbe a zum Anteil (0…1) mit b gemischt.
-- **class `ReiterDropdown`** — Die Leiste als ein Dropdown (statt vieler Reiter nebeneinander): Taste mit dem Namen des aktuellen Reiters, Liste aller sichtbaren Reiter mit Haken am aktuellen;
-  - `_wahl_einrichten()`
-  - `_wahl_zeigen(an)` — Dropdown ein/aus; Name und Lage nachziehen.
-  - `_wahl_fuellen()`
-- **class `FlacheReiterLeiste`**(ReiterDropdown, QTabBar)
-  - `__init__(art, parent)`
-  - `_sichtbar()`
-  - `_knopf_breite(i)`
-  - `_schrift(groesse)`
-  - `_breiten()` — Breite je sichtbarem Reiter: Unterreiter gleich breit, Hauptreiter nach Länge der Beschriftung (der Pfeilknopf zählt mit).
-  - `_soll()` — Natürliche Breite jedes sichtbaren Hauptreiters (Beschriftung gemessen, Pfeilknopf zählt mit).
-  - `_als_dropdown()` — Passen die Hauptreiter in ihrer natürlichen Breite nicht nebeneinander? Dann zeigt das Dropdown die Wahl (Reiter mit Knopf bleiben Reiter: ihr Pfeil hätte im Dropdown keinen Platz).
-  - `_neu_anordnen()` — Größe, aktiver Reiter, Texte oder Reiterzahl haben sich geändert: Dropdown oder Reiterleiste zeigen und neu auslegen.
-  - `_text_flaeche(i, breite)`
-  - `_groesse(breiten)` — Die Schriftgröße: so groß wie möglich, aber so, dass das längste Wort jedes Reiters ganz hineinpasst (nie „…“).
-  - `_text_hoehe(fm, i, breite)`
-  - `_hoehe(breiten, gr)`
-  - `tabSizeHint(index)`
-  - `minimumTabSizeHint(index)`
-  - `sizeHint()`
-  - `minimumSizeHint()`
-  - `resizeEvent(e)`
-  - `tabLayoutChange()`
-  - `_pfeil_rect(i, gr)` — Die Fläche des Pfeils hinter dem Text des Reiters ``i`` (leer ohne Knopf).
-  - `changeEvent(e)`
-  - `mousePressEvent(e)`
-  - `paintEvent(_e)`
-- `abstand_unter_reiter(lay, leiste)` — Eine freistehende Reiterleiste (ohne ``QTabWidget``) bekommt denselben Abstand zu ihrem Inhalt wie jeder Reiter (``ABSTAND_UNTER_REITER``).
-- `flach_machen(reiter, art)` — Setzt eine ``FlacheReiterLeiste`` in das ``QTabWidget`` (``setTabBar`` gilt nur vor dem ersten Reiter, darum werden die Seiten neu eingesetzt).
-- `alle_flach(wurzel, art)` — Alle Reiter unter ``wurzel`` (``QTabWidget``) bekommen dieselbe flache Leiste: EIN Aussehen für alle Reiter in den Seitenleisten-Fenstern.
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/flache_reiter_leiste_hilfen.py`
-
-Flache reiter leiste hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.flache_reiter_leiste`` herausgelöst.
-
-- **class `ReiterUeberlauf`** — Basis der Reiterleisten mit Knopf „•••“ (Band, Dokumente, Register: ``UeberlaufLeiste``) und Menü der Reiter, die nicht mehr in die Leiste passen.
-  - `_mehr_einrichten()`
-  - `_mehr_menue()`
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/flaeche.py`
 
@@ -9947,22 +9868,6 @@ Formular gitter hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formul
 
 - `_natuerlich(item)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/kachel_feld.py`
-
-Beschriftete Kacheln zum Anklicken, immer genau eine gewählt (zum Beispiel die Umbruchart eines Bildes).
-
-- **class `KachelFeld`**(QWidget)
-  - `__init__(parent, *, spalten, groesse, mit_text, fliessend)`
-  - `hinzu(schluessel, text, bild)`
-  - `_neu_legen(spalten)` — Kacheln in ``spalten`` Spalten neu ins Raster setzen (nur Anordnung, Auswahl und Signale bleiben).
-  - `_spalten_angleichen()` — Alle Kachelspalten gleich breit (die breiteste Kachel) und gleich dehnbar: Kacheln stehen in sauberen Spalten untereinander.
-  - `minimumSizeHint()`
-  - `resizeEvent(ev)` — Mit ``fliessend=True`` so viele Spalten, wie in die Breite passen (``spalten`` ist das Höchstmaß).
-  - `_fokus_ziel()` — Nur eine Kachel ist per Tab erreichbar: die gewählte, sonst die erste.
-  - `eventFilter(obj, ev)`
-  - `setze(schluessel, melden)`
-  - `aktuell()`
-
 ### `vcl/qt/widgets/bausteine/interaktion/felder/kacheln.py`
 
 Kacheln: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
@@ -10013,26 +9918,6 @@ Liste mit Knopfleiste: der EINE Baustein für jede Liste, die man hinzufügen, b
   - `_knopf(symbol, tip)`
   - `knoepfe_pruefen(*_)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/mass_feld.py`
-
-Zahlenfeld mit Maßeinheit: intern immer Millimeter, angezeigt in der gewählten Einheit (Optionen ▸ Speichern).
-
-- `set_einheit(name)`
-- `einheit()`
-- **class `MassSpin`**(QDoubleSpinBox) — Wert in mm, Anzeige in der gewählten Maßeinheit; wer „mm“ eingibt oder „2 cm“ tippt, wird verstanden.
-  - `textFromValue(v)`
-  - `valueFromText(text)`
-  - `validate(text, pos)`
-- `spin(value, lo, hi, suffix, step, decimals)`
-- **class `EinheitFeld`**(QWidget) — Zahlenfeld mit Einheiten-Auswahl daneben (wie „0 char ▾“ in der Vorlage): der Wert ist immer in Millimetern, angezeigt wird er in der
-  - `__init__(wert_mm, lo, hi, einheiten, start, leer_bei_null)`
-  - `_faktor()`
-  - `_zeige()`
-  - `_gelesen(v)`
-  - `value()`
-  - `setValue(mm)`
-- `einheit_name()` — Kürzel der Maßeinheit der Oberfläche (Optionen ▸ Speichern) als Schlüssel von ``FELD_EINHEITEN``.
-
 ### `vcl/qt/widgets/bausteine/interaktion/felder/pipette.py`
 
 Die Pipette: eine Farbe vom Bildschirm aufnehmen.
@@ -10050,19 +9935,6 @@ Die Pipette: eine Farbe vom Bildschirm aufnehmen.
   - `mouseReleaseEvent(e)`
   - `keyPressEvent(e)`
 - `farbe_vom_bildschirm(parent)` — Die Farbe unter dem nächsten Linksklick (blockiert höchstens ``ZEIT_S`` Sekunden); None bei Abbruch, Zeitablauf oder wenn der Bildschirm nicht aufnehmbar ist.
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/regler.py`
-
-Regler: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
-
-- **class `_Regler`**(QWidget) — Farbmodell (RGB, HSV, HSL), drei Zahlenfelder und die Schreibweise #rrggbb — gleich in allen Karteireitern.
-  - `__init__(modell)`
-  - `_modus(text)`
-  - `_modus_zeigen()`
-  - `werte()`
-  - `auffrischen()`
-  - `_tippen()`
-  - `_hex()`
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/ring.py`
 
@@ -10107,9 +9979,162 @@ Regler und Schrittfeld für Dialoge.
   - `value()`
   - `setValue(v, melden)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/ueberlauf_leiste.py`
+### `vcl/qt/widgets/bausteine/interaktion/felder/winkel_feld.py`
 
-Ueberlauf leiste: aus ``vcl.qt.widgets.bausteine.interaktion.felder.flache_reiter_leiste`` herausgelöst.
+Winkelfeld: Drehknopf (QDial) und Zähler „0,0°“ mit „−“ und „+“ (wie der Schattenwinkel der Vorlage).
+
+- **class `WinkelFeld`**(QWidget)
+  - `__init__(lo, hi, suffix, schritt, nachkomma, wert)`
+  - `_vom_knopf(v)`
+  - `_vom_zaehler(v)`
+  - `value()`
+  - `setValue(v)`
+
+## `vcl/qt/widgets/bausteine/interaktion/felder/dialoge`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.interaktion.felder.dialoge``: Felder mit eigenem Dialoggerüst (Farbwähler, Auswahlbereich). Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/auswahl_bereich.py`
+
+Der Bereich „Auswahl“ (Start ▸ Auswählen ▸ Auswahlbereich) als Baustein: alle Bilder, Formen, Diagramme und Tabellen des Dokuments in einer
+
+- `objekte(ed)` — [(Beschriftung, Ziel)] aller Objekte in Dokumentreihenfolge; Ziel ``("text", von, bis)``, ``("frei", Id)`` oder ``("tabelle", von, bis)``.
+- **class `AuswahlBereich`**(PanelFaehig, QDialog)
+  - `__init__(parent, ed)`
+  - `fuellen()`
+  - `_markieren(it)`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/farben_dialog.py`
+
+Farben dialog: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+
+- **class `FarbenDialog`**(PanelFaehig, QDialog) — Das Fenster „Farben“ (öffnet sich in der Seitenleiste). ``farbe()`` gibt nach OK die gewählte Farbe zurück.
+  - `__init__(parent, start, titel)`
+  - `_transparenz_zeile()` — „Transparenz“: Schieber und Zahlenfeld in Prozent (100 % = deckend) — beide halten dieselbe Zahl.
+  - `_deckkraft_zeigen()`
+  - `passe_an(breite, hoehe)` — Das Standard-Raster so groß machen, wie die Seitenleiste Platz hat (Breite für 17 Spalten, Höhe für 18 Zeilen samt Reitern und Probe).
+  - `farbe()` — Die gewählte Farbe samt Transparenz (Alpha); ohne Änderung am Schieber ist sie deckend.
+  - `deckkraft()`
+
+## `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder``: Felder, die ein Auswahlfeld oder Menü enthalten (Maßfeld, Regler, Reiterleisten, Kachelfeld). Die Grundfelder liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/angepasste_reiter.py`
+
+Angepasste reiter: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
+
+- **class `AngepassteReiter`**(QTabWidget) — Reiter, deren Höhe dem gewählten Reiter folgt (ein ``QTabWidget`` richtet sich sonst nach dem höchsten und lässt kürzeren Reitern leeren Platz).
+  - `__init__(parent)`
+  - `_aktuelle_seite(_i)` — Nur die gewählte Seite bestimmt die Höhe: die anderen zählen für das Layout nicht mit (sonst bleibt unter kürzeren Reitern leerer Platz).
+  - `tabInserted(index)`
+  - `_mass(minimum)`
+  - `hasHeightForWidth()`
+  - `heightForWidth(breite)` — Die Höhe der gewählten Seite bei dieser Breite (Seiten aus ``FormularGitter`` brechen um): so bleibt unter kürzeren Reitern kein leerer Platz.
+  - `sizeHint()`
+  - `minimumSizeHint()`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste.py`
+
+- `_gross(text)`
+- `_mische(a, b, anteil)` — Farbe a zum Anteil (0…1) mit b gemischt.
+- **class `ReiterDropdown`** — Die Leiste als ein Dropdown (statt vieler Reiter nebeneinander): Taste mit dem Namen des aktuellen Reiters, Liste aller sichtbaren Reiter mit Haken am aktuellen;
+  - `_wahl_einrichten()`
+  - `_wahl_zeigen(an)` — Dropdown ein/aus; Name und Lage nachziehen.
+  - `_wahl_fuellen()`
+- **class `FlacheReiterLeiste`**(ReiterDropdown, QTabBar)
+  - `__init__(art, parent)`
+  - `_sichtbar()`
+  - `_knopf_breite(i)`
+  - `_schrift(groesse)`
+  - `_breiten()` — Breite je sichtbarem Reiter: Unterreiter gleich breit, Hauptreiter nach Länge der Beschriftung (der Pfeilknopf zählt mit).
+  - `_soll()` — Natürliche Breite jedes sichtbaren Hauptreiters (Beschriftung gemessen, Pfeilknopf zählt mit).
+  - `_als_dropdown()` — Passen die Hauptreiter in ihrer natürlichen Breite nicht nebeneinander? Dann zeigt das Dropdown die Wahl (Reiter mit Knopf bleiben Reiter: ihr Pfeil hätte im Dropdown keinen Platz).
+  - `_neu_anordnen()` — Größe, aktiver Reiter, Texte oder Reiterzahl haben sich geändert: Dropdown oder Reiterleiste zeigen und neu auslegen.
+  - `_text_flaeche(i, breite)`
+  - `_groesse(breiten)` — Die Schriftgröße: so groß wie möglich, aber so, dass das längste Wort jedes Reiters ganz hineinpasst (nie „…“).
+  - `_text_hoehe(fm, i, breite)`
+  - `_hoehe(breiten, gr)`
+  - `tabSizeHint(index)`
+  - `minimumTabSizeHint(index)`
+  - `sizeHint()`
+  - `minimumSizeHint()`
+  - `resizeEvent(e)`
+  - `tabLayoutChange()`
+  - `_pfeil_rect(i, gr)` — Die Fläche des Pfeils hinter dem Text des Reiters ``i`` (leer ohne Knopf).
+  - `changeEvent(e)`
+  - `mousePressEvent(e)`
+  - `paintEvent(_e)`
+- `abstand_unter_reiter(lay, leiste)` — Eine freistehende Reiterleiste (ohne ``QTabWidget``) bekommt denselben Abstand zu ihrem Inhalt wie jeder Reiter (``ABSTAND_UNTER_REITER``).
+- `flach_machen(reiter, art)` — Setzt eine ``FlacheReiterLeiste`` in das ``QTabWidget`` (``setTabBar`` gilt nur vor dem ersten Reiter, darum werden die Seiten neu eingesetzt).
+- `alle_flach(wurzel, art)` — Alle Reiter unter ``wurzel`` (``QTabWidget``) bekommen dieselbe flache Leiste: EIN Aussehen für alle Reiter in den Seitenleisten-Fenstern.
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste_hilfen.py`
+
+Flache reiter leiste hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
+
+- **class `ReiterUeberlauf`** — Basis der Reiterleisten mit Knopf „•••“ (Band, Dokumente, Register: ``UeberlaufLeiste``) und Menü der Reiter, die nicht mehr in die Leiste passen.
+  - `_mehr_einrichten()`
+  - `_mehr_menue()`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/kachel_feld.py`
+
+Beschriftete Kacheln zum Anklicken, immer genau eine gewählt (zum Beispiel die Umbruchart eines Bildes).
+
+- **class `KachelFeld`**(QWidget)
+  - `__init__(parent, *, spalten, groesse, mit_text, fliessend)`
+  - `hinzu(schluessel, text, bild)`
+  - `_neu_legen(spalten)` — Kacheln in ``spalten`` Spalten neu ins Raster setzen (nur Anordnung, Auswahl und Signale bleiben).
+  - `_spalten_angleichen()` — Alle Kachelspalten gleich breit (die breiteste Kachel) und gleich dehnbar: Kacheln stehen in sauberen Spalten untereinander.
+  - `minimumSizeHint()`
+  - `resizeEvent(ev)` — Mit ``fliessend=True`` so viele Spalten, wie in die Breite passen (``spalten`` ist das Höchstmaß).
+  - `_fokus_ziel()` — Nur eine Kachel ist per Tab erreichbar: die gewählte, sonst die erste.
+  - `eventFilter(obj, ev)`
+  - `setze(schluessel, melden)`
+  - `aktuell()`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/mass_feld.py`
+
+Zahlenfeld mit Maßeinheit: intern immer Millimeter, angezeigt in der gewählten Einheit (Optionen ▸ Speichern).
+
+- `set_einheit(name)`
+- `einheit()`
+- **class `MassSpin`**(QDoubleSpinBox) — Wert in mm, Anzeige in der gewählten Maßeinheit; wer „mm“ eingibt oder „2 cm“ tippt, wird verstanden.
+  - `textFromValue(v)`
+  - `valueFromText(text)`
+  - `validate(text, pos)`
+- `spin(value, lo, hi, suffix, step, decimals)`
+- **class `EinheitFeld`**(QWidget) — Zahlenfeld mit Einheiten-Auswahl daneben (wie „0 char ▾“ in der Vorlage): der Wert ist immer in Millimetern, angezeigt wird er in der
+  - `__init__(wert_mm, lo, hi, einheiten, start, leer_bei_null)`
+  - `_faktor()`
+  - `_zeige()`
+  - `_gelesen(v)`
+  - `value()`
+  - `setValue(mm)`
+- `einheit_name()` — Kürzel der Maßeinheit der Oberfläche (Optionen ▸ Speichern) als Schlüssel von ``FELD_EINHEITEN``.
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/regler.py`
+
+Regler: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+
+- **class `Regler`**(QWidget) — Farbmodell (RGB, HSV, HSL), drei Zahlenfelder und die Schreibweise #rrggbb — gleich in allen Karteireitern.
+  - `__init__(modell)`
+  - `_modus(text)`
+  - `_modus_zeigen()`
+  - `werte()`
+  - `auffrischen()`
+  - `_tippen()`
+  - `_hex()`
+
+### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/ueberlauf_leiste.py`
+
+Ueberlauf leiste: aus ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
 
 - **class `UeberlaufLeiste`**(ReiterUeberlauf, QTabBar) — Gewöhnliche Reiterleiste (Band, Dokumente, Register) nach derselben Regel wie ``FlacheReiterLeiste``: keine Rollpfeile, kein angeschnittener Reiter.
   - `__init__(parent)`
@@ -10129,17 +10154,6 @@ Ueberlauf leiste: aus ``vcl.qt.widgets.bausteine.interaktion.felder.flache_reite
   - `minimumSizeHint()`
   - `resizeEvent(e)`
   - `tabLayoutChange()`
-
-### `vcl/qt/widgets/bausteine/interaktion/felder/winkel_feld.py`
-
-Winkelfeld: Drehknopf (QDial) und Zähler „0,0°“ mit „−“ und „+“ (wie der Schattenwinkel der Vorlage).
-
-- **class `WinkelFeld`**(QWidget)
-  - `__init__(lo, hi, suffix, schritt, nachkomma, wert)`
-  - `_vom_knopf(v)`
-  - `_vom_zaehler(v)`
-  - `value()`
-  - `setValue(v)`
 
 ## `vcl/qt/widgets/bausteine/interaktion/haken`
 
@@ -10178,8 +10192,6 @@ Verhalten von Haken und Auswahlknopf: Zustand, Aktivierung und Rückruf beim Ums
 
 Der Knopf als Baustein aus Form, Inhalt und Verhalten (je eine Datei); ``knopf.py`` setzt sie zusammen.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/bausteine/interaktion/knopf/form.py`
 
@@ -10243,10 +10255,21 @@ Verhalten des Optionsfeldes: Zustand, Aktivierung, Rückruf beim Umschalten und 
 
 Rahmen, Linien und Schatten der Oberfläche.
 
-- `__getattr__(name)`
-- `__dir__()`
 
-### `vcl/qt/widgets/bausteine/rahmen/dialog_rahmen.py`
+### `vcl/qt/widgets/bausteine/rahmen/schatten.py`
+
+Der weiche Schatten um das Blatt auf der Arbeitsfläche.
+
+- `blattschatten(p, blatt, dunkel)` — Zeichnet den Schatten um ``blatt`` (vor dem Blatt aufrufen: das Blatt deckt den inneren Teil zu). ``dunkel``: dunkle Arbeitsfläche.
+
+## `vcl/qt/widgets/bausteine/rahmen/dialog`
+
+### `vcl/qt/widgets/bausteine/rahmen/dialog/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.rahmen.dialog``: der Dialograhmen aus Raster, Knöpfen und Symbolen. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/rahmen/dialog/dialog_rahmen.py`
 
 Grundgerüst für kleine Dialoge: Formular, optionale Vorschau, OK/Abbrechen und Zusatzknöpfe wie „Entfernen“.
 
@@ -10278,7 +10301,14 @@ Grundgerüst für kleine Dialoge: Formular, optionale Vorschau, OK/Abbrechen und
   - `ergebnis()`
   - `showEvent(e)` — Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``.
 
-### `vcl/qt/widgets/bausteine/rahmen/linien.py`
+## `vcl/qt/widgets/bausteine/rahmen/linien`
+
+### `vcl/qt/widgets/bausteine/rahmen/linien/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.rahmen.linien``: Linienwahl und Rahmenseiten mit Farbfeld und Auswahlfeld. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/rahmen/linien/linien.py`
 
 Linien: Stärke, Art, Farbe — als Wert, als Auswahlzeile für Dialoge und als Rahmen-Menü (unten, oben, links, rechts …).
 
@@ -10297,12 +10327,6 @@ Linien: Stärke, Art, Farbe — als Wert, als Auswahlzeile für Dialoge und als 
   - `_aend()`
 - **class `RahmenSeiten`**(Flag)
 - `rahmen_symbol(seiten, groesse)` — Kleines Quadrat, in dem nur die gemeinten Linien kräftig sind.
-
-### `vcl/qt/widgets/bausteine/rahmen/schatten.py`
-
-Der weiche Schatten um das Blatt auf der Arbeitsfläche.
-
-- `blattschatten(p, blatt, dunkel)` — Zeichnet den Schatten um ``blatt`` (vor dem Blatt aufrufen: das Blatt deckt den inneren Teil zu). ``dunkel``: dunkle Arbeitsfläche.
 
 ## `vcl/qt/widgets/bausteine/rahmen/rahmen`
 
@@ -10341,8 +10365,6 @@ Verhalten des Rahmens: sichtbar und eine Eigenschaft für das Thema (zum Beispie
 
 Schriften und Texte der Oberfläche.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/bausteine/schrift/beschriftung.py`
 
@@ -10389,20 +10411,6 @@ Datenschicht der Oberfläche — die unterste Stufe: Inhalte stehen in ``ressour
 
 Wiederverwendbare Widgets (Symbole, Fließlayout, Live-Vorschau, Minisymbolleiste).
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `vcl/qt/widgets/bausteine/symbole/bauteile/kontextmenue.py`
-
-Das Rechtsklick-Menü des Textes, deutsch und in der Reihenfolge der Vorlage: Zwischenablage, Format übertragen, Schriftart, Absatz,
-
-- `_symbole()`
-- `menue_bauen(editor, fenster)` — Das Menü für den Editor ``editor`` des Fensters ``fenster``; der Aufrufer zeigt es und löscht es danach.
-- `_symbol(name)`
-- `_tabellenmenue(m, punkt, b, editor, lesen, auswahl)` — Das Menü in einer Tabelle (Reihenfolge der Vorlage): Zwischenablage · Zeilen/Spalten/Zellen · Rahmen, Anpassen, Ausrichtung, Eigenschaften.
-- `objektmenue_bauen(editor, fenster)` — Das Rechtsklick-Menü eines gewählten Objekts (Bild, Form, Textfeld, Diagramm, SmartArt …): Zwischenablage, Layout, Anordnen, Größe, Alternativtext,
-- `_smartartmenue(m, punkt, b, editor, lesen)` — Arbeitsmodus SmartArt: Text und Bildfeld des gewählten Knotens, Formen, Ebenen, Aufzählung und Layout — die Befehle und Klappen des Bandes
-- `_diagrammmenue(m, punkt, editor, lesen)` — Arbeitsmodus Diagramm: Zurücksetzen, Diagrammtyp und Daten — die Befehle des Bandes (``diagrammtools.py``). → Text der Zeile „Formatieren“
 
 ### `vcl/qt/widgets/bausteine/symbole/bauteile/lese_ende_knopf.py`
 
@@ -10414,7 +10422,62 @@ Großer Knopf „Lesemodus beenden“, der im Lesemodus oben mittig über dem Fe
   - `platzieren()`
   - `eventFilter(obj, e)`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/live_vorschau.py`
+### `vcl/qt/widgets/bausteine/symbole/bauteile/schweb_knopf.py`
+
+Ein runder Knopf, der unten rechts über dem Blatt schwebt.
+
+- **class `SchwebKnopf`**(QToolButton)
+  - `__init__(editor, symbol, tipp, aktion)`
+  - `platzieren()`
+  - `eventFilter(obj, e)`
+
+### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole.py`
+
+Einheitliche Symbole, mit Qt gerendert: zuerst Lunivo Hybrid (symbole_hybrid), sonst 24×24-Strichzeichnungen aus symbole.json oder dem Lucide-Katalog.
+
+- `pfade_original()` — Die mitgelieferten Symbole, ohne Austausch.
+- `pfade()`
+- `uebersteuern(tausch)` — Austausch {Symbolname: Katalogname} anwenden (Ansicht ▸ Symbol austauschen); leere Zuordnung stellt alles zurück.
+- `katalog_bild(name, px, farbe, strich)`
+- `pfad_bild(pfad, px, farbe)` — Eine Zeichnung (Katalogpfad oder eigene) als Bild — für Vorschau und Auswahlfenster.
+- `hat(name)`
+- `_symbolpfad(name)` — Gibt zuerst das semantische Standardsymbol, sonst das Lucide-Katalogsymbol zurück.
+- `eigene_zeichnung(text, gefuellt)` — SVG oder Pfaddaten → Zeichnung, auf 24 × 24 gebracht und mittig eingepasst (Zeichenkette für den Austausch).
+- `_svg(pfad, farbe)`
+- `svg_datei(name, farbe)` — Lucide-SVG als Datei für Qt-Stylesheets, die SVG-Daten nicht direkt annehmen.
+- `symbol_pixmap(name, farbe, px)`
+- `_hybrid_pixmap(datei, px, aus)` — Farbiges Lunivo-Hybrid-Symbol (eigene SVG-Datei); „aus“ = abgeblendet für deaktivierte Knöpfe.
+- `_hybrid_icon(name, px)` — Das Hybrid-Symbol zu ``name`` in hell oder dunkel — nur, wenn es eines gibt und das Symbol nicht vom Nutzer getauscht wurde.
+- `icon(name, px, farbe)` — Symbol in den Farben der aktuellen Palette (hell/dunkel), ausgegraut wenn deaktiviert.
+- `in_rechteck(p, name, rc, farbe, rand)` — Ein Symbol mittig in ein Rechteck malen — für Knöpfe, die eine Zeichenfläche selbst zeichnet (Knöpfe neben Objekten, Tabellengriffe).
+- `icon_aus_pfad(pfad, px)` — Ein Liniensymbol aus einem Pfad (24er-Raster, Strichstil wie die übrigen Symbole) in den Farben der Palette.
+- `faktor()` — Aktuelle Größe der Symbole.
+- `faktor_setzen(wert)` — Setzt die Größe der Symbole.
+- `leeren()`
+- `setze(knopf, name, px)` — Symbol auf einen Knopf setzen und den Namen merken: beim Wechsel zwischen hell und dunkel bekommt er sein Symbol in der neuen Farbe zurück.
+- `alle_neu()` — Nach einem Farbwechsel: alle Knöpfe mit gemerktem Symbol neu beziehen (der Zwischenspeicher ist dann schon geleert).
+
+### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole_hybrid.py`
+
+Lunivo Hybrid: die eigene, farbige Iconfamilie (ressourcen/icons/lunivo-hybrid/hell\|dunkel/*.svg).
+
+- `_weitere()` — Die vom Erzeugungsskript geschriebene Zuordnung (zuordnung.json) ergänzt die Liste oben; Einträge oben haben Vorrang.
+- `datei(name, dunkel)` — Pfad der Hybrid-SVG zu einem Oberflächen-Symbolnamen, sonst ``None``.
+
+### `vcl/qt/widgets/bausteine/symbole/bauteile/textfeld_fragmente.py`
+
+Die Textstücke eines Absatzes (``QTextBlock.begin()``) in einem eigenständigen Qt-Textfeld (``QTextEdit``, ``QTextBrowser``) der Reihe nach — Hilfsmittel der
+
+- `absatz_fragmente(block)`
+
+## `vcl/qt/widgets/bausteine/symbole/bauteile/leisten`
+
+### `vcl/qt/widgets/bausteine/symbole/bauteile/leisten/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.symbole.bauteile.leisten``: Minileiste, Kontextmenü und Live-Vorschau – Bauteile, die Menüs und Auswahlfelder enthalten. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/symbole/bauteile/leisten/live_vorschau.py`
 
 Live-Vorschau: Beim Überfahren einer Formatvorlage, Schrift, Größe oder Farbe zeigt das Dokument das Ergebnis schon — ohne dass etwas
 
@@ -10433,140 +10496,12 @@ Live-Vorschau: Beim Überfahren einer Formatvorlage, Schrift, Größe oder Farbe
   - `__init__(vorschau_fn, ende_fn, parent)`
   - `hidePopup()`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/mini_leiste.py`
-
-Minisymbolleiste: schwebende Leiste mit den häufigsten Formaten über der Auswahl oder am Rechtsklick.
-
-- `_symbole()`
-- **class `MiniLeiste`**(QFrame)
-  - `__init__(fenster)`
-  - `_stil_setzen()` — Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``oberflaeche/thema.py``).
-  - `_anordnen(tabelle)` — Die beiden Zeilen für den Text- oder den Tabellenmodus füllen (die Knöpfe sind dieselben, nur Auswahl und Reihenfolge wechseln).
-  - `_tabellenzeile()` — „Einfügen ▾“ und „Löschen ▾“ als große Symbolknöpfe mit Beschriftung darunter (wie in der Vorlage); Menüs aus ``kern/tabellenaktionen.py``.
-  - `_aktionsmenue(b, aktionen)`
-  - `tabellenmodus()` — Tabellenmodus (Regel im Kern, abgefragt über ``writer.funktionen.objekte``): mehrere Zellen oder die ganze Tabelle markiert, über den Verschiebegriff gewählt oder
-  - `_modus_anwenden()` — Knöpfe des Modus anordnen; ``True``, wenn sich der Modus geändert hat (Größe und Platz müssen neu gesetzt werden).
-  - `_ausrichtung_menue()`
-  - `_rahmen_menue()`
-  - `_menue_setzen(b, tun)` — Das Menü ist dasselbe wie im Band (Einfügen, Farbpaletten mit „Zuletzt benutzt“ und Vorschau, Zeilenabstand); es entsteht nach jeder Wahl neu.
-  - `_nach_farbe(b, tun)`
-  - `_schrift(name)`
-  - `_groesse(text)`
-  - `_tun(tun)`
-  - `aktualisieren()`
-  - `zeigen(editor, global_pos, rechtsklick, menue)` — Über global_pos zeigen; am Rechtsklick richtet sich die Leiste nach dem Menü (menue = dessen Größe) und überlappt es nie.
-  - `_platzieren()` — Größe neu messen und die Leiste über (bzw. am Rechtsklick neben) ``_pos`` setzen; überlappt das Menü nie.
-  - `_neben_menue(p, menue, g)` — Platz für die Leiste um das Kontextmenü: über dem Klickpunkt, sonst unter, sonst neben dem Menü; nie überlappend.
-  - `_pruefen(editor)`
-- **class `_Zu`**(QObject) — Schließt die Leiste bei Tastendruck, Mausrad und Fokusverlust des Editors.
-  - `__init__(leiste, editor)`
-  - `eventFilter(o, e)`
-
-### `vcl/qt/widgets/bausteine/symbole/bauteile/schweb_knopf.py`
-
-Ein runder Knopf, der unten rechts über dem Blatt schwebt.
-
-- **class `SchwebKnopf`**(QToolButton)
-  - `__init__(editor, symbol, tipp, aktion)`
-  - `platzieren()`
-  - `eventFilter(obj, e)`
-
-### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole.py`
-
-Einheitliche Symbole: 24×24-Strichzeichnungen aus Lucide, mit Qt gerendert.
-
-- `pfade_original()` — Die mitgelieferten Symbole, ohne Austausch.
-- `pfade()`
-- `uebersteuern(tausch)` — Austausch {Symbolname: Katalogname} anwenden (Ansicht ▸ Symbol austauschen); leere Zuordnung stellt alles zurück.
-- `katalog_bild(name, px, farbe, strich)`
-- `pfad_bild(pfad, px, farbe)` — Eine Zeichnung (Katalogpfad oder eigene) als Bild — für Vorschau und Auswahlfenster.
-- `hat(name)`
-- `_symbolpfad(name)` — Gibt zuerst das semantische Standardsymbol, sonst das Lucide-Katalogsymbol zurück.
-- `eigene_zeichnung(text, gefuellt)` — SVG oder Pfaddaten → Zeichnung, auf 24 × 24 gebracht und mittig eingepasst (Zeichenkette für den Austausch).
-- `_svg(pfad, farbe)`
-- `svg_datei(name, farbe)` — Lucide-SVG als Datei für Qt-Stylesheets, die SVG-Daten nicht direkt annehmen.
-- `_pixmap(name, farbe, px)`
-- `_hybrid_pixmap(datei, px, aus)` — Farbiges Lunivo-Hybrid-Symbol (eigene SVG-Datei); „aus“ = abgeblendet für deaktivierte Knöpfe.
-- `_hybrid_icon(name, px)` — Das Hybrid-Symbol zu ``name`` in hell oder dunkel — nur, wenn es eines gibt und das Symbol nicht vom Nutzer getauscht wurde.
-- `icon(name, px, farbe)` — Symbol in den Farben der aktuellen Palette (hell/dunkel), ausgegraut wenn deaktiviert.
-- `in_rechteck(p, name, rc, farbe, rand)` — Ein Symbol mittig in ein Rechteck malen — für Knöpfe, die eine Zeichenfläche selbst zeichnet (Knöpfe neben Objekten, Tabellengriffe).
-- `icon_aus_pfad(pfad, px)` — Ein Liniensymbol aus einem Pfad (24er-Raster, Strichstil wie die übrigen Symbole) in den Farben der Palette.
-- `leeren()`
-- `setze(knopf, name, px)` — Symbol auf einen Knopf setzen und den Namen merken: beim Wechsel zwischen hell und dunkel bekommt er sein Symbol in der neuen Farbe zurück.
-- `alle_neu()` — Nach einem Farbwechsel: alle Knöpfe mit gemerktem Symbol neu beziehen (der Zwischenspeicher ist dann schon geleert).
-
-### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole_hybrid.py`
-
-Lunivo Hybrid: die eigene, farbige Iconfamilie (ressourcen/icons/lunivo-hybrid/hell\|dunkel/*.svg).
-
-- `_weitere()` — Die vom Erzeugungsskript geschriebene Zuordnung (zuordnung.json) ergänzt die Liste oben; Einträge oben haben Vorrang.
-- `datei(name, dunkel)` — Pfad der Hybrid-SVG zu einem Oberflächen-Symbolnamen, sonst ``None``.
-
-### `vcl/qt/widgets/bausteine/symbole/bauteile/textfeld_fragmente.py`
-
-Die Textstücke eines Absatzes (``QTextBlock.begin()``) in einem eigenständigen Qt-Textfeld (``QTextEdit``, ``QTextBrowser``) der Reihe nach — Hilfsmittel der
-
-- `absatz_fragmente(block)`
-
 ## `vcl/qt/widgets/bausteine/symbole/medien`
 
 ### `vcl/qt/widgets/bausteine/symbole/medien/__init__.py`
 
 Medien- und Bildbausteine. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `vcl/qt/widgets/bausteine/symbole/medien/alternativtext_abschnitt.py`
-
-Abschnitt „ALTERNATIVTEXT“ (Titel und Beschreibung) für die Seite „Größe und Eigenschaften“ — nach der Vorlage.
-
-- **class `AlternativtextAbschnitt`**(Abschnitt)
-  - `__init__(parent, mit_titel, mit_dekorativ)`
-  - `_start(*_)`
-  - `setze(titel, text)` — Ohne Meldung; ein Feld mit dem Fokus (Eingabe läuft) bleibt unberührt.
-  - `_dekorativ(an)`
-  - `_felder_sperren(an)`
-  - `setze_dekorativ(an)` — Ohne Meldung.
-
-### `vcl/qt/widgets/bausteine/symbole/medien/bild_alternativtext_panel.py`
-
-Seitenleiste „Alternativtext“ für ein Bild: Beschreibung und „Als dekorativ markieren“ (der Abschnitt ``AlternativtextAbschnitt``).
-
-- **class `BildAlternativtextPanel`**(QWidget)
-  - `__init__(parent, werte)`
-  - `werte()`
-  - `_melde()`
-  - `setze(werte)`
-
-### `vcl/qt/widgets/bausteine/symbole/medien/bild_export.py`
-
-„Als Bild exportieren“: die Bildlayoutkarten und Einstellungen in der rechten Spalte des Datei-Menüs.
-
-- **class `_Karte`**(QAbstractButton) — Eine wählbare Karte mit Bildchen und Beschriftung; gewählt mit blauem Rand und Haken in der Ecke.
-  - `__init__(text, lang)`
-  - `sizeHint()`
-  - `paintEvent(_e)`
-  - `_bildchen(p, dunkel)`
-- **class `BildExportAnsicht`**(QWidget) — Bildexport als Seite in der zweiten Spalte des Datei-Menüs.
-  - `__init__(parent, startordner, dpi, exportieren, zurueck)`
-  - `_ordner_waehlen()`
-  - `_exportieren()`
-  - `_erstes_bild_oeffnen()`
-  - `_zielordner_oeffnen()`
-- `_abschnitt(titel, hilfe, layout)`
-- `_bilder_ordner()`
-
-### `vcl/qt/widgets/bausteine/symbole/medien/bild_zoom.py`
-
-Das Fenster „Vergrößern“ (Lupe in der Schnellleiste am Bild): das Bild in seiner Auflösung ansehen, mit Regler und Mausrad zoomen.
-
-- **class `_Ansicht`**(QScrollArea) — Rollbereich, dessen Mausrad (mit oder ohne Strg) den Zoom ändert.
-  - `__init__(bei_zoom)`
-  - `wheelEvent(e)`
-- **class `BildZoomFenster`**(PanelFaehig, QDialog)
-  - `__init__(parent, bild, titel)`
-  - `aktualisieren(_w)` — Das Bild im gewählten Maßstab zeigen.
 
 ### `vcl/qt/widgets/bausteine/symbole/medien/bildformate.py`
 
@@ -10604,7 +10539,7 @@ Kleine Seitenbilder für Galerien (Einfügen ▸ Seitenzahl, Wasserzeichen, Deck
 - `_blatt(p, r, verhaeltnis)` — Ein weißes Hochformat-Blatt mittig in ``r``; gibt das Blattrechteck zurück.
 - `_zeilen(p, r, n)`
 - `seitenzahl_zeichner(ort, ausrichtung)` — ``ort``: "kopf" \| "fuss"; ``ausrichtung``: "left" \| "center" \| "right" \| "aussen" \| "innen" (zwei Seiten nebeneinander).
-- `wasserzeichen_vorschau(w)` — Blatt mit einem beliebigen Wasserzeichen (Text oder Bild, Lage, Transparenz) wie in der Ausgabe (``editor/seite/wasserzeichen.py``).
+- `wasserzeichen_vorschau(w)` — Blatt mit einem beliebigen Wasserzeichen (Text oder Bild, Lage, Transparenz) wie in der Ausgabe (``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``).
 - `wasserzeichen_zeichner(text, winkel, farbe)`
 - `plus_zeichner(beschriftung)` — Kachel „Hinzufügen“: großes graues Plus auf hellem Feld.
 - `deckblatt_zeichner(vorlage)` — Die Deckblätter aus ``editor.dokument.einfuegen.DECKBLATT_VORLAGEN`` im Kleinen: Titel als dicker Balken, Angaben als dünne Zeilen.
@@ -10650,7 +10585,7 @@ Tastenkürzel — eine Tabelle für die Hilfe und für die Kürzel, die nicht an
 
 ### `vcl/qt/widgets/bausteine/zustaende/geruest/__init__.py`
 
-Unterpaket ``geruest`` von ``oberflaeche.baukasten``.
+Gerüst der Oberfläche: Raster, Reihen und Spalten, Fensterstapel.
 
 
 ### `vcl/qt/widgets/bausteine/zustaende/geruest/abschnitt_gruppe.py`
@@ -10662,7 +10597,50 @@ Aufklappbare Abschnitte als Gruppe: höchstens einer ist offen.
   - `_geoeffnet(offen)`
   - `schliesse_alle()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/befehlsseite.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/module.py`
+
+Modulregister — jedes Modul meldet sich selbst an; Rahmen (Dashboards, Fenster) fragen das Register, statt Listen zu führen.
+
+- **class `Modul`**(NamedTuple)
+- `anmelden(bereich, schluessel, titel, bauer, rang)`
+- `liste(bereich)`
+
+### `vcl/qt/widgets/bausteine/zustaende/geruest/rollen.py`
+
+Layout-Rollen — die EINE Stelle, an der Ränder und Abstände festgelegt werden.
+
+- `anwenden(lay, rolle)` — Ränder UND Abstand der Rolle auf ein vorhandenes Layout anwenden.
+- `spalte(rolle, eltern)` — Gitterspalte (Elemente untereinander) mit den Rändern und Abständen der Rolle.
+- `reihe(rolle, eltern)` — Gitterzeile (Elemente nebeneinander) mit den Rändern und Abständen der Rolle.
+- `raender(layout, rolle)` — Nur die Ränder der Rolle auf ein vorhandenes Layout (z. B. ``widget.layout()``) anwenden.
+- `rand(rolle)`
+
+### `vcl/qt/widgets/bausteine/zustaende/geruest/spalten.py`
+
+Zweispalter: links Navigation/Blatt/Liste, rechts Inhalt — der eine Baustein für alle zweispaltigen Seiten.
+
+- **class `ZweiSpalter`**(QWidget) — ``links``/``rechts``: beliebige Widgets. ``breit_ab``: Breite, ab der sie nebeneinander stehen (``0`` = immer nebeneinander,
+  - `__init__(links, rechts, *, breit_ab, links_breite, oben, breit_stretch, gestapelt_stretch, raender_breit, raender_gestapelt, abstand, parent)`
+  - `anordnen(breit)` — Setzt Richtung, Reihenfolge, Ränder und Breite neu; bei gleichem Zustand geschieht nichts.
+  - `resizeEvent(e)`
+
+### `vcl/qt/widgets/bausteine/zustaende/geruest/zugaenglichkeit.py`
+
+Zugängliche Namen für Knöpfe ohne eigenen Namen (Screenreader, Sprachsteuerung).
+
+- `name_fuer(knopf)` — Der Name, den ein Screenreader für diesen Knopf lesen soll: Text, sonst Tooltip, ohne Tastenkombination und Erklärung.
+- **class `NamenFilter`**(QObject) — Setzt beim ersten Anzeigen eines Knopfes den zugänglichen Namen, wenn noch keiner gesetzt ist.
+  - `eventFilter(obj, ev)`
+  - `einhaengen(app)`
+
+## `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau`
+
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.bausteine.zustaende.geruest.aufbau``: die aus Grundbausteinen zusammengesetzten Gerüste (Zusatzpanel, Panelrahmen, Fensterstapel, Befehlsseite, Werkbank, Einklappgruppe, Kachelraster, schmale Anordnung). Die Rollen und die übrigen Grundlagen des Gerüsts liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/befehlsseite.py`
 
 Befehlsseite — eine Seite aus Titel, Gruppen und Befehlsknöpfen, vollständig aus einer Beschreibung gebaut.
 
@@ -10671,10 +10649,10 @@ Befehlsseite — eine Seite aus Titel, Gruppen und Befehlsknöpfen, vollständig
 - `seitenrahmen(titel, zurueck)` — Leere, scrollbare Seite mit Titelzeile — der Boden für jede Seite der Datei-Ansicht. ``zurueck``: siehe ``seitentitel``.
 - `gruppenkopf(v, name, hinweis)`
 - `befehlsknopf(v, spec, ausloeser, aktiv)`
-- `befehlsseite(beschreibung, ausloeser, aktiv, zurueck)`
+- `befehlsseite_bauen(beschreibung, ausloeser, aktiv, zurueck)`
 - `inhaltsseite(titel, inhalt, scrollen, zurueck)` — Seite mit Titel, deren Inhalt ein fertiges Widget aus einem Fachmodul ist (z. B. die Tastenkürzel). ``scrollen=False``: der Inhalt scrollt selbst.
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/einklappgruppe.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/einklappgruppe.py`
 
 Eingeklappte Gruppe („Weitere Einstellungen“): ein Knopf mit Pfeil, darunter der Inhalt, der erst auf Wunsch aufgeht.
 
@@ -10684,7 +10662,7 @@ Eingeklappte Gruppe („Weitere Einstellungen“): ein Knopf mit Pfeil, darunter
   - `ausklappen(offen)`
   - `ist_offen()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/fenster_stapel.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/fenster_stapel.py`
 
 Fenster in einem Fenster: Unterfenster öffnen sich als Seite im selben Fenster statt als neues Fenster darüber.
 
@@ -10698,7 +10676,7 @@ Fenster in einem Fenster: Unterfenster öffnen sich als Seite im selben Fenster 
 - `stapel_von(w)`
 - `zeige_unter(elter, d, fertig)` — ``d`` als Unterfenster von ``elter`` zeigen; ``fertig()`` läuft nach „OK“. Im ``FensterStapel`` als Seite, sonst als Fenster mit ``exec``.
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/kachelraster.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/kachelraster.py`
 
 Responsives Dashboard-Kachelraster auf der zentralen Grid-Fabrik.
 
@@ -10709,15 +10687,7 @@ Responsives Dashboard-Kachelraster auf der zentralen Grid-Fabrik.
   - `_ordnen(force)`
   - `resizeEvent(e)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/module.py`
-
-Modulregister — jedes Modul meldet sich selbst an; Rahmen (Dashboards, Fenster) fragen das Register, statt Listen zu führen.
-
-- **class `Modul`**(NamedTuple)
-- `anmelden(bereich, schluessel, titel, bauer, rang)`
-- `liste(bereich)`
-
-### `vcl/qt/widgets/bausteine/zustaende/geruest/panel_rahmen.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/panel_rahmen.py`
 
 Rahmen eines Feldes in einer Seitenleiste: Titel, davor/dahinter Knöpfe, ein Menü (⋯ oder ⚙) und ✕ zum Schließen; darunter der Inhalt.
 
@@ -10728,17 +10698,7 @@ Rahmen eines Feldes in einer Seitenleiste: Titel, davor/dahinter Knöpfe, ein Me
   - `showEvent(e)` — Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``.
 - `rollflaeche(inhalt, *, immer)` — Der Rollbereich in Seitenleisten-Panels: ohne Rahmen, nie seitlich rollend, Rollbalken nach Bedarf — mit ``immer=True`` steht er immer
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/rollen.py`
-
-Layout-Rollen — die EINE Stelle, an der Ränder und Abstände festgelegt werden.
-
-- `anwenden(lay, rolle)` — Ränder UND Abstand der Rolle auf ein vorhandenes Layout anwenden.
-- `spalte(rolle, eltern)` — Gitterspalte (Elemente untereinander) mit den Rändern und Abständen der Rolle.
-- `reihe(rolle, eltern)` — Gitterzeile (Elemente nebeneinander) mit den Rändern und Abständen der Rolle.
-- `raender(layout, rolle)` — Nur die Ränder der Rolle auf ein vorhandenes Layout (z. B. ``widget.layout()``) anwenden.
-- `rand(rolle)`
-
-### `vcl/qt/widgets/bausteine/zustaende/geruest/schmal.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/schmal.py`
 
 Ein Fenster auf eine schmale Breite bringen (Seitenleiste), ohne dass etwas abgeschnitten wird oder seitlich gerollt werden muss.
 
@@ -10762,16 +10722,7 @@ Ein Fenster auf eine schmale Breite bringen (Seitenleiste), ohne dass etwas abge
 - `schmal_machen(d, breite)` — Alles in ``d``, was breiter als ``breite`` Pixel ist, umbrechen.
 - `_breite_gitter(g)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/spalten.py`
-
-Zweispalter: links Navigation/Blatt/Liste, rechts Inhalt — der eine Baustein für alle zweispaltigen Seiten.
-
-- **class `ZweiSpalter`**(QWidget) — ``links``/``rechts``: beliebige Widgets. ``breit_ab``: Breite, ab der sie nebeneinander stehen (``0`` = immer nebeneinander,
-  - `__init__(links, rechts, *, breit_ab, links_breite, oben, breit_stretch, gestapelt_stretch, raender_breit, raender_gestapelt, abstand, parent)`
-  - `anordnen(breit)` — Setzt Richtung, Reihenfolge, Ränder und Breite neu; bei gleichem Zustand geschieht nichts.
-  - `resizeEvent(e)`
-
-### `vcl/qt/widgets/bausteine/zustaende/geruest/werkbank.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/werkbank.py`
 
 Werkbank: die Funktionen eines Reiters der Schreibhilfe als große, selbsterklärende Zeilen (Symbol, Name, Hinweis, Tastenkürzel, bei Schaltern „an/aus“).
 
@@ -10787,16 +10738,7 @@ Werkbank: die Funktionen eines Reiters der Schreibhilfe als große, selbsterklä
   - `__init__(fenster, reiter, oben, nur, ohne)`
   - `aktualisieren()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/zugaenglichkeit.py`
-
-Zugängliche Namen für Knöpfe ohne eigenen Namen (Screenreader, Sprachsteuerung).
-
-- `name_fuer(knopf)` — Der Name, den ein Screenreader für diesen Knopf lesen soll: Text, sonst Tooltip, ohne Tastenkombination und Erklärung.
-- **class `NamenFilter`**(QObject) — Setzt beim ersten Anzeigen eines Knopfes den zugänglichen Namen, wenn noch keiner gesetzt ist.
-  - `eventFilter(obj, ev)`
-  - `einhaengen(app)`
-
-### `vcl/qt/widgets/bausteine/zustaende/geruest/zusatz_panel.py`
+### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/zusatz_panel.py`
 
 Zusatzfenster in der Seitenleiste: ein Fenster (zum Beispiel „Nummerierung und Aufzählungszeichen“) öffnet sich nicht über dem Text, sondern als Seite
 
@@ -10841,16 +10783,16 @@ Wächter der Darstellung: findet in den Dateien der Oberfläche alles, was sein 
 - `stellen(baum)` — Alle Stellen einer Datei, die ihre Darstellung selbst festlegen: (Zeile, Art).
 - `pruefe_alles()` — Datei (relativ zu ``src/``) → ihre Stellen; nur Dateien mit mindestens einer Stelle.
 
-## `vcl/qt/widgets/dialoge`
+## `vcl/qt/widgets/dialoge/bild`
 
-### `vcl/qt/widgets/dialoge/__init__.py`
+### `vcl/qt/widgets/dialoge/bild/__init__.py`
 
-Paket.
+Tür des Pakets ``vcl.qt.widgets.dialoge.bild``: Bildgröße, eigene Zeichnung und Symbol tauschen. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/bild_groesse_dialog.py`
+### `vcl/qt/widgets/dialoge/bild/bild_groesse_dialog.py`
 
-Bild groesse dialog: aus ``vcl.qt.widgets.dialoge.dokument_dialoge`` herausgelöst.
+Bild groesse dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
 
 - **class `BildGroesseDialog`**(PanelFaehig, QDialog)
   - `__init__(breite_px, hoehe_px, parent)`
@@ -10859,69 +10801,18 @@ Bild groesse dialog: aus ``vcl.qt.widgets.dialoge.dokument_dialoge`` herausgelö
   - `breite_px()`
   - `hoehe_px()`
 
-### `vcl/qt/widgets/dialoge/dokument_dialoge.py`
+### `vcl/qt/widgets/dialoge/bild/eigene_zeichnung_dialog.py`
 
-- **class `PageSetupDialog`**(PanelFaehig, QDialog)
-  - `__init__(page, parent)`
-  - `result_page()`
-  - `accept()`
-- **class `HeaderFooterDialog`**(PanelFaehig, QDialog)
-  - `__init__(title, hf, parent)`
-  - `value()` — (Text, Ausrichtung) der Zeile.
-- **class `BildZuschneidenDialog`**(PanelFaehig, QDialog) — „Bild zuschneiden“: wie viele Bildpunkte links, oben, rechts und unten abgeschnitten werden.
-  - `__init__(parent)`
-  - `werte()` — (links, oben, rechts, unten) in Bildpunkten.
-
-### `vcl/qt/widgets/dialoge/eigene_zeichnung_dialog.py`
-
-Eigene zeichnung dialog: aus ``vcl.qt.widgets.dialoge.oberflaeche_dialoge`` herausgelöst.
+Eigene zeichnung dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
 
 - **class `EigeneZeichnungDialog`**(PanelFaehig, QDialog) — „Eigene Zeichnung …“: eine SVG-Datei oder nur Pfaddaten hineinkopieren; die Vorschau zeichnet beim Tippen mit.
   - `__init__(parent)`
   - `_schau()`
   - `_ok()`
 
-### `vcl/qt/widgets/dialoge/oberflaeche_dialoge.py`
+### `vcl/qt/widgets/dialoge/bild/symbol_tauschen_dialog.py`
 
-- **class `RegisterAnpassenDialog`**(PanelFaehig, QDialog) — Reiter ein-/ausblenden und umordnen — wie „Menüband anpassen“.
-  - `__init__(parent, settings, daten)`
-  - `_schieben(d)`
-  - `_speichern()`
-- **class `SchnellzugriffDialog`**(PanelFaehig, QDialog) — Welche Knöpfe in der Schnellzugriffsleiste neben dem ☰-Menü stehen.
-  - `__init__(parent, settings, alle, aktuell)`
-  - `_speichern()`
-- **class `OberflaecheDialog`**(PanelFaehig, QDialog)
-  - `__init__(parent, settings)`
-  - `wahl()`
-
-### `vcl/qt/widgets/dialoge/oberflaeche_dialoge_hilfen.py`
-
-Oberflaeche dialoge hilfen: aus ``vcl.qt.widgets.dialoge.oberflaeche_dialoge`` herausgelöst.
-
-- `lade_json(settings, key, standard)`
-- `_satz(text, gedaempft)` — Erklärung über den Feldern: bricht um.
-
-### `vcl/qt/widgets/dialoge/optionen.py`
-
-Optionen — das Fenster hinter „☰ Menü ▸ Optionen“ (F9): sechs Seiten in einer flachen Liste, oben eine Suche.
-
-- **class `OptionenAnsicht`**(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, LunivoSeiten, NameKiSeiten, QWidget) — Alle Optionen als Ansicht (Liste und Suche links, Seite rechts) — sie steht in der Datei-Ansicht („☰ Menü ▸ Erweiterte
-  - `__init__(fenster, seite)`
-  - `eventFilter(obj, ev)`
-  - `_erklaere(name)`
-  - `gehe_zu(key)` — Eine Seite zeigen; frühere Seitennamen führen auf die neue Seite und klappen dort den passenden Bereich auf.
-  - `_index_bauen()`
-  - `_suchen(q)`
-  - `_springe(it)`
-  - `_band_merken()` — Die Änderung steht in den Einstellungen; das Band wird beim Verlassen der Seite neu gebaut (nicht bei jedem Klick).
-  - `_band_jetzt(*_a)`
-  - `hideEvent(ev)`
-- **class `OptionenDialog`**(QDialog) — Die Optionen als eigenes Fenster (für Aufrufe außerhalb der Datei-Ansicht); gleicher Inhalt wie `OptionenAnsicht`.
-  - `__init__(fenster, seite)`
-
-### `vcl/qt/widgets/dialoge/symbol_tauschen_dialog.py`
-
-Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.oberflaeche_dialoge`` herausgelöst.
+Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
 
 - **class `SymbolTauschenDialog`**(PanelFaehig, QDialog) — Ein Symbol austauschen — wie in der ersten Fassung: Getauscht wird die Zeichnung, nicht der Knopf; sie ändert sich überall,
   - `__init__(parent, settings, name)`
@@ -10935,59 +10826,12 @@ Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.oberflaeche_dialoge`` herau
   - `_alle_zurueck()`
   - `reject()` — Abbrechen (auch Esc und ✕) nimmt zurück, was in diesem Fenster getauscht wurde.
 
-### `vcl/qt/widgets/dialoge/tabellen_eigenschaften_dialog.py`
-
-Tabellen eigenschaften dialog: aus ``vcl.qt.widgets.dialoge.dokument_dialoge`` herausgelöst.
-
-- **class `TabellenEigenschaftenDialog`**(PanelFaehig, QDialog) — „Tabelleneigenschaften“ (Reiter „Tabelle“ und „Spalte und Zelle“). Ändert die Tabelle nicht selbst; der Aufrufer liest ``werte()``
-  - `__init__(parent, breite_prozent, ausrichtung, rand, abstand, kopfzeile, *, werte)`
-  - `setze(w)`
-  - `_sichtbar(*_)`
-  - `werte()`
-
-### `vcl/qt/widgets/dialoge/table_dialog.py`
-
-Table dialog: aus ``vcl.qt.widgets.dialoge.dokument_dialoge`` herausgelöst.
-
-- `_titel(text, feld)`
-- **class `TableDialog`**(PanelFaehig, QDialog) — „Tabelle einfügen“ wie in der Vorlage: Tabellengröße, Einstellung für optimale Breite, Abmessungen für neue Tabellen speichern.
-  - `__init__(parent, vorgabe)`
-  - `spaltenbreite_px()` — Feste Breite jeder Spalte in Bildpunkten; None: automatisch (Seitenbreite).
-
-### `vcl/qt/widgets/dialoge/zoom_dialog.py`
-
-Zoom dialog: aus ``vcl.qt.widgets.dialoge.dokument_dialoge`` herausgelöst.
-
-- **class `ZoomDialog`**(PanelFaehig, QDialog) — Ansicht ▸ Zoom: feste Stufen, Seitenbreite, ganze Seite oder eigener Wert.
-  - `__init__(parent, aktuell)`
-  - `ergebnis()`
-
 ## `vcl/qt/widgets/dialoge/dokument`
 
 ### `vcl/qt/widgets/dialoge/dokument/__init__.py`
 
 Dokument-, Druck- und Exportbausteine. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `vcl/qt/widgets/dialoge/dokument/aenderungs_fenster.py`
-
-Vorher/Nachher-Fenster einer KI-Antwort in der Seitenleiste (Einfügen, Ersetzen, Kopieren).
-
-- **class `AenderungsFenster`**(PanelFaehig, QDialog) — ``dienst``: der KI-Dienst; ``nr``: Kennung der Chat-Nachricht (nicht der Index). Aktueller Stand: ``self.lage()`` (= ``dienst.antwort_lage``),
-  - `__init__(dienst, nr, parent)`
-  - `_bereich(v, titel, *, kopieren)` — Überschrift (bei ``kopieren`` mit Kopier-Symbol rechts in derselben Zeile) und darunter das Feld, das den freien Platz teilt.
-  - `passe_an(_breite, hoehe)` — Die Seite nimmt die ganze Höhe der Seitenleiste; die beiden Felder teilen sich, was Überschriften und Knöpfe übrig lassen.
-  - `index()`
-  - `lage()`
-  - `neu_lesen()` — Zustand des Dienstes neu lesen: Texte, Knöpfe, Hinweis. Ist die Antwort nicht mehr im Gespräch, sind die Aktionen gesperrt.
-  - `_hinweis(text)`
-  - `_trennen(*_)`
-  - `_einfuegen()`
-  - `_ersetzen()`
-  - `_rezension()`
-  - `_anwenden(aktion)`
 
 ### `vcl/qt/widgets/dialoge/dokument/aenderungs_vorschau.py`
 
@@ -11066,35 +10910,9 @@ Kleine Abfrage in der Seitenleiste: eine Frage, darunter eine Auswahl oder ein T
   - `zeigeAuswahl(parent, optionen, global_pos, gewaehlt)` — Auswahlfeld im Text: Liste der Möglichkeiten an ``global_pos``; ein Eintrag ruft ``gewaehlt(eintrag)``.
 - `_beim_editor_anmelden()` — Der Editor fragt über ``formular.eingabe_anbieter``; er kennt die Oberfläche nicht, hier wird ihm dieses Fenster mitgegeben.
 
-### `vcl/qt/widgets/dialoge/dokument/erstellen_fenster.py`
-
-Basis der Erstellen-Fenster „Schnelle KI-Aktion“ und „Neuen Assistenten erstellen“: Hinweis, Vorlagen-Chips, Name, Prompt, Knopfzeile.
-
-- **class `ErstellenFenster`**(PanelFaehig, QDialog)
-  - `__init__(fenster, titel, hinweis, vorlagen_namen, *, meldung, ok_text)`
-  - `name_zeile(beschriftung, platzhalter, symbol)` — Namensfeld; mit ``symbol`` (Symbolwahl) steht es links daneben, die Beschriftungen darüber.
-  - `prompt_zeile(beschriftung, platzhalter)`
-  - `abschliessen()`
-  - `vorlage_gewaehlt(i)` — Hier füllt die Unterklasse die Felder aus der Vorlage Nr. ``i``.
-  - `_ok()`
-
-### `vcl/qt/widgets/dialoge/dokument/gliederung_anpassen_dialog.py`
-
-Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
-
-- **class `GliederungAnpassenDialog`**(PanelFaehig, QDialog) — „Gliederung anpassen“ (auch „Aufzählungszeichen anpassen“): je Ebene Zahlenformat, Zahlenart, Startzahl, Schriftart, Position und Text,
-  - `__init__(parent, defn, *, titel)`
-  - `_erweitern(an)`
-  - `_wechsel(i)`
-  - `_lesen()`
-  - `_vorher_gewaehlt(_i)`
-  - `_pruefen()`
-  - `defn()`
-  - `_male(p, rect)` — Die neun Ebenen mit ihren Nummern; die gewählte Ebene hat schwarze Linien, die anderen graue (wie in der Vorlage).
-
 ### `vcl/qt/widgets/dialoge/dokument/kachel_fueller.py`
 
-Kachel fueller: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
+Kachel fueller: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `_KachelFueller`**(QObject) — Ein Kachelraster füllt seine Breite mit drei Kacheln je Zeile (Größe folgt der Breite) und ist genau so hoch wie seine Zeilen.
   - `__init__(raster, spalten)`
@@ -11139,62 +10957,6 @@ Das Fenster „Layout“ eines Bildes oder freien Objekts nach der Vorlage (Foto
   - `_orig_anzeigen()`
 - `layout_dialog_fuer(art)` — Der Fensterbau für die Objektart: ``layout_dialog_fuer(art)(parent, werte)``.
 
-### `vcl/qt/widgets/dialoge/dokument/liste_dialog.py`
-
-- `kachel_bild(spec, groesse)` — Dieselbe Kachel wie im Fenster „Nummerierung und Aufzählungszeichen“, verkleinert für die Auswahl im Band.
-- `aufzaehlungen()` — Die Aufzählungsarten der Auswahl: Punkt, Quadrat und die Zeichen ◆ ✤ ➤ ✓ ✧ (wie im Fenster).
-- `nummerierungen()`
-
-### `vcl/qt/widgets/dialoge/dokument/liste_dialog_hilfen.py`
-
-Liste dialog hilfen: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
-
-- `_rahmen(p, groesse)`
-- `_bild(spec, groesse)`
-- **class `_Zahlenformat`**(QWidget) — Zahlenformat, Zahlenart, Startzahl und „Schriftart …“ der Nummer — gemeinsam für „Nummerierung anpassen“ und „Gliederung anpassen“.
-  - `__init__(tipp, breit)` — ``breit``: die Anordnung der Gliederung (Zahlenformat und Vorlage über die ganze Breite, „Beginnen mit“ in einer eigenen Zeile;
-  - `setze(format, stil, start, zeichen)`
-  - `_schriftart()`
-- `_gl_bild(defn, groesse)` — Kachel einer Gliederung: die Ebenen 1 bis 3 mit ihren Nummern.
-
-### `vcl/qt/widgets/dialoge/dokument/listen_dialog.py`
-
-Listen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
-
-- `benutzerlisten()`
-- `_merke(listen)`
-- `_raster(eintraege, bild)`
-- **class `ListenDialog`**(PanelFaehig, QDialog)
-  - `kompakt_machen()` — Für die schmale Seitenleiste: kleinere Kacheln (drei je Zeile), Reiter mit Überlauf hinter „•••“, Fenster ohne feste Größe.
-  - `passe_an(breite, hoehe)` — Je breiter die Seitenleiste, desto mehr Kacheln je Zeile (vier bis sechs), damit die Auswahl ohne Rollen auskommt.
-  - `__init__(parent, aktuell, *, seite)`
-  - `_anfangsauswahl(aktuell, seite)` — Die Auswahl beim Öffnen: das bisherige Format, sonst die Vorgabe des Aufrufs (Aufzählung oder Nummerierung).
-  - `_raster_zu(aktuell)` — Das Raster, in dem ein bisheriges Format steht: Gliederung, Aufzählung oder Nummerierung.
-  - `_fuelle_benutzer()`
-  - `_male(p, rect)`
-  - `_eintragen(s)` — Ein selbst angepasstes Format kommt in den Reiter „Nummerierung“ und in die Liste der eigenen Formate.
-  - `_eintragen_gl(d, raster)`
-  - `_aktuell()`
-  - `_auswahl()`
-  - `_knoepfe(*_)`
-  - `_anpassen()`
-  - `_loeschen()`
-  - `ergebnis()` — Die gewählte Liste, oder None bei „Kein“.
-
-### `vcl/qt/widgets/dialoge/dokument/nummerierung_anpassen_dialog.py`
-
-Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
-
-- **class `NummerierungAnpassenDialog`**(PanelFaehig, QDialog)
-  - `__init__(parent, spec)`
-  - `_erweitern(an)`
-  - `_pos_neu()`
-  - `spec()`
-  - `_zeichen()`
-  - `_zeichen(w)`
-  - `_neu()`
-  - `_male(p, rect)` — Vorschau wie in der Vorlage: oben und unten graue Balken, dazwischen drei Nummern mit je zwei schwarzen Zeilen.
-
 ### `vcl/qt/widgets/dialoge/dokument/pdf_export.py`
 
 Eingebettete, schrittweise PDF-Exportansicht für Lunivos Datei-Menü.
@@ -11213,7 +10975,7 @@ Eingebettete, schrittweise PDF-Exportansicht für Lunivos Datei-Menü.
 
 ### `vcl/qt/widgets/dialoge/dokument/positionen.py`
 
-Positionen: aus ``vcl.qt.widgets.dialoge.dokument.liste_dialog`` herausgelöst.
+Positionen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `_Positionen`**(QWidget) — Nummernposition (Ausrichtung der Nummer, Abstand) und Textposition (Tabstopp-Leerstelle nach, Einzug bei) — gemeinsam für
   - `__init__()`
@@ -11311,6 +11073,8 @@ Das Fenster „Tabstopps“ als Baustein: Position, Ausrichtung und Füllzeichen
 - `_text(mm, art, fuell)`
 - **class `TabstoppDialog`**(PanelFaehig, QDialog)
   - `__init__(parent, stopps, standard_mm)` — ``standard_mm``: Standardabstand der Tabstopps des Dokuments (``None``: das Feld bleibt weg).
+  - `passe_an(_breite, hoehe)` — Die Seite nimmt die ganze Höhe der Seitenleiste; die beiden Listen füllen, was Felder, Knöpfe und Optionen übrig lassen.
+  - `_liste()` — Eine der beiden Listen (Tabstopps, zu löschende Tabstopps): gleicher Rahmen, gleiche Höhe.
   - `_fuellen()`
   - `_knoepfe(*_)`
   - `_zeile(i)`
@@ -11329,11 +11093,55 @@ Das Fenster „Tastenkombination“ als Baustein: eine Tastenkombination aufnehm
   - `taste()`
   - `_pruefen(*_)`
 
+## `vcl/qt/widgets/dialoge/dokument/aenderungen`
+
+### `vcl/qt/widgets/dialoge/dokument/aenderungen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.dokument.aenderungen``: das Fenster der vorgeschlagenen Änderungen mit der Chat-Blase. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/dokument/aenderungen/aenderungs_fenster.py`
+
+Vorher/Nachher-Fenster einer KI-Antwort in der Seitenleiste (Einfügen, Ersetzen, Kopieren).
+
+- **class `AenderungsFenster`**(PanelFaehig, QDialog) — ``dienst``: der KI-Dienst; ``nr``: Kennung der Chat-Nachricht (nicht der Index). Aktueller Stand: ``self.lage()`` (= ``dienst.antwort_lage``),
+  - `__init__(dienst, nr, parent)`
+  - `_bereich(v, titel, *, kopieren)` — Überschrift (bei ``kopieren`` mit Kopier-Symbol rechts in derselben Zeile) und darunter das Feld, das den freien Platz teilt.
+  - `passe_an(_breite, hoehe)` — Die Seite nimmt die ganze Höhe der Seitenleiste; die beiden Felder teilen sich, was Überschriften und Knöpfe übrig lassen.
+  - `index()`
+  - `lage()`
+  - `neu_lesen()` — Zustand des Dienstes neu lesen: Texte, Knöpfe, Hinweis. Ist die Antwort nicht mehr im Gespräch, sind die Aktionen gesperrt.
+  - `_hinweis(text)`
+  - `_trennen(*_)`
+  - `_einfuegen()`
+  - `_ersetzen()`
+  - `_rezension()`
+  - `_anwenden(aktion)`
+
+## `vcl/qt/widgets/dialoge/dokument/erstellen`
+
+### `vcl/qt/widgets/dialoge/dokument/erstellen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.dokument.erstellen``: das Fenster „Dokument erstellen“ mit den Vorlagen-Chips. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/dokument/erstellen/erstellen_fenster.py`
+
+Basis der Erstellen-Fenster „Schnelle KI-Aktion“ und „Neuen Assistenten erstellen“: Hinweis, Vorlagen-Chips, Name, Prompt, Knopfzeile.
+
+- **class `ErstellenFenster`**(PanelFaehig, QDialog)
+  - `__init__(fenster, titel, hinweis, vorlagen_namen, *, meldung, ok_text)`
+  - `name_zeile(beschriftung, platzhalter, symbol)` — Namensfeld; mit ``symbol`` (Symbolwahl) steht es links daneben, die Beschriftungen darüber.
+  - `prompt_zeile(beschriftung, platzhalter)`
+  - `abschliessen()`
+  - `vorlage_gewaehlt(i)` — Hier füllt die Unterklasse die Felder aus der Vorlage Nr. ``i``.
+  - `_ok()`
+
 ## `vcl/qt/widgets/dialoge/einfuegen`
 
 ### `vcl/qt/widgets/dialoge/einfuegen/__init__.py`
 
-Paket.
+Fenster des Reiters „Einfügen“. Tür des Pakets: Aufrufer außerhalb des Pakets importieren die hier genannten Namen von hier.
 
 
 ### `vcl/qt/widgets/dialoge/einfuegen/baustein_dialog.py`
@@ -11352,7 +11160,7 @@ Baustein dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` hera
   - `_fuellen(wahl)`
   - `_aktuell()`
   - `_zeigen()`
-  - `_vorschau_fuellen(absaetze)` — Die Vorschau (ein eigenes Anzeigefeld) mit den Absätzen eines mitgelieferten Bausteins füllen: ``{"runs": [{"t", "fett", "kursiv", …}], "ausr"}``.
+  - `_vorschau_fuellen(absaetze)` — Die Vorschau (ein eigenes Anzeigefeld) mit den Absätzen eines mitgelieferten Bausteins füllen (``Baustein.absaetze``).
   - `_neu()`
   - `_weg()`
   - `_einfuegen()`
@@ -11448,7 +11256,7 @@ Einfuegen dialoge hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialo
 - **class `VorschauMixin`**
   - `_vorschau_bauen(layout)`
   - `_zeige(img)`
-- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``oberflaeche/baukasten/dropdown/objektmenues/smartart_menues.py``).
+- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
 - **class `VorschauMixin`**
   - `_vorschau_bauen(layout)`
   - `_zeige(img)`
@@ -11527,7 +11335,7 @@ Dialog zum Anlegen eines Formularfelds (Textfeld, Auswahlliste, Datum, Kontrollk
 Hyperlink dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `HyperlinkDialog`**(PanelFaehig, QDialog) — „Hyperlink“ wie in der Vorlage: links „Link zu“ (Datei oder Webseite, Aktuelles Dokument, E-Mail-Adresse), oben „Anzuzeigender Text“
-  - `__init__(parent, *, text, ziele, ordner, adressen)`
+  - `__init__(parent, *, text, ziele, anfang, ordner, adressen)`
   - `_ordner_setzen(pfad)`
   - `_ordner_zeigen(pfad)`
   - `_doppelklick(i)`
@@ -11598,7 +11406,7 @@ Smart art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` her
   - `_layout(name)`
   - `daten()`
   - `aktualisieren(*_)`
-- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``oberflaeche/baukasten/dropdown/objektmenues/smartart_menues.py``).
+- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
 - **class `SmartArtDialog`**(PanelFaehig, QDialog, VorschauMixin) — SmartArt auswählen (wie in der Vorlage „Grafik auswählen“): Galerie der Layouts, darunter Name, Beschreibung und Vorschau, OK.
   - `__init__(parent, daten)`
   - `layout_()`
@@ -11781,32 +11589,6 @@ Effekte-Seite mit nur drei Abschnitten (Schatten, Leuchten, Weiche Kanten) — w
   - `_fx_null_schatten()`
   - `_setze_effekte(w)`
 
-### `vcl/qt/widgets/dialoge/formatierung/formatvorlage_dialog.py`
-
-„Neue Formatvorlage“ als Baustein: Eigenschaften (Name, Typ, basiert auf, folgender Absatz), die Formatierungsleiste aus dem Band
-
-- **class `FormatvorlageDialog`**(PanelFaehig, QDialog)
-  - `__init__(parent, *, start, vorlagen, name, basis, aendern, belegt, standard_tab_mm)` — ``aendern``: Name einer vorhandenen Vorlage — dann ist es das Fenster „Formatvorlage ändern“ (Name fest).
-  - `_bauen_eigenschaften(v, name, namen)`
-  - `_bauen_formatierung(v)` — Formatierung (dieselbe Leiste wie im Band) mit Vorschau.
-  - `_bauen_fuss(v)` — Zur Vorlage hinzufügen, Format-Menü, Knöpfe.
-  - `_anfangswerte(basis, start, namen)` — Beim Ändern einer vorhandenen Vorlage deren Werte übernehmen; liefert (Basis, Startwerte).
-  - `_freier_name(wunsch)`
-  - `_felder()`
-  - `_neu(*_)`
-  - `_male(p, rect)` — Vorhergehender Absatz (grau), Beispieltext in der Vorlage, folgender Absatz (grau).
-  - `_basis_geaendert()` — Eine andere Basis: ihre Werte sind der neue Ausgangspunkt, was man vorher selbst geändert hat, bleibt dabei nicht stehen.
-  - `_pruefen(*_)`
-  - `_schriftart()` — Format ▸ Schriftart …: dasselbe Fenster wie im Band, mit allen Feldern; die Vorlage merkt sie sich.
-  - `_absatz()` — Format ▸ Absatz …: dasselbe Fenster wie im Band, mit beiden Reitern; die Vorlage merkt sich alle Felder (auch Tabstopps und Umbruchregeln).
-  - `_rahmen()` — Format ▸ Rahmen …: das Fenster „Rahmen und Schattierung“ ohne den Reiter Seitenrand (der gehört nicht zu einer Vorlage).
-  - `_liste()` — Format ▸ Nummerierung …: dasselbe Fenster wie im Band; die Vorlage merkt sich die gewählte Liste.
-  - `_effekte()` — Format ▸ Texteffekte …: Füllung (Farbe der Vorlage, Transparenz) und Kontur.
-  - `_tabs()` — Format ▸ Tabstopps …: dasselbe Fenster wie im Absatz; die Vorlage merkt sich die Tabstopps.
-  - `_verknuepfung()` — Format ▸ Verknüpfung …: die Tastenkombination, die die Vorlage auf den Absatz anwendet.
-  - `_ok()`
-  - `ergebnis()` — Name, Basis, folgender Absatz und alle Felder der Vorlage.
-
 ### `vcl/qt/widgets/dialoge/formatierung/kanten_flaeche.py`
 
 Kanten flaeche: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
@@ -11872,7 +11654,7 @@ Objektformat panel hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.objektforma
   - `_abschluss_regler(k)` — Wer Breite oder Höhe bewegt, schaltet den Abschluss ein (Rund), wenn er aus war.
   - `_setze_effekte(w)`
   - `_werte_effekte()`
-- **class `_TextPanel`**(_DreiDUntereinander, TexteffektPanel) — Die Textoptionen: das Panel der Texteffekte mit dem schmalen 3D-Format.
+- **class `TextPanel`**(_DreiDUntereinander, TexteffektPanel) — Die Textoptionen: das Panel der Texteffekte mit dem schmalen 3D-Format.
 
 ### `vcl/qt/widgets/dialoge/formatierung/polster_dialog.py`
 
@@ -12130,12 +11912,53 @@ Das Fenster „Eingeschlossene Zeichen“ als Baustein: Vorlage (Ohne, Text redu
   - `__init__(parent, text, form, vorlage)`
   - `werte()`
 
+## `vcl/qt/widgets/dialoge/formatvorlagen`
+
+### `vcl/qt/widgets/dialoge/formatvorlagen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.formatvorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/formatvorlagen/formatvorlage_dialog.py`
+
+„Neue Formatvorlage“ als Baustein: Eigenschaften (Name, Typ, basiert auf, folgender Absatz), die Formatierungsleiste aus dem Band
+
+- **class `FormatvorlageDialog`**(PanelFaehig, QDialog)
+  - `__init__(parent, *, start, vorlagen, name, basis, aendern, belegt, standard_tab_mm)` — ``aendern``: Name einer vorhandenen Vorlage — dann ist es das Fenster „Formatvorlage ändern“ (Name fest).
+  - `_bauen_eigenschaften(v, name, namen)`
+  - `_bauen_formatierung(v)` — Formatierung (dieselbe Leiste wie im Band) mit Vorschau.
+  - `_bauen_fuss(v)` — Zur Vorlage hinzufügen, Format-Menü, Knöpfe.
+  - `_anfangswerte(basis, start, namen)` — Beim Ändern einer vorhandenen Vorlage deren Werte übernehmen; liefert (Basis, Startwerte).
+  - `_freier_name(wunsch)`
+  - `_felder()`
+  - `_neu(*_)`
+  - `_male(p, rect)` — Vorhergehender Absatz (grau), Beispieltext in der Vorlage, folgender Absatz (grau).
+  - `_basis_geaendert()` — Eine andere Basis: ihre Werte sind der neue Ausgangspunkt, was man vorher selbst geändert hat, bleibt dabei nicht stehen.
+  - `_pruefen(*_)`
+  - `_schriftart()` — Format ▸ Schriftart …: dasselbe Fenster wie im Band, mit allen Feldern; die Vorlage merkt sie sich.
+  - `_absatz()` — Format ▸ Absatz …: dasselbe Fenster wie im Band, mit beiden Reitern; die Vorlage merkt sich alle Felder (auch Tabstopps und Umbruchregeln).
+  - `_rahmen()` — Format ▸ Rahmen …: das Fenster „Rahmen und Schattierung“ ohne den Reiter Seitenrand (der gehört nicht zu einer Vorlage).
+  - `_liste()` — Format ▸ Nummerierung …: dasselbe Fenster wie im Band; die Vorlage merkt sich die gewählte Liste.
+  - `_effekte()` — Format ▸ Texteffekte …: Füllung (Farbe der Vorlage, Transparenz) und Kontur.
+  - `_tabs()` — Format ▸ Tabstopps …: dasselbe Fenster wie im Absatz; die Vorlage merkt sich die Tabstopps.
+  - `_verknuepfung()` — Format ▸ Verknüpfung …: die Tastenkombination, die die Vorlage auf den Absatz anwendet.
+  - `_ok()`
+  - `ergebnis()` — Name, Basis, folgender Absatz und alle Felder der Vorlage.
+
 ## `vcl/qt/widgets/dialoge/ki`
 
 ### `vcl/qt/widgets/dialoge/ki/__init__.py`
 
 Paket.
 
+
+### `vcl/qt/widgets/dialoge/ki/chat_regler.py`
+
+Reglerblock für den KI-Chat: Länge, Temperatur, Top P, Stoppfolgen, „Antwort direkt einfügen“ — als zugeklappter Abschnitt in den KI-Einstellungen.
+
+- **class `ChatReglerBlock`**(QWidget)
+  - `__init__(konfig)`
+  - `umschalten(an)`
 
 ### `vcl/qt/widgets/dialoge/ki/dokumente_panel.py`
 
@@ -12205,7 +12028,7 @@ Ki einstellungen panels hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen
   - `_sperren(an)`
   - `_verfuegbare_holen()`
   - `_herunterladen(von, nach, name, mb)`
-  - `_ergebnis(erg)`
+  - `_ergebnis(erg)` — ``erg``: die Sprachpakete des Dienstes; scheitert der Hintergrundlauf selbst, das Wörterbuch ``{"fehler": …}`` von ``_NetzLauf``.
 
 ### `vcl/qt/widgets/dialoge/ki/ki_modelle_dialoge.py`
 
@@ -12313,7 +12136,7 @@ Fenster „Optionen für Kopf- und Fußzeile“ (Seitenleistenfenster): Erste Se
 
 ### `vcl/qt/widgets/dialoge/lesen_hilfe/__init__.py`
 
-Paket.
+Tür des Pakets ``vcl.qt.widgets.dialoge.lesen_hilfe``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `vcl/qt/widgets/dialoge/lesen_hilfe/hilfe_dialoge.py`
@@ -12390,6 +12213,135 @@ Einstellungen für „Silben farbig“: alles, was jemand mit Legasthenie brauch
   - `_zeile(stufe, titel, kuerzel, frage, rechts, aktion, trenner)` — Stufenzeile in drei festen Spalten: Nummer \| Text (Titel, Frage, Hinweis) \| Schalter rechts, immer oben bündig.
   - `_nachziehen(name, an)`
 
+## `vcl/qt/widgets/dialoge/listen`
+
+### `vcl/qt/widgets/dialoge/listen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/listen/gliederung_anpassen_dialog.py`
+
+Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+
+- **class `GliederungAnpassenDialog`**(PanelFaehig, QDialog) — „Gliederung anpassen“ (auch „Aufzählungszeichen anpassen“): je Ebene Zahlenformat, Zahlenart, Startzahl, Schriftart, Position und Text,
+  - `__init__(parent, defn, *, titel)`
+  - `_erweitern(an)`
+  - `_wechsel(i)`
+  - `_lesen()`
+  - `_vorher_gewaehlt(_i)`
+  - `_pruefen()`
+  - `defn()`
+  - `_male(p, rect)` — Die neun Ebenen mit ihren Nummern; die gewählte Ebene hat schwarze Linien, die anderen graue (wie in der Vorlage).
+
+### `vcl/qt/widgets/dialoge/listen/liste_dialog.py`
+
+- `kachel_bild(spec, groesse)` — Dieselbe Kachel wie im Fenster „Nummerierung und Aufzählungszeichen“, verkleinert für die Auswahl im Band.
+- `aufzaehlungen()` — Die Aufzählungsarten der Auswahl: Punkt, Quadrat und die Zeichen ◆ ✤ ➤ ✓ ✧ (wie im Fenster).
+- `nummerierungen()`
+
+### `vcl/qt/widgets/dialoge/listen/liste_dialog_hilfen.py`
+
+Liste dialog hilfen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+
+- `_rahmen(p, groesse)`
+- `_bild(spec, groesse)`
+- **class `_Zahlenformat`**(QWidget) — Zahlenformat, Zahlenart, Startzahl und „Schriftart …“ der Nummer — gemeinsam für „Nummerierung anpassen“ und „Gliederung anpassen“.
+  - `__init__(tipp, breit)` — ``breit``: die Anordnung der Gliederung (Zahlenformat und Vorlage über die ganze Breite, „Beginnen mit“ in einer eigenen Zeile;
+  - `setze(format, stil, start, zeichen)`
+  - `_schriftart()`
+- `_gl_bild(defn, groesse)` — Kachel einer Gliederung: die Ebenen 1 bis 3 mit ihren Nummern.
+
+### `vcl/qt/widgets/dialoge/listen/listen_dialog.py`
+
+Listen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+
+- `benutzerlisten()`
+- `_merke(listen)`
+- `_raster(eintraege, bild)`
+- **class `ListenDialog`**(PanelFaehig, QDialog)
+  - `kompakt_machen()` — Für die schmale Seitenleiste: kleinere Kacheln (drei je Zeile), Reiter mit Überlauf hinter „•••“, Fenster ohne feste Größe.
+  - `passe_an(breite, hoehe)` — Je breiter die Seitenleiste, desto mehr Kacheln je Zeile (vier bis sechs), damit die Auswahl ohne Rollen auskommt.
+  - `__init__(parent, aktuell, *, seite)`
+  - `_anfangsauswahl(aktuell, seite)` — Die Auswahl beim Öffnen: das bisherige Format, sonst die Vorgabe des Aufrufs (Aufzählung oder Nummerierung).
+  - `_raster_zu(aktuell)` — Das Raster, in dem ein bisheriges Format steht: Gliederung, Aufzählung oder Nummerierung.
+  - `_fuelle_benutzer()`
+  - `_male(p, rect)`
+  - `_eintragen(s)` — Ein selbst angepasstes Format kommt in den Reiter „Nummerierung“ und in die Liste der eigenen Formate.
+  - `_eintragen_gl(d, raster)`
+  - `_aktuell()`
+  - `_auswahl()`
+  - `_knoepfe(*_)`
+  - `_anpassen()`
+  - `_loeschen()`
+  - `ergebnis()` — Die gewählte Liste, oder None bei „Kein“.
+
+### `vcl/qt/widgets/dialoge/listen/nummerierung_anpassen_dialog.py`
+
+Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+
+- **class `NummerierungAnpassenDialog`**(PanelFaehig, QDialog)
+  - `__init__(parent, spec)`
+  - `_erweitern(an)`
+  - `_pos_neu()`
+  - `spec()`
+  - `_zeichen()`
+  - `_zeichen(w)`
+  - `_neu()`
+  - `_male(p, rect)` — Vorschau wie in der Vorlage: oben und unten graue Balken, dazwischen drei Nummern mit je zwei schwarzen Zeilen.
+
+## `vcl/qt/widgets/dialoge/optionen`
+
+### `vcl/qt/widgets/dialoge/optionen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.optionen``: Optionen des Programms und Anpassen der Oberfläche (Register, Schnellzugriff). Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/optionen/oberflaeche_dialoge.py`
+
+- **class `RegisterAnpassenDialog`**(PanelFaehig, QDialog) — Reiter ein-/ausblenden und umordnen — wie „Menüband anpassen“.
+  - `__init__(parent, settings, daten)`
+  - `_schieben(d)`
+  - `_speichern()`
+- **class `SchnellzugriffDialog`**(PanelFaehig, QDialog) — Welche Knöpfe in der Schnellzugriffsleiste neben dem ☰-Menü stehen.
+  - `__init__(parent, settings, alle, aktuell)`
+  - `_speichern()`
+- **class `OberflaecheDialog`**(PanelFaehig, QDialog)
+  - `__init__(parent, settings)`
+  - `wahl()`
+
+### `vcl/qt/widgets/dialoge/optionen/optionen.py`
+
+Optionen — das Fenster hinter „☰ Menü ▸ Optionen“ (F9): sechs Seiten in einer flachen Liste, oben eine Suche.
+
+- **class `OptionenAnsicht`**(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, LunivoSeiten, NameKiSeiten, QWidget) — Alle Optionen als Ansicht (Liste und Suche links, Seite rechts) — sie steht in der Datei-Ansicht („☰ Menü ▸ Erweiterte
+  - `__init__(fenster, seite)`
+  - `eventFilter(obj, ev)`
+  - `_erklaere(name)`
+  - `gehe_zu(key)` — Eine Seite zeigen; frühere Seitennamen führen auf die neue Seite und klappen dort den passenden Bereich auf.
+  - `_index_bauen()`
+  - `_suchen(q)`
+  - `_springe(it)`
+  - `_band_merken()` — Die Änderung steht in den Einstellungen; das Band wird beim Verlassen der Seite neu gebaut (nicht bei jedem Klick).
+  - `_band_jetzt(*_a)`
+  - `hideEvent(ev)`
+- **class `OptionenDialog`**(QDialog) — Die Optionen als eigenes Fenster (für Aufrufe außerhalb der Datei-Ansicht); gleicher Inhalt wie `OptionenAnsicht`.
+  - `__init__(fenster, seite)`
+
+## `vcl/qt/widgets/dialoge/optionen_hilfen`
+
+### `vcl/qt/widgets/dialoge/optionen_hilfen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.optionen_hilfen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/optionen_hilfen/oberflaeche_dialoge_hilfen.py`
+
+Oberflaeche dialoge hilfen: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
+
+- `lade_json(settings, key, standard)`
+- `erklaer_satz(text, gedaempft)` — Erklärung über den Feldern: bricht um.
+
 ## `vcl/qt/widgets/dialoge/optionen_seiten`
 
 ### `vcl/qt/widgets/dialoge/optionen_seiten/__init__.py`
@@ -12401,7 +12353,7 @@ Paket.
 
 Optionen: Ansicht und Darstellung.
 
-- **class `AnsichtSeiten`** — Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `AnsichtSeiten`** — Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_ansicht(titel)`
   - `_aussehen(p)` — Hell, Dunkel, Mint oder wie das System: vier große Schaltflächen, genau eine ist gewählt (kein ausgegrauter Zusatzschalter).
   - `_oberflaeche_wahl(p, f)`
@@ -12411,7 +12363,7 @@ Optionen: Ansicht und Darstellung.
 
 Optionen: Menüband, Schnellzugriff, Sicherheit.
 
-- **class `BefehleSeiten`** — Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `BefehleSeiten`** — Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_zwei_listen(p, links_kopf, rechts_kopf, hinzu, weg, kategorie)` — Gerüst der Vorlage: links „Befehle auswählen“ (Auswahl, Suche, Liste), in der Mitte Hinzufügen/Entfernen, rechts die Liste
   - `_schieben(liste, d)`
   - `_menueband(titel)`
@@ -12423,7 +12375,7 @@ Optionen: Menüband, Schnellzugriff, Sicherheit.
 
 Optionen: Schreiben, Speichern, Drucken und PDF.
 
-- **class `DateiSeiten`** — Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `DateiSeiten`** — Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_schreiben(titel)` — Schrift für neuen Text, Prüfung, AutoKorrektur; im Einzelnen eingeklappt (alle AutoKorrektur-Fälle bleiben erhalten).
   - `_speichern(titel)`
   - `_zwischenstaende_loeschen()`
@@ -12468,7 +12420,7 @@ Gemeinsame Werte der Bausteine.
 
 Optionen: Leichter lesen, Sprache.
 
-- **class `LesenSeiten`** — Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `LesenSeiten`** — Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_lesehilfe(titel)`
   - `_silbentrennung_haken(p, f)` — Haken „Silbentrennung“: gilt für das Dokument, das gerade offen ist (derselbe Schalter wie im Reiter Schreibhilfe).
   - `_lese_schriften(p, e)` — Die drei Schriften zum leichteren Lesen mit Probe; sagt, ob sie da sind.
@@ -12478,7 +12430,7 @@ Optionen: Leichter lesen, Sprache.
 
 Optionen: KI, Gedächtnis, Erweitert.
 
-- **class `LunivoSeiten`** — Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `LunivoSeiten`** — Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_ki(titel)`
   - `_gedaechtnis(titel)`
   - `_erweitert(titel)`
@@ -12487,9 +12439,37 @@ Optionen: KI, Gedächtnis, Erweitert.
 
 Optionen: Name und KI, dazu die Werkzeug-Fenster (Menüband, Schnellzugriff, Kennwort, Änderungen verfolgen).
 
-- **class `NameKiSeiten`** — Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen.py``).
+- **class `NameKiSeiten`** — Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
   - `_name_ki(titel)`
   - `_anpassen(key)` — Eines der Werkzeuge als Fenster zeigen; das Band wird danach neu gebaut, wenn es sich geändert hat.
+
+## `vcl/qt/widgets/dialoge/seite`
+
+### `vcl/qt/widgets/dialoge/seite/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.seite``: Seite einrichten, Kopf- und Fußzeile, Bild zuschneiden und Zoom. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/seite/dokument_dialoge.py`
+
+- **class `PageSetupDialog`**(PanelFaehig, QDialog)
+  - `__init__(page, parent)`
+  - `result_page()`
+  - `accept()`
+- **class `HeaderFooterDialog`**(PanelFaehig, QDialog)
+  - `__init__(title, hf, parent)`
+  - `value()` — (Text, Ausrichtung) der Zeile.
+- **class `BildZuschneidenDialog`**(PanelFaehig, QDialog) — „Bild zuschneiden“: wie viele Bildpunkte links, oben, rechts und unten abgeschnitten werden.
+  - `__init__(parent)`
+  - `werte()` — (links, oben, rechts, unten) in Bildpunkten.
+
+### `vcl/qt/widgets/dialoge/seite/zoom_dialog.py`
+
+Zoom dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+
+- **class `ZoomDialog`**(PanelFaehig, QDialog) — Ansicht ▸ Zoom: feste Stufen, Seitenbreite, ganze Seite oder eigener Wert.
+  - `__init__(parent, aktuell)`
+  - `ergebnis()`
 
 ## `vcl/qt/widgets/dialoge/sendungen`
 
@@ -12559,6 +12539,32 @@ Dialog „Übereinstimmende Felder festlegen“: zu jedem Feld im Text die Spalt
   - `__init__(parent, felder, spalten, zuordnung)`
   - `ergebnis()`
 
+## `vcl/qt/widgets/dialoge/tabellen`
+
+### `vcl/qt/widgets/dialoge/tabellen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.dialoge.tabellen``: Tabelle einfügen und Tabelleneigenschaften. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/dialoge/tabellen/tabellen_eigenschaften_dialog.py`
+
+Tabellen eigenschaften dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+
+- **class `TabellenEigenschaftenDialog`**(PanelFaehig, QDialog) — „Tabelleneigenschaften“ (Reiter „Tabelle“ und „Spalte und Zelle“). Ändert die Tabelle nicht selbst; der Aufrufer liest ``werte()``
+  - `__init__(parent, breite_prozent, ausrichtung, rand, abstand, kopfzeile, *, werte)`
+  - `setze(w)`
+  - `_sichtbar(*_)`
+  - `werte()`
+
+### `vcl/qt/widgets/dialoge/tabellen/table_dialog.py`
+
+Table dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+
+- `_titel(text, feld)`
+- **class `TableDialog`**(PanelFaehig, QDialog) — „Tabelle einfügen“ wie in der Vorlage: Tabellengröße, Einstellung für optimale Breite, Abmessungen für neue Tabellen speichern.
+  - `__init__(parent, vorgabe)`
+  - `spaltenbreite_px()` — Feste Breite jeder Spalte in Bildpunkten; None: automatisch (Seitenbreite).
+
 ## `vcl/qt/widgets/dialoge/ueberpruefen`
 
 ### `vcl/qt/widgets/dialoge/ueberpruefen/__init__.py`
@@ -12587,7 +12593,7 @@ Dialog „Wörter zählen“: die Statistiken untereinander, Werte rechtsbündig
 
 ### `vcl/qt/widgets/dialoge/verweise/__init__.py`
 
-Paket.
+Fenster der Funktion „Verweise“. Tür des Pakets: Aufrufer außerhalb des Pakets importieren die hier genannten Namen von hier.
 
 
 ### `vcl/qt/widgets/dialoge/verweise/beschriftung_dialog.py`
@@ -12642,7 +12648,7 @@ Dialog „Beschriftungsnummerierung“: Schreibweise der Nummer. Kapitelnummern 
 Dialog „Quelle“: Typ und Angaben einer Literaturquelle eingeben oder ändern.
 
 - **class `QuelleDialog`**(PanelFaehig, QDialog)
-  - `__init__(parent, q)`
+  - `__init__(parent, q)` — ``q``: die zu ändernde Quelle (aus ``quellen()``); ohne sie ein leeres Fenster für eine neue.
   - `ergebnis()`
 
 ### `vcl/qt/widgets/dialoge/verweise/quellen_dialog.py`
@@ -12729,14 +12735,14 @@ Die Dokument-Zeichenfläche: zeigt ein Dokument anhand seiner Kennung, mit Schre
   - `nach_bewegung()`
   - `set_ansicht(**werte)` — Ansichtseinstellungen: ``textgrenzen``, ``gitter``, ``zeilenfokus``, ``papier`` (Farbe) sowie für das Layout ``buchstaben``, ``wort``,
   - `set_silben(einstellung)` — Lesehilfe „Silbenfarben“ (``SilbenEinstellung`` vom Framework oder ``None``): reine Anzeige, das Dokument bleibt unverändert.
-  - `set_markup(an)`
-  - `set_wellen(funde)`
-  - `set_suchtreffer(treffer)`
-  - `set_formatzeichen(absatz, leer)`
+  - `markup_setzen(an)`
+  - `wellen_setzen(funde)`
+  - `suchtreffer_setzen(treffer)`
+  - `formatzeichen_setzen(absatz, leer)`
   - `setReadOnly(an)`
   - `isReadOnly()`
   - `seitenzahl()`
-  - `set_zoom(faktor)`
+  - `zoom_setzen(faktor)`
   - `_blattmass(i)`
   - `set_seitenansicht(art)` — ``einzeln`` (Drucklayout), ``doppelt`` (zwei Seiten nebeneinander) oder ``web`` (eine endlose Seite in der Breite des Fensters).
   - `_web_breite()`
@@ -12917,6 +12923,362 @@ Vorschau im Dokumentfenster: statt des Dokuments steht eine schreibgeschützte Z
 Paket.
 
 
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_absatzformat.py`
+
+Absatzformat des Editors: Ausrichtung, Einzug, Zeilen- und Absatzabstand, Formatvorlage und Listen.
+
+- **class `KernListe`** — Die Liste des Absatzes an der Schreibmarke; ``stil`` ist die Aufzählungs- oder Zahlenart (Name im Dokumentenmodell).
+  - `__init__(definition, ebene)`
+  - `stil()` — Art der Liste auf der Ebene des Absatzes: ``disc``, ``circle``, ``square``, ``dezimal``, ``klein``, ``gross`` …
+- **class `AbsatzformatTeil`**
+  - `absatzformat()` — Das wirksame Absatzformat des Absatzes an der Schreibmarke (Modellnamen, Wörterbuch).
+  - `aktuelle_formatvorlage()`
+  - `liste_an_marke()`
+  - `_af(aenderung)`
+  - `ausrichtung_setzen(al)`
+  - `einzug_aendern(delta_mm)`
+  - `_absatz_formatwert(name)`
+  - `zeilenabstand_setzen(faktor)`
+  - `zeilenhoehe_setzen(art, wert)` — Zeilenabstand: ``faktor`` (Vielfaches), ``mindestens`` oder ``genau`` (Punkt).
+  - `absatzabstand_setzen(davor_pt, danach_pt)`
+  - `seitenumbruch_davor_setzen(an)`
+  - `formatvorlage_anwenden(name)` — Formatvorlage ``name`` auf die Auswahl anwenden – das Framework holt sie aus dem Katalog ins Dokument.
+  - `liste_umschalten(art, stil)`
+  - `listenebene_aendern(schritte)`
+  - `liste_spec()` — Beschreibung der Liste am Absatz der Schreibmarke (für die Listenfenster), ``None`` ohne Liste.
+  - `liste_setzen(spec)` — Wendet die Liste auf die Absätze der Auswahl an (``None``: Liste entfernen). Folgt sie unmittelbar auf eine gleiche Liste, zählt sie weiter.
+  - `liste_neu_beginnen(start)`
+  - `einzuege_setzen(links_mm, rechts_mm, erste_mm)`
+  - `absatz_option(name)` — Eine Absatzoption (``core/formatierung/absatz/absatzopt.py``) des Absatzes an der Schreibmarke.
+  - `absatz_option_setzen(name, wert)`
+  - `absatzoptionen_setzen(opt)`
+  - `tabstopps_setzen(stopps)` — Tabstopps als Liste aus (Millimeter, Ausrichtung, Füllzeichen).
+  - `standard_tab_mm()`
+  - `standard_tab_mm_setzen(mm)`
+  - `rtl_umschalten()`
+  - `absatzrahmen()`
+  - `absatzrahmen_setzen(text)`
+  - `absatzschatten()`
+  - `absatzschatten_setzen(fuell, muster, musterfarbe)`
+  - `gliederung_ebene(delta)` — Gliederungsansicht: Überschrift des Absatzes um ``delta`` Ebenen herauf- (−1) oder herabstufen (+1); Ebene 0 ist Fließtext.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_abschnitte.py`
+
+Abschnitte am Editor: einfügen, entfernen, anspringen, Beginn und Seiteneinrichtung je Abschnitt, leere Seite.
+
+- **class `AbschnitteTeil`**
+  - `abschnitt_einfuegen(art)`
+  - `abschnitt_entfernen()`
+  - `abschnitt_gehe(n)`
+  - `abschnitt_seite_setzen(nr, seite)`
+  - `abschnitte_anzahl()`
+  - `abschnitt_beginn(nr)`
+  - `abschnitt_beginn_setzen(nr, art)`
+  - `seite_letzter_block()` — Der letzte Absatz des Haupttextes, der auf der Seite der Schreibmarke beginnt.
+  - `leere_seite(quer)` — Ein neues, leeres Blatt hinter der Seite der Schreibmarke; der Text wird nicht geteilt. Hat das Blatt eine andere Ausrichtung als der
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_anmerkungen.py`
+
+Kommentare und Änderungsverfolgung im Editor: Markup, Verfolgen, Bearbeiter, Kommentare anlegen, ändern und löschen, Änderungen annehmen und ablehnen.
+
+- **class `AnmerkungenTeil`**
+  - `kommentare()`
+  - `_bereiche_offsets(bereiche, wert)` — Die ``bereiche`` als Liste von {"von", "bis", "wert"} mit Stellen im Rohtext (Absätze durch ein Zeichen getrennt).
+  - `_format_bei(pos)`
+  - `_springe(bereiche, delta)` — Wählt den nächsten (``delta`` 1) oder vorigen (-1) Bereich hinter bzw. vor der Schreibmarke (mit Umlauf); ``None``, wenn es keinen gibt.
+  - `_markup_vorgabe()` — Der Markup-Filter des Dokuments (Zustand im Framework).
+  - `markup()`
+  - `markup_setzen(an)` — Markup zeigen oder ausblenden: das Framework hält den Zustand, die Ansicht folgt auf dessen Meldung.
+  - `_im_framework_anzeige(kennung)`
+  - `verfolgen()`
+  - `verfolgen_setzen(an)`
+  - `bearbeiter_melden()` — Den Namen des Bearbeiters (Einstellungen) ans Framework geben: er steht an Änderungen und Kommentaren, die das Framework ausführt.
+  - `vor_aenderung()` — Vor jeder Änderung: Bearbeiter und Zeit für nachverfolgte Änderungen und Kommentare setzen.
+  - `kommentar_bereiche()`
+  - `kommentar_neu(text)` — Kommentiert die Auswahl (ohne Auswahl das Wort an der Schreibmarke); gibt die Kommentar-Id zurück, ``None`` wenn es nicht geht.
+  - `kommentar_text_setzen(kid, text)`
+  - `kommentar_geloest(kid, geloest)`
+  - `kommentar_loeschen(kid)`
+  - `kommentare_alle_loeschen()`
+  - `kommentar_springen(delta)`
+  - `kommentar_am_cursor()`
+  - `aenderungen()` — Die nachverfolgten Änderungen: {"von", "bis", "wert" ("ins"/"del"), "autor", "datum"}.
+  - `aenderung_am_cursor()`
+  - `aenderung_springen(delta)`
+  - `aenderung_annehmen(b, annehmen)`
+  - `alle_aenderungen(annehmen)`
+  - `aenderung_sichtbar(b)` — Ob eine Änderung zum gewählten Markup gehört (Bearbeiter, Tag).
+  - `angezeigte_aenderungen(annehmen)`
+  - `blasen_setzen(konfig, schrift)` — Einstellungen der Sprechblasen im Seitenrand (``sprechblasen.konfig_lesen``) übernehmen und neu setzen.
+  - `_blase_aktion(art, kid, pos)`
+  - `kommentar_bearbeiten(kid)` — Fragt den neuen Text des Kommentars und setzt ihn.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_ansicht.py`
+
+Ansichtsoptionen des Editors: Zoom, Weblayout, Gliederung, Textgrenzen, Gitter, Zeilenfokus, Lesehilfe, Silbenfarben, Formatzeichen.
+
+- **class `AnsichtsoptionenTeil`**
+  - `zoom()`
+  - `zoom_setzen(faktor)`
+  - `formatzeichen_setzen(absatz, leer)`
+  - `web()`
+  - `web_setzen(an)`
+  - `gliederung_setzen(an)` — Gliederungsansicht: nur die Überschriften des Dokuments.
+  - `textbegrenzungen_setzen(an)`
+  - `gitter_setzen(an)`
+  - `zeilenfokus_setzen(an)`
+  - `lesehilfe_setzen(papier, buchstaben, wort)` — Lesehilfe: Blattfarbe sowie zusätzlicher Buchstaben- und Wortabstand (Bildpunkte).
+  - `zeilenluft_setzen(faktor)`
+  - `versteckt_zeigen_setzen(an)`
+  - `silbenfarben_setzen(k)` — Lesehilfe „Silbenfarben“ (``k``: ``SilbenEinstellung`` vom Framework): reine Anzeige, das Dokument bleibt unverändert.
+  - `lesefokus_setzen(groesser, zurueck)` — Lesehilfe: Alles außer dem Absatz der Schreibmarke tritt zurück (``zurueck`` kleiner als 1 = blasser).
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_auswahl.py`
+
+Auswahl und Schreibmarke des Editors: Stellen im Rohtext (Absätze durch ein Zeichen getrennt) lesen, Text an der Auswahl einfügen
+
+- **class `AuswahlTeil`**
+  - `schreibmarke()` — Die Stelle der Schreibmarke im Rohtext (bei einer Auswahl ihr bewegliches Ende).
+  - `auswahl_anker()` — Das feste Ende der Auswahl im Rohtext; ohne Auswahl die Schreibmarke.
+  - `auswahl_grenzen()` — (Anfang, Ende) der Auswahl im Rohtext; ohne Auswahl zweimal die Schreibmarke.
+  - `hat_auswahl()`
+  - `auswahl_text()` — Der ausgewählte Text, Absätze durch U+2029 getrennt (wie ``rohtext``); ohne Auswahl leer.
+  - `wort_an_marke()` — (Anfang, Ende) des Wortes an der Schreibmarke im Rohtext; steht sie in keinem Wort, zweimal die Schreibmarke.
+  - `absatz_bei_marke()` — (Nummer, Anfang, Ende) des Absatzes an der Schreibmarke: die Nummer zählt ab 0, Anfang und Ende sind Stellen im Rohtext.
+  - `text_einfuegen(text, ohne_format)` — Fügt Text an der Schreibmarke ein (eine Auswahl wird ersetzt); ``ohne_format``: ohne das Zeichenformat des Umfelds.
+  - `auswahl_loeschen()`
+  - `tabelle_ohne_rahmen_waehlen()` — Markiert die nächste Tabelle ohne Rahmen hinter der Schreibmarke (am Ende geht es vorn weiter). → ``False``, wenn es keine gibt.
+  - `aehnlich_formatiert()` — Alle Strecken (Stellen im Rohtext) mit derselben Zeichenformatierung wie das Zeichen an der Schreibmarke.
+  - `naechstes_objekt_waehlen()` — Springt zum nächsten Objekt (im Text oder frei positioniert) hinter der Schreibmarke und wählt es (am Ende geht es vorn weiter).
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_bildobjekte.py`
+
+Objekte und Bilder im Editor: Bild und freies Objekt einfügen, das gewählte Objekt lesen, ändern, verschieben, in der Ebene ordnen und löschen.
+
+- **class `BildObjekteTeil`**
+  - `_png(img)` — Die Bytes des Bildes fürs Dokument: ein Rasterbild aus einer Datei (JPEG, GIF …) bleibt im Original, sonst PNG.
+  - `objekt_frei_einfuegen(art, daten, breite, hoehe, bild, alt)` — Legt ein frei positioniertes Objekt am Absatz der Schreibmarke an (ein Bild als Darstellung) und wählt es aus; → Id des Objekts.
+  - `bild_einfuegen(pfad)` — Fügt ein Bild aus einer Datei wie ein Zeichen in den Text ein, auf die Inhaltsbreite begrenzt. Solange Kopf- oder Fußzeile bearbeitet wird,
+  - `objekt_gewaehlt()` — Das gewählte frei positionierte Objekt (``FreiesObjekt``) oder ``None``.
+  - `objekt_bild(objekt)` — Das Darstellungsbild eines Objekts (Ressource) als ``QImage``; ``None`` ohne Bilddaten.
+  - `objekt_setzen(objekt_id, **felder)` — Ändert Felder eines frei positionierten Objekts (``daten``, ``breite``, ``hoehe``, ``bilddaten`` …) in einem Schritt.
+  - `frei_daten_lesen(art)` — Die Daten des gewählten freien Objekts dieser Art (WordArt, Form, SmartArt …) oder ``None``.
+  - `frei_daten_still(art, **kw)` — Daten des gewählten freien Objekts ändern, ohne das Bild neu zu zeichnen.
+  - `frei_einfuegen(art, daten)` — Ein freies Objekt dieser Art mit diesen Daten einfügen und auswählen. → Id.
+  - `objekt_verschieben(objekt_id, seite, rect)` — Setzt ein frei positioniertes Objekt an das Rechteck ``rect`` (Seitenkoordinaten der Seite ``seite``): Es hängt danach am Absatz, der dort
+  - `objekt_ebene(wohin)` — Stapelreihenfolge des gewählten Objekts: ``vorn``, ``hinten``, ``vor``, ``zurueck``.
+  - `objekt_loeschen()`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_dokumentstand.py`
+
+Dokumentstand des Editors, wie Fenster und Statusleiste ihn abfragen: Änderungsstatus, Text, Längen, Grundschrift.
+
+- **class `DokumentstandTeil`**
+  - `ist_geaendert()`
+  - `geaendert_setzen(an)`
+  - `_aenderungsstand_melden()` — Meldet ``aenderungsstandGeaendert``, wenn sich der Änderungsstatus seit der letzten Meldung geändert hat.
+  - `standardschrift()` — Familie und Größe (Punkt) der Grundschrift des Dokuments, so wie der Kern sie führt.
+  - `dokumenttext()` — Der Text des Dokuments, Absätze durch Zeilenwechsel getrennt.
+  - `textlaenge()` — Die Zahl der Zeichen des Dokumenttextes.
+  - `wortzahl()`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_formatvorlagen.py`
+
+Formatvorlagen und Dokumentdesign am Editor: Vorgabe aus der Auswahl, Abgleich mit dem Katalog, Tastenkombinationen, Design.
+
+- **class `FormatvorlagenTeil`**
+  - `stil_aus_auswahl()` — Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor).
+  - `stil_neu_anwenden(name)` — Nach dem Ändern einer Vorlage im Katalog: das Dokument übernimmt die neue Definition (über das Framework).
+  - `stil_entfernen(name)`
+  - `stil_tasten()` — Tastenkombinationen der Formatvorlagen (``taste`` im Katalog) auf der Zeichenfläche setzen.
+  - `design_anwenden(text_schrift, kopf_schrift, farbe)` — Dokumentdesign (Entwurf ▸ Design): Schrift des Fließtextes, Schrift und Farbe der Überschriften — über die Formatvorlagen des Dokuments.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_kopffuss.py`
+
+Kopf- und Fußzeilen im Editor: der Bearbeiter direkt auf der Seite, Zeilen setzen, Seitenzahl einfügen, Felder neu rechnen.
+
+- **class `KopfFussTeil`**
+  - `_kf()` — Der Kopf-/Fußzeilen-Bearbeiter, solange die Schreibmarke dort steht (dann wirken die Start-Werkzeuge auf die Zeile), sonst ``None``.
+  - `kopffuss()` — Der Bearbeiter für Kopf- und Fußzeile direkt auf der Seite (wird beim ersten Aufruf angelegt).
+  - `kopffuss_zeile_setzen(zeile, text, ausrichtung)` — Kopf- oder Fußzeile (``header``, ``footer``, ``first_header``, ``first_footer``) des Abschnitts an der Schreibmarke durch Text ersetzen.
+  - `seitenzahl_einfuegen()` — Die Seitenzahl in die Fußzeile des Abschnitts an der Schreibmarke setzen.
+  - `felder_aktualisieren()` — Rechnet die Felder neu, deren Ergebnis das Dokument selbst bestimmt (Nummern der Beschriftungen).
+  - `seitenzahl_anwenden(w)` — Seitenzahl nach den Werten des Fensters: für das ganze Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
+  - `seitenzahl_zone(bereich, zone, ausr, muster, zahl)` — Seitenzahl in Kopf- oder Fußzeile (``zone``) für das Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_menues.py`
+
+Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste über der Auswahl, Kontextmenü an der Stelle.
+
+- **class `MenueTeil`**
+  - `kann_einsetzen()`
+  - `mini_zeigen(pos)` — Minileiste über der Auswahl (nach dem Auswählen mit der Maus).
+  - `kontextmenue_zeigen(pos)` — Das Rechtsklickmenü an der Stelle zeigen (Text, Tabelle oder gewähltes Objekt); die Schreibhilfe ergänzt Vorschläge, die Minileiste steht daneben.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_noten.py`
+
+Fuß- und Endnoten im Editor: die Noten des Dokuments, ihre Stellen im Text, anlegen und anspringen.
+
+- **class `NotenTeil`**
+  - `noten()`
+  - `noten_stellen()`
+  - `note_neu(art, text)`
+  - `note_springen(delta, art)`
+  - `note_loeschen(art, note_id)`
+  - `note_text_setzen(art, note_id, text)` — Ändert den Text einer Fuß- oder Endnote (tippt das Feld „Noten“, ein Rückgängig-Schritt je Pause).
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_quellen.py`
+
+Literaturquellen und Zitierweise des Dokuments am Editor.
+
+- **class `QuellenTeil`**
+  - `quellen()` — Die Literaturquellen des Dokuments (Kopie; ändern über ``quelle_hinzufuegen`` und ``quelle_entfernen``).
+  - `zitierweise()`
+  - `zitierweise(name)`
+  - `quelle_hinzufuegen(q)`
+  - `quelle_entfernen(tag)`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_seite.py`
+
+Seite und Abschnitte im Editor: aktuelle Seite und Seitenzahl, Seiteneinrichtung des Abschnitts lesen und ersetzen, Umbrüche, Zeilennummern.
+
+- **class `SeiteTeil`**
+  - `aktuelle_seite()`
+  - `seitenanzahl()`
+  - `_seite_melden()`
+  - `_recount()`
+  - `abschnitt_nr()`
+  - `abschnitt_seite(nr)` — Die Seiteneinrichtung des Abschnitts ``nr`` (ohne Angabe: an der Schreibmarke) als Kopie zum Ändern.
+  - `page()` — Die Seiteneinrichtung des Abschnitts an der Schreibmarke zum Lesen (zum Ändern: ``abschnitt_seite``); je Stand des Dokuments einmal geholt.
+  - `_seite_ersetzen(index, seite)` — Die Seiteneinrichtung des Abschnitts ersetzen: ihre Felder gehen als Wörterbuch an das Framework.
+  - `seiteneinrichtung_geaendert(seite)`
+  - `seite_anwenden(seite)`
+  - `zeilennummern_setzen(an, neu)`
+  - `seitenumbruch_einfuegen()`
+  - `spaltenumbruch_einfuegen()`
+  - `seiten_von(offsets)` — Die angezeigten Seitenzahlen der Stellen im Rohtext (``"?"``, wenn eine Stelle nirgends steht).
+  - `_blatt(i)` — Lage des Blattes ``i`` in der Ansicht: ``x`` links, ``H`` Höhe, ``ml`` linker Rand und ``cw`` Textbreite (Bildpunkte der Ansicht).
+  - `blatt_oben(i)`
+  - `_blatt_bei_y(y)`
+  - `marken_rechteck()`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_suche.py`
+
+Suchen und Ersetzen im Editor: Stellen im Rohtext auswählen, Fundstellen und Wellenlinien zeigen, eine oder alle Fundstellen ersetzen.
+
+- **class `SucheTeil`**
+  - `position_im_text(pos)` — Die Zeichenstelle im Gesamttext (Absätze durch je ein Zeichen getrennt).
+  - `bereich_waehlen(von, bis)` — Wählt die Stellen [von, bis) des Rohtextes (Absätze durch ein Zeichen getrennt) aus.
+  - `wellen_setzen(funde)` — Zeigt die Funde der Schreibhilfe als Wellenlinien unter dem Text.
+  - `suchtreffer_setzen(treffer)` — Hebt die Fundstellen (Rohtext-Stellen) in der Zeichenfläche hervor; eine leere Liste nimmt sie weg.
+  - `ersetze_roh(von, bis, neu, zeichen, absatz, vorlage)` — Ersetzt eine Fundstelle; die Schreibmarke steht danach hinter dem eingesetzten Text.
+  - `alle_ersetzen_roh(auftrag, ersatz, von, bis, zeichen, absatz, vorlage, zwischenablage)`
+  - `rohtext()` — Der Text des Dokuments mit U+2029 zwischen den Absätzen (Stellen wie bei ``schreibmarke()``).
+  - `bereich_ersetzen(von, bis, neu, erwartet, markdown)` — Ersetzt [von, bis) des Rohtextes durch ``neu``; mit ``erwartet`` nur, wenn dort noch dieser Text steht. ``markdown``: Auszeichnungen
+  - `_markdown_ersetzen(von, bis, neu)`
+  - `ersetze_verfolgt(von, bis, neu, autor)` — Wie ``bereich_ersetzen``, aber als nachverfolgte Änderung des Bearbeiters ``autor``.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellen.py`
+
+Tabellen im Editor: die Tabelle an der Schreibmarke, einfügen, sortieren, Zeilen und Spalten, Zellen verbinden und teilen, Zell- und Tabellenformat.
+
+- **class `KernTabelle`** — Die Tabelle an der Schreibmarke: Id, Zeile und Spalte; Maße über Zeilen- und Spaltenzahl.
+  - `__init__(tabelle, zeile, spalte)`
+  - `rows()`
+  - `columns()`
+- **class `TabellenTeil`**
+  - `tabelle_an_marke()` — ``KernTabelle`` der Tabelle, in der die Schreibmarke steht (sonst ``None``).
+  - `tabelle_sortieren(tabellen_id, spalte, aufsteigend)` — Sortiert die Zeilen der Tabelle nach einer Spalte (zentrale Bearbeitung ``tabelle_sortieren``).
+  - `tabelle_einfuegen(zeilen, spalten)`
+  - `tabelle_aktion(art)` — Zeilen und Spalten einfügen und löschen, ganze Tabelle löschen — an der Zelle der Schreibmarke. ``False``, wenn keine Tabelle gewählt ist.
+  - `zellen_im_bereich()` — (Tabelle, [(Zeile, Spalte)]) der Zellen, die die Auswahl überstreicht; ohne Auswahl die Zelle der Schreibmarke.
+  - `zellen_verbinden()` — Verbindet die überstrichenen Zellen zu einer; ``False``, wenn nichts zu verbinden ist.
+  - `zelle_teilen(spalten, zeilen)`
+  - `tabelle_teilen()` — Teilt die Tabelle oberhalb der Zeile der Schreibmarke: Die Zeilen ab hier bilden eine neue Tabelle darunter.
+  - `zellformat(aenderung)` — Wendet ein Zellformat auf die überstrichenen Zellen (sonst die der Schreibmarke) an.
+  - `tabellenformat(aenderung)`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellenformat.py`
+
+Gestaltung der Tabelle an der Schreibmarke: Rahmen, Gitternetz, Vorlage und Optionen, Ausrichtung in der Zelle, Spaltenbreite und
+
+- **class `TabellenformatTeil`**
+  - `_zellen_der_auswahl()` — (Tabelle, [(Zeile, Spalte)]) der Zellen der Auswahl (sonst der Zelle der Schreibmarke); ``None`` außerhalb einer Tabelle.
+  - `_absaetze_der_zelle(zelle)`
+  - `tabelle_rahmen_umschalten()`
+  - `tabelle_rahmen_an()`
+  - `tabelle_ist_frei()` — Ob die Tabelle an der Schreibmarke frei platziert ist (am Verschiebegriff versetzt).
+  - `tabelle_in_textfluss()` — Die frei platzierte Tabelle steht wieder im Textfluss, an der Stelle ihres Ankers.
+  - `tabelle_rahmen_linie(linie)` — Rahmen der Tabelle aus einer ``Linie`` (``None`` = ohne Rahmen).
+  - `tabelle_rahmen_lesen()`
+  - `zell_fuellung()`
+  - `tabelle_optionen()` — Kopfzeile, Streifen, erste Spalte und Vorlage der Tabelle an der Schreibmarke.
+  - `tabelle_vorlage_anwenden(name, kopf, streifen, spalte)` — Wendet eine Tabellenvorlage (Füllungen, Fettdruck, Rahmen) auf die Zellen an; die Optionen bleiben an der Tabelle gespeichert.
+  - `tabelle_option_umschalten(schluessel)`
+  - `zell_senkrecht(wo)`
+  - `zell_waagrecht(ausrichtung)`
+  - `zell_richtung(richtung)`
+  - `tabelle_gitternetz_an()`
+  - `tabelle_gitternetz()`
+  - `zellmasse()` — (Breite, Höhe) der Zelle an der Schreibmarke in Bildpunkten, wie sie das Layout setzt; ``None`` außerhalb einer Tabelle.
+  - `spalte_breite_setzen(mm)`
+  - `zeile_hoehe_setzen(mm)`
+  - `_spaltenbreiten_gemessen(t)` — Breiten aller Spalten: die gesetzten, sonst die vom Layout gemessenen.
+  - `tabelle_anpassen(art)` — ``inhalt``, ``fenster``, ``spalten_gleich``, ``zeilen_gleich``, ``fest``.
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellenmaus.py`
+
+Tabellenbedienung mit der Maus: Griffe, Ränder, Stift und Radiergummi der Zeichenfläche wirken über diese Rückrufe auf die Tabelle.
+
+- **class `TabellenMausTeil`**
+  - `tabellen_verbinden()` — Belegt die Rückrufe der Zeichenfläche für die Tabellenbedienung.
+  - `tabelle_ganz_waehlen(tid)` — Wählt die ganze Tabelle (von der ersten bis zur letzten Zelle) und zeigt die Minileiste.
+  - `tabelle_maus_aendern(art, tid, wert)`
+  - `_zeilenhoehe_gemessen(tid, zeile)`
+  - `tabelle_zeichnen_an(stelle, zeilen, spalten, breite)` — Tabelle mit dem Stift gezeichnet: sie entsteht an der Stelle, an der das Ziehen begann, mit Tabellenraster (wie ``tabelle_einfuegen``) und der
+  - `tabelle_zellen_vereinen(tid, a, b)` — Radiergummi: die Zellen ``a`` und ``b`` (Anker) werden zu einer Zelle verbunden, wenn sie ein Rechteck bilden.
+- **class `_TabellenRef`** — Wie ``KernTabelle``, wenn die Tabelle nicht an der Schreibmarke steht (nur Id und Tabelle).
+  - `__init__(tabelle)`
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_verknuepfungen.py`
+
+Verknüpfungen und Formularfelder am Editor: Verknüpfung setzen, einer Verknüpfung folgen, Klick auf ein Formularfeld.
+
+- **class `VerknuepfungenTeil`**
+  - `verknuepfung_einfuegen(href, text, tipp)` — Verknüpfung auf die Auswahl; ohne Auswahl und mit ``text`` wird der Text eingefügt, sonst gilt sie für das Wort an der Schreibmarke.
+  - `verknuepfung_folgen(ziel)` — Strg+Klick auf eine Verknüpfung: ``#Name`` springt zur Textmarke, sonst öffnet das System die Adresse.
+  - `_formular_klick(pos)` — Klick auf ein Formularfeld (Kontrollkästchen, Auswahl, Datum, Text, Schaltfläche).
+
+### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_zeichenformat.py`
+
+Zeichenformat des Editors: das wirksame Format an der Schreibmarke lesen und Schrift, Auszeichnung, Farbe und Schreibweise setzen.
+
+- `_hex(farbe)` — ``QColor`` oder Farbtext als ``#rrggbb``; ungültig oder ``None``: ``None`` (Eigenschaft entfernen).
+- **class `ZeichenformatTeil`**
+  - `_absatz_an_marke()`
+  - `_zeichen()` — Das wirksame Zeichenformat an der Schreibmarke (am Anfang einer Auswahl: das erste Zeichen); im Kopf-/Fußfeld das Format der Zeile.
+  - `zeichenformat()` — Das wirksame Zeichenformat an der Schreibmarke (Modellnamen, Wörterbuch).
+  - `_zf(aenderung)`
+  - `fett_umschalten(an)`
+  - `kursiv_umschalten(an)`
+  - `unterstrichen_umschalten(an)`
+  - `durchgestrichen_umschalten(an)`
+  - `hoch_tief_setzen(art)`
+  - `schriftart_setzen(familie)`
+  - `schriftgroesse_setzen(pt)`
+  - `schriftgroesse_aendern(delta)`
+  - `textfarbe_setzen(farbe)`
+  - `hervorhebung_setzen(farbe)`
+  - `grossschreibung_setzen(art)` — Schreibweise der Buchstaben als Zeichenformat des Kerns: ``"kapitaelchen"``, ``"gross"`` (Großbuchstaben) oder ``"normal"``.
+  - `zeichenabstand_setzen(px)`
+  - `formatierung_loeschen()`
+  - `schreibweise_aendern(art)` — Groß-/Kleinschreibung des markierten Textes ändern (``art``: „gross“, „klein“, „wortanfang“, „satzanfang“).
+  - `zeichenumriss_setzen(an)`
+  - `ist_versteckt()`
+  - `versteckt_setzen(an)`
+  - `format_aufnehmen()` — Zeichen- und Absatzformat an der Schreibmarke für „Format übertragen“.
+  - `format_uebertragen(probe)` — Das aufgenommene Format auf die Auswahl legen (Zeichen) — bei leerer Auswahl auf den Absatz.
+
 ### `vcl/qt/widgets/dokumentansicht/bearbeitung/freie_bilder_geometrie.py`
 
 Maße und reine Geometrie der frei positionierten Bilder im Editor (Griffe, Rahmen, Anpassungsgriffe) — kein Zeichnen, keine Maus, kein Zustand.
@@ -12985,7 +13347,7 @@ Frei positionierte Bilder im Editor: Teile eines Diagramms und Knoten eines Smar
 
 ### `vcl/qt/widgets/dokumentansicht/bearbeitung/freiform_bedienung.py`
 
-Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``editor/objekte/freiform.py``.
+Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/qt/rendering/formen/freiform.py``.
 
 - `aktiv(ed)`
 - `starten(ed)` — Die gewählte Form in eine Freiform umwandeln (falls nötig; ein Schritt für Rückgängig) und den Modus einschalten.
@@ -13007,314 +13369,30 @@ Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ 
 - `maus(ed, e, art)` — True, wenn das Ereignis zum Bearbeiten der Punkte gehört (art: press, move, release, doppel).
 - `taste(ed, e)` — Esc beendet den Modus, Entf/Rücktaste löscht den gewählten Punkt (nie die ganze Form).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_befehle.py`
-
-Bandbefehle des Editors für Absatz, Liste, Rahmen, Tabulator, Formatvorlage, Abschnitt, Verknüpfung und Ersetzen im Text.
-
-- **class `KernBefehle`** — Gemischt in ``KernEditor``: nutzt ``self.kennung`` und ``self.ansicht`` des Editors.
-  - `set_outline(an)`
-  - `ist_versteckt()`
-  - `set_versteckt(an)`
-  - `format_aufnehmen()` — Zeichen- und Absatzformat an der Schreibmarke für „Format übertragen“.
-  - `format_uebertragen(probe)` — Das aufgenommene Format auf die Auswahl legen (Zeichen) — bei leerer Auswahl auf den Absatz.
-  - `set_indents(links_mm, rechts_mm, erste_mm)`
-  - `absatz_option(name)` — Eine Absatzoption (``editor/seite/absatzopt.py``) des Absatzes an der Schreibmarke.
-  - `absatz_option_setzen(name, wert)`
-  - `set_absatzopt(opt)`
-  - `set_tabstopps(stopps)` — Tabstopps als Liste aus (Millimeter, Ausrichtung, Füllzeichen).
-  - `standard_tab_mm()`
-  - `set_standard_tab_mm(mm)`
-  - `toggle_rtl()`
-  - `absatzrahmen()`
-  - `set_absatzrahmen(text)`
-  - `absatzschatten()`
-  - `set_absatzschatten(fuell, muster, musterfarbe)`
-  - `liste_spec()` — Beschreibung der Liste am Absatz der Schreibmarke (für die Listenfenster), ``None`` ohne Liste.
-  - `set_liste(spec)` — Wendet die Liste auf die Absätze der Auswahl an (``None``: Liste entfernen). Folgt sie unmittelbar auf eine gleiche Liste, zählt sie weiter.
-  - `liste_neu_beginnen(start)`
-  - `stil_aus_auswahl()` — Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor).
-  - `stil_neu_anwenden(name)` — Nach dem Ändern einer Vorlage im Katalog: das Dokument übernimmt die neue Definition (über das Framework).
-  - `stil_entfernen(name)`
-  - `stil_tasten()` — Tastenkombinationen der Formatvorlagen (``taste`` im Katalog) auf der Zeichenfläche setzen.
-  - `apply_design(text_schrift, kopf_schrift, farbe)` — Dokumentdesign (Entwurf ▸ Design): Schrift des Fließtextes, Schrift und Farbe der Überschriften — über die Formatvorlagen des Dokuments.
-  - `abschnitt_einfuegen(art)`
-  - `abschnitt_entfernen()`
-  - `abschnitt_gehe(n)`
-  - `seite_letzter_block()` — Der letzte Absatz des Haupttextes (für Seiten, die am Ende des Dokuments eingefügt werden).
-  - `insert_link(href, text, tipp)` — Verknüpfung auf die Auswahl; ohne Auswahl und mit ``text`` wird der Text eingefügt, sonst gilt sie für das Wort an der Schreibmarke.
-  - `note_loeschen(art, note_id)`
-  - `rohtext()` — Der Text des Dokuments mit U+2029 zwischen den Absätzen (Stellen wie bei ``textCursor().position()``).
-  - `replace_range(von, bis, neu, erwartet, markdown)` — Ersetzt [von, bis) des Rohtextes durch ``neu``; mit ``erwartet`` nur, wenn dort noch dieser Text steht. ``markdown``: Auszeichnungen
-  - `_markdown_ersetzen(von, bis, neu)`
-  - `ersetze_verfolgt(von, bis, neu, autor)` — Wie ``replace_range``, aber als nachverfolgte Änderung des Bearbeiters ``autor``.
-  - `_zellen_der_auswahl()` — (Tabelle, [(Zeile, Spalte)]) der Zellen der Auswahl (sonst der Zelle der Schreibmarke); ``None`` außerhalb einer Tabelle.
-  - `_absaetze_der_zelle(zelle)`
-  - `tabelle_rahmen_umschalten()`
-  - `tabelle_rahmen_an()`
-  - `tabelle_ist_frei()` — Ob die Tabelle an der Schreibmarke frei platziert ist (am Verschiebegriff versetzt).
-  - `tabelle_in_textfluss()` — Die frei platzierte Tabelle steht wieder im Textfluss, an der Stelle ihres Ankers.
-  - `tabelle_rahmen_linie(linie)` — Rahmen der Tabelle aus einer ``Linie`` (``None`` = ohne Rahmen).
-  - `tabelle_rahmen_lesen()`
-  - `zell_fuellung()`
-  - `tabelle_optionen()` — Kopfzeile, Streifen, erste Spalte und Vorlage der Tabelle an der Schreibmarke.
-  - `tabelle_vorlage_anwenden(name, kopf, streifen, spalte)` — Wendet eine Tabellenvorlage (Füllungen, Fettdruck, Rahmen) auf die Zellen an; die Optionen bleiben an der Tabelle gespeichert.
-  - `tabelle_option_umschalten(schluessel)`
-  - `zell_senkrecht(wo)`
-  - `zell_waagrecht(ausrichtung)`
-  - `zell_richtung(richtung)`
-  - `tabelle_gitternetz_an()`
-  - `tabelle_gitternetz()`
-  - `zellmasse()` — (Breite, Höhe) der Zelle an der Schreibmarke in Bildpunkten, wie sie das Layout setzt; ``None`` außerhalb einer Tabelle.
-  - `spalte_breite_setzen(mm)`
-  - `zeile_hoehe_setzen(mm)`
-  - `_spaltenbreiten_gemessen(t)` — Breiten aller Spalten: die gesetzten, sonst die vom Layout gemessenen.
-  - `tabelle_anpassen(art)` — ``inhalt``, ``fenster``, ``spalten_gleich``, ``zeilen_gleich``, ``fest``.
-  - `installEventFilter(filter_)` — Ereignisfilter (Minileiste) gehören an die Zeichenfläche, auf der Tasten und Maus ankommen.
-  - `canPaste()`
-  - `mini_zeigen(pos)` — Minileiste über der Auswahl (nach dem Auswählen mit der Maus).
-  - `kontextmenue_zeigen(pos)` — Das Rechtsklickmenü an der Stelle zeigen (Text, Tabelle oder gewähltes Objekt); die Schreibhilfe ergänzt Vorschläge, die Minileiste steht daneben.
-  - `verknuepfung_folgen(ziel)` — Strg+Klick auf eine Verknüpfung: ``#Name`` springt zur Textmarke, sonst öffnet das System die Adresse.
-  - `tabellen_verbinden()` — Belegt die Rückrufe der Zeichenfläche für die Tabellenbedienung.
-  - `tabelle_ganz_waehlen(tid)` — Wählt die ganze Tabelle (von der ersten bis zur letzten Zelle) und zeigt die Minileiste.
-  - `tabelle_maus_aendern(art, tid, wert)`
-  - `_zeilenhoehe_gemessen(tid, zeile)`
-  - `tabelle_zeichnen_an(stelle, zeilen, spalten, breite)` — Tabelle mit dem Stift gezeichnet: sie entsteht an der Stelle, an der das Ziehen begann, mit Tabellenraster (wie ``insert_table``) und der
-  - `tabelle_zellen_vereinen(tid, a, b)` — Radiergummi: die Zellen ``a`` und ``b`` (Anker) werden zu einer Zelle verbunden, wenn sie ein Rechteck bilden.
-  - `quellen()` — Die Literaturquellen des Dokuments (Kopie; ändern über ``quelle_hinzufuegen`` und ``quelle_entfernen``).
-  - `zitierweise()`
-  - `zitierweise(name)`
-  - `quelle_hinzufuegen(q)`
-  - `quelle_entfernen(tag)`
-  - `seiten_von(offsets)` — Die angezeigten Seitenzahlen der Stellen im Rohtext (``"?"``, wenn eine Stelle nirgends steht).
-  - `_formular_klick(pos)` — Klick auf ein Formularfeld (Kontrollkästchen, Auswahl, Datum, Text, Schaltfläche).
-  - `abschnitt_seite(nr)` — Die Seiteneinrichtung des Abschnitts ``nr`` (ohne Angabe: an der Schreibmarke) als Kopie zum Ändern.
-  - `abschnitt_seite_setzen(nr, seite)`
-  - `abschnitte_anzahl()`
-  - `abschnitt_beginn(nr)`
-  - `abschnitt_beginn_setzen(nr, art)`
-  - `seitenzahl_anwenden(w)` — Seitenzahl nach den Werten des Fensters: für das ganze Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
-  - `seite_letzter_block()` — Der letzte Absatz des Haupttextes, der auf der Seite der Schreibmarke beginnt.
-  - `leere_seite(quer)` — Ein neues, leeres Blatt hinter der Seite der Schreibmarke; der Text wird nicht geteilt. Hat das Blatt eine andere Ausrichtung als der
-  - `note_text_setzen(art, note_id, text)` — Ändert den Text einer Fuß- oder Endnote (tippt das Feld „Noten“, ein Rückgängig-Schritt je Pause).
-  - `_blatt(i)` — Lage des Blattes ``i`` in der Ansicht: ``x`` links, ``H`` Höhe, ``ml`` linker Rand und ``cw`` Textbreite (Bildpunkte der Ansicht).
-  - `blatt_oben(i)`
-  - `_blatt_bei_y(y)`
-  - `cursorRect()`
-  - `seitenzahl_zone(bereich, zone, ausr, muster, zahl)` — Seitenzahl in Kopf- oder Fußzeile (``zone``) für das Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
-  - `gliederung_ebene(delta)` — Gliederungsansicht: Überschrift des Absatzes um ``delta`` Ebenen herauf- (−1) oder herabstufen (+1); Ebene 0 ist Fließtext.
-  - `blasen_setzen(konfig, schrift)` — Einstellungen der Sprechblasen im Seitenrand (``sprechblasen.konfig_lesen``) übernehmen und neu setzen.
-  - `_blase_aktion(art, kid, pos)`
-  - `kommentar_bearbeiten(kid)` — Fragt den neuen Text des Kommentars und setzt ihn.
-  - `tabelle_ohne_rahmen_waehlen()` — Markiert die nächste Tabelle ohne Rahmen hinter der Schreibmarke (am Ende geht es vorn weiter). → ``False``, wenn es keine gibt.
-  - `aehnlich_formatiert()` — Alle Strecken (Stellen im Rohtext) mit derselben Zeichenformatierung wie das Zeichen an der Schreibmarke.
-  - `naechstes_objekt_waehlen()` — Springt zum nächsten Objekt (im Text oder frei positioniert) hinter der Schreibmarke und wählt es (am Ende geht es vorn weiter).
-- **class `_TabellenRef`** — Wie ``KernTabelle``, wenn die Tabelle nicht an der Schreibmarke steht (nur Id und Tabelle).
-  - `__init__(tabelle)`
-
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_cursor.py`
-
-Kern cursor: aus ``vcl.qt.widgets.dokumentansicht.bearbeitung.kern_editor`` herausgelöst.
-
-- **class `KernCursor`** — Ein Textzeiger mit den gebräuchlichen Aufrufen eines Qt-Textcursors, aber auf dem Dokumentmodell: Stellen sind Zeichenstellen im Rohtext
-  - `__init__(editor)`
-  - `_text()`
-  - `_ende()`
-  - `position()`
-  - `anchor()`
-  - `hasSelection()`
-  - `selectionStart()`
-  - `selectionEnd()`
-  - `selectedText()`
-  - `setPosition(pos, mode)`
-  - `clearSelection()`
-  - `atBlockEnd()`
-  - `atBlockStart()`
-  - `atStart()`
-  - `atEnd()`
-  - `_absatz_grenzen(pos)` — (Anfang, Ende) des Absatzes, in dem die Stelle liegt (Stellen im Rohtext).
-  - `movePosition(op, mode, n)`
-  - `select(art)`
-  - `_uebernehmen()`
-  - `insertText(text, _format)` — Fügt Text an dieser Stelle ein (eine Auswahl wird ersetzt); ein übergebenes Qt-Format bedeutet: ohne Zeichenformat des Umfelds.
-  - `removeSelectedText()`
-  - `beginEditBlock()`
-  - `endEditBlock()`
-  - `currentTable()` — Die Tabelle, in der die Schreibmarke steht (sonst ``None``).
-  - `currentList()` — Die Liste des Absatzes an der Schreibmarke (sonst ``None``).
-
 ### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_editor.py`
 
-- `_hex(farbe)` — ``QColor`` oder Farbtext als ``#rrggbb``; ungültig oder ``None``: ``None`` (Eigenschaft entfernen).
-- **class `KernDokument`**(QObject) — Der Teil der Dokumentschnittstelle, den Fenster und Statusleiste abfragen (Änderungsstatus, Zeichenzahl, Signal bei Änderung).
-  - `__init__(editor)`
-  - `isModified()`
-  - `setModified(an)`
-  - `melde_status()` — Meldet ``modificationChanged``, wenn sich der Änderungsstatus seit der letzten Meldung geändert hat.
-  - `revision()` — Zählt jede Änderung des Dokuments (auch Rückgängig und Wiederholen); gleiche Zahl heißt gleicher Inhalt.
-  - `standardschrift()` — Familie und Größe (Punkt) der Grundschrift des Dokuments, so wie der Kern sie führt.
-  - `toPlainText()`
-  - `resource(_art, url)` — Das Bild einer Ressource (für die Bildfunktionen); ``None`` ohne eine solche.
-  - `addResource(_art, url, bild)`
-  - `blockCount()`
-  - `characterCount()`
-- **class `KernTabelle`** — Die Tabelle an der Schreibmarke: Id, Zeile und Spalte; Maße über Zeilen- und Spaltenzahl.
-  - `__init__(tabelle, zeile, spalte)`
-  - `rows()`
-  - `columns()`
-- **class `KernListe`** — Die Liste des Absatzes an der Schreibmarke; ``stil`` ist die Aufzählungs- oder Zahlenart (Name im Dokumentenmodell).
-  - `__init__(definition, ebene)`
-  - `stil()` — Art der Liste auf der Ebene des Absatzes: ``disc``, ``circle``, ``square``, ``dezimal``, ``klein``, ``gross`` …
-- **class `KernEditor`**(KernBefehle, KernObjekte, FreieBilderKnoepfeMixin, FreieBilderKnotenMixin, QObject)
+Der Editor eines Dokuments: verbindet die Zeichenfläche (``DokumentAnsicht``) mit den Befehlen des Frameworks (über ``writer``).
+
+- **class `KernEditor`**(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, TabellenTeil, TabellenformatTeil, TabellenMausTeil, AnmerkungenTeil, NotenTeil, KopfFussTeil, BildObjekteTeil, AnsichtsoptionenTeil, SeiteTeil, AbschnitteTeil, SucheTeil, AuswahlTeil, DokumentstandTeil, VerknuepfungenTeil, QuellenTeil, MenueTeil, KernObjekte, FreieBilderKnoepfeMixin, FreieBilderKnotenMixin, QObject)
   - `__init__(kennung, parent)`
   - `_im_framework_bewegt(kennung)`
   - `_im_framework_geaendert(kennung)`
   - `_geaendert()`
   - `_bewegt()`
-  - `_seite_melden()`
-  - `document()`
-  - `textCursor()`
-  - `setTextCursor(c)` — Setzt Anker und Kopf der Auswahl auf die Stellen des Zeigers.
-  - `widget()`
-  - `setFocus()`
-  - `viewport()`
-  - `setReadOnly(an)`
-  - `isReadOnly()`
-  - `set_formatzeichen(absatz, leer)`
+  - `fokus_setzen()`
+  - `nur_lesen_setzen(an)`
+  - `nur_lesen()`
+  - `ablegen_erlauben(an)`
+  - `marke_zeigen()` — Rollt die Ansicht so, dass die Schreibmarke zu sehen ist.
   - `opt(schluessel, standard)` — Eine Einstellung des Hauptfensters (``ui/…``, ``bearbeiten/…``); ohne Hauptfenster oder Eintrag der Standardwert.
-  - `__getattr__(name)`
-  - `zoom()`
-  - `set_zoom(faktor)`
-  - `current_page()`
-  - `page_count()`
-  - `word_count()`
-  - `tabelle_an_marke()` — ``KernTabelle`` der Tabelle, in der die Schreibmarke steht (sonst ``None``).
-  - `tabelle_sortieren(tabellen_id, spalte, aufsteigend)` — Sortiert die Zeilen der Tabelle nach einer Spalte (zentrale Bearbeitung ``tabelle_sortieren``).
-  - `liste_an_marke()`
-  - `_recount()`
-  - `_kf()` — Der Kopf-/Fußzeilen-Bearbeiter, solange die Schreibmarke dort steht (dann wirken die Start-Werkzeuge auf die Zeile), sonst ``None``.
-  - `position_im_text(pos)` — Die Zeichenstelle im Gesamttext (Absätze durch je ein Zeichen getrennt).
-  - `noten()`
-  - `kommentare()`
-  - `_absatz_an_marke()`
-  - `_zeichen()` — Das wirksame Zeichenformat an der Schreibmarke (am Anfang einer Auswahl: das erste Zeichen); im Kopf-/Fußfeld das Format der Zeile.
-  - `zeichenformat()` — Das wirksame Zeichenformat an der Schreibmarke (Modellnamen, Wörterbuch).
-  - `absatzformat()` — Das wirksame Absatzformat des Absatzes an der Schreibmarke (Modellnamen, Wörterbuch).
-  - `current_style()`
-  - `_zf(aenderung)`
-  - `toggle_bold(an)`
-  - `toggle_italic(an)`
-  - `toggle_underline(an)`
-  - `toggle_strike(an)`
-  - `set_script(art)`
-  - `set_font_family(familie)`
-  - `set_font_size(pt)`
-  - `grow_font(delta)`
-  - `set_text_color(farbe)`
-  - `set_highlight(farbe)`
-  - `set_capitalization(art)` — Schreibweise der Buchstaben als Zeichenformat des Kerns: ``"kapitaelchen"``, ``"gross"`` (Großbuchstaben) oder ``"normal"``.
-  - `set_letter_spacing(px)`
-  - `clear_formatting()`
-  - `change_case(art)` — Groß-/Kleinschreibung des markierten Textes ändern (``art``: „gross“, „klein“, „wortanfang“, „satzanfang“).
-  - `_af(aenderung)`
-  - `set_alignment(al)`
-  - `change_indent(delta_mm)`
-  - `_absatz_formatwert(name)`
-  - `set_line_spacing(faktor)`
-  - `set_line_height(art, wert)` — Zeilenabstand: ``faktor`` (Vielfaches), ``mindestens`` oder ``genau`` (Punkt).
-  - `set_paragraph_spacing(davor_pt, danach_pt)`
-  - `set_page_break_before(an)`
-  - `apply_style(name)` — Formatvorlage ``name`` auf die Auswahl anwenden – das Framework holt sie aus dem Katalog ins Dokument.
-  - `toggle_list(art, stil)`
-  - `list_level(schritte)`
-  - `insert_table(zeilen, spalten)`
-  - `insert_page_break()`
-  - `insert_column_break()`
-  - `insertPlainText(text)`
-  - `undo()`
-  - `redo()`
-  - `cut()`
-  - `copy()`
-  - `paste()`
-  - `selectAll()`
-  - `toPlainText()`
-  - `abschnitt_nr()`
-  - `abschnitt_seite()` — Die Seiteneinrichtung des Abschnitts an der Schreibmarke (eine Kopie zum Ändern).
-  - `page()` — Die Seiteneinrichtung des Abschnitts an der Schreibmarke zum Lesen (zum Ändern: ``abschnitt_seite``); je Stand des Dokuments einmal geholt.
-  - `_seite_ersetzen(index, seite)` — Die Seiteneinrichtung des Abschnitts ersetzen: ihre Felder gehen als Wörterbuch an das Framework.
-  - `page_settings_changed(seite)`
-  - `kopffuss_zeile_setzen(zeile, text, ausrichtung)` — Kopf- oder Fußzeile (``header``, ``footer``, ``first_header``, ``first_footer``) des Abschnitts an der Schreibmarke durch Text ersetzen.
-  - `seitenzahl_einfuegen()` — Die Seitenzahl in die Fußzeile des Abschnitts an der Schreibmarke setzen.
-  - `apply_page(seite)`
-  - `set_zeilennummern(an, neu)`
+  - `klartext_einfuegen(text)` — Fügt reinen Text an der Schreibmarke ein, so als wäre er getippt (eine Auswahl wird ersetzt).
+  - `rueckgaengig()`
+  - `wiederholen()`
+  - `ausschneiden()`
+  - `kopieren()`
+  - `einsetzen()`
+  - `alles_waehlen()`
   - `geruest_aufbauen(zeilen, benutzer, heute)` — Schreibt das Gerüst einer Dokumentvorlage in das (leere) Dokument: Absätze, Auszeichnungen und die Lücken « … » zum Ausfüllen.
-  - `select_range(von, bis)` — Wählt die Stellen [von, bis) des Rohtextes (Absätze durch ein Zeichen getrennt) aus.
-  - `ensureCursorVisible()`
-  - `set_wellen(funde)` — Zeigt die Funde der Schreibhilfe als Wellenlinien unter dem Text.
-  - `set_suchtreffer(treffer)` — Hebt die Fundstellen (Rohtext-Stellen) in der Zeichenfläche hervor; eine leere Liste nimmt sie weg.
-  - `ersetze_roh(von, bis, neu, zeichen, absatz, vorlage)` — Ersetzt eine Fundstelle; die Schreibmarke steht danach hinter dem eingesetzten Text.
-  - `alle_ersetzen_roh(auftrag, ersatz, von, bis, zeichen, absatz, vorlage, zwischenablage)`
-  - `_bereiche_offsets(bereiche, wert)` — Die ``bereiche`` als Liste von {"von", "bis", "wert"} mit Stellen im Rohtext (Absätze durch ein Zeichen getrennt).
-  - `_format_bei(pos)`
-  - `_springe(bereiche, delta)` — Wählt den nächsten (``delta`` 1) oder vorigen (-1) Bereich hinter bzw. vor der Schreibmarke (mit Umlauf); ``None``, wenn es keinen gibt.
-  - `_markup_vorgabe()` — Der Markup-Filter des Dokuments (Zustand im Framework).
-  - `markup()`
-  - `set_markup(an)` — Markup zeigen oder ausblenden: das Framework hält den Zustand, die Ansicht folgt auf dessen Meldung.
-  - `_im_framework_anzeige(kennung)`
-  - `verfolgen()`
-  - `set_verfolgen(an)`
-  - `bearbeiter_melden()` — Den Namen des Bearbeiters (Einstellungen) ans Framework geben: er steht an Änderungen und Kommentaren, die das Framework ausführt.
-  - `vor_aenderung()` — Vor jeder Änderung: Bearbeiter und Zeit für nachverfolgte Änderungen und Kommentare setzen.
-  - `kommentar_bereiche()`
-  - `kommentar_neu(text)` — Kommentiert die Auswahl (ohne Auswahl das Wort an der Schreibmarke); gibt die Kommentar-Id zurück, ``None`` wenn es nicht geht.
-  - `kommentar_text_setzen(kid, text)`
-  - `kommentar_geloest(kid, geloest)`
-  - `kommentar_loeschen(kid)`
-  - `kommentare_alle_loeschen()`
-  - `kommentar_springen(delta)`
-  - `kommentar_am_cursor()`
-  - `aenderungen()` — Die nachverfolgten Änderungen: {"von", "bis", "wert" ("ins"/"del"), "autor", "datum"}.
-  - `aenderung_am_cursor()`
-  - `aenderung_springen(delta)`
-  - `aenderung_annehmen(b, annehmen)`
-  - `alle_aenderungen(annehmen)`
-  - `aenderung_sichtbar(b)` — Ob eine Änderung zum gewählten Markup gehört (Bearbeiter, Tag).
-  - `angezeigte_aenderungen(annehmen)`
-  - `noten_stellen()`
-  - `note_neu(art, text)`
-  - `note_springen(delta, art)`
-  - `kopffuss()` — Der Bearbeiter für Kopf- und Fußzeile direkt auf der Seite (wird beim ersten Aufruf angelegt).
-  - `felder_aktualisieren()` — Rechnet die Felder neu, deren Ergebnis das Dokument selbst bestimmt (Nummern der Beschriftungen).
-  - `tabelle_aktion(art)` — Zeilen und Spalten einfügen und löschen, ganze Tabelle löschen — an der Zelle der Schreibmarke. ``False``, wenn keine Tabelle gewählt ist.
-  - `zellen_im_bereich()` — (Tabelle, [(Zeile, Spalte)]) der Zellen, die die Auswahl überstreicht; ohne Auswahl die Zelle der Schreibmarke.
-  - `zellen_verbinden()` — Verbindet die überstrichenen Zellen zu einer; ``False``, wenn nichts zu verbinden ist.
-  - `zelle_teilen(spalten, zeilen)`
-  - `tabelle_teilen()` — Teilt die Tabelle oberhalb der Zeile der Schreibmarke: Die Zeilen ab hier bilden eine neue Tabelle darunter.
-  - `zellformat(aenderung)` — Wendet ein Zellformat auf die überstrichenen Zellen (sonst die der Schreibmarke) an.
-  - `tabellenformat(aenderung)`
-  - `_png(img)` — Die Bytes des Bildes fürs Dokument: ein Rasterbild aus einer Datei (JPEG, GIF …) bleibt im Original, sonst PNG.
-  - `objekt_frei_einfuegen(art, daten, breite, hoehe, bild, alt)` — Legt ein frei positioniertes Objekt am Absatz der Schreibmarke an (ein Bild als Darstellung) und wählt es aus; → Id des Objekts.
-  - `insert_image(pfad)` — Fügt ein Bild aus einer Datei wie ein Zeichen in den Text ein, auf die Inhaltsbreite begrenzt. Solange Kopf- oder Fußzeile bearbeitet wird,
-  - `objekt_gewaehlt()` — Das gewählte frei positionierte Objekt (``FreiesObjekt``) oder ``None``.
-  - `objekt_bild(objekt)` — Das Darstellungsbild eines Objekts (Ressource) als ``QImage``; ``None`` ohne Bilddaten.
-  - `objekt_setzen(objekt_id, **felder)` — Ändert Felder eines frei positionierten Objekts (``daten``, ``breite``, ``hoehe``, ``bilddaten`` …) in einem Schritt.
-  - `frei_daten_lesen(art)` — Die Daten des gewählten freien Objekts dieser Art (WordArt, Form, SmartArt …) oder ``None``.
-  - `frei_daten_still(art, **kw)` — Daten des gewählten freien Objekts ändern, ohne das Bild neu zu zeichnen.
-  - `frei_einfuegen(art, daten)` — Ein freies Objekt dieser Art mit diesen Daten einfügen und auswählen. → Id.
-  - `web()`
-  - `set_web(an)`
-  - `set_gliederung(an)` — Gliederungsansicht: nur die Überschriften des Dokuments.
-  - `set_marken(an)`
-  - `set_gitter(an)`
-  - `set_zeilenfokus(an)`
-  - `set_lesehilfe(papier, buchstaben, wort)` — Lesehilfe: Blattfarbe sowie zusätzlicher Buchstaben- und Wortabstand (Bildpunkte).
-  - `set_zeilenluft(faktor)`
-  - `set_versteckt_zeigen(an)`
-  - `setAcceptDrops(an)`
-  - `set_silbenfarben(k)` — Lesehilfe „Silbenfarben“ (``k``: ``SilbenEinstellung`` vom Framework): reine Anzeige, das Dokument bleibt unverändert.
-  - `set_lesefokus(groesser, zurueck)` — Lesehilfe: Alles außer dem Absatz der Schreibmarke tritt zurück (``zurueck`` kleiner als 1 = blasser).
-  - `objekt_verschieben(objekt_id, seite, rect)` — Setzt ein frei positioniertes Objekt an das Rechteck ``rect`` (Seitenkoordinaten der Seite ``seite``): Es hängt danach am Absatz, der dort
-  - `objekt_ebene(wohin)` — Stapelreihenfolge des gewählten Objekts: ``vorn``, ``hinten``, ``vor``, ``zurueck``.
-  - `objekt_loeschen()`
 
 ### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_objekte.py`
 
@@ -13353,7 +13431,6 @@ Objekte im Editor: Auswahl, Angaben und Ändern von Bildern, Formen, Textfeldern
   - `_frei_treffer()` — [(Schlüssel, Angabe, Rechteck in der Ansicht, hinten, Seite)] — wie ``_frei_liste`` ohne Bild (für Diagramm-, SmartArt- und Freiformbedienung).
   - `_frei_angabe()` — Die Angabe des gewählten freien Objekts oder ``None``.
   - `_frei_abbilden(r, a, rr)`
-  - `window()`
   - `teil_klick(pos)` — Klick in das gewählte Diagramm oder SmartArt: wählt den Teil bzw. Knoten darunter.
   - `freiform_ereignis(art, ev)` — Maus im Punktebearbeitungsmodus der Freiform (Zeichentools ▸ Form bearbeiten); ``True``, wenn das Ereignis dazu gehört.
   - `freiform_taste(ev)`
@@ -13557,8 +13634,6 @@ Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigatio
 
 Kopf- und Fußzeile auf dem Blatt bearbeiten; Notenfeld.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/dokumentansicht/kopffuss/absatz_knopf.py`
 
@@ -13748,33 +13823,6 @@ Ausrichtung und Zeichenformat der Zeile im Feld (Kopf- oder Fußzeile auf dem Bl
   - `format_loeschen()` — „Formatierung löschen“: Schrift, Größe, F/K/U, Farbe der aktiven Zeile zurück auf die Vorgabe (die Seitenzahl-Felder bleiben).
   - `format_lesen()` — Das Zeichenformat der aktiven Zeile mit den Namen der Start-Werkzeuge (für deren Schalterstellung).
 
-## `vcl/qt/widgets/menues`
-
-### `vcl/qt/widgets/menues/__init__.py`
-
-Paket.
-
-
-### `vcl/qt/widgets/menues/befehlsliste.py`
-
-Befehle des Bandes: Aktionsname aus register.json → Funktion.
-
-- **class `Befehle`**(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeiteBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TextBefehle, TextToolsBefehle, VerweiseBandBefehle) — Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``kern/befehle/*``.
-  - `__init__(win)`
-  - `ed()`
-  - `_teile(name)` — 'w.setzePapier:["a4"]' → ('w_setzePapier', ['a4'])
-  - `hat(name)`
-  - `tun(name, knopf)`
-  - `zustand(name)`
-  - `kann(name)` — Ob der Befehl gerade geht (Befehl ``kann_<name>``); ``None``: keine eigene Bedingung.
-  - `band_feld(name)` — Ein Eingabefeld fürs Band (Befehl ``feld_<name>``), z. B. die Nummer des Datensatzes im Seriendruck.
-  - `symbolname(name)` — Symbol, das ein Knopf nach seiner letzten Wahl zeigt (Befehl ``symbolname_<name>``); ``None``: der Knopf behält seins.
-  - `haken_wert(item)` — Haken eines Menüpunkts: Zustandsfrage des Menüeintrags (z. B. w.randVorgabeJetzt) gegen sein Argument.
-  - `klappe(name)`
-  - `_traege_klappe(bauer)` — Leeres Menü mit Platzhalterzeile; beim ersten Aufklappen wird es mit dem echten Inhalt gefüllt.
-  - `_popup(menue)` — Menü an der Mausposition zeigen (eigene Stelle, damit Tests es abfangen können).
-  - `fehlende(namen)`
-
 ## `vcl/qt/widgets/menues/backstage`
 
 ### `vcl/qt/widgets/menues/backstage/__init__.py`
@@ -13885,7 +13933,7 @@ Objektformatierung in der Backstage-Seitenleiste.
   - `diagrammformat_seitenleiste()` — „Formatieren“ in den Diagrammtools: die Seitenleiste „Formatierung“ für den gewählten Diagrammteil öffnen; Änderungen gelten sofort.
   - `_format_folgen(schluessel, lesen)` — Gemeinsam für alle Bereiche „Formatierung“: ist er offen, zeigt er die Werte des neu gewählten Objekts (``lesen(editor)`` -> Werte oder None).
   - `diagrammformat_folgen()` — Wählt der Benutzer einen anderen Diagrammteil, zeigt der offene Bereich dessen Format.
-  - `_objekt_text_verbinden()` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``editor/objekte/frei_objekt.py``).
+  - `_objekt_text_verbinden()` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``).
   - `_zeichen_masse(e)` — Höhe und Breite im Reiter Zeichentools (``bild_…``) und Bildtools (``bt_…``) mit dem markierten Bild abgleichen.
   - `_tabelle_masse(e)` — Zahlenfelder Höhe/Breite im Reiter Tabellentools (``tab_…``) mit der Zeile und Spalte der Schreibmarke abgleichen.
   - `objektformat_folgen()` — Wechsler der Seitenleiste „Formatierung“ bei neuer Auswahl: Ist ein Format-Bereich (Objekt, SmartArt, Diagramm) offen, zeigt der zur
@@ -13909,14 +13957,39 @@ Zusammensetzung der Backstage-Bausteine.
 
 - **class `BackstageBaustein`**(BackstageObjektformatBaustein, BackstageDokumentBaustein, BackstageSeitenleistenBaustein, BackstageNavigationBaustein, BackstageFensterBaustein) — Datei-Ansicht (Backstage). Baustein von MainWindow.
 
+## `vcl/qt/widgets/menues/befehle`
+
+### `vcl/qt/widgets/menues/befehle/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.menues.befehle``: die Befehlsliste, die die Befehle aller Reiter zusammenführt. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/menues/befehle/befehlsliste.py`
+
+Befehle des Bandes: Aktionsname aus register.json → Funktion.
+
+- **class `Befehle`**(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TextBefehle, TextToolsBandBefehle, VerweiseBandBefehle) — Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/qt/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/qt/widgets/ribbon/``.
+  - `__init__(win)`
+  - `ed()`
+  - `_teile(name)` — 'w.setzePapier:["a4"]' → ('w_setzePapier', ['a4'])
+  - `hat(name)`
+  - `tun(name, knopf)`
+  - `zustand(name)`
+  - `kann(name)` — Ob der Befehl gerade geht (Befehl ``kann_<name>``); ``None``: keine eigene Bedingung.
+  - `band_feld(name)` — Ein Eingabefeld fürs Band (Befehl ``feld_<name>``), z. B. die Nummer des Datensatzes im Seriendruck.
+  - `symbolname(name)` — Symbol, das ein Knopf nach seiner letzten Wahl zeigt (Befehl ``symbolname_<name>``); ``None``: der Knopf behält seins.
+  - `haken_wert(item)` — Haken eines Menüpunkts: Zustandsfrage des Menüeintrags (z. B. w.randVorgabeJetzt) gegen sein Argument.
+  - `klappe(name)`
+  - `_traege_klappe(bauer)` — Leeres Menü mit Platzhalterzeile; beim ersten Aufklappen wird es mit dem echten Inhalt gefüllt.
+  - `_popup(menue)` — Menü an der Mausposition zeigen (eigene Stelle, damit Tests es abfangen können).
+  - `fehlende(namen)`
+
 ## `vcl/qt/widgets/menues/dropdown`
 
 ### `vcl/qt/widgets/menues/dropdown/__init__.py`
 
 Dropdown- und Menübausteine.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/menues/dropdown/auswahlfeld.py`
 
@@ -13989,22 +14062,6 @@ Dropdown im Kopf eines Abschnitts („FÜLLUNG ▾ [Feld ▾]“, „LINIE ▾ [
   - `an(abschnitt)` — Rechts in den Kopf des ``Abschnitt`` setzen (hinter den Streckungsraum).
   - `_popup()`
   - `paintEvent(_e)` — Ein Feld wie die übrigen der Seitenleiste (Farbfeld „Automatisch“): Rahmen, Hintergrund und Rundung vom Thema, darin nur das Ergebnis und der Pfeil.
-
-### `vcl/qt/widgets/menues/dropdown/kopf_menue_mixin.py`
-
-Dropdowns in den Köpfen von „FÜLLUNG“ und „LINIE“ des Diagramm-Panels (Vorlage): Mixin vor ``ObjektFormatPanel``.
-
-- `_hex(farbe)`
-- **class `KopfMenueMixin`**
-  - `_kopf_menues_bauen()`
-  - `_fuell_voreinstellung(schluessel)`
-  - `_linien_voreinstellung(schluessel)`
-  - `_fuell_spec()`
-  - `_fuell_schluessel()`
-  - `_linien_spec()`
-  - `_linien_schluessel()`
-  - `_kopf_aktualisieren()`
-  - `_felder_zeigen()`
 
 ### `vcl/qt/widgets/menues/dropdown/menue_liste.py`
 
@@ -14081,21 +14138,6 @@ Der Pfeil am Hauptreiter („DIAGRAMM OPTIONEN ▾“): öffnet die Liste der Te
   - `_waehlen(schluessel)`
   - `_oeffnen()`
 
-### `vcl/qt/widgets/menues/dropdown/text_kopf_menue_mixin.py`
-
-Dropdowns in den Köpfen von „TEXTFÜLLUNG“ und „TEXTKONTUR“ der Textoptionen des Diagramms (Vorlage): Mixin vor ``TexteffektPanel``/``_TextPanel``.
-
-- `text_fuell_menue(parent, aktuell)` — „Keine Füllung“, die Farbpalette und graduelle Füllung (Muster und Struktur gibt es beim Text nicht).
-- `_text_bild(text, groesse)`
-- **class `TextKopfMenueMixin`**
-  - `_text_kopf_bauen()`
-  - `_text_fuell_wahl(schluessel)`
-  - `_text_fuell_schluessel()`
-  - `_text_linien_schluessel()`
-  - `_text_kopf_aktualisieren()`
-  - `_neu(*a)`
-  - `_setze_fuellung(w)`
-
 ### `vcl/qt/widgets/menues/dropdown/voreinstellung_menue.py`
 
 Auswahl von Voreinstellungen als Popup mit Bildchen in Abschnitten (Schatten: Kein, Außen, Innen, Perspektive; Leuchten; Spiegelung;
@@ -14119,83 +14161,12 @@ Dropdown-Zeile: die eine Gestalt jeder Zeilentaste in aufklappenden Fenstern (Me
 
 Unterpaket ``auswahl`` von ``vcl.qt.widgets.menues.dropdown``.
 
-- `__getattr__(name)`
-- `__dir__()`
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/farb_feld.py`
-
-Farb feld: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farbpalette`` herausgelöst.
-
-- **class `FarbFeld`**(QPushButton) — Knopf für Dialoge, der seine Farbe zeigt; ein Klick öffnet die Palette. ``farbe`` ist ein Hex-Text ('' = keine).
-  - `__init__(farbe, titel, keine_text, parent, verlauf)`
-  - `setFarbe(farbe)`
-  - `_waehle()`
-  - `_zeige_popup(pal)`
-  - `_uebernehmen(c)`
-  - `_zeige()` — Ruhig und sachlich: ein kleines Farbfeld mit Rand und der Name daneben — kein Knopf, der selbst bunt wird.
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/farb_knopf.py`
-
-Farb knopf: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farbpalette`` herausgelöst.
-
-- **class `FarbKnopf`**(QToolButton) — Geteilter Knopf fürs Band: Klick auf das Symbol wendet die letzte Farbe an, der Pfeil klappt die Palette auf.
-  - `__init__(symbol, text, farbe, *, keine_text, titel, parent)`
-  - `menu_neu()`
-  - `_gewaehlt(c)`
-  - `_balken()`
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/farb_palette.py`
-
-Farb palette: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farbpalette`` herausgelöst.
-
-- `weitere_farben_unter(parent, fertig, start, titel)` — Wie ``weitere_farben``, aber als Unterfenster: Liegt ``parent`` in einem ``FensterStapel``, öffnet sich „Farben“ als Seite im selben Fenster;
-- **class `FarbPalette`**(MenueListe) — Popup mit „Keine Farbe“, Themenfarben (Grundfarben + Abstufungen), Standardfarben, zuletzt Benutzten, „Weitere Farben …“.
-  - `__init__(parent, *, keine_text, start, titel, zuletzt, weitere, verlauf, verlauf_titel, weitere_text, automatisch, pipette, standard, reihen)`
-  - `zusatz_eintrag(text, aktion)` — Ein weiterer Eintrag unter „Weitere Farben …“ (z. B. „Rahmen und Schattierung …“); schließt die Palette und ruft ``aktion``.
-  - `_titel_zeile(text)`
-  - `_keine_symbol()`
-  - `_raster(zeilen)`
-  - `waehle(farbe)` — Farbe übernehmen: merken, melden, Popup schließen.
-  - `_pipette()` — „Pipette“: eine Farbe vom Bildschirm aufnehmen.
-  - `_weitere()`
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/farbpalette.py`
-
-- `weitere_farben(parent, start, titel)` — „Weitere Farben …“: das Fenster „Farben“ (Standard · Benutzerdefiniert · Erweitert). Gibt die Farbe zurück oder ``None`` bei Abbruch.
-- `farb_symbol(farbe, groesse)`
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/farbpalette_hilfen.py`
-
-Farbpalette hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farbpalette`` herausgelöst.
-
-- **class `_Kachel`**(QWidget) — Ein Farbfeld der Palette; meldet Überfahren und Klick an die Palette.
-  - `__init__(palette, farbe, seite)`
-  - `enterEvent(e)`
-  - `leaveEvent(e)`
-  - `mouseReleaseEvent(e)`
-  - `paintEvent(e)`
-- **class `_VerlaufKachel`**(_Kachel) — Kachel der Zeile „Graduelle Füllung“: ein Farbverlauf von hell nach dunkel in der Farbe; ein Klick meldet die Farbe als Verlauf.
-  - `mouseReleaseEvent(e)`
-  - `paintEvent(e)`
-- **class `_BildKachel`**(_Kachel) — Kachel einer Bildreihe („Musterfüllung“, „Strukturfüllung“): zeigt ein Bild; ein Klick meldet ihren Schlüssel.
-  - `__init__(palette, schluessel, bild, tipp, seite)`
-  - `enterEvent(e)`
-  - `leaveEvent(e)`
-  - `mouseReleaseEvent(e)`
-  - `paintEvent(e)`
-
-### `vcl/qt/widgets/menues/dropdown/auswahl/rahmen_menue.py`
-
-Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen): ein Dropdown-Baustein, erbt alles von ``MenueListe``.
-
-- **class `RahmenMenue`**(MenueListe) — Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen). Meldet die gewählten Seiten.
-  - `__init__(parent, *, innen, mehr_text, mehr)` — ``innen``: True = beide inneren Linien (Tabelle), ``"h"`` = nur die waagerechte (Absätze), False = keine.
 
 ### `vcl/qt/widgets/menues/dropdown/auswahl/raster_auswahl.py`
 
 Kachel-Auswahl: ein Popup mit Bildchen im Raster und einem „Mehr …“-Fuß (Aufzählung, Vorlagen, Ränder, Deckblätter …).
 
-- `_symbol(bild, groesse, blass)` — Aus QIcon, QPixmap oder einer Zeichenfunktion ``f(QPainter, QRectF)`` ein Symbol machen; ``blass``: für Graues (nicht möglich).
+- `raster_symbol(bild, groesse, blass)` — Aus QIcon, QPixmap oder einer Zeichenfunktion ``f(QPainter, QRectF)`` ein Symbol machen; ``blass``: für Graues (nicht möglich).
 - `textkachel(text, pixel)` — Zeichenfunktion für eine Kachel, die nur ein Zeichen oder kurzes Wort zeigt (Symbole, Einheiten).
 - `zeilenkachel(bild, titel, angaben, spalten, bild_breite, titel_fett)` — Zeichenfunktion für eine Listenzeile: links ein Bildchen (Zeichner), daneben der Titel fett und darunter die Angaben,
 - **class `RasterAuswahl`**(MenueListe) — Meldet den Schlüssel der gewählten Kachel.
@@ -14205,7 +14176,7 @@ Kachel-Auswahl: ein Popup mit Bildchen im Raster und einem „Mehr …“-Fuß (
   - `bild_setzen(schluessel, bild, beschriftung)` — Bild und Tipp einer vorhandenen Kachel wechseln (z. B. „zuletzt verwendet“ vor dem Aufklappen).
   - `abschnitt(titel)` — Neuer Abschnitt mit eigener Überschrift und eigenem Raster darunter (z. B. „Benutzerdefinierte Symbole:“).
   - `kacheln(eintraege, aktuell)` — ``eintraege``: Liste aus (schluessel, beschriftung, bild).
-  - `fuss(text, aktion)` — Zeile unter dem Raster, z. B. „Weitere Aufzählungszeichen …“.
+  - `fuss(text, aktion, symbol, einrechnen, als_knopf)` — Zeile unter dem Raster, z. B. „Weitere Aufzählungszeichen …“, auf Wunsch mit Symbol davor. ``einrechnen``: die Zeile zählt zur Höhe
   - `trenner()` — Dünne Linie im Fuß (vor „Benutzerdefinierte Seitenränder …“ u. ä.).
   - `kopf(widget)` — Eine Leiste über den Kacheln (z. B. „Stil \| Hochformat \| Querformat“ bei den Deckblättern).
   - `leeren(groesse)` — Alle Kacheln entfernen (auf Wunsch mit neuer Kachelgröße), um sie neu zu füllen; Kopf und Fuß bleiben.
@@ -14256,14 +14227,100 @@ Zellenraster: wie in der Vorlage die Tabelle einfügen — mit der Maus über Ze
   - `waehle(zeilen, spalten)`
   - `fuss(text, aktion)`
 
+## `vcl/qt/widgets/menues/dropdown/auswahl/farben`
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.menues.dropdown.auswahl.farben``: Farbpalette, Farbfeld und Farbknopf mit dem Farbwähler. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_feld.py`
+
+Farb feld: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+
+- **class `FarbFeld`**(QPushButton) — Knopf für Dialoge, der seine Farbe zeigt; ein Klick öffnet die Palette. ``farbe`` ist ein Hex-Text ('' = keine).
+  - `__init__(farbe, titel, keine_text, parent, verlauf)`
+  - `setFarbe(farbe)`
+  - `_waehle()`
+  - `_zeige_popup(pal)`
+  - `_uebernehmen(c)`
+  - `_zeige()` — Ruhig und sachlich: ein kleines Farbfeld mit Rand und der Name daneben — kein Knopf, der selbst bunt wird.
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_knopf.py`
+
+Farb knopf: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+
+- **class `FarbKnopf`**(QToolButton) — Geteilter Knopf fürs Band: Klick auf das Symbol wendet die letzte Farbe an, der Pfeil klappt die Palette auf.
+  - `__init__(symbol, text, farbe, *, keine_text, titel, parent)`
+  - `menu_neu()`
+  - `_gewaehlt(c)`
+  - `_balken()`
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_palette.py`
+
+Farb palette: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+
+- `weitere_farben_unter(parent, fertig, start, titel)` — Wie ``weitere_farben``, aber als Unterfenster: Liegt ``parent`` in einem ``FensterStapel``, öffnet sich „Farben“ als Seite im selben Fenster;
+- **class `FarbPalette`**(MenueListe) — Popup mit „Keine Farbe“, Themenfarben (Grundfarben + Abstufungen), Standardfarben, zuletzt Benutzten, „Weitere Farben …“.
+  - `__init__(parent, *, keine_text, start, titel, zuletzt, weitere, verlauf, verlauf_titel, weitere_text, automatisch, pipette, standard, reihen)`
+  - `zusatz_eintrag(text, aktion)` — Ein weiterer Eintrag unter „Weitere Farben …“ (z. B. „Rahmen und Schattierung …“); schließt die Palette und ruft ``aktion``.
+  - `_titel_zeile(text)`
+  - `_keine_symbol()`
+  - `_raster(zeilen)`
+  - `waehle(farbe)` — Farbe übernehmen: merken, melden, Popup schließen.
+  - `_pipette()` — „Pipette“: eine Farbe vom Bildschirm aufnehmen.
+  - `_weitere()`
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farbpalette.py`
+
+- `weitere_farben(parent, start, titel)` — „Weitere Farben …“: das Fenster „Farben“ (Standard · Benutzerdefiniert · Erweitert). Gibt die Farbe zurück oder ``None`` bei Abbruch.
+- `farb_symbol(farbe, groesse)`
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farbpalette_hilfen.py`
+
+Farbpalette hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+
+- **class `_Kachel`**(QWidget) — Ein Farbfeld der Palette; meldet Überfahren und Klick an die Palette.
+  - `__init__(palette, farbe, seite)`
+  - `enterEvent(e)`
+  - `leaveEvent(e)`
+  - `mouseReleaseEvent(e)`
+  - `paintEvent(e)`
+- **class `_VerlaufKachel`**(_Kachel) — Kachel der Zeile „Graduelle Füllung“: ein Farbverlauf von hell nach dunkel in der Farbe; ein Klick meldet die Farbe als Verlauf.
+  - `mouseReleaseEvent(e)`
+  - `paintEvent(e)`
+- **class `_BildKachel`**(_Kachel) — Kachel einer Bildreihe („Musterfüllung“, „Strukturfüllung“): zeigt ein Bild; ein Klick meldet ihren Schlüssel.
+  - `__init__(palette, schluessel, bild, tipp, seite)`
+  - `enterEvent(e)`
+  - `leaveEvent(e)`
+  - `mouseReleaseEvent(e)`
+  - `paintEvent(e)`
+
+## `vcl/qt/widgets/menues/dropdown/auswahl/rahmen`
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/rahmen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.menues.dropdown.auswahl.rahmen``: das Rahmenmenü über der Linienwahl. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/menues/dropdown/auswahl/rahmen/rahmen_menue.py`
+
+Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen): ein Dropdown-Baustein, erbt alles von ``MenueListe``.
+
+- **class `RahmenMenue`**(MenueListe) — Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen). Meldet die gewählten Seiten.
+  - `__init__(parent, *, innen, mehr_text, mehr)` — ``innen``: True = beide inneren Linien (Tabelle), ``"h"`` = nur die waagerechte (Absätze), False = keine.
+
 ## `vcl/qt/widgets/menues/dropdown/objektmenues`
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/__init__.py`
 
 Unterpaket ``objektmenues`` von ``vcl.qt.widgets.menues.dropdown``. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
+
+### `vcl/qt/widgets/menues/dropdown/objektmenues/band_register.py`
+
+Dem Band bekannt: Name im Plan → Baustein. Die Menüs, Galerien und Felder der Objektmenüs gehen vor die gleichnamigen ``menue_…``/``galerie_…``
+
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/bild_diagramm_menues.py`
 
@@ -14275,7 +14332,6 @@ Menüs und Galerien der Reiter „Bildtools“ und „Diagrammtools“ (nur Auss
 - `stil_bild(nr, groesse)` — Vorschau des Diagrammstils ``nr`` (``diagramm.STILE``): Grund, Raster und Schrift wie im fertigen Diagramm, mit drei Säulenreihen.
 - `_stilname(nr)`
 - `diagramm_stile_menue(b)` — Alle Diagrammstile als Kacheln (Name im Tipp); die Wahl ist ``diagrammStil``.
-- `diagramm_stile_galerie(b)` — Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``).
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/diagramm_popups.py`
 
@@ -14307,6 +14363,7 @@ Popups der Schnellleiste am Diagramm und die Klappen der Diagrammtools — ein B
 - `farben_popup(b, einzeln)`
 - `filter_popup(b)`
 - `diagramm_bereich_feld(b)` — Auswahlfeld „Diagrammbereich“ der Diagrammtools: oben die Liste der Teile (zeigt den gewählten), darunter „Formatieren“ und
+- `diagramm_stile_galerie(b)` — Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``).
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/diagramm_sinnbild.py`
 
@@ -14319,7 +14376,7 @@ Sinnbild eines Diagramms aus seinen Angaben: grau gezeichnetes Strichbild wie di
 - `_saeulen(p, fl, angaben, el, tab, n, farben)` — Die Beispielsäulen mit Datenbeschriftung (an der gewählten Lage), Fehlerindikatoren und den Marken der waagerechten Achse. → die Säulen.
 - `_tabelle(p, tab, n, mittel)`
 - `_trendlinie(p, fl, art, saeulen, dunkel)` — Die Trendlinie in ihrer Art: Gerade, bis zum Rand verlängerte Gerade (Prognose), Kurve (exponentiell), Zug durch die Mittel (gleitend).
-- `sinnbild(angaben, groesse)` — Strichbild des Diagramms mit den Angaben ``angaben`` in der Größe ``groesse``: Titelbalken, Legende (Lage), Datenbeschriftungen,
+- `diagramm_strichbild(angaben, groesse)` — Strichbild des Diagramms mit den Angaben ``angaben`` in der Größe ``groesse``: Titelbalken, Legende (Lage), Datenbeschriftungen,
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/form_menues.py`
 
@@ -14341,6 +14398,22 @@ Popup der Füllung im Kopf (Vorlage): „Keine Füllung“, Designfarben (10 × 
 - **class `FuellPalette`**(FarbPalette) — Die Farbpalette des Programms als Popup der Füllung im Kopf; meldet den Schlüssel statt einer Farbe.
   - `__init__(parent, aktuell, **kw)`
 - `fuell_menue(parent, aktuell)`
+
+### `vcl/qt/widgets/menues/dropdown/objektmenues/kopf_menue_mixin.py`
+
+Dropdowns in den Köpfen von „FÜLLUNG“ und „LINIE“ des Diagramm-Panels (Vorlage): Mixin vor ``ObjektFormatPanel``.
+
+- `_hex(farbe)`
+- **class `KopfMenueMixin`**
+  - `_kopf_menues_bauen()`
+  - `_fuell_voreinstellung(schluessel)`
+  - `_linien_voreinstellung(schluessel)`
+  - `_fuell_spec()`
+  - `_fuell_schluessel()`
+  - `_linien_spec()`
+  - `_linien_schluessel()`
+  - `_kopf_aktualisieren()`
+  - `_felder_zeigen()`
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/layout_optionen.py`
 
@@ -14388,6 +14461,12 @@ Die Popups für ein markiertes Bild oder eine Form: Formstile, Füllung, Kontur 
 - `formstil_werte(schluessel)` — Füllung und Kontur des Stils ``z{Zeile}{Spalte}`` für Bilder und Textfelder: {"fuell": …, "rand": …} (``None`` = keine). Die Werte kommen aus
 - `formstil_zeichner(schluessel)` — Zeichnet die Kachel „Abc“ des Stils: Füllung (auch Verlauf), Rand und Schrift in passender Farbe.
 - `formstile(parent)` — Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“.
+- `formstile_menue(parent, editor_holen)` — Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit).
+
+### `vcl/qt/widgets/menues/dropdown/objektmenues/schnelllayouts.py`
+
+Schnelllayouts der Diagramme: die Vorgaben und ihre Reihenfolge in der Anzeige.
+
 
 ### `vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py`
 
@@ -14398,10 +14477,10 @@ Menüs, Galerie und Miniaturen für SmartArt (Reiter „SmartArt-Design“, Schn
 - **class `_Auffrischend`**(MenueListe) — Ein Menü, das seine Zeilen bei jedem Öffnen neu bewertet (grau, Haken) — das Band baut ein Menü nur einmal.
   - `__init__(bau, parent)`
   - `_neu()`
-- `form_menue(b)`
-- `level_menue(b)`
-- `hierarchie_menue(b, mit_rechts_links)` — Die Layoutvarianten des Organigramms; ``mit_rechts_links``: oben noch „Layout von rechts nach links“ (Schnellleiste am Knoten).
-- `layout_menue(b)` — „Layout ändern“: die 15 Layouts des Katalogs mit ihren Anzeigenamen; das gewählte trägt einen Haken.
+- `smartart_form_menue(b)`
+- `smartart_level_menue(b)`
+- `smartart_hierarchie_menue(b, mit_rechts_links)` — Die Layoutvarianten des Organigramms; ``mit_rechts_links``: oben noch „Layout von rechts nach links“ (Schnellleiste am Knoten).
+- `smartart_layout_menue(b)` — „Layout ändern“: die 15 Layouts des Katalogs mit ihren Anzeigenamen; das gewählte trägt einen Haken.
 - `stil_bild(nr, groesse, blau)` — Zwei übereinanderstehende Kästen im Formenstil ``nr`` (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D).
 - `stile_menue(b)`
 - `stile_galerie(b)`
@@ -14435,6 +14514,148 @@ Menüs, Galerie und Miniaturen für SmartArt (Reiter „SmartArt-Design“, Schn
 - `_m_segmentzyklus(p, W, H, c)`
 - `zeichne_miniatur(p, r, schluessel, grau)` — Zeichnet die Miniatur des Layouts in ``r``.
 - `miniatur(schluessel, grau, groesse)`
+
+### `vcl/qt/widgets/menues/dropdown/objektmenues/smartart_stil_kacheln.py`
+
+Stilkacheln im Band „SmartArt-Design“ nach der Vorlage: Organigramm-Motiv (ein Kasten oben, zwei unten, Linien) in den fünf Stilen.
+
+- `stil_bild_org(nr, groesse, blau)`
+- `stile_menue_org(b)`
+- `stile_galerie_org(b)`
+
+### `vcl/qt/widgets/menues/dropdown/objektmenues/text_kopf_menue_mixin.py`
+
+Dropdowns in den Köpfen von „TEXTFÜLLUNG“ und „TEXTKONTUR“ der Textoptionen des Diagramms (Vorlage): Mixin vor ``TexteffektPanel``/``_TextPanel``.
+
+- `text_fuell_menue(parent, aktuell)` — „Keine Füllung“, die Farbpalette und graduelle Füllung (Muster und Struktur gibt es beim Text nicht).
+- `_text_bild(text, groesse)`
+- **class `TextKopfMenueMixin`**
+  - `_text_kopf_bauen()`
+  - `_text_fuell_wahl(schluessel)`
+  - `_text_fuell_schluessel()`
+  - `_text_linien_schluessel()`
+  - `_text_kopf_aktualisieren()`
+  - `_neu(*a)`
+  - `_setze_fuellung(w)`
+
+## `vcl/qt/widgets/menues/kontext`
+
+### `vcl/qt/widgets/menues/kontext/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.menues.kontext``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/menues/kontext/kontextmenue.py`
+
+Das Rechtsklick-Menü des Textes, deutsch und in der Reihenfolge der Vorlage: Zwischenablage, Format übertragen, Schriftart, Absatz,
+
+- `_symbole()`
+- `menue_bauen(editor, fenster)` — Das Menü für den Editor ``editor`` des Fensters ``fenster``; der Aufrufer zeigt es und löscht es danach.
+- `_symbol(name)`
+- `_tabellenmenue(m, punkt, b, editor, lesen, auswahl)` — Das Menü in einer Tabelle (Reihenfolge der Vorlage): Zwischenablage · Zeilen/Spalten/Zellen · Rahmen, Anpassen, Ausrichtung, Eigenschaften.
+- `objektmenue_bauen(editor, fenster)` — Das Rechtsklick-Menü eines gewählten Objekts (Bild, Form, Textfeld, Diagramm, SmartArt …): Zwischenablage, Layout, Anordnen, Größe, Alternativtext,
+- `_smartartmenue(m, punkt, b, editor, lesen)` — Arbeitsmodus SmartArt: Text und Bildfeld des gewählten Knotens, Formen, Ebenen, Aufzählung und Layout — die Befehle und Klappen des Bandes
+- `_diagrammmenue(m, punkt, editor, lesen)` — Arbeitsmodus Diagramm: Zurücksetzen, Diagrammtyp und Daten — die Befehle des Bandes (``diagrammtools.py``). → Text der Zeile „Formatieren“
+
+### `vcl/qt/widgets/menues/kontext/mini_leiste.py`
+
+Minisymbolleiste: schwebende Leiste mit den häufigsten Formaten über der Auswahl oder am Rechtsklick.
+
+- `_symbole()`
+- **class `MiniLeiste`**(QFrame)
+  - `__init__(fenster)`
+  - `_stil_setzen()` — Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``vcl/qt/widgets/bausteine/farben/thema/thema.py``).
+  - `_anordnen(tabelle)` — Die beiden Zeilen für den Text- oder den Tabellenmodus füllen (die Knöpfe sind dieselben, nur Auswahl und Reihenfolge wechseln).
+  - `_tabellenzeile()` — „Einfügen ▾“ und „Löschen ▾“ als große Symbolknöpfe mit Beschriftung darunter (wie in der Vorlage); Menüs aus ``kern/tabellenaktionen.py``.
+  - `_aktionsmenue(b, aktionen)`
+  - `tabellenmodus()` — Tabellenmodus (Regel im Kern, abgefragt über ``writer.funktionen.objekte``): mehrere Zellen oder die ganze Tabelle markiert, über den Verschiebegriff gewählt oder
+  - `_modus_anwenden()` — Knöpfe des Modus anordnen; ``True``, wenn sich der Modus geändert hat (Größe und Platz müssen neu gesetzt werden).
+  - `_ausrichtung_menue()`
+  - `_rahmen_menue()`
+  - `_menue_setzen(b, tun)` — Das Menü ist dasselbe wie im Band (Einfügen, Farbpaletten mit „Zuletzt benutzt“ und Vorschau, Zeilenabstand); es entsteht nach jeder Wahl neu.
+  - `_nach_farbe(b, tun)`
+  - `_schrift(name)`
+  - `_groesse(text)`
+  - `_tun(tun)`
+  - `aktualisieren()`
+  - `zeigen(editor, global_pos, rechtsklick, menue)` — Über global_pos zeigen; am Rechtsklick richtet sich die Leiste nach dem Menü (menue = dessen Größe) und überlappt es nie.
+  - `_platzieren()` — Größe neu messen und die Leiste über (bzw. am Rechtsklick neben) ``_pos`` setzen; überlappt das Menü nie.
+  - `_neben_menue(p, menue, g)` — Platz für die Leiste um das Kontextmenü: über dem Klickpunkt, sonst unter, sonst neben dem Menü; nie überlappend.
+  - `_pruefen(editor)`
+- **class `_Zu`**(QObject) — Schließt die Leiste bei Tastendruck, Mausrad und Fokusverlust des Editors.
+  - `__init__(leiste, editor)`
+  - `eventFilter(o, e)`
+
+## `vcl/qt/widgets/menues/tabellen`
+
+### `vcl/qt/widgets/menues/tabellen/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.menues.tabellen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/menues/tabellen/tabellenaktionen.py`
+
+Die Tabellenaktionen „Einfügen“ und „Löschen“ - eine gemeinsame Definition für Tabellentools, Mini-Leiste und Kontextmenü.
+
+- **class `Tabellenaktion`**(NamedTuple)
+
+## `vcl/qt/widgets/objektwerkzeuge/bild`
+
+### `vcl/qt/widgets/objektwerkzeuge/bild/__init__.py`
+
+Tür des Pakets ``vcl.qt.widgets.objektwerkzeuge.bild``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/objektwerkzeuge/bild/alternativtext_abschnitt.py`
+
+Abschnitt „ALTERNATIVTEXT“ (Titel und Beschreibung) für die Seite „Größe und Eigenschaften“ — nach der Vorlage.
+
+- **class `AlternativtextAbschnitt`**(Abschnitt)
+  - `__init__(parent, mit_titel, mit_dekorativ)`
+  - `_start(*_)`
+  - `setze(titel, text)` — Ohne Meldung; ein Feld mit dem Fokus (Eingabe läuft) bleibt unberührt.
+  - `_dekorativ(an)`
+  - `_felder_sperren(an)`
+  - `setze_dekorativ(an)` — Ohne Meldung.
+
+### `vcl/qt/widgets/objektwerkzeuge/bild/bild_alternativtext_panel.py`
+
+Seitenleiste „Alternativtext“ für ein Bild: Beschreibung und „Als dekorativ markieren“ (der Abschnitt ``AlternativtextAbschnitt``).
+
+- **class `BildAlternativtextPanel`**(QWidget)
+  - `__init__(parent, werte)`
+  - `werte()`
+  - `_melde()`
+  - `setze(werte)`
+
+### `vcl/qt/widgets/objektwerkzeuge/bild/bild_export.py`
+
+„Als Bild exportieren“: die Bildlayoutkarten und Einstellungen in der rechten Spalte des Datei-Menüs.
+
+- **class `_Karte`**(QAbstractButton) — Eine wählbare Karte mit Bildchen und Beschriftung; gewählt mit blauem Rand und Haken in der Ecke.
+  - `__init__(text, lang)`
+  - `sizeHint()`
+  - `paintEvent(_e)`
+  - `_bildchen(p, dunkel)`
+- **class `BildExportAnsicht`**(QWidget) — Bildexport als Seite in der zweiten Spalte des Datei-Menüs.
+  - `__init__(parent, startordner, dpi, exportieren, zurueck)`
+  - `_ordner_waehlen()`
+  - `_exportieren()`
+  - `_erstes_bild_oeffnen()`
+  - `_zielordner_oeffnen()`
+- `_abschnitt(titel, hilfe, layout)`
+- `_bilder_ordner()`
+
+### `vcl/qt/widgets/objektwerkzeuge/bild/bild_zoom.py`
+
+Das Fenster „Vergrößern“ (Lupe in der Schnellleiste am Bild): das Bild in seiner Auflösung ansehen, mit Regler und Mausrad zoomen.
+
+- **class `_Ansicht`**(QScrollArea) — Rollbereich, dessen Mausrad (mit oder ohne Strg) den Zoom ändert.
+  - `__init__(bei_zoom)`
+  - `wheelEvent(e)`
+- **class `BildZoomFenster`**(PanelFaehig, QDialog)
+  - `__init__(parent, bild, titel)`
+  - `aktualisieren(_w)` — Das Bild im gewählten Maßstab zeigen.
 
 ## `vcl/qt/widgets/objektwerkzeuge/diagramme`
 
@@ -14534,14 +14755,6 @@ Textoptionen eines Diagramm-Teils in der Seitenleiste: Textfüllung und -kontur,
   - `_nur_format()`
   - `_teil_einrichten(werte)`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/smartart_stil_kacheln.py`
-
-Stilkacheln im Band „SmartArt-Design“ nach der Vorlage: Organigramm-Motiv (ein Kasten oben, zwei unten, Linien) in den fünf Stilen.
-
-- `stil_bild_org(nr, groesse, blau)`
-- `stile_menue_org(b)`
-- `stile_galerie_org(b)`
-
 ## `vcl/qt/widgets/ribbon`
 
 ### `vcl/qt/widgets/ribbon/__init__.py`
@@ -14564,7 +14777,7 @@ Hilfswidgets und Kurztexte des Menübandes.
   - `resizeEvent(ev)`
   - `wheelEvent(ev)`
 - `_kurz(name)`
-- `_mit_kuerzel(name)` — Hinweistext eines Knopfes; steht der Name in der Kürzel-Tabelle (``oberflaeche/kuerzel.py``), kommt das Tastenkürzel dahinter.
+- `_mit_kuerzel(name)` — Hinweistext eines Knopfes; steht der Name in der Kürzel-Tabelle (``vcl/qt/widgets/bausteine/tastaturnavigation/kuerzel.py``), kommt das Tastenkürzel dahinter.
 - `_zweizeilig(text)`
 - **class `_ReiterLeiste`**(UeberlaufLeiste)
   - `mouseDoubleClickEvent(ev)`
@@ -14619,7 +14832,6 @@ Erzeugung der Menüband-Knöpfe und ihrer Menüs.
 
 Das Band (Register): Reiter → Gruppen → Knöpfe, gebaut aus ressourcen/register.json.
 
-- `lade_register()`
 - **class `RegisterBand`**(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersichtBaustein, BandStartBaustein, BandRaenderBaustein, BandZustandBaustein, BandStileBaustein, BandKnopfBaustein, BandGruppenBaustein, QWidget) — Kopfzeile (☰, Schnellzugriff, Reiter) und darunter das Band des gewählten Reiters.
   - `__init__(befehle, daten, cfg, schnell, kompakt)`
   - `bandfehler()`
@@ -14682,7 +14894,7 @@ Galerie und Vorschau der Formatvorlagen im Menüband.
 - **class `BandStileBaustein`** — Stellt die Formatvorlagen-Galerie und ihre Ereignisbehandlung bereit.
   - `_stile(spalten)`
   - `_stile_popup(unter)` — Alle Formatvorlagen als Galerie (Pfeil rechts neben der Reihe): Probe in der Vorlage, Name darunter; Überfahren zeigt live.
-  - `stile_aktualisieren()` — Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (editor/text/stile.py).
+  - `stile_aktualisieren()` — Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (core/formatvorlagen/zeichen/stile.py).
   - `eventFilter(obj, ev)`
 
 ### `vcl/qt/widgets/ribbon/band_uebersicht.py`
@@ -14730,6 +14942,38 @@ Oberfläche „Symbolleisten“: ☰ Menü + obere Leiste (Datei/Dokument) + unt
   - `_kontext_fuellen(plan)` — Die Kontext-Leiste leeren und mit den Knöpfen des Plans neu aufbauen (je Gruppe ein Trenner).
   - `_kontext_knopf(e)` — Der Knopf zu einem Eintrag des Plans: Befehlsknopf (``tun``) oder Aufklappknopf (``klappe`` mit Menü des Bands); sonst None.
   - `aktualisieren(hat_dokument)`
+
+## `vcl/qt/widgets/ribbon/abschnitte/aktionen`
+
+### `vcl/qt/widgets/ribbon/abschnitte/aktionen/__init__.py`
+
+Aktionen für Abschnitte.
+
+
+### `vcl/qt/widgets/ribbon/abschnitte/aktionen/aktionen.py`
+
+Aktionen für Abschnitte: Abschnittsumbruch einfügen und entfernen, zum vorigen oder nächsten Abschnitt springen, Abschnitt einrichten.
+
+- **class `AbschnitteAktionen`**
+  - `abschnittsumbruch(k, art)`
+  - `abschnittLoeschen(k)`
+  - `abschnittVorher(k)`
+  - `abschnittNaechster(k)`
+  - `abschnittNavigation(k)`
+  - `abschnittEinstellungen(k)`
+
+## `vcl/qt/widgets/ribbon/abschnitte/band`
+
+### `vcl/qt/widgets/ribbon/abschnitte/band/__init__.py`
+
+Zusammensetzung der Abschnittsbefehle für das Band.
+
+
+### `vcl/qt/widgets/ribbon/abschnitte/band/band_befehle.py`
+
+Baustein „Abschnitte“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die Aktionen zusammen.
+
+- **class `AbschnitteBandBefehle`**(AbschnitteAktionen)
 
 ## `vcl/qt/widgets/ribbon/ansicht/aktionen`
 
@@ -14788,7 +15032,7 @@ Paket.
 
 ### `vcl/qt/widgets/ribbon/ansicht/band/band_befehle.py`
 
-Baustein „Ansicht, Fenster, Zoom“ für ``Befehle`` (siehe ``farmwork/befehle_alt/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Ansicht, Fenster, Zoom“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `AnsichtBandBefehle`**(HilfeAktionen, OberflaecheAktionen, FensterAktionen, LayoutAktionen, AnsichtswahlAktionen, ZoomAktionen, LesenAktionen, AnsichtAnschluss)
 
@@ -14839,9 +15083,54 @@ Paket.
 
 ### `vcl/qt/widgets/ribbon/bearbeiten/band/band_befehle.py`
 
-Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``farmwork/befehle_alt/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `BearbeitenBandBefehle`**(ZwischenablageAktionen, AuswahlAktionen, SuchAktionen, BearbeitenKlappen, BearbeitenAnschluss)
+
+## `vcl/qt/widgets/ribbon/design/aktionen`
+
+### `vcl/qt/widgets/ribbon/design/aktionen/__init__.py`
+
+Aktionen und Klappen des Reiters „Entwurf“ (Designs).
+
+
+### `vcl/qt/widgets/ribbon/design/aktionen/aktionen.py`
+
+Aktionen des Reiters „Entwurf“: Design, Farbschema, Schriftpaar und Effekt setzen. Die Werte stehen im Vorlagenkatalog (``writer.vorlagenkatalog``).
+
+- **class `DesignAktionen`**
+  - `designSetzen(k, name)` — Design: Schrift der Überschriften und des Textes, Farbe der Überschriften — für das ganze Dokument (ein Schritt).
+  - `farbschemaSetzen(k, name)`
+  - `_farbe_eigen()`
+  - `schriftpaarSetzen(k, name)`
+  - `effektSetzen(k, name)` — Effekt an die markierte Form bzw. das markierte freie Bild; ist nichts markiert, an alle im Dokument.
+  - `designs(k)`
+  - `farbschema(k)`
+  - `designSchriften(k)`
+  - `designEffekte(k)`
+
+### `vcl/qt/widgets/ribbon/design/aktionen/klappen.py`
+
+Klappen (Galerien) des Reiters „Entwurf“ wie in der Vorlage: Designs, Farben, Schriftarten, Effekte.
+
+- **class `DesignKlappen`**
+  - `menue_designsKlappe()`
+  - `menue_farbenKlappe()`
+  - `menue_schriftartenKlappe()`
+  - `menue_effekteKlappe()`
+
+## `vcl/qt/widgets/ribbon/design/band`
+
+### `vcl/qt/widgets/ribbon/design/band/__init__.py`
+
+Zusammensetzung des Reiters „Entwurf“ (Designs) für das Band.
+
+
+### `vcl/qt/widgets/ribbon/design/band/band_befehle.py`
+
+Baustein „Entwurf“ (Designs) für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt Aktionen und Klappen zusammen.
+
+- **class `DesignBandBefehle`**(DesignAktionen, DesignKlappen)
 
 ## `vcl/qt/widgets/ribbon/diagramm`
 
@@ -14856,8 +15145,6 @@ Bedienelemente der Funktion „Diagramm“ (nur Qt): Aktionen, Klappen und Anzei
 
 Aktionen, Klappen und Anzeige-Port der Diagrammtools.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/ribbon/diagramm/aktionen/aktionen.py`
 
@@ -14922,14 +15209,138 @@ Die Verbindung eines Diagramms zu seiner Tabelle im Tabellenprogramm des Rechner
 
 Zusammensetzung der Diagrammtools für das Band.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `vcl/qt/widgets/ribbon/diagramm/band/band_befehle.py`
 
-Baustein „Diagrammtools“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Diagrammtools“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `DiagrammBandBefehle`**(DiagrammAktionen, DiagrammKlappen, DiagrammTabelle, DiagrammEreignisse, DiagrammAnschluss)
+
+## `vcl/qt/widgets/ribbon/einfuegen/aktionen`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/__init__.py`
+
+Aktionen und Klappen des Reiters „Einfügen“, je Funktionsgruppe eine Datei.
+
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/bausteine.py`
+
+Einfügen ▸ Schnellbausteine: AutoText-Liste, AutoText hinzufügen und das Fenster „Felder“.
+
+- **class `EinfuegenBausteine`**
+  - `menue_schnellbausteineKlappe()` — Schnellbausteine wie in der Vorlage: AutoText-Liste ▸ und Felder …
+  - `_bausteine_fuellen(m)` — AutoText-Liste wie in der Vorlage: die vier Seitenzahl-Texte, dann die eigenen und mitgelieferten Bausteine, zuletzt
+  - `_autotext_seite(teile)`
+  - `autotextHinzufuegen(k)` — Die Markierung als AutoText (Textbaustein) speichern; der Name kommt aus dem Fenster „AutoText erstellen“.
+  - `schnellbausteine(k)`
+  - `felder(k)` — Fenster „Felder“ (Schnellbausteine ▸ Felder …). TOC fügt ein echtes Inhaltsverzeichnis ein, TC einen ausgeblendeten
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/dateien.py`
+
+Einfügen ▸ Bild, Hyperlink, Objekt und Datei-Objekt und die Klappen „Objekt“ und „Bild“.
+
+- **class `EinfuegenDateien`**
+  - `bild(k)`
+  - `hyperlink(k)` — Fenster „Hyperlink“ (Datei oder Webseite, Aktuelles Dokument, E-Mail-Adresse).
+  - `objekt(k, als_symbol)` — Fenster „Objekt einfügen“: Inhalt einer Datei (Text, Bild) oder ein Dateisymbol mit Link.
+  - `_datei_einsetzen(pfad, art)` — Bild ins Dokument, Text (DOCX, ODT, RTF, TXT, MD) mit seinem Inhalt, alles andere als Dateisymbol mit Link.
+  - `dateiObjekt(k)` — „Datei-Objekt“ wie in der Vorlage: gleich das Fenster „Dateiobjekt einfügen“ (Lunivos Dateifenster); die gewählte Datei kommt
+  - `menue_objektKlappe()`
+  - `menue_bildKlappe()`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/seiten.py`
+
+Einfügen ▸ Seiten: Seitenumbruch, leere Seite, Kopf- und Fußzeile zeigen und die Klappen „Umbrüche“ und „Leere Seite“.
+
+- **class `EinfuegenSeiten`**
+  - `seitenumbruch(k)`
+  - `leereSeite(k, quer)` — Leere Seite: ein neues Blatt hinter der Seite der Schreibmarke (Vertikal/Horizontal; ohne Angabe wie die Seite davor).
+  - `kopfFussZeigen(k)`
+  - `menue_umbruecheKlappe()` — Umbrüche wie in der Vorlage: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche.
+  - `menue_leereSeiteKlappe()`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/seitenzahlen.py`
+
+Einfügen ▸ Seitenzahl: Vorgaben-Galerie, Fenster „Seitenzahl einfügen“, Seitenzahlen entfernen.
+
+- **class `EinfuegenSeitenzahlen`**
+  - `menue_seitenzahlKlappe()` — Seitenzahl wie in der Vorlage: zehn Vorgaben (Kopf-/Fußzeile links, Mitte, rechts, außen, innen), darunter Einfügen … und Entfernen.
+  - `_seitenzahl_vorgabe(schl)`
+  - `seitenzahlEinfuegen(k)` — Fenster „Seitenzahl einfügen“; „Übernehmen für“ entscheidet, welche Abschnitte es trifft. „Von aktueller Seite“ beginnt am
+  - `seitenzahlenEntfernen(k)`
+  - `seitenzahlKlappe(k)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/symbolbild.py`
+
+Das Symbol eines Menüeintrags im Reiter „Einfügen“ (eine Größe für alle Klappen).
+
+- **class `EinfuegenSymbolbild`**
+  - `_sym(name)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/symbole.py`
+
+Einfügen ▸ Symbol und Zahl: Fenster „Symbol“, Klappe mit zuletzt verwendeten und benutzerdefinierten Symbolen, Tastenkombinationen.
+
+- **class `EinfuegenSymbole`**
+  - `sonderzeichen(k)` — Fenster „Symbol“ (Weitere Symbole …) in der Seitenleiste; „Einfügen“ setzt das Zeichen an die Schreibmarke.
+  - `_symbol_daten()` — Die eine Datenbasis von Klappe und Fenster „Symbol“: zuletzt verwendet, benutzerdefinierte Liste, Tastenkombinationen.
+  - `symbol_tasten_anwenden()` — Tastenkombinationen der benutzerdefinierten Symbole als Kürzel des Hauptfensters setzen (alte werden ersetzt).
+  - `menue_symbolKlappe()` — Symbol wie in der Vorlage: zuletzt verwendete und benutzerdefinierte Symbole als Kacheln, darunter „Weitere Symbole …“.
+  - `_symbole_zuletzt()`
+  - `_symbol_merken(z)`
+  - `_symbol_einfuegen(z)`
+  - `symbol(k)`
+  - `zahl(k)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/tabellen.py`
+
+Einfügen ▸ Tabelle: Raster, Zeichnen, Radierer, Text ↔ Tabelle und die Klappe „Tabelle“.
+
+- **class `EinfuegenTabellen`**
+  - `tabelleRaster(k)`
+  - `tabelleZeichnen(k)` — Stift: Rechteck aufziehen, die Tabelle kommt dorthin (``tabellen_bedienung.py`` der Zeichenfläche); Esc beendet.
+  - `tabelleRadierer(k)` — Radiergummi: Klick auf eine Zellenlinie verbindet die Zellen daneben (``tabellen_bedienung.py``); Esc beendet.
+  - `menue_tabelleKlappe()` — Tabelle wie in der Vorlage: 10 × 10 Zellen (fügt an der Schreibmarke ein), darunter Einfügen, Zeichnen, Text ↔ Tabelle;
+  - `textInTabelle(k)`
+  - `tabelleInText(k)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/textfelder.py`
+
+Einfügen ▸ Textfeld: Klappe und die Varianten „Vertikal“ und „Mehrzeiliger Text“.
+
+- **class `EinfuegenTextfelder`**
+  - `menue_textfeldKlappe()`
+  - `textfeldVertikal(k)` — Textfeld mit senkrecht laufendem Text: dasselbe freie Objekt wie das waagerechte (Rahmen, Griffe, Schnellleiste), Richtung vertikal.
+  - `textfeldMehrzeilig(k)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/verzeichnisse.py`
+
+Einfügen ▸ Inhaltsverzeichnis: Fenster „Inhaltsverzeichnis“ und „Verzeichnisse aktualisieren“.
+
+- **class `EinfuegenVerzeichnisse`**
+  - `inhaltsverzeichnis(k)` — Fenster „Inhaltsverzeichnis“ (Füllzeichen, Ebenen, Seitenzahlen, Verknüpfungen); OK fügt es ein oder schreibt das
+  - `verzeichnisseAktualisieren(k)`
+
+### `vcl/qt/widgets/ribbon/einfuegen/aktionen/wasserzeichen.py`
+
+Einfügen ▸ Wasserzeichen: die Galerie (eigene und voreingestellte Wasserzeichen), auch als Untermenü der Seitenfarbe.
+
+- **class `EinfuegenWasserzeichen`**
+  - `_eigene_wasserzeichen()` — Eigene Wasserzeichen (Text oder Bild) aus den Einstellungen.
+  - `menue_wasserzeichenKlappe()` — Wasserzeichen wie in der Vorlage: „Benutzerdefiniert“ (eigene + Hinzufügen), „Voreinstellung“, darunter Einfügen … und Entfernen.
+
+## `vcl/qt/widgets/ribbon/einfuegen/band`
+
+### `vcl/qt/widgets/ribbon/einfuegen/band/__init__.py`
+
+Zusammensetzung des Reiters „Einfügen“ für das Band.
+
+
+### `vcl/qt/widgets/ribbon/einfuegen/band/band_befehle.py`
+
+Baustein „Einfügen“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+
+- **class `EinfuegenBandBefehle`**(EinfuegenSeiten, EinfuegenTabellen, EinfuegenDateien, EinfuegenSeitenzahlen, EinfuegenWasserzeichen, EinfuegenSymbole, EinfuegenTextfelder, EinfuegenBausteine, EinfuegenVerzeichnisse, EinfuegenSymbolbild, EinfuegenWerte, EinfuegenObjektBefehle)
 
 ## `vcl/qt/widgets/ribbon/kopffuss/aktionen`
 
@@ -14943,6 +15354,7 @@ Paket.
 Aktionen der Knöpfe im Reiter „Kopf- und Fußzeile“: ruft die Befehle des Frameworks auf.
 
 - **class `KopfFussAktionen`**
+  - `fusszeileBearbeiten(k)`
   - `kopfFussSchliessen(k)`
   - `kfWechseln(k)`
   - `kfVorige(k)`
@@ -14976,7 +15388,7 @@ Paket.
 
 ### `vcl/qt/widgets/ribbon/kopffuss/band/band_befehle.py`
 
-Baustein „Kopf- und Fußzeile“ für ``Befehle`` (siehe ``framework/befehle_alt/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Kopf- und Fußzeile“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `KopfFussBandBefehle`**(KopfFussAktionen, KopfFussZustaende, KopfFussKlappen, KopfFussFelder, KopfFussEreignisse, KopfFussAnschluss)
 
@@ -15003,6 +15415,237 @@ Felder im Reiter „Kopf- und Fußzeile“: Kopfzeilenhöhe und Fußzeilenhöhe;
   - `_kf_abstandsfeld(zone, name, symbol)`
   - `feld_kopfHoehe()`
   - `feld_fussHoehe()`
+
+## `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen`
+
+### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/__init__.py`
+
+Aktionen und Klappen für den Seitenhintergrund.
+
+
+### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/aktionen.py`
+
+Aktionen für den Seitenhintergrund: Seitenfarbe, Wasserzeichen, Seitenrahmen, Gitternetzlinien.
+
+- **class `SeitenhintergrundAktionen`**
+  - `_seite_aendern(**felder)`
+  - `seitenfarbe(k)`
+  - `wasserzeichen(k)`
+  - `_wasserzeichen_setzen(w, bereich)` — Wasserzeichen für das ganze Dokument oder nur den Abschnitt mit der Schreibmarke („Übernehmen für“).
+  - `seitenrahmen(k)`
+  - `netzlinien(k)`
+
+### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/klappen.py`
+
+Klappen (Pfeilmenüs) für den Seitenhintergrund: Seitenfarbe mit Palette und dem Untermenü Wasserzeichen.
+
+- **class `SeitenhintergrundKlappen`**
+  - `menue_seitenfarbe()`
+  - `menue_seitenfarbeKlappe()` — Seitenfarbe wie in der Vorlage: Palette, darunter Hintergrundbild und anderer Hintergrund (in Lunivo noch grau) und das
+
+## `vcl/qt/widgets/ribbon/seitenhintergrund/band`
+
+### `vcl/qt/widgets/ribbon/seitenhintergrund/band/__init__.py`
+
+Zusammensetzung des Seitenhintergrunds für das Band.
+
+
+### `vcl/qt/widgets/ribbon/seitenhintergrund/band/band_befehle.py`
+
+Baustein „Seitenhintergrund“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+
+- **class `SeitenhintergrundBandBefehle`**(SeitenhintergrundAktionen, SeitenhintergrundZustaende, SeitenhintergrundKlappen)
+
+## `vcl/qt/widgets/ribbon/seitenlayout/aktionen`
+
+### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/__init__.py`
+
+Aktionen und Klappen des Reiters „Seitenlayout“.
+
+
+### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/aktionen.py`
+
+Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Ausrichtung, Thema, Zeilennummern, Silbentrennung, Textrichtung,
+
+- **class `SeitenlayoutAktionen`**
+  - `w_setzeRandVorgabe(k, art)`
+  - `randVorgabeWaehlen(art)`
+  - `setzeRaender(oben, unten, links, rechts)`
+  - `seitenraender(k, *_)`
+  - `spaltenSetzen(k, n)`
+  - `spalten(k)`
+  - `spaltenumbruch(k)` — Der Text danach beginnt in der nächsten Spalte (bei einer Spalte: auf der nächsten Seite).
+  - `w_setzePapier(k, art)`
+  - `w_setzeQuer(k, quer)` — Hochformat (False) oder Querformat (True) für den Abschnitt am Zeiger.
+  - `querformat(k)`
+  - `papierformatFenster(k)`
+  - `w_setzeThema(k, wahl)`
+  - `zeilennummernArt(k, art)` — ``art``: None = keine, "" = fortlaufend, "seite" = jede Seite neu.
+  - `zeilennummernUnterdruecken(k)` — Der Absatz an der Schreibmarke (oder die markierten) bekommt keine Zeilennummern — oder wieder welche.
+  - `zeilennummern(k)`
+  - `absatzabstand(k)`
+  - `_abstand_setzen(vor, nach)`
+  - `silbentrennung(k)`
+  - `textrichtung(k)`
+  - `textrichtungLinks(k)`
+  - `textrichtungRechts(k)`
+  - `zeilenumbruch(k)` — Zeilenumbruch ohne neuen Absatz (Umschalt+Enter).
+
+### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/klappen.py`
+
+Klappen (Pfeilmenüs) im Reiter „Seitenlayout“ wie in der Vorlage: Ränder, Ausrichtung, Größe, Spalten, Textrichtung, Zeilennummern, Ausrichten.
+
+- **class `SeitenlayoutKlappen`**
+  - `_haken_auffrischen(m, jetzt)` — Vor dem Aufklappen die aktuelle Kachel markieren (die Menüs werden nur einmal gebaut).
+  - `menue_raenderKlappe()`
+  - `menue_ausrichtungKlappe()`
+  - `menue_groesseKlappe()`
+  - `menue_spaltenKlappe()`
+  - `menue_textrichtungKlappe()` — Textrichtung wie in der Vorlage. Lunivo setzt Text nur waagerecht; die senkrechten Richtungen bleiben grau.
+  - `menue_zeilennummernKlappe()`
+  - `menue_ausrichtenKlappe()` — Ausrichten wie in der Vorlage: die Form oder das freie Bild am Blatt ausrichten; was eine Mehrfachauswahl braucht, bleibt grau.
+
+## `vcl/qt/widgets/ribbon/seitenlayout/band`
+
+### `vcl/qt/widgets/ribbon/seitenlayout/band/__init__.py`
+
+Zusammensetzung des Reiters „Seitenlayout“ für das Band.
+
+
+### `vcl/qt/widgets/ribbon/seitenlayout/band/band_befehle.py`
+
+Baustein „Seitenlayout“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+
+- **class `SeitenlayoutBandBefehle`**(SeitenlayoutAktionen, SeitenlayoutZustaende, SeitenlayoutKlappen, SeitenlayoutWerte)
+
+## `vcl/qt/widgets/ribbon/texttools/aktionen`
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/__init__.py`
+
+Aktionen und Klappen des Kontext-Reiters „Texttools“, je Funktionsgruppe eine Datei.
+
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/absatz.py`
+
+Texttools ▸ Absatz: Aufzählung und Nummerierung, Einzug, Sortieren, Textrichtung, Ausrichtung und Zeilenabstand des markierten Textobjekts.
+
+- **class `TextToolsAbsatz`**
+  - `_tt_liste_setzen(spec)` — Aufzählung/Nummerierung des Objekts: dieselben Angaben wie im Start-Reiter (``core/listen``), ``None`` = keine Liste.
+  - `_tt_liste_ist(aufzaehlung)`
+  - `ttPunkte(k)`
+  - `ttZahlen(k)`
+  - `_tt_listenraster(art, titel)` — Dieselbe Auswahl wie bei Start (alle Aufzählungszeichen und Nummerierungen), gilt für den Text im Objekt.
+  - `_tt_listendialog(seite)`
+  - `menue_ttPunkte()`
+  - `menue_ttZahlen()`
+  - `ttEinzugMehr(k)`
+  - `ttEinzugWeniger(k)`
+  - `ttSortieren(k)` — Zeilen des WordArt-Textes sortieren (A–Z, beim nächsten Mal Z–A).
+  - `menue_ttTextrichtung()` — Textrichtung wie in der Vorlage (dieselben sechs Einträge mit Bildchen wie bei Start), wirkt auf den Text im Objekt.
+  - `_tt_ausr(wie)`
+  - `ttLinks(k)`
+  - `ttMitte(k)`
+  - `ttRechts(k)`
+  - `ttBlock(k)`
+  - `ttVerteilt(k)`
+  - `menue_ttZeilenabstand()`
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/anschluss.py`
+
+Anschluss der Texttools an das markierte freie Textobjekt (WordArt oder Textfeld): Art erkennen, Angaben lesen und ändern.
+
+- **class `TextToolsAnschluss`**
+  - `tt_art()` — Welches freie Textobjekt ist markiert? ``wordart`` \| ``textfeld`` \| None.
+  - `_wa()`
+  - `_wa_set(**kw)` — Angaben des markierten WordArt/Textfelds ändern; ohne Auswahl ein Hinweis in der Statuszeile.
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/form.py`
+
+Texttools ▸ Form (Kasten hinter dem Text): Formstile, Füllung, Kontur und Effekte — dieselben Menüs und Wege wie im Reiter
+
+- **class `TextToolsForm`**
+  - `ttFormstil(schl)`
+  - `galerie_ttFormstile()` — Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und das Menü mit allen 42 Formstilen.
+  - `menue_ttFormFuellung()`
+  - `menue_ttFormKontur()`
+  - `ttFormEffekte(k)` — Weitere Formeffekte: die Seitenleiste „Formatierung“ auf dem Reiter Effekte (Schatten, Reflektion, Leuchten, Weiche Kanten).
+  - `menue_ttFormEffekte()` — Schatten, Spiegelung und Leuchteffekt der Form (wie die Voreinstellungen der Seitenleiste), darunter „Weitere Effekte …“.
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/navigation.py`
+
+Texttools ▸ Navigation zwischen den Textobjekten des Dokuments (WordArt und Textfelder).
+
+- **class `TextToolsNavigation`**
+  - `_tt_gehe(richtung)` — Das vorige/nächste WordArt oder Textfeld des Dokuments markieren (am Ende springt es an den Anfang).
+  - `ttVoriges(k)`
+  - `ttNaechstes(k)`
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/schrift.py`
+
+Texttools ▸ Schrift: Schriftart, Größe, Auszeichnungen, Unterstreichung, Hervorhebung und Schriftfarbe des markierten Textobjekts.
+
+- **class `TextToolsSchrift`**
+  - `ttSchriftart(name)`
+  - `ttGroesse(pt)`
+  - `_tt_pt(delta)`
+  - `ttGroesser(k)`
+  - `ttKleiner(k)`
+  - `ttSchlicht(k)` — Formatierung löschen: Schrift, Auszeichnungen, Hervorhebung, Effekte, Liste und Absatzwerte zurück auf die Vorgabe der Vorlage.
+  - `_tt_umschalten(schl, standard)`
+  - `ttFett(k)`
+  - `ttKursiv(k)`
+  - `ttUnter(k)`
+  - `ttDurch(k)`
+  - `ttHoch(k)`
+  - `ttTief(k)`
+  - `menue_ttUnter()` — Wie bei Start: die Linienarten als Bild, „Mehr Unterstreichungen …“ und die Unterstreichungsfarbe; wirkt auf das Objekt.
+  - `_tt_unter_dialog()` — Das Fenster „Schriftart“ mit der Unterstreichung des Objekts; übernommen werden Art und Farbe der Linie.
+  - `menue_ttDurch()`
+  - `ttHervorJetzt(k)`
+  - `menue_ttHervor()`
+  - `ttSchriftfarbeJetzt(k)`
+  - `menue_ttSchriftfarbe()`
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/stile.py`
+
+Texttools ▸ WordArt-Stile, Textfüllung, Textkontur und Texteffekte des markierten Textobjekts.
+
+- **class `TextToolsStile`**
+  - `ttStil(nr)` — WordArt-Formatvorlage (0–14) auf das markierte WordArt anwenden; die Textfüllung, Kontur und Effekte setzen sich neu.
+  - `galerie_ttWordartStile()`
+  - `_wa_kachel(i)`
+  - `menue_ttStile()` — Alle 15 Stile als „A“ auf hellem Grund (wie das Menü neben Einfügen ▸ WordArt), wirkt auf das markierte WordArt.
+  - `menue_ttTextfuellung()`
+  - `menue_ttTextkontur()`
+  - `menue_ttTexteffekte()`
+  - `_wa_effekt(**teile)`
+  - `_effekt_menue(setzen, _schl)` — Schatten, Spiegelung und Leuchteffekt mit Bildchen (wie bei Start ▸ Texteffekte); ``setzen(**teil)`` schreibt den Teil.
+
+### `vcl/qt/widgets/ribbon/texttools/aktionen/verknuepfung.py`
+
+Texttools ▸ Format übertragen, Textfelder verknüpfen (der Text läuft von A nach B), Einstellungen und „Text bearbeiten“.
+
+- **class `TextToolsVerknuepfung`**
+  - `ttFormatUebertragen(k)` — Format des markierten WordArt/Textfelds (Schrift, Auszeichnungen, Farben, Effekte, Form) aufnehmen; beim nächsten markierten Objekt
+  - `_tt_felder()` — Die Textfelder, mit denen das markierte verknüpft werden kann (Schlüssel, Anzeigename): nicht es selbst, keins mit Vorgänger.
+  - `menue_ttVerknuepfung()` — Das markierte Textfeld mit einem anderen verknüpfen (der Text läuft weiter) oder die Verknüpfung lösen.
+  - `ttVerknuepfen(k, ziel)` — Das markierte Textfeld mit ``ziel`` verknüpfen: was nicht mehr hineinpasst, läuft dort weiter.
+  - `ttVerknuepfungLoesen(k)`
+  - `menue_ttEinstellungen()` — Einstellungen wie in der Vorlage: die Fenster zum markierten Objekt (Seitenleiste „Formatierung“, Layout, Text).
+  - `ttTextBearbeiten(k)`
+
+## `vcl/qt/widgets/ribbon/texttools/band`
+
+### `vcl/qt/widgets/ribbon/texttools/band/__init__.py`
+
+Zusammensetzung des Kontext-Reiters „Texttools“ für das Band.
+
+
+### `vcl/qt/widgets/ribbon/texttools/band/band_befehle.py`
+
+Baustein „Texttools“ (Kontext-Reiter für WordArt und Textfeld) für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``).
+
+- **class `TextToolsBandBefehle`**(TextToolsSchrift, TextToolsAbsatz, TextToolsStile, TextToolsForm, TextToolsVerknuepfung, TextToolsNavigation, TextToolsZustaende, TextToolsAnschluss)
 
 ## `vcl/qt/widgets/ribbon/ueberpruefen/aktionen`
 
@@ -15082,7 +15725,7 @@ Anschluss der Bedienelemente „Überprüfen“ an das Farmwork: liefert die Bef
 
 ### `vcl/qt/widgets/ribbon/ueberpruefen/band/band_befehle.py`
 
-Baustein „Überprüfen“ für ``Befehle`` (siehe ``farmwork/befehle_alt/befehlsliste.py``): Kommentare, Noten, Änderungen, Markup, Anzeige und Schutz.
+Baustein „Überprüfen“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): Kommentare, Noten, Änderungen, Markup, Anzeige und Schutz.
 
 - **class `UeberpruefenBandBefehle`**(KommentarAktionen, AenderungsAktionen, NotenAktionen, AnzeigeAktionen, SchutzAktionen, UeberpruefenZustaende, PruefenKlappen, MarkupKlappen, UeberpruefenFelder, UeberpruefenAnschluss)
 
@@ -15159,131 +15802,9 @@ Paket.
 
 ### `vcl/qt/widgets/ribbon/verweise/band/band_befehle.py`
 
-Baustein „Verweise“ für ``Befehle`` (siehe ``farmwork/befehle_alt/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Verweise“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `VerweiseBandBefehle`**(VerweiseAktionen, VerweiseKlappen, VerweiseAnschluss)
-
-## `vcl/qt/widgets/seitenleisten`
-
-### `vcl/qt/widgets/seitenleisten/__init__.py`
-
-Paket.
-
-
-### `vcl/qt/widgets/seitenleisten/ki_panel.py`
-
-KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und Logik liegen im Dienst (``dienst.chat_modell``), die Bausteine in ``oberflaeche/baukasten/chat_*.py``.
-
-- **class `ChatPanel`**(QWidget) — KI-Chat: Kopf (Neues Gespräch, Verlauf, KI-Einstellungen, Schließen), darunter je nach Phase Leerzustand mit Chips oder Nachrichten, Eingabekasten (mit Befehlen, Modell, Fußzeile). Ohne verbundenes Modell steht der Hinweis „KI-Modell verbinden“ mit dem Weg zu den KI-Einstellungen, die Eingabe ist gesperrt.
-  - `__init__(dienst, fenster)`
-  - `_geaendert()` — KI-Einstellungen oder Modell geändert: Modellfeld, Chips und Zustand neu lesen.
-  - `_kontext()` — Markierung oder Dokumentinhalt haben sich geändert: Chips neu, Ersetzen-Knöpfe nachziehen.
-  - `zustand()` — Verbunden ja/nein, Phase und Beschäftigung bestimmen, was sichtbar und bedienbar ist.
-  - `anzeige()` — Nachrichten aus ``dienst.chat_modell`` neu aufbauen.
-  - `_ki_blasen(i, n)` — Eine KI-Antwort als getrennte Blasen: Notiz, Einleitung, Dokumenttext, Erklärung, Fundstellen/Kürzung. Ohne Trennung genau eine Blase.
-  - `_zum_ende_scrollen()` — Scrollt nach dem Neuaufbau nach unten, sofern das Panel noch existiert.
-  - `_teil_label_format(teil)` — Streaming-Text wie die fertige Antwort: mit Struktur als Markdown (Qt, ``ki_markdown``), sonst einfacher Text — nie Markup.
-  - `_teil_zeigen()` — Streaming: nur das Textfeld der laufenden Antwort nachziehen — kein Neuaufbau aller Blasen.
-  - `_verlauf_fuellen()`
-  - `_gespraech(index)`
-  - `_neu()`
-  - `_einstellungen()`
-  - `_melden(text)`
-  - `_senden(text)`
-  - `_bild(text)`
-
-### `vcl/qt/widgets/seitenleisten/schreib_leerzustand.py`
-
-Leerzustand der Schreibhilfe: ein dezentes Symbol, die Meldung („Noch nicht geprüft.“) und ein kurzer Hinweis – mittig im Ergebnisbereich statt
-
-- **class `SchreibLeerzustand`**(QWidget) — ``titel`` ist die Meldung, ``hinweis`` der Satz darunter (darf leer sein). Das Feld ``titel`` trägt die Meldung als Beschriftung.
-  - `__init__(titel, hinweis, symbol)`
-  - `_bild_setzen()`
-  - `changeEvent(e)`
-
-### `vcl/qt/widgets/seitenleisten/schreib_panel.py`
-
-Bereich „Schreibhilfe“ der Seitenleiste: die Karten für Funde, Vorschläge und Hinweise.
-
-- `kurz(text)` — Lange gleiche Zeichenfolgen (viele Leerzeichen hintereinander) kurz zeigen: „␣×34“ — sonst wird die Karte breiter als die Seitenleiste.
-- `farbe_je_art()`
-- `_marken()`
-- `marke(art, quelle)`
-- **class `FundKarte`**(QFrame)
-  - `__init__(fund, assistent, parent, dienst)`
-  - `_vorschlag_holen()`
-  - `_vorschlag_da(v)`
-  - `_annehmen()`
-  - `_verwerfen()`
-  - `_zeigen()`
-  - `_hoeren()`
-  - `mousePressEvent(e)`
-- **class `VorschlagKarte`**(QFrame)
-  - `__init__(v, dienst, panel)`
-  - `_lassen()`
-  - `_einsetzen()`
-  - `_weg()`
-- **class `HinweisKarte`**(QFrame) — Antworten, die den Text nicht ersetzen sollen (Zusammenfassung, Analyse).
-  - `__init__(titel, text, cent, fenster, panel)`
-  - `_kopieren()`
-  - `_ende()`
-  - `_weg()`
-
-### `vcl/qt/widgets/seitenleisten/seitenleiste.py`
-
-Die Schreibhilfe-Seitenleiste: Prüfen, Wellen/Vorhersage/AutoKorr, Funde, „Für wen?“, KI-Knöpfe.
-
-- `werk_reiter_stil()` — Stylesheet beim Aufruf formatiert, damit das Thema gilt.
-- **class `SchreibhilfePanel`**(QWidget)
-  - `sizeHint()`
-  - `__init__(assistent, parent)`
-  - `verbinde_ki(dienst, fenster)`
-  - `_schalter_nachziehen(name, an)`
-  - `_thema_nachziehen(name)`
-  - `ki_aktualisieren(laeuft)` — Ohne Modell steht oben auf dem Reiter KI der Weg dorthin; die Zeilen selbst bleiben bedienbar (ein Klick führt in die KI-Einstellungen).
-  - `_werk_bauen()` — Die Reiter Lesen, Schreiben und KI aus dem Katalog; der Reiter Prüfen sind die Funde plus die Wege dahin.
-  - `werkbank_aktualisieren()`
-  - `aktueller_reiter()`
-  - `zeige_reiter(name)` — Einen Reiter der Werkbank öffnen (und die Seitenleiste auf die Schreibhilfe stellen).
-  - `_ollama_pruefen()`
-  - `_ollama_da(modelle)`
-  - `zeige_vorschlaege(lst)`
-  - `_funde_zeigen()` — Ergebnisse (Hinweise, Vorschläge, Übersetzung) erscheinen auf dem Reiter Prüfen — die Seitenleiste wird dafür geöffnet und umgestellt.
-  - `zeige_hinweis(titel, text, cent)`
-  - `_karten_leeren()`
-  - `_leerzustand(titel, hinweis)` — Der Leerzustand des Ergebnisbereichs: Symbol, Meldung und kurzer Hinweis, mittig (``self.meldung`` ist die Beschriftung mit der Meldung).
-  - `_leer(text)`
-  - `_format_zustand()`
-  - `format_panel(schluessel)`
-  - `_bereiche_menue(eltern, menue_text)` — Das Menü am Titel „Formatierung ▾“: die Bereiche der Seitenleiste wie in der Vorlage (der eigene Bereich trägt den Haken).
-  - `_sicherungen_zeigen()` — Der Ordner mit den Sicherungskopien (derselbe wie in den Optionen).
-  - `_formatierung_host(panel_klasse, menue_text, werte)` — Der gemeinsame Rahmen der Bereiche „Formatierung“: Kopf mit „Formatierung ▾“, Anheften und Schließen, darunter das Panel.
-  - `zeige_format(schluessel, werte, **verbindungen)` — Den Bereich „Formatierung“ für ``schluessel`` zeigen. ``verbindungen``: Signalname des Panels -> Empfänger (``None`` wird übergangen).
-  - `format_sichtbar(schluessel)`
-  - `aktualisiere_format(schluessel, werte)` — Die Werte des Panels an die Markierung anpassen (wenn der Benutzer gerade nicht darin bedient).
-  - `zeige_texteffekte(werte, anwenden)`
-  - `texteffekte_sichtbar()`
-  - `aktualisiere_texteffekte(werte)`
-  - `zeige_objektformat(werte, anwenden, reiter, bild_wunsch)` — ``reiter``: 0 = Füllung und Linie, 1 = Effekte.
-  - `zeige_bildalternativtext(werte, anwenden)` — Alternativtext und „Als dekorativ markieren“ des gewählten Bildes (``werte``: {"alt", "dekor"}); Änderungen gelten sofort.
-  - `objektformat_sichtbar()`
-  - `aktualisiere_objektformat(werte)`
-  - `zeige_diagrammformat(werte, anwenden, alt_anwenden, bild_wunsch, teil_wunsch, dekor_anwenden)`
-  - `diagrammformat_sichtbar()`
-  - `aktualisiere_diagrammformat(werte)`
-  - `zeige_smartartformat(werte, anwenden, bild_wunsch)`
-  - `zusatz_ausfuehren(d)` — Ein Zusatzfenster als Seite hier in der Seitenleiste zeigen, solange man es bearbeitet (wie ``d.exec()``). Die Breite bleibt.
-  - `_unterfunktion_seite()` — Die Seite der offenen Unterfunktion: das Zusatzfenster, sonst der zuletzt geöffnete Bereich „Formatierung“ — oder None.
-  - `unterfunktion_titel()` — Der Titel der offenen Unterfunktion (Zusatzfenster wie „Rahmen und Schattierung“ oder ein Bereich „Formatierung“) — leer, wenn keine offen ist.
-  - `unterfunktion_sichtbar()` — Steht die offene Unterfunktion gerade vorn?
-  - `unterfunktion_zeigen()` — Zur offenen Unterfunktion zurückkehren (nach einem Abstecher in einen anderen Bereich).
-  - `unterfunktion_schliessen()` — Die offene Unterfunktion schließen, wie ihr Knopf „Schließen“ in der Titelzeile.
-  - `_format_schliessen()` — Den Bereich „Formatierung“ schließen: zurück zur Schreibhilfe, der Knopf der Unterfunktion verschwindet.
-  - `zeige_bereich(i)` — 0 = Schreibhilfe, 1 = KI-Chat.
-  - `setze_bereiche()` — Den KI-Bereich bauen: nur der Chat (Verlauf, Eingabe) — alles andere steht im Reiter Schreibhilfe und im Fenster „KI-Einstellungen“.
-  - `zeige(funde)`
-  - `_alle()`
-  - `welche_hilfe()`
 
 ## `vcl/qt/widgets/seitenleisten/chat`
 
@@ -15369,13 +15890,127 @@ Leerzustand des KI-Chats: Symbol, Text „Ihr KI-Assistent für Dokumente“ und
   - `changeEvent(e)`
   - `neu_aufbauen()` — Chips aus Markierung, Dokumentstand und Konfiguration neu bilden.
 
-### `vcl/qt/widgets/seitenleisten/chat/chat_regler.py`
+## `vcl/qt/widgets/seitenleisten/panel`
 
-Reglerblock für den KI-Chat: Länge, Temperatur, Top P, Stoppfolgen, „Antwort direkt einfügen“ — als zugeklappter Abschnitt in den KI-Einstellungen.
+### `vcl/qt/widgets/seitenleisten/panel/__init__.py`
 
-- **class `ChatReglerBlock`**(QWidget)
-  - `__init__(konfig)`
-  - `umschalten(an)`
+Tür des Pakets ``vcl.qt.widgets.seitenleisten.panel``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `vcl/qt/widgets/seitenleisten/panel/ki_panel.py`
+
+KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und Logik liegen im Dienst (``dienst.chat_modell``), die Bausteine in ``vcl/qt/widgets/seitenleisten/chat/``.
+
+- **class `ChatPanel`**(QWidget) — KI-Chat: Kopf (Neues Gespräch, Verlauf, KI-Einstellungen, Schließen), darunter je nach Phase Leerzustand mit Chips oder Nachrichten, Eingabekasten (mit Befehlen, Modell, Fußzeile). Ohne verbundenes Modell steht der Hinweis „KI-Modell verbinden“ mit dem Weg zu den KI-Einstellungen, die Eingabe ist gesperrt.
+  - `__init__(dienst, fenster)`
+  - `_geaendert()` — KI-Einstellungen oder Modell geändert: Modellfeld, Chips und Zustand neu lesen.
+  - `_kontext()` — Markierung oder Dokumentinhalt haben sich geändert: Chips neu, Ersetzen-Knöpfe nachziehen.
+  - `zustand()` — Verbunden ja/nein, Phase und Beschäftigung bestimmen, was sichtbar und bedienbar ist.
+  - `anzeige()` — Nachrichten aus ``dienst.chat_modell`` neu aufbauen.
+  - `_ki_blasen(i, n)` — Eine KI-Antwort als getrennte Blasen: Notiz, Einleitung, Dokumenttext, Erklärung, Fundstellen/Kürzung. Ohne Trennung genau eine Blase.
+  - `_zum_ende_scrollen()` — Scrollt nach dem Neuaufbau nach unten, sofern das Panel noch existiert.
+  - `_teil_label_format(teil)` — Streaming-Text wie die fertige Antwort: mit Struktur als Markdown (Qt, ``ki_markdown``), sonst einfacher Text — nie Markup.
+  - `_teil_zeigen()` — Streaming: nur das Textfeld der laufenden Antwort nachziehen — kein Neuaufbau aller Blasen.
+  - `_verlauf_fuellen()`
+  - `_gespraech(index)`
+  - `_neu()`
+  - `_einstellungen()`
+  - `_melden(text)`
+  - `_senden(text)`
+  - `_bild(text)`
+
+### `vcl/qt/widgets/seitenleisten/panel/schreib_leerzustand.py`
+
+Leerzustand der Schreibhilfe: ein dezentes Symbol, die Meldung („Noch nicht geprüft.“) und ein kurzer Hinweis – mittig im Ergebnisbereich statt
+
+- **class `SchreibLeerzustand`**(QWidget) — ``titel`` ist die Meldung, ``hinweis`` der Satz darunter (darf leer sein). Das Feld ``titel`` trägt die Meldung als Beschriftung.
+  - `__init__(titel, hinweis, symbol)`
+  - `_bild_setzen()`
+  - `changeEvent(e)`
+
+### `vcl/qt/widgets/seitenleisten/panel/schreib_panel.py`
+
+Bereich „Schreibhilfe“ der Seitenleiste: die Karten für Funde, Vorschläge und Hinweise.
+
+- `kurz(text)` — Lange gleiche Zeichenfolgen (viele Leerzeichen hintereinander) kurz zeigen: „␣×34“ — sonst wird die Karte breiter als die Seitenleiste.
+- `farbe_je_art()`
+- `_marken()`
+- `marke(art, quelle)`
+- **class `FundKarte`**(QFrame)
+  - `__init__(fund, assistent, parent, dienst)`
+  - `_vorschlag_holen()`
+  - `_vorschlag_da(v)`
+  - `_annehmen()`
+  - `_verwerfen()`
+  - `_zeigen()`
+  - `_hoeren()`
+  - `mousePressEvent(e)`
+- **class `VorschlagKarte`**(QFrame)
+  - `__init__(v, dienst, panel)`
+  - `_lassen()`
+  - `_einsetzen()`
+  - `_weg()`
+- **class `HinweisKarte`**(QFrame) — Antworten, die den Text nicht ersetzen sollen (Zusammenfassung, Analyse).
+  - `__init__(titel, text, cent, fenster, panel)`
+  - `_kopieren()`
+  - `_ende()`
+  - `_weg()`
+
+### `vcl/qt/widgets/seitenleisten/panel/seitenleiste.py`
+
+Die Schreibhilfe-Seitenleiste: Prüfen, Wellen/Vorhersage/AutoKorr, Funde, „Für wen?“, KI-Knöpfe.
+
+- `werk_reiter_stil()` — Stylesheet beim Aufruf formatiert, damit das Thema gilt.
+- **class `SchreibhilfePanel`**(QWidget)
+  - `sizeHint()`
+  - `__init__(assistent, parent)`
+  - `verbinde_ki(dienst, fenster)`
+  - `_schalter_nachziehen(name, an)`
+  - `_thema_nachziehen(name)`
+  - `ki_aktualisieren(laeuft)` — Ohne Modell steht oben auf dem Reiter KI der Weg dorthin; die Zeilen selbst bleiben bedienbar (ein Klick führt in die KI-Einstellungen).
+  - `_werk_bauen()` — Die Reiter Lesen, Schreiben und KI aus dem Katalog; der Reiter Prüfen sind die Funde plus die Wege dahin.
+  - `werkbank_aktualisieren()`
+  - `aktueller_reiter()`
+  - `zeige_reiter(name)` — Einen Reiter der Werkbank öffnen (und die Seitenleiste auf die Schreibhilfe stellen).
+  - `_ollama_pruefen()`
+  - `_ollama_da(modelle)`
+  - `zeige_vorschlaege(lst)`
+  - `_funde_zeigen()` — Ergebnisse (Hinweise, Vorschläge, Übersetzung) erscheinen auf dem Reiter Prüfen — die Seitenleiste wird dafür geöffnet und umgestellt.
+  - `zeige_hinweis(titel, text, cent)`
+  - `_karten_leeren()`
+  - `_leerzustand(titel, hinweis)` — Der Leerzustand des Ergebnisbereichs: Symbol, Meldung und kurzer Hinweis, mittig (``self.meldung`` ist die Beschriftung mit der Meldung).
+  - `_leer(text)`
+  - `_format_zustand()`
+  - `format_panel(schluessel)`
+  - `_bereiche_menue(eltern, menue_text)` — Das Menü am Titel „Formatierung ▾“: die Bereiche der Seitenleiste wie in der Vorlage (der eigene Bereich trägt den Haken).
+  - `_sicherungen_zeigen()` — Der Ordner mit den Sicherungskopien (derselbe wie in den Optionen).
+  - `_formatierung_host(panel_klasse, menue_text, werte)` — Der gemeinsame Rahmen der Bereiche „Formatierung“: Kopf mit „Formatierung ▾“, Anheften und Schließen, darunter das Panel.
+  - `zeige_format(schluessel, werte, **verbindungen)` — Den Bereich „Formatierung“ für ``schluessel`` zeigen. ``verbindungen``: Signalname des Panels -> Empfänger (``None`` wird übergangen).
+  - `format_sichtbar(schluessel)`
+  - `aktualisiere_format(schluessel, werte)` — Die Werte des Panels an die Markierung anpassen (wenn der Benutzer gerade nicht darin bedient).
+  - `zeige_texteffekte(werte, anwenden)`
+  - `texteffekte_sichtbar()`
+  - `aktualisiere_texteffekte(werte)`
+  - `zeige_objektformat(werte, anwenden, reiter, bild_wunsch)` — ``reiter``: 0 = Füllung und Linie, 1 = Effekte.
+  - `zeige_bildalternativtext(werte, anwenden)` — Alternativtext und „Als dekorativ markieren“ des gewählten Bildes (``werte``: {"alt", "dekor"}); Änderungen gelten sofort.
+  - `objektformat_sichtbar()`
+  - `aktualisiere_objektformat(werte)`
+  - `zeige_diagrammformat(werte, anwenden, alt_anwenden, bild_wunsch, teil_wunsch, dekor_anwenden)`
+  - `diagrammformat_sichtbar()`
+  - `aktualisiere_diagrammformat(werte)`
+  - `zeige_smartartformat(werte, anwenden, bild_wunsch)`
+  - `zusatz_ausfuehren(d)` — Ein Zusatzfenster als Seite hier in der Seitenleiste zeigen, solange man es bearbeitet (wie ``d.exec()``). Die Breite bleibt.
+  - `_unterfunktion_seite()` — Die Seite der offenen Unterfunktion: das Zusatzfenster, sonst der zuletzt geöffnete Bereich „Formatierung“ — oder None.
+  - `unterfunktion_titel()` — Der Titel der offenen Unterfunktion (Zusatzfenster wie „Rahmen und Schattierung“ oder ein Bereich „Formatierung“) — leer, wenn keine offen ist.
+  - `unterfunktion_sichtbar()` — Steht die offene Unterfunktion gerade vorn?
+  - `unterfunktion_zeigen()` — Zur offenen Unterfunktion zurückkehren (nach einem Abstecher in einen anderen Bereich).
+  - `unterfunktion_schliessen()` — Die offene Unterfunktion schließen, wie ihr Knopf „Schließen“ in der Titelzeile.
+  - `_format_schliessen()` — Den Bereich „Formatierung“ schließen: zurück zur Schreibhilfe, der Knopf der Unterfunktion verschwindet.
+  - `zeige_bereich(i)` — 0 = Schreibhilfe, 1 = KI-Chat.
+  - `setze_bereiche()` — Den KI-Bereich bauen: nur der Chat (Verlauf, Eingabe) — alles andere steht im Reiter Schreibhilfe und im Fenster „KI-Einstellungen“.
+  - `zeige(funde)`
+  - `_alle()`
+  - `welche_hilfe()`
 
 ## `vcl/qt/widgets/seitenleisten/vorlagen`
 
@@ -15482,18 +16117,6 @@ Zoom-Klappe der Statusleiste („Zoomfaktor“): feste Stufen, Seitenbreite, gan
   - `_waehlen(wahl)`
   - `zeigen(prozent)` — Zeigt den geltenden Zoom: Haken an der passenden festen Stufe, Wert im Prozentfeld – ohne eine Wahl zu melden.
 
-## `vcl/rendering/seitenlayout`
-
-### `vcl/rendering/seitenlayout/__init__.py`
-
-Qt-Adapter: Umrechnung von Geometrie (``geometrie.py``); Dokument, Zeichnen und Auswahl folgen in den späteren Phasen.
-
-
-### `vcl/rendering/seitenlayout/pdf_ausgabe.py`
-
-Die PDF-Ausgabe läuft ohne Qt über ``dienste.pdf_ausgabe`` (Kern-Renderer und ``core.layout.drucklayout.ausgabe.pdfziel``); dieser Name bleibt nur für ältere Aufrufer.
-
-
 ## `writer/anbindung`
 
 ### `writer/anbindung/__init__.py`
@@ -15507,8 +16130,6 @@ Anbindungen der Oberfläche an Dienste des Frameworks (je Dienst ein Paket mit e
 
 Tür des Pakets ``writer.anbindung.absatzoptionen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/absatzoptionen/anbindung.py`
 
@@ -15524,8 +16145,6 @@ Anbindung der Oberfläche an ``core.formatierung.absatz.absatzoptionen`` über `
 
 Tür des Pakets ``writer.anbindung.ansicht_einstellungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/ansicht_einstellungen/anbindung.py`
 
@@ -15542,8 +16161,6 @@ Anbindung der Oberfläche an ``framework.befehle.ansicht.einstellungen``: Funkti
 
 Tür des Pakets ``writer.anbindung.autokorrektur``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/autokorrektur/anbindung.py`
 
@@ -15557,12 +16174,10 @@ Anbindung der Oberfläche an ``core.korrektur.rechtschreibung.autokorrektur`` ü
 
 Tür des Pakets ``writer.anbindung.bausteine``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/bausteine/anbindung.py`
 
-Textbausteine (AutoText) für die Oberfläche: Listen als eigene Kopien, Merken und Einfügen über das Framework anhand der Kennung.
+Textbausteine (AutoText) für die Oberfläche: Listen als unveränderliche Werte, Merken und Einfügen über das Framework anhand der Kennung.
 
 - `laden()` — Die eigenen Textbausteine.
 - `standard()` — Die mitgelieferten Textbausteine.
@@ -15577,8 +16192,6 @@ Textbausteine (AutoText) für die Oberfläche: Listen als eigene Kopien, Merken 
 
 Tür des Pakets ``writer.anbindung.bildeffekte_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/bildeffekte_daten/anbindung.py`
 
@@ -15595,8 +16208,6 @@ Anbindung der Oberfläche an ``core.objekte.formen.bildeffekte_daten`` über ``f
 
 Tür des Pakets ``writer.anbindung.bildformat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/bildformat/anbindung.py`
 
@@ -15614,8 +16225,6 @@ Anbindung der Oberfläche an ``core.objekte.bilder.modell.bildformat`` über ``f
 
 Tür des Pakets ``writer.anbindung.datei_einstellungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/datei_einstellungen/anbindung.py`
 
@@ -15629,8 +16238,6 @@ Anbindung der Oberfläche an ``framework.befehle.datei.einstellungen``: Funktion
 
 Tür des Pakets ``writer.anbindung.dateiformate``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/dateiformate/anbindung.py`
 
@@ -15647,8 +16254,6 @@ Anbindung der Oberfläche an ``framework.dokumentverwaltung.dateizugriff.dateifo
 
 Tür des Pakets ``writer.anbindung.dateizugriff``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/dateizugriff/anbindung.py`
 
@@ -15669,8 +16274,6 @@ Dateizugriff für die Oberfläche: Stand und Sperren von Dateien, Sicherungsordn
 
 Tür des Pakets ``writer.anbindung.diagramm_format_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/diagramm_format_daten/anbindung.py`
 
@@ -15690,8 +16293,6 @@ Anbindung der Oberfläche an ``core.diagramme.formatierung.diagramm_format_daten
 
 Tür des Pakets ``writer.anbindung.diagramm_stile_modell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/diagramm_stile_modell/anbindung.py`
 
@@ -15707,8 +16308,6 @@ Anbindung der Oberfläche an ``core.diagramme.formatierung.diagramm_stile_modell
 
 Tür des Pakets ``writer.anbindung.diagramm_zusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/diagramm_zusatz/anbindung.py`
 
@@ -15730,8 +16329,6 @@ Anbindung der Oberfläche an ``core.diagramme.daten.diagramm_zusatz`` über ``fr
 
 Tür des Pakets ``writer.anbindung.diagrammtypen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/diagrammtypen/anbindung.py`
 
@@ -15757,8 +16354,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.diagramm.diagramm
 
 Tür des Pakets ``writer.anbindung.dokument``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/dokument/anbindung.py`
 
@@ -15773,8 +16368,6 @@ Anbindung der Oberfläche an ``core.dokument.dokument`` über ``framework.anbind
 
 Tür des Pakets ``writer.anbindung.einfuegen_hilfen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/einfuegen_hilfen/anbindung.py`
 
@@ -15788,8 +16381,6 @@ Anbindung der Oberfläche an ``core.bearbeitung.einfuegen_hilfen`` über ``frame
 
 Tür des Pakets ``writer.anbindung.felder_text_kern``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/felder_text_kern/anbindung.py`
 
@@ -15803,8 +16394,6 @@ Anbindung der Oberfläche an ``core.dokument.felder_text_kern`` über ``framewor
 
 Tür des Pakets ``writer.anbindung.formatwerte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/formatwerte/anbindung.py`
 
@@ -15826,8 +16415,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.formatwerte`` über ``fra
 
 Tür des Pakets ``writer.anbindung.formen_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/formen_daten/anbindung.py`
 
@@ -15849,8 +16436,6 @@ Anbindung der Oberfläche an ``core.objekte.formen.formen_daten`` über ``framew
 
 Tür des Pakets ``writer.anbindung.formen_stile_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/formen_stile_daten/anbindung.py`
 
@@ -15865,8 +16450,6 @@ Anbindung der Oberfläche an ``core.objekte.formen.formen_stile_daten`` über ``
 
 Tür des Pakets ``writer.anbindung.frei_objekt_text_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/frei_objekt_text_daten/anbindung.py`
 
@@ -15889,8 +16472,6 @@ Anbindung der Oberfläche an ``core.objekte.textfelder.modell.frei_objekt_text_d
 
 Tür des Pakets ``writer.anbindung.freie_bilder_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/freie_bilder_daten/anbindung.py`
 
@@ -15907,8 +16488,6 @@ Anbindung der Oberfläche an ``core.objekte.formen.freie_bilder_daten`` über ``
 
 Tür des Pakets ``writer.anbindung.fund``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/fund/anbindung.py`
 
@@ -15934,8 +16513,6 @@ Funde der Schreibhilfe für die Oberfläche über ``framework.anbindung.fund``: 
 
 Tür des Pakets ``writer.anbindung.geometrie``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/geometrie/anbindung.py`
 
@@ -15949,8 +16526,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.geometrie`` über ``frame
 
 Tür des Pakets ``writer.anbindung.grundformen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/grundformen/anbindung.py`
 
@@ -15964,8 +16539,6 @@ Anbindung der Oberfläche an ``core.geometrie.grundformen`` über ``framework.an
 
 Tür des Pakets ``writer.anbindung.inkrement``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/inkrement/anbindung.py`
 
@@ -15981,8 +16554,6 @@ Anbindung der Oberfläche an ``core.korrektur.inkrement`` über ``framework.anbi
 
 Tür des Pakets ``writer.anbindung.ki_markdown``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/ki_markdown/anbindung.py`
 
@@ -15998,8 +16569,6 @@ Anbindung der Oberfläche an ``core.text.ki_markdown`` über ``framework.anbindu
 
 Tür des Pakets ``writer.anbindung.kopffuss_menues``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/kopffuss_menues/anbindung.py`
 
@@ -16016,8 +16585,6 @@ Anbindung der Oberfläche an ``framework.befehle.kopffuss.menues``: Funktionen m
 
 Tür des Pakets ``writer.anbindung.languagetool``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/languagetool/anbindung.py`
 
@@ -16035,8 +16602,6 @@ LanguageTool für die Oberfläche: reicht an die Anbindung des Frameworks weiter
 
 Tür des Pakets ``writer.anbindung.linie_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/linie_daten/anbindung.py`
 
@@ -16052,8 +16617,6 @@ Anbindung der Oberfläche an ``core.objekte.formen.linie_daten`` über ``framewo
 
 Tür des Pakets ``writer.anbindung.linien``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/linien/anbindung.py`
 
@@ -16067,8 +16630,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.objekte.linien`` 
 
 Tür des Pakets ``writer.anbindung.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/listen/anbindung.py`
 
@@ -16086,8 +16647,6 @@ Anbindung der Oberfläche an ``core.listen.aufzaehlungen.listen`` über ``framew
 
 Tür des Pakets ``writer.anbindung.listen_listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/listen_listen/anbindung.py`
 
@@ -16102,8 +16661,6 @@ Anbindung der Oberfläche an ``core.listen.listen`` über ``framework.anbindung.
 
 Tür des Pakets ``writer.anbindung.mehrstufig``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/mehrstufig/anbindung.py`
 
@@ -16127,8 +16684,6 @@ Anbindung der Oberfläche an ``core.listen.mehrstufig.mehrstufig`` über ``frame
 
 Tür des Pakets ``writer.anbindung.objekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/objekte/anbindung.py`
 
@@ -16143,8 +16698,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.objekte.objekte``
 
 Tür des Pakets ``writer.anbindung.orte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/orte/anbindung.py`
 
@@ -16158,8 +16711,6 @@ Anbindung der Oberfläche an ``framework.befehle.datei.orte``: Funktionen mit de
 
 Tür des Pakets ``writer.anbindung.pruefung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/pruefung/anbindung.py`
 
@@ -16173,8 +16724,6 @@ Anbindung der Oberfläche an ``core.korrektur.rechtschreibung.pruefung`` über `
 
 Tür des Pakets ``writer.anbindung.schriften``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/schriften/anbindung.py`
 
@@ -16189,8 +16738,6 @@ Schriften für die Oberfläche: die Schriftfamilien der Schriftdatenbank des Ker
 
 Tür des Pakets ``writer.anbindung.seite``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/seite/anbindung.py`
 
@@ -16207,8 +16754,6 @@ Anbindung der Oberfläche an ``core.dokument.abschnitte.seite`` über ``framewor
 
 Tür des Pakets ``writer.anbindung.seitenrahmen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/seitenrahmen/anbindung.py`
 
@@ -16222,8 +16767,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.seite.seitenrahme
 
 Tür des Pakets ``writer.anbindung.seitenzahl``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/seitenzahl/anbindung.py`
 
@@ -16240,8 +16783,6 @@ Anbindung der Oberfläche an ``core.dokument.kopf_fusszeilen.seitenzahl`` über 
 
 Tür des Pakets ``writer.anbindung.sendungsformate``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/sendungsformate/anbindung.py`
 
@@ -16256,8 +16797,6 @@ Anbindung der Oberfläche an ``framework.serienbriefe.formate``: Funktionen mit 
 
 Tür des Pakets ``writer.anbindung.serienquelle``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/serienquelle/anbindung.py`
 
@@ -16273,8 +16812,6 @@ Anbindung der Oberfläche an ``framework.serienbriefe.datenquellen.serienquelle`
 
 Tür des Pakets ``writer.anbindung.statistik``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/statistik/anbindung.py`
 
@@ -16288,8 +16825,6 @@ Anbindung der Oberfläche an ``core.text.statistik`` über ``framework.anbindung
 
 Tür des Pakets ``writer.anbindung.suche``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/suche/anbindung.py`
 
@@ -16304,8 +16839,6 @@ Anbindung der Oberfläche an ``core.suche.textsuche.suche`` über ``framework.an
 
 Tür des Pakets ``writer.anbindung.tabelle_text``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/tabelle_text/anbindung.py`
 
@@ -16320,8 +16853,6 @@ Anbindung der Oberfläche an ``core.tabellen.modell.tabelle_text`` über ``frame
 
 Tür des Pakets ``writer.anbindung.tabelleneigenschaften``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/tabelleneigenschaften/anbindung.py`
 
@@ -16335,8 +16866,6 @@ Anbindung der Oberfläche an ``core.tabellen.modell.tabelleneigenschaften`` übe
 
 Tür des Pakets ``writer.anbindung.tabellenstil``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/tabellenstil/anbindung.py`
 
@@ -16351,8 +16880,6 @@ Anbindung der Oberfläche an ``core.tabellen.formatierung.tabellenstil`` über `
 
 Tür des Pakets ``writer.anbindung.tabfuell``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/tabfuell/anbindung.py`
 
@@ -16366,8 +16893,6 @@ Anbindung der Oberfläche an ``core.formatierung.absatz.tabfuell`` über ``frame
 
 Tür des Pakets ``writer.anbindung.texteffekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/texteffekte/anbindung.py`
 
@@ -16381,8 +16906,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.text.texteffekte`
 
 Tür des Pakets ``writer.anbindung.textfx_daten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/textfx_daten/anbindung.py`
 
@@ -16398,8 +16921,6 @@ Anbindung der Oberfläche an ``core.objekte.wordart.textfx_daten`` über ``frame
 
 Tür des Pakets ``writer.anbindung.ueberpruefen_anzeige``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/ueberpruefen_anzeige/anbindung.py`
 
@@ -16413,8 +16934,6 @@ Anbindung der Oberfläche an ``framework.befehle.ueberpruefen.anzeige``: Funktio
 
 Tür des Pakets ``writer.anbindung.ueberpruefen_einstellungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/ueberpruefen_einstellungen/anbindung.py`
 
@@ -16430,8 +16949,6 @@ Anbindung der Oberfläche an ``framework.befehle.ueberpruefen.einstellungen``: F
 
 Tür des Pakets ``writer.anbindung.version``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/version/anbindung.py`
 
@@ -16445,8 +16962,6 @@ Anbindung der Oberfläche an ``framework.schnittstellen.version``: Funktionen mi
 
 Tür des Pakets ``writer.anbindung.verweise_konstanten``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/verweise_konstanten/anbindung.py`
 
@@ -16468,8 +16983,6 @@ Anbindung der Oberfläche an ``framework.befehle.verweise.konstanten``: Funktion
 
 Tür des Pakets ``writer.anbindung.verzeichnis``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/verzeichnis/anbindung.py`
 
@@ -16483,8 +16996,6 @@ Anbindung der Oberfläche an ``core.verzeichnisse.inhaltsverzeichnis.verzeichnis
 
 Tür des Pakets ``writer.anbindung.vorhersage``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/vorhersage/anbindung.py`
 
@@ -16500,8 +17011,6 @@ Anbindung der Oberfläche an ``core.korrektur.woerterbuecher.vorhersage`` über 
 
 Tür des Pakets ``writer.anbindung.vorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/vorlagen/anbindung.py`
 
@@ -16516,8 +17025,6 @@ Anbindung der Oberfläche an ``core.dokument.vorlagen`` über ``framework.anbind
 
 Tür des Pakets ``writer.anbindung.vorlagenordner``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/vorlagenordner/anbindung.py`
 
@@ -16532,8 +17039,6 @@ Anbindung der Oberfläche an ``framework.befehle.ansicht.vorlagen``: Funktionen 
 
 Tür des Pakets ``writer.anbindung.vorlesen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/vorlesen/anbindung.py`
 
@@ -16558,8 +17063,6 @@ Vorlesen für die Oberfläche: reicht an den Vorlesedienst des Frameworks weiter
 
 Tür des Pakets ``writer.anbindung.wiederherstellung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/wiederherstellung/anbindung.py`
 
@@ -16574,8 +17077,6 @@ Anbindung der Oberfläche an ``framework.dokumentverwaltung.dokumentpflege.wiede
 
 Tür des Pakets ``writer.anbindung.wordartobjekt``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/wordartobjekt/anbindung.py`
 
@@ -16592,8 +17093,6 @@ Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.text.wordartobjek
 
 Tür des Pakets ``writer.anbindung.zahlformat``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/zahlformat/anbindung.py`
 
@@ -16608,8 +17107,6 @@ Anbindung der Oberfläche an ``core.text.zahlformat`` über ``framework.anbindun
 
 Tür des Pakets ``writer.anbindung.zeichenzusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/zeichenzusatz/anbindung.py`
 
@@ -16627,8 +17124,6 @@ Anbindung der Oberfläche an ``core.formatierung.schrift.zeichenzusatz`` über `
 
 Tür des Pakets ``writer.anbindung.zeichnen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/zeichnen/anbindung.py`
 
@@ -16683,8 +17178,6 @@ Anbindung der Oberfläche an ``framework.zeichnen``: Zeichnungen des Kerns als f
 
 Tür des Pakets ``writer.anbindung.zusatz``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/anbindung/zusatz/anbindung.py`
 
@@ -16726,8 +17219,6 @@ Silbenfarben: die Steuerung der Oberfläche. Reicht Abfragen und Befehle an das 
 
 Tür des Pakets ``writer.funktionen.ansicht``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/funktionen/ansicht/ausgabe.py`
 
@@ -16763,13 +17254,13 @@ Das gesetzte Dokument für die Oberfläche: Das Framework rechnet und hält das 
   - `treffer(seite, punkt)` — Die Textstelle für einen Punkt auf der Seite (die nächste Textzeile); ``None``, wenn die Seite keinen Text hat.
   - `objekt_bei(seite, punkt)` — Id des obersten freien Objekts an dem Punkt der Seite, sonst ``None``.
   - `seite_von(absatz_id)` — Der Index der Seite, auf der der Absatz beginnt.
-- `berechnen(kennung)` — Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet).
-- `verwerfen(kennung)` — Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt.
-- `option_setzen(kennung, name, wert)` — Eine Option des Layouts der Ansicht; → ob sie sich geändert hat.
+- `layout_berechnen(kennung)` — Das Layout zum jetzigen Stand des Dokuments (nur nach ``verwerfen`` neu gerechnet).
+- `layout_verwerfen(kennung)` — Das Dokument oder eine Option hat sich geändert: beim nächsten Zugriff wird neu gesetzt.
+- `layout_option_setzen(kennung, name, wert)` — Eine Option des Layouts der Ansicht; → ob sie sich geändert hat.
 - `cursor_rechteck(kennung, stelle)` — (Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist.
 - `bewegen(kennung, stelle, art, x)` — Die Stelle nach der Bewegung ``art`` und der gemerkte x-Wert (Spalte bei „hoch“/„runter“).
 - `wort_bei(kennung, stelle)` — Anfang und Ende des Wortes an der Stelle (für den Doppelklick).
-- `silben_setzen(kennung, einstellung)` — Lesehilfe „Silbenfarben“ für das Layout der Ansicht (``einstellung``: ``SilbenEinstellung`` vom Framework); → ob sich die Option geändert hat.
+- `layout_silben_setzen(kennung, einstellung)` — Lesehilfe „Silbenfarben“ für das Layout der Ansicht (``einstellung``: ``SilbenEinstellung`` vom Framework); → ob sich die Option geändert hat.
 
 ### `writer/funktionen/ansicht/seitenbilder.py`
 
@@ -16950,7 +17441,7 @@ Abfragen und Befehle des Editors über das ganze Dokument: ordnet sie den Framew
 - `aenderung_seite_setzen(kennung, index, **felder)` — Einzelne Felder der Seiteneinrichtung des Abschnitts setzen.
 - `aenderung_leere_seite(kennung, letzter_absatz, blatt, einrichtung)`
 - `aenderung_titelblatt_einfuegen(kennung, teile)` — Ein einfaches Deckblatt an den Anfang setzen: je Zeile (Text, Absatzformat, Zeichenformat); danach beginnt der Text auf einer neuen Seite.
-- `aenderung_deckblatt_einfuegen(kennung, felder, deck, rest)`
+- `aenderung_deckblatt_einfuegen(kennung, felder, deck, rest, textfelder, bilder)` — ``textfelder``: die frei platzierbaren Textfelder des Deckblatts, ``bilder``: je Textfeld seine Darstellung (PNG).
 
 ### `writer/funktionen/bearbeiten/ergebnisse.py`
 
@@ -17113,8 +17604,6 @@ Wort-Extras: ordnet die Menüeinträge der Oberfläche den Framework-Befehlen zu
 
 Tür des Pakets ``writer.funktionen.ki``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/funktionen/ki/ki_dienst.py`
 
@@ -17132,6 +17621,7 @@ KI-Dienst der Oberfläche (Chat, Aktionen, fortlaufende Assistenten): ordnet die
 - `ki_anbinden(konfig, gelernt)` — Der KI-Dienst des Frameworks für diese Einstellungen (``KI``).
 - `chat_verlauf()` — Ein leerer Chatverlauf (``ChatModell``).
 - `assistenten_drossel()` — Mindestabstand und Höchstzahl je Stunde für fortlaufende Assistenten (``Drossel``).
+- `ki_fehler(meldung)` — Ein Ergebnis, das nur eine Fehlermeldung trägt (z. B. wenn der Hintergrundlauf selbst scheitert).
 - `als_geld(cent)`
 - `ersetze_ergebnis(alt, neu)` — → (Ersetzungen (von, bis, Text) von hinten nach vorn, ganz, Absätze).
 - `bezug_bauen(von, bis, markiert, revision, alt, kennung, ganz)`
@@ -17182,7 +17672,7 @@ KI-Einstellungen der Oberfläche (Optionen, Modelle, Aufgaben, Assistenten, Spra
 - `argos_installierte_richtungen()`
 - `argos_verfuegbare_richtungen()`
 - `argos_richtung_installieren(von, nach)`
-- `websuche(einst, frage, zeit)`
+- `websuche(frage, *, an, anbieter, url, schluessel, anzahl, zeit)` — Die Treffer zur Frage mit den Einstellungen aus dem Fenster „Websuche“ (noch nicht gespeichert: Knopf „Testen“).
 - `dokumentindex_anzahl(pfad)` — (Dokumente, Abschnitte) im Dokumentindex unter ``pfad``.
 - `dokumentindex_aktualisieren(pfad, ordner)` — Den Dokumentindex unter ``pfad`` aus ``ordner`` neu aufbauen; → Bericht.
 
@@ -17225,6 +17715,9 @@ Zeichenformat einer Kopf- oder Fußzeile: übersetzt zwischen den Namen, mit den
 
 ## `writer/funktionen/korrektur`
 
+### `writer/funktionen/korrektur/__init__.py`
+
+
 ### `writer/funktionen/korrektur/vorschlaege.py`
 
 Vorschläge für ein unbekanntes Wort: die Steuerung der Oberfläche. Reicht die Abfrage an das Framework weiter; die Oberfläche kennt den Kern nicht.
@@ -17237,8 +17730,6 @@ Vorschläge für ein unbekanntes Wort: die Steuerung der Oberfläche. Reicht die
 
 Tür des Pakets ``writer.funktionen.objekte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/funktionen/objekte/bildeffekte.py`
 
@@ -17253,7 +17744,8 @@ Deckblätter: die Steuerung der Oberfläche. Reicht Abfragen an das Framework we
 
 - `deckblatt_namen()`
 - `deckblatt_entfernen(kennung)`
-- `deckblatt_felder(name, blatt_b, blatt_h, quer, oben_px, links_px, rechts_px)` — Die Textfelder der Gestaltung ``name`` für ein Blatt: je Feld (Text, Absatzformat, Zeichenformat) als eigene Kopien.
+- `deckblatt_kennzeichen(name)` — Der Absatz, der ein Blatt als Deckblatt ``name`` kennzeichnet (ohne Namen: Deckblatt aus einem eigenen Bild): (Text, Absatzformat,
+- `deckblatt_textfelder(name, blatt_b, blatt_h, quer)` — Die Platzhalter der Gestaltung ``name`` als frei platzierbare Textfelder für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte).
 - `deckblatt_gruppe(name)` — Die Gruppe der Galerie, zu der die Gestaltung ``name`` gehört.
 
 ### `writer/funktionen/objekte/diagrammformat.py`
@@ -17276,7 +17768,7 @@ Formularfelder: die Steuerung der Oberfläche. Reicht Abfragen und Befehle an da
 - `formular_aktion_drucken()`
 - `formular_aktion_pdf()`
 - `meta(art, name, platzhalter, beschriftung, optionen, aufschrift, aktion)`
-- `einfuegen(kennung, m, wert)`
+- `formularfeld_einfuegen(kennung, m, wert)`
 - `feld_an(kennung, pos)`
 - `ist_leer(kennung, pos)`
 - `wert_von(kennung, v, e)`
@@ -17318,7 +17810,7 @@ Angaben der Objekte für die Bedienung: ordnet sie den Framework-Befehlen zu; di
 Schnelltabellen: die Steuerung der Oberfläche. Reicht den Befehl an das Framework weiter; die Oberfläche kennt den Kern nicht.
 
 - `schnelltabellen_namen()`
-- `einfuegen(kennung, name)`
+- `schnelltabelle_einfuegen(kennung, name)`
 
 ### `writer/funktionen/objekte/smartart.py`
 
@@ -17457,7 +17949,6 @@ Kontext-Reiter „Texttools“ nach der Vorlage (erscheint bei markiertem WordAr
 
 Tür des Pakets ``writer.referenzwerkzeuge`` (Funktion „Verweise“). Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
 
 ### `writer/referenzwerkzeuge/feldergebnis.py`
 
@@ -17474,6 +17965,8 @@ Verweise: liefert der Oberfläche die Befehle des Frameworks für ein Dokument (
 ## `writer/referenzwerkzeuge/band`
 
 ### `writer/referenzwerkzeuge/band/__init__.py`
+
+Tür des Pakets ``writer.referenzwerkzeuge.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `writer/referenzwerkzeuge/band/anschluss.py`
@@ -17496,8 +17989,6 @@ Reiter „Verweise“ (in register.json „Referenzen“) in der Anordnung der V
 
 Tür des Pakets ``writer.serienbriefwerkzeuge``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/serienbriefwerkzeuge/sendungen.py`
 
@@ -17516,6 +18007,8 @@ Sendungen (Umschlag, Etiketten, Seriendruckfelder, Adressblock, Regel): ordnet d
 ## `writer/serienbriefwerkzeuge/band`
 
 ### `writer/serienbriefwerkzeuge/band/__init__.py`
+
+Tür des Pakets ``writer.serienbriefwerkzeuge.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
 ### `writer/serienbriefwerkzeuge/band/kontext_reiter.py`
@@ -17595,6 +18088,8 @@ Zustände der Knöpfe im Reiter „Überprüfen“: ob ein Knopf geht (``kann_�
 
 ### `writer/ueberpruefung/band/__init__.py`
 
+Tür des Pakets ``writer.ueberpruefung.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `writer/ueberpruefung/band/reiter.py`
 
@@ -17608,8 +18103,6 @@ Reiter „Überprüfen“ nach Kays Vorlagen (ueberpruefen/01–10): Rechtschrei
 
 Tür des Pakets ``writer.ueberpruefung.befehle``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/ueberpruefung/befehle/befehle.py`
 
@@ -17635,6 +18128,8 @@ Bedienelemente der Funktion „Korrektur“ (nur Qt).
 
 ### `writer/ueberpruefung/korrektur/band/__init__.py`
 
+Tür des Pakets ``writer.ueberpruefung.korrektur.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `writer/ueberpruefung/korrektur/band/schreibhilfe_katalog.py`
 
@@ -17650,8 +18145,6 @@ Alle Funktionen der Schreibhilfe an einer Stelle: Wo sie in der Seitenleiste (�
 
 Tür des Pakets ``writer.ueberpruefung.korrektur.einstellungen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/ueberpruefung/korrektur/einstellungen/sprache.py`
 
@@ -17666,8 +18159,6 @@ Sprache der Rechtschreib- und Grammatikprüfung (Einstellung): reicht an das Fra
 
 Tür des Pakets ``writer.vorlagenkatalog``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/vorlagenkatalog/katalog.py`
 
@@ -17694,19 +18185,6 @@ Der Katalog der Formatvorlagen und die Designs für die Oberfläche: ordnet die 
 - `ueberschrift_farbe(schema)`
 - `design(name)`
 
-## `writer/werkzeugleisten`
-
-### `writer/werkzeugleisten/__init__.py`
-
-Menüband: Reiterleiste, Gruppen, Knöpfe, Symbol-/Menüleisten.
-
-
-### `writer/werkzeugleisten/plan.py`
-
-Die Reiterleiste nach der Struktur „LUNIVO WRITER“: Datei, Start, Einfügen, Seitenlayout, Verweise, Überprüfen,
-
-- `plan(register)` — Die Reiter in der Reihenfolge der Struktur; Kontext-Register stehen am Ende (zunächst verborgen).
-
 ## `writer/werkzeugleisten/ansicht`
 
 ### `writer/werkzeugleisten/ansicht/__init__.py`
@@ -17720,8 +18198,6 @@ Bedienelemente der Funktion „Ansicht“ (nur Qt).
 
 Tür des Pakets ``writer.werkzeugleisten.ansicht.aktionen``: öffentliche Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/werkzeugleisten/ansicht/aktionen/ansichtswahl_aktionen.py`
 
@@ -17785,6 +18261,8 @@ Die drei Lesestufen der Lesehilfe — gemeinsam für die Optionen und die rechte
 
 ### `writer/werkzeugleisten/ansicht/band/__init__.py`
 
+Tür des Pakets ``writer.werkzeugleisten.ansicht.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `writer/werkzeugleisten/ansicht/band/anschluss.py`
 
@@ -17847,8 +18325,6 @@ Bedienelemente der Funktion „Diagramm“ (Qt-frei): Reiter „Diagrammtools“
 
 Ereignisse der Diagrammtools.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/werkzeugleisten/diagramm/aktionen/ereignisse.py`
 
@@ -17864,8 +18340,6 @@ Ereignisse des Frameworks für die Diagrammtools in der Oberfläche: Meldungen i
 
 Reiter „Diagrammtools“ und sein Anschluss ans Framework.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/werkzeugleisten/diagramm/band/anschluss.py`
 
@@ -17880,6 +18354,19 @@ Anschluss der Bedienelemente der Diagrammtools an das Framework: liefert die Bef
 
 Kontext-Reiter „Diagrammtools“ nach der Vorlage (erscheint bei markiertem Diagramm, Kontext ``diagramm``).
 
+
+## `writer/werkzeugleisten/einfuegen/aktionen`
+
+### `writer/werkzeugleisten/einfuegen/aktionen/__init__.py`
+
+Qt-freie Teile des Reiters „Einfügen“: feste Werte.
+
+
+### `writer/werkzeugleisten/einfuegen/aktionen/werte.py`
+
+Feste Werte des Reiters „Einfügen“ (Qt-frei): Dateitypen, Wasserzeichen-Vorgaben, Symbole, Seitenzahl-AutoTexte und die Schlüssel
+
+- **class `EinfuegenWerte`**
 
 ## `writer/werkzeugleisten/gruppen`
 
@@ -17934,6 +18421,8 @@ Zustände der Knöpfe im Reiter „Kopf- und Fußzeile“: gedrückt (``an_…``
 
 ### `writer/werkzeugleisten/kopffuss/band/__init__.py`
 
+Tür des Pakets ``writer.werkzeugleisten.kopffuss.band``: Aufrufer außerhalb des Pakets importieren nur von hier.
+
 
 ### `writer/werkzeugleisten/kopffuss/band/anschluss.py`
 
@@ -17948,20 +18437,31 @@ Anschluss der Bedienelemente an das Framework: liefert die Befehle des Framework
 Kontext-Reiter „Kopf- und Fußzeile“ nach der Vorlage: Gruppen ohne Namen, Klappen für Kopfzeile, Fußzeile, Seitenzahl,
 
 
+## `writer/werkzeugleisten/register`
+
+### `writer/werkzeugleisten/register/__init__.py`
+
+Tür des Pakets ``writer.werkzeugleisten.register``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `writer/werkzeugleisten/register/register_daten.py`
+
+Daten des Menübands: die Register aus ``register.json`` und der Katalog der Formatvorlagen-Namen.
+
+- `lade_register()`
+
 ## `writer/werkzeugleisten/reiter`
 
 ### `writer/werkzeugleisten/reiter/__init__.py`
 
 Die Reiter des Menübands (Datei, Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht).
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/werkzeugleisten/reiter/abschnitt_reiter.py`
 
 Reiter „Abschnitt“ in der Anordnung der Vorlage.
 
-- `bauen(register)`
+- `abschnitt_reiter_bauen(register)`
 
 ### `writer/werkzeugleisten/reiter/baustein.py`
 
@@ -17977,13 +18477,13 @@ Baustein für die Reiterbeschreibungen: ein Knopf als Wörterbuch.
 
 Reiter „Datei“ (die Backstage-Ansicht ersetzt das Band; die Gruppen bleiben als Vorlage für Menüs und Symbolleisten).
 
-- `bauen(register)`
+- `datei_reiter_bauen(register)`
 
 ### `writer/werkzeugleisten/reiter/einfuegen_reiter.py`
 
 Reiter „Einfügen“ in der Anordnung der Vorlagen (Ordner einfuegen/): Deckblatt, Leere Seite ▾, Umbrüche ▾, Tabelle ▾,
 
-- `bauen(register)`
+- `einfuegen_reiter_bauen(register)`
 
 ### `writer/werkzeugleisten/reiter/ki_reiter.py`
 
@@ -17992,13 +18492,13 @@ Reiter „Schreibhilfe“: Lesen, Prüfen, Beim Schreiben, Vorlesen, Sprache, Ba
 - `_knoepfe(gruppe)` — Die Band-Knöpfe einer Gruppe: erst die kleinen, dann die großen.
 - `_ki_knoepfe()` — KI: die vier Textbefehle (entwerfen, umformulieren, zusammenfassen, Text in Bild) stehen in einem Menü „Text mit KI“; Chat und Aktionen
 - `_pruefen_menue(e)` — Das eine Prüfmenü: wann geprüft wird (F7), gründlich, mit KI (F8), Hilfen.
-- `bauen(register)`
+- `ki_reiter_bauen(register)`
 
 ### `writer/werkzeugleisten/reiter/layout_reiter.py`
 
 Reiter „Seitenlayout“ in der Anordnung der Vorlage: Designs, Ränder mit den vier Maßfeldern, Seite einrichten
 
-- `bauen(register)`
+- `layout_reiter_bauen(register)`
 
 ### `writer/werkzeugleisten/reiter/start_leiste.py`
 
@@ -18013,7 +18513,101 @@ Kompakte Arbeitsleiste des Reiters „Start“: eine Zeile mit den häufigen Bef
 
 Reiter „Start“ in der Anordnung der Vorlage.
 
-- `bauen(start)` — Reiter Start in der Anordnung der Vorlage: Zwischenablage (Einfügen, Ausschneiden/Kopieren, Format übertragen), Schriftart mit
+- `start_reiter_bauen(start)` — Reiter Start in der Anordnung der Vorlage: Zwischenablage (Einfügen, Ausschneiden/Kopieren, Format übertragen), Schriftart mit
+
+## `writer/werkzeugleisten/reiterplan`
+
+### `writer/werkzeugleisten/reiterplan/__init__.py`
+
+Tür des Pakets ``writer.werkzeugleisten.reiterplan``: der Plan aller Reiter des Bandes, zusammengesetzt aus den Reitern der einzelnen Funktionen. Aufrufer außerhalb des Pakets importieren nur von hier.
+
+
+### `writer/werkzeugleisten/reiterplan/plan.py`
+
+Die Reiterleiste nach der Struktur „LUNIVO WRITER“: Datei, Start, Einfügen, Seitenlayout, Verweise, Überprüfen,
+
+- `reiterplan(register)` — Die Reiter in der Reihenfolge der Struktur; Kontext-Register stehen am Ende (zunächst verborgen).
+
+## `writer/werkzeugleisten/seitenhintergrund/aktionen`
+
+### `writer/werkzeugleisten/seitenhintergrund/aktionen/__init__.py`
+
+Qt-freie Teile des Seitenhintergrunds: Zustände und die Wasserzeichen-Regel je Abschnitt.
+
+
+### `writer/werkzeugleisten/seitenhintergrund/aktionen/wasserzeichen.py`
+
+Wasserzeichen je Abschnitt (Qt-frei): welches Wasserzeichen ein Abschnitt nach „Übernehmen für“ bekommt.
+
+- `abschnitt_wasserzeichen(ps, i, nr, bereich, w, alt)` — Das Wasserzeichen, das der Abschnitt Nummer ``i`` nach „Übernehmen für“ bekommt; ``UNVERAENDERT``, wenn er es behält.
+
+### `writer/werkzeugleisten/seitenhintergrund/aktionen/zustaende.py`
+
+Zustände der Knöpfe für den Seitenhintergrund (Qt-frei): gedrückt (``an_…``).
+
+- **class `SeitenhintergrundZustaende`**
+  - `an_netzlinien()`
+
+## `writer/werkzeugleisten/seitenlayout/aktionen`
+
+### `writer/werkzeugleisten/seitenlayout/aktionen/__init__.py`
+
+Qt-freie Teile des Reiters „Seitenlayout“: feste Werte und Zustände.
+
+
+### `writer/werkzeugleisten/seitenlayout/aktionen/werte.py`
+
+Feste Werte des Reiters „Seitenlayout“ (Qt-frei): Randvorgaben, Papierformate, Textrichtungen, Absatzabstände und ihre Beschriftungen.
+
+- **class `SeitenlayoutWerte`**
+
+### `writer/werkzeugleisten/seitenlayout/aktionen/zustaende.py`
+
+Zustände des Reiters „Seitenlayout“ (Qt-frei): was gerade gilt (``w_…Jetzt``) und welche Schalter gedrückt sind (``an_…``).
+
+- **class `SeitenlayoutZustaende`**
+  - `galerie_randVorgaben()` — Die Randvorgaben der Galerie im Band: ``[(art, Beschriftung), ...]``.
+  - `w_randVorgabeJetzt()`
+  - `w_spaltenJetzt()`
+  - `w_papierJetzt()`
+  - `w_querJetzt()`
+  - `w_themaJetzt()`
+  - `_ohne_zeilennr()`
+  - `an_zeilennummern()`
+  - `an_silbentrennung()`
+  - `an_textrichtung()`
+
+## `writer/werkzeugleisten/texttools/aktionen`
+
+### `writer/werkzeugleisten/texttools/aktionen/__init__.py`
+
+Qt-freie Teile des Kontext-Reiters „Texttools“: Zustände und feste Werte.
+
+
+### `writer/werkzeugleisten/texttools/aktionen/werte.py`
+
+Feste Werte des Kontext-Reiters „Texttools“ (Qt-frei): Linienstärken und die Kacheln der Stil-Galerien im Band.
+
+
+### `writer/werkzeugleisten/texttools/aktionen/zustaende.py`
+
+Zustände der Knöpfe im Kontext-Reiter „Texttools“ (Qt-frei): gedrückt (``an_tt…``), gelesen aus den Angaben des markierten Textobjekts.
+
+- **class `TextToolsZustaende`**
+  - `an_ttFett()`
+  - `an_ttKursiv()`
+  - `an_ttUnter()`
+  - `an_ttDurch()`
+  - `an_ttHoch()`
+  - `an_ttTief()`
+  - `an_ttPunkte()`
+  - `an_ttZahlen()`
+  - `an_ttLinks()`
+  - `an_ttMitte()`
+  - `an_ttRechts()`
+  - `an_ttBlock()`
+  - `an_ttVerteilt()`
+  - `an_ttFormatUebertragen()`
 
 ## `writer/werte`
 
@@ -18021,8 +18615,6 @@ Reiter „Start“ in der Anordnung der Vorlage.
 
 Tür des Pakets ``writer.werte``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
-- `__getattr__(name)`
-- `__dir__()`
 
 ### `writer/werte/einheiten.py`
 

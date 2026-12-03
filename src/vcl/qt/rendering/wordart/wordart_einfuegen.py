@@ -1,4 +1,4 @@
-"""Wordart einfuegen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst."""
+"""Wordart einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst."""
 from __future__ import annotations
 from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe

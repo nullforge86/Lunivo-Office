@@ -17,7 +17,7 @@ filter/<format>  →  core/dokument (Dokument)  →  core/bearbeitung (Bearbeitu
 | Schritt | Ort | Aufgabe |
 |---|---|---|
 | Modell | `core/dokument/dokument.py` (`Dokument`) | Absätze, Formate, Abschnitte, Kopf- und Fußzeilen, Tabellen, Objekte, Noten |
-| Bearbeitung | `core/bearbeitung/bearbeitungssitzung.py` (`Bearbeitungssitzung`) | Eingabe, Format, Tabellen, Objekte, Suchen, Zwischenablage, Verlauf |
+| Bearbeitung | `core/bearbeitung/sitzung/bearbeitungssitzung.py` (`Bearbeitungssitzung`) | Eingabe, Format, Tabellen, Objekte, Suchen, Zwischenablage, Verlauf |
 | Textsatz | `core/textsatz/` (`TextLayoutEngine`), `core/formatierung/schrift/engine.py` (`HarfBuzzEngine`) | Messen, Formen, Zeilenumbruch, Bidi, Tabstopps |
 | Seitenlayout | `core/layout/drucklayout/engine.py` (`LayoutEngine`), `core/layout/seitenumbruch/` (`Seitenplan`) | Abschnitte, Spalten, Tabellen, Fußnoten, Kopf- und Fußzeilen, Objekte, Textumfluss |
 | Ausgabe | `core/layout/drucklayout/ausgabe/` (`DokumentRenderer`, `RenderBackend`) | Zeichenanweisungen je Seite; `rasterziel.py` und `pdfziel.py` setzen sie um |

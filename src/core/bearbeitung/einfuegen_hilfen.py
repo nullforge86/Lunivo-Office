@@ -1,4 +1,4 @@
-"""Einfuegen hilfen: aus ``vcl.qt.rendering.formen.einfuegen`` herausgelöst."""
+"""Einfuegen hilfen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst."""
 from __future__ import annotations
 
 

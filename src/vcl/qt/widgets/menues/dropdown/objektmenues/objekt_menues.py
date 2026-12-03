@@ -2,7 +2,7 @@
 
     FuellMenue()    → gewaehlt(QColor | None), verlauf_gewaehlt(QColor), muster_gewaehlt(str)
     KonturMenue()   → gewaehlt(QColor | None), breite_gewaehlt(float pt), strich_gewaehlt(str), weitere_linien()
-    formstile()     → RasterAuswahl mit 6 × 7 Stilen (Raster aus vcl/qt/rendering/formen/formen_stile.py); gewaehlt(Schlüssel); ``formstil_werte(schluessel)`` übersetzt in Füllung und Kontur
+    formstile()     → RasterAuswahl mit 6 × 7 Stilen (Raster aus vcl/qt/rendering/formen/bedienung/formen_stile.py); gewaehlt(Schlüssel); ``formstil_werte(schluessel)`` übersetzt in Füllung und Kontur
 
 Die Menüs bauen auf den vorhandenen Bausteinen auf (``FarbPalette``, ``RasterAuswahl``, ``Linie``, ``muster``) und ändern nichts am Objekt:
 sie melden die Wahl, ``vcl/qt/rendering/formen/bildlayout.py`` schreibt sie ins Bild.
@@ -115,7 +115,7 @@ class KonturMenue(FarbPalette):
         pfeil = self.untermenue("Pfeilart"); pfeil.setIcon(symbole.symbolbild("linie", ICON_NORMAL)); pfeil.setEnabled(False)                # wie in der Vorlage: nur für Linien und Pfeile, nicht für Bilder
 
 
-# ---- Formstile (das eine Raster: vcl/qt/rendering/formen/formen_stile.py, 6 Zeilen × 7 Spalten) -----------------------------------------------------------
+# ---- Formstile (das eine Raster: vcl/qt/rendering/formen/bedienung/formen_stile.py, 6 Zeilen × 7 Spalten) -----------------------------------------------------------
 def formstil_werte(schluessel: str) -> dict:
     """Füllung und Kontur des Stils ``z{Zeile}{Spalte}`` für Bilder und Textfelder: {"fuell": …, "rand": …} (``None`` = keine). Die Werte kommen aus
     ``formen_stile.formstil`` (dasselbe Raster wie ``formStilRaster`` bei Formen); Effekte (3D) und Glanz gelten nur bei Formen."""

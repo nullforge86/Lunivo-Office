@@ -53,7 +53,7 @@ def _pfad_festhalten(d: dict, k: dict) -> None:
 
 
 def _form_zeichnen(d: dict, b: float, h: float) -> QImage:
-    """Eine Form (``vcl/qt/rendering/formen/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung."""
+    """Eine Form (``vcl/qt/rendering/formen/bedienung/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung."""
     k = {**form_standard(), **d}
     b, h = (b, h) if b and h else standard_mass()["form"]
     _pfad_festhalten(d, k)
@@ -77,7 +77,7 @@ def _piktogramm_zeichnen(d: dict, _b: float, _h: float) -> QImage:
 
 
 def _zeichenbereich_zeichnen(d: dict, b: float, h: float) -> QImage:
-    """Zeichenbereich (``vcl/qt/rendering/formen/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung."""
+    """Zeichenbereich (``vcl/qt/rendering/formen/bedienung/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung."""
     b, h = (b, h) if b and h else standard_mass()["zeichenbereich"]
     return zeichenbereich_bild(dict(d, breite=round(b), hoehe=round(h)), _SS)
 

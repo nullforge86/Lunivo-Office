@@ -47,7 +47,6 @@ src/
   pdf/             Grundstruktur der Steuerschicht des PDF-Editors, entsprechend `writer/`
   praesentation/   Grundstruktur der Steuerschicht des Präsentationseditors, entsprechend `writer/`
   vcl/             Darstellung
-    rendering/       Qt-freie Schnittstellen für die Darstellung (`seitenlayout/`)
     qt/              einziger Bereich mit Qt-Abhängigkeiten
       fenster/         `app.py`, Programmfenster (`fenster/`), Dateiaktionen (`dateien/`), Bandbefehle (`befehle/hauptreiter`, `befehle/kontextreiter`)
       widgets/         bausteine/ (Baukasten), ribbon/, menues/ (Backstage, Dropdowns), dialoge/, dokumentansicht/, seitenleisten/, statusleiste/, objektwerkzeuge/
@@ -68,7 +67,7 @@ Benutzereingabe → vcl/qt → writer (bzw. pdf, praesentation) → framework �
 core → framework (Zustand, Ereignis) → writer → vcl/qt (Darstellung)
 ```
 
-Qt wird ausschließlich innerhalb von `vcl/qt/` verwendet. Alle übrigen Schichten (`core`, `framework`, `filter`, `system`, `writer`, `pdf`, `praesentation` und `vcl/rendering`) arbeiten unabhängig von Qt.
+Qt wird ausschließlich innerhalb von `vcl/qt/` verwendet. Alle übrigen Schichten (`core`, `framework`, `filter`, `system`, `writer`, `pdf` und `praesentation`) arbeiten unabhängig von Qt.
 
 Für die Abhängigkeiten zwischen den Schichten gelten feste Regeln. Der Dokumentenkern (`core`) importiert ausschließlich eigene Module. Das Framework darf auf `core`, `filter` und `system` zugreifen.
 
@@ -82,13 +81,13 @@ Bereits bekannte Verstöße sind in `werkzeuge/pruefungen/architektur_grenze_sta
 
 ## Einstiegspunkte
 
-- **Banddefinition:** `src/system/ressourcen/register.json`. Die einzelnen Reiter befinden sich unter `src/writer/werkzeugleisten/reiter/`. Der Zusammenbau erfolgt in `src/writer/werkzeugleisten/plan.py`. Die Kontext-Reiter liegen unter `src/writer/kontextmenues/`.
+- **Banddefinition:** `src/system/ressourcen/register.json`. Die einzelnen Reiter befinden sich unter `src/writer/werkzeugleisten/reiter/`. Der Zusammenbau erfolgt in `src/writer/werkzeugleisten/reiterplan/plan.py`. Die Kontext-Reiter liegen unter `src/writer/kontextmenues/`.
 - **Darstellung des Bands in Qt:** `src/vcl/qt/widgets/ribbon/` enthält `band_leiste.py` und die Ordner der einzelnen Funktionsbereiche. Die zugehörigen Befehle befinden sich unter `src/vcl/qt/fenster/befehle/`.
 - **Programmfenster:** `src/vcl/qt/fenster/fenster/programmfenster.py`. Die Synchronisierung zwischen Dokument, Registerband und Statusleiste übernimmt `dokument_sync.py` im selben Verzeichnis.
 - **Dokumentfenster:** Die Zeichenfläche befindet sich in `src/vcl/qt/widgets/dokumentansicht/ansicht/dokument_ansicht.py`. Für die Bedienung ist `src/vcl/qt/widgets/dokumentansicht/bearbeitung/kern_editor.py` zuständig.
 - **Baukasten der Oberfläche:** `src/vcl/qt/widgets/bausteine/`. Die zugehörigen Regeln sind in [baukasten.md](entwicklung/baukasten.md) beschrieben.
 - **Laden und Speichern:** `src/framework/dokumentverwaltung/dateizugriff/` mit den Dateien `modell_laden.py`, `modell_speichern.py` und `sicher_schreiben.py`. Die Verarbeitung der einzelnen Dateiformate befindet sich unter `src/filter/`.
-- **Optionen:** `src/vcl/qt/widgets/dialoge/optionen.py` und `optionen_seiten/`.
+- **Optionen:** `src/vcl/qt/widgets/dialoge/optionen/optionen.py` und `optionen_seiten/`.
 - **Integriertes Handbuch:** `src/system/ressourcen/handbuch.md`.
 
 ## Abhängigkeiten, Prüfungen, Plattformen
