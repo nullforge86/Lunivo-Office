@@ -530,6 +530,9 @@ def haken_vorher() -> int:
             return 2
     elif werkzeug == "Bash":
         befehl = eingabe.get("command", "")
+        if re.search(r"\bgit\b[^|;&]*\b(commit|commit-tree|merge|rebase|cherry-pick|am)\b", befehl):
+            print("ARCHITEKTURSPERRE: Agenten committen nicht. Commits macht nur der Eigentümer selbst.", file=sys.stderr)
+            return 2
         if re.search(r"--no-verify|\bcommit\s+-[a-zA-Z]*n|core\.hooksPath|githooks|\.claude/settings|architektur_grenze_stand|>\s*\S*(CLAUDE|AGENTS)\.md|(sed|tee|cp|mv|rm|truncate)\b[^|;&]*(CLAUDE|AGENTS)\.md", befehl):
             print("ARCHITEKTURSPERRE: Befehl berührt die Sperre, ihre Haken oder den Stand – nicht erlaubt.", file=sys.stderr)
             return 2
