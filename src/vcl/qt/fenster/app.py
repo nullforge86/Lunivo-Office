@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import sys
+from vcl.qt.fenster.fenster import LunivoApplication
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -13,7 +14,6 @@ def main(argv: list[str] | None = None) -> int:
         print("PySide6 fehlt. Installieren mit:  ./skripte/starten-qt.sh   (legt eine eigene Umgebung an)\n"
               "oder:  pip install -r requirements.txt", file=sys.stderr)
         return 2
-    from vcl.qt.fenster.fenster import LunivoApplication
     return LunivoApplication(argv).start()
 
 

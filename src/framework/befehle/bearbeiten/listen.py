@@ -7,6 +7,11 @@ from collections.abc import Mapping
 
 from framework.anbindung import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
+from core.dokument import LISTEN_EBENEN, ListenEbene, AUFZAEHLUNGEN
+from core.listen import PLATZHALTER, ZEICHEN_DER_AUFZAEHLUNG
+from core.listen.aufzaehlungen import liste
+from core.listen.mehrstufig import ebene
+from core.bearbeitung import BearbeitungsFehler
 
 PUNKTE = ("disc", "circle", "square")
 ZAHLEN_TIEFER = ("dezimal", "klein", "roem_klein")
@@ -18,8 +23,6 @@ def _sitzung(kennung: int):
 
 def _spec_zu_ebenen(spec) -> list:
     """Die 9 Ebenen einer Liste des Modells für die Beschreibung, die die Listenfenster liefern (einfache Liste oder Gliederung)."""
-    from core.dokument import LISTEN_EBENEN, ListenEbene
-    from core.listen import PLATZHALTER
     if "ebenen" in spec:
         aus = []
         for x in spec["ebenen"][:LISTEN_EBENEN]:
@@ -58,10 +61,6 @@ def _spec_zu_ebenen(spec) -> list:
 
 def _ebenen_zu_spec(ebenen: list) -> dict:
     """Das Gegenstück: die Beschreibung der Liste für die Listenfenster (einfach, wenn sie genau so entstanden sein kann, sonst Gliederung)."""
-    from core.dokument import AUFZAEHLUNGEN
-    from core.listen import PLATZHALTER, ZEICHEN_DER_AUFZAEHLUNG
-    from core.listen.aufzaehlungen import liste
-    from core.listen.mehrstufig import ebene
     if ebenen and all(e.stil in PUNKTE for e in ebenen) and _spec_zu_ebenen(liste(ebenen[0].stil)) == ebenen:
         return liste(ebenen[0].stil)
     e0 = ebenen[0]
@@ -92,7 +91,6 @@ def liste_spec(kennung: int) -> Mapping[str, Daten] | None:
 
 def liste_setzen(kennung: int, spec: Mapping[str, Daten]) -> bool:
     """Wendet die Liste auf die Absätze der Auswahl an. Folgt sie unmittelbar auf eine gleiche Liste, zählt sie weiter. ``False``, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
     ebenen = _spec_zu_ebenen(spec)
     s = _sitzung(kennung)
     try:

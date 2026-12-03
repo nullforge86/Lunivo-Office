@@ -11,6 +11,7 @@ from writer.anbindung import dateiformate as formats
 import writer.hauptfenster as dokumente
 from vcl.qt.widgets.dialoge.dokument import speicherort_waehlen
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
+from writer.anbindung.vorlagenordner import vorlagen_ordner_pfad
 
 
 class DateienVorlagenBaustein:
@@ -54,7 +55,6 @@ class DateienVorlagenBaustein:
         t = self.current_tab()
         if not t:
             return
-        from writer.anbindung.vorlagenordner import vorlagen_ordner_pfad
         ordner = ordner or vorlagen_ordner_pfad(self.settings)
         os.makedirs(ordner, exist_ok=True)
         wahl = speicherort_waehlen(self, "Als Vorlage speichern", os.path.join(ordner, os.path.splitext(t.title)[0] + ".docx"),

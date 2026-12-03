@@ -4,6 +4,9 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 
 from vcl.qt.widgets.bausteine.farben import VORGABE_WASSERZEICHEN
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
+from vcl.qt.widgets.bausteine.symbole.medien import plus_zeichner, wasserzeichen_vorschau, wasserzeichen_zeichner
+from vcl.qt.widgets.dialoge.einfuegen import WasserzeichenDialog
 
 
 class EinfuegenWasserzeichen:
@@ -20,8 +23,6 @@ class EinfuegenWasserzeichen:
         """Wasserzeichen wie in der Vorlage: „Benutzerdefiniert“ (eigene + Hinzufügen), „Voreinstellung“, darunter Einfügen … und Entfernen."""
         import json
         from PySide6.QtCore import QSize
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
-        from vcl.qt.widgets.bausteine.symbole.medien import plus_zeichner, wasserzeichen_vorschau, wasserzeichen_zeichner
         m = RasterAuswahl(self.w, titel="Benutzerdefiniertes Wasserzeichen", spalten=3, groesse=QSize(84, 112), beschriftet=True)
         for i in range(self.EIGENE_ANZAHL):
             m.kachel(f"eigen{i}")
@@ -47,7 +48,6 @@ class EinfuegenWasserzeichen:
 
         def gewaehlt(schl: str):
             if schl == "neu":
-                from vcl.qt.widgets.dialoge.einfuegen import WasserzeichenDialog
                 d = WasserzeichenDialog(self.w, {"text": "VERTRAULICH", "winkel": -45, "transparenz": 50},
                                         self.ed.abschnitt_seite() if self.ed else None, str(self.w.settings.get("last_dir", "") or ""))
                 if d.exec() and d.ergebnis():

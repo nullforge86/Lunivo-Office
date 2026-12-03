@@ -14,15 +14,9 @@ import vcl.qt.rendering.wordart.textfx as textfx
 
 # Schlüssel → (Name, Qt-Strichart oder Strichmuster in Linienbreiten, DOCX-Wert ``a:prstDash``)
 from vcl.qt.widgets.bausteine.farben import Farbe
-KONTUR_ARTEN = {"einfach": ("Durchgezogen", Qt.SolidLine, "solid"), "gepunktet": ("Gepunktet", Qt.DotLine, "sysDot"),
-                "fein": ("Fein gestrichelt", [3.0, 1.0], "sysDash"), "gestrichelt": ("Gestrichelt", Qt.DashLine, "dash"),
-                "lang": ("Lang gestrichelt", [8.0, 3.0], "lgDash"), "strichpunkt": ("Strich-Punkt", Qt.DashDotLine, "dashDot"),
-                "lang_strichpunkt": ("Lang Strich-Punkt", [8.0, 3.0, 1.0, 3.0], "lgDashDot"),
-                "strichpunktpunkt": ("Strich-Punkt-Punkt", Qt.DashDotDotLine, "lgDashDotDot")}
+from vcl.qt.rendering.wordart.kontur_arten import KONTUR_ARTEN
 # Formen der Konturlinie (zusammen mit der Breite die Spalten der Linienauswahl): einfach, doppelt, dick–dünn
 KONTUR_FORMEN = (("einfach", "Einfach"), ("doppelt", "Doppelt"), ("dick_duenn", "Dick–dünn"), ("duenn_dick", "Dünn–dick"), ("dreifach", "Dreifach"))
-# Zusätzliche Strichtypen des Diagramms (nicht in der Voreinstellungsliste ``KONTUR_ARTEN``): Schlüssel → (Strichmuster in Linienbreiten, runde Enden)
-KONTUR_ARTEN_PLUS = {"rundpunkt": ([0.01, 2.0], True), "quadratpunkt": ([1.0, 1.0], False), "lang_strichpunktpunkt": ([8.0, 3.0, 1.0, 3.0, 1.0, 3.0], False)}
 
 
 def strich_setzen(pen: QPen, art: str) -> None:
@@ -98,4 +92,3 @@ def texteffekt_aus_text(text: str | None, farbe: str = "") -> dict | None:
         return w
     except ValueError:
         return None
-

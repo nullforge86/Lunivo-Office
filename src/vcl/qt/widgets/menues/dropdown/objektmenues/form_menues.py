@@ -11,14 +11,16 @@ from PySide6.QtCore import QSize, Qt
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_AUSWAHL
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_FORM, GROESSE_FORMLINIE_KACHEL, GROESSE_FORMSTIL_KACHEL
+from vcl.qt.rendering import formen as K
+from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import _form_bild
+from vcl.qt.widgets.menues.dropdown.objektmenues.objekt_menues import formstil_zeichner, formstile_menue
+from vcl.qt.widgets.menues.dropdown.auswahl import raster_symbol, RasterAuswahl
 
 # Welche sechs Stile die Kacheln im Band zeigen (Reihenfolge wie in der Vorlage: Umriss grün, schwarz, blau, orange, grau, gelb): (Zeile, Spalte) des Rasters
 BAND_STILE = ((0, 6), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4))
 
 
 def form_bearbeiten_menue(b) -> MenueListe:
-    from vcl.qt.rendering import formen as K
-    from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import _form_bild
     m = MenueListe()
     aendern = m.untermenue("Form ändern")
     for kat, formen in K.KATEGORIEN:
@@ -31,14 +33,11 @@ def form_bearbeiten_menue(b) -> MenueListe:
 
 
 def formstile_galerie(b) -> dict:
-    from vcl.qt.widgets.menues.dropdown.objektmenues.objekt_menues import formstil_zeichner
-    from vcl.qt.widgets.menues.dropdown.auswahl import raster_symbol
     kacheln = []
     for z, s in BAND_STILE:
         pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
         kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda z=z, s=s: b.formStilRaster(None, z, s)))
-    from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
-    return {"kacheln": kacheln, "menue": F.frei_formstile_menue(None, None, lambda: b.ed), "name": "Formstile"}
+    return {"kacheln": kacheln, "menue": formstile_menue(None, lambda: b.ed), "name": "Formstile"}
 
 
 def linien_galerie(b) -> dict:
@@ -47,8 +46,6 @@ def linien_galerie(b) -> dict:
     from PySide6.QtCore import QRectF as R
     from PySide6.QtGui import QPalette, QPen
     from PySide6.QtWidgets import QApplication
-    from vcl.qt.rendering import formen as K
-    from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, raster_symbol
     namen = list(dict(K.KATEGORIEN)["Linie"])
 
     def zeichner(name):

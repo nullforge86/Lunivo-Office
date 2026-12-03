@@ -4,6 +4,10 @@ from __future__ import annotations
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
 from vcl.qt.widgets.bausteine.farben import Farbe, VORGABE_MARKER
 from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.rendering.wordart import unter_zeichnen
+from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN
 
 
 class TextToolsSchrift:
@@ -50,8 +54,6 @@ class TextToolsSchrift:
 
     def menue_ttUnter(self):
         """Wie bei Start: die Linienarten als Bild, „Mehr Unterstreichungen …“ und die Unterstreichungsfarbe; wirkt auf das Objekt."""
-        from vcl.qt.rendering.wordart import unter_zeichnen
-        from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile
         m = MenueListe()
         for art in self.UNTER_MENUE:
             linien_menue_zeile(m, "", art, 1.0, lambda a=art: self._wa_set(unter=a),
@@ -66,8 +68,6 @@ class TextToolsSchrift:
 
     def _tt_unter_dialog(self) -> None:
         """Das Fenster „Schriftart“ mit der Unterstreichung des Objekts; übernommen werden Art und Farbe der Linie."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN
         d0 = self._wa()
         u = d0.get("unter")
         w = dict(ZEICHEN, unter=u if isinstance(u, str) else ("einfach" if u else ""), unterfarbe=d0.get("unterfarbe") or "")

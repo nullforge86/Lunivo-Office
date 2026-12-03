@@ -5,6 +5,8 @@ from dataclasses import asdict, dataclass, replace
 
 from framework.anbindung import Daten
 from framework.sitzungen import sitzung as _steuerung
+from filter.pdf import PdfWahl, DRUCK, kennwort_fehler, dokument_als_pdf, lesezeichen, nur_markierung, seiten, verschluesseln
+from framework.dokumentverwaltung.dateizugriff import schreiben
 
 
 @dataclass(frozen=True)
@@ -33,13 +35,11 @@ class Pdfangabe:
 
 
 def _filterwahl(wahl: Pdfangabe):
-    from filter.pdf import PdfWahl
     return PdfWahl(**asdict(wahl))
 
 
 def pdf_wahl(**felder: Daten) -> Pdfangabe:
     """Eine Exportwahl mit den angegebenen Feldern (alle übrigen mit ihren Vorgaben)."""
-    from filter.pdf import PdfWahl
     return Pdfangabe(**asdict(PdfWahl(**felder)))
 
 
@@ -50,21 +50,17 @@ def pdf_wahl_mit(wahl: Pdfangabe, **felder: Daten) -> Pdfangabe:
 
 def pdf_druckrechte() -> tuple[tuple[str, str], ...]:
     """(Beschriftung, Wert) der Druckrechte einer geschützten PDF."""
-    from filter.pdf import DRUCK
     return tuple((text, wert) for text, wert in DRUCK)
 
 
 def pdf_kennwort_fehler(wahl: Pdfangabe, bestaetigt_rechte: str, bestaetigt_oeffnen: str) -> str:
     """Was an den Kennwörtern der Wahl nicht stimmt (leer: alles in Ordnung)."""
-    from filter.pdf import kennwort_fehler
     return kennwort_fehler(_filterwahl(wahl), bestaetigt_rechte, bestaetigt_oeffnen)
 
 
 def pdf_schreiben(kennung: int, pfad: str, wahl: Pdfangabe, titel: str, autor: str, aktuelle_seite: int) -> int:
     """Das Dokument ``kennung`` nach der Wahl als PDF nach ``pfad`` schreiben (sicher: erst vollständig, dann ersetzen); → Zahl der Seiten.
     Fehler beim Schreiben werden weitergereicht."""
-    from filter.pdf import dokument_als_pdf, lesezeichen, nur_markierung, seiten, verschluesseln
-    from framework.dokumentverwaltung.dateizugriff import schreiben
     sitzung = _steuerung._sitzungen[kennung].sitzung
     wahl = _filterwahl(wahl)
     erste, letzte = seiten(wahl, aktuelle_seite)

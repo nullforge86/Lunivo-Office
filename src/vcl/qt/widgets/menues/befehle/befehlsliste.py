@@ -37,6 +37,7 @@ from vcl.qt.widgets.ribbon.texttools.band import TextToolsBandBefehle
 
 from vcl.qt.widgets.ribbon.verweise.band import VerweiseBandBefehle
 from vcl.qt.fenster.befehle import FreiMenue, farbfeld  # noqa: F401  (andere Module holen sie hier)
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TextBefehle, TextToolsBandBefehle, VerweiseBandBefehle):
@@ -125,7 +126,6 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
     @staticmethod
     def _traege_klappe(bauer):
         """Leeres Menü mit Platzhalterzeile; beim ersten Aufklappen wird es mit dem echten Inhalt gefüllt."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         huelle = MenueListe()
         huelle.addAction("…")
 

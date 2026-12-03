@@ -15,24 +15,12 @@ from vcl.qt.widgets.bausteine.schrift import trennlinie
 from PySide6.QtCore import QSize, QTimer, Qt, Signal
 from PySide6.QtWidgets import QStackedWidget, QToolButton, QWidget
 
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ICON_NORMAL, RAND_KEIN, RAND_POPUP_KOPF
+from writer.werkzeugleisten.register import lade_register
 
 NICHT_DA = "{} — in der nativen Fassung noch nicht umgesetzt"
-STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3", "Überschrift 4", "Überschrift 5", "Überschrift 6", "Überschrift 7", "Überschrift 8", "Überschrift 9", "Titel", "Untertitel", "Zitat", "Kein Abstand"]
 MIN_KNOPF = 36                                                  # kleinste Breite eines Bandknopfes in px
-
-
-def lade_register() -> dict:
-    with open(os.path.join(pfade.RESSOURCEN, "register.json"), encoding="utf-8") as fh:
-        d = json.load(fh)
-    # Start ▸ Stile: Startknopf für „Formatvorlagen verwalten“ (alt: Dialog unter „Neue Formatvorlage“)
-    for t in d["register"]:
-        for g in t.get("gruppen", []):
-            pass
-    return d
 
 
 from vcl.qt.widgets.ribbon.band_stile import BandStileBaustein
@@ -44,7 +32,7 @@ from vcl.qt.widgets.ribbon.band_knoepfe import BandKnopfBaustein
 from vcl.qt.widgets.ribbon.band_gruppen import BandGruppenBaustein
 from vcl.qt.widgets.ribbon.band_uebersicht import BandUebersichtBaustein
 from vcl.qt.widgets.ribbon.band_start import BandStartBaustein
-from vcl.qt.widgets.ribbon.band_bausteine import KURZ, STANDARD_VERSTECKT, _BandSeite, _FelderDict, _GruppenTrenner, _ReiterLeiste, _SperrKasten, _kurz, _mit_kuerzel, _zweizeilig
+from vcl.qt.widgets.ribbon.band_bausteine import STANDARD_VERSTECKT, _FelderDict, _ReiterLeiste
 
 
 class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersichtBaustein, BandStartBaustein, BandRaenderBaustein, BandZustandBaustein, BandStileBaustein, BandKnopfBaustein, BandGruppenBaustein, QWidget):
@@ -124,4 +112,3 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
     def gruppe_widget(self, g: dict) -> QWidget:
         """Eine Gruppe als eigenständiges Widget (für die Seitenleiste)."""
         return self._gruppe(g)
-

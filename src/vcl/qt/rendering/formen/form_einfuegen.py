@@ -5,6 +5,10 @@ from PySide6.QtCore import QRectF
 from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.formen.formen_katalog as K
+import vcl.qt.rendering.formen.freiform as FF
+from vcl.qt.rendering.formen.anzeige import raster_bild
+from vcl.qt.rendering.formen.pfad import pfad_zu_vektor
+from writer.anbindung import zeichnen as ZW
 
 
 # ---- Formen ---------------------------------------------------------------------------------------------------
@@ -33,7 +37,6 @@ def _polygon(punkte: list) -> list:
 def _form_pfad(art: str, r, adj, punkte):
     """(Umriss als Pfad, offen?) für Freiformen, Anpassungsformen und Katalogformen; ``None`` für die eingebauten Grundformen."""
     if punkte:
-        import vcl.qt.rendering.formen.freiform as FF
         return FF.pfad(punkte, r), not FF.geschlossen(punkte)
     if adj and K.anpassbar(art):
         return K.form_pfad(art, r, adj), False
@@ -73,9 +76,6 @@ def form_bild(art: str, breite: int = 240, hoehe: int = 140, fuell: str = Farbe.
     """``skala``: Bild in dieser Auflösung (Maße und Strich bleiben logisch, das Bild ist ``skala``-mal so groß) — für scharfe freie Formen.
     ``adj``: Parameter der Anpassungsgriffe (``formen_anpassen``); ``fuell_art``: Verlauf der Füllung; ``punkte``: Punktliste einer Freiform (``vcl/qt/rendering/formen/freiform.py``).
     Gezeichnet wird vom Kern (``RasterZiel``); Qt liefert nur den Pfad der Katalog- und Freiformen als Geometrie."""
-    from vcl.qt.rendering.formen.anzeige import raster_bild
-    from vcl.qt.rendering.formen.pfad import pfad_zu_vektor
-    from writer.anbindung import zeichnen as ZW
     strich = max(float(strich), 1.0)                         # eine Haarlinie (Word: 0,25–0,75 pt) bleibt auf dem Bildschirm mindestens einen Bildpunkt dick
     x, y, w, h = strich, strich, breite - 2 * strich, hoehe - 2 * strich
     r = QRectF(x, y, w, h)

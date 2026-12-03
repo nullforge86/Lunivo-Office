@@ -10,15 +10,24 @@ from collections.abc import Mapping, Sequence
 from framework.schnittstellen import BlasenEinstellung, Sprechblase
 from framework.sitzungen import sitzung as _steuerung
 from framework.zeichnen import Rasterbild
+from core.layout import LayoutEngine
+from core.layout.drucklayout import schrift
+from core.layout.drucklayout.ausgabe.seite import DokumentRenderer, zeichne
+from core.suche.textsuche import offset_zu_position
+from framework.befehle.ansicht.sprechblasen import _blasen, aktiv
+from core.objekte.textfelder.modell import nur_formulardaten
+from core.bearbeitung.sitzung import Bearbeitungssitzung
+from core.dokument import geruest_schreiben, neues_dokument
+from framework.dokumentverwaltung.dateizugriff import lade_modell
+from core.geometrie import Rect, mm_to_px
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from filter.pdf import dokument_als_pdf
 
 STANDARD_BLATT_MM = (210.0, 297.0)
 
 
 class _Ausgabe:
     def __init__(self, dokument, versteckt: bool, blasen: BlasenEinstellung | None):
-        from core.layout import LayoutEngine
-        from core.layout.drucklayout import schrift
-        from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
         self.dokument = dokument
         self.layout_opt = {"versteckt": True} if versteckt else None
         self.layout = LayoutEngine(None, self.layout_opt)
@@ -29,8 +38,6 @@ class _Ausgabe:
 
     def _blasen_sammeln(self, k: BlasenEinstellung) -> dict:
         """Seite (0-basiert) → [(Blase, y der Textstelle auf dem Blatt)] der Kommentare und Änderungen, die als Sprechblasen neben der Seite stehen."""
-        from core.suche.textsuche import offset_zu_position
-        from framework.befehle.ansicht.sprechblasen import _blasen, aktiv
         if not aktiv(k):
             return {}
         je_seite: dict = {}
@@ -58,7 +65,6 @@ def ausgabe_oeffnen(kennung: int, nur_formular: bool = False, versteckt: bool = 
     ``versteckt``: ausgeblendeten Text mitsetzen; ``blasen``: Kommentare und Änderungen als Sprechblasen neben der Seite."""
     dokument = _steuerung._sitzungen[kennung].sitzung.dokument
     if nur_formular:
-        from core.objekte.textfelder.modell import nur_formulardaten
         dokument = copy.deepcopy(dokument)
         nur_formulardaten(dokument)
     return _anlegen(dokument, versteckt, blasen)
@@ -66,8 +72,6 @@ def ausgabe_oeffnen(kennung: int, nur_formular: bool = False, versteckt: bool = 
 
 def ausgabe_aus_geruest(zeilen: Sequence[str], benutzer: Mapping[str, str], heute: str) -> int:
     """Die Ausgabe eines neuen Dokuments mit dem Gerüst einer Dokumentvorlage (für das Vorschaubild der Vorlage); → Nummer der Ausgabe."""
-    from core.bearbeitung.sitzung import Bearbeitungssitzung
-    from core.dokument import geruest_schreiben, neues_dokument
     sitzung = Bearbeitungssitzung(neues_dokument())
     geruest_schreiben(sitzung, zeilen, benutzer, heute)
     return _anlegen(sitzung.dokument)
@@ -75,7 +79,6 @@ def ausgabe_aus_geruest(zeilen: Sequence[str], benutzer: Mapping[str, str], heut
 
 def ausgabe_aus_datei(pfad: str) -> int:
     """Die Ausgabe einer Datei (für das Vorschaubild einer Vorlage); → Nummer der Ausgabe. Eine Datei, die sich nicht lesen lässt, löst den Fehler des Ladens aus."""
-    from framework.dokumentverwaltung.dateizugriff import lade_modell
     return _anlegen(lade_modell(pfad).document)
 
 
@@ -100,15 +103,12 @@ def ausgabe_blasen(nummer: int, index: int) -> tuple[tuple[Sprechblase, float], 
 
 def ausgabe_seitenbild(nummer: int, index: int, faktor: float, wasserzeichen: str = "", wasserzeichen_farbe: str = "") -> Rasterbild:
     """Die Seite ``index`` in der Auflösung ``faktor``; ``wasserzeichen``: Text, der schräg und blass über der Seite steht (Bildexport)."""
-    from core.geometrie import Rect, mm_to_px
-    from core.layout.drucklayout.ausgabe.ziele import RasterZiel
     a = _AUSGABEN[nummer]
     einr = a.erg.seiten[index].einrichtung
     b, h = (mm_to_px(einr.width_mm), mm_to_px(einr.height_mm)) if einr is not None else (mm_to_px(210), mm_to_px(297))
     ziel = RasterZiel(a.layout.engine, b, h, faktor)
     a.renderer.zeichne_seite(ziel, a.dokument, a.erg, index, a.grund)
     if wasserzeichen:
-        from core.layout.drucklayout.ausgabe.seite import zeichne
         zeichne(ziel, a.layout.engine, {"text": wasserzeichen, "farbe": wasserzeichen_farbe, "transparenz": 73, "winkel": -35}, Rect(0, 0, b, h))
     breite, hoehe, roh = ziel.als_rgba()
     return Rasterbild(breite, hoehe, bytes(roh))
@@ -116,6 +116,5 @@ def ausgabe_seitenbild(nummer: int, index: int, faktor: float, wasserzeichen: st
 
 def ausgabe_als_pdf(nummer: int, ziel: str, seiten: Sequence[int]) -> int:
     """Die Seiten ``seiten`` (ab 1, in dieser Reihenfolge) als Vektor-PDF nach ``ziel`` schreiben; → Zahl der geschriebenen Seiten."""
-    from filter.pdf import dokument_als_pdf
     a = _AUSGABEN[nummer]
     return dokument_als_pdf(a.dokument, ziel, seiten=list(seiten), layout_optionen=a.layout_opt)

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from framework.befehle import bearbeiten as _befehle
+from writer.werte import eigene_kopie
 
 
 def rohtext(kennung: int) -> str:
@@ -72,7 +73,6 @@ def seitenzahlen_entfernen(kennung: int) -> bool | None:
 
 def toc_optionen(kennung: int) -> dict | None:
     """Einstellungen des ersten Inhaltsverzeichnisses im Dokument (None, wenn es keines gibt)."""
-    from writer.werte import eigene_kopie
     return eigene_kopie(_befehle.toc_optionen(kennung))
 
 

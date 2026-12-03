@@ -6,9 +6,11 @@ from PySide6.QtGui import QColor, QPainter, QPixmap
 
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
 from vcl.qt.widgets.bausteine.farben import KACHEL_GRUND, Farbe
-from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.widgets.menues.dropdown import MenueListe, VoreinstellungMenue
 from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen
 from writer.werkzeugleisten.texttools.aktionen import STRICHE, WA_STILKACHELN
+from vcl.qt.rendering import wordart as WE, wordart as textfx
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 
 
 class TextToolsStile:
@@ -22,7 +24,6 @@ class TextToolsStile:
 
     @staticmethod
     def _wa_kachel(i: int) -> QPixmap:
-        from vcl.qt.rendering import wordart as WE
         pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))              # heller Kachelgrund: auch das schwarze „A“ ist im dunklen Thema zu sehen
         img = WE.wordart_bild("A", vorlage=i, pt=80).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
@@ -32,8 +33,6 @@ class TextToolsStile:
 
     def menue_ttStile(self):
         """Alle 15 Stile als „A“ auf hellem Grund (wie das Menü neben Einfügen ▸ WordArt), wirkt auf das markierte WordArt."""
-        from vcl.qt.rendering import wordart as WE
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
         m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=5, groesse=QSize(40, 40))
         for i, (name, *_r) in enumerate(_einfuegen_hilfen.wordart_vorlagen()):
             pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))
@@ -72,8 +71,6 @@ class TextToolsStile:
 
     def _effekt_menue(self, setzen, _schl):
         """Schatten, Spiegelung und Leuchteffekt mit Bildchen (wie bei Start ▸ Texteffekte); ``setzen(**teil)`` schreibt den Teil."""
-        from vcl.qt.rendering import wordart as textfx
-        from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
         m = MenueListe()
 
         def untermenue(titel, keine):

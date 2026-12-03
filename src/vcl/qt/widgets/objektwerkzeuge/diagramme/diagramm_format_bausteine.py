@@ -15,6 +15,7 @@ from vcl.qt.widgets.bausteine.rahmen.linien import Linie
 from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+import vcl.qt.rendering.wordart as X
 
 TEXT_TEILE = ("diagrammbereich", "titel", "legende", "achse_horizontal", "achse_vertikal", "datenbeschriftung")
 LEGENDEN_LAGEN = (("oben", "Oben"), ("unten", "Unten"), ("links", "Links"), ("rechts", "Rechts"))
@@ -55,7 +56,6 @@ def _strich_zeichner(art: str):
 def _kombi_zeichner(form: str):
     """Zeichner für ``StrichAuswahl``: eine Linie des kombinierten Typs ``form`` (Flächen aus ``textfx._kontur_pfade``)."""
     def z(p, r, farbe):
-        import vcl.qt.rendering.wordart as X
         pf = QPainterPath(); pf.moveTo(r.left(), r.center().y()); pf.lineTo(r.right(), r.center().y())
         p.setPen(Qt.NoPen); p.setBrush(farbe)
         for fl in X.kontur_pfade(pf, 3.0, form):

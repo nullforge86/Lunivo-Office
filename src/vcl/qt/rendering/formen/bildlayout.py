@@ -16,8 +16,9 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtGui import QImage
 
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
-import vcl.qt.rendering.formen.freie_bilder as FB
 from vcl.qt.widgets.bausteine.farben import Farbe
+import writer.funktionen.objekte as FW
+from vcl.qt.rendering.formen.zuschnitt_werte import zuschnitt_lesen
 
 # Vorgabewerte des Fensters „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) – hier, damit der Editor nichts aus der Oberfläche braucht
 STANDARD = {
@@ -165,7 +166,6 @@ def anwenden(ed, z, werte: dict) -> None:
 
 
 def _speichern_frei(ed, key, neu: dict) -> None:
-    import writer.funktionen.objekte as FW
     ed.angabe_speichern(key[1], {k: neu[k] for k in FW.ohne_hilfsangaben(tuple(neu))})
 
 
@@ -312,8 +312,7 @@ def format_uebertragen(ed, z, merk: dict) -> bool:
 # ---- Bildtools für frei positionierte Bilder (Zuschneiden, Farbe, Originalgröße, Alternativtext, Entfernen) ----------------------------
 def _hoehe_je_breite(img: QImage, a: dict) -> float:
     """Höhe je Breite des sichtbaren Ausschnitts von ``img`` (mit Zuschnitt ``zu`` der Angabe)."""
-    import vcl.qt.rendering.formen.bildzuschnitt as BZ
-    l, o, r, u = BZ.zuschnitt_lesen(a)
+    l, o, r, u = zuschnitt_lesen(a)
     return img.height() * (1 - o - u) / max(1.0, img.width() * (1 - l - r))
 
 
@@ -350,8 +349,7 @@ def frei_original_groesse(ed, z) -> bool:
     img = ed.bild_ressource(z[2].get("n", "")) if z is not None and z[0] == "frei" else None
     if img is None:
         return False
-    import vcl.qt.rendering.formen.bildzuschnitt as BZ
-    l, o, r, u = BZ.zuschnitt_lesen(z[2])                                      # der sichtbare Ausschnitt in Bildpunkten
+    l, o, r, u = zuschnitt_lesen(z[2])                                      # der sichtbare Ausschnitt in Bildpunkten
     return frei_aendern(ed, z, b=float(img.width()) * (1 - l - r), h=float(img.height()) * (1 - o - u))
 
 

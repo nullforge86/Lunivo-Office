@@ -10,6 +10,7 @@ from core.formatierung.schrift import standard_engine
 from framework.sitzungen import sitzung as _steuerung
 from framework.schnittstellen import Einstellungen
 from framework.schnittstellen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
+from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 
 def _einstellung(k: dict) -> BlasenEinstellung:
@@ -64,7 +65,6 @@ def sammeln(kennung: int, verwenden: str = "Nur für Kommentare") -> tuple[Sprec
 
 def _blasen(dokument, verwenden: str) -> tuple[Sprechblase, ...]:
     """Wie ``sammeln`` für ein Dokument ohne Kennung (Druckausgabe): gelesen auf einer eigenen Sitzung über dasselbe Dokument."""
-    from core.bearbeitung.sitzung import Bearbeitungssitzung
     return _beschreibungen(modell.sammeln_modell(Bearbeitungssitzung(dokument), verwenden))
 
 

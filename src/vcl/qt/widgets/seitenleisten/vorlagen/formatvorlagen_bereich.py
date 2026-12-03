@@ -13,7 +13,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 from typing import Callable
 
@@ -27,16 +27,16 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, HOEHE_KNOPF, HOEHE_LISTE_REITER, RAND_PANEL_KLEIN
+from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_REITER
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from writer import vorlagenkatalog as stile
+from writer.werkzeugleisten.register import STILE_KATALOG
 
 ANZEIGEN = (("gueltig", "Gültige Formatvorlagen"), ("verwendet", "Verwendete Formatvorlagen"), ("alle", "Alle Formatvorlagen"))
 
 
 def vorlagen_namen(art: str = "gueltig", ed=None) -> list[str]:
     """Die Namen für die Liste: gültige (Katalog und eigene), verwendete (im Dokument) oder alle."""
-    from writer import vorlagenkatalog as stile
-    from vcl.qt.widgets.ribbon import STILE_KATALOG
     alle = STILE_KATALOG + [n for n in stile.namen() if n not in STILE_KATALOG]
     if art != "verwendet" or ed is None:
         return alle
@@ -46,7 +46,6 @@ def vorlagen_namen(art: str = "gueltig", ed=None) -> list[str]:
 
 def vorlagen_schrift(name: str, vorschau: bool = True) -> QFont:
     """Die Schrift, in der eine Vorlage in Listen erscheint (Größe gedämpft, damit die Liste ruhig bleibt)."""
-    from writer import vorlagenkatalog as stile
     f = QFont()
     if not vorschau:
         return f
@@ -113,7 +112,6 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         return "Standard" if n in ("Fließtext", "") else n
 
     def fuellen(self) -> None:
-        from writer import vorlagenkatalog as stile
         jetzt = self._stil_jetzt()
         namen = vorlagen_namen(self.anzeigen.currentData(), self.get_editor())
         self.liste.clear(); self.aktuell.clear()

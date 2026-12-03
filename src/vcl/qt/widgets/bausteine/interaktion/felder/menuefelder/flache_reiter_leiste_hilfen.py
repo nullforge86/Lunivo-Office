@@ -2,6 +2,7 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from PySide6.QtCore import QPoint, Qt
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 MEHR_TEXT = "•••"                 # Beschriftung des Überlaufknopfs aller Reiterleisten (an einer Stelle)
@@ -22,7 +23,6 @@ class ReiterUeberlauf:
         self._mehr.clicked.connect(self._mehr_menue); self._mehr.hide()
 
     def _mehr_menue(self) -> None:
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe(self)
         for i in self._versteckte():
             m.eintrag(self.tabText(i), lambda i=i: self.setCurrentIndex(i), aktiv=self.isTabEnabled(i))

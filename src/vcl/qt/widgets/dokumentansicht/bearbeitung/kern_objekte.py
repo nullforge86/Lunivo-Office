@@ -17,6 +17,10 @@ from writer.funktionen import bearbeiten as ST
 from writer.funktionen import objekte as OW
 from writer.werte import Rechteck, Stelle
 from writer.funktionen import bearbeiten as _bearbeiten
+import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
+import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
+from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import abbilden
+from vcl.qt.rendering import formen as BZ
 
 class _BildFormat:
     """Maße eines Bildes im Text (die Fenster fragen ``width()``, ``height()`` und ``name()``)."""
@@ -258,7 +262,6 @@ class KernObjekte:
 
         def nachfuehren(*_):
             if getattr(self, "_frei_edit", None) is not None:
-                import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
                 TE.edit_platzieren(self)
         a.zoomChanged.connect(nachfuehren)
         a.geaendert.connect(nachfuehren)
@@ -277,7 +280,6 @@ class KernObjekte:
 
     @staticmethod
     def _frei_abbilden(r, a: dict, rr):
-        from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import abbilden
         return abbilden(r, a, rr)
 
     def teil_klick(self, pos) -> None:
@@ -288,15 +290,12 @@ class KernObjekte:
 
     def freiform_ereignis(self, art: str, ev) -> bool:
         """Maus im Punktebearbeitungsmodus der Freiform (Zeichentools ▸ Form bearbeiten); ``True``, wenn das Ereignis dazu gehört."""
-        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         return FB.aktiv(self) and FB.maus(self, ev, art)
 
     def freiform_taste(self, ev) -> bool:
-        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         return FB.taste(self, ev)
 
     def freiform_zeichnen(self, p) -> None:
-        import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
         if FB.aktiv(self):
             t = FB._eintrag(self)
             if t is not None:
@@ -327,20 +326,17 @@ class KernObjekte:
                 self.bild_layout_dialog()
             return
         if o.art in ("form", "textfeld", "wordart"):
-            import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
             TE.bearbeiten_starten(self)
         else:
             self.bild_layout_dialog()
 
     def zuschnitt_lesen(self, objekt_id: int) -> tuple:
         """Der Zuschnitt (links, oben, rechts, unten) als Anteile des freien Objekts."""
-        from vcl.qt.rendering import formen as BZ
         o = _bearbeiten.dok_objekt(self.kennung, objekt_id)
         return BZ.zuschnitt_lesen(OW.objekt_angabe(self.kennung, objekt_id)) if o is not None else (0.0, 0.0, 0.0, 0.0)
 
     def objekt_zuschneiden(self, objekt_id: int, seite: int, rect, zu: tuple) -> None:
         """Zuschneiden-Modus: die Kanten sind gezogen; das Objekt bekommt den neuen sichtbaren Ausschnitt und seine Lage (ein Schritt)."""
-        from vcl.qt.rendering import formen as BZ
         with _bearbeiten.schritt(self.kennung, "Zuschneiden"):
             self.objekt_verschieben(objekt_id, seite, rect)
             BZ.zuschnitt_setzen(self, self.objekt_ziel(), zu=tuple(zu), b=float(rect.width), h=float(rect.height))

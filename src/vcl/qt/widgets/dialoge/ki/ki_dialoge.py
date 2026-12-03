@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 
 from PySide6.QtCore import Qt
@@ -18,23 +18,22 @@ from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 
 
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_KI, RAND_OBEN_SEITE
-from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge_hilfen import AnbieterDialog, _Antwort
-from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge import KIKonfigurationDialog, ModellListeDialog
-from vcl.qt.widgets.dialoge.ki.modell_liste import ModellListe, _tags_text
-from vcl.qt.widgets.dialoge.ki.modell_zuweisung import ModellZuweisung, modell_combo, modell_felder_fuellen, modell_passt
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_KI
+from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge_hilfen import AnbieterDialog
+from vcl.qt.widgets.dialoge.ki.modell_liste import ModellListe
+from vcl.qt.widgets.dialoge.ki.modell_zuweisung import ModellZuweisung, modell_felder_fuellen
+from vcl.qt.widgets.dialoge.ki.chat_regler import ChatReglerBlock
+from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
 
 REITER = ("KI-Modelle", "Modellzuweisung", "Sprache", "KI-Werkzeuge", "Websuche", "Datenschutz", "Assistenten", "Dokumente")
 
 
 from vcl.qt.widgets.dialoge.ki.dokumente_panel import DokumentePanel
 from vcl.qt.widgets.dialoge.ki.einwilligungen_panel import EinwilligungenPanel
-from vcl.qt.widgets.dialoge.ki.mcp_dialog import McpDialog
 from vcl.qt.widgets.dialoge.ki.mcp_liste import McpListe
-from vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels_hilfen import OfflineSprachen
 from vcl.qt.widgets.dialoge.ki.sprache_panel import SprachePanel
 from vcl.qt.widgets.dialoge.ki.websuche_panel import WebsuchePanel
-from vcl.qt.widgets.dialoge.ki.ki_aktions_dialoge import AKTION_TEXTE, ASSISTENT_DATENSCHUTZ, AUSLOESER_TEXTE, ERGEBNIS_ARTEN, TEXTE_AKTION, TEXTE_ASSISTENT, UMFANG_TEXTE, VORLAGEN_AKTION, ErgebnisseDialog, KIAssistentDialog, SchnelleAktionDialog
+from vcl.qt.widgets.dialoge.ki.ki_aktions_dialoge import ErgebnisseDialog, KIAssistentDialog, SchnelleAktionDialog
 
 
 class KIEinstellungenDialog(PanelFaehig, QDialog):
@@ -68,7 +67,6 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
         z = QWidget(); zv = _spalte("oben", z)
         self.zuweisung = ModellZuweisung(fenster)
         zv.addWidget(self.zuweisung)
-        from vcl.qt.widgets.seitenleisten.chat import ChatReglerBlock
         self.chat_regler = ChatReglerBlock(self.k)                 # Länge, Temperatur, Top P, Stoppfolgen, direkt einfügen (zugeklappt)
         zv.addWidget(self.chat_regler)
         self.stapel.addWidget(z)
@@ -81,7 +79,6 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
         self.stapel.addWidget(self.websuche)
         self.datenschutz = EinwilligungenPanel(self.k)
         self.stapel.addWidget(self.datenschutz)
-        from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
         seite = QWidget(); av = _spalte("oben", seite)
         self.assistenten = AssistentenListe(fenster)
         av.addWidget(self.assistenten); av.addStretch(1)

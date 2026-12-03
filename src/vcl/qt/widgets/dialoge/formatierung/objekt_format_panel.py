@@ -19,8 +19,9 @@ from vcl.qt.widgets.dialoge.formatierung.texteffekt_panel import TexteffektPanel
 from writer.anbindung.linie_daten import objekt_striche
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
 from vcl.qt.widgets.dialoge.formatierung.objektformat_panel_hilfen import _DreiDUntereinander, _Felder, TextPanel
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 STRICHE = [k for k, _name in objekt_striche()]                                    # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
@@ -60,7 +61,6 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
     @staticmethod
     def _tab_icon(t: str, unterstrichen: bool):
         """Die Reiter-Symbole aus dem Katalog (gut sichtbar in beiden Designs): Farbeimer (Füllung und Linie) und Funken (Effekte)."""
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         return symbole.symbolbild("farbe" if unterstrichen else "sparkles", ICON_NORMAL)
 
     # ---- Erweiterungen für Panels, die auf diesem aufbauen (Diagramm): zusätzliche Auswahlpunkte und Felder in „Füllung“ und „Linie“
@@ -254,7 +254,6 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
 
     def _weich_menue(self) -> None:
         """Voreinstellungen als Liste mit Bild und Text: Keine weichen Kanten · 1 · 2,5 · 5 · 10 · 25 · 50 Punkt."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
 
         def waehle(k: float) -> None:
             self._weich_an = bool(k)

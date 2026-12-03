@@ -4,23 +4,21 @@ from writer.funktionen import bearbeiten as _bearbeiten
 import copy
 import os
 from PySide6.QtGui import QImage, QImageReader
-from writer.werte import Bereich, Stelle
 from writer.werte import mm_zu_px as mm_to_px
 from writer.funktionen.objekte import deckblatt_entfernen
 from writer.funktionen.objekte import deckblatt_kennzeichen
 from writer.funktionen.objekte import deckblatt_textfelder
+from vcl.qt.rendering.formen import raster_malen, raster_bild
+from writer.anbindung import zeichnen as ZW
+from vcl.qt.rendering.textfelder.wasserzeichen import bild_zu_text
 
 
 def zeichnen(p, name: str, r, mit_text: bool = True) -> None:
     """Gestaltung ``name`` auf das Blatt ``r`` (QPainter, QRectF): für die Galerie."""
-    from vcl.qt.rendering.formen import raster_malen
-    from writer.anbindung import zeichnen as ZW
     raster_malen(p, r, lambda f: ZW.deckblatt(f, name, (r.x(), r.y(), r.width(), r.height()), mit_text))                  # der Kern zeichnet, Qt legt nur das fertige Bild auf
 
 
 def grafik_bild(name: str, breite_px: int, hoehe_px: int) -> QImage:
-    from vcl.qt.rendering.formen import raster_bild
-    from writer.anbindung import zeichnen as ZW
     return raster_bild(breite_px, hoehe_px, lambda f: ZW.deckblatt_grafik(f, name, (0, 0, breite_px, hoehe_px)), (255, 255, 255, 255))
 
 
@@ -53,7 +51,6 @@ def _auf_blatt(img: QImage, blatt_b: float, blatt_h: float) -> QImage:
 def _setzen(ed, quer: bool, bild_name: str, bild, kennzeichen, textfelder_fuer) -> None:
     """Ein Deckblatt als ersten Abschnitt an den Anfang setzen: ``bild(breite_px, hoehe_px)`` liefert die Grafik des Blattes, ``kennzeichen``
     den Absatz, der es als Deckblatt ausweist, ``textfelder_fuer(breite_px, hoehe_px)`` seine frei platzierbaren Textfelder."""
-    from vcl.qt.rendering.formen.freiobjekt import zeichnen
     deckblatt_entfernen(ed.kennung)            # ein vorhandenes Deckblatt nimmt das Framework heraus
     alt = copy.deepcopy(ed.page)
     rest = copy.deepcopy(alt)                           # das Dokument nach dem Deckblatt: alles wie bisher, Wasserzeichen nur dort
@@ -73,5 +70,4 @@ def _setzen(ed, quer: bool, bild_name: str, bild, kennzeichen, textfelder_fuer) 
 
 
 def _bild_text(img: QImage) -> str:
-    from vcl.qt.rendering.textfelder.wasserzeichen import bild_zu_text
     return bild_zu_text(img)

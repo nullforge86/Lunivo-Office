@@ -9,6 +9,7 @@ from vcl.qt.widgets.bausteine.farben import WEISS_GLANZ
 import vcl.qt.rendering.diagramme as F
 import writer.funktionen.objekte as SM
 from writer.anbindung import zeichnen as ZW
+from vcl.qt.rendering.formen import raster_malen, bild_dekodieren
 
 _ZU: dict = {"stil": 1, "rtl": False, "b": 520, "reg": {}, "ids": [], "hier": "standard", "bilder": [], "bildreg": {}, "punktreg": {}}      # Zeichenlauf der Oberfläche; Knoten, Formate und Schrift hält der Kern
 
@@ -64,7 +65,6 @@ def _fuellen(p: QPainter, c: QColor, r: QRectF) -> None:
 def _text_zeichnen(p: QPainter, r: QRectF, flags, t: str) -> None:
     """Text immer ungespiegelt (auch bei „von rechts nach links“, wo die Formen gespiegelt werden). Gesetzt und gezeichnet wird vom Kern; hier
     liegt nur das fertige Bild auf dem Zeichner."""
-    from vcl.qt.rendering.formen import raster_malen
     c = p.pen().color()
     farbe = (c.red(), c.green(), c.blue(), c.alpha())
     ausr = "left" if flags & Qt.AlignLeft else "right" if flags & Qt.AlignRight else "center"
@@ -597,7 +597,7 @@ def _merke_bildfeld(i, r: QRectF) -> None:
 def _knotenbild_zeichnen(p: QPainter, i, r: QRectF) -> bool:
     """Das Bild des Knotens Nummer ``i`` füllt sein Bildfeld ``r`` (mittig beschnitten, nie gespiegelt); ``False``, wenn der Knoten keines hat."""
     bilder = _ZU.get("bilder") or []
-    img = F.bild_dekodieren(bilder[i]) if i is not None and 0 <= i < len(bilder) and bilder[i] else QImage()
+    img = bild_dekodieren(bilder[i]) if i is not None and 0 <= i < len(bilder) and bilder[i] else QImage()
     if img.isNull():
         return False
     seite = min(img.width(), img.height() * r.width() / max(1.0, r.height()))            # Ausschnitt im Seitenverhältnis des Feldes

@@ -7,7 +7,9 @@ from __future__ import annotations
 from vcl.qt.fenster.befehle.kontextreiter.tabellen import TabellenBefehle
 from vcl.qt.fenster.befehle.kontextreiter.tabellen_format import TabellenFormatBefehle
 from vcl.qt.fenster.befehle.kontextreiter.zeichentools import ZeichenToolsBefehle
-from writer.funktionen import bearbeiten as _bearbeiten
+from writer.funktionen import bearbeiten as _bearbeiten, bearbeiten as WX
+from vcl.qt.widgets.menues.dropdown import MenueListe
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle):
@@ -26,9 +28,6 @@ class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle
 
     def menue_wortExtrasKlappe(self):
         """Das Menü „Wort-Extras“ wie in der Vorlage, mit dem Untermenü „Löschen“; jeder Eintrag ist ein Schritt für Rückgängig."""
-        from writer.funktionen import bearbeiten as WX
-        from vcl.qt.widgets.menues.dropdown import MenueListe
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
         def fuellen(m, eintraege):
             for e in eintraege:
@@ -43,7 +42,6 @@ class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle
         return m
 
     def _wort_extra(self, text, befehl):
-        from writer.funktionen import bearbeiten as WX
         n = WX.wortextra_ausfuehren(self.ed.kennung, befehl)
         self.w.statusBar().showMessage(f"{text}: {n} Stelle(n) geändert." if n else f"{text}: nichts zu ändern.", 5000)
 

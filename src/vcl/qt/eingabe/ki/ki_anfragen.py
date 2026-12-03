@@ -5,6 +5,8 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtWidgets import QMessageBox
 from writer.funktionen import ki as KD
 from vcl.qt.eingabe.ki.arbeitslauf import _Lauf
+import writer.funktionen.ki as Z
+from vcl.qt.rendering import formen as E
 
 
 class KIAnfragenMixin:
@@ -104,7 +106,6 @@ class KIAnfragenMixin:
         return self.ki.verfuegbar()
 
     def zettel(self, text: str) -> None:
-        import writer.funktionen.ki as Z
         self.konfig.d["zettel"] = (text or "")[:Z.zettel_grenze()]
 
     def _einwilligung(self, modell: str | None = None, umfang: str = "auszug", zeichen: int = 0) -> bool:
@@ -285,7 +286,6 @@ class KIAnfragenMixin:
         if img.isNull():
             self.status.emit("Der Anbieter hat etwas geschickt, das kein Bild ist.")
             return
-        from vcl.qt.rendering import formen as E
         ed = eing["ed"]
         if eing["ersetzen"] and ed.hat_auswahl():
             ed.auswahl_loeschen()

@@ -9,6 +9,8 @@ from framework.schnittstellen.datentypen import Fundstelle, JsonObjekt, KiAntwor
 import framework.ki.chat.chat_antwort as CA
 import framework.ki.transport as T
 from framework.ki.konfiguration import EMPFAENGER
+from framework.ki.suche import suche as websuche_suchen, webtreffer_als_text
+import framework.ki.suche as DS
 
 DOKUMENT_GRENZE = 12000
 KUERZUNG_HINWEIS = "\n\n[Antwort wegen der Längengrenze gekürzt — in den Chat-Einstellungen „Maximale Länge“ erhöhen.]"
@@ -50,7 +52,6 @@ def websuche(ki, verlauf: Sequence[JsonObjekt]) -> tuple[str, str]:
     ziel = ki.websuche_ziel()
     if ziel and not ki.k.hat_einwilligung(ziel, "auszug"):
         return "", f"(Die Websuche wurde nicht ausgeführt: keine Zustimmung, die Frage an „{ziel}“ zu senden.)\n\n"
-    from framework.ki.suche import suche as websuche_suchen, webtreffer_als_text
     try:
         treffer = websuche_suchen(ws, verlauf[-1]["text"])
     except (OSError, ValueError) as e:
@@ -68,7 +69,6 @@ def dokumentensuche(ki, verlauf: Sequence[JsonObjekt], modell: str) -> tuple[str
     aussen = ki.schickt_nach_aussen(modell)
     if aussen and not ki.k.hat_einwilligung(aussen, "auszug"):
         return "", f"(Die Dokumentensuche wurde nicht ausgeführt: keine Zustimmung, Auszüge an „{aussen}“ zu senden.)\n\n", ()
-    import framework.ki.suche as DS
     try:
         idx = DS.Index(ki.k.dokumentindex_pfad())
         idx.aktualisieren(dso.ordner, zeitgrenze=4.0)          # nur Neues und Geändertes, mit Zeitgrenze
@@ -87,7 +87,6 @@ def abschliessen(r: KiAntwort, quellen: Sequence[Fundstelle], notiz: str) -> KiA
         return r
     fundstellen = ""
     if quellen:
-        import framework.ki.suche as DS
         fundstellen = "Fundstellen:\n" + DS.fundstellen_zeilen(quellen)
     return replace(r, abgeschnitten=False, kuerzung=KUERZUNG_HINWEIS.strip() if r.abgeschnitten else "", fundstellen=fundstellen,
                    notiz=notiz.strip() if notiz else "")

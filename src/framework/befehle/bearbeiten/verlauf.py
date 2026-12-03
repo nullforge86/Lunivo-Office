@@ -3,6 +3,8 @@ Live-Vorschau, Nachverfolgen von Änderungen und der Zustand „geändert“."""
 from __future__ import annotations
 
 from framework.sitzungen import sitzung as _steuerung
+from framework.ereignisse import melder
+from framework.schnittstellen.datentypen import Art, Ereignis
 
 _OFFEN: dict[int, list] = {}          # Kennung → offene Schrittgruppen (innerste zuletzt)
 _BEOBACHTET: set[int] = set()         # Kennungen, deren Änderungen als Ereignis gemeldet werden
@@ -110,8 +112,6 @@ def stempeln(kennung: int, autor: str) -> None:
 
 def aenderungen_beobachten(kennung: int) -> None:
     """Ab jetzt meldet das Framework jede Änderung des Dokuments als Ereignis ``GEAENDERT`` mit der Kennung in den Daten."""
-    from framework.ereignisse import melder
-    from framework.schnittstellen.datentypen import Art, Ereignis
     if kennung in _BEOBACHTET:
         return
     _BEOBACHTET.add(kennung)

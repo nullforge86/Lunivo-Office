@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import math
 
-from PySide6.QtCore import QPointF, QRectF
+from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QImage, QPainter
 
 
@@ -53,3 +53,9 @@ def raster_bild(breite_px: float, hoehe_px: float, erzeuge, grund: tuple = (255,
     ``erzeuge(flaeche)`` → ``(breite, hoehe, rgba)``; ``grund``: Papierfarbe (Standard durchsichtig)."""
     breite, hoehe, roh = erzeuge((breite_px, hoehe_px, faktor, 0.0, 0.0, tuple(grund)))
     return QImage(roh, breite, hoehe, breite * 4, QImage.Format_RGBA8888).copy()
+
+
+def _leer(w: int, h: int) -> QImage:
+    img = QImage(w, h, QImage.Format_ARGB32)
+    img.fill(Qt.transparent)
+    return img

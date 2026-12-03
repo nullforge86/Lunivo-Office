@@ -6,12 +6,14 @@ import os
 import re
 import tempfile
 from system import pfade as paths
-from vcl.qt.widgets.bausteine.farben import Farbe
+from vcl.qt.widgets.bausteine.farben import Farbe, mint_aktiv
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
 from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPalette, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
+import vcl.qt.widgets.bausteine.symbole.piktogramme as piktogramme
+import vcl.qt.widgets.bausteine.symbole.bauteile.symbole_hybrid as symbole_hybrid
 
 _PFADE: dict | None = None
 _CACHE: dict = {}
@@ -57,7 +59,6 @@ from vcl.qt.widgets.bausteine.symbole.piktogramme import katalog  # noqa: E402,F
 
 
 def katalog_bild(name: str, px: int = 96, farbe: str | None = None, strich: float = STRICH) -> QImage:
-    import vcl.qt.widgets.bausteine.symbole.piktogramme as piktogramme
     return piktogramme.katalog_bild(name, px, farbe or Farbe.SYMBOL, strich)
 
 
@@ -74,7 +75,7 @@ def pfad_bild(pfad: str, px: int = 48, farbe: str | None = None) -> QImage:
 
 
 # Farbstriche unter Symbolen: Name → Farbe (Schriftfarbe rot, Hervorheben gelb, Tönung blau, Rahmen/Schatten bleiben neutral)
-from vcl.qt.widgets.bausteine.farben import SYMBOL_AKZENT as AKZENT, SYMBOL_STRICH_DUNKEL, SYMBOL_STRICH_HELL  # noqa: E402
+from vcl.qt.widgets.bausteine.farben import SYMBOL_STRICH_DUNKEL, SYMBOL_STRICH_HELL  # noqa: E402
 
 def hat(name: str) -> bool:
     return name in pfade() or name in katalog()
@@ -184,7 +185,6 @@ def _hybrid_pixmap(datei: str, px: int, aus: bool) -> QPixmap:
 
 def _hybrid_icon(name: str, px: int) -> QIcon | None:
     """Das Hybrid-Symbol zu ``name`` in hell oder dunkel — nur, wenn es eines gibt und das Symbol nicht vom Nutzer getauscht wurde."""
-    import vcl.qt.widgets.bausteine.symbole.bauteile.symbole_hybrid as symbole_hybrid
     if pfade().get(name) != pfade_original().get(name):
         return None
     dunkel = QApplication.palette().color(QPalette.Window).lightness() < 128      # Grund dunkel (nicht die Schriftfarbe: Band und Knöpfe setzen sie teils eigens)
@@ -212,16 +212,14 @@ def icon(name: str, px: int = 20, farbe: str | None = None) -> QIcon:
     if QColor(normal).lightness() > 128:                 # dunkler Hintergrund: Symbole fast weiß, damit man sie gut erkennt
         normal = Farbe.SYMBOL_HELL
     off = pal.color(QPalette.Disabled, QPalette.ButtonText).name()
-    import vcl.qt.widgets.bausteine.farben.thema as _thema
-    if not farbe and not _thema.MINT:                   # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
+    if not farbe and not mint_aktiv():                   # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
         normal = SYMBOL_STRICH_HELL if QApplication.palette().color(QPalette.Window).lightness() < 128 else SYMBOL_STRICH_DUNKEL
     if farbe:                                            # feste Farbe, z. B. dunkle Symbole auf dem grünen Kopf im Thema Mint
         normal, off = farbe, Farbe.SYMBOL_AUS_AKZENT   # ausgegraut: gedämpftes Grün, bleibt auf dem Hellgrün sichtbar
     ic = QIcon()
     ic.addPixmap(symbol_pixmap(name, normal, px), QIcon.Normal)
     ic.addPixmap(symbol_pixmap(name, off, px), QIcon.Disabled)
-    import vcl.qt.widgets.bausteine.farben.thema as thema
-    if thema.MINT and not farbe:                        # Mint: eingeschaltet = hellgrüner Grund, darauf immer dunkle Symbole
+    if mint_aktiv() and not farbe:                        # Mint: eingeschaltet = hellgrüner Grund, darauf immer dunkle Symbole
         dunkel = symbol_pixmap(name, Farbe.AUF_AKZENT, px)
         for modus in (QIcon.Normal, QIcon.Active, QIcon.Selected):
             ic.addPixmap(dunkel, modus, QIcon.On)
@@ -253,8 +251,7 @@ def icon_aus_pfad(pfad: str, px: int = 20) -> QIcon:
         pm = QPixmap.fromImage(img)
         pm.setDevicePixelRatio(2)
         ic.addPixmap(pm, modus)
-    import vcl.qt.widgets.bausteine.farben.thema as thema
-    if thema.MINT:                                      # Mint: eingeschaltet = hellgrüner Grund, darauf dunkle Symbole
+    if mint_aktiv():                                      # Mint: eingeschaltet = hellgrüner Grund, darauf dunkle Symbole
         img = QImage(px * 2, px * 2, QImage.Format_ARGB32_Premultiplied)
         img.fill(Qt.transparent)
         p = QPainter(img)

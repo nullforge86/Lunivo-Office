@@ -8,13 +8,22 @@ from dataclasses import dataclass
 
 from framework.anbindung import Daten, fest
 from framework.befehle.bearbeiten.stellen import _sitzung, _zeichen_an_marke
+from core.suche.textsuche import roh_text
+from core.formatvorlagen import ueberschriftsebene
+from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
+from core.layout.drucklayout import zeichenformat
+from core.dokument import InlineObjekt, Position, Tabelle, Lauf
+from core.bearbeitung import BearbeitungsFehler
+from core.dokument.kopf_fusszeilen import seitenzahl_setzen as setzen, seitenzahlen_entfernen as entfernen
+from framework.dokumentverwaltung.dokumentpflege import vorlesetext as text_von
+from core.verzeichnisse.inhaltsverzeichnis import toc_optionen as optionen
+from core.korrektur.silbentrennung import trenner_fuer
 
 MERKMALE = ("schrift", "groesse_pt", "fett", "kursiv", "unterstrichen", "durchgestrichen", "farbe", "marker", "hoch_tief", "kapitaelchen", "grossbuchstaben")
 
 
 def rohtext(kennung: int) -> str:
     """Der Text des Dokuments mit U+2029 zwischen den Absätzen."""
-    from core.suche.textsuche import roh_text
     return roh_text(_sitzung(kennung).dokument)
 
 
@@ -26,14 +35,12 @@ def tab_abstand(kennung: int) -> float:
 
 def ueberschriftsebene_an_marke(kennung: int) -> int:
     """Die Gliederungsebene des Absatzes an der Schreibmarke (0 = Fließtext)."""
-    from core.formatvorlagen import ueberschriftsebene
     s = _sitzung(kennung)
     return ueberschriftsebene(s.dokument, s._absatz(s.auswahl.kopf.absatz_id))
 
 
 def tabellen_ohne_rahmen(kennung: int) -> tuple[tuple[int, int], ...]:
     """(Stelle des Tabellenanfangs, Tabellen-Id) aller Tabellen ohne Rahmen, nach der Stelle geordnet."""
-    from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     alle = sorted((p, t) for a in dok.abschnitte for t, p in gehe_zu_tabellen(a.bloecke, stellen) if float(t.format.get("rahmen_breite") or 0) <= 0)
@@ -42,7 +49,6 @@ def tabellen_ohne_rahmen(kennung: int) -> tuple[tuple[int, int], ...]:
 
 def aehnlich_formatiert(kennung: int) -> tuple[tuple[int, int], ...]:
     """Alle Strecken (von, bis) mit derselben Zeichenformatierung wie das Zeichen an der Schreibmarke."""
-    from core.layout.drucklayout import zeichenformat
     s = _sitzung(kennung)
     dok = s.dokument
     soll = tuple(_zeichen_an_marke(s).get(k) for k in MERKMALE)
@@ -66,8 +72,6 @@ def aehnlich_formatiert(kennung: int) -> tuple[tuple[int, int], ...]:
 
 def objekte_nach_stelle(kennung: int) -> tuple[tuple[int, str, int], ...]:
     """(Stelle, Art, Id) aller Objekte – ``text`` (im Text) oder ``frei`` (frei positioniert, Stelle des Ankerabsatzes) – nach der Stelle geordnet."""
-    from core.dokument import InlineObjekt
-    from core.suche.gehe_zu import gehe_zu_stellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     liste = []
@@ -88,9 +92,6 @@ def seitenzahl_setzen(kennung: int, bereich: str, erster_absatz: int | None, abs
                       start: int | None = None, kapitel: tuple[int, str] | None = None, mit_start: bool = False) -> bool:
     """Seitenzahl in Kopf- oder Fußzeile: ``bereich`` „dokument“ (alle Abschnitte), „seite“ (neuer Abschnitt ab dem Absatz ``erster_absatz``, ohne Angabe
     ab dem Absatz der Schreibmarke) oder sonst der Abschnitt ``abschnitt``. ``mit_start``: Startwert (nur im ersten Ziel) und Kapitelnummer mitsetzen."""
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument import Position
-    from core.dokument.kopf_fusszeilen import seitenzahl_setzen as setzen
     s = _sitzung(kennung)
     try:
         with s.gruppe("Seitenzahl"):
@@ -114,8 +115,6 @@ def seitenzahl_setzen(kennung: int, bereich: str, erster_absatz: int | None, abs
 def objektliste(kennung: int) -> tuple[tuple[int, str, int, str], ...]:
     """(Stelle, ``text`` | ``frei``, Id, Objektart) aller Objekte: erst die Objekte im Text in Dokumentreihenfolge, dann die frei positionierten
     (Stelle des Ankerabsatzes)."""
-    from core.dokument import InlineObjekt
-    from core.suche.gehe_zu import gehe_zu_stellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     gefunden = []
@@ -133,7 +132,6 @@ def objektliste(kennung: int) -> tuple[tuple[int, str, int, str], ...]:
 
 def tabellenstellen(kennung: int) -> tuple[int, ...]:
     """Die Stellen der Tabellenanfänge aller Tabellen (auch geschachtelter), aufsteigend."""
-    from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
     dok = _sitzung(kennung).dokument
     stellen = gehe_zu_stellen(dok)
     return tuple(p for p, _t in sorted((p, t) for a in dok.abschnitte for t, p in gehe_zu_tabellen(a.bloecke, stellen)))
@@ -162,7 +160,6 @@ def _bild_ohne_alt(o) -> bool:
 
 def _tabellen(dok):
     """Alle Tabellen des Dokuments (auch geschachtelte) in Dokumentreihenfolge."""
-    from core.dokument import Tabelle
 
     def lauf(bloecke):
         for b in bloecke:
@@ -177,9 +174,6 @@ def _tabellen(dok):
 
 def barrierefreiheit_befund(kennung: int) -> Barrierebefund:
     """Durchläuft das Dokument für die Prüfung der Barrierefreiheit (Bilder ohne Beschreibung, Überschriften, Textfarben, Verweise, Tabellenköpfe)."""
-    from core.dokument import InlineObjekt, Lauf
-    from core.formatvorlagen import ueberschriftsebene
-    from core.layout.drucklayout import zeichenformat
     dok = _sitzung(kennung).dokument
     bilder = links = woerter = 0
     ebenen: list = []
@@ -204,13 +198,11 @@ def barrierefreiheit_befund(kennung: int) -> Barrierebefund:
 
 def vorlesetext(kennung: int, von: int = 0, bis: int | None = None) -> str:
     """Der Text des Dokuments von ``von`` bis ``bis`` (Stellen im Rohtext) zum Vorlesen; Bilder mit Beschreibung werden angesagt."""
-    from framework.dokumentverwaltung.dokumentpflege import vorlesetext as text_von
     return text_von(_sitzung(kennung).dokument, von, bis)
 
 
 def ueberschriften(kennung: int) -> tuple[tuple[int, int, str], ...]:
     """(Stelle des Absatzanfangs im Rohtext, Gliederungsebene, Text) aller Überschriften mit Text, in Dokumentreihenfolge."""
-    from core.formatvorlagen import ueberschriftsebene
     dok = _sitzung(kennung).dokument
     aus, stelle = [], 0
     for a in dok.absaetze():
@@ -227,8 +219,6 @@ def _abschnitt_an_marke(s) -> int:
 
 def seitenzahl_vorgabe_setzen(kennung: int, ort: str, ausrichtung: str) -> bool:
     """Seitenzahl nach einer Vorgabe der Galerie in Kopf- oder Fußzeile des Abschnitts an der Schreibmarke; ``False``, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument.kopf_fusszeilen import seitenzahl_setzen as setzen
     s = _sitzung(kennung)
     index = _abschnitt_an_marke(s)
     try:
@@ -240,8 +230,6 @@ def seitenzahl_vorgabe_setzen(kennung: int, ort: str, ausrichtung: str) -> bool:
 
 def seitenzahlen_entfernen(kennung: int) -> bool | None:
     """Die Seitenzahlen aus Kopf- und Fußzeile des Abschnitts an der Schreibmarke nehmen; ``None``, wenn dort keine steht, ``False``, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument.kopf_fusszeilen import seitenzahlen_entfernen as entfernen
     s = _sitzung(kennung)
     index = _abschnitt_an_marke(s)
     seite = s.dokument.abschnitte[index].seite.copy()
@@ -256,11 +244,9 @@ def seitenzahlen_entfernen(kennung: int) -> bool | None:
 
 def toc_optionen(kennung: int) -> Mapping[str, Daten] | None:
     """Einstellungen des ersten Inhaltsverzeichnisses im Dokument (None, wenn es keines gibt)."""
-    from core.verzeichnisse.inhaltsverzeichnis import toc_optionen as optionen
     return fest(optionen(_sitzung(kennung).dokument))
 
 
 def silbentrennung_verfuegbar(sprache: str) -> bool:
     """Gibt es für die Sprache eine Silbentrennung (das Paket „pyphen“ mit dieser Sprache)?"""
-    from core.korrektur.silbentrennung import trenner_fuer
     return trenner_fuer(sprache) is not None

@@ -87,7 +87,6 @@ class BildZuschneidenDialog(PanelFaehig, QDialog):
 
     def __init__(self, parent):
         super().__init__(parent)
-        from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
         self.setWindowTitle("Bild zuschneiden")
         v = _spalte("standard", self)
         inhalt = QWidget(); g = FormularGitter(inhalt)

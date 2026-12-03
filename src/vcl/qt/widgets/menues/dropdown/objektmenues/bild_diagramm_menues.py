@@ -24,7 +24,13 @@ from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_KACHEL_ABZUG_FLACH, RADIUS_ZEICHNUNG_FEIN, STIFT_BILDCHEN_LINIE
-from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_FORMEN_SPALTEN, DROPDOWN_KACHEL, DROPDOWN_KACHEL_ABSTAND, DROPDOWN_ROLLRAND, HOEHE_FORMENMENUE, ABSTAND_ENG, ABSTAND_KLEIN, GROESSE_DIAGRAMMSTIL_KACHEL, GROESSE_FORMBILD_KACHEL, ICON_GROSS, ICON_KNOPF_GROSS, RAND_KEIN, RAND_MENUE_KOPF, RAND_ZUSCHNEIDEN_KACHELN, RAND_ZUSCHNEIDEN_LISTE
+from vcl.qt.widgets.bausteine.abstaende import (
+    DROPDOWN_FORMEN_SPALTEN, DROPDOWN_KACHEL, DROPDOWN_KACHEL_ABSTAND, DROPDOWN_ROLLRAND, HOEHE_FORMENMENUE, ABSTAND_ENG, GROESSE_DIAGRAMMSTIL_KACHEL,
+    GROESSE_FORMBILD_KACHEL, ICON_GROSS, ICON_KNOPF_GROSS, RAND_ZUSCHNEIDEN_KACHELN,
+)
+from vcl.qt.rendering import formen as K, formen as BZ
+from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
+from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell, diagrammtypen as _diagrammtypen
 
 STIL_KACHEL = QSize(*GROESSE_DIAGRAMMSTIL_KACHEL)       # Vorschau eines Diagrammstils
 BAND_STILE = 4                    # so viele Stilkacheln stehen im Band; der Pfeil daneben öffnet alle
@@ -32,7 +38,6 @@ BAND_STILE = 4                    # so viele Stilkacheln stehen im Band; der Pfe
 
 # ---- Zuschneiden --------------------------------------------------------------------------------------------------------------
 def _form_bild(name: str) -> QIcon:
-    from vcl.qt.rendering import formen as K
     pm = QPixmap(QSize(*GROESSE_FORMBILD_KACHEL)); pm.fill(Qt.transparent)
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     p.setPen(QPen(QColor(Farbe.AKZENT), STIFT_BILDCHEN_LINIE)); p.setBrush(Qt.NoBrush)
@@ -47,8 +52,6 @@ def _abschnittsleiste(text: str) -> QLabel:
 
 def zuschneiden_menue(b) -> QMenu:
     """Die Klappe „Zuschneiden“ nach der Vorlage; ``b`` ist der Befehlsbaustein (``bildZuschneidenForm/Skala/Zuruecksetzen``)."""
-    from vcl.qt.rendering import formen as BZ
-    from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
     m = MenueListe(b.w)
     wid = QWidget()
     v = _spalte("kein", wid)
@@ -119,7 +122,6 @@ _BALKEN = ((0.62, 0.38, 0.28), (0.34, 0.78, 0.30), (0.52, 0.26, 0.46), (0.86, 0.
 
 def stil_bild(nr: int, groesse: QSize = STIL_KACHEL) -> QPixmap:
     """Vorschau des Diagrammstils ``nr`` (``diagramm.STILE``): Grund, Raster und Schrift wie im fertigen Diagramm, mit drei Säulenreihen."""
-    import vcl.qt.rendering.diagramme as D
     _n, grund, schrift, raster = _diagramm_stile_modell.stile()[nr]
     pm = QPixmap(groesse); pm.fill(QColor(grund))
     w, h = groesse.width(), groesse.height()
@@ -153,37 +155,13 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL) -> QPixmap:
 
 
 def _stilname(nr: int) -> str:
-    import vcl.qt.rendering.diagramme as D
     return _diagramm_stile_modell.stile()[nr][0]
 
 
 def diagramm_stile_menue(b) -> RasterAuswahl:
     """Alle Diagrammstile als Kacheln (Name im Tipp); die Wahl ist ``diagrammStil``."""
-    import vcl.qt.rendering.diagramme as D
     m = RasterAuswahl(b.w, titel="Diagrammstile", spalten=2, groesse=STIL_KACHEL)
     for i in range(len(_diagramm_stile_modell.stile())):
         m.kachel(str(i), _stilname(i), stil_bild(i)).setCheckable(False)
     m.gewaehlt.connect(lambda k: b.diagrammStil(None, int(k)))
     return m
-
-
-def diagramm_stile_galerie(b) -> dict:
-    """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``)."""
-    from vcl.qt.rendering import diagramme as D
-    kacheln = [(_stilname(i), stil_bild(i), lambda i=i: b.diagrammStil(None, i)) for i in range(BAND_STILE)]      # wie in der Vorlage vier im Band, alle im Popup
-    from vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_popups import stile_popup
-    return {"kacheln": kacheln, "menue": stile_popup(b, True), "name": "Diagrammstile"}            # der Pfeil zeigt alle Formatvorlagen (die Farben hat „Farbe ändern“)
-
-
-# Dem Band bekannt: Name im Plan → Baustein. Sie gehen vor die gleichnamigen ``menue_…``/``galerie_…`` des Befehlsbausteins.
-import vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_popups as _dp  # noqa: E402  die Popups am Diagramm
-import vcl.qt.widgets.menues.dropdown.objektmenues.form_menues as _fm  # noqa: E402  (Form bearbeiten, Formstile)
-import vcl.qt.widgets.menues.dropdown.objektmenues.smartart_menues as _sm  # noqa: E402  Menüs und Galerie für SmartArt
-
-KLAPPEN = {"bildZuschneiden": zuschneiden_menue, **_dp.KLAPPEN, **_sm.KLAPPEN, **_fm.KLAPPEN}
-from .smartart_stil_kacheln import stile_galerie_org as _sa_stile  # noqa: E402
-from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell
-from writer.anbindung import diagrammtypen as _diagrammtypen
-
-GALERIEN = {"diagrammStile": diagramm_stile_galerie, **_sm.GALERIEN, **_fm.GALERIEN, "smartartStile": _sa_stile}   # SmartArt-Stile mit Organigramm-Motiv wie in der Vorlage
-FELDER = {**_dp.FELDER}                                                              # Eingabefelder des Bandes, die die Oberfläche selbst baut

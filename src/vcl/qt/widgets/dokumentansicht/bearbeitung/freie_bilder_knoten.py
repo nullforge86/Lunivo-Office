@@ -9,15 +9,23 @@ import json
 from PySide6.QtCore import QPointF, QRectF, Qt
 
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_KNOTENFELD, SCHRIFT_KNOTENFELD_MIN_PX
-from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import knoten_eingabe, knoten_zeilen_eingabe
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.rendering import smartart as SA, diagramme as T, diagramme as D
+from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import GRIFFE
+from vcl.qt.rendering.formen import bild_aus_datei
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
+from vcl.qt.rendering.diagramme.bedienung import teil_bei, teil_waehlen, teil_geo_gemerkt
+from vcl.qt.rendering.smartart.bedienung import (
+    knoten_text_setzen, knoten_text, knoten_zeilen_setzen, knoten_zeilen, knoten_waehlen, bildfeld_bei, punktfeld_bei, knoten_bei, knoten_bild_setzen,
+    knoten_bild,
+)
 
 
 class FreieBilderKnotenMixin:
     def _frei_sa_geo(self, a: dict) -> dict:
         """Rechtecke der SmartArt-Knoten (logisch), zwischengemerkt, bis sich Knoten oder Größe ändern."""
-        from vcl.qt.rendering import smartart as SA
         d, b, h = a.get("daten") or {}, float(a["b"]), float(a["h"])
         schl = (json.dumps({k: v for k, v in d.items() if k != "auswahl"}, sort_keys=True, default=str), round(b), round(h))
         c = self.__dict__.get("_sa_geo")
@@ -47,12 +55,11 @@ class FreieBilderKnotenMixin:
             return 0.0, QPointF(), []
         rects, achse = [], None
         if a.get("art") == "diagramm":
-            from vcl.qt.rendering import diagramme as T
             d = a.get("daten") or {}
             teil = d.get("teil")
             if not teil or teil == "diagrammbereich" or teil not in {k for k, _n in T.teile(d)}:
                 return 0.0, QPointF(), []
-            geo = T.teil_geo_gemerkt(self, d, float(a["b"]), float(a["h"]))
+            geo = teil_geo_gemerkt(self, d, float(a["b"]), float(a["h"]))
             rs = geo.get("balken_" + teil.removeprefix("reihe_")) if teil.startswith("reihe_") else None
             rs = rs or ([geo[teil]] if isinstance(geo.get(teil), QRectF) else [])
             rects = [self._frei_abbilden(r, a, x) for x in rs]
@@ -65,7 +72,6 @@ class FreieBilderKnotenMixin:
     @staticmethod
     def _frei_teil_griffe(x: QRectF, achse) -> list:
         """Die Griffpunkte am Rahmen eines Teils: an einer Achse die beiden Enden, am Zeichnungsbereich keine, sonst die acht des Rahmens."""
-        from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import GRIFFE
         if achse == "kein":
             return []
         if achse == "h":
@@ -93,7 +99,6 @@ class FreieBilderKnotenMixin:
 
     def _frei_sa_felder(self, a: dict) -> tuple:
         """(Bildfelder, Felder der Aufzählungspunkte) der SmartArt-Knoten (logisch), zwischengemerkt, bis sich Knoten oder Größe ändern."""
-        from vcl.qt.rendering import smartart as SA
         d, b, h = a.get("daten") or {}, float(a["b"]), float(a["h"])
         schl = (json.dumps({k: v for k, v in d.items() if k != "auswahl"}, sort_keys=True, default=str), round(b), round(h))
         c = self.__dict__.get("_sa_feld_geo")
@@ -127,7 +132,6 @@ class FreieBilderKnotenMixin:
             return False
         from PySide6.QtGui import QTextCursor
         from PySide6.QtWidgets import QPlainTextEdit
-        from vcl.qt.rendering import smartart as SA
         editor = self
 
         class Feld(QPlainTextEdit):
@@ -144,7 +148,7 @@ class FreieBilderKnotenMixin:
         self._frei_knoten_edit_ende(True)
         ident, rr, mit_kopf = pf
         w = Feld(self.ansicht)
-        w.setPlainText("\n".join(SA.knoten_zeilen(self, ident, mit_kopf)))
+        w.setPlainText("\n".join(knoten_zeilen(self, ident, mit_kopf)))
         knoten_zeilen_eingabe(w)
         w.setGeometry(self._frei_abbilden(r, a, rr).toRect())
         self.__dict__["_sa_edit"] = (w, ident, mit_kopf)
@@ -159,13 +163,9 @@ class FreieBilderKnotenMixin:
         ident = self._frei_bildfeld_gewaehlt()
         if ident is None:
             return False
-        from vcl.qt.rendering import smartart as SA
-        from vcl.qt.rendering.formen import bild_aus_datei
-        from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         pfad, _ = Dateifenster.getOpenFileName(self.window(), "Bild einfügen", "", BILD_FILTER)
         if pfad:
-            SA.knoten_bild_setzen(self, ident, bild_aus_datei(pfad, still=True))
+            knoten_bild_setzen(self, ident, bild_aus_datei(pfad, still=True))
             self.ansicht.update()
         return True
 
@@ -175,17 +175,15 @@ class FreieBilderKnotenMixin:
 
     def frei_knoten_hat_bild(self) -> bool:
         """Ob der Knoten des gewählten Bildfelds ein Bild hat."""
-        from vcl.qt.rendering import smartart as SA
         ident = self._frei_bildfeld_gewaehlt()
-        return ident is not None and bool(SA.knoten_bild(self, ident))
+        return ident is not None and bool(knoten_bild(self, ident))
 
     def frei_knoten_bild_entfernen(self) -> bool:
         """Das Bild aus dem gewählten Bildfeld entfernen (der Platzhalter kommt zurück); ``False``, wenn dort keines ist."""
-        from vcl.qt.rendering import smartart as SA
         ident = self._frei_bildfeld_gewaehlt()
-        if ident is None or not SA.knoten_bild(self, ident):
+        if ident is None or not knoten_bild(self, ident):
             return False
-        SA.knoten_bild_setzen(self, ident, None)
+        knoten_bild_setzen(self, ident, None)
         self.ansicht.update()
         return True
 
@@ -221,19 +219,17 @@ class FreieBilderKnotenMixin:
         """Ein Klick in das markierte Diagramm wählt den Teil darunter, in das markierte SmartArt den Knoten darunter."""
         fenster = self.window()
         if a.get("art") == "diagramm":
-            from vcl.qt.rendering import diagramme as T
-            teil = T.teil_bei(self, pos)
+            teil = teil_bei(self, pos)
             if teil != (a.get("daten") or {}).get("teil"):
-                T.teil_waehlen(self, teil)
+                teil_waehlen(self, teil)
         else:
-            from vcl.qt.rendering import smartart as SA
-            k = SA.knoten_bei(self, pos)
-            punkte = SA.punktfeld_bei(self, pos)
+            k = knoten_bei(self, pos)
+            punkte = punktfeld_bei(self, pos)
             punkte = punkte if punkte is not None and k in (None, punkte) else None     # das Feld gehört zum Knoten; Unterknoten darin gehen vor
             k = punkte or k
             if k != (a.get("daten") or {}).get("auswahl"):
-                SA.knoten_waehlen(self, k)
-            self.__dict__["_sa_bildfeld"] = SA.bildfeld_bei(self, pos)          # Klick in das Bildfeld: das Feld statt des Knotens ist gewählt
+                knoten_waehlen(self, k)
+            self.__dict__["_sa_bildfeld"] = bildfeld_bei(self, pos)          # Klick in das Bildfeld: das Feld statt des Knotens ist gewählt
             self.__dict__["_sa_punktfeld"] = punkte if self.__dict__["_sa_bildfeld"] is None else None      # Klick in die Aufzählungspunkte
         self._frei_rev = None
         if hasattr(fenster, "band"):
@@ -254,20 +250,16 @@ class FreieBilderKnotenMixin:
         if a is None:
             return
         if a.get("art") == "diagramm" and d.get("teil"):
-            from vcl.qt.rendering import diagramme as T
-            T.teil_waehlen(self, None)
+            teil_waehlen(self, None)
         elif a.get("art") == "smartart" and d.get("auswahl"):
-            from vcl.qt.rendering import smartart as SA
-            SA.knoten_waehlen(self, None)
+            knoten_waehlen(self, None)
 
     def _frei_teil_tipp(self, e, pos: QPointF, griff) -> None:
         """Beim Überfahren des markierten Diagramms steht der Name des Teils unter der Maus im Tooltip."""
         a = self._frei_angabe()
         if a is None or a.get("art") != "diagramm" or griff or e.buttons():
             return
-        from vcl.qt.rendering import diagramme as D
-        from vcl.qt.rendering import diagramme as T
-        teil = T.teil_bei(self, pos)
+        teil = teil_bei(self, pos)
         if teil is None or teil == self.__dict__.get("_dg_hover"):
             self.__dict__["_dg_hover"] = teil
             return
@@ -278,9 +270,8 @@ class FreieBilderKnotenMixin:
     # ---- Text im SmartArt-Knoten schreiben -------------------------------------------------------------------------------------------
     def _frei_knoten_feld(self, kn: QRectF, ident, text: str | None):
         """Das Eingabefeld über dem Knoten ``ident``: Knotentext, dahinter (oder statt seiner, mit „Tippen ersetzt die Auswahl“) die getippten Zeichen."""
-        from vcl.qt.rendering import smartart as SA
         w = zeilenfeld("frei", eltern=self.ansicht)
-        bisher = SA.knoten_text(self, ident) or ""
+        bisher = knoten_text(self, ident) or ""
         ersetzt = bool(self.opt("bearbeiten/tippen_ersetzt", False)) if callable(getattr(self, "opt", None)) else False
         w.setText(text if (text is not None and ersetzt) else bisher + (text or ""))
         w.setAlignment(Qt.AlignCenter)
@@ -317,11 +308,10 @@ class FreieBilderKnotenMixin:
         text = w.toPlainText() if punktfeld else w.text()
         w.blockSignals(True); w.hide(); w.deleteLater()
         if not verwerfen:
-            from vcl.qt.rendering import smartart as SA
             if punktfeld:                                                # Feld mit Aufzählungspunkten: eine Zeile je Punkt
                 zeilen = text.split("\n")
-                if [z for z in zeilen if z.strip()] != SA.knoten_zeilen(self, ident, punktfeld[0]):
-                    SA.knoten_zeilen_setzen(self, ident, zeilen, punktfeld[0])
-            elif text != (SA.knoten_text(self, ident) or ""):
-                SA.knoten_text_setzen(self, ident, text)
+                if [z for z in zeilen if z.strip()] != knoten_zeilen(self, ident, punktfeld[0]):
+                    knoten_zeilen_setzen(self, ident, zeilen, punktfeld[0])
+            elif text != (knoten_text(self, ident) or ""):
+                knoten_text_setzen(self, ident, text)
         self.ansicht.update(); self.fokus_setzen()

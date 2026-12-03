@@ -11,6 +11,7 @@ from typing import Callable
 
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QPainterPath, QPolygonF
+import vcl.qt.rendering.formen.formen_anpassen as A
 
 Pfad = Callable[[QRectF], QPainterPath]
 
@@ -263,13 +264,11 @@ def ist_linie(name: str) -> bool:
 
 def anpassbar(name: str) -> bool:
     """Hat die Form Anpassungsgriffe (siehe ``formen_anpassen``)?"""
-    import vcl.qt.rendering.formen.formen_anpassen as A
     return name in _ALLE and A.anpassbar(name)
 
 
 def form_pfad(name: str, r: QRectF, adj=None) -> QPainterPath:
     """Der Pfad der Form in ``r``; ``adj`` = Parameter der Anpassungsgriffe (fehlt er oder hat die Form keine, gilt die Standardform)."""
     if adj and anpassbar(name):
-        import vcl.qt.rendering.formen.formen_anpassen as A
         return A.pfad(name, r, adj)
     return _ALLE[name](r)

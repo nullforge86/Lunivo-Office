@@ -25,7 +25,7 @@ from vcl.qt.widgets.dialoge.formatierung import TextFuellartenMixin
 from vcl.qt.widgets.dialoge.formatierung import Abschnitt
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_SPALTE, GROESSE_TEXTVERFORMUNG_KACHEL, ICON_MITTEL, RAND_FORMATSEITE, FAMILIE_TEXTVERFORMUNG_KACHEL, SCHRIFT_TEXTVERFORMUNG_PFAD_PT
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_TEXTVERFORMUNG_KACHEL, ICON_MITTEL, FAMILIE_TEXTVERFORMUNG_KACHEL, SCHRIFT_TEXTVERFORMUNG_PFAD_PT
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import RICHTUNGEN, _combo, _still
 

@@ -7,7 +7,7 @@ from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
 from writer.anbindung import schriften as standard_datenbank
-from vcl.qt.widgets.bausteine.farben import eigenschaft, farbflaeche, rolle as _rolle
+from vcl.qt.widgets.bausteine.farben import farbflaeche, rolle as _rolle
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
 
@@ -24,7 +24,8 @@ from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_PAPIERTON_NAME_PT
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_SPALTEN, PADDING_LESEN_VORSCHAU, RADIUS_FELD, RAND_ZEILE, SCHRIFT_HINWEIS
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
 
 
 anmelden("optionen", "lesen", "optionen.seite.lesen", "_lesehilfe", 10)
@@ -161,7 +162,5 @@ class LesenSeiten:
 
 
     def _uebersetzung_oeffnen(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
         ausfuehren(KIEinstellungenDialog(self.w, 2))
         self.w.ki.geaendert.emit()

@@ -21,6 +21,7 @@ from vcl.qt.widgets.bausteine.abstaende import GROESSE_TEXTEFFEKT_LINIENART_BILD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt, seitengitter
 from writer.funktionen.objekte import wordart_beleuchtungen, wordart_materialien, wordart_px
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 def _linien_icon(art: str, form: str, groesse: QSize = QSize(*GROESSE_TEXTEFFEKT_LINIENART_BILD)) -> QIcon:
@@ -72,7 +73,6 @@ class TexteffektPanel(QWidget):
 
     @staticmethod
     def _tab_icon(t: str, unterstrichen: bool) -> QIcon:
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         return symbole.symbolbild("baseline" if unterstrichen else "sparkles", ICON_NORMAL)
 
     # ---- Seite 1: Füllung und Kontur

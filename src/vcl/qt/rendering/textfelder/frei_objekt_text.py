@@ -1,15 +1,15 @@
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter
-from vcl.qt.rendering.formen import gespiegelt
+from vcl.qt.rendering.formen import gespiegelt, seite_malen
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG, SCHATTENANSATZ
 from writer.anbindung.wordartobjekt import anzeige_laeufe
 from writer.anbindung.wordartobjekt import laeufe_text
-from writer.anbindung.wordartobjekt import zeilen_laeufe as _zeilen_laeufe  # noqa: E402,F401
 from writer.anbindung import zeichnen as ZW
 from writer.anbindung.frei_objekt_text_daten import gedreht as _gedreht
 from writer.anbindung.frei_objekt_text_daten import ss
 from writer.werte import Rechteck
+from vcl.qt.rendering import wordart as WE
 
 _SS = ss()                                                           # Zeichnen in doppelter Auflösung (scharf auch bei Zoom)
 
@@ -69,7 +69,6 @@ def wordart_zeichnen(d: dict) -> QImage:
     text = laeufe_text(laeufe) or " "
     pt = float(d.get("pt", 36))
     if d.get("vorlage") is None:                                       # alter Weg: Stil und Farbe
-        from vcl.qt.rendering import wordart as WE
         return WE.wordart_bild(text, d.get("stil", "Verlauf"), d.get("schrift", "Liberation Sans"), int(pt), d.get("farbe", Farbe.WORDART_BLAU))
     (breite, hoehe, roh), baender = ZW.wordart_objekt(d)
     img = QImage(roh, breite, hoehe, breite * 4, QImage.Format_RGBA8888).copy()
@@ -94,7 +93,6 @@ class _Satz:
         return ZW.textfeld_hoehe(self._nummer)
 
     def malen(self, p: QPainter) -> None:
-        from vcl.qt.rendering.formen import seite_malen
         breite, hoehe = ZW.textfeld_blatt(self._nummer)
         seite_malen(p, breite, hoehe, lambda faktor: ZW.textfeld_bild(self._nummer, faktor))
 

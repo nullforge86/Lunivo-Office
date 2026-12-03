@@ -15,6 +15,7 @@ from PySide6.QtGui import QColor, QFont, QPainter, QPen
 from PySide6.QtWidgets import QApplication
 
 from vcl.qt.widgets.bausteine.farben import Farbe
+from vcl.qt.rendering import formen as E, formen as FB
 
 Zeichner = Callable[[QPainter, QRectF], None]
 from vcl.qt.widgets.bausteine.farben import DESIGN_BILDCHEN_RAND  # noqa: E402
@@ -80,8 +81,6 @@ def schriftpaar_zeichner(name: str, kopf: str, text: str) -> Zeichner:
 def effekt_zeichner(fx: dict) -> Zeichner:
     """Blauer Blockpfeil auf hellem Feld, mit dem Effekt gezeichnet (wie er an Formen erscheint)."""
     def f(p: QPainter, r: QRectF) -> None:
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.rendering import formen as FB
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         k = r.adjusted(1, 1, -1, -1)
         p.setPen(QPen(_RAND, 1)); p.setBrush(QColor(Farbe.PAPIER)); p.drawRect(k)

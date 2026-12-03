@@ -8,8 +8,14 @@ from __future__ import annotations
 from PySide6.QtWidgets import QWidget
 
 from vcl.qt.widgets.bausteine.farben.grundfarben import Farbe
-from vcl.qt.widgets.bausteine.farben.farben import AUSWAHL_OBJEKTTEXT
-from vcl.qt.widgets.bausteine.abstaende import RADIUS_FELD, RADIUS_STUFE
+from vcl.qt.widgets.bausteine.farben.farben import (
+    AUSWAHL_OBJEKTTEXT, KOPFFUSS_AUSWAHL, KOPFFUSS_AUSWAHL_TEXT, KOPFFUSS_PAPIER, KOPFFUSS_TEXT, KOPFFUSS_KNOPF_GRUND, KOPFFUSS_KNOPF_GRUND_UEBER,
+    KOPFFUSS_PILLE_RAND, KOPFFUSS_PILLE_TEXT, KOPFFUSS_KACHEL_GEWAEHLT, KOPFFUSS_KACHEL_GRUND, KOPFFUSS_KNOPF_RAND, KOPFFUSS_KNOPF_TEXT, KOPFFUSS_OPTION_RAND,
+)
+from vcl.qt.widgets.bausteine.abstaende import (
+    RADIUS_FELD, RADIUS_STUFE, PADDING_BLATTPILLE, RADIUS_BLATTPILLE, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_PANELKNOPF, PADDING_KOPFFUSS_PANELTASTE,
+    RADIUS_KLEIN,
+)
 
 
 
@@ -34,7 +40,6 @@ def farbflaeche(widget: QWidget, hintergrund: str, schrift: str) -> QWidget:
 def papierfeld(feld: QWidget) -> QWidget:
     """Textfeld, das auf dem weißen Blatt liegt (Kopf- und Fußzeile bearbeiten): Papier, schwarze Schrift, kein Rahmen – unabhängig vom Thema,
     weil das Blatt selbst nicht dem Thema folgt."""
-    from vcl.qt.widgets.bausteine.farben.farben import KOPFFUSS_AUSWAHL, KOPFFUSS_AUSWAHL_TEXT, KOPFFUSS_PAPIER, KOPFFUSS_TEXT
     feld.setStyleSheet(f"QPlainTextEdit {{ background: {KOPFFUSS_PAPIER}; color: {KOPFFUSS_TEXT}; border: none; border-radius: 0px; padding: 0px;"
                        f" selection-background-color: {KOPFFUSS_AUSWAHL}; selection-color: {KOPFFUSS_AUSWAHL_TEXT}; }}")
     return feld
@@ -42,8 +47,6 @@ def papierfeld(feld: QWidget) -> QWidget:
 
 def papierleiste(leiste: QWidget) -> QWidget:
     """Leiste mit Knöpfen, die auf dem weißen Blatt liegt (Seitenzahl-Knöpfe der Kopf- und Fußzeile): helle Knöpfe mit dunkler Schrift, unabhängig vom Thema."""
-    from vcl.qt.widgets.bausteine.farben.farben import KOPFFUSS_KNOPF_GRUND, KOPFFUSS_KNOPF_GRUND_UEBER, KOPFFUSS_PILLE_RAND, KOPFFUSS_PILLE_TEXT
-    from vcl.qt.widgets.bausteine.abstaende import PADDING_BLATTPILLE, RADIUS_BLATTPILLE
     leiste.setStyleSheet(f"QToolButton {{ background: {KOPFFUSS_KNOPF_GRUND}; color: {KOPFFUSS_PILLE_TEXT}; border: 1px solid {KOPFFUSS_PILLE_RAND};"
                          f" border-radius: {RADIUS_BLATTPILLE}px; padding: {PADDING_BLATTPILLE}; }}"
                          f" QToolButton:hover {{ background: {KOPFFUSS_KNOPF_GRUND_UEBER}; }} QToolButton::menu-indicator {{ image: none; width: 0px; }}")
@@ -53,10 +56,6 @@ def papierleiste(leiste: QWidget) -> QWidget:
 def papierpanel(menue: QWidget, inhalt: QWidget, hauptknopf: QWidget) -> QWidget:
     """Aufklappfeld, das zu den Knöpfen auf dem weißen Blatt gehört (Seitenzahl einfügen): weißer Grund, dunkle Schrift, helle Kacheln, die gewählte
     hellblau, der Hauptknopf (OK) blau – unabhängig vom Thema, wie die Leiste, aus der es aufklappt."""
-    from vcl.qt.widgets.bausteine.farben.farben import (KOPFFUSS_AUSWAHL, KOPFFUSS_AUSWAHL_TEXT, KOPFFUSS_KACHEL_GEWAEHLT, KOPFFUSS_KACHEL_GRUND,
-                                                        KOPFFUSS_KNOPF_RAND, KOPFFUSS_KNOPF_TEXT, KOPFFUSS_OPTION_RAND, KOPFFUSS_PAPIER)
-    from vcl.qt.widgets.bausteine.abstaende import (PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_PANELKNOPF, PADDING_KOPFFUSS_PANELTASTE,
-                                                         RADIUS_FELD, RADIUS_KLEIN)
     inhalt.setObjectName("kfPanel")
     hauptknopf.setObjectName("kfPanelOk")
     menue.setStyleSheet(f"QMenu {{ background: {KOPFFUSS_PAPIER}; border: 1px solid {KOPFFUSS_KNOPF_RAND}; }}")

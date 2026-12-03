@@ -11,10 +11,12 @@ from vcl.qt.widgets.bausteine.abstaende import Anordnung
 from vcl.qt.widgets.bausteine.abstaende import PlanRaster
 from vcl.qt.widgets.bausteine.abstaende import kanten_anordnung
 
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, felder_angleichen
+from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, felder_angleichen, kurze_gruppen_ins_raster
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
 
 
 
@@ -139,7 +141,6 @@ def fussleiste(dialog: QDialog, layout, *links: QPushButton, bei_ok: Callable | 
 
 def _symbol(art: str):
     """Lucide-Symbol für Abbrechen oder Bestätigen."""
-    import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
     return symbole.symbolbild("x" if art == "kreuz" else "check", ICON_NORMAL)
 
 
@@ -168,7 +169,6 @@ class DialogRahmen(QDialog):
     def __init__(self, parent=None, titel: str = "", vorschau: Callable[[QPainter, QRect], None] | None = None):
         super().__init__(parent)
         self.setWindowTitle(titel)
-        from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
         v = spalte("fenster", self)
         self.form = FormularGitter(); self.form.einspaltig = True; self.form.beschriftung_natuerlich = True
         v.addLayout(self.form)
@@ -196,6 +196,5 @@ class DialogRahmen(QDialog):
         """Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``."""
         if not getattr(self, "_raster_geordnet", False):
             self._raster_geordnet = True
-            from vcl.qt.widgets.bausteine.interaktion.felder import kurze_gruppen_ins_raster
             kurze_gruppen_ins_raster(self)
         super().showEvent(e)

@@ -6,6 +6,8 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
 import core.korrektur as _k
+from core.korrektur.rechtschreibung import finde_probleme as finde, korrigiere
+from core.korrektur.woerterbuecher import uebernimm_schreibweise as uebernimm, WORT_MUSTER, lade_woerter, thema_aufnehmen as aufnehmen
 
 
 @dataclass(frozen=True)
@@ -85,7 +87,6 @@ def _hinein(funde):
 
 def finde_probleme(text: str, gelernt: Mapping | None = None, schalter: Mapping | None = None) -> tuple[Fund, ...]:
     """Alle Stellen des Textes, die auffällig sind (eigene Regeln der Rechtschreib- und Stilprüfung)."""
-    from core.korrektur.rechtschreibung import finde_probleme as finde
     return _hinaus(finde(text, gelernt, schalter))
 
 
@@ -117,29 +118,24 @@ def abstimmen(funde: Sequence[Fund], geprueft: Mapping | None = None, in_ruhe: M
 
 def uebernimm_schreibweise(original: str, verbesserung: str) -> str:
     """Die Verbesserung in der Schreibweise (groß/klein) des Originals."""
-    from core.korrektur.woerterbuecher import uebernimm_schreibweise as uebernimm
     return uebernimm(original, verbesserung)
 
 
 def wort_muster() -> str:
     """Das Muster (regulärer Ausdruck), nach dem die Prüfung Wörter im Text findet."""
-    from core.korrektur.woerterbuecher import WORT_MUSTER
     return WORT_MUSTER.pattern
 
 
 def wort_bekannt(wort: str) -> bool:
     """Steht das Wort (klein geschrieben) in der Wörterliste?"""
-    from core.korrektur.woerterbuecher import lade_woerter
     return wort in lade_woerter()
 
 
 def autokorrigiere(text: str, schalter: Mapping[str, bool]) -> str:
     """Die Autokorrektur auf den Text vor der Schreibmarke anwenden; ``schalter``: Name der Regelgruppe → an?"""
-    from core.korrektur.rechtschreibung import korrigiere
     return korrigiere(text, lambda name: schalter[name])
 
 
 def thema_aufnehmen(woerter: frozenset[str] | Sequence[str]) -> None:
     """Themenwörter sind richtig geschrieben und bekommen keine Wellenlinie."""
-    from core.korrektur.woerterbuecher import thema_aufnehmen as aufnehmen
     aufnehmen(woerter)

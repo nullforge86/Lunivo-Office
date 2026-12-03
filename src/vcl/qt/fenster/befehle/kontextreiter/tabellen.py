@@ -4,6 +4,11 @@ Ein Baustein von ``KontextBefehle`` (``vcl/qt/fenster/befehle/kontextreiter/kont
 from __future__ import annotations
 
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.dialoge.tabellen import TabellenEigenschaftenDialog
+from vcl.qt.widgets.menues.tabellen import GRUPPEN
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class TabellenBefehle:
@@ -91,17 +96,12 @@ class TabellenBefehle:
         e, t = self._tab()
         if not t:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.tabellen import TabellenEigenschaftenDialog
         d = TabellenEigenschaftenDialog(self.w, werte={"kopf": bool(t.tabelle.format.get("kopfzeilen"))})
         if ausfuehren(d):
             e.tabellenformat({"kopfzeilen": 1 if d.kopf.isChecked() else None})
 
     def _tabellen_aktionsmenue(self, name: str):
         """Menü „Einfügen“ bzw. „Löschen“ aus der gemeinsamen Definition (``kern/tabellenaktionen.py``): Band, Mini-Leiste und Kontextmenü."""
-        from vcl.qt.fenster.befehle.tabellenaktionen import GRUPPEN
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for a in GRUPPEN[name]:
             m.eintrag(a.name, lambda bf=a.befehl: self.tun(bf), symbol=symbole.symbolbild(a.symbol, 16) if symbole.hat(a.symbol) else None)

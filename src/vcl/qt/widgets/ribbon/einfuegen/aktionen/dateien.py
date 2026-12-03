@@ -1,9 +1,15 @@
 """Einfügen ▸ Bild, Hyperlink, Objekt und Datei-Objekt und die Klappen „Objekt“ und „Bild“."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_ENDUNGEN, BILD_MUSTER
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_ENDUNGEN, BILD_MUSTER, datei_symbol
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.werkzeugleisten.einfuegen.aktionen import EinfuegenWerte
+from writer import referenzwerkzeuge as RW
+from vcl.qt.widgets.dialoge.einfuegen import HyperlinkDialog, ObjektDialog
+from writer.werte import Bildfehler, Dateifehler
+from vcl.qt.rendering import formen as E, formen as BE
+from vcl.qt.widgets.dialoge.dokument import datei_waehlen
+from vcl.qt.rendering.formen.bedienung import text_aus_datei
 
 
 class EinfuegenDateien:
@@ -19,8 +25,6 @@ class EinfuegenDateien:
         if not e:
             return
         import json
-        from writer import referenzwerkzeuge as RW
-        from vcl.qt.widgets.dialoge.einfuegen import HyperlinkDialog
         try:
             adressen = json.loads(str(self.w.settings.get("einfuegen/mail_zuletzt", "") or "[]"))
         except ValueError:
@@ -48,7 +52,6 @@ class EinfuegenDateien:
         e = self.ed
         if not e:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import ObjektDialog
         d = ObjektDialog(self.w, als_symbol=bool(als_symbol), ordner=self.w.settings.get("last_dir", ""))
         if not d.exec():
             return
@@ -59,7 +62,6 @@ class EinfuegenDateien:
         import os
         e = self.ed
         if art == "bild":
-            from writer.werte import Bildfehler
             try:
                 if e.bild_einfuegen(pfad):
                     return
@@ -67,16 +69,12 @@ class EinfuegenDateien:
                 self.w.lbl_msg.setText(str(fehler))
                 return
         if art == "text":
-            from vcl.qt.rendering import formen as E
-            from writer.werte import Dateifehler
             try:
-                self.w._zeige_hinweise(E.text_aus_datei(e, pfad), "Hinweise zum eingefügten Objekt", "beim Einfügen")
+                self.w._zeige_hinweise(text_aus_datei(e, pfad), "Hinweise zum eingefügten Objekt", "beim Einfügen")
                 return
             except Dateifehler:
                 pass                                            # nicht lesbar: dann als Symbol
         from PySide6.QtCore import QUrl
-        from vcl.qt.rendering import formen as BE
-        from vcl.qt.widgets.bausteine.symbole.medien import datei_symbol
         symbol = datei_symbol(os.path.basename(pfad)).pixmap(48, 48).toImage()
         self._bild_einfuegen(BE.datei_symbol_bild(os.path.basename(pfad), symbol), f"Datei: {os.path.basename(pfad)}")
         e.bereich_waehlen(e.auswahl_anker(), max(0, e.schreibmarke() - 1))        # das eben eingefügte Symbol auswählen
@@ -88,7 +86,6 @@ class EinfuegenDateien:
         if not self.ed:
             return
         import os
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         filter_text = ";;".join(f"{n} ({m})" for n, m in self.DATEIOBJEKT_TYPEN)
         gewaehlt = datei_waehlen(self.w, "Dateiobjekt einfügen", self.w.settings.get("last_dir", ""), filter_text)
         if not gewaehlt:

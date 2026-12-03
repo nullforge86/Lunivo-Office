@@ -15,6 +15,7 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QFont, QPainter, QPen
 
 from writer.werte import Rechteck
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 GRIFF_TREFFER = 7.0                    # Trefferfläche eines Griffs (Bildpunkte der Ansicht)
 GRIFF_GROESSE = 7.0
@@ -230,7 +231,6 @@ class ObjektBedienung:
         sel = self._auswahl_objekt()
         if sel is None or self.nur_lesen or self._objekt_zug is not None:
             return
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         p.save()
         p.setRenderHint(QPainter.Antialiasing)
         for _n, symbol, _h, rc in self.knopf_liste(sel):

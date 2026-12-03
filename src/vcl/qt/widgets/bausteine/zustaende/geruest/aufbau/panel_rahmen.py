@@ -3,7 +3,7 @@
 Dieselbe Hülle für alle Felder links (Suchen und ersetzen, Kommentare, Überschriften …): gleiche Kopfzeile, gleiche Abstände, gleiche Bedienung."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.farben import eigenschaft, schriftfarbe
+from vcl.qt.widgets.bausteine.farben import eigenschaft, schriftfarbe, Farbe
 
 from vcl.qt.widgets.bausteine.zustaende.geruest.rollen import reihe as _reihe, spalte as _spalte
 
@@ -13,6 +13,7 @@ import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.schrift import trennlinie
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_MITTEL, ICON_NORMAL, RAND_KEIN, RAND_PANEL_INHALT, RAND_PANEL_KOPF
 from vcl.qt.widgets.menues.dropdown import DropdownKnopf
+from vcl.qt.widgets.bausteine.interaktion.felder import kurze_gruppen_ins_raster
 
 
 PANEL_KOPF_RAND = RAND_PANEL_KOPF         # Rand der Kopfzeile eines Seitenleistenfensters (links, oben, rechts, unten), aus mass
@@ -52,7 +53,6 @@ class PanelRahmen(QWidget):
         v = _spalte("kein", self)
         self.titel = QLabel(titel); f = self.titel.font(); f.setBold(True); f.setPointSizeF(f.pointSizeF() + 1); self.titel.setFont(f)
         if titel_teile:
-            from vcl.qt.widgets.bausteine.farben import Farbe
             self.titel = QWidget(); t = _reihe("kein", self.titel)
             for teil, farbe in titel_teile:
                 lb = QLabel(teil); lb.setFont(f)
@@ -78,7 +78,6 @@ class PanelRahmen(QWidget):
         """Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``."""
         if not getattr(self, "_raster_geordnet", False):
             self._raster_geordnet = True
-            from vcl.qt.widgets.bausteine.interaktion.felder import kurze_gruppen_ins_raster
             kurze_gruppen_ins_raster(self)
         super().showEvent(e)
 

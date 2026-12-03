@@ -2,11 +2,12 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QTableWidget, QTableWidgetItem, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_TABELLE, HOEHE_LISTE_MITTEL
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 
 
 class DiagrammDatenDialog(PanelFaehig, QDialog):
@@ -14,10 +15,7 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
 
     def __init__(self, parent, titel: str, kategorien: list[str], reihen: dict[str, list[float]]):
         super().__init__(parent)
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         from PySide6.QtWidgets import QWidget
-        from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-        from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
         self.setWindowTitle("Daten bearbeiten")
         v = _spalte("standard", self)
         kopf = QWidget(); g = FormularGitter(kopf)
@@ -67,10 +65,7 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
 
     def __init__(self, parent, titel: str, kategorien: list[str], reihen: dict[str, list[float]]):
         super().__init__(parent)
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         from PySide6.QtWidgets import QWidget
-        from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-        from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
         self.setWindowTitle("Daten bearbeiten")
         v = _spalte("standard", self)
         kopf = QWidget(); g = FormularGitter(kopf)

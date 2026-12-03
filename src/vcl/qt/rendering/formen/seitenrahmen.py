@@ -13,6 +13,7 @@ from PySide6.QtCore import QRectF
 
 from writer.anbindung import zeichnen as ZW
 from writer.anbindung.seitenrahmen import abstaende_pt  # noqa: F401  (Rechnung und Zeichnen: Kern; ``abstaende_pt`` für das Rahmenfenster)
+from vcl.qt.rendering.formen.anzeige import raster_malen
 
 KUNST = (("", "(keine)"), ("stars", "Sterne"), ("hearts", "Herzen"), ("triangles", "Dreiecke"), ("gems", "Edelsteine"), ("zigZag", "Zickzack"))
 
@@ -28,6 +29,5 @@ def rechteck(b: dict, page, seite: QRectF) -> QRectF:
 
 def zeichnen(p, b: dict, page, seite: QRectF) -> None:
     """Den Seitenrahmen auf eine Seite zeichnen (Linie in ihrer Art oder Kunstrahmen), über das Rendering-Backend."""
-    from vcl.qt.rendering.formen.anzeige import raster_malen
     raender, r = _raender_mm(page), (seite.x(), seite.y(), seite.width(), seite.height())
     raster_malen(p, seite, lambda f: ZW.seitenrahmen(f, b, raender, r), rand=16.0)

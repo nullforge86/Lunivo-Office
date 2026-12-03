@@ -5,6 +5,7 @@ from vcl.qt.widgets.bausteine.abstaende import QWIDGETSIZE_MAX
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_KLEIN, ABSTAND_MITTEL, DROPDOWN_HOEHE, DROPDOWN_MIN_ZEICHEN, DROPDOWN_ZEILE_PAD_V
 from vcl.qt.widgets.menues.dropdown.auswahlfeld_hilfen import MAX_ZEILEN, popup_begrenzen
 from vcl.qt.widgets.menues.dropdown.feldlaenge import _Feldlaenge
+from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 
 
 class _KuerzDelegate(QStyledItemDelegate):
@@ -71,7 +72,6 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         self._menue_zusatz = zusatz
 
     def _menue_zeigen(self) -> None:
-        from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 
         m = self._menue = MenueListe(self)
         m.setMinimumWidth(self.width())

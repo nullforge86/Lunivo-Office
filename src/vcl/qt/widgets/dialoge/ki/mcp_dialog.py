@@ -8,6 +8,7 @@ from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_MCP
+from writer.funktionen import ki as M
 
 
 class McpDialog(QDialog):
@@ -34,7 +35,6 @@ class McpDialog(QDialog):
         v.addWidget(knopfzeile(self, bei_ok=self._ok, ok_text="Speichern"))
 
     def _testen(self) -> None:
-        from writer.funktionen import ki as M
         w, fehler = M.mcp_pruefen(self.befehl.text())
         if fehler:
             self.stand.setText(f"Nicht erreichbar: {fehler}")

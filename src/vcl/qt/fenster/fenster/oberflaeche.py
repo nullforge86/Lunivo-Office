@@ -1,7 +1,10 @@
 """Oberfläche: Register oder Symbolleisten."""
 from __future__ import annotations
 
-from vcl.qt.widgets.ribbon import RegisterBand, lade_register
+from vcl.qt.widgets.ribbon import RegisterBand, Symbolleisten
+from writer.werkzeugleisten.register import lade_register
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
 
 
 class OberflaecheBaustein:
@@ -10,14 +13,10 @@ class OberflaecheBaustein:
 
     # ---- Oberfläche: Register oder Symbolleisten, angepasst ----------------------------------------------------
     def _symbole_anwenden(self):
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-        from vcl.qt.widgets.dialoge.optionen import lade_json
         symbole.uebersteuern(lade_json(self.settings, "ui/symbol_tausch", {}))
 
 
     def _band_erzeugen(self):
-        from vcl.qt.widgets.dialoge.optionen import lade_json
-        from vcl.qt.widgets.ribbon import Symbolleisten
         daten = lade_register()
         if self.settings.get("ui/oberflaeche", "register") == "symbolleisten":
             sym = Symbolleisten(self.befehle)

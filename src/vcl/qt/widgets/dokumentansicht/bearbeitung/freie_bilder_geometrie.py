@@ -11,6 +11,8 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QTransform
 
 from vcl.qt.widgets.bausteine.farben import SINNBILD_GELB, SINNBILD_GELB_HELL, SINNBILD_KONTUR  # noqa: F401  (Sinnbilder des Schwebeknopfs, bewusst fest)
+from vcl.qt.rendering import formen as F
+from vcl.qt.rendering.formen.bedienung import anpass_griff, anpass_griffe, anpassen
 GRIFF = 9.0                                                  # Seitenlänge eines Griffs in Bildschirmpunkten
 GRIFFE = {"nw": (0, 0), "n": (0.5, 0), "ne": (1, 0), "e": (1, 0.5), "se": (1, 1), "s": (0.5, 1), "sw": (0, 1), "w": (0, 0.5)}
 ROT_ABSTAND = 24.0                                           # Drehgriff: so weit über der Oberkante des Rahmens
@@ -43,16 +45,15 @@ def adj_lagen(r: QRectF, a: dict | None, vorlaeufig: tuple[int, float] | None = 
     ``vorlaeufig``: (Nummer, Wert) des Griffs, der gerade gezogen wird."""
     if a is None or a.get("art") != "form":
         return {}
-    from vcl.qt.rendering import formen as F
     d = a.get("daten") or {}
     form = d.get("form", "Rechteck")
     adj = d.get("adj")
     if vorlaeufig is not None:
-        adj = F.anpassen(form, vorlaeufig[1], adj, vorlaeufig[0])
+        adj = anpassen(form, vorlaeufig[1], adj, vorlaeufig[0])
     dreh = float(a.get("dreh", 0.0) or 0.0)
     out = {}
-    for i in range(len(F.anpass_griffe(form, QRectF(0, 0, 1, 1)))):
-        c = F.anpass_griff(form, QRectF(r), adj, i)
+    for i in range(len(anpass_griffe(form, QRectF(0, 0, 1, 1)))):
+        c = anpass_griff(form, QRectF(r), adj, i)
         if c is None:
             continue
         out[f"adj{i}"] = um_mitte_drehen(c, r, dreh) if dreh else c

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.rendering import textfelder as formular
 
 
 class VerknuepfungenTeil:
@@ -21,5 +22,4 @@ class VerknuepfungenTeil:
 
     def _formular_klick(self, pos: int) -> bool:
         """Klick auf ein Formularfeld (Kontrollkästchen, Auswahl, Datum, Text, Schaltfläche)."""
-        from vcl.qt.rendering import textfelder as formular
         return formular.klick(self, pos, self.fenster)

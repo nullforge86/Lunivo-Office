@@ -13,11 +13,11 @@ from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem
 from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, HOEHE_LISTE_REITER, RAND_PANEL_KLEIN
+from writer.funktionen import bearbeiten as _bearbeiten
 
 
 def objekte(ed) -> list[tuple]:
     """[(Beschriftung, Ziel)] aller Objekte in Dokumentreihenfolge; Ziel ``("text", von, bis)``, ``("frei", Id)`` oder ``("tabelle", von, bis)``."""
-    from writer.funktionen import bearbeiten as _bearbeiten
     namen = {"form": "Form", "zeichenbereich": "Zeichenbereich", "wordart": "WordArt", "diagramm": "Diagramm", "smartart": "SmartArt", "formel": "Formel",
              "piktogramm": "Piktogramm", "textfeld": "Textfeld", "gruppe": "Gruppe", "bild": "Bild"}
     zaehler: dict = {}

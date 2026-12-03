@@ -20,27 +20,26 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QLabel, QTabBar, QLineEdit, QRadioButton, QWidget
 from vcl.qt.widgets.bausteine.farben import Farbe
 import writer.funktionen.objekte as F
 from vcl.qt.rendering import wordart as T
-from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import AlternativtextAbschnitt
+from vcl.qt.widgets.objektwerkzeuge.bild import AlternativtextAbschnitt
 from vcl.qt.widgets.dialoge.formatierung import AutoFelderMixin
 from vcl.qt.widgets.dialoge.formatierung import NurDreiEffekteMixin
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
 from vcl.qt.widgets.menues.dropdown.objektmenues import KopfMenueMixin
 from vcl.qt.widgets.menues.dropdown import TeilMenueKnopf
-from vcl.qt.widgets.bausteine.rahmen.linien import Linie
 from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
 from vcl.qt.widgets.dialoge.formatierung import Abschnitt
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_SPALTE, ICON_MITTEL, RAND_FORMATSEITE
+from vcl.qt.widgets.bausteine.abstaende import ICON_MITTEL
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import LEGENDEN_LAGEN, ABSCHLUSS, VERKNUEPFUNG, _combo, _strich_zeichner, _kombi_zeichner, _still, _AutoWert
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_werte import DiagrammFormatWerteMixin
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_text_panel import DiagrammTextPanel

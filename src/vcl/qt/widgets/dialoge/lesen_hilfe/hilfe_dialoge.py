@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
-from writer.anbindung import schriften as standard_datenbank
+from writer.anbindung import schriften as standard_datenbank, vorlesen, languagetool
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN as _A_KLEIN
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
@@ -45,6 +45,7 @@ from vcl.qt.widgets.bausteine.abstaende import (
 )
 from vcl.qt.widgets.bausteine.schrift import GENERISCH_MONOSPACE
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_ENG, ABSTAND_MITTEL, ABSTAND_NORMAL, BREITE_NAVIGATION_HILFE, GROESSE_FENSTER_HANDBUCH, GROESSE_PLAKETTE, HOEHE_FELD, HOEHE_LESEFELD, HOEHE_NAVIGATION_HILFE, HOEHE_ZEILE_ABSCHNITT, HOEHE_ZEILE_ERWEITERUNG_KOPF, PADDING_HANDBUCH_EINTRAG, PADDING_HANDBUCH_NAVIGATION, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_MITTEL, RAND_ERWEITERUNG_KARTE, RAND_HILFE_DIALOG, RAND_HILFE_FUSS, RAND_HILFE_SEITE, RAND_KEIN
+from writer.anbindung.version import version as _programmversion
 
 
 
@@ -371,8 +372,6 @@ def tastenkuerzel(parent) -> QDialog:
 
 
 def _erweiterungen_liste() -> list[tuple[bool, str, str, str]]:
-    from writer.anbindung import vorlesen
-    from writer.anbindung import languagetool
     schriften = [f for f in ("OpenDyslexic", "Lexend", _t("hilfe.atkinson_hyperlegible")) if standard_datenbank.hat_familie(f)]
     return [(bool(languagetool.verfuegbar()), "LanguageTool", _t("hilfe.gruendlich_pruefen_grammatik_ueber_die_e"), _t("hilfe.ca_386_mb")),
             (bool(vorlesen.piper_da()), _t("hilfe.stimmen_zum_vorlesen"), _t("hilfe.aufgenommene_stimmen_statt_der_blecherne"), _t("hilfe.ca_439_mb")),
@@ -412,7 +411,6 @@ def erweiterungen(parent) -> QDialog:
 def ueber_inhalt(version: str | None = None) -> QWidget:
     """Inhalt „Über Lunivo Writer“."""
     if version is None:
-        from writer.anbindung.version import version as _programmversion
         version = _programmversion()
     d = QWidget(); v = _spalte("inhalt", d)
     for text in (_t("hilfe.lunivo_writer_0_ein_raum_fuer_worte").format(version),

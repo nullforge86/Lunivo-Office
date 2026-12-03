@@ -11,6 +11,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_KOMMENTARDATUM_ABZUG_PT, SCHRIFT_KOMMENTARDATUM_MIN_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_STUFE, HOEHE_TEXT_NORMAL
+from writer.anbindung.zusatz import kommentar_farbe
 
 
 SEITEN = ("suche", "kommentare", "ueberschriften", "aenderungen", "noten", "vorlesen")
@@ -28,7 +29,6 @@ class KommentarKarte(QFrame):
 
     def __init__(self, b: dict, k: dict, ed, aktualisieren, pt: float = 11.5, bearbeiten: bool = False, speichern=None, abbrechen=None, bearbeite_los=None):
         super().__init__()
-        from writer.anbindung.zusatz import kommentar_farbe
         self.setObjectName("kommentarKarte")
         geloest = bool(k.get("geloest"))
         farbe = kommentar_farbe(geloest)                                  # orange Kreis wie in der alten Fassung, gelöste grau

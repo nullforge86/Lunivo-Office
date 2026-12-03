@@ -12,7 +12,7 @@ from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.dialoge.optionen import erklaer_satz as _satz
+from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz as _satz
 
 
 class EigeneZeichnungDialog(PanelFaehig, QDialog):

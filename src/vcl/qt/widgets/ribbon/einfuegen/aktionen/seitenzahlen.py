@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from writer.anbindung import seitenzahl as _seitenzahl
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
+from vcl.qt.widgets.bausteine.symbole.medien import seitenzahl_zeichner
+from vcl.qt.widgets.dialoge.einfuegen import SeitenzahlDialog
 
 
 class EinfuegenSeitenzahlen:
@@ -10,8 +13,6 @@ class EinfuegenSeitenzahlen:
         """Seitenzahl wie in der Vorlage: zehn Vorgaben (Kopf-/Fußzeile links, Mitte, rechts, außen, innen), darunter Einfügen … und Entfernen.
         „außen“ und „innen“ wechseln die Seite zwischen geraden und ungeraden Seiten."""
         from PySide6.QtCore import QSize
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
-        from vcl.qt.widgets.bausteine.symbole.medien import seitenzahl_zeichner
         m = RasterAuswahl(self.w, titel="Vorgaben", spalten=5, groesse=QSize(92, 96), beschriftet=True)
         for schl, text, ort, ausr in _seitenzahl.vorgaben():
             m.kachel(schl, text, seitenzahl_zeichner(ort, ausr)).setCheckable(False)
@@ -31,7 +32,6 @@ class EinfuegenSeitenzahlen:
         Anfang der Seite mit der Schreibmarke einen neuen Abschnitt (wie in der Vorlage)."""
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import SeitenzahlDialog
         d = SeitenzahlDialog(self.w, self.ed.abschnitt_seite())
         if d.exec():
             self.ed.seitenzahl_anwenden(d.werte())

@@ -11,6 +11,13 @@ from types import MappingProxyType
 from framework.anbindung import Daten
 from framework.schnittstellen import SilbenEinstellung
 from framework.sitzungen import sitzung as _steuerung
+from core.layout import LayoutEngine
+from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
+from core.dokument import Position
+from core.layout.drucklayout.ausgabe import rgba
+from framework.befehle.ansicht.silbenfarben import farben, silben
+from core.layout.drucklayout import cursor_rechteck as _cursor_rechteck, bewegen as _bewegen, wort_bei as _wort_bei
+from core.geometrie import Point
 
 Stelle = tuple[int, int]
 Kasten = tuple[float, float, float, float]
@@ -56,8 +63,6 @@ class _Layout:
     """Layoutrechner, Optionen und Ergebnis eines Dokuments; ``stand`` zählt die Berechnungen."""
 
     def __init__(self) -> None:
-        from core.layout import LayoutEngine
-        from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
         self.optionen: dict = {}
         self.rechner = LayoutEngine(None, self.optionen)
         self.renderer = DokumentRenderer(self.rechner.engine)
@@ -93,7 +98,6 @@ def _kasten(r) -> Kasten:
 
 
 def _position(stelle: Stelle):
-    from core.dokument import Position
     return Position(int(stelle[0]), int(stelle[1]))
 
 
@@ -123,8 +127,6 @@ def layout_silben_setzen(kennung: int, einstellung: SilbenEinstellung | None) ->
     """Lesehilfe „Silbenfarben“ für das Layout der Ansicht (reine Anzeige, das Dokument bleibt unverändert); → ob sich die Option geändert hat."""
     wert = None
     if einstellung and einstellung.an:
-        from core.layout.drucklayout.ausgabe import rgba
-        from framework.befehle.ansicht.silbenfarben import farben, silben
         wert = {"funktion": lambda w: silben(w, einstellung.sprache), "farben": [rgba(f) for f in farben(einstellung)], "darstellung": einstellung.darstellung,
                 "einsilbig": einstellung.einsilbig, "neu_pro_wort": einstellung.neu_pro_wort, "mindestens": einstellung.mindestens}
     l = _layout(kennung)
@@ -167,21 +169,18 @@ def layout_cursor(kennung: int, stelle: Stelle) -> tuple[int, tuple[float, float
 
 def layout_cursor_rechteck(kennung: int, stelle: Stelle) -> tuple[int, Kasten] | None:
     """(Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist."""
-    from core.layout.drucklayout import cursor_rechteck as _cursor_rechteck
     c = _cursor_rechteck(_ergebnis(kennung), _position(stelle))
     return None if c is None else (c[0], _kasten(c[1]))
 
 
 def layout_treffer(kennung: int, seite_nr: int, x: float, y: float) -> Stelle | None:
     """Die Textstelle für einen Punkt auf der Seite (die nächste Textzeile); ``None``, wenn die Seite keinen Text hat."""
-    from core.geometrie import Point
     t = _ergebnis(kennung).treffer(seite_nr, Point(x, y))
     return None if t is None else (t[0], t[1])
 
 
 def layout_objekt_bei(kennung: int, seite_nr: int, x: float, y: float) -> int | None:
     """Id des obersten freien Objekts an dem Punkt der Seite, sonst ``None``."""
-    from core.geometrie import Point
     return _ergebnis(kennung).objekt_bei(seite_nr, Point(x, y))
 
 
@@ -197,13 +196,11 @@ def layout_reihenfolge(kennung: int) -> tuple[int, ...]:
 
 def layout_bewegen(kennung: int, stelle: Stelle, art: str, x: float | None = None) -> tuple[Stelle, float | None]:
     """Die Stelle nach der Bewegung ``art`` und der gemerkte x-Wert (Spalte bei „hoch“/„runter“)."""
-    from core.layout.drucklayout import bewegen as _bewegen
     ziel, x_neu = _bewegen(_ergebnis(kennung), _position(stelle), art, x)
     return (ziel[0], ziel[1]), x_neu
 
 
 def layout_wort_bei(kennung: int, stelle: Stelle) -> tuple[Stelle, Stelle]:
     """Anfang und Ende des Wortes an der Stelle (für den Doppelklick)."""
-    from core.layout.drucklayout import wort_bei as _wort_bei
     von, bis = _wort_bei(_ergebnis(kennung), _position(stelle))
     return (von[0], von[1]), (bis[0], bis[1])

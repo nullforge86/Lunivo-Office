@@ -5,13 +5,13 @@ from __future__ import annotations
 from writer.ueberpruefung.befehle import (aenderungen_befehle, anzeige_befehle, ist_geschuetzt, kommentare_befehle, markup_befehle,
                                          meldungen_an, noten_befehle, schutz_hinweis)
 from vcl.qt.widgets.ribbon.ueberpruefen.band.vorschau_adapter import VorschauAdapter
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 class UeberpruefenAnschluss:
     @staticmethod
     def _sym(name):
         """Das Symbol eines Menüeintrags (auch von anderen Bausteinen der Befehle genutzt)."""
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         return symbole.symbolbild(name, 18)
 
     def _markup(self):

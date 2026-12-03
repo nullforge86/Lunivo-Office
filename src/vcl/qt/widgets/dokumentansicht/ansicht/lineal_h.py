@@ -8,6 +8,7 @@ from vcl.qt.widgets.bausteine.farben import ABDUNKELUNG
 from vcl.qt.widgets.bausteine.abstaende import LINEAL_MARKE_RAND, LINEAL_MARKE_SPITZE
 from vcl.qt.widgets.dokumentansicht.ansicht.lineal_hilfen import HOEHE, _Lineal
 from vcl.qt.widgets.dokumentansicht.ansicht.lineal_tabs import LinealTabs
+from writer.anbindung.formatwerte import einzuege
 
 
 FANG = 6            # so nahe (Bildpunkte) muss die Maus an einer Marke sein
@@ -22,7 +23,6 @@ class LinealH(LinealTabs, _Lineal):
     tabsGeaendert = Signal(list)                   # Tabstopps des Absatzes: [(mm ab der linken Textkante, Ausrichtung, Füllzeichen), …]
 
     def _einzuege(self):
-        from writer.anbindung.formatwerte import einzuege
         links, rechts, erste = einzuege(self.e.absatzformat())
         return px_to_mm(links), px_to_mm(rechts), px_to_mm(erste)
 

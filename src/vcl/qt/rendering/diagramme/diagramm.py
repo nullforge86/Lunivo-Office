@@ -14,7 +14,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QImage
 
-from writer.anbindung import diagramm_zusatz as Z
+from writer.anbindung import diagramm_zusatz as Z, zeichnen as ZW
 # Katalog und Gestaltung stehen in eigenen Modulen; die Namen bleiben hier erreichbar (``diagramm.TYPEN``, ``diagramm.STILE`` …)
 from writer.anbindung.diagrammtypen import art as diagramm_art
 from writer.anbindung.diagrammtypen import beispiel
@@ -23,14 +23,8 @@ from writer.anbindung.diagrammtypen import ist_kreis
 from writer.anbindung.diagrammtypen import kombi_vorgabe
 from writer.anbindung.diagrammtypen import beispiel_kategorien
 from writer.anbindung.diagrammtypen import beispiel_reihen
-from writer.anbindung.diagrammtypen import kombi_typen
-from writer.anbindung.diagrammtypen import namen as _namen
-from writer.anbindung.diagrammtypen import typen
-from writer.anbindung.diagrammtypen import vorlagen
-from vcl.qt.rendering.diagramme.diagramm_stile import FARBSCHEMEN, farbschemen_flach, farbschemen_gruppen
-from writer.anbindung.diagramm_stile_modell import stil_extra
-from writer.anbindung.diagramm_stile_modell import stile
 from writer.anbindung.diagramm_stile_modell import stile_liste
+from vcl.qt.rendering.formen import raster_bild
 
 
 def _filtern(kategorien: list[str], reihen: dict, ausgeblendet: dict | None) -> tuple[list[int], list[int], list[str], dict]:
@@ -60,8 +54,6 @@ def bild(untertyp: str, titel: str, kategorien: list[str], reihen: dict[str, lis
 
 
 def _kern_bild(d: dict, b: float, h: float, skala: float, geo: dict | None) -> QImage:
-    from vcl.qt.rendering.formen import raster_bild
-    from writer.anbindung import zeichnen as ZW
     b, h = max(1, round(b)), max(1, round(h))
     kern_geo: dict = {}
 

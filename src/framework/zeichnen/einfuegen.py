@@ -4,15 +4,18 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
+from core.geometrie import Point, Rect
+from core.layout.drucklayout.ausgabe import LinearGradient, Style, rgba
+from core.layout.drucklayout.ausgabe.objekte import dunkler, heller
+from core.textsatz import FontSpec
+from core.formatierung.schrift import standard_engine
+from core.layout.drucklayout.ausgabe.bild import png_bytes
 
 Pfad = Sequence[tuple[str | float, ...]]
 
 
 def _fuellstil(fuell: str, art: str, x: float, y: float, w: float, h: float):
     """Füllung einer Form als ``Style``: einfarbig, ``verlauf`` (hell nach Farbe), ``abgestuft`` (drei Stufen), ``glanz`` (obere Hälfte heller)."""
-    from core.geometrie import Point
-    from core.layout.drucklayout.ausgabe import LinearGradient, Style, rgba
-    from core.layout.drucklayout.ausgabe.objekte import dunkler, heller
     c = rgba(fuell)
     if art not in ("verlauf", "abgestuft", "glanz"):
         return Style(color=c, width=0, filled=True)
@@ -28,9 +31,6 @@ def _fuellstil(fuell: str, art: str, x: float, y: float, w: float, h: float):
 def form(flaeche: Flaeche, ops: Pfad, offen: bool, ist_linie: bool, vertikal: bool, kasten: Rechteck, fuell: str, fuell_art: str, linie: str, strich: float,
          text: str) -> Rasterbild:
     """Eine Form aus ihrem Umriss ``ops`` im Rechteck ``kasten``: Füllung, Kontur und Text; ``vertikal``: Textfeld mit senkrecht laufendem Text."""
-    from core.geometrie import Point, Rect
-    from core.layout.drucklayout.ausgabe import Style, rgba
-    from core.textsatz import FontSpec
     x, y, w, h = kasten
 
     def zeichnen(z) -> None:
@@ -57,10 +57,6 @@ def form(flaeche: Flaeche, ops: Pfad, offen: bool, ist_linie: bool, vertikal: bo
 
 def formel(teile: Sequence[tuple[str, str]], pt: int, farbe: str) -> Rasterbild:
     """Die Formel aus ihren Stücken ``(Text, "normal" | "hoch" | "tief")``: kursiv, Hoch- und Tiefgestelltes verkleinert und versetzt."""
-    from core.geometrie import Point
-    from core.layout.drucklayout.ausgabe import Style, rgba
-    from core.textsatz import FontSpec
-    from core.formatierung.schrift import standard_engine
     engine = standard_engine()
     basis, klein = FontSpec("DejaVu Serif", float(pt), 400, True), FontSpec("DejaVu Serif", pt * 2 / 3, 400, True)
     stuecke, x = [], 0.0
@@ -81,11 +77,6 @@ def formel(teile: Sequence[tuple[str, str]], pt: int, farbe: str) -> Rasterbild:
 def wordart_stil(text: str, stil: str, schrift: str, pt: int, farbe: str, regenbogen: Sequence[str]) -> Rasterbild:
     """WordArt in einem der älteren Stile (Verlauf, Schatten, Umriss, Regenbogen, Welle); ``regenbogen``: die Farben des Regenbogenverlaufs."""
     import math as _m
-    from core.geometrie import Point
-    from core.layout.drucklayout.ausgabe import LinearGradient, Style, rgba
-    from core.layout.drucklayout.ausgabe.objekte import dunkler, heller
-    from core.textsatz import FontSpec
-    from core.formatierung.schrift import standard_engine
     engine = standard_engine()
     f = FontSpec(schrift, float(pt), 700)
     m = engine.font_metrics(f)
@@ -114,11 +105,6 @@ def wordart_stil(text: str, stil: str, schrift: str, pt: int, farbe: str, regenb
 
 def datei_symbol(name: str, symbol: Rasterbild, breite: int, farbe: str) -> Rasterbild:
     """Dateisymbol (``symbol``: Bildpunkte als RGBA) mit dem Namen darunter; ein zu langer Name wird in der Mitte gekürzt."""
-    from core.geometrie import Point, Rect
-    from core.layout.drucklayout.ausgabe import Style, rgba
-    from core.layout.drucklayout.ausgabe.bild import png_bytes
-    from core.textsatz import FontSpec
-    from core.formatierung.schrift import standard_engine
     engine = standard_engine()
     sym_b, sym_h, roh = symbol
     f = FontSpec("Liberation Sans", 9.0)

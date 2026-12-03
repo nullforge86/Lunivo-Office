@@ -6,6 +6,9 @@ from collections.abc import Mapping
 
 from framework.anbindung import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
+from core.dokument import angabe_von, felder_aus_angabe, InlineObjekt
+from core.bearbeitung import BearbeitungsFehler
+from core.objekte.formen import textfelder as kern_textfelder
 
 
 def _sitzung(kennung: int):
@@ -14,15 +17,12 @@ def _sitzung(kennung: int):
 
 def objektangabe(kennung: int, objekt_id: int) -> Mapping[str, Daten] | None:
     """Die Angabe des frei positionierten Objekts (unveränderliche Kopie); ``None``, wenn es das Objekt nicht gibt."""
-    from core.dokument import angabe_von
     o = _sitzung(kennung).dokument.objekte.get(objekt_id)
     return None if o is None else fest(angabe_von(o))
 
 
 def objektangabe_speichern(kennung: int, objekt_id: int, neue_angabe: Mapping[str, Daten], bilder: Mapping[str, bytes]) -> bool:
     """Schreibt die Angabe eines freien Objekts zurück, mit den dafür bereitgelegten Bildern (Name → Daten), in einem Schritt."""
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument import felder_aus_angabe
     s = _sitzung(kennung)
     try:
         with s.gruppe("Objekt ändern"):
@@ -36,7 +36,6 @@ def objektangabe_speichern(kennung: int, objekt_id: int, neue_angabe: Mapping[st
 
 def inline_gewaehlt(kennung: int) -> int | None:
     """Id des Objekts im Text, das die Auswahl genau umfasst (ein Zeichen), sonst ``None``."""
-    from core.dokument import InlineObjekt
     s = _sitzung(kennung)
     if s.auswahl.leer:
         return None
@@ -56,7 +55,6 @@ def inline_gewaehlt(kennung: int) -> int | None:
 
 def inline_der_auswahl(kennung: int) -> tuple[int, ...] | None:
     """Ids der Objekte im Text, wenn die Auswahl nur aus Objekten (und Leerraum) besteht; sonst ``None``."""
-    from core.dokument import InlineObjekt
     s = _sitzung(kennung)
     if s.auswahl.leer:
         return None
@@ -77,7 +75,6 @@ def inline_der_auswahl(kennung: int) -> tuple[int, ...] | None:
 
 def inline_an(kennung: int, absatz_id: int, stellen: tuple[int, ...]) -> tuple[int, ...]:
     """Ids der Objekte im Text des Absatzes, die an einer der Zeichenstellen ``stellen`` stehen, in Textreihenfolge."""
-    from core.dokument import InlineObjekt
     aus, versatz = [], 0
     for x in _sitzung(kennung)._absatz(absatz_id).inhalte:
         if isinstance(x, InlineObjekt):
@@ -91,5 +88,4 @@ def inline_an(kennung: int, absatz_id: int, stellen: tuple[int, ...]) -> tuple[i
 
 def freie_textfelder(kennung: int) -> tuple[tuple[tuple[str, int], Mapping[str, Daten]], ...]:
     """Alle freien Textfelder des Dokuments: (Schlüssel ``("o", Id)``, Angabe) in Dokumentreihenfolge — frisch aus dem Modell gelesen."""
-    from core.objekte.formen import textfelder as kern_textfelder
     return tuple((schluessel, fest(angabe_)) for schluessel, angabe_ in kern_textfelder(_sitzung(kennung).dokument))

@@ -9,9 +9,13 @@ from collections.abc import Collection, Mapping, Sequence
 import os
 
 import framework.dokumentverwaltung.dokumentpflege as wiederherstellung
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen import Einstellungen, Dateifehler
 from framework.schnittstellen.datentypen import JsonObjekt
 from framework.befehle import datei as datei_einstellungen
+from framework.dokumentverwaltung.dateizugriff import lade_modell, UNGEPRUEFT, dokumentdaten_schreiben
+from core.dokument import DocumentIOError
+from filter.speichern import dokument_daten
+from framework.sitzungen import sitzung as _steuerung
 
 
 class DocumentManager:
@@ -21,7 +25,6 @@ class DocumentManager:
     # ---- Laden und Speichern -------------------------------------------------------------------------
     def laden(self, path: str, kennwort: str | None = None):
         """Liest eine Datei; Fehler (DocumentIOError, PasswortNoetig) gehen an den Aufrufer."""
-        from framework.dokumentverwaltung.dateizugriff import lade_modell
         return lade_modell(path, kennwort)
 
     def meta_fuer_speichern(self, meta: JsonObjekt) -> JsonObjekt:
@@ -38,11 +41,6 @@ class DocumentManager:
         """Schreibt das Dokument ``kennung`` nach ``path`` (mit der Seiteneinrichtung des Abschnitts ``abschnitt``); → Hinweise über nicht Übernommenes. ``erwartet``: der zuletzt gesehene ``stand`` der
         Zieldatei (siehe ``sicher_schreiben.schreiben``); ohne Angabe wird nicht verglichen. Lässt sich die Datei nicht schreiben (auch: sie wurde
         inzwischen von anderer Seite geändert), meldet das ``Dateifehler``."""
-        from core.dokument import DocumentIOError
-        from filter.speichern import dokument_daten
-        from framework.dokumentverwaltung.dateizugriff import UNGEPRUEFT, dokumentdaten_schreiben
-        from framework.schnittstellen import Dateifehler
-        from framework.sitzungen import sitzung as _steuerung
         stand = erwartet[0] if erwartet is not None else UNGEPRUEFT
         try:
             dokument = _steuerung._sitzungen[kennung].sitzung.dokument
@@ -70,13 +68,10 @@ class DocumentManager:
         Pfad, Titel). Fehler stören die Arbeit nie."""
         if not datei_einstellungen.sicherung_aktiv(self.settings):
             return
-        from framework.sitzungen import sitzung as _steuerung
         for kennung, abschnitt, meta, token, pfad, titel in eintraege:
             docx_path, _ = wiederherstellung.paths(token)
             try:
                 modell = _steuerung._sitzungen[kennung].sitzung.dokument
-                from filter.speichern import dokument_daten
-                from framework.dokumentverwaltung.dateizugriff import dokumentdaten_schreiben
                 daten, _bericht, kennwort = dokument_daten(docx_path, modell, modell.abschnitte[min(abschnitt, len(modell.abschnitte) - 1)].seite, dict(meta))
                 dokumentdaten_schreiben(docx_path, daten, kennwort, sicherung=False)
                 wiederherstellung.write_meta(token, pfad or "", titel)

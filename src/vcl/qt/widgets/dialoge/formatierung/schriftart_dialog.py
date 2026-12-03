@@ -29,6 +29,10 @@ from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SCHRIFTART, GROES
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MIN_ZEICHEN, DROPDOWN_ZEICHEN_MITTEL
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.rendering.wordart import unter_symbol
+from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
 
 SCHNITTE = ("Regulär", "Kursiv", "Fett", "Fett Kursiv")
 _THEMA = {"+Textkörper": "", "+Überschrift": "", "+Textkörper asiatisch": "", "+Überschrift asiatisch": "", "+Textkörper komplex": "", "+Überschrift komplex": ""}
@@ -71,7 +75,6 @@ class SchriftartDialog(PanelFaehig, QDialog):
         self.setWindowTitle("Schriftart"); self.resize(*GROESSE_FENSTER_SCHRIFTART)
         self.umfang = umfang
         w = {**TEXTFORMAT_ZEICHEN, **(werte or {})}
-        from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
         v = spalte("fenster", self)
         self.reiter = AngepassteReiter(); v.addWidget(self.reiter, 1)
         # ---- Karteireiter „Schriftart“
@@ -92,7 +95,6 @@ class SchriftartDialog(PanelFaehig, QDialog):
         g.breit(self.asiat_knopf); g.breit(asiat)
         self.farbe = FarbFeld(w["farbe"], "Schriftfarbe", keine_text="Automatisch")
         self.unter = Auswahlfeld(); self.unter.setIconSize(QSize(*GROESSE_UNTERSTREICHUNG_BILD))
-        from vcl.qt.rendering.wordart import unter_symbol
         self.unter.setIconSize(QSize(*GROESSE_UNTERSTREICHUNG_BILD_HOCH))
         for k, name in UNTERSTREICHUNG:
             self.unter.addItem(unter_symbol(k, (70, 16), Farbe.GITTER) if k and k != "woerter" else QIcon(), name if k in ("", "woerter") else "", k)
@@ -217,8 +219,6 @@ class SchriftartDialog(PanelFaehig, QDialog):
     _schrift_gesetzt = False
 
     def _texteffekte(self) -> None:
-        from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         d = TexteffektDialog(self, {**(self._effekt or {}), "farbe": self.farbe.farbe})
 
         def fertig() -> None:

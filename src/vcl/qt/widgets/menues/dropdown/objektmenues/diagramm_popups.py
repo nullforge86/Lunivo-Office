@@ -25,10 +25,14 @@ from PySide6.QtWidgets import (
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte_rolle
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.abstaende import DIAGRAMMLISTE_ZUGABE_HOCH, HOEHE_DIAGRAMMLISTE_MAX, HOEHE_DIAGRAMMLISTE_MIN, HOEHE_DIAGRAMMSTAPEL_MIN
-from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_KACHEL_ABZUG_FLACH, DROPDOWN_KACHEL_ABZUG_ZEILE, STIFT_BILDCHEN
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_DICHT, ABSTAND_ENG, ABSTAND_KLEIN, ABSTAND_NORMAL, BREITE_BEREICHSLISTE_POPUP, GROESSE_DIAGRAMMSTIL_POPUP, GROESSE_SCHNELLLAYOUT_BILD, GROESSE_SCHNELLLAYOUT_KNOPF, GROESSE_STILKACHEL_RAND, HOEHE_POPUP_SEITE, ICON_NORMAL, RAND_BOX, RAND_BOX_KOMPAKT, RAND_KEIN, RAND_POPUP_FILTERGRUPPE, RAND_POPUP_FUSS, RAND_POPUP_KOPF, RAND_POPUP_SEITE, RAND_POPUP_UNTERTEXT
+from vcl.qt.widgets.bausteine.abstaende import (
+    DIAGRAMMLISTE_ZUGABE_HOCH, HOEHE_DIAGRAMMLISTE_MAX, HOEHE_DIAGRAMMLISTE_MIN, HOEHE_DIAGRAMMSTAPEL_MIN, SPALTEN_DIAGRAMMSTIL,
+)
+from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_KACHEL_ABZUG_FLACH, DROPDOWN_KACHEL_ABZUG_ZEILE
+from vcl.qt.widgets.bausteine.abstaende import (
+    ABSTAND_NORMAL, BREITE_BEREICHSLISTE_POPUP, GROESSE_DIAGRAMMSTIL_POPUP, GROESSE_SCHNELLLAYOUT_BILD, GROESSE_SCHNELLLAYOUT_KNOPF, GROESSE_STILKACHEL_RAND,
+    HOEHE_POPUP_SEITE, ICON_NORMAL, RAND_BOX, RAND_POPUP_UNTERTEXT,
+)
 from vcl.qt.widgets.menues.dropdown.auswahlfeld import Auswahlfeld
 
 from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
@@ -36,13 +40,16 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE, abschnittsban
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 from vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_sinnbild import diagramm_strichbild
+import vcl.qt.rendering.formen.freiobjekt as FO
+import vcl.qt.rendering.diagramme as D
+from vcl.qt.widgets.menues.dropdown.objektmenues.schnelllayouts import SCHNELLLAYOUTS, SCHNELLLAYOUT_ANZEIGE
+from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import stil_bild, BAND_STILE, _stilname
 
 KACHEL = 36
 BREITE = 340
 
 
 def _dg(b) -> dict:
-    import vcl.qt.rendering.formen.freiobjekt as FO
     return (FO.daten_lesen(b.ed, "diagramm") if getattr(b, "ed", None) else None) or {}
 
 
@@ -65,7 +72,6 @@ def _ueberschrift(text: str) -> QLabel:
 # ---- Kacheln -------------------------------------------------------------------------------------------------------------------------
 def layout_bild(nr: int, groesse: QSize = QSize(*GROESSE_SCHNELLLAYOUT_BILD)) -> QPixmap:
     """Strichbild eines Schnelllayouts aus dessen Einstellungen (``SCHNELLLAYOUTS[nr]``); gezeichnet vom gemeinsamen Sinnbild-Zeichner."""
-    from vcl.qt.fenster.befehle.kontextreiter import SCHNELLLAYOUTS
     return diagramm_strichbild(SCHNELLLAYOUTS[nr][1], groesse)
 
 
@@ -154,7 +160,6 @@ class DiagrammPopup(MenueListe):
         return w
 
     def _seite_schnelllayout(self) -> QWidget:
-        from vcl.qt.fenster.befehle.kontextreiter import SCHNELLLAYOUT_ANZEIGE, SCHNELLLAYOUTS
         w = QWidget(); kacheln = []
         for platz, i in enumerate(SCHNELLLAYOUT_ANZEIGE):                # Reihenfolge wie im Foto der Vorlage; i ist die gespeicherte Layoutnummer
             name = SCHNELLLAYOUTS[i][0]
@@ -167,9 +172,6 @@ class DiagrammPopup(MenueListe):
 
     # ---- Formatvorlagen und Farben -----------------------------------------------------------------------------------------------------
     def _seite_vorlagen(self) -> QWidget:
-        import vcl.qt.rendering.diagramme as D
-        from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import stil_bild
-        from vcl.qt.widgets.bausteine.abstaende import SPALTEN_DIAGRAMMSTIL
         STIL_KACHEL = QSize(*GROESSE_DIAGRAMMSTIL_POPUP)
         aktuell = int(_dg(self.b).get("stil", 0) or 0)
         inhalt = QWidget(); v = _spalte("popup", inhalt)
@@ -186,7 +188,6 @@ class DiagrammPopup(MenueListe):
         return inhalt                                                    # drei Kacheln je Zeile wie in der Vorlage: alle Stile passen, nichts rollt
 
     def _seite_farben(self) -> QWidget:
-        import vcl.qt.rendering.diagramme as D
         akt = [str(f).lower() for f in (_dg(self.b).get("farben") or [])]
         inhalt = QWidget(); v = _spalte("popup", inhalt)
         nr = 0
@@ -369,3 +370,9 @@ def diagramm_bereich_feld(b) -> QWidget:
 KLAPPEN = {"diagrammSchnelllayout": lambda b: schnelllayout_popup(b, True),
            "diagrammFarben": lambda b: farben_popup(b, True), "diagrammStilKlappe": lambda b: stile_popup(b, True), "diagrammFilter": filter_popup}
 FELDER = {"diagrammBereich": diagramm_bereich_feld}
+
+
+def diagramm_stile_galerie(b) -> dict:
+    """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``)."""
+    kacheln = [(_stilname(i), stil_bild(i), lambda i=i: b.diagrammStil(None, i)) for i in range(BAND_STILE)]      # wie in der Vorlage vier im Band, alle im Popup
+    return {"kacheln": kacheln, "menue": stile_popup(b, True), "name": "Diagrammstile"}            # der Pfeil zeigt alle Formatvorlagen (die Farben hat „Farbe ändern“)

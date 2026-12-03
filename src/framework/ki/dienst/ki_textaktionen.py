@@ -5,6 +5,7 @@ from collections.abc import Sequence
 
 import framework.ki.transport as T
 from framework.schnittstellen.datentypen import JsonWert, KiAntwort, KiVorschlag
+from core.korrektur import klemmen
 
 FEHLER_FORM = KiAntwort(fehler="Die Antwort kam nicht in der erwarteten Form.")
 SYNONYM_MAX, SYNONYM_LAENGE = 8, 40
@@ -38,7 +39,6 @@ def _vorschlag_gueltig(v, text: str) -> bool:
 
 
 def vorschlaege_bereinigen(lst: Sequence[JsonWert], text: str) -> tuple[KiVorschlag, ...]:
-    from core.korrektur import klemmen
     # Sicherheit des Modells (0…1), fehlt sie oder ist sie Unsinn: 0,5
     gut = [KiVorschlag(v["alt"], v["neu"], str(v.get("grund") or ""), klemmen(v.get("konfidenz")), "ki") for v in lst if _vorschlag_gueltig(v, text)]
     gut.sort(key=lambda v: -v.konfidenz)

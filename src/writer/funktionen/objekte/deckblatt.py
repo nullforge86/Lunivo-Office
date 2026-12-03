@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from framework.befehle import objekte as befehle
 from framework.schnittstellen.datentypen import DeckblattTextfeld
-from writer.werte import unveraenderlich
+from writer.werte import unveraenderlich, eigene_kopie
 
 
 def deckblatt_namen() -> tuple[str, ...]:
@@ -16,7 +16,6 @@ def deckblatt_entfernen(kennung: int) -> bool:
 def deckblatt_kennzeichen(name: str | None = None) -> list[tuple[str, dict, dict]]:
     """Der Absatz, der ein Blatt als Deckblatt ``name`` kennzeichnet (ohne Namen: Deckblatt aus einem eigenen Bild): (Text, Absatzformat,
     Zeichenformat) als eigene Kopien."""
-    from writer.werte import eigene_kopie
     felder = befehle.kennzeichen(name) if name else befehle.kennzeichen()
     return [(text, eigene_kopie(af), eigene_kopie(zf)) for text, af, zf in felder]
 

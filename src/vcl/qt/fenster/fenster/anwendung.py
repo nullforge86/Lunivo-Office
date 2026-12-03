@@ -10,13 +10,15 @@ from writer import hauptfenster as _dienste
 from writer.anbindung import ansicht_einstellungen as ansicht_einstellungen
 from writer.anbindung import datei_einstellungen as datei_einstellungen
 from vcl.qt.fenster.fenster.programmfenster import MainWindow
-from vcl.qt.widgets.bausteine.farben.thema import apply_theme
+from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
+from system.pfade import programmsymbol_datei
+from vcl.qt.fenster.fenster.einstellungen_uebernahme import einmalig_uebernehmen
+from vcl.qt.widgets.bausteine.zustaende.geruest import NamenFilter
 
 
 def programm_symbol(anwendung: str = "writer") -> QIcon:
     """Programmsymbol einer Lunivo-Anwendung („writer“, „pdf“, „praesentation“) in allen vorhandenen Größen."""
     import os
-    from system.pfade import programmsymbol_datei
     ic = QIcon()
     for px in (16, 24, 32, 48, 128, 256):
         datei = programmsymbol_datei(anwendung, px)
@@ -40,12 +42,9 @@ class LunivoApplication:
             if t.load(name, QLibraryInfo.path(QLibraryInfo.TranslationsPath)):
                 self.app.installTranslator(t); self._uebersetzer.append(t)
         self.settings = _dienste.einstellungen()
-        from vcl.qt.fenster.fenster.einstellungen_uebernahme import einmalig_uebernehmen
         einmalig_uebernehmen(self.settings)                               # einmalig: frühere QSettings-Werte ins JSON übernehmen
-        from vcl.qt.widgets.bausteine.farben.thema import weich_setzen
         weich_setzen(ansicht_einstellungen.weich(self.settings))
         apply_theme(self.app, ansicht_einstellungen.thema(self.settings))
-        from vcl.qt.widgets.bausteine.zustaende.geruest import NamenFilter
         NamenFilter.einhaengen(self.app)                                  # Symbolknöpfe ohne Namen bekommen ihren Tooltip als Namen
         self.fenster = MainWindow(self.settings)
 

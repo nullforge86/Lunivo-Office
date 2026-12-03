@@ -8,6 +8,7 @@ from PySide6.QtGui import QAction, QActionGroup, QIcon, QKeySequence
 from PySide6.QtWidgets import QMenu, QWidget, QWidgetAction
 
 from vcl.qt.widgets.menues.dropdown.popup_lage import PopupVerhalten
+from vcl.qt.widgets.menues.dropdown.schalter_zeile import SchalterZeile
 
 
 class MenueListe(PopupVerhalten, QMenu):
@@ -79,7 +80,6 @@ class MenueListe(PopupVerhalten, QMenu):
     def schalter(self, text: str, an: bool, aktion: Callable[[bool], None] | None = None, *, symbol: QIcon | None = None):
         """Zeile mit kleinem Kippschalter (z. B. „Websuche“). ``aktion(an)`` läuft beim Umschalten; zurückgegeben wird die ``SchalterZeile``
         (``an_setzen`` zieht den Zustand von außen nach)."""
-        from vcl.qt.widgets.menues.dropdown.schalter_zeile import SchalterZeile
         z = SchalterZeile(text, an, symbol)
         if aktion is not None:
             z.umgeschaltet.connect(aktion)

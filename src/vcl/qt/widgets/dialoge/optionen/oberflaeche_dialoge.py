@@ -12,10 +12,8 @@ from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from .oberflaeche_dialoge_hilfen import erklaer_satz, lade_json
-
-
-IMMER = ("Datei",)          # dieser Reiter lässt sich nicht ausblenden
+from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz, lade_json, IMMER
+from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
 
 
 class RegisterAnpassenDialog(PanelFaehig, QDialog):
@@ -33,7 +31,6 @@ class RegisterAnpassenDialog(PanelFaehig, QDialog):
         namen = [r["name"] for r in plan(daten) if not r.get("kontext")]
         cfg = lade_json(settings, "ui/register_plan", {})
         reihenfolge = [n for n in cfg.get("reihenfolge", []) if n in namen] + [n for n in namen if n not in cfg.get("reihenfolge", [])]
-        from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
         versteckt = set(cfg["versteckt"] if "versteckt" in cfg else STANDARD_VERSTECKT)
         for n in reihenfolge:
             it = QListWidgetItem(n)

@@ -10,6 +10,9 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _ok
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
+from vcl.qt.rendering import smartart as SA
+import writer.funktionen.objekte as SW
+from vcl.qt.widgets.menues.dropdown.objektmenues import miniatur, zeichne_miniatur
 
 
 class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
@@ -34,9 +37,7 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
 
     def __init__(self, parent, daten: dict | None = None):
         super().__init__(parent)
-        from vcl.qt.rendering import smartart as SA
         self.SA = SA
-        import writer.funktionen.objekte as SW
         self.SW = SW
         self.setWindowTitle("SmartArt-Grafik auswählen")
         v = _spalte("standard", self)
@@ -87,13 +88,11 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
         if self._bearbeiten:                                           # beim Bearbeiten: die echte Zeichnung mit Text und Farben
             self._zeige(self.SA.zeichnen(d))
         else:                                                          # beim Einfügen: die Miniatur des Layouts, größer und blau
-            from vcl.qt.widgets.menues.dropdown.objektmenues import miniatur
             self._zeige(miniatur(d["layout"], False, QSize(*GROESSE_MINIATUR_LAYOUT)).toImage())
 
 
 def _layout_bildchen(p, r, name: str) -> None:
     """Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``)."""
-    from vcl.qt.widgets.menues.dropdown.objektmenues import zeichne_miniatur
     zeichne_miniatur(p, r.adjusted(3, 3, -3, -3), name, True)
 
 
@@ -119,9 +118,7 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
 
     def __init__(self, parent, daten: dict | None = None):
         super().__init__(parent)
-        from vcl.qt.rendering import smartart as SA
         self.SA = SA
-        import writer.funktionen.objekte as SW
         self.SW = SW
         self.setWindowTitle("SmartArt-Grafik auswählen")
         v = _spalte("standard", self)
@@ -172,5 +169,4 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
         if self._bearbeiten:                                           # beim Bearbeiten: die echte Zeichnung mit Text und Farben
             self._zeige(self.SA.zeichnen(d))
         else:                                                          # beim Einfügen: die Miniatur des Layouts, größer und blau
-            from vcl.qt.widgets.menues.dropdown.objektmenues import miniatur
             self._zeige(miniatur(d["layout"], False, QSize(*GROESSE_MINIATUR_LAYOUT)).toImage())

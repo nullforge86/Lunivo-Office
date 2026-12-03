@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from writer import vorlagenkatalog as D
+from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.rendering import formen as BL
 
 
 class DesignAktionen:
@@ -16,7 +18,6 @@ class DesignAktionen:
             self.ed.design_anwenden(None, None, D.ueberschrift_farbe(name))
 
     def _farbe_eigen(self):
-        from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
         if self.ed and (c := weitere_farben(self.w, titel="Farbe der Überschriften")) is not None:
             self.ed.design_anwenden(None, None, c.name())
 
@@ -27,7 +28,6 @@ class DesignAktionen:
 
     def effektSetzen(self, k=None, name="Schlicht"):
         """Effekt an die markierte Form bzw. das markierte freie Bild; ist nichts markiert, an alle im Dokument."""
-        from vcl.qt.rendering import formen as BL
         if not self.ed or name not in D.effekte():
             return
         z = BL.bildlayout_ziel(self.ed)

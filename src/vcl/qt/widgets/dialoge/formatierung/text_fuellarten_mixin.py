@@ -18,7 +18,7 @@ from PySide6.QtGui import QImage
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 from PySide6.QtWidgets import QComboBox, QPushButton, QRadioButton, QWidget
 
-from vcl.qt.rendering.formen import bild_aus_datei
+from vcl.qt.rendering.formen import bild_aus_datei, bild_kodieren
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from vcl.qt.rendering import diagramme as DF
@@ -78,7 +78,7 @@ class TextFuellartenMixin:
         pfad, _ = Dateifenster.getOpenFileName(self, "Bilddatei wählen", "", BILD_FILTER)
         if not pfad:
             return
-        text = DF.bild_kodieren(bild_aus_datei(pfad, still=True))
+        text = bild_kodieren(bild_aus_datei(pfad, still=True))
         if not text:
             return                                                   # keine lesbare Bilddatei: Zustand bleibt, wie er war
         self._p_bild, self._p_art = text, "bild"

@@ -24,9 +24,8 @@ def json_dict(r) -> JsonObjekt:
 
 
 def post(url: str, kopf: Kopfzeilen, body: JsonObjekt, timeout: float):
-    """Sendet über ``ki.post`` (so bleibt der Transport für Tests und Anbindungen austauschbar)."""
-    import framework.ki.dienst as ki
-    return ki.post(url, kopf, body, timeout)
+    """Sendet über ``post_roh`` dieses Moduls (so bleibt der Transport für Tests und Anbindungen austauschbar)."""
+    return post_roh(url, kopf, body, timeout)
 
 
 def post_roh(url: str, kopf: Kopfzeilen, body: JsonObjekt, timeout: float):

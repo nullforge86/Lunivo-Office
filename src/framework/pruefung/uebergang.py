@@ -9,7 +9,6 @@ vcl.qt.rendering.diagramme.diagramm_format
 vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddaten
 
 vcl.qt.rendering.formen.bildeffekte 
-vcl.qt.rendering.formen.formen 
 
 vcl.qt.rendering.formen.freiobjekt.frei_objekt 
 
@@ -69,7 +68,6 @@ vcl.qt.widgets.bausteine.symbole.piktogramme.piktogramme
 
 
 vcl.qt.widgets.dialoge.lesen_hilfe.hilfe_dialoge
-vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam
 vcl.qt.widgets.dialoge.optionen_seiten.lunivo
 
 
@@ -77,8 +75,7 @@ vcl.qt.widgets.dialoge.optionen_seiten.lunivo
 
 
 
-vcl.qt.widgets.ribbon.band_gruppen
-vcl.qt.widgets.ribbon.band_leiste vcl.qt.widgets.ribbon.band_stile 
+vcl.qt.widgets.ribbon.band_leiste 
 vcl.qt.widgets.bausteine.skalierung.daten vcl.qt.widgets.bausteine.symbole.bauteile.symbole_hybrid
 """.split()
 
@@ -100,7 +97,6 @@ core.korrektur.silbentrennung.silben_de core.korrektur.sprache.klang core.korrek
 core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.rendering.formen.freiobjekt.frei_objekt
 vcl.qt.rendering.formen.bilddaten vcl.qt.rendering.formen.bildeffekte 
 
-vcl.qt.rendering.formen.formen 
 
 
 core.tabellen.formatierung.tabellenstil core.tabellen.modell.tabelle_text

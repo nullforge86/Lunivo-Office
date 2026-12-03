@@ -2,6 +2,8 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
 import writer.funktionen.ansicht as SBW
+from vcl.qt.rendering.formen.anzeige import raster_malen
+from writer.anbindung import zeichnen as ZW
 
 
 def menue_rect(r: QRectF) -> QRectF:
@@ -12,8 +14,6 @@ def menue_rect(r: QRectF) -> QRectF:
 def sprechblase_zeichnen(p: QPainter, bl: SBW.Sprechblase, r: QRectF, font: SBW.BlasenSchrift, druck: bool = False) -> None:
     """Eine Blase zeichnen wie eine Karte: Kreis mit Initial, Name fett, Datum, Menüzeichen, darunter der Text — Farben des Designs, Kreis in der Farbe des Kommentars. Gezeichnet vom Kern."""
     from PySide6.QtGui import QGuiApplication, QPalette
-    from vcl.qt.rendering.formen.anzeige import raster_malen
-    from writer.anbindung import zeichnen as ZW
     pal = QPalette() if druck else QGuiApplication.palette()                # im Druck immer helle Farben, nie die des dunklen Designs
     katalog = SBW.katalog()
 
@@ -26,8 +26,6 @@ def sprechblase_zeichnen(p: QPainter, bl: SBW.Sprechblase, r: QRectF, font: SBW.
 
 def verbindung(p: QPainter, bl: SBW.Sprechblase, x_text: float, y_text: float, r: QRectF, rechts: bool) -> None:
     """Linie vom Text zur Blase: waagerecht aus dem Seitenrand, dann zur Mitte der Kopfzeile."""
-    from vcl.qt.rendering.formen.anzeige import raster_malen
-    from writer.anbindung import zeichnen as ZW
     katalog = SBW.katalog()
     c = QColor(bl.farbe)
     flaeche = QRectF(min(x_text, r.left()) - 12, min(y_text, r.top()) - 2, abs(r.left() - x_text) + r.width() + 24, abs(y_text - r.top()) + r.height() + 4)

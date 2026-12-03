@@ -10,6 +10,7 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_AUSWAHL, GROESSE_RASTER_SYMBOLE, ICON_VORSCHAU
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import _Farbknopf, _ok
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 class PiktogrammDialog(PanelFaehig, QDialog):
@@ -17,7 +18,6 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         super().__init__(parent)
         self.setWindowTitle("Piktogramm einfügen")
         self.resize(*GROESSE_FENSTER_AUSWAHL)
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         v = _spalte("standard", self)
         self.suche = zeilenfeld("frei", platzhalter="Suchen (englische Symbolnamen, z. B. heart, home, star)")
         v.addWidget(self.suche)
@@ -34,7 +34,6 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         self._fuellen("")
 
     def _fuellen(self, q):
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         self.liste.clear()
         q = (q or "").lower().strip()
         for n in self.namen:
@@ -57,7 +56,6 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         super().__init__(parent)
         self.setWindowTitle("Piktogramm einfügen")
         self.resize(*GROESSE_FENSTER_AUSWAHL)
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         v = _spalte("standard", self)
         self.suche = zeilenfeld("frei", platzhalter="Suchen (englische Symbolnamen, z. B. heart, home, star)")
         v.addWidget(self.suche)
@@ -74,7 +72,6 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         self._fuellen("")
 
     def _fuellen(self, q):
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         self.liste.clear()
         q = (q or "").lower().strip()
         for n in self.namen:

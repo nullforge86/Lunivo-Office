@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QApplication
 
 from vcl.qt.widgets.bausteine.farben.thema.thema import apply_theme
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau.fenster_stapel import FensterStapel
-from vcl.qt.widgets.dialoge.formatierung.formatvorlage_dialog import FormatvorlageDialog
+from vcl.qt.widgets.dialoge.formatvorlagen.formatvorlage_dialog import FormatvorlageDialog
 
 
 def main() -> None:

@@ -5,6 +5,8 @@ from __future__ import annotations
 from contextlib import contextmanager
 
 from framework.befehle import bearbeiten as _befehle
+from framework.ereignisse import melder
+from framework.schnittstellen.datentypen import Art
 
 
 @contextmanager
@@ -73,8 +75,6 @@ def bearbeiter_stempeln(kennung: int, autor: str) -> None:
 
 def dokument_beobachten(kennung: int, empfaenger):
     """``empfaenger()`` nach jeder Änderung des Dokuments aufrufen; → Funktion zum Abmelden."""
-    from framework.ereignisse import melder
-    from framework.schnittstellen.datentypen import Art
     _befehle.aenderungen_beobachten(kennung)
     nummer = melder.abonnieren(Art.GEAENDERT, lambda ereignis: empfaenger() if ereignis.daten.get("kennung") == kennung else None)
     return lambda: melder.abmelden(nummer)

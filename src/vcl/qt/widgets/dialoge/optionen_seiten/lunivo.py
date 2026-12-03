@@ -5,8 +5,8 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
-from writer.anbindung import schriften as standard_datenbank
-from vcl.qt.widgets.bausteine.farben import eigenschaft, rolle as _rolle
+from writer.anbindung import schriften as standard_datenbank, languagetool
+from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
 
@@ -22,9 +22,13 @@ from writer.anbindung import vorlesen
 from system import pfade
 from writer.anbindung.vorhersage import empfaenger
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
-from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_NORMAL, BREITE_KNOPF_KLEIN, HOEHE_VORSCHAU_KLEIN, PADDING_PLAKETTE, PADDING_STARTKNOPF_LINK, RADIUS_KLEIN, RAND_KARTE_ZEILE, RAND_KEIN, RAND_ZEILE, RAND_ZEILE_ENG, SCHRIFT_HINWEIS, SCHRIFT_LISTE, SCHRIFT_KLEIN
+from vcl.qt.widgets.bausteine.abstaende import BREITE_KNOPF_KLEIN, HOEHE_VORSCHAU_KLEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen, KIEinstellungenDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
+from writer.anbindung.orte import data_dir
 
 
 class LunivoSeiten:
@@ -51,7 +55,6 @@ class LunivoSeiten:
                     return m.name
             return mid[len(KD.ollama_marke()):] if mid.startswith(KD.ollama_marke()) else mid
 
-        from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen
 
         def aufgaben_fuellen():
             for aufgabe, c in combos.items():
@@ -141,21 +144,16 @@ class LunivoSeiten:
             aufgaben_fuellen(); modell_fuellen(); anbieter_fuellen()
 
         def anbieter_neu():
-            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-            from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
             ausfuehren(KIEinstellungenDialog(self.w, 0))
             alles_neu(); geaendert.emit()
 
         def modelle_bearbeiten():
-            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-            from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
             ausfuehren(KIEinstellungenDialog(self.w, 0))
             alles_neu(); geaendert.emit()
         neuer.clicked.connect(anbieter_neu)
         mb.clicked.connect(modelle_bearbeiten)
 
         f.addRow(QLabel(_t("optionen.lunivo.assistenten")))
-        from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
         ass = AssistentenListe(self.w); ass.setProperty("optName", _t("optionen.lunivo.assistenten"))
         f.addRow(ass)
 
@@ -182,7 +180,6 @@ class LunivoSeiten:
 
     def _gedaechtnis(self, titel):
         from PySide6.QtWidgets import QListWidget
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         p = _Seite(self.w, titel)
         g = self.w.assistant.gelernt
         f = p.gruppe(_t("optionen.lunivo.gelernte_schreibweisen"))
@@ -258,8 +255,6 @@ class LunivoSeiten:
 
 
     def _erweitert(self, titel):
-        from writer.anbindung import languagetool
-        from writer.anbindung.orte import data_dir
         p = _Seite(self.w, titel)
 
         def groesse(pfad) -> str:

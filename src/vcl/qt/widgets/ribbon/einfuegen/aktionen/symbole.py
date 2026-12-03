@@ -1,18 +1,18 @@
 """Einfügen ▸ Symbol und Zahl: Fenster „Symbol“, Klappe mit zuletzt verwendeten und benutzerdefinierten Symbolen, Tastenkombinationen."""
 from __future__ import annotations
+from vcl.qt.widgets.dialoge.einfuegen import SonderzeichenDialog, SymbolDaten, ZahlDialog
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, textkachel
 
 
 class EinfuegenSymbole:
     def sonderzeichen(self, k=None):
         """Fenster „Symbol“ (Weitere Symbole …) in der Seitenleiste; „Einfügen“ setzt das Zeichen an die Schreibmarke."""
-        from vcl.qt.widgets.dialoge.einfuegen import SonderzeichenDialog
         e = self.ed
         if e:
             SonderzeichenDialog(self.w, e.klartext_einfuegen, self._symbol_daten(), bei_tasten=self.symbol_tasten_anwenden).exec()
 
     def _symbol_daten(self):
         """Die eine Datenbasis von Klappe und Fenster „Symbol“: zuletzt verwendet, benutzerdefinierte Liste, Tastenkombinationen."""
-        from vcl.qt.widgets.dialoge.einfuegen import SymbolDaten
         return SymbolDaten(self.w.settings, self.BENUTZER_SYMBOLE, self.ZULETZT_ANZAHL)
 
     def symbol_tasten_anwenden(self) -> None:
@@ -33,7 +33,6 @@ class EinfuegenSymbole:
         """Symbol wie in der Vorlage: zuletzt verwendete und benutzerdefinierte Symbole als Kacheln, darunter „Weitere Symbole …“.
         Die zuletzt verwendeten werden bei jedem Aufklappen neu gesetzt (das Menü entsteht nur einmal)."""
         from PySide6.QtCore import QSize
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, textkachel
         m = RasterAuswahl(self.w, titel="Aktuell verwendete Symbole:", spalten=12, groesse=QSize(24, 24))
         for i in range(self.ZULETZT_ANZAHL):
             m.kachel(f"zuletzt{i}")
@@ -78,7 +77,6 @@ class EinfuegenSymbole:
     def zahl(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import ZahlDialog
         d = ZahlDialog(self.w)
         if d.exec():
             self.ed.klartext_einfuegen(d.ergebnis())

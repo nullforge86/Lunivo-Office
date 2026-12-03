@@ -13,6 +13,7 @@ from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 from system import pfade
+from vcl.qt.widgets.bausteine.farben import Farbe
 
 STRICH = 1.05         # schlanke Kontur bei typischen Symbolgrößen von 16–20 px
 _KATALOG: dict | None = None
@@ -28,7 +29,6 @@ def katalog() -> dict:
 
 
 def katalog_bild(name: str, px: int = 96, farbe: str | None = None, strich: float = STRICH) -> QImage:
-    from vcl.qt.widgets.bausteine.farben import Farbe
     farbe = farbe or Farbe.SYMBOL
     img = QImage(px, px, QImage.Format_ARGB32)
     img.fill(Qt.transparent)

@@ -4,7 +4,8 @@ from __future__ import annotations
 from functools import cache
 
 import framework.anbindung.bildformat as _fw
-from writer.werte import eigene_kopie
+from writer.werte import eigene_kopie, Bildfehler
+from framework.schnittstellen import Bildfehler as _Bildfehler
 
 
 @cache
@@ -19,8 +20,6 @@ def max_entpackt_bytes():
 
 def entpacken(blob: bytes, grenze: int = 52428800) -> bytes:
     """gzip-gepackte Bilddaten (SVGZ, EMZ, WMZ) entpacken, höchstens ``grenze`` Bytes; andere Daten bleiben unverändert."""
-    from framework.schnittstellen import Bildfehler as _Bildfehler
-    from writer.werte import Bildfehler
     try:
         return eigene_kopie(_fw.entpacken(blob, grenze))
     except _Bildfehler as e:

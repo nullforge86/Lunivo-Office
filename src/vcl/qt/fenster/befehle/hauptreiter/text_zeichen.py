@@ -11,6 +11,17 @@ from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.rendering.wordart import unter_zeichnen
+from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile
+from vcl.qt.widgets.menues.dropdown import MenueListe, VoreinstellungMenue
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlagenBereich
+from vcl.qt.rendering import wordart as texteffekt, wordart as textfx, wordart as textfx_vorgaben
+from vcl.qt.widgets.dialoge.formatierung import (
+    TexteffektDialog, SchreibweiseDialog, UmschlosseneZeichenDialog, RubyDialog, SchriftartDialog, aus_zeichen, zu_zeichen,
+)
+from writer.anbindung import zeichenzusatz as Z
 
 
 class TextZeichenBefehle:
@@ -66,9 +77,6 @@ class TextZeichenBefehle:
     def menue_unterstrichKlappe(self):
         """Wie in der Vorlage: die Linienarten als Bild, „Mehr Unterstreichungen …“ (Fenster Schriftart) und „Unterstreichungsfarbe“ mit der
         gemeinsamen Farbpalette."""
-        from vcl.qt.rendering.wordart import unter_zeichnen
-        from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for art in self.UNTER_MENUE:
             linien_menue_zeile(m, "", art, 1.0, lambda a=art: self.ed and self.ed._zf({"unterstrichen": True, "unter_art": None if a == "einfach" else a}),
@@ -101,8 +109,6 @@ class TextZeichenBefehle:
         return next(s for a, _t, s in self._DURCH if a == getattr(self, "_durch_art", "durch"))
 
     def menue_durchKlappe(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         m = MenueListe()
         for art, text, symbol in self._DURCH:
             m.eintrag(text, lambda a=art: self._durch_waehlen(a), symbol=symbole.symbolbild(symbol, 16))
@@ -123,8 +129,6 @@ class TextZeichenBefehle:
 
     def menue_einstellungenKlappe(self):
         """Knopf „Einstellungen“ wie in der Vorlage: die Fenster des Reiters Start."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         m = MenueListe()
         m.eintrag("Schriftart …", self.schriftartMehr, symbol=symbole.symbolbild("schriftFenster", 16), kuerzel="Strg+D")
         m.eintrag("Absatz …", self.einzugGenau, symbol=symbole.symbolbild("absatzFenster", 16))
@@ -140,8 +144,6 @@ class TextZeichenBefehle:
         """„Formatvorlagen und Formatierung“: die Liste aller Formatvorlagen in der rechten Seitenleiste (wie der Bereich der Vorlage)."""
         if not self.ed:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlagenBereich
         ausfuehren(FormatvorlagenBereich(self.w, self.w.current_editor, self.w.stil_anwenden, self.neueFormatvorlage))
 
     def objekteWaehlen(self, k=None):
@@ -181,7 +183,6 @@ class TextZeichenBefehle:
         """Einen Teil der Texteffekte der Markierung ersetzen (Wert ``None`` nimmt ihn weg); die übrigen Effekte bleiben."""
         if not self.ed:
             return
-        from vcl.qt.rendering import wordart as texteffekt
         w = texteffekt.aus_zeichen(self._zeichen_dict())
         for k, v in teile.items():
             if v is None:
@@ -193,11 +194,6 @@ class TextZeichenBefehle:
     def menue_texteffekteKlappe(self):
         """Menü am Knopf „Texteffekte“ wie in der Vorlage: WordArt, Schatten, Spiegelung, Leuchteffekt (je mit Bildchen zum Anklicken), 3D-Drehung und
         Transformieren (nur für Formen und Textfelder, hier ausgegraut), „Weitere Texteffekte …“ öffnet die Seitenleiste."""
-        from vcl.qt.rendering import wordart as texteffekt
-        from vcl.qt.rendering import wordart as textfx
-        from vcl.qt.rendering import wordart as textfx_vorgaben
-        from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
 
         def untermenue(titel: str, keine: tuple | None) -> VoreinstellungMenue:
@@ -230,8 +226,6 @@ class TextZeichenBefehle:
         """Dasselbe als eigenes Fenster (mit „OK“), wie es das Schriftart-Fenster und die Formatvorlage benutzen."""
         if not self.ed:
             return
-        from vcl.qt.rendering import wordart as texteffekt
-        from vcl.qt.widgets.dialoge.formatierung import TexteffektDialog
         d = TexteffektDialog(self.w, texteffekt.aus_zeichen(self._zeichen_dict()))
         if d.exec():
             self.ed._zf(texteffekt.zu_zeichen(d.werte()))
@@ -239,7 +233,6 @@ class TextZeichenBefehle:
     def effekt(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("Kapitälchen", lambda: self.ed.grossschreibung_setzen("kapitaelchen"))
         m.eintrag("Großbuchstaben (Anzeige)", lambda: self.ed.grossschreibung_setzen("gross"))
@@ -288,8 +281,6 @@ class TextZeichenBefehle:
         self.schreibweise()
 
     def menue_schreibweiseKlappe(self):
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for wahl, text, symbol, _b in self._AA:
             m.eintrag(text, lambda w=wahl: self._aa_waehlen(w), symbol=symbole.symbolbild(symbol, 16))
@@ -299,8 +290,6 @@ class TextZeichenBefehle:
         """Das Fenster „Groß-/Kleinschreibung“ (Zusatzfenster in der Seitenleiste)."""
         if not self.ed:
             return
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.formatierung import SchreibweiseDialog
         d = SchreibweiseDialog(self.w, getattr(self, "_schreibweise", "satz"))
         if ausfuehren(d):
             self._schreibweise = d.art()
@@ -321,9 +310,6 @@ class TextZeichenBefehle:
         """Das Fenster „Eingeschlossene Zeichen“: der gewählte Text bekommt Kreis, Quadrat, Dreieck oder Raute."""
         if not self.ed:
             return
-        from writer.anbindung import zeichenzusatz as Z
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.formatierung import UmschlosseneZeichenDialog
         d = UmschlosseneZeichenDialog(self.w, self.ed.auswahl_text().replace("\u2029", " "))
         if not ausfuehren(d):
             return
@@ -337,9 +323,6 @@ class TextZeichenBefehle:
         """Das Fenster „Phonetisches Leitzeichen“: Leittext über dem gewählten Text."""
         if not self.ed:
             return
-        from writer.anbindung import zeichenzusatz as Z
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.formatierung import RubyDialog
         text = self.ed.auswahl_text().replace("\u2029", " ")
         if not text:
             self.w.statusBar().showMessage("Phonetisches Leitzeichen: erst den Text markieren.", 4000)
@@ -389,10 +372,8 @@ class TextZeichenBefehle:
         if not self.ed:
             return
         """Fenster „Schriftart“ (Baukasten): Schrift, Schnitt, Größe, Farbe, Unterstreichung, Effekte, Zeichenabstand."""
-        from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog, aus_zeichen, zu_zeichen
         w = aus_zeichen(self._zeichen_dict(), *self.ed.standardschrift())
         w["versteckt"] = self.ed.ist_versteckt()
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = SchriftartDialog(self.w, w)
         if ausfuehren(d):
             neu = d.werte()
@@ -404,7 +385,6 @@ class TextZeichenBefehle:
                 self.w.statusBar().showMessage("Die Schrift gilt jetzt als Standard für neue Dokumente.", 5000)
             self.ed._zf(zu_zeichen(neu))
             if "effekt" in neu:
-                from vcl.qt.rendering import wordart as texteffekt
                 self.ed._zf(texteffekt.zu_zeichen(neu["effekt"]))
             if neu["versteckt"] != w["versteckt"]:
                 self.ed.versteckt_setzen(neu["versteckt"])

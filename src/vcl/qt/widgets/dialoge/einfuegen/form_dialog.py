@@ -11,6 +11,7 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _Farbknopf, _ok
+from vcl.qt.rendering.formen.bedienung import FORMEN
 
 
 class FormDialog(PanelFaehig, QDialog, VorschauMixin):
@@ -18,7 +19,7 @@ class FormDialog(PanelFaehig, QDialog, VorschauMixin):
         super().__init__(parent)
         self.setWindowTitle("Form einfügen")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.art = Auswahlfeld(); self.art.addItems(E.FORMEN)
+        self.art = Auswahlfeld(); self.art.addItems(FORMEN)
         if form:
             self.art.setCurrentText(form)
         self.fuell = _Farbknopf(Farbe.AKZENT_DUNKEL, "Füllfarbe"); self.linie = _Farbknopf(VORGABE_LINIE, "Linienfarbe")
@@ -53,7 +54,7 @@ class FormDialog(PanelFaehig, QDialog, VorschauMixin):
         super().__init__(parent)
         self.setWindowTitle("Form einfügen")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.art = Auswahlfeld(); self.art.addItems(E.FORMEN)
+        self.art = Auswahlfeld(); self.art.addItems(FORMEN)
         if form:
             self.art.setCurrentText(form)
         self.fuell = _Farbknopf(Farbe.AKZENT_DUNKEL, "Füllfarbe"); self.linie = _Farbknopf(VORGABE_LINIE, "Linienfarbe")

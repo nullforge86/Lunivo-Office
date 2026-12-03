@@ -12,8 +12,9 @@ from PySide6.QtCore import QRect, QRectF, Qt
 from PySide6.QtGui import QBrush, QImage, QPainter
 
 import vcl.qt.rendering.formen.formen_katalog as K
+import vcl.qt.rendering.formen.bildlayout as BL
+from vcl.qt.rendering.formen.zuschnitt_werte import GRENZE, zuschnitt_lesen
 
-GRENZE = 0.95                                                       # so viel darf höchstens (je Achse) abgeschnitten werden
 VERHAELTNISSE = (("Frei", 0, 0), ("1:1", 1, 1), ("3:2", 3, 2), ("4:3", 4, 3), ("5:3", 5, 3), ("5:4", 5, 4), ("16:9", 16, 9), ("16:10", 16, 10),
                  ("2:3", 2, 3), ("3:4", 3, 4), ("3:5", 3, 5), ("4:5", 4, 5), ("9:16", 9, 16), ("21:9", 21, 9))   # „Frei“: kein festes Verhältnis (0, 0)
 _MERK: dict = {}
@@ -22,20 +23,6 @@ _MERK: dict = {}
 def formen_kategorien() -> list[tuple[str, list[str]]]:
     """Die Formen zum Zuschneiden: (Kategorie, [Formnamen]) aus dem Formenkatalog, ohne Linien — für die Galerie."""
     return [(kat, [n for n in formen if not K.ist_linie(n)]) for kat, formen in K.KATEGORIEN if kat != "Linie"]
-
-
-def zuschnitt_lesen(a: dict) -> tuple[float, float, float, float]:
-    """(links, oben, rechts, unten) als Anteile; ohne Zuschnitt (0, 0, 0, 0)."""
-    zu = a.get("zu") or (0, 0, 0, 0)
-    try:
-        l, o, r, u = (max(0.0, min(GRENZE, float(x))) for x in zu)
-    except (TypeError, ValueError):
-        return 0.0, 0.0, 0.0, 0.0
-    if l + r > GRENZE:
-        r = max(0.0, GRENZE - l)
-    if o + u > GRENZE:
-        u = max(0.0, GRENZE - o)
-    return l, o, r, u
 
 
 def hat(a: dict) -> bool:
@@ -83,7 +70,6 @@ def zuschnitt_setzen(ed, z, zu="__nicht__", maske="__nicht__", b: float | None =
     """Zuschnitt ``zu`` = (links, oben, rechts, unten) als Anteile (None: Zuschnitt entfernen) und/oder Formmaske (``""``: entfernen); was nicht
     angegeben ist, bleibt. Die Größe des Bildes passt sich so an, dass der sichtbare Teil gleich groß bleibt (nichts wird gestaucht); ``b``/``h``
     überschreiben das."""
-    import vcl.qt.rendering.formen.bildlayout as BL
     if z is None or z[0] != "frei":
         return False
     a = z[2]

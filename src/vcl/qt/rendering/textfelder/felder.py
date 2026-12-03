@@ -17,6 +17,10 @@ import re
 
 from PySide6.QtCore import QDateTime, QLocale
 from writer.funktionen import bearbeiten as _bearbeiten
+from writer.anbindung.felder_text_kern import ohne_schalter as kernfunktion
+from writer.anbindung.zahlformat import zahl_text
+from writer.referenzwerkzeuge import feld_ergebnis
+from writer import referenzwerkzeuge as RW
 
 
 # Feldname (wie in der Vorlage) → (Beschreibung, Feldanweisung zu Beginn)
@@ -60,12 +64,10 @@ def _schalter(anweisung: str, zeichen: str) -> str | None:
 
 
 def _ohne_schalter(anweisung: str) -> str:
-    from writer.anbindung.felder_text_kern import ohne_schalter as kernfunktion
     return kernfunktion(anweisung)
 
 
 def schreibweise(n: int, art: str | None) -> str:
-    from writer.anbindung.zahlformat import zahl_text
     return zahl_text(n, {"ROMAN": "roemisch", "roman": "roemisch_klein", "ALPHABETIC": "gross", "alphabetic": "klein"}.get(art or "", "arabisch"))
 
 
@@ -115,7 +117,6 @@ _FELD_ERGEBNIS = {
 
 def ergebnis(anweisung: str, kontext: dict) -> str:
     """Feldanweisung über den Qt-freien Kern auswerten."""
-    from writer.referenzwerkzeuge import feld_ergebnis
     return feld_ergebnis(anweisung, kontext, _FELD_ERGEBNIS=_FELD_ERGEBNIS, _ohne_schalter=_ohne_schalter, _schalter=_schalter, formel=formel, zahl_formatieren=zahl_formatieren)
 
 
@@ -285,8 +286,6 @@ def tabellen_bereiche(ed) -> dict[str, list[float]]:
 
 
 def kontext_sammeln(ed, autor: str = "", pfad: str = "") -> dict:
-    from writer import referenzwerkzeuge as RW
-    from writer.funktionen import bearbeiten as _bearbeiten
     pos = ed.schreibmarke()
     vw = RW.verweise_befehle(ed.kennung)
     marken = vw.textmarken_liste(versteckte=False)

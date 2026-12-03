@@ -36,6 +36,8 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
 from vcl.qt.widgets.dialoge.lesen_hilfe import erweiterungen_inhalt, handbuch_ansicht, tastenkuerzel_inhalt, ueber_inhalt
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_KLEIN, ABSTAND_MITTEL, ABSTAND_SPALTE, ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_FELD_ORT, BREITE_NAMENSFELD, BREITE_NAVIGATION_BACKSTAGE, BREITE_NAVIGATION_OPTIONEN, BREITE_ZEILENHINWEIS, HOEHE_ABSTAND_LISTE, HOEHE_TRENNER_LISTE, HOEHE_ZEILE_ZULETZT, ICON_GROSS, ICON_KACHEL, ICON_KLEIN, ICON_KNOPF_GROSS, ICON_LISTE, ICON_NORMAL, PADDING_BACKSTAGE_KNOPF, PADDING_BACKSTAGE_ZURUECK, PADDING_LINKS_BACKSTAGE_LISTE, PADDING_NAVIGATION_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RAND_BACKSTAGE_SEITE, RAND_FUSS_BACKSTAGE, RAND_FUSS_RECHTS, RAND_KEIN, RAND_KOPF_LINKS, RAND_LISTENKOPF, RAND_ZEILE, RAND_ZEILE_BACKSTAGE, RAND_ZULETZT_ZEILE, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT, SCHRIFT_UEBERSCHRIFT_KLEIN
+from vcl.qt.widgets.dialoge.optionen import OptionenAnsicht
+from vcl.qt.widgets.seitenleisten.vorlagen import VorlagenGalerie
 
 # Das Menü links (Schlüssel, Beschriftung, Symbol, Art: "seite" | "tun" | "trenner", Ziel) steht in ressourcen/daten/datei_ansicht.json.
 _DATEN = daten.lade("datei_ansicht")
@@ -179,7 +181,6 @@ class Backstage(QWidget):
         return ph
 
     def _optionen_zeigen(self) -> None:
-        from vcl.qt.widgets.dialoge.optionen import OptionenAnsicht
         ph = self._seite_sicher("optionen")
         self._links.hide()                                           # die Optionen füllen die ganze Breite; das Menü ist für die Dauer weg
         if ph._ansicht is None:
@@ -357,7 +358,6 @@ class Backstage(QWidget):
         return ph
 
     def _vorlage_zeigen(self) -> None:
-        from vcl.qt.widgets.seitenleisten.vorlagen import VorlagenGalerie
         ph = self._seite_sicher("vorlage")
         if ph._ansicht is None:
             g = VorlagenGalerie(self.w.settings, self.w.current_tab() is not None, self.w.benutzerdaten())

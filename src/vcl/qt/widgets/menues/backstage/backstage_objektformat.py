@@ -1,5 +1,14 @@
 """Objektformatierung in der Backstage-Seitenleiste."""
 from __future__ import annotations
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.rendering.formen import bild_aus_datei, bild_kodieren
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
+from vcl.qt.rendering import formen as BL, smartart as SA, diagramme as F, diagramme as T
+import vcl.qt.rendering.formen.freiobjekt as FO
+import vcl.qt.rendering.diagramme as D
+from writer.werte import px_zu_mm as px_to_mm, mm_zu_px as mm_to_px
+from vcl.qt.rendering.diagramme.bedienung import diagramm_teil_format_lesen, teil_name, teil_gewaehlt
+from vcl.qt.rendering.smartart.bedienung import format_setzen, format_lesen
 
 
 class BackstageObjektformatBaustein:
@@ -14,10 +23,6 @@ class BackstageObjektformatBaustein:
     def objektformat_seitenleiste(self, reiter: int = 0, fuellung: str | None = None) -> None:
         """Den Bereich „Formatierung“ für das markierte Bild in der Seitenleiste öffnen (Füllung und Linie, Effekte); Änderungen gelten sofort."""
         from PySide6.QtGui import QImage
-        from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-        from vcl.qt.rendering.formen import bild_aus_datei
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
-        from vcl.qt.rendering import formen as BL
         e = self.current_editor()
         z = BL.bildlayout_ziel(e) if e is not None else None
         w = BL.format_lesen(e, z) if z is not None else None
@@ -43,7 +48,6 @@ class BackstageObjektformatBaustein:
 
     def formatierung_seitenleiste(self, reiter: int = 0) -> None:
         """Zahnrad am Diagramm und „Formatieren“ im Rechtsklick-Menü: die Seitenleiste „Formatierung“ passend zum gewählten Objekt."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         art = FO.art_gewaehlt(self.current_editor()) if self.current_editor() is not None else None
         if art == "diagramm":
             self.diagrammformat_seitenleiste()
@@ -54,17 +58,11 @@ class BackstageObjektformatBaustein:
 
 
     def _smartart_werte(self, e) -> dict | None:
-        from vcl.qt.rendering import smartart as SA
-        return SA.format_lesen(e)
+        return format_lesen(e)
 
     def smartartformat_seitenleiste(self) -> None:
         """Seitenleiste „Formatierung“ für SmartArt (Rechtsklick): die Seitenleiste „Formatierung“ für den gewählten Knoten (ohne Auswahl: alle Knoten); Änderungen gelten sofort."""
         from PySide6.QtGui import QImage
-        from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-        from vcl.qt.rendering.formen import bild_aus_datei
-        from vcl.qt.rendering import diagramme as F
-        from vcl.qt.rendering import smartart as SA
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         w = self._smartart_werte(self.current_editor())
         if w is None:
             self.statusBar().showMessage("Bitte zuerst ein SmartArt auswählen.", 4000)
@@ -74,14 +72,14 @@ class BackstageObjektformatBaustein:
         def anwenden(angaben: dict):
             ed = self.current_editor()
             if ed is not None:
-                SA.format_setzen(ed, **dict(angaben))
+                format_setzen(ed, **dict(angaben))
                 self.band.aktualisieren()
 
         def bild():
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
-            b64 = F.bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
+            b64 = bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
             if b64 and self.current_editor() is not None:
-                SA.format_setzen(self.current_editor(), fuell={"art": "bild", "bild_b64": b64})
+                format_setzen(self.current_editor(), fuell={"art": "bild", "bild_b64": b64})
                 self.smartartformat_folgen()
         self.sidebar.zeige_smartartformat(w, anwenden, bild)
 
@@ -91,18 +89,14 @@ class BackstageObjektformatBaustein:
 
     def _diagramm_werte(self, e) -> dict | None:
         """Die Werte für die Seitenleiste „Formatierung“ des gewählten Diagrammteils (None ohne markiertes Diagramm)."""
-        import vcl.qt.rendering.diagramme as D
-        from vcl.qt.rendering import diagramme as T
-        import vcl.qt.rendering.formen.freiobjekt as FO
-        from writer.werte import px_zu_mm as px_to_mm
         z = FO.ziel(e) if e is not None else None
         d = FO.daten_lesen(e, "diagramm") if e is not None else None
         if d is None or z is None:
             return None
-        teil = T.teil_gewaehlt(e) or "diagrammbereich"
+        teil = teil_gewaehlt(e) or "diagrammbereich"
         art = D.diagramm_art(d)
         reihe = teil.startswith("reihe_")
-        return {"teil": teil, "teile": self.befehle.diagrammTeile(), "name": T.teil_name(e) or "Diagrammbereich", "format": T.diagramm_teil_format_lesen(e, teil),
+        return {"teil": teil, "teile": self.befehle.diagrammTeile(), "name": teil_name(e) or "Diagrammbereich", "format": diagramm_teil_format_lesen(e, teil),
                 "linienreihe": reihe and D.hat_linien(art), "saeulen": reihe and art.startswith(("saeule", "balken")),
                 "wertachse": (art.startswith("punkte") or (teil == "achse_horizontal") == art.startswith("balken")) if teil.startswith("achse_") else True,
                 "objekt": {"legende_pos": d.get("legende_pos", "unten"), "breite_mm": px_to_mm(float(z[3]["b"])), "hoehe_mm": px_to_mm(float(z[3]["h"])),
@@ -113,10 +107,6 @@ class BackstageObjektformatBaustein:
     def diagrammformat_seitenleiste(self) -> None:
         """„Formatieren“ in den Diagrammtools: die Seitenleiste „Formatierung“ für den gewählten Diagrammteil öffnen; Änderungen gelten sofort."""
         from PySide6.QtGui import QImage
-        from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-        from vcl.qt.rendering.formen import bild_aus_datei
-        from vcl.qt.rendering import diagramme as F
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         w = self._diagramm_werte(self.current_editor())
         if w is None:
             self.statusBar().showMessage("Bitte zuerst ein Diagramm auswählen.", 4000)
@@ -124,9 +114,6 @@ class BackstageObjektformatBaustein:
         self._seitenleiste_oeffnen()
 
         def anwenden(angaben: dict):
-            from vcl.qt.rendering import formen as BL
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            from writer.werte import mm_zu_px as mm_to_px
             angaben = dict(angaben)
             ed = self.current_editor()
             obj, gr, dreh = angaben.pop("objekt", None), angaben.pop("groesse", None), angaben.pop("dreh", None)
@@ -143,14 +130,13 @@ class BackstageObjektformatBaustein:
             self.befehle.diagrammAltText(None, titel, beschreibung)
 
         def dekor(an: bool):
-            from vcl.qt.rendering import formen as BL
             ed = self.current_editor()
             if ed is not None and BL.bildlayout_ziel(ed) is not None:
                 BL.frei_aendern(ed, BL.bildlayout_ziel(ed), dekor=bool(an))
 
         def bild():
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
-            b64 = F.bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
+            b64 = bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
             if b64:
                 self.befehle.diagrammTeilFormat(None, {"fuell": {"art": "bild", "bild_b64": b64}})
                 self.diagrammformat_folgen()
@@ -175,7 +161,6 @@ class BackstageObjektformatBaustein:
 
     def _objekt_text_verbinden(self) -> None:
         """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``)."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         panel = self.sidebar.objekt_panel
         if panel is None:
             return
@@ -194,7 +179,6 @@ class BackstageObjektformatBaustein:
         f = self.band.felder
         if e is None or getattr(e, "_frei_sel", None) is None:
             return
-        from vcl.qt.rendering import formen as BL
         m = None
         for vor in ("bild_", "bt_", "sa_"):
             if vor + "breite" not in f:
@@ -236,8 +220,6 @@ class BackstageObjektformatBaustein:
         offen = [k for k in self.OBJEKT_FORMATE if sb.format_sichtbar(k)]
         if e is None or not offen:
             return
-        from vcl.qt.rendering import formen as BL
-        import vcl.qt.rendering.formen.freiobjekt as FO
         if getattr(e, "_frei_sel", None) is None:
             return
         art = FO.art_gewaehlt(e)

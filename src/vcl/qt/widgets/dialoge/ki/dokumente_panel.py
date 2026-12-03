@@ -13,6 +13,7 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.interaktion.felder import ListenLeiste
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KURZ
 from vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels_hilfen import _NetzLauf, _NetzSender
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
 
 
 class DokumentePanel(QWidget):
@@ -24,7 +25,6 @@ class DokumentePanel(QWidget):
     def __init__(self, konfig):
         super().__init__()
         from PySide6.QtWidgets import QCheckBox, QSpinBox
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         self.k, self._Dateifenster = konfig, Dateifenster
         o = konfig.dokumentsuche_optionen()
         v = _spalte("oben", self)

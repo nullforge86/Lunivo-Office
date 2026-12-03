@@ -20,6 +20,7 @@ from PySide6.QtWidgets import QDialog, QLabel, QStackedWidget, QToolButton, QWid
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, GROESSE_FENSTER_STAPEL, ICON_NORMAL, RAND_FENSTERSTAPEL_KOPF, RAND_KEIN
+from .zusatz_panel import leiste_fuer
 
 
 class FensterStapel(QDialog):
@@ -92,7 +93,6 @@ def ausfuehren(d: QDialog) -> bool:
     """``d`` als oberstes Fenster eines Stapels zeigen und warten (wie ``d.exec()``): seine Unterfenster öffnen sich als Seiten im selben Fenster.
     → True nach „OK“. ``d`` bleibt danach lesbar (``d.werte()`` …); der Wirt hängt an ``d`` und lebt so lange wie dieses."""
     if getattr(d, "ALS_PANEL", False):                                  # Zusatzfenster: in der Seitenleiste statt über dem Text
-        from .zusatz_panel import leiste_fuer
         leiste = leiste_fuer(d)
         if leiste is not None:
             return leiste.zusatz_ausfuehren(d)

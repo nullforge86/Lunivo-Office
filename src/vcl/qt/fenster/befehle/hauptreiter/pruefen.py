@@ -4,11 +4,16 @@ from __future__ import annotations
 import os
 from PySide6.QtWidgets import QMessageBox
 from writer.funktionen import bearbeiten as _bearbeiten
-from writer.anbindung import serienquelle as serienquelle
+from writer.anbindung import serienquelle as serienquelle, statistik as _statistik
 from writer.ueberpruefung.korrektur.einstellungen import pruefsprache, pruefsprache_setzen
 from writer import serienbriefwerkzeuge as sendungen
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
+from vcl.qt.widgets.dialoge.ueberpruefen import WoerterDialog
+from vcl.qt.widgets.dialoge.sendungen import UmschlagDialog, EtikettenDialog, RegelDialog, SeriendruckDialog
+from vcl.qt.rendering import textfelder as FO
+from vcl.qt.widgets.dialoge.einfuegen import FormFeldDialog
+from vcl.qt.eingabe import pruefe
 
 
 class PruefenBefehle:
@@ -20,8 +25,6 @@ class PruefenBefehle:
         """Wörter zählen wie in der Vorlage: Statistiken des Dokuments, auf Wunsch samt Fuß- und Endnoten."""
         if not self.ed:
             return
-        from writer.anbindung import statistik as _statistik
-        from vcl.qt.widgets.dialoge.ueberpruefen import WoerterDialog
         texte = _bearbeiten.texte_des_dokuments(self.ed.kennung)
         noten = [t for art in ("f", "e") for t in self.ed.noten.get(art, {}).values()]
         seiten = self.ed.seitenanzahl
@@ -180,7 +183,6 @@ class PruefenBefehle:
 
 
     def umschlag(self, k=None):
-        from vcl.qt.widgets.dialoge.sendungen import UmschlagDialog
         b = self.w.benutzerdaten()
         absender = "\n".join(x for x in (b["name"], b["strasse"], b["plz_ort"]) if x)
         d = UmschlagDialog(self.w, absender)
@@ -191,7 +193,6 @@ class PruefenBefehle:
 
 
     def etiketten(self, k=None):
-        from vcl.qt.widgets.dialoge.sendungen import EtikettenDialog
         d = EtikettenDialog(self.w)
         if d.exec():
             t = self._neues_blatt("Etiketten")
@@ -201,7 +202,6 @@ class PruefenBefehle:
 
     def seriendruckfeld(self, k=None):
         if self.ed:
-            from vcl.qt.widgets.dialoge.dokument import EingabeFenster
             n, ok = EingabeFenster.getText(self.w, "Seriendruckfeld", "Feldname (muss in der Kopfzeile der Empfängerliste stehen):", text="Name")
             if ok and n.strip():
                 sendungen.seriendruckfeld_einfuegen(self.ed.kennung, n.strip().replace("{", "").replace("}", ""))
@@ -210,7 +210,6 @@ class PruefenBefehle:
     def adressblock(self, k=None):
         if self.ed:
             namen = {"Adressblock (Name, Straße, Ort)": "adresse", "Grußzeile (Anrede + Name)": "gruss", "Adressblock und Grußzeile": "beides"}
-            from vcl.qt.widgets.dialoge.dokument import EingabeFenster
             n, ok = EingabeFenster.getItem(self.w, "Adressblock und Grußzeile", "Einfügen:", list(namen), 0, False)
             if ok:
                 sendungen.adressblock_einfuegen(self.ed.kennung, namen[n])
@@ -218,7 +217,6 @@ class PruefenBefehle:
 
     def seriendruckregel(self, k=None):
         if self.ed:
-            from vcl.qt.widgets.dialoge.sendungen import RegelDialog
             d = RegelDialog(self.w)
             if d.exec() and d.feld.text().strip():
                 sendungen.seriendruckregel_einfuegen(self.ed.kennung, d.feld.text().strip(), d.wert.text().strip(), d.dann.text(), d.sonst.text())
@@ -227,7 +225,6 @@ class PruefenBefehle:
     def seriendruck(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.sendungen import SeriendruckDialog
         d = SeriendruckDialog(self.w, list(sendungen.seriendruckfelder_im_text(self.ed.kennung)), self.w.settings.get("serien/liste", ""))
         if not d.exec():
             return
@@ -245,8 +242,6 @@ class PruefenBefehle:
     def _form_dialog(self, art: str):
         if not self.ed:
             return
-        from vcl.qt.rendering import textfelder as FO
-        from vcl.qt.widgets.dialoge.einfuegen import FormFeldDialog
         d = FormFeldDialog(self.w, art)
         if d.exec():
             m = d.meta()
@@ -282,7 +277,6 @@ class PruefenBefehle:
 
     def formLeeren(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import textfelder as FO
             n = FO.alle_zuruecksetzen(self.ed)
             self.w.statusBar().showMessage(f"{n} Formularfeld{'er' if n != 1 else ''} zurückgesetzt.", 4000)
 
@@ -328,7 +322,6 @@ class PruefenBefehle:
     def barrierefrei(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.eingabe import pruefe
         funde = pruefe(self.ed)
         text = ("\n\n".join(f"{i}. {f}" for i, f in enumerate(funde, 1)) if funde else
                 "Nichts gefunden. Bilder beschrieben, Überschriften der Reihe nach, Tabellen mit Kopfzeile, Schrift kräftig genug.")

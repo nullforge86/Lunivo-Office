@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import chat as _chat, dienst as _dienst
+from framework.ki import assistent as _assistent, chat as _chat, dienst as _dienst
 import framework.ki.aenderungen as aenderungen
 import framework.ki.konfiguration as konfiguration
 import framework.ki.transport as _anbieter
@@ -38,7 +38,7 @@ def text_aktionen() -> tuple[tuple[str, str], ...]:
 
 def mindestabstand() -> float:
     """Sekunden zwischen zwei Anfragen fortlaufender Assistenten."""
-    return float(_dienst.MINDESTABSTAND)
+    return float(_assistent.MINDESTABSTAND)
 
 
 def denkstufen() -> Mapping[str, Mapping[str, str]]:
@@ -78,7 +78,7 @@ def chat_verlauf():
 
 def assistenten_drossel():
     """Mindestabstand und Höchstzahl je Stunde für fortlaufende Assistenten (``Drossel``)."""
-    return _dienst.Drossel()
+    return _assistent.Drossel()
 
 
 def ki_fehler(meldung: str) -> KiAntwort:
@@ -149,20 +149,20 @@ def denkstufe(schluessel) -> str:
 
 # ---- Fortlaufende Assistenten -------------------------------------------------------------------------------------------------------------
 def verzoegerung_begrenzen(wert) -> float:
-    return _dienst.verzoegerung_begrenzen(wert)
+    return _assistent.verzoegerung_begrenzen(wert)
 
 
 def absatz_geaendert(zuletzt: str | None, jetzt: str) -> bool:
-    return _dienst.absatz_geaendert(zuletzt, jetzt)
+    return _assistent.absatz_geaendert(zuletzt, jetzt)
 
 
 def eingabe_kuerzen(text: str) -> str:
-    return _dienst.eingabe_kuerzen(text)
+    return _assistent.eingabe_kuerzen(text)
 
 
 def ergebnis_wirkt(alt: str, neu: str) -> bool:
-    return _dienst.ergebnis_wirkt(alt, neu)
+    return _assistent.ergebnis_wirkt(alt, neu)
 
 
 def trenne_begruendung(text: str) -> tuple[str, str]:
-    return _dienst.trenne_begruendung(text)
+    return _assistent.trenne_begruendung(text)

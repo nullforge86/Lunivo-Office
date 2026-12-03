@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from framework.schnittstellen.datentypen import Baustein, BausteinAbsatz, BausteinLauf
 from framework.sitzungen import sitzung as _steuerung
+from framework.dokumentverwaltung.dokumentpflege import laden, standard, finde_kuerzel, blockdaten, hinzufuegen, entfernen
+from core.bearbeitung import BearbeitungsFehler
+from framework.dokumentverwaltung import dokumentpflege
 
 
 def _lauf_von(r) -> BausteinLauf:
@@ -20,40 +23,33 @@ def _baustein_von(b) -> Baustein:
 
 def bausteine_eigene() -> tuple[Baustein, ...]:
     """Die eigenen Textbausteine."""
-    from framework.dokumentverwaltung.dokumentpflege import laden
     return tuple(_baustein_von(b) for b in laden())
 
 
 def bausteine_standard() -> tuple[Baustein, ...]:
     """Die mitgelieferten Textbausteine."""
-    from framework.dokumentverwaltung.dokumentpflege import standard
     return tuple(_baustein_von(b) for b in standard())
 
 
 def baustein_fuer_kuerzel(kuerzel: str) -> Baustein | None:
     """Der Baustein zu einem Kürzel (Eigene gehen vor den mitgelieferten); ``None``, wenn es keinen gibt."""
-    from framework.dokumentverwaltung.dokumentpflege import finde_kuerzel
     b = finde_kuerzel(kuerzel)
     return _baustein_von(b) if b is not None else None
 
 
 def baustein_merken(kennung: int, name: str, kuerzel: str = "") -> None:
     """Die Auswahl des Dokuments als eigenen Baustein ``name`` speichern."""
-    from framework.dokumentverwaltung.dokumentpflege import blockdaten, hinzufuegen
     daten, text = blockdaten(_steuerung._sitzungen[kennung].sitzung.ausschnitt())
     hinzufuegen(name, daten, text, kuerzel)
 
 
 def baustein_entfernen(name: str) -> None:
-    from framework.dokumentverwaltung.dokumentpflege import entfernen
     entfernen(name)
 
 
 def baustein_einfuegen(kennung: int, name: str, standard: bool = False) -> bool:
     """Fügt den Baustein ``name`` (``standard``: den mitgelieferten, sonst den eigenen) mit seiner Formatierung an der Schreibmarke ein;
     ein Eintrag ohne Blockdaten kommt als einfacher Text. ``False``, wenn es ihn nicht gibt oder der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
-    from framework.dokumentverwaltung import dokumentpflege
     baustein = next((b for b in (dokumentpflege.standard() if standard else dokumentpflege.laden()) if b["name"] == name), None)
     if baustein is None:
         return False

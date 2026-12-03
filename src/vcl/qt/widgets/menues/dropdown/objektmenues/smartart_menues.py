@@ -23,13 +23,15 @@ from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KLEIN, STIFT_BETONT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SMARTART_LAYOUT_MINIATUR, GROESSE_SMARTART_MINIATUR, GROESSE_SMARTART_STIL_GALERIE, GROESSE_SMARTART_STIL_MENUE, ICON_NORMAL
+from vcl.qt.rendering import smartart as SA
+import writer.funktionen.objekte as SW
+from vcl.qt.rendering.smartart.bedienung import daten_der_auswahl
 
 STIL_KACHEL = QSize(*GROESSE_SMARTART_STIL_MENUE)
 
 
 def _sa(b) -> dict:
-    from vcl.qt.rendering import smartart as SA
-    return (SA.daten_der_auswahl(b.ed) if getattr(b, "ed", None) else None) or {}
+    return (daten_der_auswahl(b.ed) if getattr(b, "ed", None) else None) or {}
 
 
 def _sym(name: str) -> QIcon:
@@ -73,7 +75,6 @@ def smartart_level_menue(b) -> MenueListe:
 
 def smartart_hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
     """Die Layoutvarianten des Organigramms; ``mit_rechts_links``: oben noch „Layout von rechts nach links“ (Schnellleiste am Knoten)."""
-    import writer.funktionen.objekte as SW
     sym = {"standard": "network", "beide": "workflow", "haengend_links": "list-tree", "haengend_rechts": "list-tree"}
 
     def bau(m: MenueListe) -> None:
@@ -89,7 +90,6 @@ def smartart_hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
 
 def smartart_layout_menue(b) -> MenueListe:
     """„Layout ändern“: die 15 Layouts des Katalogs mit ihren Anzeigenamen; das gewählte trägt einen Haken."""
-    import writer.funktionen.objekte as SW
 
     def bau(m: MenueListe) -> None:
         aktuell, geht = _sa(b).get("layout"), bool(b.kann_smartartStil())
@@ -126,7 +126,6 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL, blau: str | None = None) ->
 
 
 def stile_menue(b) -> RasterAuswahl:
-    import writer.funktionen.objekte as SW
     stile = SW.katalog().stile
     m = RasterAuswahl(b.w, spalten=len(stile), groesse=STIL_KACHEL)
     aktuell = _sa(b).get("stil", 1)
@@ -137,7 +136,6 @@ def stile_menue(b) -> RasterAuswahl:
 
 
 def stile_galerie(b) -> dict:
-    import writer.funktionen.objekte as SW
     return {"kacheln": [(name, stil_bild(i, QSize(*GROESSE_SMARTART_STIL_GALERIE)), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(SW.katalog().stile)],
             "menue": stile_menue(b), "name": "Formenstile"}
 

@@ -33,19 +33,21 @@ from writer.funktionen import ansicht as AN
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_PAAR, BREITE_GALERIE_HINWEIS_MIN, BREITE_VORLAGENSUCHE, GROESSE_VORLAGE_KACHEL, HOEHE_FELD, HOEHE_KNOPF, ICON_GROSS, ICON_NORMAL, ICON_VORLAGE_PLATZHALTER, RAND_VORLAGENGALERIE, RAND_VORLAGEN_FUSS
+from vcl.qt.widgets.bausteine.abstaende import (
+    ABSTAND_PAAR, BREITE_GALERIE_HINWEIS_MIN, BREITE_VORLAGENSUCHE, GROESSE_VORLAGE_KACHEL, HOEHE_FELD, HOEHE_KNOPF, ICON_GROSS, ICON_VORLAGE_PLATZHALTER,
+)
 
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KACHEL, VORLAGENKACHEL_ZUGABE_BREIT, VORLAGENKACHEL_ZUGABE_HOCH
 from vcl.qt.widgets.bausteine.farben import BILDCHEN_FLAECHE_HELL as _FLAECHE_HELL, SCHATTEN_KACHEL # Vordergrund der Stapel-Kachel: bewusst fest
+from vcl.qt.drucken import Ausgabe
 KACHEL = QSize(*GROESSE_VORLAGE_KACHEL)
 _VORSCHAU: dict[tuple, QPixmap] = {}                     # (Art, Schlüssel, Änderungszeit) → Bild, solange das Programm läuft
 
 
 def _blatt_bild(ausgabe: int) -> QPixmap:
     """Erste Seite der Ausgabe ``ausgabe`` des Frameworks, auf Kachelbreite verkleinert (Layout und Rendering im Kern; Qt rastert nur)."""
-    from vcl.qt.drucken import Ausgabe
     img = Ausgabe(None, nummer=ausgabe).bild(1, 0.8)
     return QPixmap.fromImage(img.scaled(KACHEL, Qt.KeepAspectRatio, Qt.SmoothTransformation))
 

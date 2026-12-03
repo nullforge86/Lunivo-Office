@@ -7,6 +7,8 @@ from framework.befehle import AUSWAHL, GEAENDERT
 from framework.ereignisse import melder
 from framework.schnittstellen.datentypen import Art, Ereignis, Geoeffnet
 from framework.sitzungen import ANZEIGE, sitzung
+from framework.schnittstellen import Dateifehler as _Dateifehler, KennwortNoetig as _KennwortNoetig
+from writer.werte import Dateifehler, KennwortNoetig
 
 
 def neu(grundschrift: tuple[str, float] | None = None) -> int:
@@ -15,8 +17,6 @@ def neu(grundschrift: tuple[str, float] | None = None) -> int:
 
 def oeffnen_datei(pfad: str, kennwort: str | None = None) -> Geoeffnet:
     """Öffnet die Datei als neues Dokument. Meldet ``KennwortNoetig`` bzw. ``Dateifehler`` (``writer.werte``), wenn das nicht geht."""
-    from framework.schnittstellen import Dateifehler as _Dateifehler, KennwortNoetig as _KennwortNoetig
-    from writer.werte import Dateifehler, KennwortNoetig
     try:
         return sitzung.oeffnen_datei(pfad, kennwort)
     except _KennwortNoetig as e:

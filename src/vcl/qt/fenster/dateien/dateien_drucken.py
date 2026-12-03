@@ -8,6 +8,10 @@ from __future__ import annotations
 from PySide6.QtCore import QTimer
 from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 from PySide6.QtWidgets import QMessageBox
+from vcl.qt.drucken import vorschau_bild, seitenzahl, dokument_drucken as drucken, Zwischenseiten
+from vcl.qt.widgets.dialoge.dokument import DruckAnsicht, DruckDialog, DruckVorschau
+import writer.funktionen.ansicht as SB
+import writer.formatierungswerkzeuge.schrift as W
 
 
 class DateienDruckenBaustein:
@@ -30,7 +34,6 @@ class DateienDruckenBaustein:
 
 
     def druck_vorschau(self, t):
-        from vcl.qt.drucken import vorschau_bild
 
         def bilder(nummern, ein):
             return vorschau_bild(t.editor.kennung, nummern, optionen=self.druckoptionen())
@@ -38,7 +41,6 @@ class DateienDruckenBaustein:
 
 
     def _druck_args(self, t) -> dict:
-        from vcl.qt.drucken import seitenzahl
         start = self.druck_start()
         if self.settings.get("drucken/vorgabe", "Alle Seiten") == "Aktuelle Seite":
             start.update(bereich="seiten", seiten_text=str(t.editor.aktuelle_seite()))
@@ -49,7 +51,6 @@ class DateienDruckenBaustein:
 
     def druck_ansicht(self, t, parent=None):
         """Das Druckfenster ohne Knopfzeile (Menü ▸ Drucken, zweite Spalte)."""
-        from vcl.qt.widgets.dialoge.dokument import DruckAnsicht
         a = DruckAnsicht(parent=parent, **self._druck_args(t))
         a.eigenschaften.connect(lambda name: self._drucker_eigenschaften(a, name))
         return a
@@ -66,7 +67,6 @@ class DateienDruckenBaustein:
         t = self.current_tab()
         if not t:
             return
-        from vcl.qt.widgets.dialoge.dokument import DruckDialog
         dlg = DruckDialog(self, hilfe=self.druck_hilfe, **self._druck_args(t))
         dlg.ansicht.eigenschaften.connect(lambda name: self._drucker_eigenschaften(dlg.ansicht, name))
         if not dlg.exec():
@@ -82,7 +82,6 @@ class DateienDruckenBaustein:
     def drucke_nach_wahl(self, t, e: dict) -> None:
         """Druckt das Blatt `t` nach der Wahl `e` (Druckfenster oder Menü ▸ Drucken)."""
         from PySide6.QtPrintSupport import QPrinterInfo
-        from vcl.qt.drucken import dokument_drucken as drucken
         self.druck_merken(e)
         info = QPrinterInfo.printerInfo(e["drucker"]) if e["drucker"] else QPrinterInfo()
         pr = QPrinter(info, QPrinter.HighResolution if self.settings.get_bool("drucken/hoch", True) else QPrinter.ScreenResolution) \
@@ -109,8 +108,6 @@ class DateienDruckenBaustein:
         t = self.current_tab()
         if not t:
             return
-        from vcl.qt.drucken import Zwischenseiten
-        from vcl.qt.widgets.dialoge.dokument import DruckVorschau
         dlg = DruckVorschau(self, Zwischenseiten(t.editor.kennung, self.druckoptionen()))
         dlg.drucken.connect(lambda: QTimer.singleShot(0, self.print_dialog))
         dlg.showMaximized()
@@ -145,7 +142,6 @@ class DateienDruckenBaustein:
 
 
     def _blasen_fuer_druck(self):
-        import writer.funktionen.ansicht as SB
         e = self.current_editor()
         k = SB.konfig_lesen(self.settings)
         if e is None or not self.settings.get_bool("sprechblasen/drucken", False) or not SB.aktiv(k):
@@ -154,7 +150,6 @@ class DateienDruckenBaustein:
 
 
     def _silben_fuer_druck(self):
-        import writer.formatierungswerkzeuge.schrift as W
         return W.fuer_den_druck(W.einstellung_lesen(self.settings))
 
 

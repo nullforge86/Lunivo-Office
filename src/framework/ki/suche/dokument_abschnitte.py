@@ -7,12 +7,13 @@ from __future__ import annotations
 
 import os
 
-from framework.ki.suche.dokumentensuche import abschnitte_bilden
+from core.formatvorlagen import ueberschriftsebene
+from framework.dokumentverwaltung.dateizugriff import lade_modell
+from framework.ki.suche.abschnitte import abschnitte_bilden
 
 
 def _aus_modell(dokument) -> list[tuple[str, str, str]]:
     """Abschnitte aus dem Dokumentmodell (Qt-frei): Überschriftenebene und Text je Absatz."""
-    from core.formatvorlagen import ueberschriftsebene
     zeilen = [(ueberschriftsebene(dokument, a), a.text()) for a in dokument.absaetze()]
     return [(titel, titel, text) for titel, text in abschnitte_bilden(zeilen)]
 
@@ -54,5 +55,4 @@ def lesen(pfad: str) -> tuple[tuple[str, str, str], ...]:
         return tuple(_aus_pdf(pfad))
     if e == ".txt":
         return tuple(_aus_txt(pfad))
-    from framework.dokumentverwaltung.dateizugriff import lade_modell
     return tuple(_aus_modell(lade_modell(pfad).document))

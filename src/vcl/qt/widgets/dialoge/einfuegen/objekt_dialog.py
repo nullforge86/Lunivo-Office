@@ -12,6 +12,7 @@ from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_EINGABE_TEXT
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
+from vcl.qt.widgets.dialoge.dokument import datei_waehlen
 
 
 class ObjektDialog(PanelFaehig, QDialog):
@@ -49,7 +50,6 @@ class ObjektDialog(PanelFaehig, QDialog):
         self._beschreiben()
 
     def _suchen(self) -> None:
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         pfade = datei_waehlen(self, "Datei für das Objekt wählen", self.datei.text() or self._ordner, "Alle Dateien (*)")
         if pfade:
             self.datei.setText(pfade[0])

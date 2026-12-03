@@ -8,9 +8,8 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
 from PySide6.QtCore import QSize
 
-from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter, KachelFeld
 from vcl.qt.widgets.dialoge.einfuegen.smart_art_dialog import SmartArtDialog, _layout_bildchen
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KACHEL_FOTO
@@ -31,7 +30,6 @@ class _GrosseGalerie(_LayoutGalerie):
         self._bauen(2)                                # Start schmal (Seitenleiste 300 px); breiter wird beim Anpassen der Breite
 
     def _bauen(self, spalten: int) -> None:
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
         if self.feld is not None:
             self._v.removeWidget(self.feld); _weg(self.feld)
         self._spalten = spalten

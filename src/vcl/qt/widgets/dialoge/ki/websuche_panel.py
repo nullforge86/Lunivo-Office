@@ -8,7 +8,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QWidget
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from writer.funktionen import ki as KD
+from writer.funktionen import ki as KD, ki as W
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 
 
@@ -18,7 +18,6 @@ class WebsuchePanel(QWidget):
     def __init__(self, konfig):
         super().__init__()
         from PySide6.QtWidgets import QCheckBox, QSpinBox
-        from writer.funktionen import ki as W
         self.k = konfig
         o = konfig.websuche_optionen()
         v = _spalte("oben", self)
@@ -48,7 +47,6 @@ class WebsuchePanel(QWidget):
                 "schluessel": self.schluessel.text().strip(), "anzahl": self.anzahl.value()}
 
     def _testen(self) -> None:
-        from writer.funktionen import ki as W
         try:
             t = W.websuche("Lunivo Writer", **self.werte())
             self.stand.setText(f"Verbunden — {len(t)} Treffer.")

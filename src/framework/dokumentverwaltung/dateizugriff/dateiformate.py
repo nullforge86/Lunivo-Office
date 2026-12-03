@@ -7,7 +7,7 @@ import logging
 import os
 
 import framework.dokumentverwaltung.dateizugriff.sicher_schreiben as sicher_schreiben
-from core.dokument import DocumentIOError
+from core.dokument import DocumentIOError, PasswortNoetig
 
 _log = logging.getLogger("lunivo.dateien")
 OPEN_FILTER = ("Dokumente (*.docx *.dotx *.docm *.odt *.fodt *.rtf *.txt);;DOCX-Dokument (*.docx);;OpenDocument-Text (*.odt);;"
@@ -45,7 +45,6 @@ def _verschluesselt(path: str) -> bool:
 
 
 def _entschluesseln(path: str, kennwort: str | None, ziel: str) -> None:
-    from core.dokument import PasswortNoetig
     if not kennwort:
         raise PasswortNoetig()
     try:

@@ -12,6 +12,7 @@ from framework.schnittstellen.datentypen import Stimme
 from system import pfade
 from system import plattform as prozess
 from system import plattform as sprachausgabe
+from core.dokument import InlineObjekt
 
 PIPER_NAMEN = {
     "de_DE-thorsten-medium": "Thorsten (männlich)", "de_DE-thorsten-high": "Thorsten, feiner (männlich)",
@@ -104,7 +105,6 @@ def beenden() -> None:
 def vorlesetext(dok, von: int = 0, bis: int | None = None) -> str:
     """Der Text des Dokuments (``Dokument``) von ``von`` bis ``bis`` (Stellen im Rohtext) zum Vorlesen. Bilder mit Beschreibung werden angesagt
     („Bild: …“), dekorative Bilder und Bilder ohne Beschreibung übersprungen. Frei positionierte Bilder stehen vor dem Absatz, an dem sie verankert sind."""
-    from core.dokument import InlineObjekt
 
     def ansage(o) -> str:
         alt = str(o.alt_text or "").strip()

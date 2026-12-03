@@ -7,15 +7,40 @@ from PySide6.QtWidgets import QApplication, QMenu, QMessageBox
 from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.widgets.bausteine.farben as BF
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_OBJEKTKACHEL_INNEN, RADIUS_ZEICHNUNG_MITTEL, STIFT_BILDCHEN_LINIE
-from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen
+from vcl.qt.widgets.bausteine.abstaende import (
+    GROESSE_OBJEKTKACHEL_INNEN, RADIUS_ZEICHNUNG_MITTEL, STIFT_BILDCHEN_LINIE, DECKBLATT_GALERIE_HOEHE, DECKBLATT_KACHEL, DECKBLATT_SPALTEN,
+    DECKBLATT_HINWEIS_MS,
+)
+from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen, dateiformate as formats, bausteine
 from writer.anbindung import frei_objekt_text_daten as _frei_objekt_text_daten
+from vcl.qt.rendering import formen as BE, formen as E, formen as K, formen as F, smartart as SA, wordart as WE, textfelder as FE, textfelder as F_rendering
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
+import vcl.qt.rendering.formen.freiobjekt as FO
+import writer.funktionen.objekte as SW
+import writer.funktionen.objekte as FW
+import vcl.qt.widgets.dokumentansicht.bearbeitung as TE
+import vcl.qt.rendering.formen as E_formen
+import vcl.qt.rendering.textfelder.deckblatt as DB
+import writer.funktionen.objekte as DBW
+import writer.funktionen.objekte as ST
+from vcl.qt.widgets.dialoge.einfuegen import (
+    FormDialog, SmartArtDialogFoto, SmartArtDialog, WordArtDialog, DiagrammDialog, PiktogrammDialog, BereichWahl, FormelDialog, DeckblattDialog, DatumDialog,
+    BausteinDialog,
+)
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from writer.funktionen.objekte import deckblatt_gruppe
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.widgets.dialoge.dokument import Dateifenster, datei_waehlen
+from writer.werte import Dateifehler, Bereich, Stelle
+from vcl.qt.rendering.formen.bedienung import (
+    zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale as initiale_einfuegen, GLEICHUNGEN,
+)
+from vcl.qt.rendering.smartart.bedienung import aendern, daten_der_auswahl, einfuegen
 
 
 class EinfuegenObjektBefehle:
     # ---- Einfügen: Illustrationen, Text, Symbole, Tabellen, Seiten ----------------------------------------------------
     def _bild_einfuegen(self, img, alt, art=None, daten=None):
-        from vcl.qt.rendering import formen as BE
         BE.qimage_einfuegen(self.ed, img, alt, art, daten)
 
 
@@ -28,10 +53,6 @@ class EinfuegenObjektBefehle:
         """Formen wie in der Vorlage: Gruppen (Linie, Rechteck, Standardformen, Blockpfeile, …) mit kleinen Umrissbildern."""
         from PySide6.QtCore import QRectF, QSize
         from PySide6.QtGui import QColor, QPalette, QPen
-        from vcl.qt.widgets.bausteine.farben import Farbe
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.rendering import formen as K
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
         m = None
         for gruppe, formen in K.KATEGORIEN:
             if m is None:
@@ -54,76 +75,58 @@ class EinfuegenObjektBefehle:
 
     def formEinfuegen(self, k=None, name=None):
         """Die Form ``name`` (Katalog ``formen_katalog``, auch Linien und Pfeile) einfügen: im Zeichenbereich dort, sonst als freies Objekt."""
-        from vcl.qt.rendering import formen as F
-        from vcl.qt.rendering import formen as K
-        import vcl.qt.rendering.formen.freiobjekt as FO
-        if self.ed and name and K.form_vorhanden(name) and not F.in_zeichenbereich(self.ed, name):
+        if self.ed and name and K.form_vorhanden(name) and not in_zeichenbereich(self.ed, name):
             return FO.einfuegen(self.ed, "form", {**_frei_objekt_text_daten.form_standard(), "form": name}, *((240, 60) if K.ist_linie(name) else (160, 120)))
 
 
     def zeichenbereich(self, k=None):
         """Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/qt/rendering/formen/formen.py``)."""
         if self.ed and not self.ed.nur_lesen():
-            from vcl.qt.rendering import formen as F
-            F.zeichenbereich_einfuegen(self.ed)
+            zeichenbereich_einfuegen(self.ed)
 
 
     def zeichnen(self, k=None):
         if self.ed:
-            from vcl.qt.widgets.dialoge.einfuegen import FormDialog
             d = FormDialog(self.w)
             if d.exec():
-                import vcl.qt.rendering.formen.freiobjekt as FO
                 FO.einfuegen(self.ed, "form", d.daten(), d.breite.value(), d.hoehe.value())
 
 
     def smartart(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import smartart as SA
-            from vcl.qt.widgets.dialoge.einfuegen import SmartArtDialogFoto
             d = SmartArtDialogFoto(self.w)
             if d.exec():
-                SA.einfuegen(self.ed, d.daten())
+                einfuegen(self.ed, d.daten())
 
 
     def smartartText(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.rendering import smartart as SA
-        from vcl.qt.widgets.dialoge.einfuegen import SmartArtDialog
-        daten = SA.daten_der_auswahl(self.ed)
+        daten = daten_der_auswahl(self.ed)
         if daten is None:
             self.w.statusBar().showMessage("Bitte zuerst ein SmartArt-Bild auswählen (Schreibmarke davor oder Bild markieren).", 5000)
             return
         d = SmartArtDialog(self.w, daten)
         if d.exec():
-            SA.aendern(self.ed, **d.daten())
+            aendern(self.ed, **d.daten())
 
 
     def menue_smartartLayout(self):
-        from vcl.qt.rendering import smartart as SA
-        import writer.funktionen.objekte as SW
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for e in SW.katalog().galerie:
-            m.eintrag(e.name, lambda n=e.schluessel: self.ed and SA.aendern(self.ed, layout=n))
+            m.eintrag(e.name, lambda n=e.schluessel: self.ed and aendern(self.ed, layout=n))
         return m
 
 
     def menue_smartartFarben(self):
-        from vcl.qt.rendering import smartart as SA
-        import writer.funktionen.objekte as SW
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for n, f in SW.katalog().farben.items():
-            m.eintrag(n, lambda n=n: self.ed and SA.aendern(self.ed, farben=n), symbol=farbfeld(f[0]))
+            m.eintrag(n, lambda n=n: self.ed and aendern(self.ed, farben=n), symbol=farbfeld(f[0]))
         return m
 
 
     def wordart(self, k=None):
         if self.ed:
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            from vcl.qt.widgets.dialoge.einfuegen import WordArtDialog
             d = WordArtDialog(self.w, self.ed.auswahl_text().replace("\u2029", " ").strip() or "Ihr Text")
             if d.exec():
                 daten = {"text": d.text.text() or " ", "vorlage": d.vorlage_nr(), "schrift": d.schrift.text() or "Liberation Sans",
@@ -137,8 +140,6 @@ class EinfuegenObjektBefehle:
         if not self.ed:
             return
         from dataclasses import asdict
-        import vcl.qt.rendering.formen.freiobjekt as FO
-        import writer.funktionen.objekte as FW
         text = self.ed.auswahl_text().replace("\u2029", " ").strip() or FW.wordart_standard().text
         FO.einfuegen(self.ed, "wordart", {**asdict(FW.wordart_standard()), "text": text, "vorlage": nr})
         self.w._sync_format()
@@ -148,8 +149,6 @@ class EinfuegenObjektBefehle:
         """Text und Stil des gewählten WordArt-Objekts im Fenster „WordArt“ ändern."""
         if not self.ed:
             return
-        import vcl.qt.rendering.formen.freiobjekt as FO
-        from vcl.qt.widgets.dialoge.einfuegen import WordArtDialog
         d0 = FO.daten_lesen(self.ed, "wordart")
         if d0 is None:
             self.w.lbl_msg.setText("Bitte zuerst ein WordArt-Objekt markieren.")
@@ -164,7 +163,6 @@ class EinfuegenObjektBefehle:
     def textfeldBearbeiten(self, k=None):
         """Im gewählten Textfeld direkt schreiben (Doppelklick, Enter oder F2 auf das Textfeld)."""
         if self.ed:
-            import vcl.qt.widgets.dokumentansicht.bearbeitung as TE
             if not TE.bearbeiten_starten(self.ed):
                 self.w.lbl_msg.setText("Bitte zuerst ein Textfeld markieren.")
 
@@ -173,9 +171,6 @@ class EinfuegenObjektBefehle:
         """Galerie „Formatvorlage“: 15 Stile als „A“ auf hellem Kachelgrund (wie in der Vorlage, auch im dunklen Thema gut zu erkennen)."""
         from PySide6.QtCore import QRectF, QSize
         from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
-        import vcl.qt.rendering.formen as E
-        from vcl.qt.rendering import wordart as WE
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
         m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=9, groesse=QSize(40, 40))
         for i, (name, *_r) in enumerate(_einfuegen_hilfen.wordart_vorlagen()):
             img = WE.wordart_bild("A", vorlage=i, pt=80)
@@ -195,12 +190,9 @@ class EinfuegenObjektBefehle:
         """Gleichung wie in der Vorlage: eingebaute Gleichungen als große Kacheln mit Namen, darunter „Neue Gleichung einfügen …“."""
         from PySide6.QtCore import QSize
         from PySide6.QtGui import QColor, QPainter, QPixmap
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.rendering import textfelder as FE
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
         groesse = QSize(380, 54)
         m = RasterAuswahl(self.w, titel="Integriert", spalten=1, groesse=groesse, beschriftet=True)
-        for i, (name, formel) in enumerate(E.GLEICHUNGEN):
+        for i, (name, formel) in enumerate(GLEICHUNGEN):
             img = FE.formel_bild(formel, 13)
             pm = QPixmap(groesse); pm.fill(QColor(Farbe.PAPIER))
             p = QPainter(pm); p.setPen(Qt.lightGray); p.drawRect(0, 0, groesse.width() - 1, groesse.height() - 1)
@@ -209,7 +201,7 @@ class EinfuegenObjektBefehle:
             p.drawImage((groesse.width() - bild.width()) // 2, (groesse.height() - bild.height()) // 2, bild); p.end()
             b = m.kachel(str(i), name, pm)
             b.setCheckable(False)
-        m.gewaehlt.connect(lambda schl: self.ed and FE.formel_als_text_einfuegen(self.ed, E.GLEICHUNGEN[int(schl)][1]))
+        m.gewaehlt.connect(lambda schl: self.ed and FE.formel_als_text_einfuegen(self.ed, GLEICHUNGEN[int(schl)][1]))
         m.fuss("Neue Gleichung einfügen …", self.formel)
         return m
 
@@ -219,12 +211,6 @@ class EinfuegenObjektBefehle:
         Deckblatt aus einer Bilddatei. Ein Klick setzt das Deckblatt als ersten Abschnitt an den Anfang (ersetzt ein vorhandenes)."""
         from PySide6.QtCore import QRectF, QSize
         from PySide6.QtGui import QColor, QPainter
-        from vcl.qt.widgets.bausteine.abstaende import DECKBLATT_GALERIE_HOEHE, DECKBLATT_KACHEL, DECKBLATT_SPALTEN
-        from vcl.qt.widgets.bausteine.farben import Farbe
-        import vcl.qt.rendering.textfelder.deckblatt as DB
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
-        import writer.funktionen.objekte as DBW
-        from writer.funktionen.objekte import deckblatt_gruppe
         m = RasterAuswahl(self.w, spalten=DECKBLATT_SPALTEN, groesse=QSize(*DECKBLATT_KACHEL), hoehe_max=DECKBLATT_GALERIE_HOEHE)
 
         def zeichner(name):
@@ -244,9 +230,6 @@ class EinfuegenObjektBefehle:
         """Aus der Galerie (``gewaehlt`` liefert den Namen als ``k``) oder als Befehl ``deckblattVorlage:["Sonne"]``."""
         if not self.ed:
             return
-        import vcl.qt.rendering.textfelder.deckblatt as DB
-        import writer.funktionen.objekte as DBW
-        from vcl.qt.widgets.bausteine.abstaende import DECKBLATT_HINWEIS_MS
         name = vorlage or (k if isinstance(k, str) and k in DBW.deckblatt_namen() else DBW.deckblatt_namen()[0])
         DB.einfuegen(self.ed, name, quer)
         self.ed.ansicht.nach_bewegung()
@@ -258,10 +241,6 @@ class EinfuegenObjektBefehle:
         if not self.ed:
             return
         import os
-        import vcl.qt.rendering.textfelder.deckblatt as DB
-        from vcl.qt.widgets.bausteine.abstaende import DECKBLATT_HINWEIS_MS
-        from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         pfad, _ = Dateifenster.getOpenFileName(self.w, "Eigenes Deckblatt aus Datei", self.w.settings.get("last_dir", os.path.expanduser("~")), BILD_FILTER)
         if not pfad:
             return
@@ -274,7 +253,6 @@ class EinfuegenObjektBefehle:
 
     def menue_diagrammKlappe(self):
         """Klappe am Diagramm-Knopf: Diagramm … (Fenster) und Neuer Zeichenbereich."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("Diagramm …", self.diagramm, symbol=self._sym("saeule"))
         m.eintrag("Neuer Zeichenbereich", self.zeichenbereich, symbol=self._sym("textrahmen"))
@@ -283,22 +261,17 @@ class EinfuegenObjektBefehle:
 
     def diagramm(self, k=None):
         if self.ed:
-            from vcl.qt.widgets.dialoge.einfuegen import DiagrammDialog
             d = DiagrammDialog(self.w)
             if d.exec():
-                import vcl.qt.rendering.formen.freiobjekt as FO
                 FO.einfuegen(self.ed, "diagramm", d.daten(), *_frei_objekt_text_daten.standard_mass()["diagramm"])
 
 
     def piktogramm(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import formen as E
-            from vcl.qt.widgets.dialoge.einfuegen import PiktogrammDialog
             d = PiktogrammDialog(self.w)
             if d.exec():
                 n, farbe = d.ergebnis()
                 if n:
-                    import vcl.qt.rendering.formen.freiobjekt as FO
                     FO.einfuegen(self.ed, "piktogramm", {"name": n, "farbe": farbe}, 96, 96)
 
 
@@ -333,7 +306,6 @@ class EinfuegenObjektBefehle:
             self.w.show()
             self._foto_einfuegen(pm)
             return
-        from vcl.qt.widgets.dialoge.einfuegen import BereichWahl
         self._wahl = BereichWahl(pm)
         self._wahl.fertig.connect(self._bereich_fertig)
         self._wahl.showFullScreen()
@@ -355,7 +327,6 @@ class EinfuegenObjektBefehle:
             self.w.statusBar().showMessage("Das ursprüngliche Dokument ist nicht mehr verfügbar — das Bildschirmfoto wurde nicht eingefügt.", 6000)
             return
         if pm is not None and not pm.isNull():
-            import vcl.qt.rendering.formen.freiobjekt as FO
             img = pm.toImage()
             FO.bild_einfuegen(ed, img, float(img.width()), float(img.height()), alt="Bildschirmfoto")
 
@@ -363,31 +334,24 @@ class EinfuegenObjektBefehle:
     def textfeld(self, k=None):
         if self.ed:
             from dataclasses import asdict
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            import writer.funktionen.objekte as FW
             FO.einfuegen(self.ed, "textfeld", asdict(FW.textfeld_standard()), 240, 60)
 
 
     def initiale(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import formen as E
-            if not E.initiale(self.ed):
+            if not initiale_einfuegen(self.ed):
                 self.w.statusBar().showMessage("Der Absatz ist leer.", 3000)
 
 
     def textAusDatei(self, k=None):
         if not self.ed:
             return
-        from writer.anbindung import dateiformate as formats
-        from writer.werte import Dateifehler
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         wahl = datei_waehlen(self.w, "Text aus Datei einfügen", self.w.settings.get("last_dir", "") or "", formats.open_filter())
         if not wahl:
             return
         pfad = wahl[0]
         try:
-            hinweise = E.text_aus_datei(self.ed, pfad)
+            hinweise = text_aus_datei(self.ed, pfad)
         except Dateifehler as e:
             QMessageBox.warning(self.w, "Einfügen nicht möglich", str(e))
             return
@@ -396,8 +360,6 @@ class EinfuegenObjektBefehle:
 
     def formel(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import textfelder as FE
-            from vcl.qt.widgets.dialoge.einfuegen import FormelDialog
             d = FormelDialog(self.w)
             if d.exec() and d.eingabe.text().strip():
                 FE.formel_als_text_einfuegen(self.ed, d.eingabe.text())
@@ -406,8 +368,6 @@ class EinfuegenObjektBefehle:
     def schnelltabelle(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.menues.dropdown import MenueListe
-        import writer.funktionen.objekte as ST
         m = MenueListe()
         for n in ST.schnelltabellen_namen():
             m.eintrag(n, lambda n=n: self.ed.ansicht._befehl(lambda: ST.schnelltabelle_einfuegen(self.ed.kennung, n)))
@@ -417,22 +377,18 @@ class EinfuegenObjektBefehle:
     def deckblatt(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.widgets.dialoge.einfuegen import DeckblattDialog
         d = DeckblattDialog(self.w, self.w.settings.get("benutzer/name", ""))
         if d.exec():
-            E.deckblatt_einfuegen(self.ed, d.vorlage.currentText(), d.titel.text(), d.unter.text(), d.autor.text(), d.datum.text())
+            deckblatt_einfuegen(self.ed, d.vorlage.currentText(), d.titel.text(), d.unter.text(), d.autor.text(), d.datum.text())
 
 
     def datumUhrzeit(self, k=None):
         if self.ed:
-            from vcl.qt.rendering import textfelder as F
-            from vcl.qt.widgets.dialoge.einfuegen import DatumDialog
             d = DatumDialog(self.w, self.w.settings.get("einfuegen/datum_sprache", "de_DE") or "de_DE")
             if d.exec() and d.ergebnis():
                 self.w.settings.set("einfuegen/datum_sprache", d.sprache.currentData())
                 if d.feldanweisung():
-                    F.feld_einfuegen(self.ed, d.feldanweisung(), d.ergebnis())
+                    F_rendering.feld_einfuegen(self.ed, d.feldanweisung(), d.ergebnis())
                 else:
                     self.ed.text_einfuegen(d.ergebnis())
                     self.ed.geaendert_setzen(True)
@@ -440,7 +396,6 @@ class EinfuegenObjektBefehle:
 
     def textbaustein(self, k=None):
         if self.ed:
-            from vcl.qt.widgets.dialoge.einfuegen import BausteinDialog
             BausteinDialog(self.w, self.ed).exec()
 
 
@@ -453,8 +408,6 @@ class EinfuegenObjektBefehle:
         if not self.ed:
             return
         import re
-        from writer.werte import Bereich, Stelle
-        from writer.anbindung import bausteine
         wahl = _bearbeiten.auswahl(self.ed.kennung)
         if wahl.leer:
             a = _bearbeiten.dok_absatz_an_marke(self.ed.kennung)
@@ -465,7 +418,6 @@ class EinfuegenObjektBefehle:
                 self.ed.ansicht._befehl(lambda: _bearbeiten.aenderung_loeschen_von(self.ed.kennung, (a.id, start)))
                 self.ed.ansicht._befehl(lambda: bausteine.einfuegen(self.ed.kennung, b))
                 return
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         self._bausteine_fuellen(m)
         self._popup(m)

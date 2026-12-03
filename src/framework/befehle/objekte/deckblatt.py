@@ -7,6 +7,7 @@ from core.dokument.abschnitte import deckblatt as modell
 from framework.anbindung import Daten, fest
 from framework.befehle.aenderung import ausfuehren
 from framework.schnittstellen.datentypen import DeckblattTextfeld
+from core.formatierung.schrift import standard_engine
 
 NAMEN: tuple[str, ...] = tuple(modell.NAMEN)
 EIGENES_BILD = "Eigenes Bild"                 # Kennzeichen eines Deckblatts aus einer eigenen Bilddatei
@@ -20,7 +21,6 @@ def kennzeichen(name: str = EIGENES_BILD) -> tuple[tuple[str, Mapping[str, Daten
 
 def textfelder(name: str, blatt_b: float, blatt_h: float, quer: bool) -> tuple[DeckblattTextfeld, ...]:
     """Die Platzhalter der Gestaltung ``name`` als frei platzierbare Textfelder für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte)."""
-    from core.formatierung.schrift import standard_engine
     return tuple(DeckblattTextfeld(fest(t.daten), t.x, t.y, t.breite, t.hoehe)
                  for t in modell.textfelder(name, blatt_b, blatt_h, quer, standard_engine()))
 

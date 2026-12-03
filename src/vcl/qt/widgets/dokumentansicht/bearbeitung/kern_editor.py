@@ -9,7 +9,7 @@ from __future__ import annotations
 from PySide6.QtCore import QObject, Signal
 from writer import hauptfenster as _dokumente
 from writer.funktionen import bearbeiten as _bearbeiten
-from vcl.qt.widgets.dokumentansicht.ansicht import DokumentAnsicht
+from vcl.qt.widgets.dokumentansicht.ansicht import DokumentAnsicht, AbsatzSymbol
 from vcl.qt.widgets.dokumentansicht.bearbeitung.editor_absatzformat import AbsatzformatTeil
 from vcl.qt.widgets.dokumentansicht.bearbeitung.editor_abschnitte import AbschnitteTeil
 from vcl.qt.widgets.dokumentansicht.bearbeitung.editor_anmerkungen import AnmerkungenTeil
@@ -84,7 +84,6 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self.tabellen_verbinden()
         self.ansicht.formular_hook = self._formular_klick
         self.ansicht.gliederung_hook = lambda d: self.gliederung and self.gliederung_ebene(d)
-        from vcl.qt.widgets.dokumentansicht.ansicht import AbsatzSymbol
         self._absatz_symbol = AbsatzSymbol(self)
         self.ansicht.freiAuswahlGeaendert.connect(self.freiAuswahlGeaendert)
         self.ansicht.noteAngeklickt.connect(self.noteAngeklickt)

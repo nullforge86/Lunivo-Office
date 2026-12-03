@@ -7,7 +7,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baus
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft, rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import raender, reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -15,14 +15,14 @@ import json
 import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QGroupBox, QLabel, QLineEdit, QPushButton, QSpinBox, QWidget
-from system import pfade
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Kachelraster
 from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_MITTEL, ABSTAND_NORMAL, ABSTAND_PAAR, HOEHE_FELD, RAND_ABSCHNITT, RAND_KEIN, RAND_OPTIONEN_GRUPPE, RAND_SEITE_TITEL, RAND_ZEILE_LOCKER, RAND_ZEILE_PAAR, RAND_ZEILE_SPALTEN, SCHRIFT_UEBERSCHRIFT
+from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, ABSTAND_NORMAL, HOEHE_FELD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
 
 MIN_HOEHE = HOEHE_FELD                                      # Mindesthöhe der Bedienelemente (leicht zu treffen)
 
@@ -170,7 +170,6 @@ class _Seite(QWidget):
         k = knopf_baustein("standard", _t("optionen.gemeinsam.waehlen"))
 
         def waehle():
-            from vcl.qt.widgets.dialoge.dokument import Dateifenster
             ordner = Dateifenster.getExistingDirectory(self, text, e.text() or os.path.expanduser("~"))
             if ordner:
                 e.setText(ordner)

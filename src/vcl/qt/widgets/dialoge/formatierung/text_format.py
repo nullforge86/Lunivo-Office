@@ -16,6 +16,10 @@ import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_KNOPF_KLEIN, ICON_GROSS, ICON_TEXTFORMATLEISTE, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from writer.anbindung import formatwerte as F, zeichnen as ZW
+from vcl.qt.rendering.formen import raster_malen
 
 GROESSEN = (8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72)
 AUSRICHTUNG = (("links", "Linksbündig"), ("mitte", "Zentriert"), ("rechts", "Rechtsbündig"), ("block", "Blocksatz"))
@@ -79,11 +83,9 @@ class TextFormatLeiste(QWidget):
 
     def __init__(self, parent=None, *, absatz: bool = True):
         super().__init__(parent)
-        from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
         self.vor = self.nach = self.einzug = 0.0
         self.zeilen = 0.0
         v = spalte("eng", self)
-        from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
         z1 = FlussLayout(4); v.addLayout(z1)
         self.schrift = schrift_feld(); self.groesse = groesse_feld()
         self.groesse.setCurrentIndex(-1)
@@ -233,7 +235,6 @@ def zu_zeichen(w: dict) -> dict:
 
 def aus_zeichen(z: dict, standard_schrift: str = "", standard_groesse: float = 0.0) -> dict:
     """Die Werte eines Zeichenformats des Dokumentenmodells (zum Vorbelegen eines Zeichenfensters)."""
-    from writer.anbindung import formatwerte as F
     w = dict(TEXTFORMAT_ZEICHEN)
     fam = z.get("schrift")
     fam = fam[0] if isinstance(fam, (list, tuple)) and fam else fam
@@ -270,8 +271,6 @@ def zeichne_absaetze(p: QPainter, rect, absaetze: list[tuple[dict, dict, str]], 
     """Absätze (Absatzformat, Zeichenformat — beides Wörterbücher des Dokumentenmodells —, Text) in ein Rechteck zeichnen: die Vorschau der
     Formatierungsfenster. Gesetzt und gezeichnet wird vom Kern (über ``writer.anbindung.zeichnen``), nicht von Qt."""
     from PySide6.QtCore import QRectF
-    from vcl.qt.rendering.formen import raster_malen
-    from writer.anbindung import zeichnen as ZW
     feld = (float(rect.left()), float(rect.top()), float(rect.width()), float(rect.height()))
     p.save()
     p.setClipRect(rect)

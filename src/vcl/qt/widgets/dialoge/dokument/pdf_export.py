@@ -29,6 +29,7 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE as FELD_H, For
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_EXPORT_ABSCHNITT, ABSTAND_KLEIN, ABSTAND_NORMAL, ABSTAND_ZEILE, RAND_EXPORT_ABSCHNITT, RAND_EXPORT_FENSTER, RAND_EXPORT_SCHUTZ, RAND_EXPORT_SEITENZEILE, RAND_EXPORT_WEITERE, RAND_KEIN, RAND_OBEN_SEITE, RAND_ZEILE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.dialoge.dokument.speichern_fenster import datei_speichern
 
 RECHTE = [("aendern", _t("pdf.aendern_erlauben")), ("kopieren", _t("pdf.kopieren_erlauben")),
           ("kommentieren", _t("pdf.kommentare_hinzufuegen_erlauben"))]
@@ -205,7 +206,6 @@ class PdfExportAnsicht(QWidget):
             feld.setEnabled(an)
 
     def _durchsuchen(self) -> None:
-        from vcl.qt.widgets.dialoge.dokument.speichern_fenster import datei_speichern
         neu = datei_speichern(self, _t("pdf.pdf_datei_exportieren"), self.pfad.text().strip(), _t("pdf.pdf_dokument_pdf"))
         if neu:
             self.pfad.setText(neu); self._ersetzen_ok = neu

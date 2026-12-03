@@ -9,7 +9,7 @@ dem Baustein ``TabstoppDialog``. Nur, was Lunivo wirklich zeichnen und speichern
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -19,12 +19,15 @@ from PySide6.QtWidgets import (
 )
 
 from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
-from writer.anbindung import absatzoptionen as _absatzoptionen
+from writer.anbindung import absatzoptionen as _absatzoptionen, formatwerte as _formatwerte
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld, spin
-from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
+from vcl.qt.widgets.dialoge.dokument import TabstoppDialog, aus_absatz as tabs_aus_absatz
 from vcl.qt.widgets.dialoge.formatierung.text_format import AUSRICHTUNG, zeichne_absaetze
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_ABSATZ, RAND_KEIN
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_ABSATZ
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from writer.werte import px_zu_mm as px_to_mm
+from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
 
 ABSATZ = {"ausr": "links", "rtl": False, "einzug": 0.0, "rechts": 0.0, "erste": 0.0, "vor": 0.0, "nach": 0.0, "zeilen": 1.0,
           "zeilen_art": "faktor", "zeilen_pt": 12.0, "ebene": 0, "umbruch": False, "tabs": [], "opt": {}}
@@ -47,10 +50,6 @@ from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 def aus_absatz(af: dict, dokument) -> dict:
     """Die Werte eines wirksamen Absatzformats (Wörterbuch des Dokumentenmodells, siehe ``formatwerte.absatzformat``) für das Fenster (Gegenstück zu
     ``werte()``): Einzüge in mm, Abstände in pt, Zeilenabstand."""
-    from writer.anbindung import formatwerte as _formatwerte
-    from writer.anbindung import absatzoptionen as _absatzoptionen
-    from writer.werte import px_zu_mm as px_to_mm
-    from vcl.qt.widgets.dialoge.dokument import aus_absatz as tabs_aus_absatz
     art, wert = _formatwerte.zeilenabstand(af)
     links, rechts, erste = _formatwerte.einzuege(af)
     vor, nach = _formatwerte.abstaende(af)
@@ -65,7 +64,6 @@ def aus_absatz(af: dict, dokument) -> dict:
 
 def werte_von(editor, absatz) -> dict:
     """Die Fensterwerte des Absatzes ``absatz`` im Dokument des Editors."""
-    from writer.funktionen import bearbeiten as _bearbeiten
     return aus_absatz(_bearbeiten.absatzformat_von(editor.kennung, absatz.id), None)
 
 
@@ -213,7 +211,6 @@ class AbsatzDialog(PanelFaehig, QDialog):
         return o
 
     def _tabstopps(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         d = TabstoppDialog(self, self._tabs, self._tab_standard)
 
         def fertig() -> None:

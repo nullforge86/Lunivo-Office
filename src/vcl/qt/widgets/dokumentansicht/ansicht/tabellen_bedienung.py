@@ -19,6 +19,7 @@ from writer.funktionen import bearbeiten as ST
 from writer.funktionen.objekte import ganze_tabelle_gewaehlt, tabelle_gewaehlt_zustaende, tabellen_zustand
 from vcl.qt.widgets.bausteine.farben import GRIFF_FLAECHE, KNOPF_SYMBOLFARBE, TABELLE_AKZENT, TABELLE_AKZENT_FLAECHE, TABELLE_GRIFF_RAND
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG, STIFT_AUSWAHL, STIFT_BILDCHEN
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 GRIFF = 14.0                    # Seitenlänge der Griffe (Bildpunkte der Ansicht)
 RAND_TREFFER = 4.0              # Abstand zu einem Zellenrand, bis zu dem er getroffen wird
@@ -114,7 +115,6 @@ class TabellenBedienung:
     # ---- Zeichnen --------------------------------------------------------------------------------------------------------------------
     def tabellen_zeichnen(self, p: QPainter) -> None:
         """Griffe der Tabelle, die Vorschau beim Ziehen und die Stift-Vorschau (in Koordinaten der Ansicht)."""
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         p.save()
         p.setRenderHint(QPainter.Antialiasing)
         if tabellen_zustand(self.kennung) in tabelle_gewaehlt_zustaende():            # als Ganzes gewählte Zellen: die ganze Zellfläche getönt (auch leere Zellen)

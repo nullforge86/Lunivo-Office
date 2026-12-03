@@ -4,7 +4,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QPushButton
@@ -26,6 +26,9 @@ from vcl.qt.widgets.dialoge.ki.modell_zuweisung import modell_felder_fuellen
 
 from vcl.qt.widgets.seitenleisten.vorlagen import AufklappBereich
 from vcl.qt.widgets.dialoge.dokument.erstellen import ErstellenFenster
+from writer.funktionen.ki import verzoegerung_max, verzoegerung_min, verzoegerung_vorgabe
+from vcl.qt.widgets.menues.dropdown.auswahl import SymbolWahl
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import spin
 
 
 
@@ -95,9 +98,6 @@ class KIAssistentDialog(ErstellenFenster):
     ``werte()`` liefert ``(name, prompt, modus, mehr)``; der Befehl ``w_kiAssistentErstellen`` speichert mit ``art="fortlaufend"``."""
 
     def __init__(self, fenster):
-        from writer.funktionen.ki import verzoegerung_max, verzoegerung_min, verzoegerung_vorgabe
-        from vcl.qt.widgets.menues.dropdown.auswahl import SymbolWahl
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import spin
         t = TEXTE_ASSISTENT
         super().__init__(fenster, t["titel"], t["hinweis"], [e[0] for e in KD.vorlagen_assistent()], meldung=t["meldung"])
         g = self.gitter

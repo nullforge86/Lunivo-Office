@@ -42,6 +42,8 @@ from framework.ki.anbieter import KEEP_ALIVE_MIN, KEEP_ALIVE_MAX, NUM_CTX_STUFEN
 # Anweisungen bleiben unter dem bisherigen Importpfad verfügbar.
 from framework.ki.konfiguration import (NUR_ZEILEN as _NUR_ZEILEN, zettel as _zettel, steckbrief, anweisung_korrektur, anweisung_uebersetzung,
     anweisung_vorschlaege, ANWEISUNG_ZUSAMMENFASSUNG, ANWEISUNG_ANALYSE, anweisung_text_aktion)
+import framework.ki.anbieter as argos
+import framework.ki.dienst.ki_werkzeugschleife as WS
 
 
 
@@ -201,7 +203,6 @@ class KI:
     def uebersetzen(self, text, sprache) -> KiAntwort:
         """Je nach Modell der Aufgabe: Argos (lokal), KI oder Automatisch (KI wenn eingeschaltet, erlaubt und erreichbar, sonst lokal;
         schlägt die KI fehl, einmal lokal). Im Ergebnis steht ``methode`` („KI“ oder „Lokal“)."""
-        import framework.ki.anbieter as argos
         m = self.modell("uebersetzung")
         if m.startswith(ARGOS_MARKE):
             return argos.uebersetze(text, sprache)
@@ -275,7 +276,6 @@ class KI:
 
     def _chat_werkzeuge(self, system: str, verlauf: Sequence[JsonObjekt], server: Sequence[McpServer], modell: str, optionen: KiOptionen) -> KiAntwort:
         """Chat mit MCP-Werkzeugen über die OpenAI-kompatible Schnittstelle (Ollama und eigene Anbieter), siehe ``ki_werkzeugschleife``."""
-        import framework.ki.dienst.ki_werkzeugschleife as WS
         ziel = self._chat_ziel(modell)
         if ziel is None:
             return KiAntwort(fehler="Der gewählte Anbieter ist nicht mehr da.")

@@ -7,6 +7,12 @@ from writer.anbindung.freie_bilder_daten import rechteck as _objekt_rechteck
 from writer.anbindung.freie_bilder_daten import text_gerade
 from writer.anbindung.freie_bilder_daten import max_bildpunkte
 from writer.anbindung.freie_bilder_daten import schema
+import vcl.qt.rendering.formen.muster as M
+from vcl.qt.rendering.formen.textur import textur_bild
+from vcl.qt.rendering.formen.linie import STILE
+from vcl.qt.rendering.formen.anzeige import raster_malen
+from writer.anbindung import zeichnen as ZW
+from writer.werte import mm_zu_px as mm_to_px
 
 
 def _zu_gross(blob: bytes) -> bool:
@@ -133,10 +139,8 @@ def fuell_pinsel(fuell: dict | None, r: QRectF, fuellbild: QImage | None = None)
         g = QLinearGradient(r.topLeft(), r.bottomLeft()); g.setColorAt(0, hell); g.setColorAt(1, dunkel)
         return QBrush(g)
     if art == "muster":
-        import vcl.qt.rendering.formen.muster as M
         return M.pinsel(fuell.get("key", "rein"), fuell.get("farbe", Farbe.SCHWARZ), fuell.get("grund") or Farbe.WEISS)
     if art == "textur":
-        from vcl.qt.rendering.formen.textur import textur_bild
         return QBrush(textur_bild(fuell.get("key", "papier"), 64))
     if art == "bild" and fuellbild is not None and not fuellbild.isNull():
         return QBrush(fuellbild.scaled(int(max(1, r.width())), int(max(1, r.height()))))
@@ -147,7 +151,6 @@ def linien_stift(rand: dict):
     """Die Kontur eines Bildes als Stift (Stärke in Bildpunkten, Art wie bei den Linien)."""
     from PySide6.QtCore import Qt
     from PySide6.QtGui import QColor, QPen
-    from vcl.qt.rendering.formen.linie import STILE
     pen = QPen(QColor(rand.get("farbe", Farbe.WEISS)), float(rand.get("b", 1.0)))
     strich = STILE.get(rand.get("art", "einfach"), STILE["einfach"])[1]
     if isinstance(strich, tuple):
@@ -176,8 +179,6 @@ def _ueber_backend(p: QPainter, bild: QImage, r: QRectF, ellipse: bool, rand: di
     """Bild mit Füllung, Kontur, Drehung und Effekten über ``core.layout.drucklayout.ausgabe`` zeichnen. Vektorbilder (SVG, EMF/WMF) gehen mit ihren Originalbytes an das Backend."""
     q = BD.quelle_zu(bild)
     daten = q.daten if q is not None and q.format in ("svg", "emf", "wmf") and not q.nur_raster else _png_daten(bild)
-    from vcl.qt.rendering.formen.anzeige import raster_malen
-    from writer.anbindung import zeichnen as ZW
     platz = 0.75 * max(r.width(), r.height()) + 8 if (fx or dreh) else 8.0                                # Platz für Drehung und Effekte (Schatten, Leuchten, Spiegelung)
     kasten = (float(r.x()), float(r.y()), float(r.width()), float(r.height()))
     raster_malen(p, r, lambda f: ZW.bild(f, kasten, daten, ellipse, rand, dreh, fuell, _png_daten(fuellbild) if fuellbild is not None and not fuellbild.isNull() else None, fx),
@@ -201,7 +202,6 @@ def bild_zeichnen(p: QPainter, bild: QImage, r: QRectF, ellipse: bool = False, r
 # ---- Alle Bilder eines Blattes -----------------------------------------------------------------------------------------------
 def versatz_fuer(a: dict, r: QRectF, page, n: int) -> dict:
     """Die Angaben ``xh``/``yv`` (ohne Ausrichtung), mit denen das Bild im Rechteck ``r`` steht — zum Verschieben und Verändern der Größe."""
-    from writer.werte import mm_zu_px as mm_to_px
     bw, bh = mm_to_px(page.width_mm), mm_to_px(page.height_mm)
     ml, mt = mm_to_px(page.margin_left_mm), mm_to_px(page.margin_top_mm)
     null = dict(a, ah="", av="", xh=0.0, yv=0.0)

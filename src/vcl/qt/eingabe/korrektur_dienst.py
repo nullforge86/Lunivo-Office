@@ -12,11 +12,12 @@ import logging
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal
 
 import re
-from writer.anbindung import autokorrektur as _autokorrektur
+from writer.anbindung import autokorrektur as _autokorrektur, languagetool
 from writer.anbindung import fund as fundlib
 from writer.anbindung import pruefung as _pruefung
 from writer.anbindung import inkrement as _inkrement
 from writer.anbindung import vorhersage as _vorhersage
+import writer.funktionen.korrektur as V
 
 _log = logging.getLogger("lunivo.proofing")
 ART_REIHENFOLGE = {"fehler": 0, "tipp": 1, "hinweis": 2}
@@ -292,7 +293,6 @@ class WritingAssistant(QObject):
         vorschlaege: list = [(f.neu, f) for f in gefunden if f.neu]
         if not (wort and self.settings.vorschlaege_anzeigen()):
             return vorschlaege
-        import writer.funktionen.korrektur as V
         schon = {t for t, _f in vorschlaege}
         eigenes = (self.gelernt.daten.get("woerter") or {}).get(str(wort[0]).lower()) or ""
         for k in V.vorschlaege_fuer(wort[0], 6, eigenes):
@@ -370,7 +370,6 @@ class WritingAssistant(QObject):
 
     # ---- Gründlich prüfen (eigene Regeln + LanguageTool, wenn eingerichtet) -------------------
     def gruendlich(self) -> None:
-        from writer.anbindung import languagetool
         self.pruefen(voll=True)
         if not languagetool.verfuegbar():
             self.status.emit("Gründlich: LanguageTool ist nicht eingerichtet — es gelten die eigenen Regeln. "

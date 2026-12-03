@@ -13,7 +13,7 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QMenu
 
-from vcl.qt.rendering import formen as M
+from vcl.qt.rendering import formen as M, formen as S
 import writer.funktionen.objekte as MW
 from writer.anbindung.linie_daten import linienbreiten
 from vcl.qt.rendering.formen import Linie
@@ -27,6 +27,8 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_STIFT_FORMSTIL, STIFT_FORMSTIL_MAX
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_GROSS
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_OBJEKT, GROESSE_SPALTENRASTER_KACHEL, GROESSE_STRICHART_MENUEBILD, GROESSE_STRICHART_MENUESYMBOL, GROESSE_TEXTUR_MUSTER_KACHEL, GROESSE_VERLAUF_KACHEL, ICON_NORMAL
+import vcl.qt.rendering.formen as S_formen
+from vcl.qt.rendering.formen.bedienung import formstil
 
 
 def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRICHART_MENUEBILD)) -> QIcon:
@@ -35,6 +37,7 @@ def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRI
 
 from vcl.qt.rendering.formen import textur_bild as _textur  # noqa: E402
 from writer.anbindung import formen_stile_daten as _formen_stile_daten
+import vcl.qt.rendering.formen.freiobjekt as FO
 
 
 TEXTUREN = [("papier", "Papier"), ("granit", "Granit"), ("holz", "Holz"), ("stoff", "Stoff"), ("marmor", "Marmor"), ("sand", "Sand")]
@@ -116,8 +119,7 @@ class KonturMenue(FarbPalette):
 def formstil_werte(schluessel: str) -> dict:
     """Füllung und Kontur des Stils ``z{Zeile}{Spalte}`` für Bilder und Textfelder: {"fuell": …, "rand": …} (``None`` = keine). Die Werte kommen aus
     ``formen_stile.formstil`` (dasselbe Raster wie ``formStilRaster`` bei Formen); Effekte (3D) und Glanz gelten nur bei Formen."""
-    from vcl.qt.rendering import formen as S
-    w = S.formstil(int(schluessel[1]), int(schluessel[2]))
+    w = formstil(int(schluessel[1]), int(schluessel[2]))
     fuell = None
     if w["fuell"]:
         fuell = {"art": "verlauf" if w["fuell_art"] in ("verlauf", "glanz") else "farbe", "farbe": w["fuell"]}
@@ -126,10 +128,9 @@ def formstil_werte(schluessel: str) -> dict:
 
 def formstil_zeichner(schluessel: str):
     """Zeichnet die Kachel „Abc“ des Stils: Füllung (auch Verlauf), Rand und Schrift in passender Farbe."""
-    from vcl.qt.rendering import formen as S
 
     def zeichne(p: QPainter, r: QRectF) -> None:
-        w = S.formstil(int(schluessel[1]), int(schluessel[2]))
+        w = formstil(int(schluessel[1]), int(schluessel[2]))
         kachel = r.adjusted(DROPDOWN_INNEN_OBJEKT, DROPDOWN_INNEN_OBJEKT, -DROPDOWN_INNEN_OBJEKT, -DROPDOWN_INNEN_OBJEKT)
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         if w["fuell"]:
@@ -152,9 +153,25 @@ def formstil_zeichner(schluessel: str):
 
 def formstile(parent=None) -> RasterAuswahl:
     """Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“."""
-    import vcl.qt.rendering.formen as S
     m = RasterAuswahl(parent, spalten=len(_formen_stile_daten.spalten()), groesse=QSize(*GROESSE_SPALTENRASTER_KACHEL))
     for z in range(len(_formen_stile_daten.zeilen())):
         for s in range(len(_formen_stile_daten.spalten())):
             m.kachel(f"z{z}{s}", f"{_formen_stile_daten.zeilen()[z]} – {_formen_stile_daten.spalten()[s][0]}", formstil_zeichner(f"z{z}{s}"))
+    return m
+
+
+def formstile_menue(parent, editor_holen) -> RasterAuswahl:
+    """Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)."""
+    m = formstile(parent)
+
+    def waehlen(k: str) -> None:
+        ed = editor_holen()
+        if FO.art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
+            ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))
+        else:                                                                           # Bild, Textfeld, WordArt: Füllung und Rand
+            w = formstil_werte(k)
+            ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
+        m.close()
+    m.gewaehlt.connect(waehlen)
+    m.fuss("Weitere Effekte(O)…", lambda: editor_holen()._frei_effekte())
     return m

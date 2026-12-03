@@ -18,11 +18,14 @@ from typing import Callable
 
 from PySide6.QtCore import QEventLoop, Qt
 from PySide6.QtWidgets import QDialog, QFrame, QSizePolicy, QLabel, QScrollArea, QStackedWidget, QToolButton, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import felder_angleichen
+from vcl.qt.widgets.bausteine.interaktion.felder import felder_angleichen, kurze_gruppen_ins_raster
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.schrift import trennlinie
-from .panel_rahmen import PANEL_INHALT_RAND, rollflaeche
+from .panel_rahmen import PANEL_INHALT_RAND, rollflaeche, panel_kopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, GROESSE_PANELKNOPF, ICON_NORMAL, MARGIN_OBEN_GRUPPE_ZUSATZ, MARGIN_RECHTS_ZUSATZ_REITER, PADDING_GRUPPENTITEL, PADDING_GRUPPE_OBEN, PADDING_ZUSATZ_REITER, RAND_KEIN, SCHRIFT_KLEIN
+from vcl.qt.widgets.bausteine.rahmen.dialog import Knopfzeile
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import alle_flach
+from .schmal import schmal_machen
 
 
 class _Seite(QWidget):
@@ -50,7 +53,6 @@ class _Seite(QWidget):
     @staticmethod
     def _anheften(d: QDialog):
         """Die Knopfzeile des Fensters aus seinem Layout nehmen (sie bleibt mit dem Fenster verbunden)."""
-        from vcl.qt.widgets.bausteine.rahmen.dialog import Knopfzeile
         z = d.findChild(Knopfzeile)
         if z is None or z.parentWidget() is None or z.parentWidget().layout() is None:
             return None
@@ -87,7 +89,6 @@ def zusatz_knopf(symbol: str, tipp: str, aktion: Callable | None, name: str = ""
 def zusatz_kopf(*teile: QWidget) -> QWidget:
     """Die Titelzeile der Seitenleistenfenster samt Linie darunter: ``teile`` von links nach rechts; das erste QLabel/der Titel nimmt den freien Platz.
     Dünne Hülle um ``panel_kopf`` (``panel_rahmen.py``). Gemeinsam benutzt von ``ZusatzPanel`` und dem Bereich „Formatierung“ der Seitenleiste."""
-    from .panel_rahmen import panel_kopf
     return panel_kopf(*teile)
 
 
@@ -122,11 +123,8 @@ class ZusatzPanel(QWidget):
         d.setMinimumSize(0, 0)
         if hasattr(d, "passe_an"):
             d.passe_an(innen, self.verfuegbar_hoehe)                         # Fenster, die sich an den echten Platz anpassen (Farbraster, Vorschau, volle Höhe)
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import alle_flach
         alle_flach(d)                                                                  # alle Reiter im Fenster: dieselbe flache Leiste wie überall in der Seitenleiste
-        from vcl.qt.widgets.bausteine.interaktion.felder import kurze_gruppen_ins_raster
         kurze_gruppen_ins_raster(d)                                                    # kurze Ankreuzfelder/Optionen/Knöpfe untereinander → nebeneinander im Raster
-        from .schmal import schmal_machen
         breite = innen
         for _ in range(6):                                                              # was nicht in die Breite der Seitenleiste passt, bricht um
             schmal_machen(d, breite)

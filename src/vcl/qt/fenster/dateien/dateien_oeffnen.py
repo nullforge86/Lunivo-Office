@@ -11,7 +11,7 @@ from writer.werte import Dateifehler, KennwortNoetig
 from writer.anbindung import dateiformate as formats
 from writer.anbindung import dateizugriff as sicher_schreiben
 import writer.hauptfenster as dokumente
-from vcl.qt.widgets.dialoge.dokument import EingabeFenster
+from vcl.qt.widgets.dialoge.dokument import EingabeFenster, datei_waehlen
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
 
 
@@ -35,7 +35,6 @@ class DateienOeffnenBaustein:
 
     def open_dialog(self):
         start = self.settings.get("last_dir", os.path.expanduser("~"))
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         paths = datei_waehlen(self, "Öffnen", start, formats.open_filter(), mehrere=True)
         for p in paths:
             self.open_path(p)

@@ -6,42 +6,20 @@ from PySide6.QtGui import (QBrush, QColor, QImage, QLinearGradient, QPainter, QP
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
-from vcl.qt.rendering import formen as E
 import vcl.qt.rendering.formen as FB
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as T
 from writer.anbindung.diagramm_format_daten import fuell_dict
 from writer.anbindung.diagramm_format_daten import linie_keine
+from vcl.qt.rendering.wordart import zu_dict
+import writer.funktionen.objekte as BEW
 
-_BILDER: dict = {}                                                  # Text einer Bildfüllung → fertiges Bild (kleiner Zwischenspeicher der Oberfläche)
 from writer.anbindung.diagramm_format_daten import fx_nur_hinter
 from writer.anbindung.diagramm_format_daten import fx_schluessel
 from writer.anbindung.diagramm_format_daten import px_pt
 from writer.anbindung.diagramm_format_daten import effekt_von
 from writer.anbindung.diagramm_format_daten import feld_von
-
-
-def bild_kodieren(img: QImage, laengste_seite: int = 256) -> str:
-    """Ein Füllbild für die Daten des Diagramms: höchstens ``laengste_seite`` Bildpunkte, PNG, als Text (steckt im „lunivo:“-Titel der DOCX-Datei)."""
-    if img.isNull():
-        return ""
-    if max(img.width(), img.height()) > laengste_seite:
-        img = img.scaled(laengste_seite, laengste_seite, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-    ba = QByteArray(); buf = QBuffer(ba); buf.open(QIODevice.WriteOnly); img.save(buf, "PNG"); buf.close()
-    return base64.b64encode(bytes(ba)).decode("ascii")
-
-
-def bild_dekodieren(text: str) -> QImage:
-    if text not in _BILDER:
-        img = QImage()
-        try:
-            img.loadFromData(base64.b64decode(text), "PNG")
-        except (ValueError, TypeError):
-            pass
-        if len(_BILDER) > 16:
-            _BILDER.clear()
-        _BILDER[text] = img
-    return _BILDER[text]
+from vcl.qt.rendering.formen import bild_dekodieren
 
 
 def pinsel(fuell, r: QRectF | None = None) -> tuple[QBrush | None, float]:
@@ -157,8 +135,6 @@ def rahmen_zeichnen(p: QPainter, r: QRectF, linie: dict | None) -> None:
 # ---- Effekte ---------------------------------------------------------------------------------------------------------------------
 def fx_normal(fmt: dict | None) -> dict:
     """Die Effekte eines Teils im Format von ``bildeffekte`` (``True`` und ältere Angaben ergänzt)."""
-    from vcl.qt.rendering.wordart import zu_dict
-    import writer.funktionen.objekte as BEW
     fmt = fmt or {}
     fx = {}
     vorgabe = zu_dict(BEW.vorgabe())

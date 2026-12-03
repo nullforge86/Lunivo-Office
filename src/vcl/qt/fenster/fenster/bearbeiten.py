@@ -4,13 +4,23 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
-from vcl.qt.widgets.dialoge.dokument import EingabeFenster
+from vcl.qt.widgets.dialoge.dokument import EingabeFenster, TabstoppDialog, StimmeDialog
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
 from vcl.qt.widgets.dialoge.seite import PageSetupDialog
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER
 from vcl.qt.widgets.bausteine.abstaende import PROZENT_GANZ, SCHRIFT_OBERFLAECHE_MIN_PT
 from vcl.qt.fenster.fenster.gemeinsam import _QuickInfo
+from vcl.qt.widgets.dialoge.formatierung import AbsatzDialog, werte_an_marke
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
+from vcl.qt.widgets.menues.kontext import MiniLeiste
+import writer.funktionen.ansicht as SB
+import writer.formatierungswerkzeuge.schrift as W
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from writer.anbindung import vorlesen as v
+from vcl.qt.widgets.bausteine.symbole.bauteile import LeseEndeKnopf
+from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
 
 
 class BearbeitenBaustein:
@@ -45,12 +55,10 @@ class BearbeitenBaustein:
         e = self.current_editor()
         if not e:
             return
-        from vcl.qt.widgets.dialoge.formatierung import AbsatzDialog, werte_an_marke
         vorher = werte_an_marke(e)
         rtl = vorher["rtl"]
         vorher["tab_standard"] = e.standard_tab_mm()
         d = AbsatzDialog(self, vorher)
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         if ausfuehren(d):
             w = d.werte()
             if w["ebene"] != vorher["ebene"]:                       # die Gliederungsebene ist die Überschriftsebene des Absatzes
@@ -72,8 +80,6 @@ class BearbeitenBaustein:
         e = self.current_editor()
         if not e:
             return
-        from vcl.qt.widgets.dialoge.formatierung import werte_an_marke
-        from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
         standard = e.standard_tab_mm()
         d = TabstoppDialog(self, werte_an_marke(e)["tabs"], standard)
         if d.exec():
@@ -83,7 +89,6 @@ class BearbeitenBaustein:
 
 
     def _lesehilfe_auf(self, e):
-        from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
         s = self.settings
         papier = AUGENSCHUTZ_PAPIER if self.befehle.an_augenschutz() else PAPIERTOENE.get(s.get("lesehilfe/papier", "Weiß"), Farbe.WEISS)
         e.lesehilfe_setzen(papier,
@@ -98,7 +103,6 @@ class BearbeitenBaustein:
 
 
     def mini_zeigen(self, ed, pos, rechtsklick: bool = False, menue=None):
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import MiniLeiste
         if getattr(self, "_mini", None) is None:
             self._mini = MiniLeiste(self)
         if ed is None:
@@ -109,7 +113,6 @@ class BearbeitenBaustein:
 
     def markup_neu(self) -> None:
         """Markup- und Sprechblasen-Einstellungen haben sich geändert: Seitenrand für Blasen und Auszeichnung neu aufbauen."""
-        import writer.funktionen.ansicht as SB
         for t in self._doc_tabs():
             t.editor.blasen_setzen(SB.konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
             t.editor.ansicht.update()
@@ -122,7 +125,6 @@ class BearbeitenBaustein:
 
 
     def silbenfarben_anwenden(self, e=None):
-        import writer.formatierungswerkzeuge.schrift as W
         k = W.einstellung_lesen(self.settings)
         for ed in ([e] if e is not None else [t.editor for t in self._doc_tabs()]):
             ed.silbenfarben_setzen(k)
@@ -185,7 +187,6 @@ class BearbeitenBaustein:
             f.setPointSizeF(max(SCHRIFT_OBERFLAECHE_MIN_PT, self._app_font0.pointSizeF() * prozent / PROZENT_GANZ))
         if f != app.font():
             app.setFont(f)
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         faktor = {"klein": 0.8, "mittel": 1.0, "gross": 1.3}.get(self.settings.get("ui/icongroesse", "mittel"), 1.0)
         if abs(symbole.faktor() - faktor) > 1e-6:
             symbole.faktor_setzen(faktor)
@@ -216,7 +217,6 @@ class BearbeitenBaustein:
 
 
     def vorlesen(self, ab_hier: bool):
-        from writer.anbindung import vorlesen as v
         e = self.current_editor()
         if e is None:
             return
@@ -238,12 +238,10 @@ class BearbeitenBaustein:
 
 
     def stimme_waehlen(self):
-        from writer.anbindung import vorlesen as v
         liste = v.stimmen()
         if not liste:
             QMessageBox.information(self, "Stimme", "Es ist keine Stimme eingerichtet. Siehe dokumentation/benutzerhandbuch/installation.md.")
             return
-        from vcl.qt.widgets.dialoge.dokument import StimmeDialog
         d = StimmeDialog(self, liste, self.settings.get(v.einstellung_stimme(), ""), self.settings.get_int(v.einstellung_tempo(), 0),
                          v.tempo_grenzen())
         if d.exec():
@@ -299,16 +297,12 @@ class BearbeitenBaustein:
         if hasattr(sb, "lesen_ende"):
             sb.lesen_ende.setVisible(self.lesemodus)
         if not hasattr(self, "_lese_ende"):
-            from vcl.qt.widgets.bausteine.symbole.bauteile import LeseEndeKnopf
             self._lese_ende = LeseEndeKnopf(self, self.toggle_lesemodus)
         self._lese_ende.zeigen(self.lesemodus)
         self.ansicht_anzeigen()
 
 
     def set_theme(self, wahl: str):
-        from vcl.qt.widgets.bausteine.farben.thema import apply_theme
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-        from vcl.qt.widgets.bausteine.farben.thema import weich_setzen
         self.settings.set("theme", wahl)
         weich_setzen(self.settings.get_bool("ui/weich", False))
         QApplication.setOverrideCursor(Qt.WaitCursor)               # das Umstellen dauert einen Moment: Sanduhr statt scheinbarem Stillstand

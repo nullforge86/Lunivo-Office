@@ -12,6 +12,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, wer
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_QUADRAT, GROESSE_RASTER_DATEIEN, HOEHE_KNOPF_HOCH, HOEHE_LISTE_MITTEL, ICON_GROSS, ICON_LISTE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 
 class HyperlinkDialog(PanelFaehig, QDialog):
@@ -29,7 +30,6 @@ class HyperlinkDialog(PanelFaehig, QDialog):
         from PySide6.QtWidgets import (
             QFileSystemModel, QInputDialog, QListView, QPushButton, QStackedWidget, QToolButton, QTreeWidget, QTreeWidgetItem, QWidget,
         )
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         self._os, self._QInputDialog = os, QInputDialog
         self.setWindowTitle("Hyperlink")
         self.tipp = ""

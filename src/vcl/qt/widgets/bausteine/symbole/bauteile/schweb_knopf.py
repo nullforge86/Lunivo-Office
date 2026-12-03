@@ -9,8 +9,7 @@ from PySide6.QtWidgets import QToolButton
 import vcl.qt.widgets.bausteine.symbole.bauteile.symbole as symbole
 
 
-from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_SCHWEBKNOPF, ICON_SCHWEBKNOPF, RADIUS_MITTEL
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_SCHWEBKNOPF, ICON_SCHWEBKNOPF
 class SchwebKnopf(QToolButton):
     RAND = 16
 

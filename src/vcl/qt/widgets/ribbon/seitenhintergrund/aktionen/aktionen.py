@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from writer.werkzeugleisten.seitenhintergrund.aktionen import UNVERAENDERT, abschnitt_wasserzeichen
+from vcl.qt.widgets.dialoge.einfuegen import WasserzeichenDialog
 
 
 class SeitenhintergrundAktionen:
@@ -21,7 +22,6 @@ class SeitenhintergrundAktionen:
     def wasserzeichen(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import WasserzeichenDialog
         e = self.ed
         d = WasserzeichenDialog(self.w, e.abschnitt_seite().watermark or e.page.watermark, e.abschnitt_seite(),
                                 str(self.w.settings.get("last_dir", "") or ""))

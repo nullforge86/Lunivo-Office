@@ -9,6 +9,7 @@ from writer.anbindung import absatzoptionen as _absatzoptionen
 from writer.anbindung import formatwerte as _formatwerte
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
+from vcl.qt.rendering.formen import Linie
 
 LISTEN_ART = {"bullet": "disc", "number": "dezimal"}
 
@@ -143,7 +144,6 @@ class AbsatzformatTeil:
 
     # ---- Rahmen und Schattierung -----------------------------------------------------------------------------------------------------
     def absatzrahmen(self):
-        from vcl.qt.rendering.formen import Linie
         return Linie.aus_text(_bearbeiten.wirksames_absatzformat(self.kennung).get("rahmen"))
 
     def absatzrahmen_setzen(self, text) -> None:

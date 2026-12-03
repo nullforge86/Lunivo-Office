@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 from typing import NamedTuple
+from core.geometrie import Point, Rect
+from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.formatierung.schrift import standard_engine
 
 
 class Flaeche(NamedTuple):
@@ -30,9 +33,6 @@ class Rechteck(NamedTuple):
 
 
 def _malen(flaeche: Flaeche, zeichne) -> Rasterbild:
-    from core.geometrie import Point
-    from core.layout.drucklayout.ausgabe.ziele import RasterZiel
-    from core.formatierung.schrift import standard_engine
     b, h, faktor, x, y, grund = flaeche
     ziel = RasterZiel(standard_engine(), b, h, faktor, tuple(grund))
     if x or y:
@@ -43,5 +43,4 @@ def _malen(flaeche: Flaeche, zeichne) -> Rasterbild:
 
 
 def _rect(r: Rechteck):
-    from core.geometrie import Rect
     return Rect(float(r[0]), float(r[1]), float(r[2]), float(r[3]))

@@ -8,6 +8,13 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.fenster.befehle.hilfen import farbfeld
+from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from writer import referenzwerkzeuge as RW
+from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
+from writer.anbindung import tabellenstil as TS
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from writer.werte import px_zu_mm as px_to_mm
 
 
 class TabellenFormatBefehle:
@@ -25,8 +32,6 @@ class TabellenFormatBefehle:
         e, t = self._tab()
         if not t:
             return
-        from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = RahmenSchattierungDialog(self.w, rahmen=e.tabelle_rahmen_lesen(), fuell=e.zell_fuellung(), mit_seitenrand=False, innen_h=False, fuer=["Tabelle"])
         if ausfuehren(d):
             self._tabelle_rahmen_schattierung_anwenden(e, d.rahmen(), d.schattierung()[0])
@@ -44,8 +49,6 @@ class TabellenFormatBefehle:
         e, t = self._tab()
         if not t:
             return
-        from writer import referenzwerkzeuge as RW
-        from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
         try:
             eigene = [str(x) for x in json.loads(self.w.settings.get("verweise/beschriftungen", "[]") or "[]")]
         except (ValueError, TypeError):
@@ -68,8 +71,6 @@ class TabellenFormatBefehle:
 
     # Tabellenformatvorlagen und Formatoptionen
     def menue_tabelleVorlagen(self):
-        from writer.anbindung import tabellenstil as TS
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for n, (kopf, _s, streifen, _r) in TS.vorlagen().items():
             m.eintrag(n, lambda n=n: self._tabelle_vorlage(n), symbol=farbfeld(kopf or streifen or Farbe.WEISS))
@@ -129,7 +130,6 @@ class TabellenFormatBefehle:
     def zelleRechts(self, k=None): self._zelle_waagrecht("rechts")
 
     def menue_tabelleAutoAnpassen(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("An Inhalt anpassen", lambda: self._tabelle_anpassen("inhalt"))
         m.eintrag("An Fenster anpassen", lambda: self._tabelle_anpassen("fenster"))
@@ -170,7 +170,6 @@ class TabellenFormatBefehle:
 
     def tabelleMasseLesen(self):
         """(Breite der Spalte, Höhe der Zeile) der Schreibmarke in mm für die Zahlenfelder des Bandes; ``None`` außerhalb einer Tabelle."""
-        from writer.werte import px_zu_mm as px_to_mm
         e, t = self._tab()
         if not t:
             return None
@@ -196,7 +195,6 @@ class TabellenFormatBefehle:
         e.tabelle_gitternetz()
 
     def menue_tabelleTextrichtung(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("Waagrecht (links nach rechts)", lambda: self._tabelle_richtung("ltr"))
         m.eintrag("Rechts nach links", lambda: self._tabelle_richtung("rtl"))

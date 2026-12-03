@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from PySide6.QtGui import QColor, QImage, QPainter
 
 from vcl.qt.widgets.bausteine.farben import Farbe
+from vcl.qt.drucken.drucken import Ausgabe
 
 FORMATE = {"JPG": ("jpg", "JPG"), "PNG": ("png", "PNG"), "BMP": ("bmp", "BMP"), "TIF": ("tif", "TIFF")}
 QUALITAET = [("Normal", 96), ("Standard", 150), ("Hoch", 200), ("Sehr hoch", 300)]
@@ -51,7 +52,6 @@ def bilder_schreiben(kennung: int, name: str, wahl: BildWahl) -> list[str]:
 
     ``kennung`` benennt das Dokument im Framework; gesetzt und gezeichnet wird es von derselben Layout-Engine und demselben Renderer wie die
     Zeichenfläche, der Druck und das PDF (``drucken.Ausgabe``)."""
-    from vcl.qt.drucken.drucken import Ausgabe
     endung = FORMATE[wahl.format][0]
     stamm = os.path.join(wahl.ordner, os.path.splitext(os.path.basename(name))[0] or "Dokument")
     faktor = wahl.dpi / 96

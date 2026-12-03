@@ -9,7 +9,7 @@ from vcl.qt.widgets.menues.dropdown.objektmenues import KLAPPEN
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.dropdown import DropdownKnopf
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_BANDKNOPF_ICON_KLEIN, ICON_GROSS
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_BANDKNOPF_ICON_KLEIN
 
 from vcl.qt.widgets.ribbon.band_bausteine import _kurz, _mit_kuerzel, _zweizeilig
 

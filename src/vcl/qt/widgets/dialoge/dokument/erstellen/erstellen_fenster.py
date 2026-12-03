@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 
 from PySide6.QtWidgets import QDialog, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QWidget
 

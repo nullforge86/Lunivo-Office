@@ -10,6 +10,11 @@ from collections.abc import Mapping, Sequence
 from framework.anbindung import Daten
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from framework.sitzungen import sitzung as _steuerung
+from core.bearbeitung import BearbeitungsFehler
+from core.dokument import Auswahl, Position
+from core.dokument.abschnitte import HeaderFooter, PageSettings
+from core.formatierung.schrift import ruby_text
+from core.tabellen.formatierung import VORLAGEN, zeilengrund
 
 Stelle = tuple[int, int]
 Bereich = tuple[Stelle, Stelle]
@@ -23,7 +28,6 @@ def _sitzung(kennung: int):
 
 
 def _tun(kennung: int, tat) -> bool:
-    from core.bearbeitung import BearbeitungsFehler
     try:
         tat(_sitzung(kennung))
     except BearbeitungsFehler:
@@ -32,7 +36,6 @@ def _tun(kennung: int, tat) -> bool:
 
 
 def _wert(kennung: int, tat):
-    from core.bearbeitung import BearbeitungsFehler
     try:
         return tat(_sitzung(kennung))
     except BearbeitungsFehler:
@@ -48,17 +51,14 @@ def _l(folge):
 
 
 def _auswahl(b):
-    from core.dokument import Auswahl, Position
     return None if b is None else Auswahl(Position(*b[0]), Position(*b[1]))
 
 
 def _stelle(st):
-    from core.dokument import Position
     return None if st is None else Position(*st)
 
 
 def _seite(felder: Mapping):
-    from core.dokument.abschnitte import HeaderFooter, PageSettings
     return PageSettings(**{k: HeaderFooter(**v) if k in KOPF_FUSS and isinstance(v, Mapping) else v for k, v in felder.items()})
 
 
@@ -75,13 +75,11 @@ def loeschen(kennung: int, bereich: Bereich | None = None) -> bool:
 
 def loeschen_bis(kennung: int, ziel: Stelle) -> bool:
     """Von der Schreibmarke bis ``ziel`` löschen."""
-    from core.dokument import Auswahl
     return _tun(kennung, lambda s: s.loeschen(Auswahl(s.auswahl.kopf, _stelle(ziel))))
 
 
 def loeschen_von(kennung: int, anfang: Stelle) -> bool:
     """Von ``anfang`` bis zur Schreibmarke löschen."""
-    from core.dokument import Auswahl
     return _tun(kennung, lambda s: s.loeschen(Auswahl(_stelle(anfang), s.auswahl.kopf)))
 
 
@@ -154,7 +152,6 @@ def link_setzen(kennung: int, ziel: str, text: str | None = None, tipp: str = ""
 
 def leittext_setzen(kennung: int, teile: Sequence[tuple[str, str, Mapping[str, Daten]]]) -> bool:
     """Phonetisches Leitzeichen: die Auswahl durch die Textstücke mit ihrem Leittext ersetzen; je Stück (Basis, Leittext, Ausrichtung/Abstand/Größe)."""
-    from core.formatierung.schrift import ruby_text
 
     def tat(s):
         with s.gruppe("Phonetisches Leitzeichen"):
@@ -367,7 +364,6 @@ def zelle_teilen(kennung: int, tabellen_id: int, zeile: int, spalte: int, zeilen
 
 def tabellenvorlage_anwenden(kennung: int, tabellen_id: int, name: str, kopf: bool, streifen: bool, spalte: bool, rahmenfarbe: str) -> bool:
     """Eine Tabellenvorlage (Füllungen, Fettdruck, Rahmen) auf die Zellen anwenden; die Optionen bleiben an der Tabelle gespeichert."""
-    from core.tabellen.formatierung import VORLAGEN, zeilengrund
     kopf_fill, kopf_schrift, streifen_fill, rahmen = VORLAGEN[name]
 
     def tat(s):

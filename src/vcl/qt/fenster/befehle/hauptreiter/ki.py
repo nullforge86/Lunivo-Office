@@ -2,6 +2,11 @@
 from __future__ import annotations
 
 from PySide6.QtWidgets import QMenu
+from vcl.qt.widgets.dialoge.ki import SchnelleAktionDialog, KIAssistentDialog, KIEinstellungenDialog, ErgebnisseDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from writer.anbindung import vorlesen as v
+from vcl.qt.widgets.dialoge.dokument.aenderungen import AenderungsFenster
 
 
 class KIBefehle:
@@ -11,7 +16,6 @@ class KIBefehle:
     # ---- KI: Schnelle KI-Aktionen und fortlaufende Assistenten -----------------------------------------------------------
     def w_schnelleAktionErstellen(self, k=None):
         """„Schnelle KI-Aktion erstellen“: ein Eintrag (art „aktion“) in der Liste der Assistenten."""
-        from vcl.qt.widgets.dialoge.ki import SchnelleAktionDialog
         d = SchnelleAktionDialog(self.w)
         if d.exec():
             e = self.w.ki.konfig.assistent_hinzufuegen(*d.werte())
@@ -22,8 +26,6 @@ class KIBefehle:
     def w_kiAssistentErstellen(self, k=None):
         """„Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (vcl/qt/widgets/dialoge/ki/ki_aktions_dialoge.py); ``werte()`` liefert die Felder für
         ``konfig.assistent_hinzufuegen(name, prompt, modus, **mehr)`` mit ``art="fortlaufend"``."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.ki import KIAssistentDialog
         d = KIAssistentDialog(self.w)
         if ausfuehren(d):
             name, prompt, modus, mehr = d.werte()
@@ -34,7 +36,6 @@ class KIBefehle:
 
     def menue_assistenten(self):
         """Das Menü „KI-Aktionen“: Schnelle KI-Aktionen und fortlaufende Assistenten (mit Haken an/aus) getrennt, neu anlegen, entfernen, Ergebnisse."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
 
         def fuellen():
@@ -66,7 +67,6 @@ class KIBefehle:
 
     def menue_silbenTrennungMenue(self):
         """Zur Silbentrennung: wo man die Trennstriche sieht (die Bearbeitungsansicht zeigt sie nicht) und die Einstellungen."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("Trennstriche in der Druckvorschau ansehen", self.silbentrennungVorschau)
         m.eintrag("Einstellungen der Silbentrennung …", lambda: self.w.show_options("sprache"))
@@ -78,7 +78,6 @@ class KIBefehle:
 
 
     def menue_silbenMenue(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         m.eintrag("Silben einstellen …", self.silbenEinstellen)
         return m
@@ -94,7 +93,6 @@ class KIBefehle:
 
 
     def vorlesenStopp(self, k=None):
-        from writer.anbindung import vorlesen as v
         v.beenden()
         self.w.lbl_msg.setText("Vorlesen angehalten.")
 
@@ -124,8 +122,6 @@ class KIBefehle:
     def w_chatUmschalten(self, k=None): self.w.chat_oeffnen("")
 
     def _ki_einstellungen(self, reiter: int) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
         ausfuehren(KIEinstellungenDialog(self.w, reiter))
 
 
@@ -140,8 +136,6 @@ class KIBefehle:
 
     def w_kiVergleich(self, k=None, nr=None):
         """Vorher/Nachher-Fenster einer KI-Antwort (Kennung ``nr`` der Chat-Nachricht) in der Seitenleiste."""
-        from vcl.qt.widgets.dialoge.dokument.aenderungen import AenderungsFenster
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         dienst = self.w.ki
         index = dienst.antwort_index(nr)
         if index is None:
@@ -150,7 +144,6 @@ class KIBefehle:
 
 
     def w_kiErgebnisse(self, k=None):
-        from vcl.qt.widgets.dialoge.ki import ErgebnisseDialog
         ErgebnisseDialog(self.w).exec()
 
 

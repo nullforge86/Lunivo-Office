@@ -8,6 +8,9 @@ from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
 from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
+from writer import vorlagenkatalog as stile
+from vcl.qt.widgets.dialoge.formatvorlagen import FormatvorlageDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
 
 
 class TextVorlagenBefehle:
@@ -22,7 +25,6 @@ class TextVorlagenBefehle:
     def _taste_belegt(self, taste: str, eigene: str | None = None) -> str | None:
         """Name dessen, was die Tastenkombination schon hat (Befehl im Fenster oder andere Vorlage), sonst None."""
         from PySide6.QtGui import QAction, QKeySequence
-        from writer import vorlagenkatalog as stile
         seq = QKeySequence(taste)
         for a in self.w.findChildren(QAction):
             if any(s == seq for s in a.shortcuts()):
@@ -34,9 +36,6 @@ class TextVorlagenBefehle:
 
     def neueFormatvorlage(self, k=None):
         """Fenster „Neue Formatvorlage“ (Baukasten); die Werte kommen vom Absatz an der Schreibmarke."""
-        from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.dialoge.formatierung import FormatvorlageDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = FormatvorlageDialog(self.w, start=(self.ed.stil_aus_auswahl() if self.ed else None), belegt=self._taste_belegt,
                                 standard_tab_mm=self.ed.standard_tab_mm() if self.ed else None)
         if not ausfuehren(d):
@@ -56,9 +55,6 @@ class TextVorlagenBefehle:
 
     def formatvorlageAendern(self, name: str):
         """Rechtsklick auf eine Vorlage in der Galerie ▸ Ändern …: dasselbe Fenster, der Name steht fest."""
-        from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.dialoge.formatierung import FormatvorlageDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = FormatvorlageDialog(self.w, aendern=name, belegt=self._taste_belegt, standard_tab_mm=self.ed.standard_tab_mm() if self.ed else None)
         if not ausfuehren(d):
             return
@@ -80,7 +76,6 @@ class TextVorlagenBefehle:
         self._stile_fertig()
 
     def formatvorlageLoeschen(self, name: str):
-        from writer import vorlagenkatalog as stile
         if not stile.ist_eigen(name):
             return
         if QMessageBox.question(self.w, "Formatvorlage löschen", f"„{name}“ löschen? Absätze behalten ihr Aussehen, gelten aber wieder als „Standard“.") != QMessageBox.Yes:

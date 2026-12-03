@@ -10,7 +10,7 @@ from writer.ueberpruefung.korrektur.band import VORLESEN
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche, ausfuehren_im_stapel, Werkbank
 from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
@@ -19,6 +19,9 @@ from vcl.qt.widgets.bausteine.farben import FUSSNOTE_VIOLETT
 from vcl.qt.widgets.bausteine.schrift import hinweis_label, marke_faerben
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SEITENLEISTE_PANEL, BREITE_VERFOLGEN_KNOPF, HOEHE_FELD, HOEHE_TEXT_MITTEL, PADDING_MARKE, RADIUS_MARKE, SCHRIFT_KLEIN
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import KommentarKarte, SEITEN, _datum
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_feld import SuchenFeld
+from writer.funktionen.ansicht import karten_pt
+from writer.funktionen import bearbeiten as _bearbeiten
 
 
 TITEL = {"suche": "Suchen und ersetzen", "kommentare": "Kommentare", "ueberschriften": "Überschriften", "aenderungen": "Änderungen",
@@ -102,7 +105,6 @@ class NavigationPanel(QWidget):
 
     # ---- Suchen und ersetzen (Reiter Suchen, Ersetzen, Gehe zu — siehe suchen_feld.py) ----------------------------------------------------
     def _bau_suche(self) -> PanelRahmen:
-        from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_feld import SuchenFeld
         r = PanelRahmen(TITEL["suche"])
         self.suchen_feld = SuchenFeld(self.get_editor, self.unterfenster)
         self.suchen_feld.schliessen.connect(self.hide)
@@ -118,7 +120,6 @@ class NavigationPanel(QWidget):
 
     def unterfenster(self, d) -> bool:
         """Ein Unterfenster (Schriftart, Absatz … für „Format“) als Seite hier in der linken Leiste zeigen — die rechte Seitenleiste bleibt zu."""
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren_im_stapel
         return ausfuehren_im_stapel(self.stapel, d, self.width() - 36, max(300, self.height() - 140))
 
     def suche_zeigen(self, text: str = "", reiter: str = "Suchen", element: str = "") -> None:
@@ -262,7 +263,6 @@ class NavigationPanel(QWidget):
                       "oben": (lambda e: e[0]["von"], False), "unten": (lambda e: e[0]["von"], True)}[self.sortierung]
         eintraege.sort(key=schluessel[0], reverse=schluessel[1])
         for i, (b, k) in enumerate(eintraege):
-            from writer.funktionen.ansicht import karten_pt
             karte = KommentarKarte(b, k, ed, self.aktualisieren, karten_pt(self._einstellung("kommentare/schrift", "mittel")),
                                    bearbeiten=int(b["wert"]) == self._bearbeite, speichern=self._bearbeiten_speichern,
                                    abbrechen=self._bearbeiten_abbrechen, bearbeite_los=self.kommentar_bearbeiten)
@@ -337,7 +337,6 @@ class NavigationPanel(QWidget):
             self.leer.show()
             return
         eltern = {0: self.baum.invisibleRootItem()}
-        from writer.funktionen import bearbeiten as _bearbeiten
         n = 0
         for pos, lvl, titel in _bearbeiten.ueberschriften(ed.kennung):
             it = QTreeWidgetItem([titel])
@@ -467,7 +466,6 @@ class NavigationPanel(QWidget):
     def _bau_vorlesen(self) -> PanelRahmen:
         r = PanelRahmen(TITEL["vorlesen"])
         if self.fenster is not None:
-            from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Werkbank
             wb = Werkbank(self.fenster, "Lesen", nur=VORLESEN)
             r.inhalt.addWidget(wb, 1)
             self.vorlesen_zeilen = wb

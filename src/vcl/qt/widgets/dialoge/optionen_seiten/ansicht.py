@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 
-from vcl.qt.widgets.bausteine.farben import eigenschaft, rolle as _rolle
+from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
 
@@ -21,7 +21,7 @@ from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_ANSICHT_PROBE_PT
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, HOEHE_FELD, HOEHE_WAHLKARTE, ICON_NORMAL, RAND_ABSCHNITT, RAND_ZEILE_LOCKER, SCHRIFT_HINWEIS
+from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD, ICON_NORMAL
 
 
 anmelden("optionen", "anzeige", "optionen.seite.anzeige", "_ansicht", 20)

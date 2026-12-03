@@ -1,5 +1,6 @@
 """Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste über der Auswahl, Kontextmenü an der Stelle."""
 from __future__ import annotations
+from vcl.qt.widgets.menues.kontext import menue_bauen, objektmenue_bauen
 
 
 class MenueTeil:
@@ -17,9 +18,7 @@ class MenueTeil:
         """Das Rechtsklickmenü an der Stelle zeigen (Text, Tabelle oder gewähltes Objekt); die Schreibhilfe ergänzt Vorschläge, die Minileiste steht daneben."""
         if self.fenster is None:
             return
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import menue_bauen
         if self.objekt_gewaehlt() is not None:
-            from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import objektmenue_bauen
             m = objektmenue_bauen(self, self.fenster)
         else:
             m = menue_bauen(self, self.fenster)

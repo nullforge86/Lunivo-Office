@@ -8,6 +8,8 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.rendering.formen.bedienung import datum_feldanweisung, datum_text, DATUM_SPRACHEN
 
 
 class DatumDialog(PanelFaehig, QDialog):
@@ -16,13 +18,12 @@ class DatumDialog(PanelFaehig, QDialog):
     def __init__(self, parent, sprache: str = "de_DE"):
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         self.setWindowTitle("Datum und Uhrzeit")
         v = _spalte("standard", self)
         g = FormularGitter(); v.addLayout(g)
         self.liste = QListWidget(); self.liste.setAccessibleName("Verfügbare Formate")
         self.sprache = Auswahlfeld(); self.sprache.setAccessibleName("Sprache")
-        for k, (t, _f) in E.DATUM_SPRACHEN.items():
+        for k, (t, _f) in DATUM_SPRACHEN.items():
             self.sprache.addItem(t, k)
         self.sprache.setCurrentIndex(max(0, self.sprache.findData(sprache)))
         self.auto = haken("standard", "&Automatisch aktualisieren")
@@ -42,8 +43,8 @@ class DatumDialog(PanelFaehig, QDialog):
 
     def _fuellen(self, *_):
         self.liste.clear()
-        for fmt in E.DATUM_SPRACHEN[self._loc()][1]:
-            it = QListWidgetItem(E.datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
+        for fmt in DATUM_SPRACHEN[self._loc()][1]:
+            it = QListWidgetItem(datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
         self.liste.setCurrentRow(0)
 
     def ergebnis(self) -> str:
@@ -53,7 +54,7 @@ class DatumDialog(PanelFaehig, QDialog):
     def feldanweisung(self) -> str | None:
         """Bei „Automatisch aktualisieren“ die Feldanweisung (DATE/TIME), sonst None."""
         it = self.liste.currentItem()
-        return E.datum_feldanweisung(it.data(Qt.UserRole)) if it and self.auto.isChecked() else None
+        return datum_feldanweisung(it.data(Qt.UserRole)) if it and self.auto.isChecked() else None
 
 
 class DatumDialog(PanelFaehig, QDialog):
@@ -62,13 +63,12 @@ class DatumDialog(PanelFaehig, QDialog):
     def __init__(self, parent, sprache: str = "de_DE"):
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         self.setWindowTitle("Datum und Uhrzeit")
         v = _spalte("standard", self)
         g = FormularGitter(); v.addLayout(g)
         self.liste = QListWidget(); self.liste.setAccessibleName("Verfügbare Formate")
         self.sprache = Auswahlfeld(); self.sprache.setAccessibleName("Sprache")
-        for k, (t, _f) in E.DATUM_SPRACHEN.items():
+        for k, (t, _f) in DATUM_SPRACHEN.items():
             self.sprache.addItem(t, k)
         self.sprache.setCurrentIndex(max(0, self.sprache.findData(sprache)))
         self.auto = haken("standard", "&Automatisch aktualisieren")
@@ -88,8 +88,8 @@ class DatumDialog(PanelFaehig, QDialog):
 
     def _fuellen(self, *_):
         self.liste.clear()
-        for fmt in E.DATUM_SPRACHEN[self._loc()][1]:
-            it = QListWidgetItem(E.datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
+        for fmt in DATUM_SPRACHEN[self._loc()][1]:
+            it = QListWidgetItem(datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
         self.liste.setCurrentRow(0)
 
     def ergebnis(self) -> str:
@@ -99,4 +99,4 @@ class DatumDialog(PanelFaehig, QDialog):
     def feldanweisung(self) -> str | None:
         """Bei „Automatisch aktualisieren“ die Feldanweisung (DATE/TIME), sonst None."""
         it = self.liste.currentItem()
-        return E.datum_feldanweisung(it.data(Qt.UserRole)) if it and self.auto.isChecked() else None
+        return datum_feldanweisung(it.data(Qt.UserRole)) if it and self.auto.isChecked() else None

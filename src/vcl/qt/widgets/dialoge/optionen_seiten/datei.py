@@ -4,7 +4,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
-from writer.anbindung import schriften as standard_datenbank
+from writer.anbindung import schriften as standard_datenbank, wiederherstellung, dateizugriff as sicher_schreiben
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
@@ -15,6 +15,10 @@ from writer.anbindung import autokorrektur as autokorrektur
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.dokumentansicht.bearbeitung import EINFUEGE_MODI
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EINHEITEN, set_einheit
+from vcl.qt.widgets.dialoge.dokument import Dateifenster
+from writer.anbindung.orte import data_dir
 
 
 anmelden("optionen", "schreiben", "optionen.seite.schreiben", "_schreiben", 30)
@@ -77,7 +81,6 @@ class DateiSeiten:
         p.haken(f, "bearbeiten/tippen_ersetzt", _t("optionen.datei.tippen_ersetzt_die_auswahl"), False)
         p.haken(f, "bearbeiten/einfuegen_schaltflaeche", _t("optionen.datei.schaltflaeche_nach_dem_einfuegen"), True)
         p.haken(f, "bearbeiten/mittlere_taste", _t("optionen.datei.mittlere_maustaste_fuegt_ein"), True)
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import EINFUEGE_MODI
         p.wahl(f, "bearbeiten/einfuegen_standard", _t("optionen.datei.standardeinfuegeformat"), [(m, m) for m in EINFUEGE_MODI], EINFUEGE_MODI[0])
         f = p.unter(e, _t("optionen.datei.eigenes_woerterbuch_und_gelernte_schreib"))
         f.addRow(self._gedaechtnis(""))
@@ -90,7 +93,6 @@ class DateiSeiten:
         f = p.gruppe(_t("optionen.datei.speichern"))
         p.wahl(f, "speichern/standard", _t("optionen.datei.dateien_als_standard_speichern"), [(_t("optionen.datei.docx_dokument_docx"), ".docx"), (_t("optionen.datei.textdatei_txt"), ".txt")], ".docx")
         p.pfad(f, "speichern/ordner", _t("optionen.datei.ordner_zum_speichern"), _t("optionen.datei.zuletzt_benutzter_ordner"))
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EINHEITEN, set_einheit
         p.wahl(f, "ui/masseinheit", _t("optionen.datei.masseinheit"), [(n, n) for n in EINHEITEN], _t("optionen.datei.millimeter"), set_einheit)
         f = p.gruppe(_t("optionen.datei.sicherung"))
         p.wahl(f, "sicherung/aktiv", _t("optionen.datei.wann_gesichert_wird"), [(_t("optionen.datei.laufend_nach_jeder_aenderung"), True), (_t("optionen.datei.nie"), False)], True)
@@ -130,7 +132,6 @@ class DateiSeiten:
 
     def _zwischenstaende_loeschen(self):
         import shutil
-        from writer.anbindung import wiederherstellung as wiederherstellung
         ordner = wiederherstellung.recovery_dir()
         if QMessageBox.question(self, _t("optionen.datei.zwischenstaende_loeschen"), _t("optionen.datei.alle_gesicherten_zwischenstaende_in_0_wi").format(ordner)) != QMessageBox.Yes:
             return
@@ -148,7 +149,6 @@ class DateiSeiten:
     def _sicherungskopien_oeffnen(self):
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
-        from writer.anbindung import dateizugriff as sicher_schreiben
         ordner = sicher_schreiben.sicherungs_ordner()
         os.makedirs(ordner, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(ordner))
@@ -156,8 +156,6 @@ class DateiSeiten:
 
     def _daten_sichern(self):
         import zipfile
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
-        from writer.anbindung.orte import data_dir
         pfad, _ = Dateifenster.getSaveFileName(self, _t("optionen.datei.sichern_2"), "lunivo-sicherung.zip", _t("optionen.datei.zip_zip"))
         if not pfad:
             return
@@ -171,8 +169,6 @@ class DateiSeiten:
 
     def _daten_zurueckholen(self):
         import zipfile
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
-        from writer.anbindung.orte import data_dir
         pfad, _ = Dateifenster.getOpenFileName(self, _t("optionen.datei.zurueckholen"), "", _t("optionen.datei.zip_zip"))
         if not pfad:
             return

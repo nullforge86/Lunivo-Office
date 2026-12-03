@@ -3,6 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QTabWidget, QSizePolicy, QWidget
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER
+from .flache_reiter_leiste import HAUPT, FlacheReiterLeiste
 
 
 class AngepassteReiter(QTabWidget):
@@ -10,7 +11,6 @@ class AngepassteReiter(QTabWidget):
 
     def __init__(self, parent: QWidget | None = None):
         super().__init__(parent)
-        from .flache_reiter_leiste import HAUPT, FlacheReiterLeiste
         self.setTabBar(FlacheReiterLeiste(HAUPT))          # EINE Reiterleiste für alle Fenster: flach, die Beschriftung bricht um, nichts wird abgeschnitten
         self.currentChanged.connect(self._aktuelle_seite)
         self.setUsesScrollButtons(False)

@@ -14,6 +14,8 @@ from PySide6.QtGui import QImage, QPageLayout, QPageSize, QPainter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import ansicht as AN
 from writer.werte import mm_zu_px as mm_to_px
+from vcl.qt.rendering import formen as SB
+import writer.funktionen.ansicht as SW
 
 PAPIER = {"A3": (297, 420), "A4": (210, 297), "A5": (148, 210), "B5": (176, 250), "Letter": (216, 279), "Legal": (216, 356)}
 PRO_BLATT = {1: (1, 1), 2: (2, 1), 4: (2, 2), 6: (3, 2), 9: (3, 3), 16: (4, 4)}
@@ -132,8 +134,6 @@ class Ausgabe:
         if not self._blasen_je_seite.get(n - 1):
             self._seite_malen(p, n)
             return
-        from vcl.qt.rendering import formen as SB
-        import writer.funktionen.ansicht as SW
         k = self._blasen["konfig"]
         b, h = self.groesse_px(n)
         luecke, breite = mm_to_px(SW.katalog().luecke_mm), mm_to_px(SW.breite_mm(k))

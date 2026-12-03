@@ -35,6 +35,12 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import DropdownTaste
 
 from vcl.qt.widgets.bausteine.farben import HERVORHEBUNG_GELB   # Textmarker beim Hervorheben: bewusst fest
+from writer import vorlagenkatalog as stile
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from writer.werkzeugleisten.register import STILE_KATALOG
+from vcl.qt.widgets.dialoge.formatierung import aus_zeichen, werte_von, SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN, zu_zeichen, ABSATZ, AbsatzDialog
+from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
+from writer.werte import mm_zu_px as mm_to_px
 
 RICHTUNGEN = (("abwaerts", "Abwärts"), ("aufwaerts", "Aufwärts"), ("alles", "Alles"))
 ZEICHEN_NAMEN = {"schrift": "Schriftart", "groesse": "Größe", "fett": "Fett", "kursiv": "Kursiv", "farbe": "Schriftfarbe", "unter": "Unterstreichung",
@@ -82,9 +88,6 @@ class FormatvorlageWahl(QDialog):
 
     def __init__(self, parent=None, aktuell: str = ""):
         super().__init__(parent)
-        from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-        from vcl.qt.widgets.ribbon import STILE_KATALOG
         self.setWindowTitle("Formatvorlage suchen")
         v = _spalte("standard", self)
         v.addWidget(QLabel("Formatvorlage:"))
@@ -358,7 +361,6 @@ class SuchenFeld(QWidget):
     def _zeichen_bedingungen(self, f: dict, ed) -> list:
         aus = []
         if f.get("zeichen"):
-            from vcl.qt.widgets.dialoge.formatierung import aus_zeichen
             soll = dict(f["zeichen"])
             fam, gr = ed.standardschrift() if ed is not None else ("", 0.0)
             aus.append(lambda fmt: (lambda w: all(_gleich(w.get(k), v) for k, v in soll.items()))(aus_zeichen(fmt, fam, gr)))
@@ -370,11 +372,9 @@ class SuchenFeld(QWidget):
     def _absatz_bedingungen(self, f: dict, ed) -> list:
         aus = []
         if f.get("absatz"):
-            from vcl.qt.widgets.dialoge.formatierung import werte_von
             soll_a = dict(f["absatz"])
             aus.append(lambda b: (lambda w: all(_gleich(w.get(k), v) for k, v in soll_a.items()))(werte_von(ed, b)))
         if f.get("tabs"):
-            from vcl.qt.widgets.dialoge.formatierung import werte_von
             soll_t = list(f["tabs"])
             aus.append(lambda b: all(any(abs(m - t[0]) < 0.6 for t in werte_von(ed, b)["tabs"]) for m in soll_t))
         if f.get("stil") and ed is not None:
@@ -540,8 +540,6 @@ class SuchenFeld(QWidget):
         self._optionen_neu(); self.zaehlen()
 
     def _format_schrift(self) -> None:
-        from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog
-        from vcl.qt.widgets.dialoge.formatierung import TEXTFORMAT_ZEICHEN as ZEICHEN, aus_zeichen, zu_zeichen
         d = SchriftartDialog(self)
         vorher = d.werte()
         if not self.unterfenster(d):
@@ -559,7 +557,6 @@ class SuchenFeld(QWidget):
         self._geaendert()
 
     def _format_absatz(self) -> None:
-        from vcl.qt.widgets.dialoge.formatierung import ABSATZ, AbsatzDialog
         d = AbsatzDialog(self, dict(ABSATZ))
         vorher = d.werte()
         if not self.unterfenster(d):
@@ -573,7 +570,6 @@ class SuchenFeld(QWidget):
         self._geaendert()
 
     def _format_tabs(self) -> None:
-        from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
         d = TabstoppDialog(self, [])
         if self.unterfenster(d) and d.stopps():
             self.formate[self._fokus]["tabs"] = [m for m, _a, _f in d.stopps()]
@@ -600,7 +596,6 @@ class SuchenFeld(QWidget):
 
 def _absatz_format(w: dict) -> dict:
     """Die geänderten Absatzwerte als Absatzformat des Dokumentenmodells (für „Ersetzen durch“): nur, was im Fenster geändert wurde."""
-    from writer.werte import mm_zu_px as mm_to_px
     af: dict = {}
     if "ausr" in w:
         af["ausrichtung"] = w["ausr"]

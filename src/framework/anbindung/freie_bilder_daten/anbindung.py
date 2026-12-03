@@ -6,6 +6,8 @@ from functools import cache
 
 import core.objekte.formen as _k
 from framework.anbindung.festwerte import Daten, fest
+from core.layout.drucklayout import objekt_rechteck
+from core.objekte.anordnung import Anchor
 
 
 @cache
@@ -26,7 +28,5 @@ def text_gerade(dreh: float, fx: Mapping[str, Daten] | None) -> bool:
 def rechteck(anker: tuple[str, float, str, str, float, str], b: float, h: float, blatt_b: float, blatt_h: float, ml: float, mt: float, inhalt_b: float,
              inhalt_h: float, absatz_y: float = 0.0, spalte_x: float | None = None, seite: int = 1) -> tuple[float, float, float, float]:
     """Das Rechteck eines Objekts auf dem Blatt als ``(x, y, Breite, Höhe)``; ``anker``: (Bezug waagerecht, x, Ausrichtung, Bezug senkrecht, y, Ausrichtung)."""
-    from core.layout.drucklayout import objekt_rechteck
-    from core.objekte.anordnung import Anchor
     r = objekt_rechteck(Anchor(*anker), b, h, blatt_b, blatt_h, ml, mt, inhalt_b, inhalt_h, absatz_y, spalte_x, seite)
     return r.x, r.y, r.width, r.height

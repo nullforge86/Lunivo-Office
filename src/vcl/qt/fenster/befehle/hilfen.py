@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import farb_symbol
+from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
 
 farbfeld = farb_symbol
 
@@ -11,15 +12,12 @@ class FreiMenue:
 
     @staticmethod
     def formstile(cmd):
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
         return F.frei_formstile_menue(None, None, lambda: cmd.ed)
 
     @staticmethod
     def fuell(cmd):
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
         return F.frei_fuell_menue(None, None, lambda: cmd.ed)
 
     @staticmethod
     def kontur(cmd):
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
         return F.frei_kontur_menue(None, None, lambda: cmd.ed)

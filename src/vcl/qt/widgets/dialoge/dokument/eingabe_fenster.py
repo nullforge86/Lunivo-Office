@@ -21,6 +21,8 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import EINGABELISTE_ZUGABE_HOCH, HOEHE_EINGABELISTE_LEER
 from vcl.qt.widgets.bausteine.abstaende import BREITE_EINGABEFENSTER, HOEHE_EINGABEFELD, HOEHE_EINGABE_TEXT
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.rendering import textfelder as formular
 
 
 class EingabeFenster(PanelFaehig, QDialog):
@@ -114,7 +116,6 @@ class EingabeFenster(PanelFaehig, QDialog):
     @staticmethod
     def zeigeAuswahl(parent, optionen: list[str], global_pos, gewaehlt) -> None:
         """Auswahlfeld im Text: Liste der Möglichkeiten an ``global_pos``; ein Eintrag ruft ``gewaehlt(eintrag)``."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         menu = MenueListe(parent)
         for o in optionen:
             menu.eintrag(o, lambda o=o: gewaehlt(o))
@@ -124,7 +125,6 @@ class EingabeFenster(PanelFaehig, QDialog):
 
 def _beim_editor_anmelden() -> None:
     """Der Editor fragt über ``formular.eingabe_anbieter``; er kennt die Oberfläche nicht, hier wird ihm dieses Fenster mitgegeben."""
-    from vcl.qt.rendering import textfelder as formular
     formular.eingabe_anbieter = EingabeFenster
 
 

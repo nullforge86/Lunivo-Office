@@ -2,7 +2,7 @@ from __future__ import annotations
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QPainter, QPalette, QPolygonF
 from PySide6.QtWidgets import QTabBar, QTabWidget
-from vcl.qt.widgets.menues.dropdown import DropdownTaste
+from vcl.qt.widgets.menues.dropdown import DropdownTaste, MenueListe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, DROPDOWN_HOEHE, REITER_DROPDOWN_RAND
 
 
@@ -33,7 +33,6 @@ class ReiterDropdown:
     nicht wählbare Reiter stehen grau. Reihenfolge: ``class X(ReiterDropdown, QTabBar)``."""
 
     def _wahl_einrichten(self) -> None:
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         self._wahl = DropdownTaste(self)
         self._wahl.setCursor(Qt.PointingHandCursor); self._wahl.setAccessibleName("Reiter wählen")
         self._wahl_liste = MenueListe(self._wahl)             # die Liste wird bei jedem Öffnen frisch gefüllt (Namen, grau, Haken)

@@ -25,10 +25,14 @@ from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 from writer.werte import Bildfehler as BildFehler
-from writer.anbindung.bildformat import formate
+from writer.anbindung.bildformat import formate, svg_masse
 from writer.anbindung.bildformat import format_erkennen  # noqa: F401  (Qt-freie Erkennung im Kern)
 from writer.anbindung.bildformat import max_entpackt_bytes
 from writer.anbindung.bildformat import entpacken as _entpacken
+from writer.funktionen.objekte import metafile_masse_px
+from vcl.qt.rendering.formen.anzeige import raster_malen, raster_bild
+from writer.anbindung import zeichnen as ZW
+import vcl.qt.rendering.formen.vektor_bilder as V
 
 MAX_DATEI_BYTES = 50 * 1024 * 1024                  # größere Bilddateien werden beim Einfügen abgelehnt
 NS_SVG = "http://schemas.microsoft.com/office/drawing/2016/SVG/main"      # Word-Erweiterung für SVG in DOCX (a:blip/a:extLst/asvg:svgBlip)
@@ -210,7 +214,6 @@ def anzeigegroesse(img: QImage) -> tuple[float, float]:
     """Startgröße auf dem Blatt in px: bei SVG das Maß aus ``width``/``height`` bzw. ``viewBox``, sonst die Bildgröße."""
     q = quelle_zu(img)
     if q is not None and q.format == "svg":
-        from writer.anbindung.bildformat import svg_masse
         m = svg_masse(q.daten)                                  # die Größe liest der Kern
         if m is not None:
             return m
@@ -219,7 +222,6 @@ def anzeigegroesse(img: QImage) -> tuple[float, float]:
             g = _svg_groesse(r)
             return g.width(), g.height()
     if q is not None and q.format in ("emf", "wmf"):
-        from writer.funktionen.objekte import metafile_masse_px
         m = metafile_masse_px(q.daten)
         if m is not None:
             return m
@@ -235,8 +237,6 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
     """Das Bild in ``r`` zeichnen; ein unverändertes SVG als Vektor (scharf in jeder Zoomstufe, auch im PDF), sonst die Bildpunkte."""
     q = quelle_zu(img)
     if q is not None and q.format == "svg":
-        from vcl.qt.rendering.formen.anzeige import raster_malen
-        from writer.anbindung import zeichnen as ZW
         gelungen = [False]
 
         def los(f: tuple) -> tuple:
@@ -250,7 +250,6 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
             rd.render(p, r)
             return
     if q is not None and q.format in ("emf", "wmf") and not q.nur_raster:
-        import vcl.qt.rendering.formen.vektor_bilder as V
         if (V.emf_zeichnen if q.format == "emf" else V.wmf_zeichnen)(q.daten, p, r):
             return
     p.drawImage(r, img)
@@ -259,39 +258,5 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
 # ---- Bilddatei laden ----------------------------------------------------------------------------------------------------------
 def platzhalter(breite: float, hoehe: float) -> QImage:
     """Ersatz für ein Bild, dessen Daten fehlen oder nicht lesbar sind: graue Fläche mit Rahmen und Kreuz in der Größe des Bildes (gezeichnet über das Rendering-Backend)."""
-    from vcl.qt.rendering.formen.anzeige import raster_bild
-    from writer.anbindung import zeichnen as ZW
     b, h = max(8, round(breite)), max(8, round(hoehe))
     return raster_bild(b, h, lambda f: ZW.platzhalter(f, (0.5, 0.5, b - 1, h - 1)))
-
-
-def bild_aus_datei(pfad: str, still: bool = False) -> QImage:
-    """Eine Bilddatei als QImage laden und ihr Original ablegen. Leeres QImage, wenn sie sich nicht lesen lässt;
-    ``BildFehler`` mit Meldung, wenn sie zu groß ist (über ``MAX_DATEI_BYTES``); mit ``still`` stattdessen ein leeres QImage."""
-    try:
-        return _aus_datei(pfad)
-    except BildFehler:
-        if still:
-            return QImage()
-        raise
-
-
-def _aus_datei(pfad: str) -> QImage:
-    try:
-        groesse = os.path.getsize(pfad)
-    except OSError:
-        return QImage()
-    if groesse > MAX_DATEI_BYTES:
-        raise BildFehler(f"Die Bilddatei ist zu groß ({groesse // (1024 * 1024)} MB). Erlaubt sind höchstens {MAX_DATEI_BYTES // (1024 * 1024)} MB.")
-    try:
-        with open(pfad, "rb") as f:
-            blob = entpacken(f.read())
-    except OSError:
-        return QImage()
-    from vcl.qt.rendering.formen.vektor_bilder import bild_lesen
-    img = bild_lesen(blob)
-    if img.isNull():
-        img = QImage(pfad)                      # Rückfall: Qt entscheidet nach Dateiendung
-        if not img.isNull():
-            merken(img, blob)
-    return img

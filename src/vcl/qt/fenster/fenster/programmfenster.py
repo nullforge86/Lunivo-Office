@@ -17,19 +17,26 @@ from vcl.qt.eingabe import WritingAssistant
 from vcl.qt.widgets.statusleiste import StatusBar
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocTabs
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import NavigationPanel
-from vcl.qt.widgets.seitenleisten import SchreibhilfePanel
+from vcl.qt.widgets.seitenleisten.panel import SchreibhilfePanel
 from vcl.qt.widgets.menues.befehle import Befehle
 
 from vcl.qt.fenster.dateien import DateienBaustein
 from vcl.qt.fenster.fenster.bearbeiten import BearbeitenBaustein
 from vcl.qt.fenster.fenster.oberflaeche import OberflaecheBaustein
-from vcl.qt.widgets.menues.backstage import BackstageBaustein
+from vcl.qt.widgets.menues.backstage import BackstageBaustein, Backstage
 from vcl.qt.fenster.fenster.dokument_sync import DokumentSyncMixin
 from vcl.qt.fenster.fenster.reiter_zustand import ReiterZustandMixin
 from vcl.qt.fenster.fenster.fenster_verwaltung import FensterVerwaltungMixin
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_PROGRAMMFENSTER
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import set_einheit
+from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import LiveVorschau
+from vcl.qt.widgets.dokumentansicht.kopffuss import NotenFeld
+from vcl.qt.widgets.bausteine.farben.thema import mint_abstaende
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.widgets.dialoge.optionen import OptionenDialog
+import vcl.qt.widgets.dialoge.lesen_hilfe as hilfe_dialoge
 MARGIN_PRESETS = {
     "Normal (2,5 cm)": (25, 25, 25, 25),
     "Schmal (1,3 cm)": (12.7, 12.7, 12.7, 12.7),
@@ -69,9 +76,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         self.ki = KIDienst(self.assistant, self)
         self.ki.status.connect(lambda t: self.lbl_msg.setText(t))
         self.ki.geaendert.connect(lambda: hasattr(self, "band") and self.ki_schnell_zeigen())
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import set_einheit
         set_einheit(self.settings.get("ui/masseinheit", "Millimeter"))
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import LiveVorschau
         self.vorschau = LiveVorschau(self)
         self.dokumente = _dienste.dokumentverwaltung(self.settings)
         self.befehle = Befehle(self)
@@ -108,18 +113,15 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         mitte.addWidget(self._leiste_rechts())
         self.arbeit.setLayout(mitte)
         lay.addWidget(self.arbeit, 1)
-        from vcl.qt.widgets.dokumentansicht.kopffuss import NotenFeld
         self.noten_feld = NotenFeld(self.current_editor)
         self.noten_feld.geaendert.connect(lambda: self.navigation.aktualisieren())
         lay.addWidget(self.noten_feld)
-        from vcl.qt.widgets.menues.backstage import Backstage
         self.backstage = Backstage(self)
         self.backstage.schliessen.connect(self.backstage_schliessen)
         self.backstage.hide()
         lay.addWidget(self.backstage, 1)
         self._backstage_verbinden()
         self.setCentralWidget(central)
-        from vcl.qt.widgets.bausteine.farben.thema import mint_abstaende
         mint_abstaende(self)                                           # Thema Mint: Außenränder, Bandkarte, runde Dokumentfläche
         geo = self.settings.get("window/geometry")
         if geo:
@@ -230,7 +232,6 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
 
     # ==== Menü ============================================================
     def _build_menu(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         mb = self.menuBar()
         m = MenueListe.in_leiste(mb, "&Datei")
         m.vorhanden(self.a_new); m.vorhanden(self.a_open)
@@ -324,7 +325,6 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         if hasattr(self.band, "reiter") and hasattr(self.band, "stapel"):
             self.backstage_oeffnen("optionen", seite)
             return
-        from vcl.qt.widgets.dialoge.optionen import OptionenDialog
         d = OptionenDialog(self, seite)
         d.exec()
         self.ki.geaendert.emit()
@@ -336,5 +336,4 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
 
 
     def about(self):
-        import vcl.qt.widgets.dialoge.lesen_hilfe as hilfe_dialoge
         hilfe_dialoge.ueber(self, _programmversion()).exec()

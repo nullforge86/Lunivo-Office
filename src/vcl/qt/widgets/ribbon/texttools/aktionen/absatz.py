@@ -5,6 +5,12 @@ from PySide6.QtCore import QSize
 
 from vcl.qt.fenster.befehle.hauptreiter import ZEILENABSTAENDE
 from vcl.qt.widgets.menues.dropdown import MenueListe
+from writer.anbindung import listen as L, mehrstufig as M
+from vcl.qt.widgets.dialoge.listen import ListenDialog
+from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.symbole.medien import textrichtung_zeichner
 
 
 class TextToolsAbsatz:
@@ -13,8 +19,6 @@ class TextToolsAbsatz:
         self._wa_set(liste=spec or None)
 
     def _tt_liste_ist(self, aufzaehlung: bool) -> bool:
-        from writer.anbindung import listen as L
-        from writer.anbindung import mehrstufig as M
         spec = self._wa().get("liste")
         if not isinstance(spec, dict):
             return False
@@ -23,17 +27,13 @@ class TextToolsAbsatz:
         return L.stile().get(spec.get("stil"), ("", None))[1] == aufzaehlung
 
     def ttPunkte(self, k=None):
-        from writer.anbindung import listen as L
         self._tt_liste_setzen(None if self._tt_liste_ist(True) else L.liste("disc"))
 
     def ttZahlen(self, k=None):
-        from writer.anbindung import listen as L
         self._tt_liste_setzen(None if self._tt_liste_ist(False) else L.liste("dezimal", "", "."))
 
     def _tt_listenraster(self, art: str, titel: str):
         """Dieselbe Auswahl wie bei Start (alle Aufzählungszeichen und Nummerierungen), gilt für den Text im Objekt."""
-        from vcl.qt.widgets.dialoge.dokument import aufzaehlungen, kachel_bild, nummerierungen
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
         arten = aufzaehlungen() if art == "bullet" else nummerierungen()
         r = RasterAuswahl(self.w, titel=titel, spalten=4, groesse=QSize(96, 68))
         r.kachel("keine", "Keine", kachel_bild(None, QSize(96, 68)))
@@ -45,8 +45,6 @@ class TextToolsAbsatz:
         return r
 
     def _tt_listendialog(self, seite: str) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.dokument import ListenDialog
         d = ListenDialog(self.w, self._wa().get("liste") if isinstance(self._wa().get("liste"), dict) else None, seite=seite)
         if ausfuehren(d):
             self._tt_liste_setzen(d.ergebnis())
@@ -67,8 +65,6 @@ class TextToolsAbsatz:
 
     def menue_ttTextrichtung(self):
         """Textrichtung wie in der Vorlage (dieselben sechs Einträge mit Bildchen wie bei Start), wirkt auf den Text im Objekt."""
-        from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
-        from vcl.qt.widgets.bausteine.symbole.medien import textrichtung_zeichner
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(330, 44))
         for art, text in self.TEXTRICHTUNGEN:
             m.kachel(art, text, zeilenkachel(textrichtung_zeichner(art), text, bild_breite=40))

@@ -17,6 +17,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LINIENART_AUSWAHL_BILD, GROESSE_LINIENART_BILD, HOEHE_LINIENZEILE, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_SCHMAL, DROPDOWN_ZEICHEN_ZAHL
+from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
 def linien_symbol(art: str, groesse: QSize = QSize(*GROESSE_LINIENART_BILD), farbe: str | None = None, breite_pt: float = 1.5) -> QIcon:
     farbe = Farbe.TINTE if farbe is None else farbe
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
@@ -86,7 +87,6 @@ class LinienWahl(QWidget):
         super().__init__(parent)
         self._frei = frei
         linie = linie or Linie()
-        from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
         h = reihe("standard", self)
         self.art = Auswahlfeld(); self.art.setIconSize(QSize(*GROESSE_LINIENART_AUSWAHL_BILD))
         for k in arten:

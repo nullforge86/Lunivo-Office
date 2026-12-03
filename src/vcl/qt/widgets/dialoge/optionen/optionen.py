@@ -22,7 +22,6 @@ from PySide6.QtWidgets import (
     QTreeWidgetItem, QWidget,
 )
 
-from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 from vcl.qt.widgets.bausteine.zustaende.geruest import liste as module_liste
@@ -37,7 +36,7 @@ from vcl.qt.widgets.dialoge.optionen_seiten import erklaerung as _erklaerung
 from vcl.qt.widgets.dialoge.optionen_seiten import LesenSeiten
 from vcl.qt.widgets.dialoge.optionen_seiten import LunivoSeiten
 from vcl.qt.widgets.dialoge.optionen_seiten import NameKiSeiten
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KEIN, ABSTAND_NORMAL, BREITE_NAVIGATION_OPTIONEN, GROESSE_FENSTER_OPTIONEN, HOEHE_FELD, HOEHE_LISTE_ANBIETER, MARGIN_NAVIGATION_EINTRAG, MARGIN_OBEN_OPTIONEN_GRUPPE, PADDING_LINKS_OPTIONEN_HINWEIS, PADDING_NAVIGATION_EINTRAG, PADDING_OPTIONEN_ERKLAERUNG, PADDING_OPTIONEN_GRUPPE, PADDING_OPTIONEN_VORSCHAU, PADDING_OPTIONEN_WAHL, RADIUS_FELD, RADIUS_KARTE, RADIUS_KLEIN, RADIUS_MITTEL, RAND_BOX, RAND_KEIN, RAND_UNTEN, SCHRIFT_HINWEIS, SCHRIFT_KLEIN
+from vcl.qt.widgets.bausteine.abstaende import BREITE_NAVIGATION_OPTIONEN, GROESSE_FENSTER_OPTIONEN, HOEHE_FELD, HOEHE_LISTE_ANBIETER
 
 ERKLAERUNG_LEER = _t("optionen.rahmen.zeig_auf_eine_einstellung_hier_steht_was")
 

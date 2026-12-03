@@ -5,8 +5,9 @@ from __future__ import annotations
 from framework.befehle.korrektur import KorrekturEinstellungenAnbieter
 from framework.befehle.ueberpruefen import EntscheidenZustand
 from framework.befehle.verweise import IndexEintrag
-from framework.schnittstellen import ORGANISATION, PROGRAMM, Einstellungen
+from framework.schnittstellen import ORGANISATION, PROGRAMM, Einstellungen, Dateifehler as _Dateifehler
 from framework.dokumentverwaltung.dokumente import DocumentManager
+from writer.werte import Dateifehler
 
 
 def einstellungen() -> Einstellungen:
@@ -45,8 +46,6 @@ def entscheiden_zustand_leer() -> EntscheidenZustand:
 
 def dokument_speichern(verwaltung: DocumentManager, kennung: int, pfad: str, abschnitt: int, meta: dict, erwartet=None) -> tuple[str, ...]:
     """Schreibt das Dokument ``kennung`` nach ``pfad``; → Hinweise über nicht Übernommenes. Meldet ``Dateifehler`` (``writer.werte``), wenn das nicht geht."""
-    from framework.schnittstellen import Dateifehler as _Dateifehler
-    from writer.werte import Dateifehler
     try:
         return verwaltung.speichern_dokument(kennung, pfad, abschnitt, meta, erwartet)
     except _Dateifehler as e:

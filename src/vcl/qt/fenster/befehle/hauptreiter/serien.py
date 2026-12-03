@@ -3,9 +3,14 @@ from __future__ import annotations
 
 import os
 
-from writer.funktionen import bearbeiten as _bearbeiten
+from writer.funktionen import bearbeiten as _bearbeiten, ansicht as AN
 from writer.anbindung import serienquelle as serienquelle
 from writer import serienbriefwerkzeuge as sendungen
+import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
+from vcl.qt.widgets.dialoge.dokument import datei_waehlen, ordner_waehlen
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.widgets.dialoge.sendungen import EmpfaengerDialog, FeldDialog, ZuordnenDialog
+from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 
 
 class SerienBefehle:
@@ -37,7 +42,6 @@ class SerienBefehle:
     kann_serienNeuesDokument = kann_serienEinzeln = kann_serienDrucker = _hat_quelle
 
     def an_serienVorschau(self) -> bool:
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         t = self.w.current_tab()
         return bool(t) and vorschau_ansicht.aktiv(t, "serien")
 
@@ -56,7 +60,6 @@ class SerienBefehle:
         self._datensatz_anzeigen()
 
     def serienSchliessen(self, k=None):
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         t = self.w.current_tab()
         if t is not None:
             vorschau_ansicht.beenden(t)
@@ -65,7 +68,6 @@ class SerienBefehle:
     # ---- Datenquelle -------------------------------------------------------------------------------------------
     def serienQuelle(self, k=None):
         """Datenquelle öffnen: eine Empfängerliste als Text (CSV mit ; , oder Tabulator; erste Zeile = Spaltennamen)."""
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         s = self._serie()
         if s is None:
             return
@@ -86,7 +88,6 @@ class SerienBefehle:
         self._vorschau_auffrischen()
 
     def serienQuelleSchliessen(self, k=None):
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         s = self._serie()
         if s is None:
             return
@@ -97,7 +98,6 @@ class SerienBefehle:
 
     def menue_serienQuelleKlappe(self):
         from PySide6.QtWidgets import QMenu
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe(self.w)
         m.eintrag("Datenquelle &öffnen…", lambda: (self.serienQuelle(), self.w.band.aktualisieren()))
         zu = m.eintrag("Datenquelle &schließen", lambda: (self.serienQuelleSchliessen(), self.w.band.aktualisieren()))
@@ -105,7 +105,6 @@ class SerienBefehle:
         return m
 
     def serienEmpfaenger(self, k=None):
-        from vcl.qt.widgets.dialoge.sendungen import EmpfaengerDialog
         s = self._serie()
         if not self._hat_quelle():
             return
@@ -117,7 +116,6 @@ class SerienBefehle:
 
     # ---- Felder -------------------------------------------------------------------------------------------------
     def serienFeld(self, k=None):
-        from vcl.qt.widgets.dialoge.sendungen import FeldDialog
         e = self.ed
         if not e:
             return
@@ -141,7 +139,6 @@ class SerienBefehle:
         sendungen.seriendruckfelder_hervorheben(self.ed.kennung, s["hervorheben"])
 
     def serienZuordnen(self, k=None):
-        from vcl.qt.widgets.dialoge.sendungen import ZuordnenDialog
         s = self._serie()
         if not self._hat_quelle() or not self.ed:
             return
@@ -156,7 +153,6 @@ class SerienBefehle:
         return _bearbeiten.serienbrief_gruppen(self.ed.kennung, self._gewaehlte()) if self.ed else []
 
     def _vorschau_auffrischen(self) -> None:
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         t = self.w.current_tab()
         if t is not None and vorschau_ansicht.aktiv(t, "serien"):
             briefe = self._briefe()
@@ -165,13 +161,11 @@ class SerienBefehle:
                 vorschau_ansicht.beenden(t)
             else:
                 s["nr"] = max(0, min(s["nr"], len(briefe) - 1))
-                from writer.funktionen import ansicht as AN
                 vorschau_ansicht.zeigen(t, AN.vorschau_brief(t.editor.kennung, briefe[s["nr"]]))
         self._datensatz_anzeigen()
 
     def serienVorschau(self, k=None):
         """Seriendruck-Vorschau an/aus: zeigt den Brief des gewählten Datensatzes; die Vorlage bleibt unverändert."""
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         t = self.w.current_tab()
         if t is None:
             return
@@ -182,12 +176,10 @@ class SerienBefehle:
         if not self._briefe():
             self.w.statusBar().showMessage("Keine Empfänger: Datenquelle öffnen und Empfänger anhaken.", 5000)
             return
-        from writer.funktionen import ansicht as AN
         vorschau_ansicht.zeigen(t, AN.vorschau_kopie(t.editor.kennung))
         self._vorschau_auffrischen()
 
     def _gehe_satz(self, wohin) -> None:
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         s = self._serie()
         n = len(self._briefe())
         if not s or not n:
@@ -208,14 +200,12 @@ class SerienBefehle:
         """Das Feld zwischen „Vorheriger“ und „Nächster Datensatz“: Nummer des gezeigten Datensatzes (Eingabe springt dorthin)."""
         from PySide6.QtCore import Qt
         from PySide6.QtGui import QIntValidator
-        from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
         f = zeilenfeld("zahl"); f.setAlignment(Qt.AlignCenter)
         f.setAccessibleName("Datensatz"); f.setToolTip("Datensatz"); f.setValidator(QIntValidator(1, 999999, f))
         f.returnPressed.connect(lambda: f.text() and self._gehe_satz(lambda _i, _n: int(f.text()) - 1))
         return f
 
     def _datensatz_anzeigen(self) -> None:
-        import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
         f = getattr(self.w.band, "felder", {}).get("datensatz")
         if f is None:
             return
@@ -240,7 +230,6 @@ class SerienBefehle:
 
     def serienEinzeln(self, k=None):
         """In anderem neuen Dokument zusammenführen: jeder Brief als eigene DOCX-Datei in einem Ordner."""
-        from vcl.qt.widgets.dialoge.dokument import ordner_waehlen
         e = self.ed
         if not e or not self._hat_quelle():
             return

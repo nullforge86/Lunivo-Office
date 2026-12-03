@@ -10,6 +10,13 @@ from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
 import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
+from vcl.qt.widgets.dialoge.dokument import SortierenDialog
+from vcl.qt.widgets.dialoge.listen import ListenDialog
+from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.menues.dropdown import MenueListe
+import vcl.qt.schrift as S
+from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
 
 ZEILENABSTAENDE = (1.0, 1.5, 2.0, 2.5, 3.0)
 
@@ -33,7 +40,6 @@ class TextAbsatzBefehle:
 
     def _listenraster(self, art: str, titel: str) -> RasterAuswahl:
         """Auswahl der Aufzählungs- bzw. Nummerierungsarten: dieselben Kacheln und Listen wie im Fenster „Nummerierung und Aufzählungszeichen“."""
-        from vcl.qt.widgets.dialoge.dokument import aufzaehlungen, kachel_bild, nummerierungen
         arten = aufzaehlungen() if art == "bullet" else nummerierungen()
         aktuell = self.ed.liste_spec() if self.ed else None
         r = RasterAuswahl(self.w, titel=titel, spalten=4, groesse=QSize(96, 68))
@@ -53,8 +59,6 @@ class TextAbsatzBefehle:
         """Fenster „Nummerierung und Aufzählungszeichen“ (Baukasten); das Ergebnis gilt für den Absatz an der Schreibmarke."""
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.dokument import ListenDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         d = ListenDialog(self.w, self.ed.liste_spec(), seite=seite)
         if ausfuehren(d):
             self.ed.liste_setzen(d.ergebnis())
@@ -101,7 +105,6 @@ class TextAbsatzBefehle:
     def an_block(self): return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "block"
 
     def menue_zeilenabstandKlappe(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for f in ZEILENABSTAENDE:                                   # wie in der Vorlage; alles andere im Fenster Absatz (dort auch „Tabstopps …“)
             m.eintrag(f"{f:g}".replace(".", ","), lambda f=f: self.ed and self.ed.zeilenabstand_setzen(f))
@@ -139,9 +142,6 @@ class TextAbsatzBefehle:
         e = self.ed
         if not e:
             return
-        import vcl.qt.schrift as S
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-        from vcl.qt.widgets.dialoge.dokument import SortierenDialog
         paare = _bearbeiten.dok_sortierbare_absaetze(e.kennung)    # die Absätze der Auswahl, ohne Auswahl alle des ersten Textflusses
         ids = [i for i, _text in paare]
         if len(ids) < 2:
@@ -189,8 +189,6 @@ class TextAbsatzBefehle:
         """Fenster „Rahmen und Schattierung“ (Reiter Rahmen · Seitenrand · Schattierung); ``seite`` wählt den Reiter."""
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
         fuell, muster = self.ed.absatzschatten()
         alt_rand = self.ed.page.border
         d = RahmenSchattierungDialog(self.w, rahmen=self.ed.absatzrahmen(), fuell=fuell, muster=muster, seitenrand=alt_rand,

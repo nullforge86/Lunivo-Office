@@ -23,7 +23,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.diagramme as D
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig, zeige_unter
 from vcl.qt.widgets.bausteine.abstaende import QWIDGETSIZE_MAX, SCHRIFT_DIAGRAMMNAME_FAKTOR
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
@@ -32,6 +32,9 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_KEIN, BREITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_MITTEL
 from writer.anbindung import diagrammtypen as _diagrammtypen
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.dialoge.einfuegen.diagramm_daten_dialog import DiagrammDatenDialog
 
 def art_symbol(sym: str, px: int = 22) -> QIcon:
     """Diagrammart-Symbol aus dem zentralen Lucide-Katalog."""
@@ -41,14 +44,12 @@ def art_symbol(sym: str, px: int = 22) -> QIcon:
         "kurs": "chart-candlestick", "netz": "radar", "kombination": "chart-no-axes-combined",
         "vorlagen": "palette",
     }
-    import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
     return symbole.symbolbild(namen.get(sym, "chart-column"), px)
 
 class DiagrammDialog(PanelFaehig, QDialog):
     def __init__(self, parent, vorhanden: dict | None = None):
         """``vorhanden``: Daten eines vorhandenen Diagramms (Diagrammart, Titel, Rubriken, Reihen, Kombination) — dann öffnet das Fenster damit."""
         super().__init__(parent)
-        from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
         self.setWindowTitle("Diagramm einfügen")
         self.titel_text, self.kategorien, self.reihen = "Diagrammtitel", list(_diagrammtypen.beispiel_kategorien()), dict(_diagrammtypen.beispiel_reihen())
         self.kombi: list[tuple[str, bool]] = []
@@ -220,8 +221,6 @@ class DiagrammDialog(PanelFaehig, QDialog):
         self.aktualisieren()
 
     def _daten(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
-        from vcl.qt.widgets.dialoge.einfuegen.diagramm_daten_dialog import DiagrammDatenDialog
         d = DiagrammDatenDialog(self, self.titel_text, self.kategorien, self.reihen)
 
         def fertig():

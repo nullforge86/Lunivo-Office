@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from PySide6.QtWidgets import QLineEdit, QMenu, QMessageBox
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class DateiBefehle:
@@ -111,7 +112,6 @@ class DateiBefehle:
 
 
     def menue_zuletzt(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         items = self.w.settings.recent()
         if not items:

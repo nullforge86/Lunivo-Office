@@ -3,6 +3,9 @@ from __future__ import annotations
 
 from framework.schnittstellen import Dateifehler
 from framework.sitzungen import sitzung as _steuerung
+from core.dokument import Absatz, InlineObjekt, Rahmen, Tabelle, DocumentIOError
+from framework.dokumentverwaltung.dateizugriff import lade_modell
+from core.bearbeitung import BearbeitungsFehler
 
 _GELADEN: dict = {}                    # Nummer → geladenes Dokument, bis es eingefügt oder verworfen ist
 _naechste = [1]
@@ -11,7 +14,6 @@ _naechste = [1]
 def _fremde_bloecke(s, fremd) -> list:
     """Die Blöcke des Haupttextes eines geladenen Dokuments für die Sitzung ``s``: Listen werden angelegt, Bilddaten unter neuen Namen abgelegt."""
     import copy
-    from core.dokument import Absatz, InlineObjekt, Rahmen, Tabelle
     bloecke = copy.deepcopy([b for a in fremd.abschnitte for b in a.bloecke])
     listen: dict = {}
     namen: dict = {}
@@ -46,8 +48,6 @@ def _fremde_bloecke(s, fremd) -> list:
 def fremddatei_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
     """Eine Datei (DOCX, ODT, RTF, TXT …) zum Einfügen laden; → (Nummer, Hinweise über Nicht-Übernommenes). Eine Datei, die sich nicht lesen lässt,
     meldet ``Dateifehler``."""
-    from core.dokument import DocumentIOError
-    from framework.dokumentverwaltung.dateizugriff import lade_modell
     try:
         geladen = lade_modell(pfad)
     except DocumentIOError as e:
@@ -64,7 +64,6 @@ def fremddatei_verwerfen(nummer: int) -> None:
 
 def fremddatei_einfuegen(kennung: int, nummer: int) -> bool:
     """Den Haupttext der geladenen Datei ``nummer`` an der Schreibmarke einfügen (ein Schritt); ``False``, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
     fremd = _GELADEN.pop(nummer)
     s = _steuerung._sitzungen[kennung].sitzung
     try:

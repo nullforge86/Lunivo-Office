@@ -6,6 +6,7 @@ from PySide6.QtGui import QColor
 
 
 from vcl.qt.widgets.bausteine.farben import Farbe
+from writer.funktionen import bearbeiten as _bearbeiten
 def _hell(c: QColor) -> float:
     def lin(v):
         v /= 255
@@ -36,7 +37,6 @@ def _link_fund(n: int) -> str:
 
 
 def pruefe(editor) -> list[str]:
-    from writer.funktionen import bearbeiten as _bearbeiten
     seite = QColor(editor.page.color or Farbe.WEISS)
     b = _bearbeiten.barrierefreiheit_befund(editor.kennung)                # das Dokument durchläuft das Framework; hier wird nur der Farbkontrast bewertet
     blass = sum(1 for farbe, marker in b.textfarben

@@ -1,5 +1,7 @@
 """Aktionen für Abschnitte: Abschnittsumbruch einfügen und entfernen, zum vorigen oder nächsten Abschnitt springen, Abschnitt einrichten."""
 from __future__ import annotations
+from vcl.qt.widgets.dialoge.seite import PageSetupDialog
+from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 
 
 class AbschnitteAktionen:
@@ -32,8 +34,6 @@ class AbschnitteAktionen:
         t = self.w.current_tab()
         if not t:
             return
-        from vcl.qt.widgets.dialoge.seite import PageSetupDialog
-        from vcl.qt.widgets.dialoge.dokument import EingabeFenster
         TYPEN = {"naechste": "Nächste Seite", "fortlaufend": "Fortlaufend", "gerade": "Gerade Seite", "ungerade": "Ungerade Seite"}
         e = t.editor
         nr = e.abschnitt_nr()

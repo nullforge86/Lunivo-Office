@@ -23,8 +23,6 @@ class BackstageSeitenleistenBaustein:
 
     def _leiste_links(self):
         """Schmale Leiste links: Suchen, Kommentare, Überschriften, Änderungen, Noten, Vorlesen. Ein Klick öffnet das Feld, ein zweiter schließt es."""
-        from vcl.qt.widgets.dokumentansicht.dokumentfenster import SEITEN
-        from vcl.qt.widgets.dokumentansicht.dokumentfenster import TITEL
         leiste = rahmen("flach", name="leisteLinks")
         leiste.setFixedWidth(BREITE_SCHIENE)
         v = _spalte("panel", leiste)

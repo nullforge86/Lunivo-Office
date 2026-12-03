@@ -6,6 +6,8 @@ Datensatzes (Seriendruck-Vorschau) oder das Original ohne die verfolgten Änderu
     aktiv(tab, art=None)        → True, solange eine Vorschau (dieser Art) steht
 """
 from __future__ import annotations
+from vcl.qt.widgets.dokumentansicht.ansicht.dokument_ansicht import DokumentAnsicht
+from writer.funktionen import ansicht as AN
 
 
 def aktiv(tab, art: str | None = None) -> bool:
@@ -14,7 +16,6 @@ def aktiv(tab, art: str | None = None) -> bool:
 
 def zeigen(tab, kennung: int, art: str = "serien") -> None:
     """``kennung``: ein Nebendokument des Frameworks; die Vorschau gibt es beim Beenden wieder frei."""
-    from vcl.qt.widgets.dokumentansicht.ansicht.dokument_ansicht import DokumentAnsicht
     beenden(tab)
     v = DokumentAnsicht(kennung)
     v.setReadOnly(True)
@@ -32,7 +33,6 @@ def beenden(tab) -> None:
     tab.takeWidget()
     v._blink.stop()                                    # die Ansicht fragt nichts mehr ab, bevor ihr Nebendokument freigegeben wird
     v.deleteLater()
-    from writer.funktionen import ansicht as AN
     AN.vorschau_schliessen(v.kennung)
     tab.setWidget(tab.editor.ansicht)
     tab.editor.ansicht.show()

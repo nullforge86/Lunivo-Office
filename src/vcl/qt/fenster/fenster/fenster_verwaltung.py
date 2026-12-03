@@ -4,6 +4,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox
 
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class FensterVerwaltungMixin:
@@ -50,7 +51,6 @@ class FensterVerwaltungMixin:
             f.setGeometry(r.x() + (i % spalten) * bw, r.y() + (i // spalten) * bh, bw, bh)
 
     def fensterliste_menue(self) -> QMenu:
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for f in self.alle_fenster():
             for t in f._doc_tabs():

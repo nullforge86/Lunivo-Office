@@ -12,6 +12,8 @@ from PySide6.QtWidgets import QScrollArea
 from writer.anbindung import wiederherstellung as wiederherstellung
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.dokumentansicht.bearbeitung import KernEditor
+from vcl.qt.widgets.dokumentansicht.ansicht import LinealH, LinealV, HOEHE
+from vcl.qt.widgets.bausteine.abstaende import LINEAL_ABSTAND
 
 
 class DocumentTab(QScrollArea):
@@ -25,8 +27,6 @@ class DocumentTab(QScrollArea):
         self.setAutoFillBackground(True)                    # auch der Rand neben den Linealen ist Arbeitsfläche, kein Balken in der Farbe des Fensters
         self.kennung = kennung
         self.editor = KernEditor(kennung)
-        from vcl.qt.widgets.dokumentansicht.ansicht import LinealH
-        from vcl.qt.widgets.dokumentansicht.ansicht import LinealV
         # Die Lineale stehen fest am Rand des Fensters (im Rand des Viewports) und folgen dem Blatt beim Rollen
         self.lineal_h = LinealH(self); self.lineal_v = LinealV(self)
         self.lineal_h.hide(); self.lineal_v.hide()
@@ -74,7 +74,6 @@ class DocumentTab(QScrollArea):
 
     def _lineale_anordnen(self) -> None:
         """Lineale in den Rand des Viewports legen; nur im Drucklayout."""
-        from vcl.qt.widgets.dokumentansicht.ansicht import HOEHE
         h, v = self._lineale if self.layout_art in ("blatt", "kern") else (False, False)
         self.setViewportMargins(HOEHE if v else 0, HOEHE if h else 0, 0, 0)
         self.lineal_h.setVisible(h); self.lineal_v.setVisible(v)
@@ -86,8 +85,6 @@ class DocumentTab(QScrollArea):
 
     def _lineal_v_links(self, sichtbar: bool) -> int:
         """Das senkrechte Lineal steht direkt links am Blatt; ist dort kein Platz (Blatt am Fensterrand), am linken Rand wie bisher."""
-        from vcl.qt.widgets.dokumentansicht.ansicht import HOEHE
-        from vcl.qt.widgets.bausteine.abstaende import LINEAL_ABSTAND
         if not sichtbar:
             return 0
         ansicht = self.editor.ansicht

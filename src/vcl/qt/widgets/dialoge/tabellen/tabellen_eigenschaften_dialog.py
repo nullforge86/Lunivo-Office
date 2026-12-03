@@ -6,6 +6,8 @@ from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from writer.anbindung.tabelleneigenschaften import vorgabe
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter, EinheitFeld
 
 
 class TabellenEigenschaftenDialog(PanelFaehig, QDialog):
@@ -21,10 +23,6 @@ class TabellenEigenschaftenDialog(PanelFaehig, QDialog):
     def __init__(self, parent, breite_prozent: int = 100, ausrichtung: int = 0, rand: float = 1.0, abstand: float = 4.0,
                  kopfzeile: bool = False, *, werte: dict | None = None):
         super().__init__(parent)
-        from writer.anbindung.tabelleneigenschaften import vorgabe
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
-        from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld
         self.setWindowTitle("Tabelleneigenschaften")
         v = _spalte("standard", self)
         self.reiter = AngepassteReiter(); v.addWidget(self.reiter, 1)

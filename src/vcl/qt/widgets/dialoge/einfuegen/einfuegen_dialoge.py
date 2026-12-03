@@ -10,6 +10,7 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import _Vorschau, _ok
+from vcl.qt.rendering.formen.bedienung import datum_text, DECKBLATT_VORLAGEN
 
 
 _BILDCHEN: dict = {}
@@ -40,9 +41,9 @@ class DeckblattDialog(PanelFaehig, QDialog):
         super().__init__(parent)
         self.setWindowTitle("Deckblatt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.vorlage = Auswahlfeld(); self.vorlage.addItems(E.DECKBLATT_VORLAGEN)
+        self.vorlage = Auswahlfeld(); self.vorlage.addItems(DECKBLATT_VORLAGEN)
         self.titel = zeilenfeld("frei", "Titel des Dokuments"); self.unter = zeilenfeld("frei"); self.autor = zeilenfeld("frei", autor)
-        self.datum = zeilenfeld("frei", E.datum_text("d. MMMM yyyy"))
+        self.datum = zeilenfeld("frei", datum_text("d. MMMM yyyy"))
         for lab, w in (("Vorlage", self.vorlage), ("Titel", self.titel), ("Untertitel", self.unter), ("Autor", self.autor), ("Datum", self.datum)):
             f.zeile(lab + ":", w)
         v.addWidget(_ok(self))
@@ -76,9 +77,9 @@ class DeckblattDialog(PanelFaehig, QDialog):
         super().__init__(parent)
         self.setWindowTitle("Deckblatt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.vorlage = Auswahlfeld(); self.vorlage.addItems(E.DECKBLATT_VORLAGEN)
+        self.vorlage = Auswahlfeld(); self.vorlage.addItems(DECKBLATT_VORLAGEN)
         self.titel = zeilenfeld("frei", "Titel des Dokuments"); self.unter = zeilenfeld("frei"); self.autor = zeilenfeld("frei", autor)
-        self.datum = zeilenfeld("frei", E.datum_text("d. MMMM yyyy"))
+        self.datum = zeilenfeld("frei", datum_text("d. MMMM yyyy"))
         for lab, w in (("Vorlage", self.vorlage), ("Titel", self.titel), ("Untertitel", self.unter), ("Autor", self.autor), ("Datum", self.datum)):
             f.zeile(lab + ":", w)
         v.addWidget(_ok(self))

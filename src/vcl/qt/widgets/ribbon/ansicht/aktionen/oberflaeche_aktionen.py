@@ -8,6 +8,10 @@ from PySide6.QtWidgets import QMessageBox
 
 from writer.anbindung import ansicht_einstellungen as ansicht_einstellungen
 from writer.anbindung.vorlagenordner import vorlagen_ordner
+from vcl.qt.widgets.dialoge.optionen import RegisterAnpassenDialog, SchnellzugriffDialog, OberflaecheDialog
+from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
+from vcl.qt.widgets.ribbon.band_leiste import RegisterBand
+from vcl.qt.widgets.dialoge.bild import SymbolTauschenDialog
 
 
 class OberflaecheAktionen:
@@ -22,14 +26,10 @@ class OberflaecheAktionen:
     def an_menueleisteZeigen(self): return self.w.menubar_wanted
 
     def registerAnpassen(self, k=None):
-        from vcl.qt.widgets.dialoge.optionen import RegisterAnpassenDialog
         if RegisterAnpassenDialog(self.w, self.w.settings, self.w.band.daten).exec():
             self.w.neu_bauen_band()
 
     def schnellzugriffAnpassen(self, k=None):
-        from vcl.qt.widgets.dialoge.optionen import SchnellzugriffDialog
-        from vcl.qt.widgets.dialoge.optionen import lade_json
-        from vcl.qt.widgets.ribbon.band_leiste import RegisterBand
         akt = lade_json(self.w.settings, "ui/schnellzugriff", None)
         if akt is None:
             akt = [a for _s, _n, a in RegisterBand.SCHNELL]
@@ -38,14 +38,12 @@ class OberflaecheAktionen:
 
     def symbolTauschen(self, k=None, name=None):
         """Symbol austauschen (Ansicht ▸ Oberfläche, Optionen — und Rechtsklick auf einen Knopf, dann mit dessen Symbol)."""
-        from vcl.qt.widgets.dialoge.bild import SymbolTauschenDialog
         d = SymbolTauschenDialog(self.w, self.w.settings, name)
         d.exec()
         if d.geaendert:
             QTimer.singleShot(0, self.w.neu_bauen_band)             # nicht mitten im Klick auf den Knopf, der gerade neu gebaut wird
 
     def benutzeroberflaeche(self, k=None):
-        from vcl.qt.widgets.dialoge.optionen import OberflaecheDialog
         d = OberflaecheDialog(self.w, self.w.settings)
         if d.exec():
             self.w.oberflaeche_aendern(d.wahl(), d.menue.isChecked())

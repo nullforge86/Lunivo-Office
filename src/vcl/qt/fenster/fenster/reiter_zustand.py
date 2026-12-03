@@ -7,6 +7,8 @@ from vcl.qt.widgets.dokumentansicht.bearbeitung import KernEditor as DocumentEdi
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_TAB_GEAENDERT
+from vcl.qt.widgets.bausteine.symbole.bauteile import SchwebKnopf
+import writer.funktionen.ansicht as SB
 
 
 class ReiterZustandMixin:
@@ -73,7 +75,6 @@ class ReiterZustandMixin:
         e.formatChanged.connect(self._sync_later)
         e.freiAuswahlGeaendert.connect(self._sync_later)
         e.leseschutzGeaendert.connect(self._sync_later)
-        from vcl.qt.widgets.bausteine.symbole.bauteile import SchwebKnopf
         tab._chat_knopf = SchwebKnopf(tab, "chat", "KI-Chat", lambda: self.chat_oeffnen(""))
         self.sidebar.bereich_geaendert.connect(lambda *_: self._chat_knopf_pruefen())
         self._chat_knopf_pruefen(tab)                             # gleich beim Anlegen: nicht zeigen, wenn die Leiste rechts den Chat schon anbietet
@@ -96,7 +97,6 @@ class ReiterZustandMixin:
         e.zusatzGeaendert.connect(self.navigation.spaeter)
         e.noteAngeklickt.connect(lambda art, nid: self.noten_feld.oeffnen(art, nid))
         e.textbegrenzungen_setzen(self.settings.get_bool("ui/marken", False))
-        import writer.funktionen.ansicht as SB
         e.blasen_setzen(SB.konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
         self.formatzeichen_anwenden(e)
         self.lineale_anwenden(tab)

@@ -7,10 +7,15 @@ from PySide6.QtWidgets import QApplication, QStyleFactory
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, BREITE_BANDREITER_KNOPF, BREITE_FELDKNOPF_MIN, BREITE_KNOPF_KLEIN, HOEHE_BANDREITER_KNOPF, HOEHE_KNOPF_GROSS, HOEHE_LISTENZEILEN_KNOPF, HOEHE_TRENNLINIE_MAX, MARGIN_BANDREITER, MARGIN_MENUETRENNER, MARGIN_OBEN_GRUPPE, MARGIN_RECHTS_REITER, MARGIN_REITER_KOMPAKT, MARGIN_SCROLLBALKEN_GRIFF, PADDING_BANDREITER, PADDING_BANDREITER_KOMPAKT, PADDING_BAUMEINTRAG_GLOBAL, PADDING_DOKUMENTREITER, PADDING_EINGABEFELD_GLOBAL, PADDING_FELDKNOPF, PADDING_GRUPPENTITEL_GLOBAL, PADDING_GRUPPE_OBEN, PADDING_KNOPF_GLOBAL, DROPDOWN_ZEILE_PADDING, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_WERKZEUG, PADDING_LAYOUTOPTIONEN_TITEL, PADDING_LINKS_MENUESYMBOL, PADDING_MINILEISTE_KNOPF, PADDING_POPUP_LINKKNOPF, PADDING_VORGABEMENUE_KOPF, PADDING_LISTENZEILE_GLOBAL, PADDING_MENUE_KOMPAKT, PADDING_MENUEEINTRAG_KOMPAKT, SCHRIFT_HINWEIS, PADDING_MENUEEINTRAG_GLOBAL, PADDING_MENUE_GLOBAL, PADDING_OPTIONSKNOPF_GLOBAL, PADDING_RECHTS_MENUEKNOPF, PADDING_REITER_GLOBAL, PADDING_WERKZEUGKNOPF_GLOBAL, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RADIUS_LEISTENKNOPF, RADIUS_MARKE, RADIUS_MITTEL, RADIUS_REGLER_GRIFF, RADIUS_REGLER_RINNE
 from vcl.qt.widgets.bausteine.abstaende import MARGIN_BANDKARTE, RADIUS_BANDKARTE, RADIUS_BANDREITER, RADIUS_SEITENKARTE, RADIUS_WERKZEUGKNOPF, RAND_SEITENKARTE
+from vcl.qt.widgets.bausteine.farben.grundfarben import Farbe
+from vcl.qt.widgets.bausteine.schrift import auffrischen
+from vcl.qt.widgets.bausteine.farben.karte import karte_regeln
+from vcl.qt.widgets.bausteine.farben.dashboard_regeln import dashboard_regeln
+from vcl.qt.widgets.bausteine.farben.oberflaeche_regeln import oberflaeche_regeln
+from vcl.qt.widgets.bausteine.farben.thema_zustand import mint_aktiv, mint_setzen
 
 
 _FUSION = False
-MINT = False                                                       # Thema „Mint“ aktiv (fast schwarzes Grün mit hellem Grün-Akzent, Farben aus dem Muster-Bildschirmfoto gemessen)
 
 
 AUF_AKZENT = "#0f1511"                                              # die eine Farbe für Symbole und Schrift auf dem grünen Akzent (Thema Mint) — nirgends sonst fest eintragen
@@ -18,7 +23,7 @@ AUF_AKZENT = "#0f1511"                                              # die eine F
 
 def kopf_symbolfarbe() -> str | None:
     """Symbolfarbe für den grünen Kopfbereich im Thema Mint (dunkel auf Hellgrün); sonst ``None`` = Farbe der Palette."""
-    return AUF_AKZENT if MINT else None                # dunkle Symbole auf dem hellgrünen Kopf
+    return AUF_AKZENT if mint_aktiv() else None                # dunkle Symbole auf dem hellgrünen Kopf
 
 
 class _RundFilter(QObject):
@@ -40,20 +45,20 @@ _RUND = _RundFilter()
 
 def karten_rand() -> int:
     """Breite des Kartenrands der Seitenleisten-Panels im aktuellen Thema (Mint: ``luft``, sonst 0)."""
-    return MINT_FARBEN["luft"] if MINT else 0
+    return MINT_FARBEN["luft"] if mint_aktiv() else 0
 
 
 def karten_luft(seite: str = "") -> int:
     """So viel breiter als sein Inhalt ist ein Seitenleisten-Panel im aktuellen Thema: Mint der Kartenrand auf beiden Seiten, in Hell/Dunkel die Luft
     zum Blatt hin, wenn das Panel an eine Symbolleiste anschließt (``seite``). Der Inhalt bleibt damit in jedem Thema gleich breit."""
-    if MINT:
+    if mint_aktiv():
         return 2 * MINT_FARBEN["luft"]
     return RAND_SEITENKARTE if seite else 0
 
 
 def kopf_grund() -> str:
     """Die Farbe der Kopfzeile des Bandes im aktuellen Thema (Mint: der grüne Kopf, sonst die Fensterfläche) – für Teile, die sich selbst darauf zeichnen."""
-    if MINT:
+    if mint_aktiv():
         return MINT_FARBEN["kopf"]
     app = QApplication.instance()
     return (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)]["bg"]
@@ -76,7 +81,7 @@ def _karten_rand_setzen(widget) -> None:
     lay = widget.layout()
     if lay is not None:
         r = karten_rand()
-        seite = None if MINT else widget.property("kartenSeite")
+        seite = None if mint_aktiv() else widget.property("kartenSeite")
         if seite == "rechts":
             lay.setContentsMargins(RAND_SEITENKARTE, RAND_SEITENKARTE, 0, RAND_SEITENKARTE)       # rechts schließt die Symbolleiste an
         elif seite == "links":
@@ -91,16 +96,16 @@ def _karten_rand_setzen(widget) -> None:
 def mint_abstaende(fenster) -> None:
     """Thema-Hook für das Hauptfenster: im Thema Mint Außenränder um Arbeitsbereich und Band, Band als Karte, Dokumentfläche mit runden Ecken;
     in Hell/Dunkel rechts die Luft neben der Karte aus Seitenleiste und Symbolleiste, sonst Ränder 0 und keine Maske."""
-    a, luft = (MINT_FARBEN["aussen"], MINT_FARBEN["luft"]) if MINT else (0, 0)
+    a, luft = (MINT_FARBEN["aussen"], MINT_FARBEN["luft"]) if mint_aktiv() else (0, 0)
     arbeit, band, docs = getattr(fenster, "arbeit", None), getattr(fenster, "band", None), getattr(fenster, "docs", None)
     if arbeit is not None and arbeit.layout() is not None:
-        arbeit.layout().setContentsMargins(*((a, 0, a, 0) if MINT else (RAND_SEITENKARTE, 0, RAND_SEITENKARTE, 0)))     # links und rechts gleich viel Luft
+        arbeit.layout().setContentsMargins(*((a, 0, a, 0) if mint_aktiv() else (RAND_SEITENKARTE, 0, RAND_SEITENKARTE, 0)))     # links und rechts gleich viel Luft
     stapel = getattr(band, "stapel", None)
     if stapel is not None and hasattr(band, "BAND_HOEHE"):
         stapel.setFixedHeight(band.BAND_HOEHE[band.kompakt] + 2 * luft)
     if docs is not None:
         stack = docs.stack
-        if MINT:
+        if mint_aktiv():
             if stack.property("mintRund") is None:
                 stack.setProperty("mintRund", True)
                 stack.installEventFilter(_RUND)
@@ -112,17 +117,15 @@ def mint_abstaende(fenster) -> None:
 
 
 def apply_theme(app: QApplication, mode: str) -> None:
-    global MINT
-    MINT = mode == "mint"
-    from vcl.qt.widgets.bausteine.farben.grundfarben import Farbe
-    Farbe.AN, Farbe.AN_SCHRIFT = (MINT_FARBEN["akzent"], AUF_AKZENT) if MINT else ("#2f9e75", "#ffffff")
-    Farbe.AUF_AKZENT = AUF_AKZENT if MINT else "#ffffff"
+    mint_setzen(mode == "mint")
+    Farbe.AN, Farbe.AN_SCHRIFT = (MINT_FARBEN["akzent"], AUF_AKZENT) if mint_aktiv() else ("#2f9e75", "#ffffff")
+    Farbe.AUF_AKZENT = AUF_AKZENT if mint_aktiv() else "#ffffff"
     Farbe.SYMBOL_AUS_AKZENT = "#5d7a45"   # ausgegraute Symbole auf dem hellen Akzent (nur Mint: Hellgrün); in allen Themen gleich
     # Mint: der Kopf ist hellgrün, der Kontext-Reiter dunkel mit grüner Schrift (sonst wäre er auf dem Grün unsichtbar)
-    Farbe.KONTEXT, Farbe.KONTEXT_TEXT, Farbe.KONTEXT_SCHRIFT = (AUF_AKZENT, AUF_AKZENT, MINT_FARBEN["akzent"]) if MINT else (None, "#9cc4f0", "#ffffff")
+    Farbe.KONTEXT, Farbe.KONTEXT_TEXT, Farbe.KONTEXT_SCHRIFT = (AUF_AKZENT, AUF_AKZENT, MINT_FARBEN["akzent"]) if mint_aktiv() else (None, "#9cc4f0", "#ffffff")
     Farbe.ENTFERNT, Farbe.NEU = (Farbe.ROT_HELL, Farbe.GRUEN_HELL) if mode == "dark" else (Farbe.ROT, Farbe.GRUEN)     # Änderungsvorschau (Mint ist hell)
     _setze(app, mode)
-    if not MINT:                                                # Kennfarbe der Anwendung: Auswahl der Palette und die gemalten Akzente
+    if not mint_aktiv():                                                # Kennfarbe der Anwendung: Auswahl der Palette und die gemalten Akzente
         pal = app.palette()
         pal.setColor(QPalette.Highlight, QColor(kennfarbe(_ist_dunkel(app))["akzent"]))
         app.setPalette(pal)
@@ -133,7 +136,6 @@ def apply_theme(app: QApplication, mode: str) -> None:
         if hasattr(w, "arbeit"):
             mint_abstaende(w)
     # Stylesheets mit palette(...) werden sonst nicht neu ausgewertet
-    from vcl.qt.widgets.bausteine.schrift import auffrischen
     for w in app.allWidgets():
         auffrischen(w)
         if w.property("seitenKarte"):                              # schon gebaute Seitenleisten-Karten: Innenrand passend zum Thema
@@ -390,24 +392,20 @@ def _kreuz(farbe: str) -> str:
 
 
 def _stil(app: QApplication) -> None:
-    f = dict(MINT_FARBEN if MINT else (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)])
-    if not MINT:
+    f = dict(MINT_FARBEN if mint_aktiv() else (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)])
+    if not mint_aktiv():
         f.update(kennfarbe(_ist_dunkel(app)))                          # Akzent in der Kennfarbe der laufenden Anwendung
     f["pfeil_unten"], f["pfeil_oben"] = _pfeile(f["text"])
     f["x_bild"] = _kreuz(f["grau"])
     f["x_dunkel"] = _kreuz(AUF_AKZENT)
-    from vcl.qt.widgets.bausteine.farben.grundfarben import Farbe
     f.setdefault("auf_akzent", Farbe.AUF_AKZENT)                       # Schrift auf der Akzentfläche (Mint: dunkel, sonst weiß)
-    f["akzent_hover"] = f["kopf_hover"] if MINT else Farbe.AKZENT_DUNKEL
+    f["akzent_hover"] = f["kopf_hover"] if mint_aktiv() else Farbe.AKZENT_DUNKEL
     f["kf_papier"] = Farbe.PAPIER
     f["kf_leiste"], f["kf_leiste_rand"], f["kf_gitter"], f["kf_tinte"] = Farbe.LEISTE, Farbe.LEISTE_RAND, Farbe.GITTER, Farbe.TINTE     # Knöpfe auf dem Papier: unabhängig vom Thema
-    from vcl.qt.widgets.bausteine.farben.karte import karte_regeln
-    from vcl.qt.widgets.bausteine.farben.dashboard_regeln import dashboard_regeln
-    from vcl.qt.widgets.bausteine.farben.oberflaeche_regeln import oberflaeche_regeln
     qss = QSS % f + karte_regeln(f["akzent"], f["akzent"], Farbe.GRAU, Farbe.ROT_HELL if _ist_dunkel(app) else Farbe.ROT)           # Karten/Zeilen: eine Quelle (baukasten/karte.py)
     qss += oberflaeche_regeln(f, Farbe.ROT_HELL if _ist_dunkel(app) else Farbe.ROT)               # Rollen außerhalb des Dashboards: eine Quelle (baukasten/oberflaeche_regeln.py)
     qss += dashboard_regeln(f)                                     # Dashboard-Seiten: eine Quelle (baukasten/dashboard_regeln.py)
-    if MINT:
+    if mint_aktiv():
         qss += MINT_QSS % f
     if app.styleSheet() != qss:                                    # unverändert: nichts neu auswerten lassen
         app.setStyleSheet(qss)

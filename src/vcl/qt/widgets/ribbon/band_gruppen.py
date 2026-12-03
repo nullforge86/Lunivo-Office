@@ -4,8 +4,7 @@ from __future__ import annotations
 import json
 import os
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte, RasterZeile
-from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from system import pfade
+from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 
 from PySide6.QtCore import QPropertyAnimation, QRectF, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter
@@ -14,26 +13,26 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from vcl.qt.widgets.menues.dropdown.objektmenues import FELDER, GALERIEN, KLAPPEN
+from vcl.qt.widgets.menues.dropdown.objektmenues import FELDER, GALERIEN
 from vcl.qt.widgets.dialoge.formatierung import groesse_feld, schrift_feld
 from vcl.qt.widgets.dokumentansicht.bearbeitung import STYLES
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import MassSpin as _MassSpin
 from vcl.qt.widgets.bausteine.interaktion.felder import tabellen_gitter
 from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
-from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
-from writer.werkzeugleisten.reiterplan import reiterplan as plan
 from vcl.qt.widgets.ribbon.band_bausteine import _SperrKasten
 
-from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 from vcl.qt.widgets.bausteine.abstaende import BANDGRUPPE_ABSTAND, BANDGRUPPE_KNOPF_ZUGABE, BANDGRUPPE_RAND_KOMPAKT, BANDGRUPPE_RAND_NORMAL, BANDGRUPPE_RAND_OBEN
-from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_GROSS_HOEHE, DROPDOWN_HOEHE, ABSTAND_DICHT, ABSTAND_ENG, ABSTAND_KLEIN, BREITE_AUFKLAPPPFEIL, BREITE_BAND_GRUPPENKNOPF, BREITE_GRUPPENTRENNER, BREITE_MASSFELD_BAND, BREITE_RANDFELD_BAND, BREITE_VORLAGEN_AKTUALISIEREN, GROESSE_BANDKNOPF_ICON_KLEIN, GROESSE_GRUPPEN_STARTER, HOEHE_BAND_GRUPPENKNOPF, HOEHE_BAND_GRUPPENKNOPF_KOMPAKT, ICON_GROSS, ICON_KLEIN, ICON_NORMAL, PADDING_BANDKNOPF, RAND_BANDGALERIE, RAND_BANDREITER, RAND_KEIN, RAND_POPUP_KOPF, SCHRIFT_BANDGRUPPE_TITEL, SCHRIFT_BANDKNOPF
+from vcl.qt.widgets.bausteine.abstaende import (
+    DROPDOWN_GROSS_HOEHE, DROPDOWN_HOEHE, ABSTAND_DICHT, ABSTAND_ENG, ABSTAND_KLEIN, BREITE_MASSFELD_BAND, BREITE_RANDFELD_BAND, GROESSE_GRUPPEN_STARTER,
+    RAND_BANDGALERIE, RAND_KEIN, SCHRIFT_BANDGRUPPE_TITEL,
+)
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.menues.dropdown import DropdownKnopf
+from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import VorschauCombo, VorschauFontCombo
 
 
 def _zeilen_teilen(eintraege: list) -> tuple[bool, list]:
@@ -143,7 +142,6 @@ class BandGruppenBaustein:
 
     def _knoepfe_schrift(self, g: dict, inhalt: RasterZeile):
         """Wie in der Vorlage: oben Schriftname und -größe, daneben die Größen-/Löschknöpfe; darunter die Zeichenformate."""
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import VorschauCombo, VorschauFontCombo
         vs = self.b.w.vorschau
 
         def _zu_pt(t):
@@ -262,7 +260,6 @@ class BandGruppenBaustein:
 
     def _knoepfe_raender(self, g: dict, inhalt: RasterZeile):
         """Der Rand-Knopf und daneben wie in der Vorlage die vier Maßfelder Oben/Unten/Links/Rechts (in der gewählten Maßeinheit)."""
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import MassSpin as _MassSpin
         self._knoepfe_geordnet(g, inhalt)
         host = QWidget()
         gitter = tabellen_gitter(host, waagerecht=ABSTAND_KLEIN, senkrecht=ABSTAND_ENG)       # Menüband: Beschriftung und Maßfeld in festen Zellen
@@ -290,7 +287,6 @@ class BandGruppenBaustein:
         (Sperre = Schalter ``bildSeitenverhaeltnis``, dann „Größe zurücksetzen“).
         ``"befehl"`` nennt den Aufruf (Vorgabe ``zeichenMasse(breite_mm, hoehe_mm)``); ``"verhaeltnis": False`` lässt Sperre und Verhältnis weg
         und meldet nur das geänderte Maß (Tabellentools: ``tabelleMasse``)."""
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import MassSpin as _MassSpin
         bild = g.get("sperre") == "bild"
         befehl = g.get("befehl", "zeichenMasse")
         verh = g.get("verhaeltnis", True)
@@ -375,7 +371,6 @@ class BandGruppenBaustein:
 
     def _formatfelder(self) -> tuple:
         """Die Felder Formatvorlage, Schriftart und Schriftgröße mit Live-Vorschau; sie stehen danach in ``felder`` (``stil``, ``font``, ``groesse``)."""
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import VorschauCombo, VorschauFontCombo
         vs = self.b.w.vorschau
 
         def _zu_pt(t):

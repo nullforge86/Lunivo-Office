@@ -16,6 +16,8 @@ import urllib.request
 import framework.ki.transport as MF
 from framework.schnittstellen.datentypen import (ChatOptionen, DokumentsucheOptionen, Einwilligung, JsonObjekt, KiAnbieter, KiAssistent, KiModell, McpServer,
                                                  WebsucheOptionen)
+from framework.ki.assistent import VERZOEGERUNG_VORGABE, verzoegerung_begrenzen
+from framework.ki.suche import WEBSUCHE_VORGABE, DOKUMENTENSUCHE_VORGABE, suchdienst_datei
 
 OLLAMA_URL = "http://127.0.0.1:11434"
 CLAUDE_URL = "https://api.anthropic.com/v1/messages"
@@ -136,7 +138,6 @@ VORSCHLAG_BAUPLAN = {"type": "object", "properties": {"vorschlaege": {"type": "a
 def assistent_normiert(a: JsonObjekt) -> KiAssistent:
     """Ein Assistent mit allen Feldern und gültigen Werten aus einem Eintrag der Konfigurationsdatei; fehlende Felder (ältere Einträge) bekommen
     ihre Vorgabe. aktion: id, name, prompt, modus, zugriff.  fortlaufend zusätzlich: ausloeser, umfang, verzoegerung, an.  Beide: symbol, kommentar, modell."""
-    from framework.ki.dienst import VERZOEGERUNG_VORGABE, verzoegerung_begrenzen
     art = a.get("art") if a.get("art") in ASSISTENT_ARTEN else "aktion"
     erlaubt = FORTLAUFEND_MODI if art == "fortlaufend" else AKTIONS_MODI
     return KiAssistent(
@@ -257,13 +258,11 @@ class KIKonfig:
         return ChatOptionen(**{f.name: werte[f.name] for f in dataclasses.fields(ChatOptionen)})
 
     def websuche_optionen(self) -> WebsucheOptionen:
-        from framework.ki.suche import WEBSUCHE_VORGABE
         werte = {**WEBSUCHE_VORGABE, **(self.d.get("websuche") or {})}
         return WebsucheOptionen(**{f.name: werte[f.name] for f in dataclasses.fields(WebsucheOptionen)})
 
     def dokumentsuche_optionen(self) -> DokumentsucheOptionen:
         """Lokale Dokumentensuche: ``an``, freigegebene ``ordner`` (nur existierende, absolut), ``anzahl`` der Abschnitte je Frage."""
-        from framework.ki.suche import DOKUMENTENSUCHE_VORGABE
         o = {**DOKUMENTENSUCHE_VORGABE, **(self.d.get("dokumentsuche") or {})}
         return DokumentsucheOptionen(o["an"], tuple(p for p in (o.get("ordner") or []) if isinstance(p, str) and os.path.isabs(p)),
                                      max(1, min(10, int(o.get("anzahl") or DOKUMENTENSUCHE_VORGABE["anzahl"]))))
@@ -301,7 +300,6 @@ class KIKonfig:
         Der Server bekommt nur diese Ordner und den Index; jeder Aufruf wird im Chat weiterhin einzeln abgefragt."""
         import shlex
         import sys
-        from framework.ki.suche import suchdienst_datei
         ordner = self.dokumentsuche_optionen().ordner
         befehl = shlex.join([sys.executable, os.path.abspath(suchdienst_datei), "--index", self.dokumentindex_pfad(),
                              *[a for o in ordner for a in ("--ordner", o)]])

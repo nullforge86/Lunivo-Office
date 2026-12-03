@@ -5,13 +5,14 @@ from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import Punkt
+from vcl.qt.rendering import formen as BD
+import vcl.qt.rendering.formen.freiobjekt as FO
 
 
 class BildObjekteTeil:
     @staticmethod
     def _png(img) -> bytes:
         """Die Bytes des Bildes fürs Dokument: ein Rasterbild aus einer Datei (JPEG, GIF …) bleibt im Original, sonst PNG."""
-        from vcl.qt.rendering import formen as BD
         q = BD.quelle_zu(img)
         if q is not None and q.format in ("jpeg", "gif", "bmp", "tiff", "webp"):
             return q.daten
@@ -80,17 +81,14 @@ class BildObjekteTeil:
     # ---- Freie Objekte: Rückrufe der Kerndaten (der Kern kennt die Zeichenfunktionen nicht) ------------------------------------------------------------
     def frei_daten_lesen(self, art: str) -> dict | None:
         """Die Daten des gewählten freien Objekts dieser Art (WordArt, Form, SmartArt …) oder ``None``."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_lesen(self, art)
 
     def frei_daten_still(self, art: str, **kw) -> bool:
         """Daten des gewählten freien Objekts ändern, ohne das Bild neu zu zeichnen."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_still(self, art, **kw)
 
     def frei_einfuegen(self, art: str, daten: dict):
         """Ein freies Objekt dieser Art mit diesen Daten einfügen und auswählen. → Id."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.einfuegen(self, art, daten)
 
     # ---- Lage, Ebene, Löschen -----------------------------------------------------------------------------------------------------------------

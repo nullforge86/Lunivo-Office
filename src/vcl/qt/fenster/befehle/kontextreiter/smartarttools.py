@@ -4,19 +4,20 @@ Die Knoten stehen als Baum in den Daten (``core/objekte/smartart/``); die Befehl
 ``smartartKnotenWaehlen`` oder die Mausbedienung). Zum Ausgrauen gibt es zu jedem Befehl mit Richtung einen eigenen Namen samt ``kann_…``.
 Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
+from vcl.qt.rendering import smartart as SA
+import writer.funktionen.objekte as SW
+from vcl.qt.rendering.smartart.bedienung import kann, aendern, knoten_waehlen, daten_der_auswahl
 
 
 class SmartArtToolsBefehle:
     def _sa(self) -> dict | None:
-        from vcl.qt.rendering import smartart as SA
-        return SA.daten_der_auswahl(self.ed) if self.ed else None
+        return daten_der_auswahl(self.ed) if self.ed else None
 
     def _sa_hinweis(self) -> bool:
         self.w.lbl_msg.setText("Bitte zuerst ein SmartArt-Objekt auswählen.")
         return False
 
     def _sa_tun(self, f, *args) -> bool:
-        from vcl.qt.rendering import smartart as SA
         if self._sa() is None:
             return self._sa_hinweis()
         ok = getattr(SA, f)(self.ed, *args)
@@ -26,8 +27,7 @@ class SmartArtToolsBefehle:
     # ---- Knoten wählen und beschriften ------------------------------------------------------------------------------------------------
     def smartartKnotenWaehlen(self, k=None, ident=None):
         """Knoten wählen (``smartartKnotenWaehlen:["k2"]``; ohne Id: Auswahl aufheben). Zeichnet nicht neu."""
-        from vcl.qt.rendering import smartart as SA
-        return SA.knoten_waehlen(self.ed, ident) if self._sa() is not None else self._sa_hinweis()
+        return knoten_waehlen(self.ed, ident) if self._sa() is not None else self._sa_hinweis()
 
     def smartartKnotenText(self, k=None, ident=None, text=""):
         """Den Text eines Knotens setzen (Eintippen im Knoten)."""
@@ -61,11 +61,10 @@ class SmartArtToolsBefehle:
 
     def smartartRechtsLinks(self, k=None):
         """„Layout von rechts nach links“ umschalten (``rtl``); Zustand: ``an_smartartRechtsLinks``."""
-        from vcl.qt.rendering import smartart as SA
         d = self._sa()
         if d is None:
             return self._sa_hinweis()
-        ok = SA.aendern(self.ed, **({"rtl": None} if d.get("rtl") else {"rtl": True}))
+        ok = aendern(self.ed, **({"rtl": None} if d.get("rtl") else {"rtl": True}))
         self.w.band.aktualisieren()
         return ok
 
@@ -74,42 +73,35 @@ class SmartArtToolsBefehle:
 
     def smartartHierarchie(self, k=None, art="standard"):
         """Organigramm-Variante: ``standard`` | ``beide`` | ``haengend_links`` | ``haengend_rechts`` (nur bei den Layouts Organigramm/Hierarchie)."""
-        from vcl.qt.rendering import smartart as SA
-        import writer.funktionen.objekte as SW
         if self._sa() is None:
             return self._sa_hinweis()
-        if not SA.kann(self.ed, "hierarchie") or art not in dict(SW.katalog().hierarchien):
+        if not kann(self.ed, "hierarchie") or art not in dict(SW.katalog().hierarchien):
             return False
-        ok = SA.aendern(self.ed, hierarchie=None if art == "standard" else art)
+        ok = aendern(self.ed, hierarchie=None if art == "standard" else art)
         self.w.band.aktualisieren()
         return ok
 
     def smartartStil(self, k=None, nr=1):
         """Formenstil 0 bis 4 (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D)."""
-        from vcl.qt.rendering import smartart as SA
-        import writer.funktionen.objekte as SW
         if self._sa() is None:
             return self._sa_hinweis()
-        ok = SA.aendern(self.ed, stil=max(0, min(int(nr), len(SW.katalog().stile) - 1)))
+        ok = aendern(self.ed, stil=max(0, min(int(nr), len(SW.katalog().stile) - 1)))
         self.w.band.aktualisieren()
         return ok
 
     def smartartLayout(self, k=None, name=None):
         """Layout wechseln (Schlüssel aus ``SA.LAYOUTS``); Knoten und Farben bleiben."""
-        from vcl.qt.rendering import smartart as SA
-        import writer.funktionen.objekte as SW
         if self._sa() is None:
             return self._sa_hinweis()
         if name not in SW.katalog().layouts:
             return False
-        ok = SA.aendern(self.ed, layout=name)
+        ok = aendern(self.ed, layout=name)
         self.w.band.aktualisieren()
         return ok
 
     # ---- Zustände zum Ausgrauen -------------------------------------------------------------------------------------------------------------
     def _sa_kann(self, was, richtung="") -> bool:
-        from vcl.qt.rendering import smartart as SA
-        return bool(self.ed) and SA.kann(self.ed, was, richtung)
+        return bool(self.ed) and kann(self.ed, was, richtung)
 
     def kann_smartartKnotenWaehlen(self) -> bool: return self._sa() is not None
 

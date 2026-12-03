@@ -8,18 +8,18 @@ from PySide6.QtGui import QColor, QPainter, QPixmap
 from vcl.qt.fenster.befehle import FreiMenue
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.werkzeugleisten.texttools.aktionen import FORMSTIL_KACHELN
+from vcl.qt.widgets.menues.dropdown.objektmenues import formstil_werte, formstil_zeichner
+from vcl.qt.rendering import formen as BL
 
 
 class TextToolsForm:
     def ttFormstil(self, schl: str):
-        from vcl.qt.widgets.menues.dropdown.objektmenues import formstil_werte
         w = formstil_werte(schl)
         if self.ed:
             self.ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
 
     def galerie_ttFormstile(self):
         """Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und das Menü mit allen 42 Formstilen."""
-        from vcl.qt.widgets.menues.dropdown.objektmenues import formstil_zeichner
         kacheln = []
         for k in FORMSTIL_KACHELN:
             pm = QPixmap(QSize(52, 36)); pm.fill(QColor(Farbe.PAPIER))
@@ -40,7 +40,6 @@ class TextToolsForm:
 
     def menue_ttFormEffekte(self):
         """Schatten, Spiegelung und Leuchteffekt der Form (wie die Voreinstellungen der Seitenleiste), darunter „Weitere Effekte …“."""
-        from vcl.qt.rendering import formen as BL
 
         def setze(**teile):
             z = BL.bildlayout_ziel(self.ed) if self.ed else None

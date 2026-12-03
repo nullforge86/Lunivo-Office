@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
+from writer.anbindung import bausteine, verzeichnis as _verzeichnis
+from vcl.qt.rendering import textfelder as F
+from vcl.qt.widgets.dialoge.einfuegen import AutoTextDialog, FelderDialog
+from writer import referenzwerkzeuge as RW
 
 
 class EinfuegenBausteine:
@@ -16,7 +20,6 @@ class EinfuegenBausteine:
     def _bausteine_fuellen(self, m) -> None:
         """AutoText-Liste wie in der Vorlage: die vier Seitenzahl-Texte, dann die eigenen und mitgelieferten Bausteine, zuletzt
         „AutoText hinzufügen …“ (nur mit Markierung)."""
-        from writer.anbindung import bausteine
         for name, teile in self.AUTOTEXTE_SEITE:
             m.eintrag(name, lambda teile=teile: self._autotext_seite(teile))
         for titel, liste in (("Eigene", bausteine.laden()), ("Standard", bausteine.standard())):
@@ -34,7 +37,6 @@ class EinfuegenBausteine:
     def _autotext_seite(self, teile) -> None:
         if not self.ed:
             return
-        from vcl.qt.rendering import textfelder as F
         kontext = F.kontext_sammeln(self.ed)
         for t in teile:
             if isinstance(t, tuple):
@@ -47,8 +49,6 @@ class EinfuegenBausteine:
         """Die Markierung als AutoText (Textbaustein) speichern; der Name kommt aus dem Fenster „AutoText erstellen“."""
         if not self.ed or not self.ed.hat_auswahl():
             return
-        from writer.anbindung import bausteine
-        from vcl.qt.widgets.dialoge.einfuegen import AutoTextDialog
         d = AutoTextDialog(self.w, self.ed.auswahl_text().replace("\u2029", " "))
         if d.exec() and d.name():
             bausteine.hinzufuegen(self.ed.kennung, d.name())
@@ -63,8 +63,6 @@ class EinfuegenBausteine:
         if not self.ed:
             return
         import re
-        from vcl.qt.rendering import textfelder as F
-        from vcl.qt.widgets.dialoge.einfuegen import FelderDialog
         t = self.w.current_tab()
         kontext = F.kontext_sammeln(self.ed, self.w.settings.get("benutzer/name", ""), getattr(t, "path", "") or "")
         kontext["serienfelder"] = list((getattr(t, "serie", None) or {}).get("spalten", []))
@@ -73,9 +71,7 @@ class EinfuegenBausteine:
             return
         anweisung, text = d.feld()
         if anweisung.upper().startswith("TOC"):
-            from writer.anbindung import verzeichnis as _verzeichnis
             m = re.search(r'\\o\s*"(\d)-(\d)"', anweisung)
-            from writer import referenzwerkzeuge as RW
             RW.verweise_befehle(self.ed.kennung).verzeichnis_einfuegen("toc", dict(_verzeichnis.toc_vorgabe(), ebenen=int(m.group(2)) if m else 3))
             return
         F.feld_einfuegen(self.ed, anweisung, text, versteckt=anweisung.upper().startswith("TC"))

@@ -8,6 +8,7 @@ from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_VORSCHAU_KLEIN
 from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.menues.dropdown.objektmenues import zeichne_miniatur
 
 
 def _ok(dlg):
@@ -56,7 +57,6 @@ class VorschauMixin:
 
 def _layout_bildchen(p, r, name: str) -> None:
     """Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``)."""
-    from vcl.qt.widgets.menues.dropdown.objektmenues import zeichne_miniatur
     zeichne_miniatur(p, r.adjusted(3, 3, -3, -3), name, True)
 
 

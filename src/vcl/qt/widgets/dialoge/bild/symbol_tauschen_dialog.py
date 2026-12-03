@@ -19,7 +19,7 @@ from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from .eigene_zeichnung_dialog import EigeneZeichnungDialog
-from vcl.qt.widgets.dialoge.optionen import erklaer_satz as _satz, lade_json
+from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz as _satz, lade_json
 
 
 class SymbolTauschenDialog(PanelFaehig, QDialog):

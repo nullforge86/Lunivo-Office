@@ -9,6 +9,14 @@ from PySide6.QtGui import QColor
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.widgets.menues.dropdown.objektmenues import zuschneiden_menue, FuellMenue, KonturMenue, LayoutOptionenObjekt, formstile_menue
+import vcl.qt.widgets.menues.dropdown.objektmenues as DP
+import vcl.qt.widgets.menues.dropdown.objektmenues as SM
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.rendering import formen as BL
+from vcl.qt.widgets.dialoge.dokument import Dateifenster, layout_dialog_fuer
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.rendering.formen import bild_aus_datei
 
 
 class FreieBilderKnoepfeMixin:
@@ -39,7 +47,6 @@ class FreieBilderKnoepfeMixin:
         if name == "lupe":
             b.bildVergroessern()
         elif name == "zuschnitt":
-            from vcl.qt.widgets.menues.dropdown.objektmenues import zuschneiden_menue
             if not b.an_bildZuschneidenModus():                    # Klick schaltet den Zuschneiden-Modus ein und öffnet die Klappe
                 b.bildZuschneidenModus()
             m = zuschneiden_menue(b)
@@ -47,8 +54,6 @@ class FreieBilderKnoepfeMixin:
         elif name == "sa_bullet":
             b.smartartAufzaehlung(); self.ansicht.update()
         else:
-            import vcl.qt.widgets.menues.dropdown.objektmenues as DP
-            import vcl.qt.widgets.menues.dropdown.objektmenues as SM
             bau = {"dg_element": DP.elemente_popup, "dg_stile": DP.stile_popup, "dg_filter": DP.filter_popup, "sa_form": SM.smartart_form_menue,
                    "sa_layout": lambda bb: SM.smartart_hierarchie_menue(bb, True), "sa_level": SM.smartart_level_menue, "sa_stil": SM.stile_menue}[name]
             m = bau(b)
@@ -56,7 +61,6 @@ class FreieBilderKnoepfeMixin:
 
     def _frei_anker_menue(self, pos) -> None:
         """Menü des Absatz-Symbols links vom Rahmen: Absatzformat zurücksetzen, Symbol ausblenden."""
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe(self.ansicht)
         m.eintrag("Absatzformat zurücksetzen", self._frei_absatz_zuruecksetzen)
         m.eintrag("Symbol vom Absatz-Layout ausblenden", self._frei_anker_ausblenden)
@@ -73,7 +77,6 @@ class FreieBilderKnoepfeMixin:
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_absatzformat_anwenden(self.kennung, {}, absatz_ids=[o.anker], ersetzen=True))
 
     def _frei_wirken(self, **teile) -> None:
-        from vcl.qt.rendering import formen as BL
         BL.format_setzen(self, BL.bildlayout_ziel(self), **teile)
 
     def _frei_formstile(self, pos) -> None:
@@ -81,21 +84,7 @@ class FreieBilderKnoepfeMixin:
         m.popup(pos); self._frei_menue = m
 
     def frei_formstile_menue(self, parent=None, ed=None):
-        E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
-        from vcl.qt.widgets.menues.dropdown.objektmenues import formstil_werte, formstile
-        m = formstile(parent)
-        def waehlen(k: str) -> None:
-            ed = E()
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            if FO.art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
-                ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))
-            else:                                                                           # Bild, Textfeld, WordArt: Füllung und Rand
-                w = formstil_werte(k)
-                ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
-            m.close()
-        m.gewaehlt.connect(waehlen)
-        m.fuss("Weitere Effekte(O)…", lambda: E()._frei_effekte())
-        return m
+        return formstile_menue(parent, ed or (lambda: self))       # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
 
     def _frei_formatierung(self, reiter: int = 0) -> None:
         """Zahnrad am Diagramm und Rechtsklick „Formatieren“: die Seitenleiste „Formatierung“ für das gewählte Objekt (Diagramm, SmartArt, Form, Bild …)."""
@@ -115,10 +104,7 @@ class FreieBilderKnoepfeMixin:
 
     def frei_fuell_menue(self, parent=None, ed=None):
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
-        from vcl.qt.widgets.dialoge.dokument import Dateifenster
         from PySide6.QtGui import QImage
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.widgets.menues.dropdown.objektmenues import FuellMenue
         m = FuellMenue(parent)
         m.gewaehlt.connect(lambda c: E()._frei_wirken(fuell=None if c is None else {"art": "farbe", "farbe": c.name(QColor.HexArgb)}))
         m.verlauf_gewaehlt.connect(lambda c: E()._frei_wirken(fuell={"art": "verlauf", "farbe": c.name(QColor.HexArgb)}))
@@ -127,8 +113,6 @@ class FreieBilderKnoepfeMixin:
         m.textur_gewaehlt.connect(lambda k: E()._frei_wirken(fuell={"art": "textur", "key": k}))
 
         def bild():
-            from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-            from vcl.qt.rendering.formen import bild_aus_datei
             pfad, _ = Dateifenster.getOpenFileName(E().fenster, "Bild als Füllung", "", BILD_FILTER)
             if pfad:
                 BL.fuellbild_setzen(E(), BL.bildlayout_ziel(E()), bild_aus_datei(pfad, still=True))
@@ -148,7 +132,6 @@ class FreieBilderKnoepfeMixin:
 
     def frei_kontur_menue(self, parent=None, ed=None):
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
-        from vcl.qt.widgets.menues.dropdown.objektmenues import KonturMenue
         m = KonturMenue(parent)
         m.gewaehlt.connect(lambda c: E()._frei_wirken(rand=None) if c is None else E()._frei_wirken(rand_teil={"farbe": c.name(QColor.HexArgb)}))
         m.breite_gewaehlt.connect(lambda pt: E()._frei_wirken(rand_teil={"b": pt * 96 / 72}))
@@ -167,8 +150,6 @@ class FreieBilderKnoepfeMixin:
         self._frei_layout_popup(global_pos)
 
     def _frei_layout_popup(self, global_pos) -> None:
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.widgets.menues.dropdown.objektmenues import LayoutOptionenObjekt
         z = BL.bildlayout_ziel(self)
         if z is None:
             return
@@ -183,8 +164,6 @@ class FreieBilderKnoepfeMixin:
 
     def bild_layout_dialog(self) -> None:
         """Das Fenster „Layout“ für das markierte Bild (frei oder im Text)."""
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.widgets.dialoge.dokument import layout_dialog_fuer
         z = BL.bildlayout_ziel(self)
         if z is None:
             return

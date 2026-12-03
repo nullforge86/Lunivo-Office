@@ -5,6 +5,8 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.bausteine.farben import GITTER_FARBE, TABELLENRAND_STANDARD
+from vcl.qt.rendering.formen import Linie
+from writer.anbindung import tabellenstil as _tabellenstil
 
 
 class TabellenformatTeil:
@@ -48,7 +50,6 @@ class TabellenformatTeil:
         return self.tabellenformat({"rahmen_breite": max(1.0, linie.breite_pt / 0.75), "rahmen_farbe": linie.farbe, "rahmen_art": linie.art})
 
     def tabelle_rahmen_lesen(self):
-        from vcl.qt.rendering.formen import Linie
         t = self.tabelle_an_marke()
         f = t.tabelle.format if t is not None else {}
         if float(f.get("rahmen_breite") or 0) <= 0:
@@ -69,7 +70,6 @@ class TabellenformatTeil:
 
     def tabelle_vorlage_anwenden(self, name: str, kopf: bool, streifen: bool, spalte: bool) -> bool:
         """Wendet eine Tabellenvorlage (Füllungen, Fettdruck, Rahmen) auf die Zellen an; die Optionen bleiben an der Tabelle gespeichert."""
-        from writer.anbindung import tabellenstil as _tabellenstil
         t = self.tabelle_an_marke()
         if t is None or name not in _tabellenstil.vorlagen():
             return False

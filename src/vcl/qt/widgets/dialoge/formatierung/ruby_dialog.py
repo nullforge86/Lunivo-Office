@@ -27,6 +27,7 @@ from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_RUBY_VORSCHAU_PX
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_PHONETISCH, HOEHE_EINGABE_TEXT, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
+from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
 
 STANDARD = {"ausrichtung": "zentriert", "abstand": 0.0, "groesse": 7.0}
 
@@ -37,7 +38,6 @@ class RubyDialog(PanelFaehig, QDialog):
         self.setWindowTitle("Phonetisches Leitzeichen")
         self._wie: list[dict] = []
         self._schrift = schrift
-        from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
         v = spalte("fenster", self)
         self.tabelle = QTableWidget(0, 2); self.tabelle.setHorizontalHeaderLabels(["Basistext:", "Ruby-Text:"])
         self.tabelle.verticalHeader().setVisible(False); self.tabelle.horizontalHeader().setStretchLastSection(True)

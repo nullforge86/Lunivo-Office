@@ -10,6 +10,7 @@ from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_KNOPF
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
+from writer.anbindung import seitenzahl as SZ
 
 
 class SeitenzahlDialog(PanelFaehig, QDialog):
@@ -24,7 +25,6 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
 
     def __init__(self, parent=None, page=None):
         super().__init__(parent)
-        from writer.anbindung import seitenzahl as SZ
         self.setWindowTitle("Seitenzahl einfügen")
         v = _spalte("standard", self)
         g = FormularGitter()                                                # passt sich der Breite an (Seitenleiste), nichts wird abgeschnitten

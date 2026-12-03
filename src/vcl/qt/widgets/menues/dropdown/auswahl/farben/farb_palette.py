@@ -7,19 +7,19 @@ from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import QLabel, QLayout, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import vcl.qt.widgets.bausteine.farben as F
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
+from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter, AKTIV as _pipette_aktiv, farbe_vom_bildschirm
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ICON_KLEIN, PADDING_PALETTE_TITEL_OBEN
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 from .farbpalette_hilfen import _BildKachel, _Kachel, _VerlaufKachel
+from vcl.qt.widgets.bausteine.interaktion.felder.dialoge import FarbenDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
 
 
 def weitere_farben_unter(parent, fertig, start=None, titel: str = "Farbe") -> None:
     """Wie ``weitere_farben``, aber als Unterfenster: Liegt ``parent`` in einem ``FensterStapel``, öffnet sich „Farben“ als Seite im selben Fenster;
     ``fertig(farbe)`` läuft nach „OK“ (sonst öffnet sich das Fenster wie bisher)."""
-    from vcl.qt.widgets.bausteine.interaktion.felder.dialoge import FarbenDialog
-    from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
     d = FarbenDialog(parent, start, titel)
 
     def ok() -> None:
@@ -73,7 +73,6 @@ class FarbPalette(MenueListe):
             mehr = knopf("standard", weitere_text, ohne_rand=True); mehr.setProperty("listenzeile", True); mehr.setIcon(symbole.symbolbild("palette", ICON_KLEIN))
             mehr.clicked.connect(self._weitere)
             v.addWidget(mehr)
-            from vcl.qt.widgets.bausteine.interaktion.felder import AKTIV as _pipette_aktiv
             if _pipette_aktiv and pipette:
                 pip = knopf("standard", "Pipette", ohne_rand=True); pip.setProperty("listenzeile", True); pip.setIcon(symbole.symbolbild("pipette", ICON_KLEIN))
                 pip.clicked.connect(self._pipette)
@@ -113,7 +112,6 @@ class FarbPalette(MenueListe):
 
     def _pipette(self) -> None:
         """„Pipette“: eine Farbe vom Bildschirm aufnehmen."""
-        from vcl.qt.widgets.bausteine.interaktion.felder import farbe_vom_bildschirm
         self.close()
         c = farbe_vom_bildschirm(self.parentWidget())
         if c is not None:

@@ -34,6 +34,7 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_MITTEL
 from writer.funktionen.objekte import wasserzeichen_formate, wasserzeichen_groessen, wasserzeichen_horizontal, wasserzeichen_standard_farbe, wasserzeichen_vertikal, wasserzeichen_vorgaben, wasserzeichen_zooms
+from vcl.qt.widgets.dialoge.dokument import datei_waehlen
 
 AUTOMATISCH = "Automatisch"
 
@@ -171,7 +172,6 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         self._zustand()
 
     def _bild_waehlen(self) -> None:
-        from vcl.qt.widgets.dialoge.dokument import datei_waehlen
         wahl = datei_waehlen(self, "Bild auswählen", self._ordner or os.path.expanduser("~"),
                              BILD_FILTER)
         if wahl:

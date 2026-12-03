@@ -7,6 +7,7 @@ from writer.anbindung.linien import stile
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_LINIE_MIN
 from writer.anbindung.linie_daten import alle_seiten
+from vcl.qt.rendering.formen.anzeige import raster_malen
 
 
 _STRICH = {None: Qt.SolidLine, "dot": Qt.DotLine, "dash": Qt.DashLine, "dashdot": Qt.DashDotLine, "dashdotdot": Qt.DashDotDotLine}
@@ -89,11 +90,9 @@ class Linie:
 
     def zeichne(self, p: QPainter, x1: float, y1: float, x2: float, y2: float, massstab: float = 1.0) -> None:
         """Eine einzelne Linie in ihrer Art: einfach, gestrichelt, mehrfach (Bahnen nebeneinander) oder wellig (gezeichnet über ``core/layout/drucklayout/ausgabe/objekte/linien.py``)."""
-        from vcl.qt.rendering.formen.anzeige import raster_malen
         rand = max(4.0, self.breite_pt * 3)
         raster_malen(p, QRectF(min(x1, x2), min(y1, y2), abs(x2 - x1), abs(y2 - y1)), lambda f: ZW.linie(f, self.farbe, self.breite_pt, self.art, x1, y1, x2, y2, massstab), rand=rand)
 
     def rahmen_zeichnen(self, p: QPainter, r: QRectF, massstab: float = 1.0, innen_y=()) -> None:
         """Zeichnet die gemeinten Seiten eines Rechtecks in der Linienart. ``innen_y``: Höhen der Linien zwischen Absätzen (nur wenn ``h`` gesetzt ist)."""
-        from vcl.qt.rendering.formen.anzeige import raster_malen
         raster_malen(p, r, lambda f: ZW.rahmen(f, self.farbe, self.breite_pt, self.art, self.seiten, (r.x(), r.y(), r.width(), r.height()), massstab, tuple(innen_y)), rand=max(4.0, self.breite_pt * 3))

@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
+import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.funktionen.objekte import textfeld_standard
 
 
 class EinfuegenTextfelder:
@@ -16,13 +18,9 @@ class EinfuegenTextfelder:
         """Textfeld mit senkrecht laufendem Text: dasselbe freie Objekt wie das waagerechte (Rahmen, Griffe, Schnellleiste), Richtung vertikal."""
         if self.ed:
             from dataclasses import asdict
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            from writer.funktionen.objekte import textfeld_standard
             FO.einfuegen(self.ed, "textfeld", {**asdict(textfeld_standard()), "richtung": "senkrecht_rl"}, 70, 180)
 
     def textfeldMehrzeilig(self, k=None):
         if self.ed:
             from dataclasses import asdict
-            import vcl.qt.rendering.formen.freiobjekt as FO
-            from writer.funktionen.objekte import textfeld_standard
             FO.einfuegen(self.ed, "textfeld", {**asdict(textfeld_standard()), "text": "Text hier eingeben\n\n"}, 400, 110)

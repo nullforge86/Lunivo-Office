@@ -2,11 +2,11 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPixmap
 import vcl.qt.widgets.bausteine.farben as F
+from vcl.qt.widgets.bausteine.interaktion.felder.dialoge import FarbenDialog
 
 
 def weitere_farben(parent, start=None, titel: str = "Farbe") -> QColor | None:
     """„Weitere Farben …“: das Fenster „Farben“ (Standard · Benutzerdefiniert · Erweitert). Gibt die Farbe zurück oder ``None`` bei Abbruch."""
-    from vcl.qt.widgets.bausteine.interaktion.felder.dialoge import FarbenDialog
     d = FarbenDialog(parent, start, titel)
     if not d.exec():
         return None

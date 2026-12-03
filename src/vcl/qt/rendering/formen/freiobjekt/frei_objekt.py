@@ -2,8 +2,15 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.rendering.formen.freie_bilder as FB
 from writer.anbindung.frei_objekt_text_daten import ss
+from writer.anbindung.grundformen import formen
+import vcl.qt.rendering.formen.formen_katalog as K
+import vcl.qt.rendering.formen.form_einfuegen as FE
+import vcl.qt.rendering.formen.bild_einfuegen as E
+import writer.funktionen.objekte as FW
+from vcl.qt.rendering.formen.pfad import pfad_zu_vektor
+from vcl.qt.rendering import diagramme as D, smartart as SA
+from vcl.qt.rendering.formen.zeichenbereich import zeichenbereich_bild
 
 _SS = ss()                                                           # Zeichnen in doppelter Auflösung (scharf auch bei Zoom)
 from writer.anbindung.frei_objekt_text_daten import arten
@@ -26,15 +33,12 @@ from writer.funktionen.objekte import objekt_textfelder
 def _pfad_festhalten(d: dict, k: dict) -> None:
     """Eine Katalogform behält ihren Umriss als Vektorpfad (0…1) in den Parametern des Modells; der Kern zeichnet sie damit selbst (scharf in jeder Größe, im Editor und im PDF
     gleich), das Qt-Bild bleibt die Vorschau beim Bearbeiten. Grundformen und Freiformen kennt der Kern ohne Pfad."""
-    from writer.anbindung.grundformen import formen
-    import vcl.qt.rendering.formen.formen_katalog as K
     name = str(k["form"])
     if name.casefold() in {"rechteck", "abgerundet", "ellipse", "kreis", "linie", "pfeil", "freiform"} | set(formen()) or k.get("punkte") or not K.form_vorhanden(name):
         d.pop("pfad_norm", None)
         d.pop("offen", None)
         return
     from PySide6.QtCore import QRectF
-    from vcl.qt.rendering.formen.pfad import pfad_zu_vektor
     try:
         pfad = K.form_pfad(name, QRectF(0, 0, 100, 100), k.get("adj") if K.anpassbar(name) else None)
         ops = [[o[0]] + [round(v / 100.0, 5) for v in o[1:]] for o in pfad_zu_vektor(pfad).ops]
@@ -50,7 +54,6 @@ def _pfad_festhalten(d: dict, k: dict) -> None:
 
 def _form_zeichnen(d: dict, b: float, h: float) -> QImage:
     """Eine Form (``vcl/qt/rendering/formen/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung."""
-    import vcl.qt.rendering.formen.form_einfuegen as FE
     k = {**form_standard(), **d}
     b, h = (b, h) if b and h else standard_mass()["form"]
     _pfad_festhalten(d, k)
@@ -61,26 +64,22 @@ def _form_zeichnen(d: dict, b: float, h: float) -> QImage:
 
 def _diagramm_zeichnen(d: dict, b: float, h: float) -> QImage:
     """Ein Diagramm (``vcl/qt/rendering/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung."""
-    from vcl.qt.rendering import diagramme as D
     b, h = (b, h) if b and h else standard_mass()["diagramm"]
     return D.bild_aus_daten(d, b, h, _SS)
 
 
 def _smartart_zeichnen(d: dict, _b: float, _h: float) -> QImage:
-    from vcl.qt.rendering import smartart as SA
     return SA.zeichnen(d)
 
 
 def _piktogramm_zeichnen(d: dict, _b: float, _h: float) -> QImage:
-    import vcl.qt.rendering.formen.bild_einfuegen as E
     return E.piktogramm_bild(d.get("name", "star"), 96, d.get("farbe", Farbe.PIKTOGRAMM))
 
 
 def _zeichenbereich_zeichnen(d: dict, b: float, h: float) -> QImage:
     """Zeichenbereich (``vcl/qt/rendering/formen/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung."""
-    import vcl.qt.rendering.formen.formen as F
     b, h = (b, h) if b and h else standard_mass()["zeichenbereich"]
-    return F.zeichenbereich_bild(dict(d, breite=round(b), hoehe=round(h)), _SS)
+    return zeichenbereich_bild(dict(d, breite=round(b), hoehe=round(h)), _SS)
 
 
 # Art → Funktion(daten, breite, höhe) → Bild. Neue Art = ein Eintrag hier (und in ARTEN).
@@ -298,7 +297,6 @@ def text_werte_anwenden(ed, werte: dict) -> bool:
 
 
 def _speichern_angabe(ed, key: tuple, a: dict) -> None:
-    import writer.funktionen.objekte as FW
     ed.angabe_speichern(key[1], {k: a[k] for k in FW.ohne_hilfsangaben(tuple(a))})
 
 

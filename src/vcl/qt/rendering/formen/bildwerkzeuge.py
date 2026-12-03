@@ -6,10 +6,9 @@ from __future__ import annotations
 from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QColor, QImage
 
-from vcl.qt.rendering.formen.bilddaten import bild_aus_datei
+from vcl.qt.rendering.formen.bild_lesen import bild_aus_datei
 import vcl.qt.rendering.formen.bildlayout as BL
-import vcl.qt.rendering.formen.bildzuschnitt as BZ
-import vcl.qt.rendering.formen.freie_bilder as FB
+from vcl.qt.rendering.formen.zuschnitt_werte import zuschnitt_lesen
 
 KOMPRIMIEREN_FAKTOR = 1.5                                           # Bildpunkte je Anzeigepunkt nach dem Komprimieren (entspricht 144 dpi)
 BILD_ARTEN = (None, "piktogramm")
@@ -85,7 +84,7 @@ def komprimieren(ed, z, beschnitt_loeschen: bool = True) -> tuple[int, int] | No
         return None
     vorher = q.width() * q.height()
     img, neu = q, dict(a)
-    l, o, r, u = BZ.zuschnitt_lesen(a)
+    l, o, r, u = zuschnitt_lesen(a)
     if beschnitt_loeschen and any((l, o, r, u)):
         w, h = q.width(), q.height()
         img = q.copy(QRect(round(l * w), round(o * h), max(1, round(w * (1 - l - r))), max(1, round(h * (1 - o - u)))))
@@ -170,7 +169,7 @@ def bild_zuruecksetzen(ed, z) -> bool:
     q = ed.bild_ressource(n)
     if q is None:
         return False
-    b = float(a["b"]) / max(0.05, 1 - BZ.zuschnitt_lesen(a)[0] - BZ.zuschnitt_lesen(a)[2])
+    b = float(a["b"]) / max(0.05, 1 - zuschnitt_lesen(a)[0] - zuschnitt_lesen(a)[2])
     neu = {k: v for k, v in a.items() if k not in ("zu", "maske", "orig", "rand", "fuell", "fx", "sperre", "ellipse", "dreh", "hell", "kontrast")}
     neu.update(n=n, b=b, h=b * q.height() / max(1, q.width()), ellipse=False, dreh=0.0)
     BL._speichern_frei(ed, z[1], neu)

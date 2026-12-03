@@ -7,6 +7,7 @@ from __future__ import annotations
 from core.objekte.textfelder import modell
 from framework.sitzungen import sitzung as _steuerung
 from framework.schnittstellen.datentypen import FeldTreffer, Feldbeschreibung
+from core.bearbeitung import BearbeitungsFehler
 
 AKTIONEN: tuple[str, ...] = tuple(modell.AKTIONEN)
 DATUMSFORMAT: str = modell.DATUMSFORMAT
@@ -45,7 +46,6 @@ def _sitzung(kennung: int):
 
 def _geschuetzt(aenderung):
     """Die Änderung für den Anschluss des Editors: ``True``, wenn sie ausgeführt ist; ``False``, wenn der Kern sie ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
 
     def tat(sitzung) -> bool:
         try:

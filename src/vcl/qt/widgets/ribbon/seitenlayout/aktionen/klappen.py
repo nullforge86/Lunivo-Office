@@ -7,6 +7,7 @@ from vcl.qt.widgets.bausteine.symbole.bauteile import symbolbild
 from vcl.qt.widgets.bausteine.symbole.medien import format_zeichner, papier_zeichner, raender_zeichner, textrichtung_zeichner
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
+from vcl.qt.rendering import formen as BL
 
 
 class SeitenlayoutKlappen:
@@ -103,7 +104,6 @@ class SeitenlayoutKlappen:
         m.eintrag("Raster …", aktiv=False)
 
         def auffrischen():
-            from vcl.qt.rendering import formen as BL
             z = BL.bildlayout_ziel(self.ed) if self.ed else None
             for a in objekt:
                 a.setEnabled(z is not None and z[0] == "frei")

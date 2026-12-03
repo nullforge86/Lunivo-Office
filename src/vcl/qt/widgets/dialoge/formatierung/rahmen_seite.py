@@ -5,7 +5,7 @@ from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QToolButton, QWidget
 from writer.anbindung.linie_daten import linienbreiten
-from vcl.qt.rendering.formen import STILE, Linie
+from vcl.qt.rendering.formen import STILE, Linie, KUNST
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
 from vcl.qt.widgets.bausteine.rahmen.linien import RahmenSeiten, rahmen_symbol
 from vcl.qt.widgets.bausteine.farben import Farbe
@@ -20,6 +20,7 @@ from vcl.qt.widgets.dialoge.formatierung.kanten_flaeche import _KantenFlaeche
 from vcl.qt.widgets.dialoge.formatierung.polster_dialog import _PolsterDialog
 from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_hilfen import _KANTE, _Vorschau
 from vcl.qt.widgets.dialoge.formatierung.seiten_optionen_dialog import _SeitenOptionenDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
 
 
 KANTEN = (("t", "Oben", RahmenSeiten.OBEN), ("b", "Unten", RahmenSeiten.UNTEN), ("l", "Links", RahmenSeiten.LINKS),
@@ -142,7 +143,6 @@ class _RahmenSeite(QWidget):
         self.breite.zeichen(DROPDOWN_ZEICHEN_ZAHL)
         g.reihe(("Farbe:", self.farbe), ("Breite:", self.breite))
         self.kunst = Auswahlfeld()                                 # Art: Kunstrahmen aus Figuren statt einer Linie (nur um die Seite)
-        from vcl.qt.rendering.formen import KUNST
         for k, name in KUNST:
             self.kunst.addItem(name, k)
         self.kunst.setVisible(seitenrand)
@@ -219,7 +219,6 @@ class _RahmenSeite(QWidget):
         self.abstand_mm = sum(o["abstand"]) / 4 / 72 * 25.4 if o["messen"] == "seitenrand" else 6.0
 
     def _optionen(self) -> None:
-        from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
         if self.seitenrand:                              # Rahmen um die Seite: Abstand, Gemessen von, Optionen
             d = _SeitenOptionenDialog(self, self.rand_optionen, self.linie_wert())
 

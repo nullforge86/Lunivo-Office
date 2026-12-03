@@ -9,13 +9,14 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 
 from core.bearbeitung.sitzung import Bearbeitungssitzung
-from core.dokument import neues_dokument
+from core.dokument import neues_dokument, DocumentIOError, PasswortNoetig
 from core.aenderungsverfolgung.vergleich import STANDARD as _MARKUP_STANDARD
 from core.formatvorlagen import eingebaute_vorlagen
 from framework.dokumentverwaltung.dateizugriff import lade_modell
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.schnittstellen.datentypen import Geoeffnet
 from framework.ereignisse import melder
+from framework.schnittstellen import Dateifehler, KennwortNoetig
 
 
 ANZEIGE = "anzeige_geaendert"            # Markup oder Verfolgen umgeschaltet: die Oberfläche zeigt den neuen Zustand
@@ -49,8 +50,6 @@ class Sitzung:
         return self._anlegen(dokument, meta, None)
 
     def oeffnen_datei(self, pfad: str, kennwort: str | None = None) -> Geoeffnet:
-        from core.dokument import DocumentIOError, PasswortNoetig
-        from framework.schnittstellen import Dateifehler, KennwortNoetig
         try:
             geladen = lade_modell(pfad, kennwort)
         except PasswortNoetig as e:                             # Fehler des Kerns bleiben im Framework: hinaus gehen eigene Fehlertypen

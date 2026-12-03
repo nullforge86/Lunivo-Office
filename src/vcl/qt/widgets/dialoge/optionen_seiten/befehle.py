@@ -5,9 +5,9 @@ from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken_baustein
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.farben import eigenschaft, rolle as _rolle
+from vcl.qt.widgets.bausteine.farben import rolle as _rolle, FESTE_FARBEN
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import raender, reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -18,9 +18,16 @@ from vcl.qt.widgets.bausteine.schrift import md_label
 from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter, FormularGitter, tabellen_gitter
 from vcl.qt.widgets.dialoge.lesen_hilfe import tastenkuerzel
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, ABSTAND_NORMAL, ABSTAND_SPALTE, BREITE_KNOPF_PFEIL, HOEHE_LISTE_BEFEHLE, ICON_GROSS, RAND_KEIN, RAND_OBEN_KLEIN, RAND_OBEN_SEITE, RAND_ZEILE
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_NORMAL, ABSTAND_SPALTE, HOEHE_LISTE_BEFEHLE, ICON_GROSS, RAND_OBEN_SEITE
+from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
 from vcl.qt.widgets.menues.dropdown import DropdownTaste
+from vcl.qt.widgets.dialoge.optionen_hilfen import IMMER
+from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
+from writer.werkzeugleisten.reiterplan import reiterplan as plan
+from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT, RegisterBand
+import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import writer.funktionen.ansicht as SB
+from vcl.qt.widgets.dokumentansicht.bearbeitung import DEL_STILE, INS_STILE
 
 
 class BefehleSeiten:
@@ -70,10 +77,6 @@ class BefehleSeiten:
 
 
     def _menueband(self, titel):
-        from vcl.qt.widgets.dialoge.optionen import IMMER
-        from vcl.qt.widgets.dialoge.optionen import lade_json
-        from writer.werkzeugleisten.reiterplan import reiterplan as plan
-        from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
         p = _Seite(self.w, titel)
         links, rechts, suche, b_hinzu, b_weg, auf, ab, unten = self._zwei_listen(
             p, _t("optionen.befehle.register_die_ausgeblendet_sind"), _t("optionen.befehle.menueband_anpassen"), _t("optionen.befehle.hinzufuegen"), _t("optionen.befehle.entfernen"), _t("optionen.befehle.ausgeblendete_register"))
@@ -112,7 +115,6 @@ class BefehleSeiten:
         unten.addWidget(tk); unten.addStretch(1)
         unten.addWidget(QLabel(_t("optionen.befehle.anpassungen")))
         zr = DropdownTaste(_t("optionen.befehle.zuruecksetzen"))
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe(zr)
         m.eintrag(_t("optionen.befehle.nur_das_menueband"), lambda: (self.w.settings.remove("ui/register_plan"), self._band_merken(), self._band_jetzt()))
         m.eintrag(_t("optionen.befehle.alle_anpassungen_register_schnellzugriff"), self.w.befehle.vorlagenZurueck)
@@ -127,9 +129,6 @@ class BefehleSeiten:
 
 
     def _schnellzugriff(self, titel):
-        from vcl.qt.widgets.dialoge.optionen import lade_json
-        from vcl.qt.widgets.ribbon import RegisterBand
-        import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
         p = _Seite(self.w, titel)
         links, rechts, suche, b_hinzu, b_weg, auf, ab, unten = self._zwei_listen(
             p, _t("optionen.befehle.befehle_auswaehlen"), _t("optionen.befehle.derzeit_angezeigte_optionen"), _t("optionen.befehle.hinzufuegen_pfeil"), _t("optionen.befehle.entfernen_pfeil"), _t("optionen.befehle.haeufig_verwendete_befehle"))
@@ -247,10 +246,7 @@ class BefehleSeiten:
         m.setChecked(bool(e.markup) if e else True); m.setEnabled(e is not None)
         m.toggled.connect(lambda on: self.w.current_editor() and self.w.current_editor().markup_setzen(on))
         f.addRow(m)
-        import writer.funktionen.ansicht as SB
         kat = SB.katalog()
-        from vcl.qt.widgets.bausteine.farben import FESTE_FARBEN
-        from vcl.qt.widgets.dokumentansicht.bearbeitung import DEL_STILE, INS_STILE
         neu = lambda _=None: self.w.markup_neu()                                               # noqa: E731
         f = p.gruppe(_t("optionen.befehle.markup"))
         p.auswahl(f, "aenderungen/ins_stil", _t("optionen.befehle.einfuegungen"), INS_STILE, _t("optionen.befehle.unterstrichen"), neu)

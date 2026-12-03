@@ -8,6 +8,8 @@ from dataclasses import dataclass
 
 from framework.anbindung import Daten, fest
 from framework.befehle.bearbeiten.stellen import _sitzung
+from core.suche.textsuche import Suchauftrag, gueltig as kern_gueltig, treffer as kern_treffer, naechster as kern_naechster, ersatz_text as kern_ersatz
+from core.bearbeitung import BearbeitungsFehler
 
 
 @dataclass(frozen=True)
@@ -37,7 +39,6 @@ def _schluessel(format) -> str:
 
 
 def _auftrag(a: Suchangabe):
-    from core.suche.textsuche import Suchauftrag
     k = Suchauftrag(a.text, gross=a.gross, ganz=a.ganz, platzhalter=a.platzhalter, praefix=a.praefix, suffix=a.suffix,
                     ohne_satzzeichen=a.ohne_satzzeichen, ohne_leerzeichen=a.ohne_leerzeichen)
     if a.zeichen is not None:
@@ -67,34 +68,29 @@ def absatz_vorlagen(kennung: int) -> tuple[tuple[int, str], ...]:
 
 def suchtext_gueltig(angabe: Suchangabe) -> bool:
     """Lässt sich der Suchtext (mit Platzhaltern) auswerten?"""
-    from core.suche.textsuche import gueltig as kern_gueltig
     return kern_gueltig(_auftrag(angabe))
 
 
 def alle_treffer(kennung: int, angabe: Suchangabe, von: int = 0, bis: int | None = None) -> tuple[tuple[int, int], ...]:
     """Alle Treffer im Bereich [von, bis) als (von, bis), Stellen im Rohtext."""
-    from core.suche.textsuche import treffer as kern_treffer
     return tuple((s, e) for s, e in kern_treffer(_sitzung(kennung).dokument, _auftrag(angabe), von, bis))
 
 
 def naechster_treffer(kennung: int, angabe: Suchangabe, ab: int, rueckwaerts: bool = False, von: int = 0, bis: int | None = None,
               umlauf: bool = True) -> tuple[int, int] | None:
     """Der nächste Treffer ab der Stelle ``ab`` oder ``None``."""
-    from core.suche.textsuche import naechster as kern_naechster
     t = kern_naechster(_sitzung(kennung).dokument, _auftrag(angabe), ab, rueckwaerts, von, bis, umlauf=umlauf)
     return None if t is None else (t[0], t[1])
 
 
 def ersatz_text(angabe: Suchangabe, ersatz: str, gefunden: str, zwischenablage: str = "") -> str:
     """Der Text, der für die Fundstelle ``gefunden`` eingesetzt wird (Sonderzeichen und Platzhalter des Ersatztextes aufgelöst)."""
-    from core.suche.textsuche import ersatz_text as kern_ersatz
     return kern_ersatz(_auftrag(angabe), ersatz, gefunden, zwischenablage)
 
 
 def alle_ersetzen(kennung: int, angabe: Suchangabe, ersatz: str, von: int = 0, bis: int | None = None, zeichen: Mapping[str, Daten] | None = None,
                   absatz: Mapping[str, Daten] | None = None, zwischenablage: str = "") -> int:
     """Alle Treffer im Bereich ersetzen, als ein Schritt für Rückgängig. → Zahl der Ersetzungen; -1, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
     s = _sitzung(kennung)
     try:
         with s.gruppe("Alle ersetzen"):

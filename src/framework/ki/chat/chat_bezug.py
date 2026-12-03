@@ -6,6 +6,7 @@ from __future__ import annotations
 import framework.ki.aenderungen as aenderungen
 from framework.schnittstellen.datentypen import ChatBezug, ChatNachricht
 from core import text as ki_markdown
+import framework.ki.chat.chat_antwort as CA
 
 MELDUNG_GEAENDERT = "Der Text hat sich seit der Frage geändert. Nichts wurde geändert."
 MELDUNG_EDITOR = "Die Frage gehört zu einem anderen Dokument. Nichts wurde geändert."
@@ -94,7 +95,6 @@ def ersetz_schritte(alt: str, neu: str) -> tuple[tuple[int, int, str], ...] | No
 def vorher_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> str:
     """Text der Stelle zum Fragezeitpunkt, mit dem die Antwort verglichen wird: die Markierung (``alt``); ohne Markierung der ganze Dokumenttext (``ganz``),
     aber nur bei einer Überarbeitung (Marker in der Antwort oder Wortähnlichkeit ab ``ANLIEGEN_AEHNLICH``). Sonst "". Einzige Stelle dieser Entscheidung."""
-    import framework.ki.chat.chat_antwort as CA
     if not bezug:
         return ""
     if bezug.markiert and bezug.alt:
@@ -109,7 +109,6 @@ def vorher_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> s
 
 def vorschau_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> tuple[tuple[str, str], ...] | None:
     """Stücke Kern gegen die Stelle aus ``vorher_der_nachricht``; None, wenn es keine gibt. Prüft nicht, ob der Bezug noch passt."""
-    import framework.ki.chat.chat_antwort as CA
     vorher = vorher_der_nachricht(nachricht, bezug)
     return vorschau_stuecke(vorher, CA.kern_von(nachricht)) if vorher else None
 

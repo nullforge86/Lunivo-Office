@@ -4,6 +4,9 @@ from __future__ import annotations
 
 from framework.befehle.kopffuss.typen import BlattZeilen
 from framework.sitzungen import sitzung as _steuerung
+from core.bearbeitung import BearbeitungsFehler
+from core.dokument.abschnitte import HeaderFooter
+import core.dokument.kopf_fusszeilen as _k
 
 ZEILEN = ("header", "footer", "first_header", "first_footer")
 
@@ -13,7 +16,6 @@ def _sitzung(kennung: int):
 
 
 def _ersetzen(s, abschnitt: int, seite) -> bool:
-    from core.bearbeitung import BearbeitungsFehler
     try:
         s.seite_ersetzen(abschnitt, seite)
     except BearbeitungsFehler:
@@ -23,7 +25,6 @@ def _ersetzen(s, abschnitt: int, seite) -> bool:
 
 def zeile_setzen(kennung: int, abschnitt: int, zeile: str, text: str, ausrichtung: str) -> bool:
     """Die Zeile (einer der Namen aus ``ZEILEN``) des Abschnitts durch Text mit Ausrichtung ersetzen; ``False``, wenn der Kern ablehnt."""
-    from core.dokument.abschnitte import HeaderFooter
     if zeile not in ZEILEN:
         raise ValueError(zeile)
     s = _sitzung(kennung)
@@ -35,7 +36,6 @@ def zeile_setzen(kennung: int, abschnitt: int, zeile: str, text: str, ausrichtun
 def blatt_zeilen(kennung: int, abschnitt: int, blatt: int) -> BlattZeilen:
     """Die Kopf- und Fußzeile, die das Blatt ``blatt`` (ab 0) mit der Einrichtung des Abschnitts trägt (erste Seite anders, gerade Seiten anders),
     seine angezeigte Seitenzahl und die wirksame Ausrichtung („außen“ und „innen“ aufgelöst) – für das Bearbeiten direkt auf der Seite."""
-    import core.dokument.kopf_fusszeilen as _k
     abschnitte = _sitzung(kennung).dokument.abschnitte
     seite = abschnitte[max(0, min(abschnitt, len(abschnitte) - 1))].seite
     nummer = _k.erste_nummer(seite) + max(0, blatt)
@@ -48,7 +48,6 @@ def blatt_zeilen(kennung: int, abschnitt: int, blatt: int) -> BlattZeilen:
 def seitenzahl_loeschen(kennung: int, abschnitt: int, art: str, blatt: int) -> bool | None:
     """Seitenzahl entfernen: ``art`` „dokument“ (alle Abschnitte), „abschnitt“, „aktuelle“ (nur Blatt ``blatt``, ab 0), „auf“ (bis einschließlich)
     oder „von“ (ab dem Blatt). ``True``: geändert; ``False``: es gab keine Seitenzahl oder der Kern lehnt ab; ``None``: so nicht darstellbar."""
-    import core.dokument.kopf_fusszeilen as _k
     s = _sitzung(kennung)
     if art == "dokument":
         gab = False
@@ -67,7 +66,6 @@ def seitenzahl_loeschen(kennung: int, abschnitt: int, art: str, blatt: int) -> b
 
 def seitenzahl_einfuegen(kennung: int, abschnitt: int) -> bool:
     """Die Seitenzahl in die Fußzeile des Abschnitts setzen: eine leere Fußzeile bekommt sie mittig, sonst wird sie angehängt."""
-    from core.dokument.abschnitte import HeaderFooter
     s = _sitzung(kennung)
     seite = s.dokument.abschnitte[abschnitt].seite.copy()
     if seite.footer.is_empty():

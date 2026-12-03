@@ -7,6 +7,9 @@ from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QMessageBox, QWidget
 from writer.anbindung import dateizugriff as _dateizugriff
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
+from vcl.qt.widgets.dialoge.dokument import PdfExportAnsicht
+from vcl.qt.drucken import bilder_schreiben
+from vcl.qt.widgets.objektwerkzeuge.bild import BildExportAnsicht
 
 
 class DateienExportBaustein:
@@ -37,7 +40,6 @@ class DateienExportBaustein:
 
     def pdf_export_widget(self):
         """Baut die PDF-Exportseite des Datei-Menüs; alle Exportwahloptionen bleiben erhalten."""
-        from vcl.qt.widgets.dialoge.dokument import PdfExportAnsicht
         t = self.current_tab()
         if not t:
             return QWidget()
@@ -57,8 +59,6 @@ class DateienExportBaustein:
 
     def bild_export_widget(self):
         """Baut die Bildexportseite des Datei-Menüs; schreibt Bilder ohne ein separates Exportfenster."""
-        from vcl.qt.drucken import bilder_schreiben
-        from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import BildExportAnsicht
         t = self.current_tab()
         if not t:
             return QWidget()

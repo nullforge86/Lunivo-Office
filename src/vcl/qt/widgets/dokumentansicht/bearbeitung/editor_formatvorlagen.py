@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
+from writer.anbindung import mehrstufig as _mehrstufig
+from writer import vorlagenkatalog as stile
 
 
 class FormatvorlagenTeil:
@@ -10,7 +12,6 @@ class FormatvorlagenTeil:
         werte = dict(_bearbeiten.formatvorlage_aus_auswahl(self.kennung))
         spec = self.liste_spec()
         if spec:
-            from writer.anbindung import mehrstufig as _mehrstufig
             werte["liste"] = _mehrstufig.liste_als_text(spec)
         return {k: v for k, v in werte.items() if v not in (None, "", 0, 0.0, False)}
 
@@ -25,7 +26,6 @@ class FormatvorlagenTeil:
     def stil_tasten(self) -> None:
         """Tastenkombinationen der Formatvorlagen (``taste`` im Katalog) auf der Zeichenfläche setzen."""
         from PySide6.QtGui import QKeySequence, QShortcut
-        from writer import vorlagenkatalog as stile
         for k in getattr(self, "_stil_kuerzel", []):
             k.setParent(None)
             k.deleteLater()

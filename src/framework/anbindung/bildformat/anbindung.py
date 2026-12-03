@@ -6,6 +6,8 @@ from functools import cache
 
 import core.objekte.bilder.modell as _k
 from framework.anbindung.festwerte import fest
+from framework.schnittstellen import Bildfehler
+from core.layout.drucklayout.ausgabe.bild import svg_masse as masse
 
 
 @cache
@@ -20,7 +22,6 @@ def max_entpackt_bytes() -> int:
 
 def entpacken(blob: bytes, grenze: int = 52428800) -> bytes:
     """gzip-gepackte Bilddaten (SVGZ, EMZ, WMZ) entpacken, höchstens ``grenze`` Bytes; andere Daten bleiben unverändert."""
-    from framework.schnittstellen import Bildfehler
     try:
         return fest(_k.entpacken(blob, grenze))
     except _k.BildFehler as e:
@@ -34,5 +35,4 @@ def format_erkennen(blob: bytes) -> str | None:
 
 def svg_masse(daten: bytes) -> tuple[float, float] | None:
     """Breite und Höhe eines SVG-Bildes (liest der Kern aus den Daten)."""
-    from core.layout.drucklayout.ausgabe.bild import svg_masse as masse
     return masse(daten)

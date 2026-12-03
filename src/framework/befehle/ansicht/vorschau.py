@@ -5,6 +5,7 @@ import copy
 from collections.abc import Mapping, Sequence
 
 from framework.sitzungen import sitzung as _steuerung
+from core.dokument import serienbrief as kern_serienbrief
 
 
 def vorschau_kopie(kennung: int) -> int:
@@ -14,7 +15,6 @@ def vorschau_kopie(kennung: int) -> int:
 
 def vorschau_brief(kennung: int, satz: Mapping[str, str] | Sequence[Mapping[str, str]]) -> int:
     """Der Serienbrief des Dokuments für einen Datensatz (oder die Sätze eines Blattes) als Nebendokument; → dessen Kennung."""
-    from core.dokument import serienbrief as kern_serienbrief
     return _steuerung._neben(kern_serienbrief.brief_fuer(_steuerung._sitzungen[kennung].sitzung.dokument, satz))
 
 

@@ -6,6 +6,7 @@ from __future__ import annotations
 from writer import hauptfenster as _dokumente
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import Bereich
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class AnmerkungenTeil:
@@ -174,7 +175,6 @@ class AnmerkungenTeil:
         if art == "bearbeiten":
             self.kommentar_bearbeiten(kid)
             return
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         k = self.kommentare.get(kid, {})
         geloest = bool(k.get("geloest"))
         m = MenueListe(self.ansicht)

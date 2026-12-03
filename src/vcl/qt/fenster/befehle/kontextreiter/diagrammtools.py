@@ -12,49 +12,14 @@ from vcl.qt.fenster.befehle.hilfen import farbfeld
 from writer.anbindung import diagramm_zusatz as Z
 from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell
 from writer.anbindung import diagrammtypen as _diagrammtypen
+import vcl.qt.rendering.formen.freiobjekt as FO
+import vcl.qt.rendering.diagramme as D
+from vcl.qt.widgets.dialoge.einfuegen import DiagrammDatenDialog, DiagrammDialog
+from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.rendering import diagramme as D_rendering, diagramme as T
+from vcl.qt.rendering.diagramme.bedienung import diagramm_teil_format_setzen, teil_name, teil_waehlen
+from vcl.qt.widgets.menues.dropdown.objektmenues import SCHNELLLAYOUTS
 
-# Schnelllayouts: (Name, Angaben) — jedes setzt Titel, Legende und Beschriftungen zugleich
-# Layouts 1 bis 6 (Nummer 0 bis 5) sind in gespeicherten Dokumenten bekannt und behalten ihre Bedeutung; neue werden nur hinten angelegt.
-# ``elemente`` setzt die Zusatzelemente vollständig (Aufbau: ``diagramm_zusatz.STANDARD_ELEMENTE``); fehlt es, bleiben sie unverändert.
-_E0 = {"achsen": True, "achsentitel": False, "datentabelle": False, "fehlerindikatoren": False, "gitter": True, "trendlinie": False}
-SCHNELLLAYOUTS = [
-    ("Layout 1: Titel, Legende unten", {"titel_an": True, "legende": True, "legende_pos": "unten", "labels": False}),
-    ("Layout 2: Titel, Legende rechts", {"titel_an": True, "legende": True, "legende_pos": "rechts", "labels": False}),
-    ("Layout 3: Titel, Legende oben", {"titel_an": True, "legende": True, "legende_pos": "oben", "labels": False}),
-    ("Layout 4: Datenbeschriftungen, ohne Legende", {"titel_an": True, "legende": False, "legende_pos": "unten", "labels": True}),
-    ("Layout 5: Legende links, Datenbeschriftungen", {"titel_an": True, "legende": True, "legende_pos": "links", "labels": True}),
-    ("Layout 6: nur das Diagramm", {"titel_an": False, "legende": False, "legende_pos": "unten", "labels": False}),
-    ("Layout 7: Datentabelle, Legende unten", {"titel_an": True, "legende": True, "legende_pos": "unten", "labels": False,
-                                              "elemente": {**_E0, "datentabelle": True}}),
-    ("Layout 8: Achsentitel, Legende rechts", {"titel_an": True, "legende": True, "legende_pos": "rechts", "labels": False,
-                                              "elemente": {**_E0, "achsentitel": True}}),
-    ("Layout 9: Achsentitel, Datenbeschriftungen, ohne Gitternetz", {"titel_an": True, "legende": False, "legende_pos": "unten", "labels": True,
-                                                                    "elemente": {**_E0, "achsentitel": True, "gitter": False}}),
-    ("Layout 10: Trendlinie, Legende unten", {"titel_an": True, "legende": True, "legende_pos": "unten", "labels": False,
-                                             "elemente": {**_E0, "trendlinie": True}}),
-    ("Layout 11: Datenbeschriftungen, Legende rechts, ohne Gitternetz", {"titel_an": True, "legende": True, "legende_pos": "rechts",
-                                                                         "labels": True, "elemente": {**_E0, "gitter": False}}),
-    # Nummer 11 bis 18: neu, nur für die elf Kacheln der Vorlage (Foto Diagramm, Schnelllayout), die es noch nicht gab
-    ("Layout 12: Titel, Legende oben, Datenbeschriftungen, ohne Achsen und Gitternetz",
-     {"titel_an": True, "legende": True, "legende_pos": "oben", "labels": True, "elemente": {**_E0, "achsen": False, "gitter": False}}),
-    ("Layout 13: Datenbeschriftungen, Legende unten, ohne Titel und Gitternetz",
-     {"titel_an": False, "legende": True, "legende_pos": "unten", "labels": True, "elemente": {**_E0, "gitter": False}}),
-    ("Layout 14: Titel, Achsentitel, Datentabelle, ohne Legende",
-     {"titel_an": True, "legende": False, "legende_pos": "unten", "labels": False, "elemente": {**_E0, "achsentitel": True, "datentabelle": True}}),
-    ("Layout 15: Titel, Achsentitel, Datenbeschriftungen, ohne Legende",
-     {"titel_an": True, "legende": False, "legende_pos": "unten", "labels": True, "elemente": {**_E0, "achsentitel": True}}),
-    ("Layout 16: Achsentitel, Legende rechts, ohne Titel",
-     {"titel_an": False, "legende": True, "legende_pos": "rechts", "labels": False, "elemente": {**_E0, "achsentitel": True}}),
-    ("Layout 17: Titel, Achsentitel, ohne Legende und Gitternetz",
-     {"titel_an": True, "legende": False, "legende_pos": "unten", "labels": False, "elemente": {**_E0, "achsentitel": True, "gitter": False}}),
-    ("Layout 18: Titel, Datenbeschriftungen, Legende rechts",
-     {"titel_an": True, "legende": True, "legende_pos": "rechts", "labels": True, "elemente": _E0}),
-    ("Layout 19: Legende rechts, ohne Titel",
-     {"titel_an": False, "legende": True, "legende_pos": "rechts", "labels": False, "elemente": _E0}),
-]
-# Anzeigereihenfolge der Kacheln im Popup (Foto der Vorlage, von links nach rechts, Zeile für Zeile): Platz → Nummer in ``SCHNELLLAYOUTS``.
-# Die Nummern selbst bleiben stabil (sie stehen in gespeicherten Dokumenten); nur die Anzeige folgt dem Foto.
-SCHNELLLAYOUT_ANZEIGE = (1, 11, 0, 12, 13, 14, 15, 16, 7, 17, 18)
 LEGENDEN_LAGEN = (("oben", "Oben"), ("unten", "Unten"), ("links", "Links"), ("rechts", "Rechts"))
 # Angaben der Darstellung, die „Zurücksetzen“ entfernt (None = Standard); Daten, Diagrammart und Alternativtext bleiben
 DARSTELLUNG = ("farben", "titel_an", "legende", "legende_pos", "labels", "stil", "elemente", "ausgeblendet", "namen_quelle", "teil_format", "teil")
@@ -69,12 +34,10 @@ class DiagrammToolsBefehle:
     # ==== Hilfen =====================================================================================================================
     def _dg(self) -> dict | None:
         """Die Daten des gewählten Diagramms (Kopie) oder None."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         return FO.daten_lesen(self.ed, "diagramm") if self.ed else None
 
     def _dg_set(self, **kw) -> bool:
         """Daten des gewählten Diagramms ändern (None entfernt die Angabe) und neu zeichnen; ohne Diagramm ein Hinweis in der Statuszeile."""
-        import vcl.qt.rendering.formen.freiobjekt as FO
         if not (self.ed and self._dg() is not None and FO.aendern(self.ed, "diagramm", **kw)):
             self.w.lbl_msg.setText("Bitte zuerst ein Diagramm auswählen.")
             return False
@@ -88,8 +51,6 @@ class DiagrammToolsBefehle:
         if d is None:
             self._dg_set()
             return
-        import vcl.qt.rendering.diagramme as D
-        from vcl.qt.widgets.dialoge.einfuegen import DiagrammDatenDialog
         dlg = DiagrammDatenDialog(self.w, d.get("titel", ""), list(d.get("kategorien") or _diagrammtypen.beispiel_kategorien()),
                                   dict(d.get("reihen") or _diagrammtypen.beispiel_reihen()))
         if dlg.exec():
@@ -104,12 +65,10 @@ class DiagrammToolsBefehle:
         if d is None:
             self._dg_set()
             return
-        import vcl.qt.rendering.diagramme as D
         if untertyp:
             if untertyp not in _diagrammtypen.namen():
                 return False
             return self._dg_set(untertyp=untertyp, **({} if untertyp == "kombi_eigen" else {"kombi": None}))
-        from vcl.qt.widgets.dialoge.einfuegen import DiagrammDialog
         dlg = DiagrammDialog(self.w, d)
         dlg.setWindowTitle("Diagrammart ändern")
         if dlg.exec():
@@ -122,7 +81,6 @@ class DiagrammToolsBefehle:
 
     # ==== Schnelllayout, Farben, Elemente, Stile =====================================================================================
     def menue_diagrammSchnelllayout(self):
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for name, kw in SCHNELLLAYOUTS:
             m.eintrag(name, lambda kw=kw: self._dg_set(**kw))
@@ -135,8 +93,6 @@ class DiagrammToolsBefehle:
 
     def menue_diagrammFarben(self):
         """Die Farbreihen der Diagrammvorlagen (``diagramm.VORLAGEN``), je mit der ersten Farbe als Muster."""
-        import vcl.qt.rendering.diagramme as D
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for schl, (_typ, farben) in _diagrammtypen.vorlagen().items():
             m.eintrag(_diagrammtypen.namen().get(schl, schl), lambda f=list(farben): self._dg_set(farben=f), symbol=farbfeld(farben[0]))
@@ -145,7 +101,6 @@ class DiagrammToolsBefehle:
     def diagrammFarben(self, k=None, nr=None):
         """Farbzeile Nummer ``nr`` aus ``diagramm.farbschemen_flach()`` (Gruppen „Farbig“ dann „Monochrom“) anwenden — für Kacheln der Schnellleiste."""
         nr = _nummer(k, nr)
-        import vcl.qt.rendering.diagramme as D
         reihen = D.farbschemen_flach()
         self._dg_set(farben=list(reihen[max(0, min(int(nr), len(reihen) - 1))][1]))
 
@@ -197,7 +152,6 @@ class DiagrammToolsBefehle:
     def diagrammStil(self, k=None, nr=None):
         """Diagrammstil ``nr`` (Nummer in ``diagramm.STILE``, Liste: ``diagramm.stile_liste()``)."""
         nr = _nummer(k, nr)
-        import vcl.qt.rendering.diagramme as D
         self._dg_set(stil=max(0, min(int(nr), len(_diagramm_stile_modell.stile()) - 1)))
 
     def diagrammZuruecksetzen(self, k=None):
@@ -207,37 +161,32 @@ class DiagrammToolsBefehle:
     # ==== Diagrammteile, Filter, Formate, Alternativtext =============================================================================
     def diagrammTeile(self, k=None) -> list[tuple[str, str]]:
         """Die wählbaren Teile des gewählten Diagramms [(Schlüssel, Anzeigename)] für das Feld „Diagrammbereich“ (leer ohne Diagramm)."""
-        from vcl.qt.rendering import diagramme as D
         d = self._dg()
-        return D.teile(d) if d is not None else []
+        return D_rendering.teile(d) if d is not None else []
 
     def diagrammTeilWaehlen(self, k=None, schluessel=None):
         """Einen Diagrammteil wählen (``diagrammTeilWaehlen:["reihe_0"]``; ohne Schlüssel: Auswahl aufheben). Zeichnet nicht neu."""
-        from vcl.qt.rendering import diagramme as T
         if self._dg() is None:
             return self._dg_set()
-        return T.teil_waehlen(self.ed, schluessel)
+        return teil_waehlen(self.ed, schluessel)
 
     def feld_diagrammTeil(self) -> str:
         """Anzeigename des gewählten Teils fürs Feld „Diagrammbereich“ (ohne Auswahl: „Diagrammbereich“)."""
-        from vcl.qt.rendering import diagramme as T
-        return (T.teil_name(self.ed) if self.ed else "") or "Diagrammbereich"
+        return (teil_name(self.ed) if self.ed else "") or "Diagrammbereich"
 
     def diagrammTeilFormat(self, k=None, angaben=None, **kw):
         """Format des gewählten Teils ändern: ``fuell`` (Farbe oder Wörterbuch), ``linie``, ``schatten``, ``reflektion``, ``leuchten``, ``weich``, ``d3``, ``drehung``,
         ``text``, ``achse``, ``reihe`` (Aufbau in ``vcl/qt/rendering/diagramme/diagramm_format.py``); ``teil`` wählt einen anderen Teil. Als Bandbefehl: ``diagrammTeilFormat:[{"fuell": "#ff0000"}]``. Lesen:
         ``editor.diagramme.diagramm_teile.diagramm_teil_format_lesen(ed)``."""
-        from vcl.qt.rendering import diagramme as T
         if self._dg() is None:
             return self._dg_set()
-        ok = T.diagramm_teil_format_setzen(self.ed, **{**(angaben or {}), **kw})
+        ok = diagramm_teil_format_setzen(self.ed, **{**(angaben or {}), **kw})
         if ok:
             self.w.band.aktualisieren()
         return ok
 
     def diagrammFilterDaten(self, k=None) -> dict:
         """Für das Popup „Diagrammfilter“: {"reihen": [(Name, Haken)], "rubriken": [(Name, Haken)]} — Haken = sichtbar."""
-        import vcl.qt.rendering.diagramme as D
         d = self._dg()
         if d is None:
             return {"reihen": [], "rubriken": []}
@@ -257,15 +206,13 @@ class DiagrammToolsBefehle:
     def diagrammNamenQuelle(self, k=None, quelle=None):
         """Namensquelle wählen: ``"zeile1"`` (Standard: Reihennamen und Rubriken wie eingegeben), ``"spalte_a"`` (Reihen und Rubriken tauschen die
         Namensrolle: Reihen heißen wie die Rubriken) oder ``"keine"`` (Reihen „Reihe 1 …“, Rubriken „1 …“). Die Daten bleiben unverändert."""
-        from vcl.qt.rendering import diagramme as D
-        if quelle not in D.NAMEN_QUELLEN:
+        if quelle not in D_rendering.NAMEN_QUELLEN:
             return False
         return self._dg_set(namen_quelle=None if quelle == "zeile1" else quelle)
 
     def diagrammNamenSetzen(self, k=None, namen=None):
         """Reihen/Rubriken umbenennen: {"reihen": [(alt, neu)], "rubriken": [(alt, neu)]}. Leere oder doppelte neue Namen bleiben beim alten Namen;
         Filter („ausgeblendet“) wandert mit."""
-        import vcl.qt.rendering.diagramme as D
         d = self._dg()
         if d is None:
             return self._dg_set()
@@ -305,5 +252,3 @@ def _element_befehle() -> None:
 
 
 _element_befehle()
-
-

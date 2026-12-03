@@ -9,6 +9,10 @@ from collections.abc import Mapping, Sequence
 
 from framework.anbindung import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
+from core.dokument import Position, teile, InlineObjekt, absaetze_in, bloecke_zu_daten, bloecke_aus_daten, geruest_schreiben as schreiben, Absatz, Tabelle
+from core.layout.drucklayout import zeichenformat, absatzformat
+from core.suche.textsuche import position_zu_offset, offset_zu_position
+from core.bearbeitung import BearbeitungsFehler
 
 Stelle = tuple[int, int]
 
@@ -51,20 +55,16 @@ def alles_auswaehlen(kennung: int) -> None:
 
 def zeichenformat_bei(kennung: int, stelle: Stelle) -> Mapping[str, Daten]:
     """Das Zeichenformat an der Stelle (unveränderliche Kopie)."""
-    from core.dokument import Position
     return fest(dict(_sitzung(kennung).zeichenformat_bei(Position(stelle[0], stelle[1]))))
 
 
 def lauf_format_bei(kennung: int, stelle: Stelle) -> Mapping[str, Daten]:
     """Das eigene Format des Textstücks, das an der Stelle beginnt bzw. sie enthält (leer am Absatzende)."""
-    from core.dokument import teile
     rest = teile(_sitzung(kennung)._absatz(stelle[0]).inhalte, stelle[1])[1]
     return fest(dict(rest[0].format)) if rest else fest({})
 
 
 def _zeichen_an_marke(s) -> dict:
-    from core.dokument import Position
-    from core.layout.drucklayout import zeichenformat
     start, _ende = s._bereich()
     a = s._absatz(start.absatz_id)
     fmt = s.zeichenformat_bei(start if s.auswahl.leer else Position(start.absatz_id, min(start.versatz + 1, a.laenge)))
@@ -78,21 +78,18 @@ def wirksames_zeichenformat(kennung: int) -> Mapping[str, Daten]:
 
 def wirksames_absatzformat(kennung: int) -> Mapping[str, Daten]:
     """Das wirksame Absatzformat des Absatzes an der Schreibmarke, Vorlagen aufgelöst."""
-    from core.layout.drucklayout import absatzformat
     s = _sitzung(kennung)
     return fest(absatzformat(s.dokument, s._absatz(s.auswahl.kopf.absatz_id)))
 
 
 def absatzformat_von(kennung: int, absatz_id: int) -> Mapping[str, Daten]:
     """Das wirksame Absatzformat des Absatzes ``absatz_id``, Vorlagen aufgelöst."""
-    from core.layout.drucklayout import absatzformat
     s = _sitzung(kennung)
     return fest(absatzformat(s.dokument, s._absatz(absatz_id)))
 
 
 def absatz_formatwert(kennung: int, name: str) -> float:
     """Ein Zahlenwert des wirksamen Absatzformats an der Schreibmarke (0, wenn er fehlt oder keine Zahl ist)."""
-    from core.layout.drucklayout import absatzformat
     s = _sitzung(kennung)
     v = absatzformat(s.dokument, s._absatz(s.auswahl.kopf.absatz_id)).get(name)
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else 0.0
@@ -100,7 +97,6 @@ def absatz_formatwert(kennung: int, name: str) -> float:
 
 def absatz_schriftgroesse(kennung: int) -> float:
     """Die Schriftgröße (pt) des Absatzes an der Schreibmarke ohne eigenes Zeichenformat (Vorlagen aufgelöst; 11, wenn keine gesetzt ist)."""
-    from core.layout.drucklayout import zeichenformat
     s = _sitzung(kennung)
     return float(zeichenformat(s.dokument, s._absatz(s.auswahl.kopf.absatz_id), {}).get("groesse_pt") or 11.0)
 
@@ -111,14 +107,11 @@ def absatz_laenge(kennung: int, absatz_id: int) -> int:
 
 def stelle_im_text(kennung: int, stelle: Stelle) -> int:
     """Die Stelle als Zeichenstelle im Rohtext (Absätze durch ein Zeichen getrennt)."""
-    from core.dokument import Position
-    from core.suche.textsuche import position_zu_offset
     return position_zu_offset(_sitzung(kennung).dokument, Position(stelle[0], stelle[1]))
 
 
 def stelle_von(kennung: int, im_text: int) -> Stelle:
     """Die Zeichenstelle im Rohtext als ``(Absatz-Id, Zeichenstelle)``."""
-    from core.suche.textsuche import offset_zu_position
     return _stelle(offset_zu_position(_sitzung(kennung).dokument, im_text))
 
 
@@ -159,7 +152,6 @@ def tabellenmasse(kennung: int, tabellen_id: int) -> tuple[int, int, Mapping[tup
 # ---- Zwischenablage ----------------------------------------------------------------------------------------------------------------
 def ausschnitt_kopieren(kennung: int) -> tuple[str, str] | None:
     """Die Auswahl für die Zwischenablage: (reiner Text, Ausschnitt mit Formaten und Bildern als JSON-Text); ``None`` ohne Auswahl."""
-    from core.dokument import InlineObjekt, absaetze_in, bloecke_zu_daten
     s = _sitzung(kennung)
     if s.auswahl.leer:
         return None
@@ -172,7 +164,6 @@ def ausschnitt_kopieren(kennung: int) -> tuple[str, str] | None:
 
 
 def _ausschnitt_lesen(inhalt: str) -> tuple:
-    from core.dokument import bloecke_aus_daten
     try:
         daten = json.loads(inhalt)
         bloecke = bloecke_aus_daten(daten["bloecke"])
@@ -189,7 +180,6 @@ def ausschnitt_gueltig(inhalt: str) -> bool:
 
 def ausschnitt_einsetzen(kennung: int, inhalt: str) -> bool:
     """Den Ausschnitt (JSON-Text aus ``ausschnitt_kopieren``) an der Auswahl einfügen, als ein Schritt; ``False``, wenn der Kern ablehnt."""
-    from core.bearbeitung import BearbeitungsFehler
     bloecke, ressourcen = _ausschnitt_lesen(inhalt)
     s = _sitzung(kennung)
     try:
@@ -206,8 +196,6 @@ def ausschnitt_einsetzen(kennung: int, inhalt: str) -> bool:
 # ---- Vorlagen und Tabellen ------------------------------------------------------------------------------------------------------------
 def geruest_schreiben(kennung: int, zeilen: Sequence[str], benutzer: Mapping[str, str], heute: str) -> bool:
     """Schreibt das Gerüst einer Dokumentvorlage in das (leere) Dokument: Absätze, Auszeichnungen und die Lücken « … » zum Ausfüllen."""
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument import geruest_schreiben as schreiben
     try:
         schreiben(_sitzung(kennung), zeilen, benutzer, heute)
     except BearbeitungsFehler:
@@ -218,8 +206,6 @@ def geruest_schreiben(kennung: int, zeilen: Sequence[str], benutzer: Mapping[str
 def tabelle_teilen(kennung: int, tabellen_id: int, ab_zeile: int) -> bool:
     """Teilt die Tabelle oberhalb der Zeile ``ab_zeile``: Die Zeilen ab dort bilden eine neue Tabelle darunter (ein Schritt)."""
     import copy
-    from core.bearbeitung import BearbeitungsFehler
-    from core.dokument import Absatz, Tabelle
     s = _sitzung(kennung)
     try:
         with s.gruppe("Tabelle teilen"):

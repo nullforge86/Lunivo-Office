@@ -21,9 +21,10 @@ from vcl.qt.widgets.seitenleisten.chat.chat_blase import SymbolKnopf
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.farben import als_karte
-from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, CHAT_EINGABE_MAX, CHAT_EINGABE_MIN, CHAT_SENDEN, DROPDOWN_ZEICHEN_KURZ, ICON_NORMAL, RAND_KEIN
+from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, CHAT_EINGABE_MAX, CHAT_EINGABE_MIN, CHAT_SENDEN, DROPDOWN_ZEICHEN_KURZ, ICON_NORMAL
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen
 
 WERKZEUG_NAMEN = {"fragen": "Vor Ausführung fragen", "automatisch": "Automatisch genehmigen"}      # Reihenfolge wie ``KD.werkzeug_modi()``
 PLATZHALTER = "Frag mich etwas …"
@@ -199,7 +200,6 @@ class ChatEingabeKasten(QWidget):
     # ---- Modellwahl und Befehle
     def modelle_neu(self) -> None:
         """Modellfeld aus der KI-Konfiguration füllen; „Standard“ zeigt den Namen des tatsächlich genutzten Modells."""
-        from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen
         name = self.d.kontext()[3]
         modell_felder_fuellen(self.modell, self.d.konfig, "chatbot", standard=name or "Standard")
 

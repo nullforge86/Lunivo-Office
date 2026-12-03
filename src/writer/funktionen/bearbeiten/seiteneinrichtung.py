@@ -1,7 +1,9 @@
 """Kopf- und Fußzeile eines Abschnitts als Text setzen und die Seitenzahl einfügen: ordnet die Bedienung den Framework-Befehlen zu."""
 from __future__ import annotations
 
-from framework.befehle import kopffuss as _befehle
+from framework.befehle import kopffuss as _befehle, bearbeiten as _bearbeiten
+from writer.anbindung.seite import paper_mm, papier_name, inhalt_px
+from writer.werte import eigene_kopie
 
 
 def kopffuss_zeile_setzen(kennung: int, abschnitt: int, zeile: str, text: str, ausrichtung: str) -> bool:
@@ -74,18 +76,15 @@ class Seiteneinrichtung:
             self.width_mm, self.height_mm = self.height_mm, self.width_mm
 
     def set_paper(self, name: str) -> None:
-        from writer.anbindung.seite import paper_mm
         w, h = paper_mm()[name]
         if self.landscape:
             w, h = h, w
         self.width_mm, self.height_mm = w, h
 
     def paper_name(self) -> str:
-        from writer.anbindung.seite import papier_name
         return papier_name(self.width_mm, self.height_mm)
 
     def _inhalt(self) -> tuple[float, float]:
-        from writer.anbindung.seite import inhalt_px
         return inhalt_px(self.width_mm, self.height_mm, self.margin_top_mm, self.margin_bottom_mm, self.margin_left_mm, self.margin_right_mm)
 
     @property
@@ -107,8 +106,6 @@ class Seiteneinrichtung:
 
 def seite_des_abschnitts(kennung: int, index: int) -> Seiteneinrichtung:
     """Die Seiteneinrichtung des Abschnitts ``index`` (höchstens der letzte) als eigene Kopie der Oberfläche."""
-    from framework.befehle import bearbeiten as _bearbeiten
-    from writer.werte import eigene_kopie
     return Seiteneinrichtung(eigene_kopie(_bearbeiten.abbild_seite_felder(kennung, index)))
 
 
@@ -116,23 +113,18 @@ class Metadaten(dict):
     """Die Metadaten eines Dokuments für die Oberfläche: eine eigene Kopie, deren Änderungen sofort als Befehl an das Framework gehen."""
 
     def __init__(self, kennung: int):
-        from framework.befehle import bearbeiten as _bearbeiten
-        from writer.werte import eigene_kopie
         super().__init__(eigene_kopie(_bearbeiten.abbild_metadaten(kennung)))
         self._kennung = kennung
 
     def __setitem__(self, name, wert) -> None:
-        from framework.befehle import bearbeiten as _bearbeiten
         super().__setitem__(name, wert)
         _bearbeiten.abbild_metadatum_setzen(self._kennung, name, wert)
 
     def __delitem__(self, name) -> None:
-        from framework.befehle import bearbeiten as _bearbeiten
         super().__delitem__(name)
         _bearbeiten.abbild_metadatum_entfernen(self._kennung, name)
 
     def pop(self, name, *ersatz):
-        from framework.befehle import bearbeiten as _bearbeiten
         wert = super().pop(name, *ersatz)
         _bearbeiten.abbild_metadatum_entfernen(self._kennung, name)
         return wert

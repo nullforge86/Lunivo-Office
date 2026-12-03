@@ -8,7 +8,7 @@ from typing import Callable
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QFont, QFontMetrics, QKeySequence
 from PySide6.QtWidgets import QAbstractItemView, QApplication, QDialog, QHeaderView, QLabel, QScrollArea, QSizePolicy, QTreeWidget, QTreeWidgetItem, QWidget
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste, Knopfzeile
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
 from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
@@ -56,7 +56,6 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self.bei_benutzer = knopf("standard", "Einfügen bei benutzerdefinierten Symbolen")
         self.bei_benutzer.clicked.connect(self._zu_benutzer)
         self.ok = fussleiste(self, v, self.bei_benutzer, bei_ok=self._einfuegen, ok_text="Einfügen", abbrechen_text="Abbrechen")
-        from vcl.qt.widgets.bausteine.rahmen.dialog import Knopfzeile
         self.abbrechen = self.findChild(Knopfzeile).abbrechen
         self.reiter.currentChanged.connect(self._reiter)
         self._schrift_neu()

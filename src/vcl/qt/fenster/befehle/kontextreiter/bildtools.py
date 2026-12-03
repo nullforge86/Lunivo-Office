@@ -8,8 +8,16 @@ from __future__ import annotations
 import os
 
 from PySide6.QtCore import Qt, QUrl
-from vcl.qt.widgets.dialoge.dokument import EingabeFenster
+from vcl.qt.widgets.dialoge.dokument import EingabeFenster, Dateifenster
 from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.rendering import formen as BW, formen as BZ, formen as BL, formen as E
+from vcl.qt.widgets.objektwerkzeuge.bild import BildZoomFenster
+from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.rendering.formen import BildFehler
+from vcl.qt.widgets.dialoge.seite import BildZuschneidenDialog
+import vcl.qt.rendering.formen as BZ_formen
+from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 HINWEIS = "Bitte zuerst ein Bild auswählen."
 
@@ -17,7 +25,6 @@ HINWEIS = "Bitte zuerst ein Bild auswählen."
 class BildToolsBefehle:
     def _bz(self):
         """Das gewählte freie Bild (``bildlayout``-Ziel) oder None (dann Hinweis in der Statuszeile)."""
-        from vcl.qt.rendering import formen as BW
         z = BW.frei_bild(self.ed) if self.ed else None
         if z is None:
             self.w.lbl_msg.setText(HINWEIS)
@@ -37,14 +44,12 @@ class BildToolsBefehle:
 
     def bildZuschneidenForm(self, k=None, name=None):
         """Nach Form zuschneiden: ``name`` ist eine Form des Formenkatalogs (zum Beispiel „Ellipse“, „Herz“)."""
-        from vcl.qt.rendering import formen as BZ
         z = self._bz()
         if z is not None and not BZ.form(self.ed, z, str(name or "")):
             self.w.lbl_msg.setText("Diese Form gibt es nicht oder sie lässt sich nicht zum Zuschneiden nutzen.")
 
     def bildZuschneidenSkala(self, k=None, verhaeltnis="1:1"):
         """Nach Skala zuschneiden: Seitenverhältnis wie ``"16:9"``, ``"4:3"``, ``"1:1"`` (mittiger Ausschnitt)."""
-        from vcl.qt.rendering import formen as BZ
         z = self._bz()
         if z is not None and str(verhaeltnis).strip().lower() == "frei":
             self.bildZuschneidenModus()                               # „Frei“: Zuschneiden ohne festes Seitenverhältnis
@@ -57,7 +62,6 @@ class BildToolsBefehle:
 
     def bildZuschneidenZuruecksetzen(self, k=None):
         """Form und Größe zurücksetzen: Maske und Zuschnitt entfernen, das ganze Bild im ursprünglichen Seitenverhältnis."""
-        from vcl.qt.rendering import formen as BZ
         z = self._bz()
         if z is not None:
             BZ.zuschnitt_zuruecksetzen(self.ed, z)
@@ -66,27 +70,23 @@ class BildToolsBefehle:
     # ==== Größe, Seitenverhältnis ====================================================================================================
     def bildGroesseZuruecksetzen(self, k=None):
         """Größe zurücksetzen: Originalgröße des sichtbaren Ausschnitts in Bildpunkten."""
-        from vcl.qt.rendering import formen as BL
         z = self._bz()
         if z is not None:
             BL.frei_original_groesse(self.ed, z)
 
     def bildSeitenverhaeltnis(self, k=None):
         """Seitenverhältnis sperren ein/aus (auch Ziehen an den Kanten hält es dann)."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is not None:
             BW.sperre_umschalten(self.ed, z)
             self.w.band.aktualisieren()
 
     def an_bildSeitenverhaeltnis(self):
-        from vcl.qt.rendering import formen as BW
         return bool(self.ed and BW.sperre(BW.frei_bild(self.ed)))
 
     # ==== Farbe, Inhalt =============================================================================================================
     def bildTransparent(self, k=None, toleranz=12):
         """Transparente Farbe: eine Farbe des Bildes wählen (Farbfenster), alle gleichen Bildpunkte werden durchsichtig."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is None:
             return
@@ -99,37 +99,30 @@ class BildToolsBefehle:
         z = self._bz()
         if z is None or z[3] is None:
             return False
-        from vcl.qt.widgets.bausteine.symbole.medien.bildwerkzeuge import BildZoomFenster
         BildZoomFenster(self.w, z[3]).exec()
         return True
 
     def bildHelligkeit(self, k=None, schritt=10):
         """Heller (+10) oder dunkler (-10): Helligkeit des Bildes um ``schritt`` Prozent ändern (-100 bis 100). Nicht zerstörend: der Wert steht als
         ``hell`` in der Angabe des Bildes (``vcl/qt/rendering/formen/bildwerkzeuge.py``); „Bild zurücksetzen“ und „Farbe ▸ Original“ nehmen ihn zurück."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         return z is not None and BW.korrektur_schritt(self.ed, z, hell=int(schritt))
 
     def bildKontrast(self, k=None, schritt=10):
         """Kontrast erhöhen (+10) oder verringern (-10) um ``schritt`` Prozent (Angabe ``kontrast``, nicht zerstörend)."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         return z is not None and BW.korrektur_schritt(self.ed, z, kontrast=int(schritt))
 
     def bildAendern(self, k=None, pfad=None):
         """Bild ändern: eine andere Bilddatei an die Stelle des Bildes setzen (Größe, Lage und Rahmen bleiben)."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is None:
             return
         if not pfad:
-            from vcl.qt.widgets.dialoge.dokument import Dateifenster
-            from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
             pfad, _ = Dateifenster.getOpenFileName(self.w, "Bild ändern", self.w.settings.get("last_dir", os.path.expanduser("~")),
                                                    BILD_FILTER)
         if not pfad:
             return
-        from vcl.qt.rendering.formen import BildFehler
         try:
             if not BW.aus_datei(self.ed, z, pfad):
                 self.w.lbl_msg.setText("Die Datei ist kein lesbares Bild.")
@@ -138,7 +131,6 @@ class BildToolsBefehle:
 
     def bildKomprimieren(self, k=None):
         """Bilder komprimieren: weggeschnittene Bereiche löschen und auf 144 dpi (Anzeigegröße) verkleinern."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is None:
             return
@@ -147,7 +139,6 @@ class BildToolsBefehle:
 
     def bildZuruecksetzen(self, k=None):
         """Bild zurücksetzen: Zuschnitt, Farbe, Rahmen, Füllung, Effekte und Drehung zurück (Lage und Alternativtext bleiben)."""
-        from vcl.qt.rendering import formen as BW
         z = self._bz()
         if z is not None:
             BW.bild_zuruecksetzen(self.ed, z)
@@ -156,7 +147,6 @@ class BildToolsBefehle:
     # ---- Bild, Tabelle, Schrift, Seite: der Rest der Werkzeug-Reiter ----------------------------------------------
     def _bild_frei(self):
         """(Editor, Ziel) des gewählten frei positionierten Bildes (Datei, Bildschirmfoto, Piktogramm …) oder (Editor, None)."""
-        from vcl.qt.rendering import formen as BL
         e = self.ed
         z = BL.bildlayout_ziel(e) if e else None
         return e, (z if z is not None and z[0] == "frei" else None)
@@ -167,14 +157,11 @@ class BildToolsBefehle:
             e, f = self._bild()
             if f is None:
                 return
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.rendering import formen as E
         modi = ["Original", "Graustufen", "Schwarzweiß", "Sepia", "Heller", "Dunkler"]
         n, ok = EingabeFenster.getItem(self.w, "Bildfarbe", "Darstellung:", modi, 0, False)
         if ok:
             if n == "Original":
                 if z is not None:
-                    from vcl.qt.rendering import formen as BW
                     BW.korrektur_setzen(e, z, 0, 0)                               # Helligkeit/Kontrast zurück (nicht zerstörend)
                     z = BL.bildlayout_ziel(e)
                     BL.frei_original(e, z)
@@ -193,17 +180,13 @@ class BildToolsBefehle:
             e, f = self._bild()
             if f is None:
                 return
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.rendering import formen as E
-        from vcl.qt.widgets.dialoge.seite import BildZuschneidenDialog
         d = BildZuschneidenDialog(self.w)
         if d.exec():
             l, o, r, u = d.werte()
             if z is not None:                                            # freies Bild: nicht zerstörend als Anteil (vcl/qt/rendering/formen/bildzuschnitt.py)
-                import vcl.qt.rendering.formen as BZ
-                q = BZ.zuschnitt_quelle(e, z[2])
+                q = BZ_formen.zuschnitt_quelle(e, z[2])
                 if q is not None:
-                    BZ.zuschnitt_setzen(e, z, (l / q.width(), o / q.height(), r / q.width(), u / q.height()))
+                    BZ_formen.zuschnitt_setzen(e, z, (l / q.width(), o / q.height(), r / q.width(), u / q.height()))
             else:
                 E.bild_ersetzen(e, lambda img: E.zuschneiden(img, l, o, r, u))
 
@@ -211,7 +194,6 @@ class BildToolsBefehle:
         e, f = self._bild()
         if f is None:
             return
-        from vcl.qt.rendering import formen as E
         namen = {"90° nach rechts": "rechts", "90° nach links": "links", "Horizontal spiegeln": "horizontal", "Vertikal spiegeln": "vertikal"}
         n, ok = EingabeFenster.getItem(self.w, "Drehen", "Bild:", list(namen), 0, False)
         if ok:
@@ -237,8 +219,6 @@ class BildToolsBefehle:
     def bildGroesse(self, k=None):
         e, z = self._bild_frei()
         if z is not None:
-            from vcl.qt.rendering import formen as BL
-            from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
             d = BildGroesseDialog(z[2]["b"], z[2]["h"], self.w)
             if d.exec():
                 BL.frei_aendern(e, z, b=float(d.breite_px()), h=float(d.hoehe_px()))
@@ -246,7 +226,6 @@ class BildToolsBefehle:
         e, f = self._bild()
         if f is None:
             return
-        from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
         d = BildGroesseDialog(f.width(), f.height(), self.w)
         if d.exec():
             e.bild_setzen(width=d.breite_px(), height=d.hoehe_px())
@@ -254,7 +233,6 @@ class BildToolsBefehle:
     def bildBreite(self, k=None):
         e, z = self._bild_frei()
         if z is not None:                                                # auf Inhaltsbreite, Seitenverhältnis bleibt
-            from vcl.qt.rendering import formen as BL
             b = e.page.content_width_px
             BL.frei_aendern(e, z, b=b, h=b * z[2]["h"] / max(1.0, z[2]["b"]))
             return
@@ -271,9 +249,7 @@ class BildToolsBefehle:
         if z is None:
             self.w.statusBar().showMessage("Erst ein Bild anklicken.", 4000)
             return
-        from vcl.qt.rendering import formen as BL
         aktuell = BL.bildlayout_lesen(e, z)["umbruch"]
-        from vcl.qt.widgets.menues.dropdown import MenueListe
         m = MenueListe()
         for modus, text in (("textfluss", "Mit Text in Zeile"), ("quadrat", "Quadrat, Text umfließt"), ("passend", "Passend, Text umfließt eng"),
                              ("obenunten", "Oben und unten (eigene Zeile)"), ("hinter", "Hinter dem Text"), ("vor", "Vor dem Text")):
@@ -283,7 +259,6 @@ class BildToolsBefehle:
     def bildOriginal(self, k=None):
         e, z = self._bild_frei()
         if z is not None:
-            from vcl.qt.rendering import formen as BL
             BL.frei_original_groesse(e, z)
             return
         e, f = self._bild()
@@ -296,7 +271,6 @@ class BildToolsBefehle:
         """Alternativtext und „Als dekorativ markieren“ in der Seitenleiste (``BildAlternativtextPanel``); Änderungen gelten sofort."""
         e, z = self._bild_frei()
         if z is not None:
-            from vcl.qt.rendering import formen as BL
             werte = {"alt": z[2].get("alt", ""), "dekor": bool(z[2].get("dekor"))}
 
             def anwenden(w: dict) -> None:
@@ -318,7 +292,6 @@ class BildToolsBefehle:
     def bildEntfernen(self, k=None):
         e, z = self._bild_frei()
         if z is not None:
-            from vcl.qt.rendering import formen as BL
             BL.frei_entfernen(e)
             return
         e, f = self._bild()

@@ -5,9 +5,10 @@ import json
 import os
 from collections.abc import Sequence
 
-from core.dokument import bloecke_aus_daten, bloecke_zu_daten
+from core.dokument import bloecke_aus_daten, bloecke_zu_daten, Absatz, Lauf
 from framework.schnittstellen.datentypen import JsonFolge, JsonObjekt
 from system.pfade import data_dir
+from system import pfade
 
 
 def _pfad() -> str:
@@ -37,7 +38,6 @@ def speichern(liste: Sequence[JsonObjekt]) -> None:
 def standard() -> JsonFolge:
     """Die mitgelieferten Bausteine (Briefe, Bewerbungen …); sie lassen sich einfügen, aber nicht ändern."""
     try:
-        from system import pfade
         with open(os.path.join(pfade.RESSOURCEN, "bausteine_standard.json"), encoding="utf-8") as fh:
             return tuple(dict(b, standard=True) for b in json.load(fh))
     except (OSError, ValueError, ImportError):
@@ -73,7 +73,6 @@ def entfernen(name: str) -> None:
 
 def _alte_bloecke(absaetze: list) -> list:
     """Bausteine im älteren Format (``absaetze``: Textstücke mit ``fett``, ``kursiv`` … je Absatz) als Absätze des Dokumentmodells."""
-    from core.dokument import Absatz, Lauf
     aus = []
     for a in absaetze:
         laeufe = []

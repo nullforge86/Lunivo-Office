@@ -12,6 +12,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
 from vcl.qt.widgets.bausteine.abstaende import BANDTRENNER_ANTEIL, BANDTRENNER_MISCHUNG, BREITE_GRUPPENTRENNER, PADDING_BANDKNOPF, SCHRIFT_BANDKNOPF
 from vcl.qt.widgets.bausteine.farben.thema import kopf_grund
+from vcl.qt.widgets.bausteine.tastaturnavigation import HILFE
 
 
 class _GruppenTrenner(QWidget):
@@ -215,7 +216,6 @@ def _kurz(name: str) -> str:
 
 def _mit_kuerzel(name: str) -> str:
     """Hinweistext eines Knopfes; steht der Name in der Kürzel-Tabelle (``vcl/qt/widgets/bausteine/tastaturnavigation/kuerzel.py``), kommt das Tastenkürzel dahinter."""
-    from vcl.qt.widgets.bausteine.tastaturnavigation import HILFE
     for _gruppe, zeilen in HILFE:
         for taste, text in zeilen:
             if text == name and " / " not in taste:

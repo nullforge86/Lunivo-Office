@@ -3,6 +3,7 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 
 from PySide6.QtGui import QFont
+from writer.anbindung.formatwerte import schrift as schrift_von
 
 
 def _feld_setzen(feld, setter: str, wert) -> None:
@@ -46,7 +47,6 @@ class DokumentSyncMixin:
         f = self.band.felder
         if e is None or not f:
             return
-        from writer.anbindung.formatwerte import schrift as schrift_von
         z = e.zeichenformat()
         fam = schrift_von(z).family if z.get("schrift") else e.standardschrift()[0]
         font_feld = f.get("font")

@@ -12,6 +12,7 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _Farbknopf, _ok
 from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen
+from vcl.qt.rendering.formen.bedienung import WORDART_STILE
 
 
 class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
@@ -21,7 +22,7 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         farbe = Farbe.AKZENT if farbe is None else farbe
         self.setWindowTitle("WordArt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(E.WORDART_STILE)
+        self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(WORDART_STILE)
         self.stil.setCurrentText(stil)
         self.vorlage = Auswahlfeld(); self.vorlage.addItem("(eigener Stil)")
         self.vorlage.addItems([n for n, *_r in _einfuegen_hilfen.wordart_vorlagen()])
@@ -56,7 +57,7 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         farbe = Farbe.AKZENT if farbe is None else farbe
         self.setWindowTitle("WordArt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
-        self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(E.WORDART_STILE)
+        self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(WORDART_STILE)
         self.stil.setCurrentText(stil)
         self.vorlage = Auswahlfeld(); self.vorlage.addItem("(eigener Stil)")
         self.vorlage.addItems([n for n, *_r in _einfuegen_hilfen.wordart_vorlagen()])

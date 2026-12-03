@@ -5,6 +5,7 @@ from PySide6.QtCore import QSize, Signal
 from PySide6.QtWidgets import QWidget
 from vcl.qt.widgets.bausteine.abstaende import KACHEL_SEITENVERHAELTNIS
 from vcl.qt.widgets.bausteine.abstaende import BREITE_KACHEL_VORSCHAU, ZUGABE_KACHEL
+from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
 
 
 class _LayoutGalerie(QWidget):
@@ -20,7 +21,6 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten
@@ -65,7 +65,6 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
-        from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten

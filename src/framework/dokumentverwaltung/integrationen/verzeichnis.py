@@ -8,10 +8,12 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Callable
+from typing import Callable
 
-if TYPE_CHECKING:
-    from framework.ki.dienst import KI
+from framework.ki.dienst import KI
+import framework.dokumentverwaltung.integrationen.languagetool as LT
+import framework.dokumentverwaltung.dokumentpflege as vorlesen
+from system import plattform as sprachausgabe
 
 ARTEN = {
     "lokaler_prozess": "Programm, das Lunivo selbst startet und beendet",
@@ -32,7 +34,6 @@ class Integration:
 
 
 def _languagetool(_k: dict) -> tuple[str, str]:
-    import framework.dokumentverwaltung.integrationen.languagetool as LT
     st = LT.status()
     if st.art == "eigen":
         return "läuft (eigener Prozess)", f"Text geht nur an 127.0.0.1:{st.port}, den Prozess von Lunivo"
@@ -42,8 +43,6 @@ def _languagetool(_k: dict) -> tuple[str, str]:
 
 
 def _vorlesen(_k: dict) -> tuple[str, str]:
-    import framework.dokumentverwaltung.dokumentpflege as vorlesen
-    from system import plattform as sprachausgabe
     if vorlesen.verfuegbar():
         return "bereit", "Text bleibt auf diesem Rechner"
     return ("nicht eingerichtet" if sprachausgabe.LINUX else "auf diesem System nicht unterstützt"), "Text bleibt auf diesem Rechner"

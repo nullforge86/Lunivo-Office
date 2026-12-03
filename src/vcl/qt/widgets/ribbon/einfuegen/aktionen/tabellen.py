@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.qt.widgets.menues.dropdown.auswahl import ZellenRaster
+from vcl.qt.widgets.dialoge.einfuegen import TrennerDialog
 
 
 class EinfuegenTabellen:
@@ -21,7 +23,6 @@ class EinfuegenTabellen:
     def menue_tabelleKlappe(self):
         """Tabelle wie in der Vorlage: 10 × 10 Zellen (fügt an der Schreibmarke ein), darunter Einfügen, Zeichnen, Text ↔ Tabelle;
         was nicht passt, bleibt grau."""
-        from vcl.qt.widgets.menues.dropdown.auswahl import ZellenRaster
         m = ZellenRaster(self.w, 10, 10)
         m.gewaehlt.connect(lambda z, s: self.ed and self.ed.tabelle_einfuegen(z, s))
         m.addSeparator()
@@ -40,7 +41,6 @@ class EinfuegenTabellen:
     def textInTabelle(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import TrennerDialog
         texte = _bearbeiten.auswahl_text(self.ed.kennung).split("\n") if not _bearbeiten.auswahl(self.ed.kennung).leer else []
         if not texte:
             self.w.statusBar().showMessage("Bitte zuerst den Text markieren, der eine Tabelle werden soll.", 5000)
@@ -52,7 +52,6 @@ class EinfuegenTabellen:
     def tabelleInText(self, k=None):
         if not self.ed:
             return
-        from vcl.qt.widgets.dialoge.einfuegen import TrennerDialog
         t = self.ed.tabelle_an_marke()
         if t is None:
             self.w.statusBar().showMessage("Die Schreibmarke steht in keiner Tabelle.", 5000)

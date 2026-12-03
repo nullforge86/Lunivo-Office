@@ -9,6 +9,11 @@ from writer.anbindung.textfx_daten import tiefe_faktor
 from vcl.qt.rendering.wordart.effekt_umwandlung import zu_daten, zu_dict
 import writer.funktionen.objekte as _wa
 from writer.funktionen.objekte import wordart_px
+from vcl.qt.rendering import formen as M
+from vcl.qt.rendering.formen import textur_bild as textur, raster_malen
+from vcl.qt.rendering.formen import bild_dekodieren
+from vcl.qt.rendering.wordart.kontur_arten import KONTUR_ARTEN, KONTUR_ARTEN_PLUS
+from writer.anbindung import zeichnen as ZW
 
 
 def schatten_vorgaben() -> list[tuple[str, str, dict]]:
@@ -64,13 +69,10 @@ def fuell_pinsel_von(d: dict, rect: QRectF) -> QBrush | None:
     """Der Pinsel zu ``fuell_pinsel`` (Muster, Textur, Bild); ``rect``: Fläche, über die ein Bild gestreckt wird."""
     art = d.get("art", "muster")
     if art == "muster":
-        from vcl.qt.rendering import formen as M
         return M.pinsel(d.get("key", "rein"), d.get("farbe", Farbe.SCHWARZ), d.get("grund") or None)
     if art == "textur":
-        from vcl.qt.rendering.formen import textur_bild as textur
         return QBrush(textur(d.get("key", "papier"), 64))
     if art == "bild":
-        from vcl.qt.rendering.diagramme import bild_dekodieren
         img = bild_dekodieren(d.get("bild_b64", ""))
         if img.isNull():
             return None
@@ -143,7 +145,6 @@ def _versetzt(pfad: QPainterPath, abstand: float) -> QPainterPath:
 
 def kontur_pfade(pfad: QPainterPath, breite: float, form: str, art: str = "einfach") -> list[QPainterPath]:
     """Die Flächen einer Konturlinie: einfach ein Strich, doppelt zwei Streifen mit Lücke, dick–dünn/dünn–dick zwei ungleiche, dreifach drei Streifen."""
-    from vcl.qt.rendering.wordart.texteffekt import KONTUR_ARTEN, KONTUR_ARTEN_PLUS
     rund = False
     if art in KONTUR_ARTEN_PLUS:
         st, rund = KONTUR_ARTEN_PLUS[art]
@@ -313,8 +314,6 @@ def _fx_ueber(p: QPainter, pfad: QPainterPath, fx: dict, rect: QRectF, kontur: t
 
 def vorschau_zeichnen(p: QPainter, rect: QRectF, text: str, font, fx: dict, farbe: QColor, kontur: tuple[QColor, float, str] | None = None) -> None:
     """Text mit Effekt zentriert in ein Rechteck zeichnen (Kacheln und Vorschau der Fenster); der Text selbst wird hier mitgezeichnet."""
-    from vcl.qt.rendering.formen import raster_malen
-    from writer.anbindung import zeichnen as ZW
     pt = (font.pixelSize() * 72.0 / 96.0) if font.pixelSize() > 0 else font.pointSizeF()      # die Schrift wird als Beschreibung gelesen, gemessen und gezeichnet wird vom Kern
     schrift = (font.family(), pt, 700 if font.bold() else 400, font.italic())
     mitte = (rect.center().x(), rect.center().y())

@@ -6,17 +6,18 @@ das Layout bestimmt sie. Das Band zeigt sie schreibgeschützt."""
 from __future__ import annotations
 
 from writer.werte import px_zu_mm as px_to_mm
+from vcl.qt.rendering import formen as BL, smartart as SA
+import writer.funktionen.objekte as SW
+from vcl.qt.rendering.smartart.bedienung import daten_der_auswahl, knoten_gewaehlt
 
 
 class SmartArtKnotenZustand:
     def smartartKnotenMasse(self) -> tuple[float, float] | None:
         """(Breite, Höhe) des gewählten Knotens in mm; ohne gewählten Knoten None (dann gelten die Maße des Objekts)."""
-        from vcl.qt.rendering import formen as BL
-        from vcl.qt.rendering import smartart as SA
         ed = self.ed
         if not ed:
             return None
-        ident, d, z = SA.knoten_gewaehlt(ed), SA.daten_der_auswahl(ed), BL.bildlayout_ziel(ed)
+        ident, d, z = knoten_gewaehlt(ed), daten_der_auswahl(ed), BL.bildlayout_ziel(ed)
         if ident is None or d is None or z is None or z[0] != "frei":
             return None
         b, h = float(z[2]["b"]), float(z[2]["h"])
@@ -29,7 +30,6 @@ class SmartArtKnotenZustand:
 
     def kann_smartartAufzaehlung(self) -> bool:
         """Ein Knoten ist gewählt und das Layout erlaubt Aufzählungspunkte (im Organigramm sind Unterpunkte eigene Knoten: im Foto grau)."""
-        import writer.funktionen.objekte as SW
         d = self._sa()
         return self._sa_kann("knoten") and d is not None and d.get("layout", "Liste") not in SW.katalog().hierarchie_layouts
 

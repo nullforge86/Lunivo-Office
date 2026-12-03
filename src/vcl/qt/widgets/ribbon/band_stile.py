@@ -3,44 +3,33 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe
 
 import json
 import os
-from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from system import pfade
 
 from PySide6.QtCore import QPropertyAnimation, QRectF, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QSizePolicy, QStackedWidget, QToolButton, QWidget
 
-from vcl.qt.widgets.menues.dropdown.objektmenues import FELDER, GALERIEN, KLAPPEN
-from vcl.qt.widgets.dialoge.formatierung import groesse_feld, schrift_feld
-from vcl.qt.widgets.dokumentansicht.bearbeitung import STYLES
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
+from vcl.qt.widgets.menues.dropdown import MenueListe, GalerieAuswahl
 from vcl.qt.widgets.bausteine.interaktion.felder import tabellen_gitter
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
-from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
-from writer.werkzeugleisten.reiterplan import reiterplan as plan
 
-from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
 from vcl.qt.widgets.bausteine.abstaende import BANDSTIL_SPALTENBREITE, BANDSTIL_ZUGABE_BREIT, BANDSTIL_ZUGABE_HOCH, SCHRIFT_BANDSTIL_PT
 from vcl.qt.widgets.bausteine.schrift import SANS
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_HOEHE, ABSTAND_DICHT, ABSTAND_ENG, ABSTAND_KLEIN, BREITE_AUFKLAPPPFEIL, BREITE_BAND_GRUPPENKNOPF, BREITE_GRUPPENTRENNER, BREITE_MASSFELD_BAND, BREITE_RANDFELD_BAND, BREITE_VORLAGEN_AKTUALISIEREN, GROESSE_BANDKNOPF_ICON_KLEIN, GROESSE_GRUPPEN_STARTER, HOEHE_BAND_GRUPPENKNOPF, HOEHE_BAND_GRUPPENKNOPF_KOMPAKT, ICON_GROSS, ICON_KLEIN, ICON_NORMAL, PADDING_BANDKNOPF, RAND_BANDGALERIE, RAND_BANDREITER, RAND_KEIN, RAND_POPUP_KOPF, SCHRIFT_BANDGRUPPE_TITEL, SCHRIFT_BANDKNOPF
-from vcl.qt.widgets.menues.dropdown import Schriftauswahl
-from vcl.qt.widgets.menues.dropdown import DropdownKnopf
+from vcl.qt.widgets.bausteine.abstaende import ABSTAND_DICHT, BREITE_AUFKLAPPPFEIL, BREITE_VORLAGEN_AKTUALISIEREN, ICON_GROSS
+from writer import vorlagenkatalog as stile
+from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import Ueberfahren
 
 STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3", "Überschrift 4", "Überschrift 5", "Überschrift 6", "Überschrift 7", "Überschrift 8", "Überschrift 9", "Titel", "Untertitel", "Zitat", "Kein Abstand"]
 
 
 def _kacheln(m, aktuell: str | None, mehr: bool) -> None:
     """Je Formatvorlage eine Kachel: in ihrer Schrift und Farbe, mit Hinweis; „Weitere Stile“ aus blendet die selten gebrauchten aus."""
-    from writer import vorlagenkatalog as stile
     selten = {f"Überschrift {i}" for i in range(5, 10)}
     for name in STILE_KATALOG + [n for n in stile.namen() if n not in STILE_KATALOG]:
         if not mehr and name in selten and name != aktuell:
@@ -86,8 +75,6 @@ class BandStileBaustein:
 
     def _stile_popup(self, unter: QWidget) -> None:
         """Alle Formatvorlagen als Galerie (Pfeil rechts neben der Reihe): Probe in der Vorlage, Name darunter; Überfahren zeigt live."""
-        from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.menues.dropdown import GalerieAuswahl
         w = self.b.w
         m = GalerieAuswahl(w, titel="Stile")
         e = w.current_editor()
@@ -105,7 +92,6 @@ class BandStileBaustein:
         m.aktion("Weitere Stile anzeigen", lambda an: w.settings.set("ui/stile_mehr", an), haken=mehr)
 
         def kontext(name, pos):
-            from vcl.qt.widgets.menues.dropdown import MenueListe
             km = MenueListe(m)
             km.eintrag("Ändern …", lambda: (m.close(), self.b.formatvorlageAendern(name)))
             if stile.ist_eigen(name):
@@ -118,8 +104,6 @@ class BandStileBaustein:
 
     def stile_aktualisieren(self) -> None:
         """Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (core/formatvorlagen/zeichen/stile.py)."""
-        from writer import vorlagenkatalog as stile
-        from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import Ueberfahren
         g = getattr(self, "_stile_gitter", None)
         if g is None:                                          # keine Galerie im Band (Start zeigt die Arbeitsleiste); die Auswahl füllt sich beim Öffnen selbst
             return

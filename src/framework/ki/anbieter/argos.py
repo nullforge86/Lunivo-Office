@@ -10,6 +10,7 @@ import os
 import re
 
 from framework.schnittstellen.datentypen import KiAntwort, Sprachpakete, Sprachrichtung
+from system import pfade
 
 CODES ={"Englisch": "en", "Deutsch": "de", "Türkisch": "tr", "Russisch": "ru", "Ukrainisch": "uk", "Polnisch": "pl",
          "Rumänisch": "ro", "Arabisch": "ar", "Französisch": "fr", "Spanisch": "es", "Italienisch": "it",
@@ -72,7 +73,6 @@ def _fehler(text: str) -> Sprachpakete:
 def _bibliothek():
     """(package, translate) oder None, wenn argostranslate fehlt. Speicherort der Pakete vorher auf einen beschreibbaren Ordner legen."""
     try:
-        from system import pfade
         os.environ.setdefault("ARGOS_PACKAGES_DIR", pfade.argos_pakete_dir())
         import argostranslate.package as package
         import argostranslate.translate as translate
@@ -81,7 +81,6 @@ def _bibliothek():
     try:
         import argostranslate.settings as einst
         from pathlib import Path
-        from system import pfade
         einst.package_data_dir = Path(pfade.argos_pakete_dir())
     except Exception:
         pass
@@ -100,7 +99,6 @@ def _mitgelieferte_installieren(package) -> None:
             return
     except Exception:
         pass
-    from system import pfade
     for ordner in pfade.argos_dirs():
         for datei in sorted(glob.glob(os.path.join(ordner, "*.argosmodel"))):
             try:

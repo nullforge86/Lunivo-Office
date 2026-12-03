@@ -20,6 +20,9 @@ from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld, einheit
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_FENSTER_TABSTOPP, HOEHE_TABSTOPP_LISTE, PANEL_HOEHE_ABZUG, RAND_KEIN
+from writer.anbindung import formatwerte as _formatwerte
+from writer.werte import px_zu_mm as px_to_mm
+from writer.anbindung.tabfuell import fuell as _fuell
 
 ARTEN = (("links", "Links"), ("mitte", "Zentriert"), ("rechts", "Rechts"), ("dezimal", "Dezimal"))
 
@@ -29,15 +32,12 @@ TAB_ART_NAMEN = {0: "links", 1: "rechts", 2: "mitte", 3: "dezimal"}
 
 def aus_absatz(af: dict, dokument) -> list[tuple[float, str, str]]:
     """Die Tabstopps eines wirksamen Absatzformats (Wörterbuch des Dokumentenmodells) als Liste aus Millimetern, Ausrichtung und Füllzeichen."""
-    from writer.anbindung import formatwerte as _formatwerte
-    from writer.werte import px_zu_mm as px_to_mm
     fuell = _formatwerte.tabfuellung(af)
     return [(round(px_to_mm(pos), 1), TAB_ART_NAMEN.get(art, "links"), next((f for p, f in fuell.items() if abs(p - pos) < 0.05), ""))
             for pos, art, _z in _formatwerte.tabstopps(af)]
 
 
 def _text(mm: float, art: str, fuell: str = "") -> str:
-    from writer.anbindung.tabfuell import fuell as _fuell
     f, kurz = einheit()
     return f"{mm * f:.2f} {kurz}".replace(".", ",") + "  ·  " + dict(ARTEN)[art] + (f"  ·  {_fuell()[fuell][1]}{_fuell()[fuell][1]}{_fuell()[fuell][1]}" if fuell else "")
 
@@ -81,7 +81,6 @@ class TabstoppDialog(PanelFaehig, QDialog):
         for k in ("dezimal", "links", "mitte", "rechts"):
             ausrichtung.addWidget(option("standard", dict(ARTEN)[k], gruppe=self.art, nummer=[a for a, _n in ARTEN].index(k)))
         self.art.button(0).setChecked(True)
-        from writer.anbindung.tabfuell import fuell as _fuell
         self.fuell = QButtonGroup(self)
         self._fuell_schluessel = list(_fuell())
         for i, k in enumerate(self._fuell_schluessel):

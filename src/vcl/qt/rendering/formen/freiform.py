@@ -14,6 +14,7 @@ import math
 
 from PySide6.QtCore import QPointF, QRectF
 from PySide6.QtGui import QPainterPath
+import vcl.qt.rendering.formen.formen_katalog as K
 
 M, L, C, D, Z = 0, 1, 2, 3, 4
 NAME = "Freiform"
@@ -56,7 +57,6 @@ def aus_pfad(pfad: QPainterPath, r: QRectF) -> list[list]:
 
 def aus_form(daten: dict, b: float, h: float) -> list[list]:
     """Die Punktliste der gewählten Form in ihrer Größe (Pfeilspitzen der Linien werden zu eigenen Teilpfaden)."""
-    import vcl.qt.rendering.formen.formen_katalog as K
     r = innen(daten, b, h)
     name = daten.get("form", "Rechteck")
     if daten.get("punkte"):
