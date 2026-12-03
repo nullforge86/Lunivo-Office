@@ -245,8 +245,64 @@ def _erweitern(v: int, n: int) -> int:
     return v if n == 0 or v >= (1 << (n - 1)) else v - (1 << n) + 1
 
 
-def _jpeg(d: bytes, ziel_breite):
-    i, quant, dc, ac, komp, rst, adobe, rahmen = 2, {}, {}, {}, [], 0, None, None
+class _JpegKopf:
+    """Was die Segmente vor den Bilddaten festlegen: Tabellen, Komponenten, Rahmen, Neustartabstand und der Beginn der Entropiedaten."""
+
+    def __init__(self) -> None:
+        self.quant, self.dc, self.ac, self.komp, self.rst, self.adobe, self.rahmen = {}, {}, {}, [], 0, None, None
+        self.sos, self.ende = b"", 0
+
+
+def _quant_segment(seg: bytes, quant: dict) -> None:
+    """DQT: Quantisierungstabellen (8 oder 16 Bit je Wert)."""
+    k = 0
+    while k < len(seg):
+        pq, tq = seg[k] >> 4, seg[k] & 15
+        k += 1
+        if pq:
+            tab = [struct.unpack(">H", seg[k + 2 * j:k + 2 * j + 2])[0] for j in range(64)]
+            k += 128
+        else:
+            tab = list(seg[k:k + 64])
+            k += 64
+        quant[tq] = tab
+
+
+def _huffman_segment(seg: bytes, dc: dict, ac: dict) -> None:
+    """DHT: Huffman-Tabellen für Gleich- und Wechselanteile."""
+    k = 0
+    while k < len(seg):
+        tc, th = seg[k] >> 4, seg[k] & 15
+        zaehler = list(seg[k + 1:k + 17])
+        gesamt = sum(zaehler)
+        (ac if tc else dc)[th] = _Huffman(zaehler, list(seg[k + 17:k + 17 + gesamt]))
+        k += 17 + gesamt
+
+
+def _segment(kopf: _JpegKopf, m: int, seg: bytes) -> bool:
+    """Ein Segment des Kopfes auswerten; ``False``, wenn das Bild hier nicht gelesen wird."""
+    if m == 0xDB:
+        _quant_segment(seg, kopf.quant)
+    elif m == 0xC4:
+        _huffman_segment(seg, kopf.dc, kopf.ac)
+    elif m in (0xC0, 0xC1):
+        p, hoch, breit, nk = struct.unpack(">BHHB", seg[:6])
+        if p != 8:
+            return False
+        kopf.komp = [(seg[6 + 3 * j], seg[7 + 3 * j] >> 4, seg[7 + 3 * j] & 15, seg[8 + 3 * j]) for j in range(nk)]
+        kopf.rahmen = (breit, hoch)
+    elif m in (0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+        return False                                                          # progressiv, verlustfrei, arithmetisch: hier nicht gelesen
+    elif m == 0xDD:
+        kopf.rst = struct.unpack(">H", seg[:2])[0]
+    elif m == 0xEE and seg[:5] == b"Adobe":
+        kopf.adobe = seg[11] if len(seg) > 11 else 0
+    return True
+
+
+def _jpeg_kopf(d: bytes) -> _JpegKopf | None:
+    """Die Segmente bis zum Beginn der Bilddaten (SOS) lesen; ``None``, wenn es keinen gibt oder das Verfahren nicht gelesen wird."""
+    kopf, i = _JpegKopf(), 2
     while i + 4 <= len(d):
         if d[i] != 0xFF:
             i += 1
@@ -257,61 +313,28 @@ def _jpeg(d: bytes, ziel_breite):
             continue
         n = struct.unpack(">H", d[i + 2:i + 4])[0]
         seg = d[i + 4:i + 2 + n]
-        if m == 0xDB:
-            k = 0
-            while k < len(seg):
-                pq, tq = seg[k] >> 4, seg[k] & 15
-                k += 1
-                if pq:
-                    tab = [struct.unpack(">H", seg[k + 2 * j:k + 2 * j + 2])[0] for j in range(64)]
-                    k += 128
-                else:
-                    tab = list(seg[k:k + 64])
-                    k += 64
-                quant[tq] = tab
-        elif m == 0xC4:
-            k = 0
-            while k < len(seg):
-                tc, th = seg[k] >> 4, seg[k] & 15
-                zaehler = list(seg[k + 1:k + 17])
-                gesamt = sum(zaehler)
-                (ac if tc else dc)[th] = _Huffman(zaehler, list(seg[k + 17:k + 17 + gesamt]))
-                k += 17 + gesamt
-        elif m in (0xC0, 0xC1):
-            p, hoch, breit, nk = struct.unpack(">BHHB", seg[:6])
-            if p != 8:
-                return None
-            komp = [(seg[6 + 3 * j], seg[7 + 3 * j] >> 4, seg[7 + 3 * j] & 15, seg[8 + 3 * j]) for j in range(nk)]
-            rahmen = (breit, hoch)
-        elif m in (0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
-            return None                                                       # progressiv, verlustfrei, arithmetisch: hier nicht gelesen
-        elif m == 0xDD:
-            rst = struct.unpack(">H", seg[:2])[0]
-        elif m == 0xEE and seg[:5] == b"Adobe":
-            adobe = seg[11] if len(seg) > 11 else 0
-        elif m == 0xDA:
-            sos = seg
-            i += 2 + n
-            break
+        if m == 0xDA:
+            kopf.sos, kopf.ende = seg, i + 2 + n
+            return kopf
+        if not _segment(kopf, m, seg):
+            return None
         i += 2 + n
-    else:
-        return None
-    if rahmen is None:
-        return None
-    breit, hoch = rahmen
-    nk = len(komp)
-    if sos[0] != nk:
-        return None                                                           # mehrere Durchgänge (nicht verschachtelt)
-    tabellen = {sos[1 + 2 * j]: (sos[2 + 2 * j] >> 4, sos[2 + 2 * j] & 15) for j in range(nk)}
-    hmax, vmax = max(k[1] for k in komp), max(k[2] for k in komp)
+    return None
+
+
+def _jpeg_skala(breit: int, ziel_breite) -> int:
+    """Auf wie viele Achtel dekodiert wird: die kleinste Stufe, die für die Zielbreite reicht."""
     skala = 8
     if ziel_breite:
         for kandidat in (1, 2, 4, 8):
             if breit * kandidat / 8 >= ziel_breite:
                 skala = kandidat
                 break
-    mcux, mcuy = -(-breit // (8 * hmax)), -(-hoch // (8 * vmax))
-    # Eintropiedaten in Teile bei Neustartmarken zerlegen
+    return skala
+
+
+def _entropie_teile(d: bytes, i: int) -> list:
+    """Entropiedaten ab ``i`` in Teile bei Neustartmarken zerlegen (ohne die eingefügten Nullbytes)."""
     teile, start, pos = [], i, i
     while True:
         pos = d.find(b"\xff", pos)
@@ -329,7 +352,60 @@ def _jpeg(d: bytes, ziel_breite):
         else:
             teile.append(d[start:pos])
             break
-    teile = [t.replace(b"\xff\x00", b"\xff") for t in teile]
+    return [t.replace(b"\xff\x00", b"\xff") for t in teile]
+
+
+def _block_lesen(bits: _Bits, hd: _Huffman, ha: _Huffman, q: list, vorher: list, ci: int) -> tuple:
+    """Einen 8×8-Block aus dem Bitstrom lesen und entquantisieren: ``(Koeffizienten, hat Wechselanteile)``."""
+    t = bits.symbol(hd)
+    vorher[ci] += _erweitern(bits.lesen(t), t)
+    blk = [0] * 64
+    blk[0] = vorher[ci] * q[0]
+    hat_ac = False
+    k = 1
+    while k < 64:
+        rs = bits.symbol(ha)
+        r, s = rs >> 4, rs & 15
+        if s == 0:
+            if r == 15:
+                k += 16
+                continue
+            break
+        k += r
+        if k > 63:
+            break
+        blk[_ZICKZACK[k]] = _erweitern(bits.lesen(s), s) * q[k]
+        hat_ac = True
+        k += 1
+    return blk, hat_ac
+
+
+def _block_schreiben(plane: bytearray, breite_p: int, x0: int, y0: int, blk: list, hat_ac: bool, skala: int, basis) -> None:
+    """Den Block in der gewählten Verkleinerung zurückrechnen und in die Ebene der Komponente schreiben."""
+    if skala == 1:
+        plane[y0 * breite_p + x0] = max(0, min(255, int(blk[0] / 8 + 128.5)))
+    elif not hat_ac:                                                  # nur Gleichanteil: der Block ist eine Fläche
+        wert = max(0, min(255, int(blk[0] / 8 + 128.5)))
+        fl = bytes((wert,)) * skala
+        for y in range(skala):
+            o = (y0 + y) * breite_p + x0
+            plane[o:o + skala] = fl
+    else:
+        n = skala
+        f = [blk[u * 8:u * 8 + n] for u in range(n)]
+        t = [[sum(map(mul, f[vv], basis[x])) for x in range(n)] for vv in range(n)]
+        spalten = list(zip(*t))
+        fak = n / 8.0
+        for y in range(n):
+            by, o = basis[y], (y0 + y) * breite_p + x0
+            for x in range(n):
+                val = fak * sum(map(mul, by, spalten[x])) + 128.5
+                plane[o + x] = 0 if val < 0 else 255 if val > 255 else int(val)
+
+
+def _mcus_dekodieren(kopf: _JpegKopf, tabellen: dict, teile: list, skala: int, mcux: int, mcuy: int) -> list:
+    """Alle Blockgruppen (MCU) dekodieren; liefert je Komponente ``(Ebene, Breite der Ebene)``."""
+    komp, nk = kopf.komp, len(kopf.komp)
     basis = _basis(skala) if skala > 1 else None
     ebenen = []
     for (cid, h, v, tq) in komp:
@@ -338,57 +414,26 @@ def _jpeg(d: bytes, ziel_breite):
     while mcu_nr < gesamt_mcu and teil_nr < len(teile):
         bits, vorher = _Bits(teile[teil_nr]), [0] * nk
         teil_nr += 1
-        for _ in range(rst or gesamt_mcu):
+        for _ in range(kopf.rst or gesamt_mcu):
             if mcu_nr >= gesamt_mcu:
                 break
             mx, my = mcu_nr % mcux, mcu_nr // mcux
             for ci, (cid, h, v, tq) in enumerate(komp):
                 td, ta = tabellen[cid]
-                q, hd, ha = quant[tq], dc[td], ac[ta]
+                q, hd, ha = kopf.quant[tq], kopf.dc[td], kopf.ac[ta]
                 plane, breite_p = ebenen[ci]
                 for by in range(v):
                     for bx in range(h):
-                        t = bits.symbol(hd)
-                        vorher[ci] += _erweitern(bits.lesen(t), t)
-                        blk = [0] * 64
-                        blk[0] = vorher[ci] * q[0]
-                        hat_ac = False
-                        k = 1
-                        while k < 64:
-                            rs = bits.symbol(ha)
-                            r, s = rs >> 4, rs & 15
-                            if s == 0:
-                                if r == 15:
-                                    k += 16
-                                    continue
-                                break
-                            k += r
-                            if k > 63:
-                                break
-                            blk[_ZICKZACK[k]] = _erweitern(bits.lesen(s), s) * q[k]
-                            hat_ac = True
-                            k += 1
-                        x0, y0 = (mx * h + bx) * skala, (my * v + by) * skala
-                        if skala == 1:
-                            plane[y0 * breite_p + x0] = max(0, min(255, int(blk[0] / 8 + 128.5)))
-                        elif not hat_ac:                                                  # nur Gleichanteil: der Block ist eine Fläche
-                            wert = max(0, min(255, int(blk[0] / 8 + 128.5)))
-                            fl = bytes((wert,)) * skala
-                            for y in range(skala):
-                                o = (y0 + y) * breite_p + x0
-                                plane[o:o + skala] = fl
-                        else:
-                            n = skala
-                            f = [blk[u * 8:u * 8 + n] for u in range(n)]
-                            t = [[sum(map(mul, f[vv], basis[x])) for x in range(n)] for vv in range(n)]
-                            spalten = list(zip(*t))
-                            fak = n / 8.0
-                            for y in range(n):
-                                by, o = basis[y], (y0 + y) * breite_p + x0
-                                for x in range(n):
-                                    val = fak * sum(map(mul, by, spalten[x])) + 128.5
-                                    plane[o + x] = 0 if val < 0 else 255 if val > 255 else int(val)
+                        blk, hat_ac = _block_lesen(bits, hd, ha, q, vorher, ci)
+                        _block_schreiben(plane, breite_p, (mx * h + bx) * skala, (my * v + by) * skala, blk, hat_ac, skala, basis)
             mcu_nr += 1
+    return ebenen
+
+
+def _jpeg_ausgabe(kopf: _JpegKopf, ebenen: list, skala: int, hmax: int, vmax: int) -> tuple:
+    """Die Ebenen der Komponenten zu RGBA zusammensetzen (Grau, YCbCr, RGB oder CMYK)."""
+    komp, nk = kopf.komp, len(kopf.komp)
+    breit, hoch = kopf.rahmen
     w2, h2 = -(-breit * skala // 8), -(-hoch * skala // 8)
     aus = bytearray(w2 * h2 * 4)
     xmap = [[min(x * k[1] // hmax, (ebenen[ci][1] - 1)) for x in range(w2)] for ci, k in enumerate(komp)]
@@ -397,7 +442,7 @@ def _jpeg(d: bytes, ziel_breite):
     cbb = [int(1.772 * (c - 128)) + 256 for c in range(256)]
     cbg = [-0.344136 * (c - 128) for c in range(256)]
     crg = [-0.714136 * (c - 128) for c in range(256)]
-    ycc = nk == 3 and adobe != 0
+    ycc = nk == 3 and kopf.adobe != 0
     for y in range(h2):
         zeilen = []
         for ci, k in enumerate(komp):
@@ -427,3 +472,21 @@ def _jpeg(d: bytes, ziel_breite):
             p = o + x * 4
             aus[p], aus[p + 1], aus[p + 2], aus[p + 3] = r, g, b, 255
     return w2, h2, aus
+
+
+def _jpeg(d: bytes, ziel_breite):
+    kopf = _jpeg_kopf(d)
+    if kopf is None or kopf.rahmen is None:
+        return None
+    breit, hoch = kopf.rahmen
+    komp, sos = kopf.komp, kopf.sos
+    nk = len(komp)
+    if sos[0] != nk:
+        return None                                                           # mehrere Durchgänge (nicht verschachtelt)
+    tabellen = {sos[1 + 2 * j]: (sos[2 + 2 * j] >> 4, sos[2 + 2 * j] & 15) for j in range(nk)}
+    hmax, vmax = max(k[1] for k in komp), max(k[2] for k in komp)
+    skala = _jpeg_skala(breit, ziel_breite)
+    mcux, mcuy = -(-breit // (8 * hmax)), -(-hoch // (8 * vmax))
+    teile = _entropie_teile(d, kopf.ende)
+    ebenen = _mcus_dekodieren(kopf, tabellen, teile, skala, mcux, mcuy)
+    return _jpeg_ausgabe(kopf, ebenen, skala, hmax, vmax)

@@ -8,5 +8,6 @@ from .gemeinsam import erklaerung
 from .lesen import LesenSeiten
 from .lunivo import LunivoSeiten
 from .name_ki import NameKiSeiten
+from .ki_seite import KiSeite
 
-__all__ = ["AnsichtSeiten", "BefehleSeiten", "DateiSeiten", "LesenSeiten", "LunivoSeiten", "NameKiSeiten", "erklaerung"]
+__all__ = ["AnsichtSeiten", "BefehleSeiten", "DateiSeiten", "KiSeite", "LesenSeiten", "LunivoSeiten", "NameKiSeiten", "erklaerung"]

@@ -1,7 +1,6 @@
 """Optionen: KI, Gedächtnis, Erweitert."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
@@ -15,20 +14,15 @@ from vcl.qt.widgets.bausteine.skalierung import text as _t
 import json
 import os
 from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QApplication, QComboBox, QFrame, QLabel, QLineEdit, QListWidget, QMessageBox, QPushButton, QWidget
+from PySide6.QtWidgets import QLabel, QListWidget, QMessageBox, QWidget
 from vcl.qt.widgets.bausteine.schrift import text_label
-from writer.funktionen import ki as KD
 from writer.anbindung import vorlesen
 from system import pfade
-from writer.anbindung.vorhersage import empfaenger
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
 from vcl.qt.widgets.bausteine.abstaende import BREITE_KNOPF_KLEIN, HOEHE_VORSCHAU_KLEIN
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen, KIEinstellungenDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
-from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 from writer.anbindung.orte import data_dir
+from vcl.qt.widgets.dialoge.optionen_seiten.ki_seite import KiSeite
 
 
 class LunivoSeiten:
@@ -37,145 +31,7 @@ class LunivoSeiten:
 
     # ================= Nur bei Lunivo =================
     def _ki(self, titel):
-        from PySide6.QtCore import QUrl
-        from PySide6.QtGui import QDesktopServices
-        p = _Seite(self.w, titel)
-        k = self.w.ki.konfig
-        geaendert = self.w.ki.geaendert
-        f = p.gruppe(_t("optionen.lunivo.pruefung_und_ki"))
-        f.addRow(text_label(_t("optionen.lunivo.ki_konfiguration"), umbruch=False))
-        combos: dict[str, QComboBox] = {}
-
-        def standard_name() -> str:
-            mid = k["modell"]
-            if not mid:
-                return "(keines)"
-            for m in k.alle_modelle():
-                if m.id == mid:
-                    return m.name
-            return mid[len(KD.ollama_marke()):] if mid.startswith(KD.ollama_marke()) else mid
-
-
-        def aufgaben_fuellen():
-            for aufgabe, c in combos.items():
-                modell_felder_fuellen(c, k, aufgabe, standard=_t("optionen.lunivo.standard_0").format(standard_name()))
-        for aufgabe, name in KD.aufgaben():
-            c = Auswahlfeld()
-            combos[aufgabe] = c
-            c.currentIndexChanged.connect(lambda _i, a=aufgabe, c=c: (k.aufgabe_setzen(a, c.currentData() or ""), geaendert.emit()))
-            f.addRow(name, c)
-        mb = knopf("standard", _t("optionen.lunivo.ki_modelle_bearbeiten"), ohne_rand=True, hand=True)
-        mb.setProperty("akzentSchrift", True); _rolle(mb, "link_links")
-        f.addRow(mb)
-
-        schluessel = zeilenfeld("frei", k["apiKey"], platzhalter="sk-ant-…", passwort=True)
-        schluessel.setProperty("optName", _t("optionen.lunivo.api_schluessel"))
-        f.addRow(_t("optionen.lunivo.api_schluessel"), schluessel)
-        hinweis = QLabel(); _rolle(hinweis, "hinweis"); hinweis.setWordWrap(True)
-        f.addRow(hinweis)
-        zeile = QWidget(); h = _reihe("standard", zeile)
-        zeigen = knopf("standard", _t("optionen.lunivo.anzeigen"), umschaltbar=True)
-        kopie = knopf("standard", _t("optionen.lunivo.kopieren"))
-        loeschen = knopf("standard", _t("optionen.lunivo.schluessel_loeschen"))
-        erstellen = knopf("standard", _t("optionen.lunivo.schluessel_erstellen"), ohne_rand=True, hand=True)
-        erstellen.setProperty("akzentSchrift", True); _rolle(erstellen, "link")
-        for b in (zeigen, kopie, loeschen, erstellen):
-            h.addWidget(b)
-        h.addStretch(1)
-        f.addRow(zeile)
-
-        def schluessel_stand():
-            hinweis.setText(_t("optionen.lunivo.gespeichert_in") + k.pfad + _t("optionen.lunivo.nur_fuer_dich_lesbar_bei_nutzung_von_cla") if k["apiKey"] else
-                            _t("optionen.lunivo.kein_schluessel_fuer_das_modell_auf_dies"))
-            for b in (zeigen, kopie, loeschen):
-                b.setEnabled(bool(schluessel.text().strip()))
-        schluessel.editingFinished.connect(lambda: (k.setze("apiKey", schluessel.text().strip()), schluessel_stand(), geaendert.emit()))
-        schluessel.textChanged.connect(lambda _t: [b.setEnabled(bool(schluessel.text().strip())) for b in (zeigen, kopie, loeschen)])
-        zeigen.toggled.connect(lambda an: (schluessel.setEchoMode(QLineEdit.Normal if an else QLineEdit.Password),
-                                           zeigen.setText(_t("optionen.lunivo.verbergen") if an else _t("optionen.lunivo.anzeigen"))))
-        kopie.clicked.connect(lambda: QApplication.clipboard().setText(schluessel.text().strip()))
-
-        def loesche():
-            if QMessageBox.question(self, _t("optionen.lunivo.schluessel_loeschen"), _t("optionen.lunivo.den_gespeicherten_schluessel_wirklich_lo")) == QMessageBox.Yes:
-                schluessel.clear(); k.setze("apiKey", ""); schluessel_stand(); geaendert.emit()
-        loeschen.clicked.connect(loesche)
-        erstellen.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://console.anthropic.com/settings/keys")))
-
-        modell = Auswahlfeld()
-        f.addRow(_t("optionen.lunivo.ki_modell"), modell)
-
-        def modell_fuellen():
-            modell.blockSignals(True); modell.clear()
-            modell.addItem("(keines)", "")
-            for mid, name in KD.modelle_fest():
-                modell.addItem(name, mid)
-            for m in self.w.ki.ki.ollama_modelle():
-                modell.addItem(_t("optionen.lunivo.auf_diesem_rechner_0").format(m), KD.ollama_marke() + m)
-            for a in k.anbieter():
-                modell.addItem(f"{a.name} ({a.modell})", KD.eigen_marke() + a.id)
-            modell.setCurrentIndex(max(0, modell.findData(k["modell"])))
-            modell.blockSignals(False)
-        modell.currentIndexChanged.connect(lambda _i: (k.setze("modell", modell.currentData()), aufgaben_fuellen(), geaendert.emit()))
-
-        anb = QWidget(); av = _spalte("zeile", anb)
-        anb.setProperty("optName", _t("optionen.lunivo.eigene_anbieter"))
-        f.addRow(QLabel(_t("optionen.lunivo.eigene_anbieter")))
-        f.addRow(anb)
-        neuer = knopf("standard", _t("optionen.lunivo.anbieter_hinzufuegen"))
-        f.addRow(neuer)
-
-        def anbieter_fuellen():
-            while av.count():
-                it = av.takeAt(0)
-                if it.widget():
-                    it.widget().deleteLater()
-            if not k.anbieter():
-                av.addWidget(QLabel(_t("optionen.lunivo.noch_keiner_angelegt_ollama_openai_openr")))
-            for a in k.anbieter():
-                z = QWidget(); zh = _reihe("standard", z)
-                teile = [a.modell, _t("optionen.lunivo.lokaler_anbieter") if KD.ist_lokale_url(a.url) else _t("optionen.lunivo.ueber_das_internet")]
-                zh.addWidget(QLabel(f"{a.name}  ·  {' · '.join(t for t in teile if t)}"), 1)
-                eb = knopf("standard", _t("optionen.lunivo.entfernen"))
-                eb.clicked.connect(lambda _=False, i=a.id: (k.anbieter_entfernen(i), alles_neu(), geaendert.emit()))
-                zh.addWidget(eb)
-                av.addWidget(z)
-
-        def alles_neu():
-            aufgaben_fuellen(); modell_fuellen(); anbieter_fuellen()
-
-        def anbieter_neu():
-            ausfuehren(KIEinstellungenDialog(self.w, 0))
-            alles_neu(); geaendert.emit()
-
-        def modelle_bearbeiten():
-            ausfuehren(KIEinstellungenDialog(self.w, 0))
-            alles_neu(); geaendert.emit()
-        neuer.clicked.connect(anbieter_neu)
-        mb.clicked.connect(modelle_bearbeiten)
-
-        f.addRow(QLabel(_t("optionen.lunivo.assistenten")))
-        ass = AssistentenListe(self.w); ass.setProperty("optName", _t("optionen.lunivo.assistenten"))
-        f.addRow(ass)
-
-        wen = Auswahlfeld(); wen.addItems(empfaenger())
-        wen.setCurrentText(self.w.assistant.thema)
-        wen.currentTextChanged.connect(self.w.assistant.setze_thema)
-        self.w.assistant.themaGeaendert.connect(lambda t: wen.currentText() != t and (wen.blockSignals(True), wen.setCurrentText(t), wen.blockSignals(False)))
-        f.addRow(_t("optionen.lunivo.fuer_wen_der_text_ist"), wen)
-
-        verbrauch = QWidget(); vh = _reihe("zeile", verbrauch)
-        vh.addWidget(QLabel(_t("optionen.lunivo.verbrauch")))
-        vh.addWidget(QLabel(_t("optionen.lunivo.noch_nichts_verbraucht") if not k["kosten"] else _t("optionen.lunivo.bisherige_kosten_0").format(KD.als_geld(k['kosten']))))
-        auf = knopf("standard", _t("optionen.lunivo.guthaben_aufladen"), ohne_rand=True, hand=True)
-        auf.setProperty("akzentSchrift", True); _rolle(auf, "link")
-        auf.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://console.anthropic.com/settings/billing")))
-        vh.addWidget(auf); vh.addStretch(1)
-        f.addRow(verbrauch)
-        alles_neu(); schluessel_stand()
-        verbindung = self.w.ki.geaendert.connect(lambda: (aufgaben_fuellen(), modell_fuellen(), anbieter_fuellen()))
-        p.destroyed.connect(lambda *_: self.w.ki.geaendert.disconnect(verbindung))       # sonst greift die Verbindung nach dem Schließen der Seite auf gelöschte Felder
-        p.abschluss()
-        return p
+        return KiSeite(self, titel).bauen()
 
 
     def _gedaechtnis(self, titel):

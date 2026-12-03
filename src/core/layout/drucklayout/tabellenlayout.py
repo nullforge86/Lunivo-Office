@@ -8,6 +8,28 @@ from core.layout.drucklayout.ergebnis import Platz, Seite
 from core.layout.drucklayout.geometrie import ZELLEN_POLSTER, ZELLEN_ZWISCHENRAUM, MIN_TEILHOEHE, MIN_TABELLENBREITE, MIN_SPALTENBREITE, FREIE_TABELLE_ABSTAND, UMFLUSS_MINDESTBREITE, _Z
 
 
+class _TabellenMass:
+    """Maße einer Tabelle beim Setzen: Zellabstand, Polster, Rahmenbreite, Spaltenbreiten, Spaltenanfänge und der waagerechte Versatz."""
+
+    def __init__(self, t: Tabelle, luecke: float, polster: float, rand: float, breiten: list, xs: list, dx_tab: float) -> None:
+        self.t, self.luecke, self.polster, self.rand, self.breiten, self.xs, self.dx_tab = t, luecke, polster, rand, breiten, xs, dx_tab
+
+    def breite_von(self, c: _Z) -> float:
+        return sum(self.breiten[c.s:c.s + c.zelle.spaltenspanne]) + self.luecke * (c.zelle.spaltenspanne - 1)
+
+    def polster_von(self, c: _Z, name: str) -> float:
+        v = c.zelle.format.get(f"polster_{name}")
+        return max(0.0, F._zahl(v)) if v is not None else self.polster
+
+    def innen(self, c: _Z) -> tuple:
+        return self.polster_von(c, "links"), self.polster_von(c, "oben"), self.polster_von(c, "rechts"), self.polster_von(c, "unten")
+
+    def zelle_platz(self, c: _Z, seite: Seite, links: float, y: float, h: float, kopie: bool = False) -> Rect:
+        zr = Rect(links + self.dx_tab + self.xs[c.s], y, self.breite_von(c), h)
+        seite.plaetze.append(Platz("zelle", zr, self.t.id, c.z, c.s, (c.zelle.format, self.t.format), kopie))
+        return zr
+
+
 class TabellenLayout:
     """Tabellen im Fluss: Spaltenbreiten, verbundene Zellen, wiederholte Kopfzeilen, Teilung hoher Zeilen."""
 
@@ -49,6 +71,27 @@ class TabellenLayout:
         if ("frei_x" in eig or "frei_y" in eig) and self.seite.index >= 0 and not self.opt.get("web"):
             self.tabelle_frei(t)
             return
+        m = self.tabellenmass(t)
+        zellen = [_Z(z, s, c) for z, zeile in enumerate(t.zellen) for s, c in enumerate(zeile) if c.verdeckt_von is None]
+        inhalt, hoehen, ueberspannt = self.zeilenhoehen(t, m, zellen)
+        im_fluss = self.seite.index >= 0
+        kopf_n = min(max(0, int(F._zahl(eig.get("kopfzeilen")))), t.zeilen - 1) if im_fluss else 0
+        self.abstand_vor(m.luecke + m.rand)
+        orte, kopien, geteilt = self.zeilen_setzen(t, m, zellen, inhalt, hoehen, ueberspannt, kopf_n)
+        self.zellen_setzen(t, m, zellen, inhalt, hoehen, orte, geteilt)
+        for neu in kopien:                                                  # wiederholte Kopfzeilen
+            for c in zellen:
+                if c.z < kopf_n and c.zelle.zeilenspanne == 1:
+                    seite, links, y = neu[c.z]
+                    l, o, _r, _u = m.innen(c)
+                    zr = m.zelle_platz(c, seite, links, y, hoehen[c.z], kopie=True)
+                    self.auf_seite_setzen(inhalt[(c.z, c.s)][1], zr.x + m.rand / 2 + l, zr.y + m.rand / 2 + o, seite, kopie=True)
+        self.unten = m.rand
+        self.y += self.unten
+
+    def tabellenmass(self, t: Tabelle) -> _TabellenMass:
+        """Abstände, Spaltenbreiten und waagerechte Lage der Tabelle aus ihrem Format und der verfügbaren Breite."""
+        eig = t.format
         luecke = max(0.0, F._zahl(eig.get("zellabstand"), ZELLEN_ZWISCHENRAUM))
         polster = max(0.0, F._zahl(eig.get("zellpolster"), ZELLEN_POLSTER))
         rand = max(0.0, F._zahl(eig.get("rahmen_breite")))
@@ -63,28 +106,16 @@ class TabellenLayout:
         frei_b = max(0.0, verfuegbar - breite_tab)
         ausr = eig.get("ausrichtung", "links")
         dx_tab = einzug + (frei_b / 2 if ausr == "mitte" else frei_b if ausr == "rechts" else 0.0)
+        return _TabellenMass(t, luecke, polster, rand, breiten, xs, dx_tab)
 
-        zellen = [_Z(z, s, c) for z, zeile in enumerate(t.zellen) for s, c in enumerate(zeile) if c.verdeckt_von is None]
-
-        def breite_von(c: _Z) -> float:
-            return sum(breiten[c.s:c.s + c.zelle.spaltenspanne]) + luecke * (c.zelle.spaltenspanne - 1)
-
-        def innen(c: _Z) -> tuple:
-            def pad(name: str) -> float:
-                v = c.zelle.format.get(f"polster_{name}")
-                return max(0.0, F._zahl(v)) if v is not None else polster
-            return pad("links"), pad("oben"), pad("rechts"), pad("unten")
-
-        def zelle_platz(c: _Z, seite: Seite, links: float, y: float, h: float, kopie: bool = False) -> Rect:
-            zr = Rect(links + dx_tab + xs[c.s], y, breite_von(c), h)
-            seite.plaetze.append(Platz("zelle", zr, t.id, c.z, c.s, (c.zelle.format, eig), kopie))
-            return zr
-
+    def zeilenhoehen(self, t: Tabelle, m: _TabellenMass, zellen: list) -> tuple:
+        """Den Inhalt jeder Zelle setzen und daraus die Zeilenhöhen bestimmen: ``(Inhalt je Zelle, Höhen, Zeilen unter verbundenen Zellen)``."""
+        luecke, rand = m.luecke, m.rand
         inhalt: dict = {}
         hoehen = [0.0] * t.zeilen
         for c in zellen:
-            l, o, r, u = innen(c)
-            inhalt[(c.z, c.s)] = self.teilfluss(c.zelle.bloecke, max(MIN_SPALTENBREITE, breite_von(c) - l - r - rand))
+            l, o, r, u = m.innen(c)
+            inhalt[(c.z, c.s)] = self.teilfluss(c.zelle.bloecke, max(MIN_SPALTENBREITE, m.breite_von(c) - l - r - rand))
             if c.zelle.zeilenspanne == 1:
                 mindest = F._zahl(t.zeilenhoehen[c.z]) if c.z < len(t.zeilenhoehen) else 0.0
                 hoehen[c.z] = max(hoehen[c.z], inhalt[(c.z, c.s)][0] + o + u + rand, mindest)
@@ -94,15 +125,18 @@ class TabellenLayout:
         ueberspannt: set = set()
         for c in zellen:
             if c.zelle.zeilenspanne > 1:
-                _l, o, _r, u = innen(c)
+                _l, o, _r, u = m.innen(c)
                 letzte = min(t.zeilen - 1, c.z + c.zelle.zeilenspanne - 1)
                 ueberspannt.update(range(c.z, letzte + 1))
                 fehlt = inhalt[(c.z, c.s)][0] + o + u + rand - sum(hoehen[c.z:letzte + 1]) - luecke * (letzte - c.z)
                 if fehlt > 0:                                               # fehlende Höhe geht an die letzte Zeile der Zelle
                     hoehen[letzte] += fehlt
+        return inhalt, hoehen, ueberspannt
+
+    def zeilen_setzen(self, t: Tabelle, m: _TabellenMass, zellen: list, inhalt: dict, hoehen: list, ueberspannt: set, kopf_n: int) -> tuple:
+        """Die Zeilen untereinander in den Fluss stellen: ``(Ort je Zeile, Orte der wiederholten Kopfzeilen je Seitenwechsel, geteilte Zeilen)``."""
+        luecke, rand = m.luecke, m.rand
         im_fluss = self.seite.index >= 0
-        kopf_n = min(max(0, int(F._zahl(eig.get("kopfzeilen")))), t.zeilen - 1) if im_fluss else 0
-        self.abstand_vor(luecke + rand)
         orte: list = [None] * t.zeilen                                      # je Zeile (Seite, linker Rand der Spalte, y auf der Seite)
         kopien: list = []                                                   # je Seitenwechsel die Orte der wiederholten Kopfzeilen
         geteilt: set = set()
@@ -110,7 +144,7 @@ class TabellenLayout:
             h = hoehen[r]
             passt_nicht = self.y + h + luecke > self.frei() + 0.01
             if im_fluss and passt_nicht and h + luecke > self.frei() and r not in ueberspannt:
-                self.zeile_teilen([c for c in zellen if c.z == r], inhalt, innen, zelle_platz, rand, luecke)
+                self.zeile_teilen([c for c in zellen if c.z == r], inhalt, m.innen, m.zelle_platz, rand, luecke)
                 geteilt.add(r)
                 continue
             if kopf_n and r >= kopf_n and not self.leer and passt_nicht and sum(hoehen[:kopf_n]) + h < self.frei():
@@ -126,6 +160,11 @@ class TabellenLayout:
             orte[r] = (self.seite, self.links(), self.rand_oben + self.y)
             self.y += h + luecke
             self.leer = False
+        return orte, kopien, geteilt
+
+    def zellen_setzen(self, t: Tabelle, m: _TabellenMass, zellen: list, inhalt: dict, hoehen: list, orte: list, geteilt: set) -> None:
+        """Die Zellen der ungeteilten Zeilen an ihren Ort stellen und ihren Inhalt senkrecht ausrichten."""
+        rand = m.rand
         for c in zellen:
             if c.z in geteilt:
                 continue
@@ -134,22 +173,13 @@ class TabellenLayout:
             h = hoehen[c.z]
             if bis > c.z and orte[bis] is not None and orte[bis][0] is seite and orte[bis][2] > y0:
                 h = orte[bis][2] + hoehen[bis] - y0
-            l, o, _r, u = innen(c)
-            zr = zelle_platz(c, seite, links, y0, h)
+            l, o, _r, u = m.innen(c)
+            zr = m.zelle_platz(c, seite, links, y0, h)
             h_inhalt, plaetze = inhalt[(c.z, c.s)]
             frei_h = max(0.0, h - o - u - rand - h_inhalt)
             senkrecht = c.zelle.format.get("vertikal", "oben")
             versatz = frei_h / 2 if senkrecht == "mitte" else frei_h if senkrecht == "unten" else 0.0
             self.auf_seite_setzen(plaetze, zr.x + rand / 2 + l, zr.y + rand / 2 + o + versatz, seite)
-        for neu in kopien:
-            for c in zellen:
-                if c.z < kopf_n and c.zelle.zeilenspanne == 1:
-                    seite, links, y = neu[c.z]
-                    l, o, _r, _u = innen(c)
-                    zr = zelle_platz(c, seite, links, y, hoehen[c.z], kopie=True)
-                    self.auf_seite_setzen(inhalt[(c.z, c.s)][1], zr.x + rand / 2 + l, zr.y + rand / 2 + o, seite, kopie=True)
-        self.unten = rand
-        self.y += self.unten
 
     def tabelle_frei(self, t: Tabelle) -> None:
         """Eine frei platzierte Tabelle (``frei_x``/``frei_y`` ab der oberen linken Ecke des Satzspiegels): sie steht auf der Seite, auf der ihr Anker im

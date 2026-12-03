@@ -242,14 +242,19 @@ def emf_zeichnen(blob: bytes, b, ziel: Rect, engine=None) -> bool:
     return True
 
 
-def _emf(b: bytes, z: _Zeichner) -> None:
-    off = 0
-    pfad: list | None = None
-    pos = (0.0, 0.0)
-    modus, fenster, ansicht = 1, [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0]
-    objekte: dict = {}
+class _EmfLauf:
+    """Der Lauf über die Datensätze eines EMF: die Daten, der Zeichner und der Zustand zwischen den Datensätzen
+    (offener Pfad, aktuelle Position, Abbildung Fenster → Ansicht, angelegte Objekte)."""
 
-    def abbilden() -> None:
+    def __init__(self, b: bytes, z: _Zeichner) -> None:
+        self.b, self.z = b, z
+        self.pfad: list | None = None
+        self.pos = (0.0, 0.0)
+        self.modus, self.fenster, self.ansicht = 1, [0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0]
+        self.objekte: dict = {}
+
+    def abbilden(self) -> None:
+        z, modus, fenster, ansicht = self.z, self.modus, self.fenster, self.ansicht
         z.seite = _EINS
         if modus in (7, 8) and fenster[2] and fenster[3] and ansicht[2] and ansicht[3]:
             m = (1.0, 0.0, 0.0, 1.0, ansicht[0], ansicht[1])
@@ -257,164 +262,214 @@ def _emf(b: bytes, z: _Zeichner) -> None:
             m = _mal(m, (1.0, 0.0, 0.0, 1.0, -fenster[0], -fenster[1]))
             z.seite = m
 
-    def aufnehmen(ops: list, gefuellt: bool = True, gestrichelt: bool = True) -> None:
+    def aufnehmen(self, ops: list, gefuellt: bool = True, gestrichelt: bool = True) -> None:
         """In den offenen Pfad aufnehmen (noch nicht gezeichnet) oder gleich zeichnen."""
-        if pfad is not None:
-            pfad.extend(ops)
+        if self.pfad is not None:
+            self.pfad.extend(ops)
         else:
-            z.zeichne(ops, gefuellt, gestrichelt)
+            self.z.zeichne(ops, gefuellt, gestrichelt)
+
+    def satz(self, typ: int, d: int) -> None:
+        """Einen Datensatz ausführen (``d``: Beginn des Datensatzes); unbekannte Datensätze bleiben ohne Wirkung."""
+        if typ in (27, 54):                                   # MOVETOEX, LINETO
+            self.linie(typ, d)
+        elif typ in (37, 40):                                 # SELECTOBJECT, DELETEOBJECT
+            self.objekt_waehlen(typ, d)
+        elif typ in (38, 95, 39, 82):                         # CREATEPEN, EXTCREATEPEN, CREATEBRUSHINDIRECT, EXTCREATEFONTINDIRECTW
+            self.objekt_anlegen(typ, d)
+        elif typ == 24:                                       # SETTEXTCOLOR
+            self.z.textfarbe = _farbe(struct.unpack_from("<I", self.b, d + 8)[0])
+        elif typ in (43, 42, 44):                             # RECTANGLE, ELLIPSE, ROUNDRECT
+            self.form(typ, d)
+        elif typ in (2, 3, 4, 5, 6, 85, 86, 87, 88, 89):      # POLYBEZIER, POLYGON, POLYLINE (und …TO, 16-Bit-Varianten)
+            self.polygon(typ, d)
+        elif typ in (59, 61, 60, 62, 63, 64):                 # BEGINPATH, CLOSEFIGURE, ENDPATH, FILLPATH, STROKEANDFILLPATH, STROKEPATH
+            self.pfad_satz(typ)
+        elif typ in (30, 33, 34):                             # INTERSECTCLIPRECT, SAVEDC, RESTOREDC
+            self.zustand(typ, d)
+        elif typ in (17, 9, 10, 11, 12, 35, 36):              # SETMAPMODE, Fenster und Ansicht, Weltumwandlung
+            self.abbildung(typ, d)
+        elif typ in (7, 8, 90, 91):                           # POLYPOLYLINE, POLYPOLYGON (32 und 16 Bit)
+            self.polypolygon(typ, d)
+        elif typ == 84:                                       # EXTTEXTOUTW
+            self.text(d)
+        elif typ in (76, 81):                                 # BITBLT und STRETCHDIBITS mit eingebetteter Bitmap
+            self.bitmap(typ, d)
+
+    def linie(self, typ: int, d: int) -> None:
+        x, y = struct.unpack_from("<ii", self.b, d + 8)
+        if typ == 27:
+            if self.pfad is not None:
+                self.pfad.append(("M", x, y))
+        else:
+            if self.pfad is not None:
+                self.pfad.append(("L", x, y))
+            else:
+                self.z.zeichne([("M", *self.pos), ("L", x, y)], False, True)
+        self.pos = (float(x), float(y))
+
+    def objekt_waehlen(self, typ: int, d: int) -> None:
+        z, objekte = self.z, self.objekte
+        if typ == 40:                                         # DELETEOBJECT
+            objekte.pop(struct.unpack_from("<I", self.b, d + 8)[0], None)
+            return
+        h = struct.unpack_from("<I", self.b, d + 8)[0]
+        obj = {0x80000000: _Pinsel(), 0x80000004: _Pinsel(aus=True), 0x80000008: _Stift(), 0x80000006: _Stift(aus=True)}.get(h) if h & 0x80000000 else objekte.get(h)
+        if isinstance(obj, _Stift):
+            z.stift = obj
+        elif isinstance(obj, _Pinsel):
+            z.pinsel = obj
+        elif isinstance(obj, _Schrift):
+            z.schrift = obj
+
+    def objekt_anlegen(self, typ: int, d: int) -> None:
+        b, objekte = self.b, self.objekte
+        if typ == 38:                                         # CREATEPEN
+            h, stil, breite, _x, farbe = struct.unpack_from("<IIiiI", b, d + 8)
+            objekte[h] = _Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(0, breite) or 1)
+        elif typ == 95:                                       # EXTCREATEPEN
+            h = struct.unpack_from("<I", b, d + 8)[0]
+            stil, breite, _pinsel, farbe = struct.unpack_from("<IIII", b, d + 28)
+            objekte[h] = _Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(1, breite) or 1)
+        elif typ == 39:                                       # CREATEBRUSHINDIRECT
+            h, stil, farbe, _hatch = struct.unpack_from("<IIII", b, d + 8)
+            objekte[h] = _Pinsel(aus=True) if stil == 1 else _Pinsel(_farbe(farbe))
+        else:                                                 # EXTCREATEFONTINDIRECTW
+            h = struct.unpack_from("<I", b, d + 8)[0]
+            hoehe, _breite, _esc, _ori, gewicht = struct.unpack_from("<iiiii", b, d + 12)
+            kursiv = b[d + 12 + 20]
+            name = b[d + 12 + 28:d + 12 + 28 + 64].decode("utf-16-le", "ignore").split("\x00")[0]
+            objekte[h] = _Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv))
+
+    def form(self, typ: int, d: int) -> None:
+        r = _rechteck(self.b, d + 8)
+        if typ == 43:                                         # RECTANGLE
+            self.aufnehmen(_rechteck_ops(r.x, r.y, r.width, r.height)) if self.pfad is None else None
+        elif typ == 42:                                       # ELLIPSE
+            self.aufnehmen(_ellipse_ops(r.x, r.y, r.width, r.height)) if self.pfad is None else None
+        else:                                                 # ROUNDRECT
+            bw, bh = struct.unpack_from("<ii", self.b, d + 24)
+            self.aufnehmen(_rund_ops(r.x, r.y, r.width, r.height, bw / 2 or 1, bh / 2 or 1)) if self.pfad is None else None
+
+    def polygon(self, typ: int, d: int) -> None:
+        b, z, pfad = self.b, self.z, self.pfad
+        wide = typ < 85
+        n = struct.unpack_from("<I", b, d + 24)[0]
+        fmt = "<ii" if wide else "<hh"
+        punkte = [struct.unpack_from(fmt, b, d + 28 + i * (8 if wide else 4)) for i in range(n)]
+        punkte = [(float(x), float(y)) for x, y in punkte]
+        if typ in (5, 6, 88, 89):                             # …TO: ab der aktuellen Position
+            punkte = [self.pos] + punkte
+        if typ in (2, 5, 85, 88):                             # POLYBEZIER: Anfangspunkt, dann je drei Punkte
+            if len(punkte) >= 4:
+                ops = ([("M", *punkte[0])] if pfad is None or not pfad else []) + [("C", *punkte[i], *punkte[i + 1], *punkte[i + 2]) for i in range(1, len(punkte) - 2, 3)]
+                if pfad is not None:
+                    pfad.extend(ops)
+                else:
+                    z.zeichne(ops, False, True)
+        else:
+            geschl = typ in (3, 86)
+            ops = _poly_ops(punkte, geschl)
+            if pfad is not None:
+                pfad.extend(ops)
+            else:
+                z.zeichne(ops, geschl, True)
+        if punkte:
+            self.pos = punkte[-1]
+
+    def pfad_satz(self, typ: int) -> None:
+        z = self.z
+        if typ == 59:                                         # BEGINPATH
+            self.pfad = [("M", *self.pos)]
+        elif typ == 61:                                       # CLOSEFIGURE
+            if self.pfad is not None:
+                self.pfad.append(("Z",))
+        elif typ in (62, 63, 64):                             # FILLPATH, STROKEANDFILLPATH, STROKEPATH
+            if self.pfad is not None:
+                gefuellt, gestrichelt = typ in (62, 63), typ in (63, 64)
+                stil = z._stil(gefuellt, gestrichelt)
+                if stil is not None:
+                    z.b.draw_path(z._ops(self.pfad), stil, True, False)
+            self.pfad = None
+
+    def zustand(self, typ: int, d: int) -> None:
+        z = self.z
+        if typ == 30:                                         # INTERSECTCLIPRECT
+            r = _rechteck(self.b, d + 8)
+            z.ausschnitt(r.x, r.y, r.x + r.width, r.y + r.height)
+        elif typ == 33:                                       # SAVEDC
+            z.sichern((self.pos,))
+        else:                                                 # RESTOREDC
+            rest = z.wiederherstellen()
+            if rest:
+                self.pos = rest[0]
+
+    def abbildung(self, typ: int, d: int) -> None:
+        b, z = self.b, self.z
+        if typ == 17:                                         # SETMAPMODE
+            self.modus = struct.unpack_from("<I", b, d + 8)[0]
+        elif typ in (9, 10, 11, 12):                          # SETWINDOWEXTEX, SETWINDOWORGEX, SETVIEWPORTEXTEX, SETVIEWPORTORGEX
+            x, y = struct.unpack_from("<ii", b, d + 8)
+            ziel = self.fenster if typ in (9, 10) else self.ansicht
+            if typ in (9, 11):
+                ziel[2], ziel[3] = x, y
+            else:
+                ziel[0], ziel[1] = x, y
+        else:                                                 # SETWORLDTRANSFORM, MODIFYWORLDTRANSFORM
+            m11, m12, m21, m22, dx, dy = struct.unpack_from("<6f", b, d + 8)
+            m = (m11, m12, m21, m22, dx, dy)
+            mod = 4 if typ == 35 else struct.unpack_from("<I", b, d + 32)[0]
+            z.welt = _EINS if mod == 1 else _mal(z.welt, m) if mod == 2 else _mal(m, z.welt) if mod == 3 else m
+        self.abbilden()
+
+    def polypolygon(self, typ: int, d: int) -> None:
+        b = self.b
+        geschl, breit = typ in (8, 91), typ < 90
+        teile, gesamt = struct.unpack_from("<II", b, d + 24)
+        if teile > 65536 or gesamt > 1_000_000:
+            raise ValueError
+        zaehler = struct.unpack_from("<%dI" % teile, b, d + 32)
+        ab, gross, i, ops = d + 32 + 4 * teile, 8 if breit else 4, 0, []
+        for n in zaehler:
+            pts = [tuple(float(v) for v in struct.unpack_from("<ii" if breit else "<hh", b, ab + (i + j) * gross)) for j in range(n)]
+            i += n
+            ops += _poly_ops(pts, geschl)
+        if self.pfad is not None:
+            self.pfad.extend(ops)
+        else:
+            self.z.zeichne(ops, geschl, True)
+
+    def text(self, d: int) -> None:
+        b = self.b
+        refx, refy, zeichen, text_off = struct.unpack_from("<iiII", b, d + 36)
+        if zeichen and text_off > 0:
+            self.z.text(b[d + text_off:d + text_off + zeichen * 2].decode("utf-16-le", "ignore"), refx, refy)
+
+    def bitmap(self, typ: int, d: int) -> None:
+        b = self.b
+        if typ == 81:
+            x, y = struct.unpack_from("<ii", b, d + 24)
+            bmi_off, bmi_len, bits_off, bits_len = struct.unpack_from("<IIII", b, d + 48)
+            breite, hoehe = struct.unpack_from("<ii", b, d + 72)
+        else:
+            x, y, breite, hoehe = struct.unpack_from("<iiii", b, d + 24)
+            bmi_off, bmi_len, bits_off, bits_len = struct.unpack_from("<IIII", b, d + 84)
+        if bmi_len and bits_len:
+            kopf, bits = b[d + bmi_off:d + bmi_off + bmi_len], b[d + bits_off:d + bits_off + bits_len]
+            self.z.bild(b"BM" + struct.pack("<IHHI", 14 + len(kopf) + len(bits), 0, 0, 14 + len(kopf)) + kopf + bits, x, y, breite, hoehe)
+
+
+def _emf(b: bytes, z: _Zeichner) -> None:
+    lauf = _EmfLauf(b, z)
+    off = 0
     while off + 8 <= len(b):
         typ, groesse = struct.unpack_from("<II", b, off)
         if groesse < 8 or off + groesse > len(b):
             break
+        if typ == 14:                                             # EOF
+            break
         try:
-            d = off
-            if typ == 14:                                         # EOF
-                break
-            elif typ in (27, 54):                                 # MOVETOEX, LINETO
-                x, y = struct.unpack_from("<ii", b, d + 8)
-                if typ == 27:
-                    if pfad is not None:
-                        pfad.append(("M", x, y))
-                else:
-                    if pfad is not None:
-                        pfad.append(("L", x, y))
-                    else:
-                        z.zeichne([("M", *pos), ("L", x, y)], False, True)
-                pos = (float(x), float(y))
-            elif typ == 37:                                       # SELECTOBJECT
-                h = struct.unpack_from("<I", b, d + 8)[0]
-                obj = {0x80000000: _Pinsel(), 0x80000004: _Pinsel(aus=True), 0x80000008: _Stift(), 0x80000006: _Stift(aus=True)}.get(h) if h & 0x80000000 else objekte.get(h)
-                if isinstance(obj, _Stift):
-                    z.stift = obj
-                elif isinstance(obj, _Pinsel):
-                    z.pinsel = obj
-                elif isinstance(obj, _Schrift):
-                    z.schrift = obj
-            elif typ == 40:                                       # DELETEOBJECT
-                objekte.pop(struct.unpack_from("<I", b, d + 8)[0], None)
-            elif typ == 38:                                       # CREATEPEN
-                h, stil, breite, _x, farbe = struct.unpack_from("<IIiiI", b, d + 8)
-                objekte[h] = _Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(0, breite) or 1)
-            elif typ == 95:                                       # EXTCREATEPEN
-                h = struct.unpack_from("<I", b, d + 8)[0]
-                stil, breite, _pinsel, farbe = struct.unpack_from("<IIII", b, d + 28)
-                objekte[h] = _Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(1, breite) or 1)
-            elif typ == 39:                                       # CREATEBRUSHINDIRECT
-                h, stil, farbe, _hatch = struct.unpack_from("<IIII", b, d + 8)
-                objekte[h] = _Pinsel(aus=True) if stil == 1 else _Pinsel(_farbe(farbe))
-            elif typ == 82:                                       # EXTCREATEFONTINDIRECTW
-                h = struct.unpack_from("<I", b, d + 8)[0]
-                hoehe, _breite, _esc, _ori, gewicht = struct.unpack_from("<iiiii", b, d + 12)
-                kursiv = b[d + 12 + 20]
-                name = b[d + 12 + 28:d + 12 + 28 + 64].decode("utf-16-le", "ignore").split("\x00")[0]
-                objekte[h] = _Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv))
-            elif typ == 24:                                       # SETTEXTCOLOR
-                z.textfarbe = _farbe(struct.unpack_from("<I", b, d + 8)[0])
-            elif typ == 43:                                       # RECTANGLE
-                r = _rechteck(b, d + 8)
-                aufnehmen(_rechteck_ops(r.x, r.y, r.width, r.height)) if pfad is None else None
-            elif typ == 42:                                       # ELLIPSE
-                r = _rechteck(b, d + 8)
-                aufnehmen(_ellipse_ops(r.x, r.y, r.width, r.height)) if pfad is None else None
-            elif typ == 44:                                       # ROUNDRECT
-                r = _rechteck(b, d + 8)
-                bw, bh = struct.unpack_from("<ii", b, d + 24)
-                aufnehmen(_rund_ops(r.x, r.y, r.width, r.height, bw / 2 or 1, bh / 2 or 1)) if pfad is None else None
-            elif typ in (2, 3, 4, 5, 6, 85, 86, 87, 88, 89):      # POLYBEZIER, POLYGON, POLYLINE (und …TO, 16-Bit-Varianten)
-                wide = typ < 85
-                n = struct.unpack_from("<I", b, d + 24)[0]
-                fmt = "<ii" if wide else "<hh"
-                punkte = [struct.unpack_from(fmt, b, d + 28 + i * (8 if wide else 4)) for i in range(n)]
-                punkte = [(float(x), float(y)) for x, y in punkte]
-                if typ in (5, 6, 88, 89):                         # …TO: ab der aktuellen Position
-                    punkte = [pos] + punkte
-                if typ in (2, 5, 85, 88):                         # POLYBEZIER: Anfangspunkt, dann je drei Punkte
-                    if len(punkte) >= 4:
-                        ops = ([("M", *punkte[0])] if pfad is None or not pfad else []) + [("C", *punkte[i], *punkte[i + 1], *punkte[i + 2]) for i in range(1, len(punkte) - 2, 3)]
-                        if pfad is not None:
-                            pfad.extend(ops)
-                        else:
-                            z.zeichne(ops, False, True)
-                else:
-                    geschl = typ in (3, 86)
-                    ops = _poly_ops(punkte, geschl)
-                    if pfad is not None:
-                        pfad.extend(ops)
-                    else:
-                        z.zeichne(ops, geschl, True)
-                if punkte:
-                    pos = punkte[-1]
-            elif typ == 59:                                       # BEGINPATH
-                pfad = [("M", *pos)]
-            elif typ == 61:                                       # CLOSEFIGURE
-                if pfad is not None:
-                    pfad.append(("Z",))
-            elif typ == 60:                                       # ENDPATH
-                pass
-            elif typ in (62, 63, 64):                             # FILLPATH, STROKEANDFILLPATH, STROKEPATH
-                if pfad is not None:
-                    gefuellt, gestrichelt = typ in (62, 63), typ in (63, 64)
-                    stil = z._stil(gefuellt, gestrichelt)
-                    if stil is not None:
-                        z.b.draw_path(z._ops(pfad), stil, True, False)
-                pfad = None
-            elif typ == 30:                                       # INTERSECTCLIPRECT
-                r = _rechteck(b, d + 8)
-                z.ausschnitt(r.x, r.y, r.x + r.width, r.y + r.height)
-            elif typ == 33:                                       # SAVEDC
-                z.sichern((pos,))
-            elif typ == 34:                                       # RESTOREDC
-                rest = z.wiederherstellen()
-                if rest:
-                    pos = rest[0]
-            elif typ == 17:                                       # SETMAPMODE
-                modus = struct.unpack_from("<I", b, d + 8)[0]
-                abbilden()
-            elif typ in (9, 10, 11, 12):                          # SETWINDOWEXTEX, SETWINDOWORGEX, SETVIEWPORTEXTEX, SETVIEWPORTORGEX
-                x, y = struct.unpack_from("<ii", b, d + 8)
-                ziel = fenster if typ in (9, 10) else ansicht
-                if typ in (9, 11):
-                    ziel[2], ziel[3] = x, y
-                else:
-                    ziel[0], ziel[1] = x, y
-                abbilden()
-            elif typ in (7, 8, 90, 91):                           # POLYPOLYLINE, POLYPOLYGON (32 und 16 Bit)
-                geschl, breit = typ in (8, 91), typ < 90
-                teile, gesamt = struct.unpack_from("<II", b, d + 24)
-                if teile > 65536 or gesamt > 1_000_000:
-                    raise ValueError
-                zaehler = struct.unpack_from("<%dI" % teile, b, d + 32)
-                ab, gross, i, ops = d + 32 + 4 * teile, 8 if breit else 4, 0, []
-                for n in zaehler:
-                    pts = [tuple(float(v) for v in struct.unpack_from("<ii" if breit else "<hh", b, ab + (i + j) * gross)) for j in range(n)]
-                    i += n
-                    ops += _poly_ops(pts, geschl)
-                if pfad is not None:
-                    pfad.extend(ops)
-                else:
-                    z.zeichne(ops, geschl, True)
-            elif typ in (35, 36):                                 # SETWORLDTRANSFORM, MODIFYWORLDTRANSFORM
-                m11, m12, m21, m22, dx, dy = struct.unpack_from("<6f", b, d + 8)
-                m = (m11, m12, m21, m22, dx, dy)
-                mod = 4 if typ == 35 else struct.unpack_from("<I", b, d + 32)[0]
-                z.welt = _EINS if mod == 1 else _mal(z.welt, m) if mod == 2 else _mal(m, z.welt) if mod == 3 else m
-                abbilden()
-            elif typ == 84:                                       # EXTTEXTOUTW
-                refx, refy, zeichen, text_off = struct.unpack_from("<iiII", b, d + 36)
-                if zeichen and text_off > 0:
-                    z.text(b[d + text_off:d + text_off + zeichen * 2].decode("utf-16-le", "ignore"), refx, refy)
-            elif typ in (76, 81):                                 # BITBLT und STRETCHDIBITS mit eingebetteter Bitmap
-                if typ == 81:
-                    x, y = struct.unpack_from("<ii", b, d + 24)
-                    bmi_off, bmi_len, bits_off, bits_len = struct.unpack_from("<IIII", b, d + 48)
-                    breite, hoehe = struct.unpack_from("<ii", b, d + 72)
-                else:
-                    x, y, breite, hoehe = struct.unpack_from("<iiii", b, d + 24)
-                    bmi_off, bmi_len, bits_off, bits_len = struct.unpack_from("<IIII", b, d + 84)
-                if bmi_len and bits_len:
-                    kopf, bits = b[d + bmi_off:d + bmi_off + bmi_len], b[d + bits_off:d + bits_off + bits_len]
-                    z.bild(b"BM" + struct.pack("<IHHI", 14 + len(kopf) + len(bits), 0, 0, 14 + len(kopf)) + kopf + bits, x, y, breite, hoehe)
+            lauf.satz(typ, off)
         except (struct.error, IndexError, ValueError, OverflowError):
             pass                                                  # ein nicht lesbarer Befehl wird übersprungen, die übrigen werden gezeichnet
         off += groesse
@@ -473,129 +528,172 @@ def wmf_zeichnen(blob: bytes, b, ziel: Rect, engine=None) -> bool:
     return True
 
 
-def _wmf(b: bytes, off: int, z: _Zeichner) -> None:
-    objekte: list = []
-    ausrichtung = 0
-    pos = (0.0, 0.0)
+class _WmfLauf:
+    """Der Lauf über die Datensätze eines WMF: die Daten, der Zeichner und der Zustand zwischen den Datensätzen
+    (Objekttabelle, Textausrichtung, aktuelle Position)."""
 
-    def stock(idx: int):
+    def __init__(self, b: bytes, z: _Zeichner) -> None:
+        self.b, self.z = b, z
+        self.objekte: list = []
+        self.ausrichtung = 0
+        self.pos = (0.0, 0.0)
+
+    def stock(self, idx: int):
         return {0: _Pinsel(), 4: _Pinsel(aus=True), 8: _Stift(), 6: _Stift(aus=True)}.get(idx)
 
-    def ablegen(obj) -> None:
+    def ablegen(self, obj) -> None:
+        objekte = self.objekte
         for i, alt in enumerate(objekte):
             if alt is None:
                 objekte[i] = obj
                 return
         objekte.append(obj)
 
-    def worte(o: int, n: int) -> list:
-        return list(struct.unpack_from("<%dh" % n, b, o))
+    def worte(self, o: int, n: int) -> list:
+        return list(struct.unpack_from("<%dh" % n, self.b, o))
 
+    def satz(self, fn: int, d: int) -> None:
+        """Einen Datensatz ausführen (``d``: Beginn seiner Parameter); unbekannte Datensätze bleiben ohne Wirkung."""
+        if fn in (0x020B, 0x020C):
+            pass
+        elif fn in (0x0418, 0x0416, 0x061D, 0x041B):          # ELLIPSE, INTERSECTCLIPRECT, ROUNDRECT, RECTANGLE
+            self.rechteckform(fn, d)
+        elif fn in (0x0538, 0x0324, 0x0325):                  # POLYPOLYGON, POLYGON, POLYLINE
+            self.polygon(fn, d)
+        elif fn in (0x0214, 0x0213):                          # MOVETO, LINETO
+            self.linie(fn, d)
+        elif fn in (0x012D, 0x01F0):                          # SELECTOBJECT, DELETEOBJECT
+            self.objekt_waehlen(fn, d)
+        elif fn in (0x02FA, 0x02FC, 0x02FB):                  # CREATEPENINDIRECT, CREATEBRUSHINDIRECT, CREATEFONTINDIRECT
+            self.objekt_anlegen(fn, d)
+        elif fn in (0x0209, 0x012E, 0x001E, 0x0127):          # SETTEXTCOLOR, SETTEXTALIGN, SAVEDC, RESTOREDC
+            self.zustand(fn, d)
+        elif fn in (0x0A32, 0x0521):                          # EXTTEXTOUT, TEXTOUT
+            self.text(fn, d)
+        elif fn == 0x0F43:                                    # STRETCHDIB
+            self.bitmap(d)
+
+    def rechteckform(self, fn: int, d: int) -> None:
+        z = self.z
+        if fn == 0x061D:                                      # ROUNDRECT
+            eh, ew, u, r_, o, l = self.worte(d, 6)
+            x, y, w, h = _norm(l, o, r_, u)
+            z.zeichne(_rund_ops(x, y, w, h, ew / 2 or 1, eh / 2 or 1))
+            return
+        u, r_, o, l = self.worte(d, 4)
+        x, y, w, h = _norm(l, o, r_, u)
+        if fn == 0x0418:                                      # ELLIPSE
+            z.zeichne(_ellipse_ops(x, y, w, h))
+        elif fn == 0x0416:                                    # INTERSECTCLIPRECT
+            z.ausschnitt(x, y, x + w, y + h)
+        else:                                                 # RECTANGLE
+            z.zeichne(_rechteck_ops(x, y, w, h))
+
+    def polygon(self, fn: int, d: int) -> None:
+        b = self.b
+        if fn == 0x0538:                                      # POLYPOLYGON
+            n = self.worte(d, 1)[0]
+            zaehler = self.worte(d + 2, n)
+            ab, ops = d + 2 + 2 * n, []
+            for c in zaehler:
+                pts = [tuple(float(v) for v in struct.unpack_from("<hh", b, ab + j * 4)) for j in range(c)]
+                ab += c * 4
+                ops += _poly_ops(pts, True)
+            self.z.zeichne(ops)
+        else:                                                 # POLYGON, POLYLINE
+            n = self.worte(d, 1)[0]
+            pts = [tuple(float(v) for v in self.worte(d + 2 + i * 4, 2)) for i in range(n)]
+            self.z.zeichne(_poly_ops(pts, fn == 0x0324), fn == 0x0324, True)
+
+    def linie(self, fn: int, d: int) -> None:
+        y, x = self.worte(d, 2)                               # (y, x)
+        if fn == 0x0213:                                      # LINETO
+            self.z.zeichne([("M", *self.pos), ("L", x, y)], False, True)
+        self.pos = (float(x), float(y))
+
+    def objekt_waehlen(self, fn: int, d: int) -> None:
+        z, objekte = self.z, self.objekte
+        idx = struct.unpack_from("<H", self.b, d)[0]
+        if fn == 0x01F0:                                      # DELETEOBJECT
+            if idx < len(objekte):
+                objekte[idx] = None
+            return
+        obj = self.stock(idx & 0x7FFF) if idx & 0x8000 else (objekte[idx] if idx < len(objekte) else None)
+        if isinstance(obj, _Stift):
+            z.stift = obj
+        elif isinstance(obj, _Pinsel):
+            z.pinsel = obj
+        elif isinstance(obj, _Schrift):
+            z.schrift = obj
+
+    def objekt_anlegen(self, fn: int, d: int) -> None:
+        b = self.b
+        if fn == 0x02FA:                                      # CREATEPENINDIRECT
+            stil = struct.unpack_from("<H", b, d)[0]
+            breite = struct.unpack_from("<h", b, d + 2)[0]
+            farbe = struct.unpack_from("<I", b, d + 6)[0]
+            self.ablegen(_Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(1, breite) or 1))
+        elif fn == 0x02FC:                                    # CREATEBRUSHINDIRECT
+            stil = struct.unpack_from("<H", b, d)[0]
+            farbe = struct.unpack_from("<I", b, d + 2)[0]
+            self.ablegen(_Pinsel(aus=True) if stil == 1 else _Pinsel(_farbe(farbe)))
+        else:                                                 # CREATEFONTINDIRECT
+            hoehe, _b, _e, _o, gewicht = struct.unpack_from("<hhhhh", b, d)
+            kursiv = b[d + 10]
+            name = b[d + 18:d + 18 + 32].split(b"\x00")[0].decode("cp1252", "ignore")
+            self.ablegen(_Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv)))
+
+    def zustand(self, fn: int, d: int) -> None:
+        z = self.z
+        if fn == 0x0209:                                      # SETTEXTCOLOR
+            z.textfarbe = _farbe(struct.unpack_from("<I", self.b, d)[0])
+        elif fn == 0x012E:                                    # SETTEXTALIGN
+            self.ausrichtung = struct.unpack_from("<H", self.b, d)[0]
+        elif fn == 0x001E:                                    # SAVEDC
+            z.sichern((self.pos,))
+        else:                                                 # RESTOREDC
+            rest = z.wiederherstellen()
+            if rest:
+                self.pos = rest[0]
+
+    def text(self, fn: int, d: int) -> None:
+        b = self.b
+        if fn == 0x0A32:                                      # EXTTEXTOUT
+            y, x, laenge, optionen = self.worte(d, 4)
+            t = d + 8 + (8 if optionen & 6 else 0)
+            self.z.text(b[t:t + laenge].decode("cp1252", "ignore"), x, y, 0.0 if (self.ausrichtung & 24) == 24 else 1.0)
+        else:                                                 # TEXTOUT
+            laenge = self.worte(d, 1)[0]
+            text = b[d + 2:d + 2 + laenge].decode("cp1252", "ignore")
+            y, x = struct.unpack_from("<hh", b, d + 2 + laenge + (laenge & 1))
+            self.z.text(text, x, y, 0.0 if (self.ausrichtung & 24) == 24 else 1.0)
+
+    def bitmap(self, d: int) -> None:
+        b = self.b
+        _rop, _usage, _sh, _sb, _ys, _xs, zh, zb, yd, xd = struct.unpack_from("<IHhhhhhhhh", b, d)
+        dib = d + 22
+        kopf_groesse = struct.unpack_from("<I", b, dib)[0]
+        _w, _h, _planes, bpp, komp = struct.unpack_from("<iiHHI", b, dib + 4)
+        clr_used = struct.unpack_from("<I", b, dib + 32)[0] if kopf_groesse >= 40 else 0
+        palette_bytes = (clr_used or (1 << bpp if bpp <= 8 else 0)) * 4
+        zeile = ((abs(_w) * bpp + 31) // 32) * 4
+        bild_bytes = zeile * abs(_h) if komp == 0 else struct.unpack_from("<I", b, dib + 20)[0]
+        kopf = b[dib:dib + kopf_groesse + palette_bytes]
+        bits = b[dib + kopf_groesse + palette_bytes:dib + kopf_groesse + palette_bytes + bild_bytes]
+        self.z.bild(b"BM" + struct.pack("<IHHI", 14 + len(kopf) + len(bits), 0, 0, 14 + len(kopf)) + kopf + bits, xd, yd, zb, zh)
+
+
+def _wmf(b: bytes, off: int, z: _Zeichner) -> None:
+    lauf = _WmfLauf(b, z)
     while off + 6 <= len(b):
         groesse, fn = struct.unpack_from("<IH", b, off)
         if groesse < 3 or off + groesse * 2 > len(b):
             break
+        ende = off + groesse * 2
+        if fn == 0:
+            break
         try:
-            d = off + 6
-            ende = off + groesse * 2
-            if fn == 0:
-                break
-            if fn in (0x020B, 0x020C):
-                pass
-            elif fn == 0x0418:                                    # ELLIPSE
-                u, r_, o, l = worte(d, 4)
-                x, y, w, h = _norm(l, o, r_, u)
-                z.zeichne(_ellipse_ops(x, y, w, h))
-            elif fn == 0x0416:                                    # INTERSECTCLIPRECT
-                u, r_, o, l = worte(d, 4)
-                x, y, w, h = _norm(l, o, r_, u)
-                z.ausschnitt(x, y, x + w, y + h)
-            elif fn == 0x0538:                                    # POLYPOLYGON
-                n = worte(d, 1)[0]
-                zaehler = worte(d + 2, n)
-                ab, ops = d + 2 + 2 * n, []
-                for c in zaehler:
-                    pts = [tuple(float(v) for v in struct.unpack_from("<hh", b, ab + j * 4)) for j in range(c)]
-                    ab += c * 4
-                    ops += _poly_ops(pts, True)
-                z.zeichne(ops)
-            elif fn == 0x0214:                                    # MOVETO (y, x)
-                y, x = worte(d, 2)
-                pos = (float(x), float(y))
-            elif fn == 0x0213:                                    # LINETO (y, x)
-                y, x = worte(d, 2)
-                z.zeichne([("M", *pos), ("L", x, y)], False, True)
-                pos = (float(x), float(y))
-            elif fn in (0x0324, 0x0325):                          # POLYGON, POLYLINE
-                n = worte(d, 1)[0]
-                pts = [tuple(float(v) for v in worte(d + 2 + i * 4, 2)) for i in range(n)]
-                z.zeichne(_poly_ops(pts, fn == 0x0324), fn == 0x0324, True)
-            elif fn == 0x061D:                                    # ROUNDRECT
-                eh, ew, u, r_, o, l = worte(d, 6)
-                x, y, w, h = _norm(l, o, r_, u)
-                z.zeichne(_rund_ops(x, y, w, h, ew / 2 or 1, eh / 2 or 1))
-            elif fn == 0x041B:                                    # RECTANGLE
-                u, r_, o, l = worte(d, 4)
-                x, y, w, h = _norm(l, o, r_, u)
-                z.zeichne(_rechteck_ops(x, y, w, h))
-            elif fn == 0x012D:                                    # SELECTOBJECT
-                idx = struct.unpack_from("<H", b, d)[0]
-                obj = stock(idx & 0x7FFF) if idx & 0x8000 else (objekte[idx] if idx < len(objekte) else None)
-                if isinstance(obj, _Stift):
-                    z.stift = obj
-                elif isinstance(obj, _Pinsel):
-                    z.pinsel = obj
-                elif isinstance(obj, _Schrift):
-                    z.schrift = obj
-            elif fn == 0x01F0:                                    # DELETEOBJECT
-                idx = struct.unpack_from("<H", b, d)[0]
-                if idx < len(objekte):
-                    objekte[idx] = None
-            elif fn == 0x02FA:                                    # CREATEPENINDIRECT
-                stil = struct.unpack_from("<H", b, d)[0]
-                breite = struct.unpack_from("<h", b, d + 2)[0]
-                farbe = struct.unpack_from("<I", b, d + 6)[0]
-                ablegen(_Stift(aus=True) if stil == 5 else _Stift(_farbe(farbe), max(1, breite) or 1))
-            elif fn == 0x02FC:                                    # CREATEBRUSHINDIRECT
-                stil = struct.unpack_from("<H", b, d)[0]
-                farbe = struct.unpack_from("<I", b, d + 2)[0]
-                ablegen(_Pinsel(aus=True) if stil == 1 else _Pinsel(_farbe(farbe)))
-            elif fn == 0x02FB:                                    # CREATEFONTINDIRECT
-                hoehe, _b, _e, _o, gewicht = struct.unpack_from("<hhhhh", b, d)
-                kursiv = b[d + 10]
-                name = b[d + 18:d + 18 + 32].split(b"\x00")[0].decode("cp1252", "ignore")
-                ablegen(_Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv)))
-            elif fn == 0x0209:                                    # SETTEXTCOLOR
-                z.textfarbe = _farbe(struct.unpack_from("<I", b, d)[0])
-            elif fn == 0x012E:                                    # SETTEXTALIGN
-                ausrichtung = struct.unpack_from("<H", b, d)[0]
-            elif fn == 0x001E:                                    # SAVEDC
-                z.sichern((pos,))
-            elif fn == 0x0127:                                    # RESTOREDC
-                rest = z.wiederherstellen()
-                if rest:
-                    pos = rest[0]
-            elif fn == 0x0A32:                                    # EXTTEXTOUT
-                y, x, laenge, optionen = worte(d, 4)
-                t = d + 8 + (8 if optionen & 6 else 0)
-                z.text(b[t:t + laenge].decode("cp1252", "ignore"), x, y, 0.0 if (ausrichtung & 24) == 24 else 1.0)
-            elif fn == 0x0521:                                    # TEXTOUT
-                laenge = worte(d, 1)[0]
-                text = b[d + 2:d + 2 + laenge].decode("cp1252", "ignore")
-                y, x = struct.unpack_from("<hh", b, d + 2 + laenge + (laenge & 1))
-                z.text(text, x, y, 0.0 if (ausrichtung & 24) == 24 else 1.0)
-            elif fn == 0x0F43:                                    # STRETCHDIB
-                _rop, _usage, _sh, _sb, _ys, _xs, zh, zb, yd, xd = struct.unpack_from("<IHhhhhhhhh", b, d)
-                dib = d + 22
-                kopf_groesse = struct.unpack_from("<I", b, dib)[0]
-                _w, _h, _planes, bpp, komp = struct.unpack_from("<iiHHI", b, dib + 4)
-                clr_used = struct.unpack_from("<I", b, dib + 32)[0] if kopf_groesse >= 40 else 0
-                palette_bytes = (clr_used or (1 << bpp if bpp <= 8 else 0)) * 4
-                zeile = ((abs(_w) * bpp + 31) // 32) * 4
-                bild_bytes = zeile * abs(_h) if komp == 0 else struct.unpack_from("<I", b, dib + 20)[0]
-                kopf = b[dib:dib + kopf_groesse + palette_bytes]
-                bits = b[dib + kopf_groesse + palette_bytes:dib + kopf_groesse + palette_bytes + bild_bytes]
-                z.bild(b"BM" + struct.pack("<IHHI", 14 + len(kopf) + len(bits), 0, 0, 14 + len(kopf)) + kopf + bits, xd, yd, zb, zh)
+            lauf.satz(fn, off + 6)
         except (struct.error, IndexError, ValueError, OverflowError):
             pass
         off = ende
