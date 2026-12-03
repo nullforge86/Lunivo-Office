@@ -20,7 +20,7 @@ from .bildzuschnitt import (
 )
 from .form_einfuegen import TEXTFELD_VERTIKAL, form_bild
 from .formen_anpassen import ANPASS, griffe, setzen, standard, wert_aus_punkt
-from .formen_katalog import KATEGORIEN, Pfad, form_pfad, form_vorhanden, ist_linie, namen
+from .formen_katalog import KATEGORIEN, Pfad, anpassbar, form_pfad, form_vorhanden, ist_linie, namen
 from .freie_bilder import bild_aus_daten, bild_zeichnen, duoton, farbe_aus_element, fuell_pinsel, linien_stift, versatz_fuer
 from .freiform import C, D, L, M, NAME, Z, aus_form, aus_pfad, freiform_einfuegen, geschlossen, innen, knoten, loeschen, naechste_kante, rollen, verschieben
 from .geometrie import margins_from_qt, margins_to_qt, point_from_qt, point_to_qt, rect_from_qt, rect_to_qt, size_from_qt, size_to_qt
@@ -36,21 +36,23 @@ from .bild_kodierung import bild_dekodieren, bild_kodieren
 from .zeichenbereich import zeichenbereich_bild
 from .bildleser import bild_aus_datei, bild_lesen
 
-__all__ = ["ANPASS", "AUSRICHTEN", "AUSR_H", "AUSR_V", "BD_svg_daten", "BILD_ARTEN", "BildFehler", "BildQuelle", "C", "D", "ERSATZ_SEITE", "FX_SCHLUESSEL",
-           "GRENZE", "KATEGORIEN", "KOMPRIMIEREN_FAKTOR", "KUNST", "L", "LINIENARTEN", "Linie", "M", "MAX_ABLAGE_BYTES", "MAX_DATEI_BYTES", "NAME", "NS_SVG",
-           "ORIGINAL_DOCX", "ORIGINAL_DOCX_METAFILE", "ORIGINAL_ODT", "Pfad", "SCHRITT", "STANDARD", "STILE", "TEXTFELD_VERTIKAL", "UMBRUCH_FENSTER",
-           "UMBRUCH_MODELL", "UMGEKEHRT_H", "UMGEKEHRT_V", "VERHAELTNISSE", "Z", "abschluss_oben", "abschluss_symbol", "abstaende_pt", "aendern", "anwenden",
-           "anzeigegroesse", "art_aus_docx", "aus_datei", "aus_form", "aus_pfad", "aus_ziehen", "ausrichten", "bild_aus_datei", "bild_aus_daten",
-           "bild_aus_svg", "bild_dekodieren", "bild_drehen", "bild_ersetzen", "bild_kodieren", "bild_lesen", "bild_nachbearbeiten", "bild_original",
-           "bild_zeichnen", "bild_zuruecksetzen", "bildlayout_lesen", "bildlayout_ziel", "datei_symbol_bild", "docx_wert", "drehung_3d", "duoton", "ebene",
-           "emf_bild", "emf_zeichnen", "entpacken", "extrusion_zeichnen", "farbe_anwenden", "farbe_aus_element", "farbe_transparent", "form", "form_bild",
-           "form_pfad", "form_vorhanden", "format_aus_panel", "format_lesen", "format_merken", "format_setzen", "format_uebertragen", "formen_kategorien",
-           "frei_aendern", "frei_bild", "frei_bild_ersetzen", "frei_entfernen", "frei_original", "frei_original_groesse", "freiform_einfuegen", "fuell_pinsel",
-           "fuellbild_setzen", "fuer_schreiben", "fx_alle", "geschlossen", "gespiegelt", "griffe", "hat", "innen", "ist_linie", "ist_svg", "kachel", "knoten",
-           "komprimieren", "korrektur_schritt", "korrektur_setzen", "korrigiert", "linien_stift", "loeschen", "margins_from_qt", "margins_to_qt", "masse_lesen",
-           "masse_setzen", "menue_rect", "merken", "mit_ausrichtung_lesen", "naechste_kante", "namen", "objekt_drehen", "pfad_zu_vektor", "piktogramm_bild",
-           "pinsel", "platzhalter", "png_bytes", "point_from_qt", "point_to_qt", "qimage_einfuegen", "quelle_zu", "raster_bild", "raster_malen", "rect_from_qt",
-           "rect_to_qt", "rollen", "seite_malen", "setzen", "size_from_qt", "size_to_qt", "skala", "skala_text", "sperre", "sperre_umschalten",
-           "sprechblase_zeichnen", "standard", "svg_bereinigen", "svg_raster", "textur_bild", "transparent", "uebernehmen", "unter_zeichnen", "vektor_zu_pfad",
-           "verbindung", "versatz_fuer", "verschieben", "verschieben_wahl", "weiche_kanten", "wert_aus_punkt", "werte", "wmf_bild", "wmf_zeichnen",
-           "zeichenbereich_bild", "zuschneiden", "zuschnitt_lesen", "zuschnitt_quelle", "zuschnitt_setzen", "zuschnitt_zuruecksetzen"]
+__all__ = ["anpassbar", "ANPASS", "AUSRICHTEN", "AUSR_H", "AUSR_V", "BD_svg_daten", "BILD_ARTEN", "BildFehler", "BildQuelle", "C", "D", "ERSATZ_SEITE",
+           "FX_SCHLUESSEL", "GRENZE", "KATEGORIEN", "KOMPRIMIEREN_FAKTOR", "KUNST", "L", "LINIENARTEN", "Linie", "M", "MAX_ABLAGE_BYTES",
+           "MAX_DATEI_BYTES", "NAME", "NS_SVG", "ORIGINAL_DOCX", "ORIGINAL_DOCX_METAFILE", "ORIGINAL_ODT", "Pfad", "SCHRITT", "STANDARD", "STILE",
+           "TEXTFELD_VERTIKAL", "UMBRUCH_FENSTER", "UMBRUCH_MODELL", "UMGEKEHRT_H", "UMGEKEHRT_V", "VERHAELTNISSE", "Z", "abschluss_oben",
+           "abschluss_symbol", "abstaende_pt", "aendern", "anwenden", "anzeigegroesse", "art_aus_docx", "aus_datei", "aus_form", "aus_pfad",
+           "aus_ziehen", "ausrichten", "bild_aus_datei", "bild_aus_daten", "bild_aus_svg", "bild_dekodieren", "bild_drehen", "bild_ersetzen",
+           "bild_kodieren", "bild_lesen", "bild_nachbearbeiten", "bild_original", "bild_zeichnen", "bild_zuruecksetzen", "bildlayout_lesen",
+           "bildlayout_ziel", "datei_symbol_bild", "docx_wert", "drehung_3d", "duoton", "ebene", "emf_bild", "emf_zeichnen", "entpacken",
+           "extrusion_zeichnen", "farbe_anwenden", "farbe_aus_element", "farbe_transparent", "form", "form_bild", "form_pfad", "form_vorhanden",
+           "format_aus_panel", "format_lesen", "format_merken", "format_setzen", "format_uebertragen", "formen_kategorien", "frei_aendern",
+           "frei_bild", "frei_bild_ersetzen", "frei_entfernen", "frei_original", "frei_original_groesse", "freiform_einfuegen", "fuell_pinsel",
+           "fuellbild_setzen", "fuer_schreiben", "fx_alle", "geschlossen", "gespiegelt", "griffe", "hat", "innen", "ist_linie", "ist_svg", "kachel",
+           "knoten", "komprimieren", "korrektur_schritt", "korrektur_setzen", "korrigiert", "linien_stift", "loeschen", "margins_from_qt",
+           "margins_to_qt", "masse_lesen", "masse_setzen", "menue_rect", "merken", "mit_ausrichtung_lesen", "naechste_kante", "namen",
+           "objekt_drehen", "pfad_zu_vektor", "piktogramm_bild", "pinsel", "platzhalter", "png_bytes", "point_from_qt", "point_to_qt",
+           "qimage_einfuegen", "quelle_zu", "raster_bild", "raster_malen", "rect_from_qt", "rect_to_qt", "rollen", "seite_malen", "setzen",
+           "size_from_qt", "size_to_qt", "skala", "skala_text", "sperre", "sperre_umschalten", "sprechblase_zeichnen", "standard", "svg_bereinigen",
+           "svg_raster", "textur_bild", "transparent", "uebernehmen", "unter_zeichnen", "vektor_zu_pfad", "verbindung", "versatz_fuer",
+           "verschieben", "verschieben_wahl", "weiche_kanten", "wert_aus_punkt", "werte", "wmf_bild", "wmf_zeichnen", "zeichenbereich_bild",
+           "zuschneiden", "zuschnitt_lesen", "zuschnitt_quelle", "zuschnitt_setzen", "zuschnitt_zuruecksetzen"]

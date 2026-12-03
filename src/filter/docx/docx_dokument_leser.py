@@ -29,7 +29,7 @@ from filter.docx.docx_leser_noten import LeserNoten
 from filter.docx.docx_leser_objekte import LeserObjekte
 from filter.docx.docx_leser_seite import LeserSeite
 from filter.docx.docx_leser_tabelle import LeserTabelle
-from filter.grenzen import pruefe_paket
+from filter.docx.import_grenzen import pruefe_paket
 
 
 class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, LeserTabelle, LeserSeite):

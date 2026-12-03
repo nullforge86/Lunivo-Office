@@ -2,15 +2,15 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QDialog, QLabel, QSpinBox
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_KNOPF
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
-from writer.anbindung import seitenzahl as SZ
+from writer.anbindung import muster_aus_seitenzahl, positionen, trenner_aus_seitenzahl
 
 
 class SeitenzahlDialog(PanelFaehig, QDialog):
@@ -29,9 +29,9 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
         v = _spalte("standard", self)
         g = FormularGitter()                                                # passt sich der Breite an (Seitenleiste), nichts wird abgeschnitten
         self.muster = Auswahlfeld(); self.position = Auswahlfeld()
-        for muster, fmt, t in SZ.muster():
+        for muster, fmt, t in muster_aus_seitenzahl():
             self.muster.addItem(t, (muster, fmt))
-        for ort, ausr, t in SZ.positionen():
+        for ort, ausr, t in positionen():
             self.position.addItem(t, (ort, ausr))
         self.position.setCurrentIndex(6)                                    # „Unten zentriert“
         for text, feld in (("&Format:", self.muster), ("Position (&s):", self.position)):
@@ -41,7 +41,7 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
         self.ebene = Auswahlfeld(); self.trenner = Auswahlfeld()
         for n in range(1, 10):
             self.ebene.addItem(f"Überschrift {n}", n)
-        for z, t, _docx in SZ.trenner():
+        for z, t, _docx in trenner_aus_seitenzahl():
             self.trenner.addItem(t, z)
         self.beispiel = QLabel()
         self._kapitel_teile = []
@@ -69,7 +69,7 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
         self.bereich.button(0).setChecked(True)
         fussleiste(self, v)
         if page is not None:                                                  # Vorbelegung aus der Einrichtung
-            for i, (_m, fmt, _t) in enumerate(SZ.muster()):
+            for i, (_m, fmt, _t) in enumerate(muster_aus_seitenzahl()):
                 if fmt == page.seiten_format:
                     self.muster.setCurrentIndex(i); break
             self.kapitel.setChecked(bool(page.kapitel_ebene))

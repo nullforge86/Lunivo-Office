@@ -2,13 +2,12 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtGui import QColor, QPainter, QPixmap
 from PySide6.QtWidgets import QDialog, QLabel
-from vcl.qt.rendering import formen as E
 from vcl.qt.rendering import textfelder as FE
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import _Vorschau, _ok
 from vcl.qt.rendering.formen.bedienung import datum_text, DECKBLATT_VORLAGEN
 

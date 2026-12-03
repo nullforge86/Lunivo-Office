@@ -5,8 +5,8 @@ from writer.funktionen import bearbeiten as _bearbeiten
 import threading
 from PySide6.QtWidgets import QMessageBox
 from writer.funktionen import ki as KD
-from writer.anbindung import ki_markdown as ki_markdown
-from writer.anbindung.zusatz import ki_autor
+from writer.anbindung import hat_struktur
+from writer.anbindung import ki_autor
 from vcl.qt.eingabe.ki.arbeitslauf import _Lauf
 
 
@@ -243,7 +243,7 @@ class KIChatMixin:
             with _bearbeiten.schritt(ed.kennung, "KI-Antwort"):
                 schritte = KD.ersetz_schritte(alt, neu) if ersetzen else None
                 if schritte is None:               # Einfügen oder ganz anderer Text: die Stelle als Ganzes
-                    geklappt = ed.bereich_ersetzen(von, bis, neu, erwartet=alt, markdown=ki_markdown.hat_struktur(neu))
+                    geklappt = ed.bereich_ersetzen(von, bis, neu, erwartet=alt, markdown=hat_struktur(neu))
                 else:                              # Überarbeitung: nur die geänderten Wörter tauschen, die Formatierung des Dokuments bleibt
                     geklappt = ed.rohtext()[von:bis].replace("\u2029", "\n") == alt
                     if geklappt:

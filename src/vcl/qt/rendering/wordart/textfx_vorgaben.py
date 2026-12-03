@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_KACHEL, ANTEIL_SCHRIFT_KACHEL_GROSS, STIFT_VORGABE_KONTUR
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
 from vcl.qt.widgets.bausteine.schrift import SANS
-from writer.funktionen.objekte import wordart_px
+from writer.objektwerkzeuge.wordart import wordart_px
 from vcl.qt.rendering.wordart.textfx import fx_zeichnen, vorschau_zeichnen
 
 

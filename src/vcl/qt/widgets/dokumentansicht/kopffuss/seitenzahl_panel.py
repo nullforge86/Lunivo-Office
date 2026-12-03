@@ -9,7 +9,7 @@ from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QLabel, QWidget, QWidgetAction
 
 import vcl.qt.widgets.bausteine.interaktion.option as _option
-from writer.anbindung import seitenzahl as _seitenzahl
+from writer.anbindung import muster_aus_seitenzahl
 from writer.funktionen.kopffuss import blattklappen as K, blatttexte as T
 from vcl.qt.widgets.bausteine.abstaende import KOPFFUSS_KACHEL, KOPFFUSS_KACHEL_BILD
 from vcl.qt.widgets.bausteine.farben import papierpanel
@@ -28,7 +28,7 @@ class SeitenzahlPanel(MenueListe):
         v = spalte("panel", inhalt)
         self.format = QComboBox()
         self.format.setAccessibleName(T.PANEL_FORMAT)
-        for muster, zahl, text in _seitenzahl.muster():
+        for muster, zahl, text in muster_aus_seitenzahl():
             self.format.addItem(T.PANEL_FORMAT + ": " + text, (muster, zahl))
         v.addWidget(self.format)
         v.addWidget(QLabel(T.PANEL_POSITION))

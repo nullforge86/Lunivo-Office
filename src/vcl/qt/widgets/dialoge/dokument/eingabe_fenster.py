@@ -16,9 +16,9 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import QCalendarWidget, QDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QWidget
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import EINGABELISTE_ZUGABE_HOCH, HOEHE_EINGABELISTE_LEER
 from vcl.qt.widgets.bausteine.abstaende import BREITE_EINGABEFENSTER, HOEHE_EINGABEFELD, HOEHE_EINGABE_TEXT
 from vcl.qt.widgets.menues.dropdown import MenueListe

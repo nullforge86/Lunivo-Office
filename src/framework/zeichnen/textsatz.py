@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten
+from framework.schnittstellen.datentypen import Daten
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
 from core.bearbeitung import WORDART_VORLAGEN
 from core.dokument import Absatz, Lauf, neues_dokument

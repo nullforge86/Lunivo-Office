@@ -1,8 +1,8 @@
 """Aktionen der Auswahl: alles markieren, Tabelle ohne Rahmen, ähnliche Formatierung, Auswahlbereich. Die Befehle liegen im Farmwork."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.felder.dialoge import AuswahlBereich
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.interaktion.felder import AuswahlBereich
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 
 
 class AuswahlAktionen:

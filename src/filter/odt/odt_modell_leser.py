@@ -11,7 +11,7 @@ from filter.odt.odt_xml import GRENZE_BYTES, MAX_WIEDERHOLUNG, NS, _kurz, _px, _
 from core.dokument import DocumentIOError, IOReport
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.geometrie import px_to_mm
-from filter.grenzen import sicheres_xml
+from filter.docx import sicheres_xml
 
 class NichtImModell(Exception):
     """ODT-Inhalt, der noch nicht ohne Qt vollständig übernommen wird."""

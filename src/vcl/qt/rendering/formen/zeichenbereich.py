@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from PySide6.QtGui import QColor, QImage, QPainter
 from PySide6.QtCore import QRectF
 from vcl.qt.rendering.formen.anzeige import _leer
-from writer.anbindung.formen_daten import gruppen_abstand, standard
+from writer.anbindung import gruppen_abstand, standard_aus_formen_daten as standard
 import vcl.qt.rendering.formen.form_einfuegen as FE
 
 

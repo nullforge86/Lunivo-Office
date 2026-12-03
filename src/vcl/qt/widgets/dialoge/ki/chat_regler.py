@@ -12,7 +12,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QLineEdit, QPushButton, QSlider, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, ICON_NORMAL, RAND_KEIN
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from writer.funktionen import ki as _ki

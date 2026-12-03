@@ -19,13 +19,13 @@ from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from writer.kontextmenues import BILDTOOLS, SMARTARTTOOLS, ZEICHENTOOLS
 from writer.kontextmenues import TEXTTOOLS
-from writer.kontextmenues import TABELLENTOOLS
+from writer.tabellenwerkzeuge import TABELLENTOOLS
 from vcl.qt.widgets.ribbon.band_leiste import NICHT_DA
-from writer.werkzeugleisten.register import STILE_KATALOG
+from writer.werkzeugleisten import STILE_KATALOG
 from vcl.qt.widgets.bausteine.abstaende import BREITE_LEISTENKNOPF_MIN, ICON_GROSS
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
-from vcl.qt.widgets.menues.dropdown import DropdownKnopf
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
 
 T = "trenner"
 # (Symbol, Tooltip, Aktion)

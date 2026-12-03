@@ -13,8 +13,8 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QLabel, QPushButton, QWidget
 
-from vcl.qt.widgets.bausteine.interaktion.felder.fluss_layout import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter import UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, RAND_KEIN, RAND_ZEILE
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 

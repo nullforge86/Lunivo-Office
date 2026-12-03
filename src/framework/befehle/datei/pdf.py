@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, replace
 
-from framework.anbindung import Daten
+from framework.schnittstellen.datentypen import Daten
 from framework.sitzungen import sitzung as _steuerung
 from filter.pdf import PdfWahl, DRUCK, kennwort_fehler, dokument_als_pdf, lesezeichen, nur_markierung, seiten, verschluesseln
 from framework.dokumentverwaltung.dateizugriff import schreiben

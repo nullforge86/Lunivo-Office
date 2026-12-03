@@ -27,9 +27,9 @@ from vcl.qt.widgets.bausteine.skalierung import text as _t
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
+from vcl.qt.widgets.bausteine.zustaende.geruest import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
 from vcl.qt.widgets.bausteine.symbole.medien import datei_symbol
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe

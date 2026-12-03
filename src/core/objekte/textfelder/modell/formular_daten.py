@@ -3,7 +3,8 @@ from __future__ import annotations
 import json
 from core.dokument import Position, Auswahl
 from core.formatierung.farben import Farbe
-from core.suche.textsuche import offset_zu_position, roh_text
+from core.dokument import offset_zu_position
+from core.suche.textsuche import roh_text
 from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 

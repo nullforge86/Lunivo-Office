@@ -9,7 +9,7 @@ from PySide6.QtWidgets import QLabel, QWidget
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD, ki as W
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 
 
 class WebsuchePanel(QWidget):

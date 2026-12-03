@@ -3,8 +3,8 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QSpinBox, QWidget
-from writer.anbindung import listen as L
-from writer.anbindung import mehrstufig as _mehrstufig
+from writer.anbindung import zeichen_filtern, marke, stile_aus_listen
+from writer.anbindung import ist_aufzaehlung, ebenen, zaehlen_aus_mehrstufig, nummer_der_ebene
 from vcl.qt.widgets.bausteine.symbole.medien import liste_zeichner
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LISTENSTIL_KACHEL, RAND_KEIN
@@ -13,8 +13,8 @@ from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_KURZ
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_LISTE_BEISPIEL_PX, SCHRIFT_LISTE_KLEIN_PX
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
 from vcl.qt.widgets.dialoge.formatierung import TEXTFORMAT_ZEICHEN as ZEICHEN, SchriftartDialog
 
 
@@ -35,7 +35,7 @@ def _bild(spec: dict | None, groesse: QSize = _KACHEL) -> QIcon:
         f = p.font(); f.setBold(True); p.setFont(f)
         p.setPen(QColor(Farbe.TINTE_DUNKEL)); p.drawText(q, Qt.AlignCenter, "Kein")
     else:
-        liste_zeichner(L.marke(spec))(p, r.adjusted(0, 18, 0, -18))
+        liste_zeichner(marke(spec))(p, r.adjusted(0, 18, 0, -18))
     _rahmen(p, groesse)
     p.end()
     return QIcon(pm)
@@ -54,7 +54,7 @@ class _Zahlenformat(QWidget):
         self.schrift = knopf("standard", "Schriftart …", aktion=self._schriftart)
         self.zeichen: dict = {}
         self.art = Auswahlfeld()
-        for k, st in L.stile().items():
+        for k, st in stile_aus_listen().items():
             if not st[1]:
                 self.art.addItem(st[0], k)
         self.art.zeichen(DROPDOWN_ZEICHEN_KURZ)
@@ -82,7 +82,7 @@ class _Zahlenformat(QWidget):
         d = SchriftartDialog(self, {**ZEICHEN, **(self.zeichen or {})}, umfang="vorlage")
 
         def fertig() -> None:
-            self.zeichen = L.zeichen_filtern(d.werte())
+            self.zeichen = zeichen_filtern(d.werte())
             self.geaendert.emit()
         zeige_unter(self, d, fertig)
 
@@ -95,7 +95,7 @@ def _gl_bild(defn: dict | None, groesse: QSize = _KACHEL) -> QIcon:
         return _bild(defn, groesse)
     pm = QPixmap(groesse); pm.fill(QColor(Farbe.PAPIER))
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
-    if _mehrstufig.ist_aufzaehlung(defn):                              # Aufzählung mit eigenem Zeichen: drei Zeilen mit dem Zeichen davor
+    if ist_aufzaehlung(defn):                              # Aufzählung mit eigenem Zeichen: drei Zeilen mit dem Zeichen davor
         f = p.font(); f.setPixelSize(SCHRIFT_LISTE_BEISPIEL_PX); p.setFont(f)
         for i in range(3):
             y = groesse.height() / 2 - 24 + i * 24
@@ -103,11 +103,11 @@ def _gl_bild(defn: dict | None, groesse: QSize = _KACHEL) -> QIcon:
             p.setPen(QColor(Farbe.GRAU_HELL)); p.drawLine(int(groesse.width() * 0.3 + 30), int(y), int(groesse.width() * 0.3 + 90), int(y))
         _rahmen(p, groesse); p.end()
         return QIcon(pm)
-    zaehler = [0] * _mehrstufig.ebenen()
+    zaehler = [0] * ebenen()
     f = p.font(); f.setPixelSize(SCHRIFT_LISTE_KLEIN_PX); p.setFont(f)
     for i, n in enumerate((1, 2, 2, 3)):
-        _mehrstufig.zaehlen(zaehler, defn, n)
-        t = _mehrstufig.nummer_der_ebene(defn, zaehler, n)
+        zaehlen_aus_mehrstufig(zaehler, defn, n)
+        t = nummer_der_ebene(defn, zaehler, n)
         y = 22 + i * 24
         x = 14 + (n - 1) * 10
         p.setPen(QColor(Farbe.TINTE)); p.drawText(QRectF(x, y - 7, 40, 14), Qt.AlignVCenter | Qt.AlignLeft, t)

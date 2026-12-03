@@ -8,7 +8,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QLabel, QPushButton
 
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen
 
@@ -21,7 +21,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, ICON_GROSS, PADDING_MARKE, RADIUS_MARKE, RAND_FUNDKARTE, RAND_KEIN, RAND_VORSCHLAGKARTE, SCHRIFT_KLEIN, SCHRIFT_LISTE
-from writer.anbindung import vorlesen
+from writer.anbindung import verfuegbar_aus_vorlesen, lies_vor
 _LAUF = re.compile(r"(.)\1{5,}")
 
 
@@ -71,7 +71,7 @@ class FundKarte(QFrame):
         z.addWidget(knopf("standard", "Zeigen", aktion=self._zeigen))
         if fund.art != "hinweis" and fund.neu:
             z.addWidget(knopf("standard", "Ändern", aktion=lambda: self.a.aendern(self.fund)))
-        if vorlesen.verfuegbar():                                        # gleich neben den anderen Knöpfen: immer sichtbar
+        if verfuegbar_aus_vorlesen():                                        # gleich neben den anderen Knöpfen: immer sichtbar
             z.addWidget(knopf("standard", symbol="vorlesen", symbolgroesse="gross", hand=True, tooltip="Das Wort anhören", name="Das Wort anhören",
                               aktion=self._hoeren))
         if fund.art == "hinweis" and fund.stelle and dienst is not None and fund.quelle != "ki":           # ein Hinweis auf einen Satz: die KI macht einen Vorschlag
@@ -135,7 +135,7 @@ class FundKarte(QFrame):
 
     def _hoeren(self):
         f = self.fund
-        vorlesen.lies_vor(f.zeige_neu if f.art != "hinweis" and f.neu else f.zeige_alt)
+        lies_vor(f.zeige_neu if f.art != "hinweis" and f.neu else f.zeige_alt)
 
     def mousePressEvent(self, e):
         self._zeigen()

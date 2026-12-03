@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.anbindung import diagramm_zusatz as _elemente
-from framework.anbindung import diagrammtypen as _typen
+from framework.anbindung import element_schalter, element_menue, element_stand
+from framework.anbindung import typen_aus_diagrammtypen
 from framework.befehle.diagramm.typen import Typgruppe, Typkachel
 from framework.schnittstellen.datentypen import Menueeintrag
 
@@ -27,10 +27,10 @@ TEIL_VORGABE = "diagrammbereich"
 def elemente(daten: Mapping) -> tuple[Menueeintrag, ...]:
     """Das Menü „Diagrammelement hinzufügen“ für das Diagramm mit den Daten ``daten``. Das Symbol eines Eintrags nennt sein Sinnbild
     (``<Element>`` oder ``<Element>:<Wahl>``), die Aktion ist ein Name für ``DiagrammBefehle.ausfuehren``."""
-    schalter = _elemente.element_schalter()
+    schalter = element_schalter()
     zeilen = []
-    for element, name, wahl in _elemente.element_menue():
-        stand = _elemente.element_stand(daten, element)
+    for element, name, wahl in element_menue():
+        stand = element_stand(daten, element)
         unter = tuple(Menueeintrag(text=text, symbol=f"{element}:{schluessel}", befehl=f"element:{element}:{schluessel}",
                                    haken=bool(stand[schluessel]) if element in schalter else stand == schluessel) for schluessel, text in wahl)
         zeilen.append(Menueeintrag(text=name, symbol=element, unter=unter + (Menueeintrag(text=WEITERE_OPTIONEN, befehl=f"optionen:{element}"),)))
@@ -40,7 +40,7 @@ def elemente(daten: Mapping) -> tuple[Menueeintrag, ...]:
 def typgruppen(symbol: str, art: str) -> tuple[Typgruppe, ...]:
     """Die Galerie des Typ-Knopfes ``symbol`` (z. B. ``saeule``): Abschnitte in der Reihenfolge des Katalogs; ``art`` ist der geltende Untertyp."""
     abschnitte: dict[str, list[Typkachel]] = {}
-    for _gruppe, gruppen_symbol, untertypen in _typen.typen():
+    for _gruppe, gruppen_symbol, untertypen in typen_aus_diagrammtypen():
         if gruppen_symbol != symbol:
             continue
         for untertyp, name in untertypen:

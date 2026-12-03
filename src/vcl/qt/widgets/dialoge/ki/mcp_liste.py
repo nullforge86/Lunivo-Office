@@ -4,8 +4,8 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QListWidgetItem, QMessageBox, QWidget
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 from vcl.qt.widgets.bausteine.interaktion.felder import ListenLeiste
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KURZ
 from vcl.qt.widgets.dialoge.ki.mcp_dialog import McpDialog

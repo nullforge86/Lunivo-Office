@@ -2,7 +2,7 @@ from __future__ import annotations
 import base64
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRectF
 from PySide6.QtGui import QImage, QPainter
-from writer.anbindung import zeichnen as ZW
+from writer.anbindung import wasserzeichen
 from vcl.qt.rendering.formen import raster_malen
 
 
@@ -24,4 +24,4 @@ def bild_aus_text(text: str) -> QImage:
 
 def wasserzeichen_zeichnen(p: QPainter, w: dict | None, r: QRectF) -> None:
     """Das Wasserzeichen ``w`` auf die Seite ``r`` (96-dpi-Bildpunkte) zeichnen: Lage, Größe und Deckkraft rechnet ``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``, gezeichnet wird über das Backend."""
-    raster_malen(p, r, lambda f: ZW.wasserzeichen(f, w, (r.x(), r.y(), r.width(), r.height())), rand=0.0)
+    raster_malen(p, r, lambda f: wasserzeichen(f, w, (r.x(), r.y(), r.width(), r.height())), rand=0.0)

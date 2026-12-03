@@ -10,5 +10,5 @@ from .sicher_schreiben import (ODT_MIMETYPE, OLE_KOPF, REST_ALTER_S, SICHERUNGEN
 __all__ = ["FORMATE", "FormatInfo", "ModellGeladen", "NICHT_UNTERSTUETZT", "ODT_MIMETYPE", "OLE_KOPF", "OPEN_FILTER", "PDF_FILTER", "REST_ALTER_S",
            "SAVE_FILTERS", "SICHERUNGEN_JE_DOKUMENT", "SICHERUNG_TAGE", "SchreibKonflikt", "T", "UNGEPRUEFT", "als_markdown", "bytes_schreiben",
            "dokumentdaten_schreiben", "endung_zum_filter", "ext", "fehlertext", "finde", "fremd_geoeffnet", "lade_modell", "lesbar", "pruefe_format",
-           "save_docx_daten", "schreiben", "sicherungen", "sicherungen_aufraeumen", "sicherungs_ordner", "sicherungskopie", "speicherbar", "sperre", "stand",
-           "ziel"]
+           "save_docx_daten", "schreiben", "sicherungen", "sicherungen_aufraeumen", "sicherungs_ordner", "sicherungskopie", "speicherbar", "sperre",
+           "stand", "ziel"]

@@ -6,7 +6,7 @@ from PySide6.QtCore import QObject, Signal
 from PySide6.QtWidgets import QButtonGroup, QToolButton
 
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from writer.funktionen.ansicht import ANSICHTSARTEN
+from writer.statusleiste import ANSICHTSARTEN
 
 
 class Ansichtswahl(QObject):

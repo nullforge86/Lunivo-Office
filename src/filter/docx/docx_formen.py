@@ -2,7 +2,7 @@
 Rahmen: ``docx_rahmen``; Wasserzeichen: ``docx_wasserzeichen``; Namensräume und Geometrien: ``docx_namensraeume``.
 
 Der native Leser und Schreiber (``docx_dokument_leser``, ``docx_modell_schreiber``) benutzen die Umwandlungen hier. Die Daten haben die Form, die der Renderer
-(``core/layout/drucklayout/ausgabe/objekte/renderer/objektrenderer.py``) schon liest:
+(``core/layout/drucklayout/ausgabe/seite/objektrenderer.py``) schon liest:
 
 * Form und Textfeld: ``FreiesObjekt``/``InlineObjekt`` mit ``daten`` = Angabe wie bei frei positionierten Bildern (``dreh``, ``flipH``, ``fuell``, ``rand``, ``alt`` …) und
   darin ``daten["daten"]`` mit den Parametern der Form (``form``, ``fuell``, ``linie``, ``strich``, ``text``) bzw. des Textfelds (``text``, ``schrift``, ``pt``, ``farbe``, ``innen``).

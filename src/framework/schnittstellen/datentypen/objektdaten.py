@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from framework.anbindung import Daten
+from framework.schnittstellen.datentypen.festwerte import Daten
 
 
 @dataclass(frozen=True)

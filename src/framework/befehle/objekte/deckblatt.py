@@ -3,13 +3,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from core.dokument.abschnitte import deckblatt as modell
-from framework.anbindung import Daten, fest
+from core.formatvorlagen.seiten import NAMEN as modell_NAMEN, entfernen as modell_entfernen, gestaltung, textfelder as modell_textfelder
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.befehle.aenderung import ausfuehren
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from core.formatierung.schrift import standard_engine
 
-NAMEN: tuple[str, ...] = tuple(modell.NAMEN)
+NAMEN: tuple[str, ...] = tuple(modell_NAMEN)
 EIGENES_BILD = "Eigenes Bild"                 # Kennzeichen eines Deckblatts aus einer eigenen Bilddatei
 
 
@@ -22,14 +22,14 @@ def kennzeichen(name: str = EIGENES_BILD) -> tuple[tuple[str, Mapping[str, Daten
 def textfelder(name: str, blatt_b: float, blatt_h: float, quer: bool) -> tuple[DeckblattTextfeld, ...]:
     """Die Platzhalter der Gestaltung ``name`` als frei platzierbare Textfelder für ein Blatt ``blatt_b`` × ``blatt_h`` (Bildpunkte)."""
     return tuple(DeckblattTextfeld(fest(t.daten), t.x, t.y, t.breite, t.hoehe)
-                 for t in modell.textfelder(name, blatt_b, blatt_h, quer, standard_engine()))
+                 for t in modell_textfelder(name, blatt_b, blatt_h, quer, standard_engine()))
 
 
 def entfernen(kennung: int) -> bool:
     """Nimmt das Deckblatt des Dokuments heraus (ein Rückgängig-Schritt). → ``False``, wenn es keines gab oder das Dokument schreibgeschützt ist."""
-    return bool(ausfuehren(kennung, modell.entfernen))
+    return bool(ausfuehren(kennung, modell_entfernen))
 
 
 def gruppe(name: str) -> str:
     """Die Gruppe der Galerie, zu der die Gestaltung ``name`` gehört."""
-    return modell.gestaltung(name).gruppe
+    return gestaltung(name).gruppe

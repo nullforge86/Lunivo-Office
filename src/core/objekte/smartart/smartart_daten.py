@@ -1,4 +1,4 @@
-"""Smartart daten: aus ``vcl.qt.rendering.smartart.bedienung.smartart`` herausgelöst."""
+"""Smartart daten: aus ``vcl.qt.widgets.objektwerkzeuge.smartart_bedienung`` herausgelöst."""
 from __future__ import annotations
 import copy
 import re

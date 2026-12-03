@@ -6,7 +6,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
-from writer.anbindung import schriften as standard_datenbank
+from writer.anbindung import familien
 from vcl.qt.widgets.bausteine.farben import farbflaeche, rolle as _rolle
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
@@ -19,12 +19,12 @@ from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QButtonGroup, QCheckBox, QComboBox, QFrame, QLabel, QRadioButton, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import text_label
 import writer.werkzeugleisten.ansicht.aktionen as LS
-from writer.anbindung import vorlesen
+from writer.anbindung import verfuegbar_aus_vorlesen
 from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_PAPIERTON_NAME_PT
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
 
 
@@ -112,7 +112,7 @@ class LesenSeiten:
                                  LS.ZURUECK, "keine", anwenden)
         f = p.gruppe(_t("optionen.lesen.vorlesen"))
         p.aktion(_t("optionen.lesen.den_text_hoeren"), _t("optionen.lesen.stimme_und_tempo"), lambda: self.w.befehle.stimmeWaehlen())
-        if not vorlesen.verfuegbar():
+        if not verfuegbar_aus_vorlesen():
             p.hinweis(_t("optionen.lesen.es_ist_keine_sprachausgabe_eingerichtet"))
         e = p.mehr()
         f = p.unter(e, _t("optionen.lesen.silben_farbig_lesehilfe_fuer_legasthenie"))
@@ -141,7 +141,7 @@ class LesenSeiten:
     def _lese_schriften(self, p, e):
         """Die drei Schriften zum leichteren Lesen mit Probe; sagt, ob sie da sind."""
         f = p.unter(e, _t("optionen.lesen.schriften_zum_leichteren_lesen"))
-        vorhanden = {n.lower() for n in standard_datenbank.familien()}
+        vorhanden = {n.lower() for n in familien()}
         beschreibung = {"OpenDyslexic": _t("optionen.lesen.die_buchstaben_sind_unten_schwerer_sie_k"),
                         "Lexend": _t("optionen.lesen.weitere_abstaende_ruhigeres_zeilenbild"),
                         _t("optionen.lesen.atkinson_hyperlegible"): _t("optionen.lesen.unterscheidet_zeichen_wie_i_l_und_1")}

@@ -5,7 +5,7 @@ import os
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QMessageBox, QWidget
-from writer.anbindung import dateizugriff as _dateizugriff
+from writer.anbindung import pdf_wahl, pdf_wahl_mit, pdf_schreiben
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
 from vcl.qt.widgets.dialoge.dokument import PdfExportAnsicht
 from vcl.qt.drucken import bilder_schreiben
@@ -27,7 +27,7 @@ class DateienExportBaustein:
         """Die Vorgaben für das PDF-Fenster und den PDF-Weg über „Speichern unter“ (Kennwörter werden nie gemerkt)."""
         ordner = os.path.dirname(t.path) if t.path else (self.settings.get("pdf/ordner", "") or self.settings.get("speichern/ordner", "")
                                                           or self.settings.get("last_dir", os.path.expanduser("~")))
-        return _dateizugriff.pdf_wahl(pfad=os.path.join(ordner, (os.path.splitext(t.title)[0] or "Unbenannt") + ".pdf"),
+        return pdf_wahl(pfad=os.path.join(ordner, (os.path.splitext(t.title)[0] or "Unbenannt") + ".pdf"),
                                       druck=self.settings.get("pdf/recht_druck", "frei") or "frei",
                                       **{feld: self.settings.get_bool(schl, vorgabe) for feld, (schl, vorgabe) in self.PDF_SCHLUESSEL.items()})
 
@@ -76,11 +76,11 @@ class DateienExportBaustein:
     def _pdf_schreiben(self, t: DocumentTab, path: str, wahl=None) -> bool:
         """Schreibt die PDF. Ohne ``wahl`` (Weg über „Speichern unter“) gelten die gemerkten Exportoptionen, ganzes Dokument, ohne Kennwort."""
         if wahl is None:
-            wahl = _dateizugriff.pdf_wahl_mit(self.pdf_wahl_start(t), pfad=path)
+            wahl = pdf_wahl_mit(self.pdf_wahl_start(t), pfad=path)
         try:
             autor = self.dokumente.meta_fuer_speichern(t.meta).get("author", "") if wahl.eigenschaften else ""
             titel = os.path.splitext(t.title)[0] if wahl.eigenschaften else ""
-            n = _dateizugriff.pdf_schreiben(t.editor.kennung, path, wahl, titel, autor, t.editor.aktuelle_seite())
+            n = pdf_schreiben(t.editor.kennung, path, wahl, titel, autor, t.editor.aktuelle_seite())
         except Exception as e:  # PDF-Ausgabe darf das Programm nicht beenden
             QMessageBox.critical(self, "PDF-Export fehlgeschlagen", f"Die PDF-Datei wurde nicht erstellt.\n\nGrund: {e}\n\nWählen Sie einen anderen Ordner oder Dateinamen.")
             return False

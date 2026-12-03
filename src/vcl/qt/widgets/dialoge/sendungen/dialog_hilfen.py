@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QLabel
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 
 
 def hinweis(text: str) -> QLabel:

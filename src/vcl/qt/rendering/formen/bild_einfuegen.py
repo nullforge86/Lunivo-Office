@@ -4,8 +4,8 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import BILDVORLAGE_DUNKEL, BILDVORLAGE_HELL
-import vcl.qt.widgets.bausteine.symbole.piktogramme as piktogramme
-from writer.anbindung import zeichnen as ZW
+from vcl.qt.widgets.bausteine.symbole import katalog_bild
+from writer.anbindung import datei_symbol
 from vcl.qt.rendering.formen.bildeffekte import gespiegelt
 
 
@@ -17,14 +17,14 @@ def qimage_einfuegen(ed, img: QImage, alt: str = "", art: str | None = None, dat
 
 # ---- Piktogramm -------------------------------------------------------------------------------------------------------
 def piktogramm_bild(name: str, px: int = 96, farbe: str = Farbe.PIKTOGRAMM) -> QImage:
-    return piktogramme.katalog_bild(name, px, farbe, 1.7 if px < 128 else 1.5)
+    return katalog_bild(name, px, farbe, 1.7 if px < 128 else 1.5)
 
 
 # ---- Objekt als Symbol ----------------------------------------------------------------------------------------------------------
 def datei_symbol_bild(name: str, symbol: QImage, breite: int = 120) -> QImage:
     """Dateisymbol mit Namen darunter (Einfügen ▸ Objekt ▸ Als Symbol anzeigen); Name und Zusammensetzung zeichnet der Kern."""
     sym = symbol.convertToFormat(QImage.Format_RGBA8888)
-    b, h, roh = ZW.datei_symbol(name, (sym.width(), sym.height(), bytes(sym.constBits())), breite, Farbe.TINTE_DUNKEL)
+    b, h, roh = datei_symbol(name, (sym.width(), sym.height(), bytes(sym.constBits())), breite, Farbe.TINTE_DUNKEL)
     return QImage(roh, b, h, b * 4, QImage.Format_RGBA8888).copy()
 
 

@@ -6,18 +6,18 @@ from PySide6.QtCore import QRectF, QSize, Qt
 from writer.hauptfenster import einstellungen as _einstellungen
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import QDialog, QListView, QListWidget, QListWidgetItem, QWidget
-from writer.anbindung import listen as L
-from writer.anbindung import mehrstufig as M
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from writer.anbindung import liste, stile_aus_listen, marke, nummerierungen
+from writer.anbindung import aufzaehlung, ist_aufzaehlung, glyphen, vorlagen_aus_mehrstufig
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.symbole.medien import liste_zeichner
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_LISTE, HOEHE_EINGABE_TEXT, HOEHE_LISTENVORSCHAU, HOEHE_TEXT_NORMAL, HOEHE_ZEILE_ZULETZT, RAND_FENSTER_LISTE, RAND_KEIN
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import LISTE_KACHEL_ZUGABE, LISTE_KACHELN_REIHEN, SCHRIFT_LISTE_TITEL_PT
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig, zeige_unter
-from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig, zeige_unter
+from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.dialoge.listen.gliederung_anpassen_dialog import GliederungAnpassenDialog
 from vcl.qt.widgets.dialoge.dokument import _KachelFueller
 from vcl.qt.widgets.dialoge.listen.liste_dialog_hilfen import _KACHEL, _bild, _gl_bild
@@ -30,7 +30,7 @@ _SCHLUESSEL = "listen/benutzer"
 def benutzerlisten() -> list[dict]:
     try:
         d = json.loads(str(_einstellungen().get(_SCHLUESSEL, "[]") or "[]"))
-        return [L.liste(x["stil"], x["praefix"], x["suffix"], x["start"]) for x in d if x.get("stil") in L.stile()]
+        return [liste(x["stil"], x["praefix"], x["suffix"], x["start"]) for x in d if x.get("stil") in stile_aus_listen()]
     except (ValueError, KeyError, TypeError):
         return []
 
@@ -73,9 +73,9 @@ class ListenDialog(PanelFaehig, QDialog):
         self._benutzer = benutzerlisten()
         v = _spalte("standard", self)
         self.reiter = AngepassteReiter(); v.addWidget(self.reiter, 1)
-        self.r_punkte = _raster([None, L.liste("disc"), L.liste("square")] + [M.aufzaehlung(g) for g in M.glyphen()], bild=_gl_bild)
-        self.r_zahlen = _raster([None] + [L.liste(*n) for n in L.nummerierungen()])
-        self.r_gl = _raster([None] + [g for _n, g in M.vorlagen()], bild=_gl_bild)
+        self.r_punkte = _raster([None, liste("disc"), liste("square")] + [aufzaehlung(g) for g in glyphen()], bild=_gl_bild)
+        self.r_zahlen = _raster([None] + [liste(*n) for n in nummerierungen()])
+        self.r_gl = _raster([None] + [g for _n, g in vorlagen_aus_mehrstufig()], bild=_gl_bild)
         self.reiter.addTab(self.r_punkte, "Aufzählungszeichen"); self.reiter.addTab(self.r_zahlen, "Nummerierung")
         self.reiter.addTab(self.r_gl, "Gliederung nummeriert")
         # ---- Benutzerdefinierte Liste
@@ -120,8 +120,8 @@ class ListenDialog(PanelFaehig, QDialog):
     def _raster_zu(self, aktuell: dict):
         """Das Raster, in dem ein bisheriges Format steht: Gliederung, Aufzählung oder Nummerierung."""
         if "ebenen" in aktuell:
-            return self.r_punkte if M.ist_aufzaehlung(aktuell) else self.r_gl
-        return self.r_punkte if L.stile()[aktuell["stil"]][1] else self.r_zahlen
+            return self.r_punkte if ist_aufzaehlung(aktuell) else self.r_gl
+        return self.r_punkte if stile_aus_listen()[aktuell["stil"]][1] else self.r_zahlen
 
     # ---- Benutzerdefiniert
     def _fuelle_benutzer(self) -> None:
@@ -129,13 +129,13 @@ class ListenDialog(PanelFaehig, QDialog):
         if not self._benutzer:
             self.liste.addItem("Keine Liste"); return
         for s in self._benutzer:
-            it = QListWidgetItem(L.marke(s).replace("|", "  ")); it.setData(Qt.UserRole, s); self.liste.addItem(it)
+            it = QListWidgetItem(marke(s).replace("|", "  ")); it.setData(Qt.UserRole, s); self.liste.addItem(it)
 
     def _male(self, p, rect) -> None:
         it = self.liste.currentItem()
         s = it.data(Qt.UserRole) if it else None
         if s:
-            liste_zeichner(L.marke(s))(p, QRectF(rect).adjusted(50, 10, -50, -10))
+            liste_zeichner(marke(s))(p, QRectF(rect).adjusted(50, 10, -50, -10))
         else:
             p.setPen(QColor(Farbe.TINTE)); f = p.font(); f.setPointSize(SCHRIFT_LISTE_TITEL_PT); p.setFont(f)
             p.drawText(QRectF(rect), Qt.AlignCenter, "Keine")
@@ -166,14 +166,14 @@ class ListenDialog(PanelFaehig, QDialog):
 
     def _anpassen(self) -> None:
         s = self._auswahl()
-        if s is not None and "ebenen" not in s and L.stile()[s["stil"]][1]:      # Punkt, Kreis, Quadrat: als eigenes Zeichen anpassen
-            s = M.aufzaehlung({"disc": "●", "circle": "○", "square": "■"}[s["stil"]])
+        if s is not None and "ebenen" not in s and stile_aus_listen()[s["stil"]][1]:      # Punkt, Kreis, Quadrat: als eigenes Zeichen anpassen
+            s = aufzaehlung({"disc": "●", "circle": "○", "square": "■"}[s["stil"]])
         if s is not None and "ebenen" in s:
-            bullets = M.ist_aufzaehlung(s)
+            bullets = ist_aufzaehlung(s)
             g = GliederungAnpassenDialog(self, s, titel="Aufzählungszeichen anpassen" if bullets else "Gliederung anpassen")
 
             def fertig_gl() -> None:
-                ziel = self.r_punkte if M.ist_aufzaehlung(g.defn()) else self.r_gl
+                ziel = self.r_punkte if ist_aufzaehlung(g.defn()) else self.r_gl
                 self._eintragen_gl(g.defn(), ziel)
                 self.reiter.setCurrentWidget(ziel); ziel.setCurrentRow(ziel.count() - 1)
             zeige_unter(self, g, fertig_gl)

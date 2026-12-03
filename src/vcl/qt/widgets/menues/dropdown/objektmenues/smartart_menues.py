@@ -23,9 +23,8 @@ from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KLEIN, STIFT_BETONT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SMARTART_LAYOUT_MINIATUR, GROESSE_SMARTART_MINIATUR, GROESSE_SMARTART_STIL_GALERIE, GROESSE_SMARTART_STIL_MENUE, ICON_NORMAL
-from vcl.qt.rendering import smartart as SA
-import writer.funktionen.objekte as SW
-from vcl.qt.rendering.smartart.bedienung import daten_der_auswahl
+from writer.objektwerkzeuge.smartart import katalog
+from vcl.qt.widgets.objektwerkzeuge import daten_der_auswahl
 
 STIL_KACHEL = QSize(*GROESSE_SMARTART_STIL_MENUE)
 
@@ -83,7 +82,7 @@ def smartart_hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
             m.eintrag("Layout von rechts nach links", lambda: b.smartartRechtsLinks(), symbol=_sym("arrow-left-right"),
                       haken=bool(b.an_smartartRechtsLinks()), aktiv=bool(b.kann_smartartRechtsLinks()))
         aktuell = _sa(b).get("hierarchie") or "standard"
-        for schl, text in SW.katalog().hierarchien:
+        for schl, text in katalog().hierarchien:
             m.eintrag(text, lambda s=schl: b.smartartHierarchie(None, s), symbol=_sym(sym[schl]), haken=geht and aktuell == schl, aktiv=geht)
     return _Auffrischend(bau)
 
@@ -93,7 +92,7 @@ def smartart_layout_menue(b) -> MenueListe:
 
     def bau(m: MenueListe) -> None:
         aktuell, geht = _sa(b).get("layout"), bool(b.kann_smartartStil())
-        for e in SW.katalog().galerie:
+        for e in katalog().galerie:
             k = e.schluessel
             m.eintrag(e.name,lambda k=k: b.smartartLayout(None, k), symbol=QIcon(miniatur(k, True, QSize(*GROESSE_SMARTART_LAYOUT_MINIATUR))), haken=aktuell == k, aktiv=geht)
     return _Auffrischend(bau)
@@ -126,7 +125,7 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL, blau: str | None = None) ->
 
 
 def stile_menue(b) -> RasterAuswahl:
-    stile = SW.katalog().stile
+    stile = katalog().stile
     m = RasterAuswahl(b.w, spalten=len(stile), groesse=STIL_KACHEL)
     aktuell = _sa(b).get("stil", 1)
     for i, name in enumerate(stile):
@@ -136,7 +135,7 @@ def stile_menue(b) -> RasterAuswahl:
 
 
 def stile_galerie(b) -> dict:
-    return {"kacheln": [(name, stil_bild(i, QSize(*GROESSE_SMARTART_STIL_GALERIE)), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(SW.katalog().stile)],
+    return {"kacheln": [(name, stil_bild(i, QSize(*GROESSE_SMARTART_STIL_GALERIE)), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(katalog().stile)],
             "menue": stile_menue(b), "name": "Formenstile"}
 
 

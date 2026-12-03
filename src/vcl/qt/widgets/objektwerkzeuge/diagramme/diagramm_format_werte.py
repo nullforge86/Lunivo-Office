@@ -5,10 +5,10 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.diagramme as F
-import writer.funktionen.objekte as FW
-from vcl.qt.widgets.bausteine.rahmen.linien import Linie
+from writer.objektwerkzeuge.diagramme import strich_schluessel
+from vcl.qt.widgets.menues.dropdown.objektmenues import Linie
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import _OHNE, _optionen_name, _text_teil, _still
-from writer.anbindung import diagramm_format_daten as _diagramm_format_daten
+from writer.anbindung import fx_schluessel
 
 
 class DiagrammFormatWerteMixin:
@@ -22,7 +22,7 @@ class DiagrammFormatWerteMixin:
             out["fuell"] = fu
         out["linie"] = self._linie_wert()
         fx = self._werte_effekte()
-        for k in _diagramm_format_daten.fx_schluessel():
+        for k in fx_schluessel():
             out[k] = fx.get(k)
         return out
 
@@ -126,8 +126,8 @@ class DiagrammFormatWerteMixin:
 
     def _setze_linienfelder(self, li: dict) -> None:
         self.k_farbe.keine_text = "Automatisch"
-        _still(self.k_wahl, Linie(li.get("farbe", ""), float(li.get("breite", 1.0)), FW.strich_schluessel(li.get("art"))), "setLinie")
-        self.s_art.setze(FW.strich_schluessel(li.get("art"))); _still(self.s_breite, float(li.get("breite", 1.0 if li else 0.75)))      # still: sonst wählt die Änderung „Durchgezogene Linie“
+        _still(self.k_wahl, Linie(li.get("farbe", ""), float(li.get("breite", 1.0)), strich_schluessel(li.get("art"))), "setLinie")
+        self.s_art.setze(strich_schluessel(li.get("art"))); _still(self.s_breite, float(li.get("breite", 1.0 if li else 0.75)))      # still: sonst wählt die Änderung „Durchgezogene Linie“
         self.k_trans.setValue(float(li.get("transparenz", 0)))
         self.l_kombi.setze(li.get("kombiniert", "einfach"))
         for c, k, vorgabe in ((self.l_abschluss, "abschluss", "flach"), (self.l_verknuepfung, "verknuepfung", "rund"),

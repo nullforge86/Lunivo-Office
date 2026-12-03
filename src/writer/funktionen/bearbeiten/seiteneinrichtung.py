@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from framework.befehle import kopffuss as _befehle, bearbeiten as _bearbeiten
-from writer.anbindung.seite import paper_mm, papier_name, inhalt_px
+from writer.anbindung import paper_mm, papier_name, inhalt_px
 from writer.werte import eigene_kopie
 
 

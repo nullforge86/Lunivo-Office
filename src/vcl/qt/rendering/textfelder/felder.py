@@ -17,8 +17,8 @@ import re
 
 from PySide6.QtCore import QDateTime, QLocale
 from writer.funktionen import bearbeiten as _bearbeiten
-from writer.anbindung.felder_text_kern import ohne_schalter as kernfunktion
-from writer.anbindung.zahlformat import zahl_text
+from writer.anbindung import ohne_schalter as kernfunktion
+from writer.anbindung import zahl_text
 from writer.referenzwerkzeuge import feld_ergebnis
 from writer import referenzwerkzeuge as RW
 

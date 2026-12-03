@@ -1,7 +1,7 @@
 """Einfügen ▸ Seitenzahl: Vorgaben-Galerie, Fenster „Seitenzahl einfügen“, Seitenzahlen entfernen."""
 from __future__ import annotations
 
-from writer.anbindung import seitenzahl as _seitenzahl
+from writer.anbindung import vorgaben
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 from vcl.qt.widgets.bausteine.symbole.medien import seitenzahl_zeichner
@@ -14,7 +14,7 @@ class EinfuegenSeitenzahlen:
         „außen“ und „innen“ wechseln die Seite zwischen geraden und ungeraden Seiten."""
         from PySide6.QtCore import QSize
         m = RasterAuswahl(self.w, titel="Vorgaben", spalten=5, groesse=QSize(92, 96), beschriftet=True)
-        for schl, text, ort, ausr in _seitenzahl.vorgaben():
+        for schl, text, ort, ausr in vorgaben():
             m.kachel(schl, text, seitenzahl_zeichner(ort, ausr)).setCheckable(False)
         m.gewaehlt.connect(lambda schl: self._seitenzahl_vorgabe(schl))
         m.fuss("Seitenzahl einfügen …", self.seitenzahlEinfuegen)
@@ -22,7 +22,7 @@ class EinfuegenSeitenzahlen:
         return m
 
     def _seitenzahl_vorgabe(self, schl: str) -> None:
-        _s, _t, ort, ausr = next(v for v in _seitenzahl.vorgaben() if v[0] == schl)
+        _s, _t, ort, ausr = next(v for v in vorgaben() if v[0] == schl)
         if self.ed:
             self.ed.ansicht._befehl(lambda: _bearbeiten.seitenzahl_vorgabe_setzen(self.ed.kennung, ort, ausr))
             self.ed.pageApplied.emit()

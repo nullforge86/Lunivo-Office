@@ -1,4 +1,4 @@
-"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``diagramm``).
+"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``diagramm``).
 
 Alle ``diagramm…``-Befehle ändern die Daten des gewählten Diagramms über ``FO.aendern`` und zeichnen es neu (``vcl/qt/rendering/diagramme/diagramm.py``).
 Gespeichert sind: ``art`` (Diagrammart), ``titel``, ``kategorien``, ``reihen``, ``kombi``, ``farben`` sowie die Darstellung
@@ -9,15 +9,15 @@ from __future__ import annotations
 from PySide6.QtWidgets import QMenu
 
 from vcl.qt.fenster.befehle.hilfen import farbfeld
-from writer.anbindung import diagramm_zusatz as Z
-from writer.anbindung import diagramm_stile_modell as _diagramm_stile_modell
-from writer.anbindung import diagrammtypen as _diagrammtypen
-import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.anbindung import elemente, elemente_wirksam, element_schalter, legenden_lagen, element_waehlen, element_namen
+from writer.anbindung import stile_aus_diagramm_stile_modell
+from writer.anbindung import namen as _diagrammtypen_namen, vorlagen_aus_diagrammtypen, beispiel_reihen, beispiel_kategorien
+from vcl.qt.widgets.objektwerkzeuge import daten_lesen, aendern_aus_frei_objekt
 import vcl.qt.rendering.diagramme as D
 from vcl.qt.widgets.dialoge.einfuegen import DiagrammDatenDialog, DiagrammDialog
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.rendering import diagramme as D_rendering, diagramme as T
-from vcl.qt.rendering.diagramme.bedienung import diagramm_teil_format_setzen, teil_name, teil_waehlen
+from vcl.qt.rendering import diagramme as D_rendering
+from vcl.qt.widgets.objektwerkzeuge.diagramme import diagramm_teil_format_setzen, teil_name, teil_waehlen
 from vcl.qt.widgets.menues.dropdown.objektmenues import SCHNELLLAYOUTS
 
 LEGENDEN_LAGEN = (("oben", "Oben"), ("unten", "Unten"), ("links", "Links"), ("rechts", "Rechts"))
@@ -34,11 +34,11 @@ class DiagrammToolsBefehle:
     # ==== Hilfen =====================================================================================================================
     def _dg(self) -> dict | None:
         """Die Daten des gewählten Diagramms (Kopie) oder None."""
-        return FO.daten_lesen(self.ed, "diagramm") if self.ed else None
+        return daten_lesen(self.ed, "diagramm") if self.ed else None
 
     def _dg_set(self, **kw) -> bool:
         """Daten des gewählten Diagramms ändern (None entfernt die Angabe) und neu zeichnen; ohne Diagramm ein Hinweis in der Statuszeile."""
-        if not (self.ed and self._dg() is not None and FO.aendern(self.ed, "diagramm", **kw)):
+        if not (self.ed and self._dg() is not None and aendern_aus_frei_objekt(self.ed, "diagramm", **kw)):
             self.w.lbl_msg.setText("Bitte zuerst ein Diagramm auswählen.")
             return False
         self.w.band.aktualisieren()
@@ -51,8 +51,8 @@ class DiagrammToolsBefehle:
         if d is None:
             self._dg_set()
             return
-        dlg = DiagrammDatenDialog(self.w, d.get("titel", ""), list(d.get("kategorien") or _diagrammtypen.beispiel_kategorien()),
-                                  dict(d.get("reihen") or _diagrammtypen.beispiel_reihen()))
+        dlg = DiagrammDatenDialog(self.w, d.get("titel", ""), list(d.get("kategorien") or beispiel_kategorien()),
+                                  dict(d.get("reihen") or beispiel_reihen()))
         if dlg.exec():
             titel, kategorien, reihen = dlg.daten()
             kombi = [list(x) for x in (d.get("kombi") or [])][:len(reihen)]
@@ -66,7 +66,7 @@ class DiagrammToolsBefehle:
             self._dg_set()
             return
         if untertyp:
-            if untertyp not in _diagrammtypen.namen():
+            if untertyp not in _diagrammtypen_namen():
                 return False
             return self._dg_set(untertyp=untertyp, **({} if untertyp == "kombi_eigen" else {"kombi": None}))
         dlg = DiagrammDialog(self.w, d)
@@ -94,8 +94,8 @@ class DiagrammToolsBefehle:
     def menue_diagrammFarben(self):
         """Die Farbreihen der Diagrammvorlagen (``diagramm.VORLAGEN``), je mit der ersten Farbe als Muster."""
         m = MenueListe()
-        for schl, (_typ, farben) in _diagrammtypen.vorlagen().items():
-            m.eintrag(_diagrammtypen.namen().get(schl, schl), lambda f=list(farben): self._dg_set(farben=f), symbol=farbfeld(farben[0]))
+        for schl, (_typ, farben) in vorlagen_aus_diagrammtypen().items():
+            m.eintrag(_diagrammtypen_namen().get(schl, schl), lambda f=list(farben): self._dg_set(farben=f), symbol=farbfeld(farben[0]))
         return m
 
     def diagrammFarben(self, k=None, nr=None):
@@ -112,11 +112,11 @@ class DiagrammToolsBefehle:
         d = self._dg()
         if d is None:
             return self._dg_set()
-        if name not in Z.elemente():
+        if name not in elemente():
             return False
-        ist = Z.elemente_wirksam(d)[name]
+        ist = elemente_wirksam(d)[name]
         if name == "legende":
-            if wert in Z.legenden_lagen():
+            if wert in legenden_lagen():
                 return self._dg_set(legende=True, legende_pos=wert)
             neu = (ist == "aus") if wert is None else bool(wert) and wert != "aus"
             return self._dg_set(legende=neu)
@@ -125,17 +125,17 @@ class DiagrammToolsBefehle:
             return self._dg_set(titel_an=neu)
         if name == "datenbeschriftung":
             return self._dg_set(labels=neu)
-        if name in Z.element_schalter():                                # Achsen, Achsentitel, Gitter als Ganzes: die Einzelschalter gelten nicht weiter
-            return self._dg_set(**Z.element_waehlen(d, name, "an" if neu else "aus"))
+        if name in element_schalter():                                # Achsen, Achsentitel, Gitter als Ganzes: die Einzelschalter gelten nicht weiter
+            return self._dg_set(**element_waehlen(d, name, "an" if neu else "aus"))
         return self._dg_set(elemente={**(d.get("elemente") or {}), name: neu})
 
     def _element_an(self, name: str) -> bool:
-        w = Z.elemente_wirksam(self._dg() or {})[name]
+        w = elemente_wirksam(self._dg() or {})[name]
         return w != "aus" if name == "legende" else bool(w)
 
     def diagrammElementListe(self, k=None) -> list[tuple[str, str, bool]]:
         """Für die Liste „Diagrammelemente“: [(Name, Anzeigename, Haken)] in der Reihenfolge der Vorlage."""
-        return [(n, Z.element_namen()[n], self._element_an(n)) for n in Z.elemente()]
+        return [(n, element_namen()[n], self._element_an(n)) for n in elemente()]
 
     def diagrammTitel(self, k=None): self._dg_set(titel_an=not (self._dg() or {}).get("titel_an", True))
 
@@ -152,7 +152,7 @@ class DiagrammToolsBefehle:
     def diagrammStil(self, k=None, nr=None):
         """Diagrammstil ``nr`` (Nummer in ``diagramm.STILE``, Liste: ``diagramm.stile_liste()``)."""
         nr = _nummer(k, nr)
-        self._dg_set(stil=max(0, min(int(nr), len(_diagramm_stile_modell.stile()) - 1)))
+        self._dg_set(stil=max(0, min(int(nr), len(stile_aus_diagramm_stile_modell()) - 1)))
 
     def diagrammZuruecksetzen(self, k=None):
         """Farben, Titel/Legende/Beschriftungen, Elemente, Filter, Teilformate und Stil auf den Standard zurück; Daten, Diagrammart und Alternativtext bleiben."""
@@ -191,8 +191,8 @@ class DiagrammToolsBefehle:
         if d is None:
             return {"reihen": [], "rubriken": []}
         aus = d.get("ausgeblendet") or {}
-        return {"reihen": [(n, n not in (aus.get("reihen") or [])) for n in (d.get("reihen") or _diagrammtypen.beispiel_reihen())],
-                "rubriken": [(n, n not in (aus.get("rubriken") or [])) for n in (d.get("kategorien") or _diagrammtypen.beispiel_kategorien())]}
+        return {"reihen": [(n, n not in (aus.get("reihen") or [])) for n in (d.get("reihen") or beispiel_reihen())],
+                "rubriken": [(n, n not in (aus.get("rubriken") or [])) for n in (d.get("kategorien") or beispiel_kategorien())]}
 
     def diagrammFilterSetzen(self, k=None, ausgeblendet=None):
         """„Übernehmen“: {"reihen": [Namen], "rubriken": [Namen]} = die ausgeblendeten Einträge (leer/None = alles zeigen)."""
@@ -217,8 +217,8 @@ class DiagrammToolsBefehle:
         if d is None:
             return self._dg_set()
         namen = namen or {}
-        reihen = dict(d.get("reihen") or _diagrammtypen.beispiel_reihen())
-        kats = list(d.get("kategorien") or _diagrammtypen.beispiel_kategorien())
+        reihen = dict(d.get("reihen") or beispiel_reihen())
+        kats = list(d.get("kategorien") or beispiel_kategorien())
         rn, kn = _umbenennen(list(reihen), namen.get("reihen") or []), _umbenennen(kats, namen.get("rubriken") or [])
         aus_neu = _filter_umbenennen(d.get("ausgeblendet") or {}, rn, kn)
         return self._dg_set(reihen={rn[a]: v for a, v in reihen.items()}, kategorien=[kn[a] for a in kats], ausgeblendet=aus_neu or None)
@@ -246,7 +246,7 @@ def _filter_umbenennen(aus: dict, rn: dict[str, str], kn: dict[str, str]) -> dic
 
 def _element_befehle() -> None:
     """Je Element ``an_diagrammElement_<name>`` (Haken) und ``diagrammElement_<name>`` (Umschalten) — für Knöpfe, die keine Angabe mitgeben."""
-    for name in Z.elemente():
+    for name in elemente():
         setattr(DiagrammToolsBefehle, "an_diagrammElement_" + name, lambda self, n=name: self._element_an(n))
         setattr(DiagrammToolsBefehle, "diagrammElement_" + name, lambda self, k=None, n=name: self.diagrammElement(k, n))
 

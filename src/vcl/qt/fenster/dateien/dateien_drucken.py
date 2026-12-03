@@ -10,7 +10,7 @@ from PySide6.QtPrintSupport import QPrintDialog, QPrinter
 from PySide6.QtWidgets import QMessageBox
 from vcl.qt.drucken import vorschau_bild, seitenzahl, dokument_drucken as drucken, Zwischenseiten
 from vcl.qt.widgets.dialoge.dokument import DruckAnsicht, DruckDialog, DruckVorschau
-import writer.funktionen.ansicht as SB
+from writer.kommentarwerkzeuge import konfig_lesen, aktiv
 import writer.formatierungswerkzeuge.schrift as W
 
 
@@ -143,8 +143,8 @@ class DateienDruckenBaustein:
 
     def _blasen_fuer_druck(self):
         e = self.current_editor()
-        k = SB.konfig_lesen(self.settings)
-        if e is None or not self.settings.get_bool("sprechblasen/drucken", False) or not SB.aktiv(k):
+        k = konfig_lesen(self.settings)
+        if e is None or not self.settings.get_bool("sprechblasen/drucken", False) or not aktiv(k):
             return None
         return {"konfig": k, "schrift": self.settings.get("kommentare/schrift", "mittel")}
 

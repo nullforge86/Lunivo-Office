@@ -3,10 +3,10 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QListWidget, QSpinBox, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.rendering import textfelder as F
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import EINFUEGEN_LISTE_ZEILEN
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_KNOPF_GROSS, ZUGABE_LISTE

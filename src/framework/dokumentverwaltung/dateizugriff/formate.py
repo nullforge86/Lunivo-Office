@@ -20,7 +20,7 @@ class FormatInfo:
     unterstuetzt: tuple[str, ...]
     nicht_unterstuetzt: tuple[str, ...] = ()
     hinweise: tuple[str, ...] = ()
-    paket: bool = False                       # ZIP-Paket: unterliegt den Importgrenzen für Pakete (filter/grenzen/import_grenzen.py)
+    paket: bool = False                       # ZIP-Paket: unterliegt den Importgrenzen für Pakete (filter/docx/import_grenzen.py)
 
 
 FORMATE: dict[str, FormatInfo] = {f.endung: f for f in (

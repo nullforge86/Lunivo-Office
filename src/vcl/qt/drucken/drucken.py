@@ -15,7 +15,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import ansicht as AN
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.rendering import formen as SB
-import writer.funktionen.ansicht as SW
+from writer.kommentarwerkzeuge import blasen_schrift, stapeln, messen, breite_mm, blasen_px, katalog
 
 PAPIER = {"A3": (297, 420), "A4": (210, 297), "A5": (148, 210), "B5": (176, 250), "Letter": (216, 279), "Legal": (216, 356)}
 PRO_BLATT = {1: (1, 1), 2: (2, 1), 4: (2, 2), 6: (3, 2), 9: (3, 3), 16: (4, 4)}
@@ -136,13 +136,13 @@ class Ausgabe:
             return
         k = self._blasen["konfig"]
         b, h = self.groesse_px(n)
-        luecke, breite = mm_to_px(SW.katalog().luecke_mm), mm_to_px(SW.breite_mm(k))
+        luecke, breite = mm_to_px(katalog().luecke_mm), mm_to_px(breite_mm(k))
         f = b / (b + luecke + breite)
         rechts = k.rand == "Rechts"
-        font = SW.blasen_schrift(max(7, SW.blasen_px(self._blasen.get("schrift", "mittel"))))
+        font = blasen_schrift(max(7, blasen_px(self._blasen.get("schrift", "mittel"))))
         liste = self._blasen_je_seite[n - 1]
-        hoehen = [SW.messen(bl, breite, font) for bl, _y in liste]
-        ys = SW.stapeln([y for _b, y in liste], hoehen, h)
+        hoehen = [messen(bl, breite, font) for bl, _y in liste]
+        ys = stapeln([y for _b, y in liste], hoehen, h)
         p.save()
         p.scale(f, f)
         x_seite = 0.0 if rechts else breite + luecke

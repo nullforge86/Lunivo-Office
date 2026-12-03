@@ -8,11 +8,11 @@ from PySide6.QtWidgets import QDialog, QLabel, QMessageBox, QPlainTextEdit, QWid
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_UEBERSCHRIFT_PLUS_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_VORSCHAU_QUADRAT, HOEHE_BEREICH_MITTEL
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz as _satz
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz as _satz
 
 
 class EigeneZeichnungDialog(PanelFaehig, QDialog):

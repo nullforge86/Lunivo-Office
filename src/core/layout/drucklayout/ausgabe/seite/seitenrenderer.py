@@ -13,7 +13,7 @@ from core.layout.drucklayout.ergebnis import Ergebnis
 from core.textsatz import FontSpec, TextLayoutEngine
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
 from core.layout.drucklayout.ausgabe.objekte import zeichne_absatzrahmen, zeichne_bild
-from core.layout.drucklayout.ausgabe.objekte.renderer import zeichne_objekt
+from core.layout.drucklayout.ausgabe.seite.objektrenderer import zeichne_objekt
 from core.layout.drucklayout.ausgabe.seite.seitenschmuck import zeichne_seitenschmuck
 from core.layout.drucklayout.ausgabe.tabelle import zeichne_textrahmen, zeichne_zelle
 from core.layout.drucklayout.ausgabe.text import zeichne_listenmarke, zeichne_tabfuellung, zeichne_zeile, zeichne_zeilennummern

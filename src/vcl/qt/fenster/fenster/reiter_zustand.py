@@ -8,7 +8,7 @@ from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_TAB_GEAENDERT
 from vcl.qt.widgets.bausteine.symbole.bauteile import SchwebKnopf
-import writer.funktionen.ansicht as SB
+from writer.kommentarwerkzeuge import konfig_lesen
 
 
 class ReiterZustandMixin:
@@ -97,7 +97,7 @@ class ReiterZustandMixin:
         e.zusatzGeaendert.connect(self.navigation.spaeter)
         e.noteAngeklickt.connect(lambda art, nid: self.noten_feld.oeffnen(art, nid))
         e.textbegrenzungen_setzen(self.settings.get_bool("ui/marken", False))
-        e.blasen_setzen(SB.konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
+        e.blasen_setzen(konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
         self.formatzeichen_anwenden(e)
         self.lineale_anwenden(tab)
         self._lesehilfe_auf(e)

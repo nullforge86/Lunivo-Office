@@ -3,7 +3,7 @@
 ``SucheTeil`` ist ein Teil von ``KernEditor`` (``kern_editor.py``)."""
 from __future__ import annotations
 
-from writer.anbindung.ki_markdown import markdown_bloecke
+from writer.anbindung import markdown_bloecke
 from writer.funktionen import bearbeiten as _bearbeiten
 
 

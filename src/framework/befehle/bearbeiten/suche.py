@@ -6,7 +6,7 @@ import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.befehle.bearbeiten.stellen import _sitzung
 from core.suche.textsuche import Suchauftrag, gueltig as kern_gueltig, treffer as kern_treffer, naechster as kern_naechster, ersatz_text as kern_ersatz
 from core.bearbeitung import BearbeitungsFehler

@@ -20,15 +20,15 @@ import os
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QPainter, QPixmap
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
 from PySide6.QtWidgets import QFrame, QLabel, QLineEdit, QPushButton, QScrollArea, QToolButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter, kacheln_legen
+from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter, kacheln_legen
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 
-from writer.anbindung import vorlagen as _vorlagen
-from writer.anbindung.vorlagenordner import vorlagen_ordner_pfad
+from writer.anbindung import muster_aus_vorlagen, rubriken
+from writer.anbindung import vorlagen_ordner_pfad
 from writer.funktionen import ansicht as AN
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
@@ -164,10 +164,10 @@ class VorlagenGalerie(QWidget):
     def _daten_lesen(self) -> None:
         self.ordner = vorlagen_ordner_pfad(self.settings)
         self.rubriken: dict[str, dict] = {}
-        for m in _vorlagen.muster():
+        for m in muster_aus_vorlagen():
             r = self.rubriken.setdefault(m.get("rubrik") or m["name"], {"geruest": [], "dateien": [], "pfad": None})
             r["geruest"].append(m)
-        unter, self.lose = _vorlagen.rubriken(self.ordner)
+        unter, self.lose = rubriken(self.ordner)
         for name, dateien in unter.items():
             gleich = next((n for n in self.rubriken if n.lower() == name.lower()), name)
             r = self.rubriken.setdefault(gleich, {"geruest": [], "dateien": [], "pfad": None})

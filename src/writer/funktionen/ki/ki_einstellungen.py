@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import assistent as _assistent, anbieter as _anbieter, dienst as _dienst, suche as _suche
+from framework.ki import anbieter as _anbieter, dienst as _dienst, suche as _suche
+from framework.ki.konfiguration import VERZOEGERUNG_MIN, VERZOEGERUNG_MAX, VERZOEGERUNG_VORGABE
 import framework.ki.konfiguration as konfiguration
 from framework.schnittstellen.datentypen import Sprachpakete, Sprachrichtung, WebsucheOptionen, Webtreffer
 from writer.werte import unveraenderlich
@@ -67,17 +68,17 @@ def vorlagen_assistent() -> tuple:
 
 def verzoegerung_min() -> float:
     """Kürzeste Ruhe (Sekunden) vor einem fortlaufenden Assistenten."""
-    return float(_assistent.VERZOEGERUNG_MIN)
+    return float(VERZOEGERUNG_MIN)
 
 
 def verzoegerung_max() -> float:
     """Längste Ruhe (Sekunden)."""
-    return float(_assistent.VERZOEGERUNG_MAX)
+    return float(VERZOEGERUNG_MAX)
 
 
 def verzoegerung_vorgabe() -> float:
     """Vorgabe der Ruhe (Sekunden)."""
-    return float(_assistent.VERZOEGERUNG_VORGABE)
+    return float(VERZOEGERUNG_VORGABE)
 
 
 def keep_alive_max() -> int:

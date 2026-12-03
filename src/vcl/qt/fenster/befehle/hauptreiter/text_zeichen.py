@@ -6,8 +6,10 @@ from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from vcl.qt.rendering.formen import Linie  # noqa: F401
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
-import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
-from vcl.qt.fenster.befehle.hauptreiter.textzeichen import TextZeichenAktionen, TextZeichenZustaende, TextZeichenKlappen, TextZeichenDialoge
+from vcl.qt.fenster.befehle.hauptreiter.text_zeichen_aktionen import TextZeichenAktionen
+from vcl.qt.fenster.befehle.hauptreiter.text_zeichen_zustaende import TextZeichenZustaende
+from vcl.qt.fenster.befehle.hauptreiter.text_zeichen_klappen import TextZeichenKlappen
+from vcl.qt.fenster.befehle.hauptreiter.text_zeichen_dialoge import TextZeichenDialoge
 
 
 class TextZeichenBefehle(TextZeichenAktionen, TextZeichenZustaende, TextZeichenKlappen, TextZeichenDialoge):

@@ -1,20 +1,19 @@
 """Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-Palette, Anpassungsgriff, Form tauschen, Punkte bearbeiten.
 
-Wirken auf die gewählte freie Form (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
+Wirken auf die gewählte freie Form (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF
 
 from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from writer.anbindung import formen_daten as _formen_daten
-import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.anbindung import vorlagen_aus_formen_daten
+from vcl.qt.widgets.objektwerkzeuge import aendern_aus_frei_objekt, daten_lesen
 import vcl.qt.widgets.bausteine.farben as F
 import vcl.qt.widgets.dokumentansicht.bearbeitung as FP
-from vcl.qt.rendering import formen as S, formen as F_rendering, formen
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.rendering.formen.bedienung import (
     gruppe_aufheben, gruppieren as gruppieren_formen, frei_daten, vorlage, form_aendern, form_wechseln, anpass_griffe, anpass_setzen, formstil,
@@ -24,7 +23,7 @@ from vcl.qt.rendering.formen.bedienung import (
 
 class FormToolsBefehle:
     def _form(self) -> dict | None:
-        return FO.daten_lesen(self.ed, "form") if self.ed else None
+        return daten_lesen(self.ed, "form") if self.ed else None
 
     def _form_hinweis(self) -> bool:
         self.w.lbl_msg.setText("Bitte zuerst eine Form auswählen.")
@@ -40,7 +39,7 @@ class FormToolsBefehle:
         if self._form() is None:
             return self._form_hinweis()
         w = formstil(int(zeile), int(spalte))
-        ok = FO.aendern(self.ed, "form", form_fuell=w["fuell"], fuell_art=w["fuell_art"] or None, form_linie=w["linie"], form_strich=w["strich"],
+        ok = aendern_aus_frei_objekt(self.ed, "form", form_fuell=w["fuell"], fuell_art=w["fuell_art"] or None, form_linie=w["linie"], form_strich=w["strich"],
                         form_effekt=w["effekt"])
         self.w.band.aktualisieren()
         return ok
@@ -118,7 +117,7 @@ class FormToolsBefehle:
 
     def menue_formVorlagen(self):
         m = MenueListe()
-        for n, fu, li, _st in _formen_daten.vorlagen():
+        for n, fu, li, _st in vorlagen_aus_formen_daten():
             m.eintrag(n, lambda n=n: self._form_vorlage(n), symbol=farbfeld(fu or Farbe.WEISS))
         return m
 

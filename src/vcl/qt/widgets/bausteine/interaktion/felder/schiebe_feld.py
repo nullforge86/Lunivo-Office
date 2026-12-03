@@ -16,7 +16,7 @@ from PySide6.QtWidgets import QDoubleSpinBox, QLabel, QSlider, QToolButton, QWid
 
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter import FELDHOEHE
+from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_SCHIENE_BESCHRIFTET, RAND_KEIN, SCHRIFT_KLEIN
 
 

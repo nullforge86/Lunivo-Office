@@ -11,15 +11,15 @@ from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QDialog, QLabel, QScrollArea, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from writer.werkzeugleisten.reiterplan import reiterplan as plan
+from writer.hauptfenster import reiterplan as plan
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_UEBERSCHRIFT_PLUS_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_KACHEL, GROESSE_SYMBOL_JETZT, HOEHE_LISTE_MITTEL, ICON_KACHEL, ICON_KNOPF_GROSS, RAND_BOX, RAND_GITTER
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from .eigene_zeichnung_dialog import EigeneZeichnungDialog
-from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz as _satz, lade_json
+from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz as _satz, lade_json
 
 
 class SymbolTauschenDialog(PanelFaehig, QDialog):

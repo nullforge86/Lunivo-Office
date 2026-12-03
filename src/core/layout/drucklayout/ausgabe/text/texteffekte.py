@@ -10,7 +10,7 @@ import math
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, Style, TextureFill, rgba
 from core.layout.drucklayout.ausgabe.ziele import RasterZiel
-from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
+from core.layout.drucklayout.ausgabe.textpfad import gemeinsame_engine
 from core.layout.drucklayout.ausgabe.bild import png_bytes, getoent, weichgezeichnet
 
 PX = 96.0 / 72.0

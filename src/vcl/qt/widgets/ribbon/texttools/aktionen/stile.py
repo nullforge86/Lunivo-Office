@@ -4,10 +4,10 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
 
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
 from vcl.qt.widgets.bausteine.farben import KACHEL_GRUND, Farbe
 from vcl.qt.widgets.menues.dropdown import MenueListe, VoreinstellungMenue
-from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen
+from writer.anbindung import wordart_vorlagen
 from writer.werkzeugleisten.texttools.aktionen import STRICHE, WA_STILKACHELN
 from vcl.qt.rendering import wordart as WE, wordart as textfx
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
@@ -19,7 +19,7 @@ class TextToolsStile:
         self._wa_set(vorlage=int(nr), fuell=None, kontur=None, kontur_breite=None, effekt=None)
 
     def galerie_ttWordartStile(self):
-        kacheln = [(_einfuegen_hilfen.wordart_vorlagen()[i][0], self._wa_kachel(i), lambda i=i: self.ttStil(i)) for i in WA_STILKACHELN]
+        kacheln = [(wordart_vorlagen()[i][0], self._wa_kachel(i), lambda i=i: self.ttStil(i)) for i in WA_STILKACHELN]
         return {"kacheln": kacheln, "menue": self.menue_ttStile(), "name": "WordArt-Stile"}
 
     @staticmethod
@@ -34,7 +34,7 @@ class TextToolsStile:
     def menue_ttStile(self):
         """Alle 15 Stile als „A“ auf hellem Grund (wie das Menü neben Einfügen ▸ WordArt), wirkt auf das markierte WordArt."""
         m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=5, groesse=QSize(40, 40))
-        for i, (name, *_r) in enumerate(_einfuegen_hilfen.wordart_vorlagen()):
+        for i, (name, *_r) in enumerate(wordart_vorlagen()):
             pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))
             p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
             img = WE.wordart_bild("A", vorlage=i, pt=80).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)

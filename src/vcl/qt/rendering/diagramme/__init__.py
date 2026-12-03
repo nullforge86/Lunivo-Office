@@ -9,7 +9,7 @@ from .diagramm_format import (
 )
 from .diagramm_stile import FARBSCHEMEN, farbschemen_flach, farbschemen_gruppen
 
-__all__ = ["FARBSCHEMEN", "NAMEN_QUELLEN", "beispiel", "bild", "bild_aus_daten", "box_rect", "diagramm_art", "farbschemen_flach", "farbschemen_gruppen",
-           "feld_von", "flaeche_bild", "flaeche_zeichnen", "fuell_dict", "fx_normal", "hat_linien", "kombi_vorgabe", "linie_keine", "namen_angewendet",
-           "pfeil_zeichnen", "pinsel", "rahmen_zeichnen", "stift", "stile_liste", "teil_geo", "teil_rechtecke", "teil_zeichnen", "teile", "text_feld",
-           "textfarbe"]
+__all__ = ["FARBSCHEMEN", "NAMEN_QUELLEN", "beispiel", "bild", "bild_aus_daten", "box_rect", "diagramm_art", "farbschemen_flach",
+           "farbschemen_gruppen", "feld_von", "flaeche_bild", "flaeche_zeichnen", "fuell_dict", "fx_normal", "hat_linien", "kombi_vorgabe",
+           "linie_keine", "namen_angewendet", "pfeil_zeichnen", "pinsel", "rahmen_zeichnen", "stift", "stile_liste", "teil_geo", "teil_rechtecke",
+           "teil_zeichnen", "teile", "text_feld", "textfarbe"]

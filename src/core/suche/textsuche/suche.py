@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from core.dokument import Absatz, Auswahl, Dokument, InlineObjekt, Lauf, Position, Zelle, format_an
-from core.dokument import verschmelze
+from core.dokument import offset_zu_position, position_zu_offset, verschmelze
 from core.bearbeitung import NICHT_ERSETZEN, tippformat_bei
 from core.bearbeitung import schritt
 
@@ -102,27 +102,6 @@ def roh_text(dok: Dokument) -> str:
         else:
             teile.append(ABSATZ)
     return "".join(teile)
-
-
-def offset_zu_position(dok: Dokument, offset: int) -> Position:
-    """Die Textstelle zu einer Stelle im Rohtext (hinter dem Ende: das Dokumentende)."""
-    n = 0
-    letzter = None
-    for a in dok.absaetze():
-        if offset <= n + a.laenge:
-            return Position(a.id, max(0, offset - n))
-        n += a.laenge + 1
-        letzter = a
-    return Position(letzter.id, letzter.laenge)
-
-
-def position_zu_offset(dok: Dokument, pos: Position) -> int:
-    n = 0
-    for a in dok.absaetze():
-        if a.id == pos.absatz_id:
-            return n + pos.versatz
-        n += a.laenge + 1
-    return n
 
 
 # ---- Muster -------------------------------------------------------------------------------------------------------------------------

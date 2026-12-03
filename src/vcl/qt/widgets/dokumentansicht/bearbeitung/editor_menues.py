@@ -1,6 +1,6 @@
 """Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste über der Auswahl, Kontextmenü an der Stelle."""
 from __future__ import annotations
-from vcl.qt.widgets.menues.kontext import menue_bauen, objektmenue_bauen
+from vcl.qt.widgets.kontextmenues import menue_bauen, objektmenue_bauen
 
 
 class MenueTeil:

@@ -2,9 +2,9 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.ribbon import RegisterBand, Symbolleisten
-from writer.werkzeugleisten.register import lade_register
+from writer.werkzeugleisten import lade_register
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
+from vcl.qt.widgets.dialoge.optionen_seiten import lade_json
 
 
 class OberflaecheBaustein:

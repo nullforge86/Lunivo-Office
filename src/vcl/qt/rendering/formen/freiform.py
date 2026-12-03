@@ -1,6 +1,6 @@
 """Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten). Keine Oberfläche.
 
-Eine Form bleibt ein freies Objekt der Art ``form`` (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``); bei der Freiform trägt ihre Angabe ``daten["punkte"]`` den
+Eine Form bleibt ein freies Objekt der Art ``form`` (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``); bei der Freiform trägt ihre Angabe ``daten["punkte"]`` den
 Pfad als Liste von Elementen ``[typ, x, y]`` (x, y als Anteil 0..1 des Zeichenrechtecks der Form, also unabhängig von der Größe):
 
     0 ``M`` Anfang eines Teilpfads · 1 ``L`` Gerade bis hierher · 2 ``C`` erster Kurven-Steuerpunkt · 3 ``D`` zweiter Steuerpunkt, danach der

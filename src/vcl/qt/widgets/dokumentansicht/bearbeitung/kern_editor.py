@@ -32,10 +32,10 @@ from vcl.qt.widgets.dokumentansicht.bearbeitung.editor_zeichenformat import Zeic
 from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_knoepfe import FreieBilderKnoepfeMixin
 from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_knoten import FreieBilderKnotenMixin
 from vcl.qt.widgets.dokumentansicht.bearbeitung.kern_objekte import KernObjekte
-from writer import vorlagenkatalog as stile
+from writer.formatierungswerkzeuge.formatvorlagen import eingebaute_namen
 
 
-STYLES = dict.fromkeys(stile.eingebaute_namen())         # Namen der eingebauten Formatvorlagen (selbst angelegte: ``stile.namen()``)
+STYLES = dict.fromkeys(eingebaute_namen())         # Namen der eingebauten Formatvorlagen (selbst angelegte: ``stile.namen()``)
 
 
 EINFUEGE_MODI = ["Quellformatierung beibehalten", "Zielformatierung verwenden", "Nur Text"]

@@ -4,7 +4,7 @@ from __future__ import annotations
 import os
 
 from writer.funktionen import bearbeiten as _bearbeiten, ansicht as AN
-from writer.anbindung import serienquelle as serienquelle
+from writer.anbindung import quelle_lesen, zugeordnet
 from writer import serienbriefwerkzeuge as sendungen
 import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
 from vcl.qt.widgets.dialoge.dokument import datei_waehlen, ordner_waehlen
@@ -35,7 +35,7 @@ class SerienBefehle:
     def _gewaehlte(self) -> list[dict]:
         """Die angehakten Sätze, mit den Namen der Felder im Text."""
         s = self._serie()
-        return [serienquelle.zugeordnet(x, s["zuordnung"]) for x, an in zip(s["saetze"], s["aktiv"]) if an] if s else []
+        return [zugeordnet(x, s["zuordnung"]) for x, an in zip(s["saetze"], s["aktiv"]) if an] if s else []
 
     kann_serienEmpfaenger = kann_serienZuordnen = kann_serienVorschau = kann_serienHervorheben = _hat_quelle
     kann_serienErster = kann_serienVorheriger = kann_serienNaechsterSatz = kann_serienLetzter = _hat_quelle
@@ -75,7 +75,7 @@ class SerienBefehle:
                               "Empfängerlisten (*.csv *.tsv *.txt);;Alle Dateien (*)")
         if not pfade:
             return
-        tab = serienquelle.quelle_lesen(pfade[0])
+        tab = quelle_lesen(pfade[0])
         if not tab:
             self.w.statusBar().showMessage("Die Datei braucht eine Kopfzeile und mindestens einen Empfänger.", 6000)
             return

@@ -8,7 +8,9 @@ from .seitenschmuck import zeichne_seitenschmuck
 from .seitenueberlagerung import DURCHSICHTIG, TREFFER_FARBE, Ueberlagerung, rendere_cursor, rendere_ueberlagerung
 from .wasserzeichen import ALT_DECKKRAFT, AUSWASCHEN, STANDARD_FARBE, bild_bytes, da, deckkraft, lage, zeichne
 from .renderer import DokumentRenderer
+from .objektrenderer import zeichne_objekt, zeichne_textfeld, zeichne_wordart
 
 __all__ = ["ALT_DECKKRAFT", "AUSWASCHEN", "DURCHSICHTIG", "DokumentRenderer", "HINTER_DEM_TEXT", "KOPF_MM", "NOTENLINIE", "PX_JE_PT", "SCHWARZ",
            "STANDARD_FARBE", "STANDARD_PX", "SeitenRenderer", "TREFFER_FARBE", "Ueberlagerung", "abstaende_pt", "bild_bytes", "da", "deckkraft",
-           "kunst_zeichnen", "lage", "rechteck", "rendere_cursor", "rendere_ueberlagerung", "zeichne", "zeichne_seitenschmuck", "zeichne_zeile", "zeichnen"]
+           "kunst_zeichnen", "lage", "rechteck", "rendere_cursor", "rendere_ueberlagerung", "zeichne", "zeichne_seitenschmuck", "zeichne_zeile",
+           "zeichnen", "zeichne_objekt", "zeichne_textfeld", "zeichne_wordart"]

@@ -17,9 +17,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QGroupBox, QLabel, QLineEdit, QPushButton, QSpinBox, QWidget
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import Kachelraster
-from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest import Kachelraster
+from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, ABSTAND_NORMAL, HOEHE_FELD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.dokument import Dateifenster

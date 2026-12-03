@@ -25,13 +25,13 @@ from PySide6.QtGui import QImage, QPainter
 from PySide6.QtSvg import QSvgRenderer
 
 from writer.werte import Bildfehler as BildFehler
-from writer.anbindung.bildformat import formate, svg_masse
-from writer.anbindung.bildformat import format_erkennen  # noqa: F401  (Qt-freie Erkennung im Kern)
-from writer.anbindung.bildformat import max_entpackt_bytes
-from writer.anbindung.bildformat import entpacken as _entpacken
+from writer.anbindung import formate, svg_masse
+from writer.anbindung import format_erkennen  # noqa: F401  (Qt-freie Erkennung im Kern)
+from writer.anbindung import max_entpackt_bytes
+from writer.anbindung import entpacken as _entpacken
 from writer.funktionen.objekte import metafile_masse_px
 from vcl.qt.rendering.formen.anzeige import raster_malen, raster_bild
-from writer.anbindung import zeichnen as ZW
+from writer.anbindung import svg as ZW_svg, platzhalter_aus_zeichnen
 import vcl.qt.rendering.formen.vektor_bilder as V
 
 MAX_DATEI_BYTES = 50 * 1024 * 1024                  # größere Bilddateien werden beim Einfügen abgelehnt
@@ -240,7 +240,7 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
         gelungen = [False]
 
         def los(f: tuple) -> tuple:
-            bild, gelungen[0] = ZW.svg(f, BD_svg_daten(q), (r.x(), r.y(), r.width(), r.height()))
+            bild, gelungen[0] = ZW_svg(f, BD_svg_daten(q), (r.x(), r.y(), r.width(), r.height()))
             return bild
         raster_malen(p, r, los, rand=0.0)                       # der Kern zeichnet das SVG (scharf in jeder Zoomstufe), Qt legt das Bild auf
         if gelungen[0]:
@@ -259,4 +259,4 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
 def platzhalter(breite: float, hoehe: float) -> QImage:
     """Ersatz für ein Bild, dessen Daten fehlen oder nicht lesbar sind: graue Fläche mit Rahmen und Kreuz in der Größe des Bildes (gezeichnet über das Rendering-Backend)."""
     b, h = max(8, round(breite)), max(8, round(hoehe))
-    return raster_bild(b, h, lambda f: ZW.platzhalter(f, (0.5, 0.5, b - 1, h - 1)))
+    return raster_bild(b, h, lambda f: platzhalter_aus_zeichnen(f, (0.5, 0.5, b - 1, h - 1)))

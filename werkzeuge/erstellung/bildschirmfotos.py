@@ -27,7 +27,7 @@ from PySide6.QtWidgets import QApplication  # noqa: E402
 
 from vcl.qt.widgets.dialoge.optionen import OptionenDialog  # noqa: E402
 from vcl.qt.fenster.fenster.programmfenster import MainWindow  # noqa: E402
-from vcl.qt.widgets.bausteine.farben.thema.thema import apply_theme  # noqa: E402
+from vcl.qt.widgets.bausteine.farben.thema.thema.thema import apply_theme  # noqa: E402
 from vcl.qt.widgets.bausteine.symbole.bauteile import symbole  # noqa: E402
 
 BRIEF = """Anna Meyer
@@ -141,8 +141,8 @@ def zusatzbilder(app):
     """Abschnitte, SmartArt, Form- und Tabellenwerkzeuge, Überprüfen (Vergleichen)."""
     from PySide6.QtCore import QEvent, Qt
     from PySide6.QtGui import QKeyEvent
-    from vcl.qt.rendering.formen.freiobjekt import aendern as frei_objekt_aendern
-    from vcl.qt.rendering.smartart.bedienung import smartart as SA
+    from vcl.qt.widgets.objektwerkzeuge.frei_objekt import aendern as frei_objekt_aendern
+    from vcl.qt.widgets.objektwerkzeuge import smartart_bedienung as SA
 
     w = fenster(app, "light")
     w.sidebar.setVisible(False)                                                   # Platz für das Querformat des zweiten Abschnitts

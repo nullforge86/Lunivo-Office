@@ -3,7 +3,7 @@
 Der Bezug liegt nur im Speicher: ``alt`` (der markierte Text) wird nie gesendet, gespeichert oder protokolliert."""
 from __future__ import annotations
 
-import framework.ki.aenderungen as aenderungen
+import framework.ki.chat.ki_diff as aenderungen
 from framework.schnittstellen.datentypen import ChatBezug, ChatNachricht
 from core import text as ki_markdown
 import framework.ki.chat.chat_antwort as CA

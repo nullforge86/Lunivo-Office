@@ -17,12 +17,12 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QAbstractItemView, QButtonGroup, QDialog, QLabel, QListWidget
 
 from vcl.qt.widgets.bausteine.farben import als_karte
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld, einheit
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld, einheit
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_FENSTER_TABSTOPP, HOEHE_TABSTOPP_LISTE, PANEL_HOEHE_ABZUG, RAND_KEIN
-from writer.anbindung import formatwerte as _formatwerte
+from writer.anbindung import tabfuellung, tabstopps
 from writer.werte import px_zu_mm as px_to_mm
-from writer.anbindung.tabfuell import fuell as _fuell
+from writer.anbindung import fuell as _fuell
 
 ARTEN = (("links", "Links"), ("mitte", "Zentriert"), ("rechts", "Rechts"), ("dezimal", "Dezimal"))
 
@@ -32,9 +32,9 @@ TAB_ART_NAMEN = {0: "links", 1: "rechts", 2: "mitte", 3: "dezimal"}
 
 def aus_absatz(af: dict, dokument) -> list[tuple[float, str, str]]:
     """Die Tabstopps eines wirksamen Absatzformats (Wörterbuch des Dokumentenmodells) als Liste aus Millimetern, Ausrichtung und Füllzeichen."""
-    fuell = _formatwerte.tabfuellung(af)
+    fuell = tabfuellung(af)
     return [(round(px_to_mm(pos), 1), TAB_ART_NAMEN.get(art, "links"), next((f for p, f in fuell.items() if abs(p - pos) < 0.05), ""))
-            for pos, art, _z in _formatwerte.tabstopps(af)]
+            for pos, art, _z in tabstopps(af)]
 
 
 def _text(mm: float, art: str, fuell: str = "") -> str:
@@ -42,8 +42,8 @@ def _text(mm: float, art: str, fuell: str = "") -> str:
     return f"{mm * f:.2f} {kurz}".replace(".", ",") + "  ·  " + dict(ARTEN)[art] + (f"  ·  {_fuell()[fuell][1]}{_fuell()[fuell][1]}{_fuell()[fuell][1]}" if fuell else "")
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
 class TabstoppDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, stopps=(), standard_mm: float | None = None):
         """``standard_mm``: Standardabstand der Tabstopps des Dokuments (``None``: das Feld bleibt weg)."""

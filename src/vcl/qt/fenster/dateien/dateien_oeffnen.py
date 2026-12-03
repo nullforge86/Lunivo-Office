@@ -6,10 +6,9 @@ import os
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QMessageBox
 
-from writer import vorlagenkatalog as stile
 from writer.werte import Dateifehler, KennwortNoetig
-from writer.anbindung import dateiformate as formats
-from writer.anbindung import dateizugriff as sicher_schreiben
+from writer.anbindung import open_filter
+from writer.anbindung import stand
 import writer.hauptfenster as dokumente
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster, datei_waehlen
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
@@ -35,7 +34,7 @@ class DateienOeffnenBaustein:
 
     def open_dialog(self):
         start = self.settings.get("last_dir", os.path.expanduser("~"))
-        paths = datei_waehlen(self, "Öffnen", start, formats.open_filter(), mehrere=True)
+        paths = datei_waehlen(self, "Öffnen", start, open_filter(), mehrere=True)
         for p in paths:
             self.open_path(p)
 
@@ -65,7 +64,7 @@ class DateienOeffnenBaustein:
             self.dokumente.vergessen(path)
             return False
         tab = DocumentTab(geoeffnet.kennung, path)
-        tab.datei_stand = sicher_schreiben.stand(path)
+        tab.datei_stand = stand(path)
         self._add_tab(tab)
         tab.editor.geaendert_setzen(False)
         if not self.settings.get_bool("sicherheit/markup_oeffnen", True):

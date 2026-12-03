@@ -8,11 +8,11 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QAbstractItemView, QDialog, QLabel, QTableWidget, QTableWidgetItem
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SERIENBRIEF
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 
 
 class EmpfaengerDialog(PanelFaehig, QDialog):

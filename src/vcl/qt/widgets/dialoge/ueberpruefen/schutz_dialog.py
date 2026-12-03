@@ -8,12 +8,12 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QDialog, QRadioButton
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 
 # Arten des Dokumentschutzes wie in der Vorlage; Formulare kennt Lunivo noch nicht (bleibt grau)
 SCHUTZ_ARTEN = (("lesen", "Schreibgeschützt"), ("aenderungen", "Nachverfolgte Änderungen"), ("kommentare", "Kommentare"),

@@ -3,10 +3,10 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage, QPainter
 import vcl.qt.rendering.formen.bild_einfuegen as BE
-from writer.anbindung.formen_daten import fo_schluessel
-from writer.anbindung.formen_daten import vorlagen
-from writer.anbindung.formen_daten import form_daten
-import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.anbindung import fo_schluessel
+from writer.anbindung import vorlagen_aus_formen_daten as vorlagen
+from writer.anbindung import form_daten
+from vcl.qt.widgets.objektwerkzeuge import daten_lesen, aendern_aus_frei_objekt, einfuegen_aus_frei_objekt, ziel, art_gewaehlt
 import vcl.qt.rendering.formen.formen_anpassen as A
 import vcl.qt.rendering.formen.formen_katalog as K
 from vcl.qt.rendering.formen.zeichenbereich import _zeichnen, _gruppe_zeichnen
@@ -14,11 +14,11 @@ from vcl.qt.rendering.formen.zeichenbereich import _zeichnen, _gruppe_zeichnen
 
 def form_aendern(ed, **felder) -> bool:
     """Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
-    gewählte Form (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
-    if FO.art_gewaehlt(ed) == "form":
+    gewählte Form (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
+    if art_gewaehlt(ed) == "form":
         schluessel = fo_schluessel()
         kw = {schluessel[k]: v for k, v in felder.items() if v is not None and k in schluessel}
-        return FO.aendern(ed, "form", **kw) if kw else True
+        return aendern_aus_frei_objekt(ed, "form", **kw) if kw else True
     i = ed.inline_gewaehlt()
     if i is None or i.art != "form":
         return False
@@ -90,22 +90,22 @@ def anpassen(form: str, wert: float, adj=None, index: int = 0) -> list[float]:
 
 def anpass_setzen(ed, wert: float, index: int = 0) -> bool:
     """Parameter ``index`` der gewählten freien Form setzen und neu zeichnen."""
-    d = FO.daten_lesen(ed, "form")
+    d = daten_lesen(ed, "form")
     if d is None or not anpass_griffe(d.get("form", "Rechteck"), QRectF(0, 0, 1, 1)):
         return False
-    return FO.aendern(ed, "form", adj=anpassen(d["form"], wert, d.get("adj"), index))
+    return aendern_aus_frei_objekt(ed, "form", adj=anpassen(d["form"], wert, d.get("adj"), index))
 
 
 def form_wechseln(ed, name: str) -> bool:
     """Die gewählte freie Form durch ``name`` ersetzen; Größe, Füllung und Kontur bleiben, die Anpassung (``adj``) fällt weg."""
-    if FO.daten_lesen(ed, "form") is None or not (K.form_vorhanden(name) or name in ("Rechteck", "Textfeld")):
+    if daten_lesen(ed, "form") is None or not (K.form_vorhanden(name) or name in ("Rechteck", "Textfeld")):
         return False
-    return FO.aendern(ed, "form", form=name, adj=None, punkte=None)
+    return aendern_aus_frei_objekt(ed, "form", form=name, adj=None, punkte=None)
 
 
 def frei_daten(ed) -> dict | None:
     """Die Parameter der gewählten Form als freies Objekt (Kopie) oder None."""
-    return FO.daten_lesen(ed, "form")
+    return daten_lesen(ed, "form")
 
 
 # ---- Zeichenbereich (Einfügen ▸ Formen ▸ Neuer Zeichenbereich) -------------------------------------------------------------------
@@ -120,12 +120,12 @@ ZB_RAND = 8                                                       # Abstand der 
 
 def zeichenbereich_einfuegen(ed):
     """Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id."""
-    return FO.einfuegen(ed, "zeichenbereich", {"kinder": []})
+    return einfuegen_aus_frei_objekt(ed, "zeichenbereich", {"kinder": []})
 
 
 def in_zeichenbereich(ed, form: str) -> bool:
     """Form in den gewählten Zeichenbereich setzen; False, wenn keiner gewählt ist (dann kommt die Form als eigenes Objekt aufs Blatt)."""
-    z = FO.ziel(ed)
+    z = ziel(ed)
     if z is None or z[0] != "zeichenbereich":
         return False
     d, a = z[1], z[3]
@@ -136,4 +136,4 @@ def in_zeichenbereich(ed, form: str) -> bool:
     x = ZB_RAND + (n * ZB_VERSATZ) % max(1, b - kb - 2 * ZB_RAND)
     y = ZB_RAND + (n * ZB_VERSATZ) % max(1, h - kh - 2 * ZB_RAND)
     kinder.append({"form": form, "x": x, "y": y, "breite": kb, "hoehe": kh})
-    return FO.aendern(ed, "zeichenbereich", kinder=kinder)
+    return aendern_aus_frei_objekt(ed, "zeichenbereich", kinder=kinder)

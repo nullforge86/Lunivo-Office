@@ -7,10 +7,10 @@ from PySide6.QtWidgets import QScrollArea, QLabel, QPushButton, QSizePolicy, QWi
 from vcl.qt.rendering import wordart as T
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as XV
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
+from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
@@ -20,7 +20,7 @@ from vcl.qt.widgets.bausteine.schrift import SANS
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_TEXTEFFEKT_LINIENART_BILD, ICON_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt, seitengitter
-from writer.funktionen.objekte import wordart_beleuchtungen, wordart_materialien, wordart_px
+from writer.objektwerkzeuge.wordart import wordart_beleuchtungen, wordart_materialien, wordart_px
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
 

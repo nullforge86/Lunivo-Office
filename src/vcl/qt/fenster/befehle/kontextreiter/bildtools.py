@@ -9,7 +9,7 @@ import os
 
 from PySide6.QtCore import Qt, QUrl
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster, Dateifenster
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
 from vcl.qt.rendering import formen as BW, formen as BZ, formen as BL, formen as E
 from vcl.qt.widgets.objektwerkzeuge.bild import BildZoomFenster
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER

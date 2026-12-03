@@ -12,12 +12,13 @@ import logging
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, QTimer, Signal
 
 import re
-from writer.anbindung import autokorrektur as _autokorrektur, languagetool
-from writer.anbindung import fund as fundlib
-from writer.anbindung import pruefung as _pruefung
-from writer.anbindung import inkrement as _inkrement
-from writer.anbindung import vorhersage as _vorhersage
-import writer.funktionen.korrektur as V
+from writer.anbindung import schalter as _autokorrektur_schalter, verfuegbar_aus_languagetool, Sprachpruefungsfehler, pruefe
+from writer.anbindung import (verschieben, einsetzen, abstimmen, markieren, autokorrigiere, finde_probleme, gelernt as fundlib_gelernt, thema_aufnehmen,
+    uebernimm_schreibweise, wort_muster, loesen, fund_aus_fund, wort_bekannt)
+from writer.anbindung import pruefer_namen
+from writer.anbindung import schmutz_abbilden, pruefbereich, lohnt
+from writer.anbindung import faengt_an_mit, thema_woerter
+from writer.ueberpruefung import vorschlaege_fuer
 
 _log = logging.getLogger("lunivo.proofing")
 ART_REIHENFOLGE = {"fehler": 0, "tipp": 1, "hinweis": 2}
@@ -35,7 +36,7 @@ class _Lauf(QRunnable):
 
     def run(self):
         try:
-            funde = fundlib.finde_probleme(self.text, self.gelernt, self.schalter)
+            funde = finde_probleme(self.text, self.gelernt, self.schalter)
         except Exception:        # Eine Prüfung, die abstürzt, darf das Schreiben nie stören
             _log.exception("Prüfung abgestürzt")
             funde = []
@@ -54,7 +55,7 @@ class Schreibassistent(QObject):
     def __init__(self, settings, gelernt=None, parent=None):
         super().__init__(parent)
         self.settings = settings
-        self.gelernt = gelernt or fundlib.gelernt()
+        self.gelernt = gelernt or fundlib_gelernt()
         self.editor = None
         self.funde: list = []
         self._funde_doc = None
@@ -80,7 +81,7 @@ class Schreibassistent(QObject):
         self._timer.timeout.connect(lambda: self.pruefen())
         self.thema = settings.thema()
         if self.thema != "egal":                       # Wörterbuch (~0,4 s) erst nach dem ersten Zeichnen des Fensters laden
-            QTimer.singleShot(0, lambda t=self.thema: fundlib.thema_aufnehmen(_vorhersage.thema_woerter(t)))
+            QTimer.singleShot(0, lambda t=self.thema: thema_aufnehmen(thema_woerter(t)))
 
     # ---- Schalter ---------------------------------------------------------
     def an(self, name: str) -> bool:
@@ -107,11 +108,11 @@ class Schreibassistent(QObject):
         self.thema = name
         self.settings.thema_setzen(name)
         if name != "egal":
-            fundlib.thema_aufnehmen(_vorhersage.thema_woerter(name))
+            thema_aufnehmen(thema_woerter(name))
         self.themaGeaendert.emit(name)
 
     def ak_an(self, name: str) -> bool:
-        return self.settings.schalter(name, _autokorrektur.schalter()[name][0])
+        return self.settings.schalter(name, _autokorrektur_schalter()[name][0])
 
     # ---- Anbindung an den Editor ---------------------------------------------
     def attach(self, editor) -> None:
@@ -151,8 +152,8 @@ class Schreibassistent(QObject):
             self._funde_rev = -1
         if not self._voll:
             return
-        self._roh = fundlib.verschieben(self._roh, pos, entfernt, hinzu)
-        self._schmutz = _inkrement.schmutz_abbilden(self._schmutz, pos, entfernt, hinzu)
+        self._roh = verschieben(self._roh, pos, entfernt, hinzu)
+        self._schmutz = schmutz_abbilden(self._schmutz, pos, entfernt, hinzu)
 
     def dokument_geaendert(self) -> None:
         if self.editor is not None:
@@ -179,8 +180,8 @@ class Schreibassistent(QObject):
         if voll:
             self._voll, self._schmutz = False, None
         elif self._voll and self._schmutz is not None:
-            von, bis = _inkrement.pruefbereich(text, *self._schmutz)
-            if _inkrement.lohnt(len(text), von, bis):
+            von, bis = pruefbereich(text, *self._schmutz)
+            if lohnt(len(text), von, bis):
                 self._region = (von, bis)
             else:
                 self._voll = False
@@ -196,7 +197,7 @@ class Schreibassistent(QObject):
     def pruef_schalter(self) -> dict:
         """Die Schalter für `pruefung.finde_probleme`: Optionen der Rechtschreibung und je Prüfer „schreibhilfe/pruefer_<name>“."""
         schalter = {k: self.settings.get_bool(k, True) for k in ("rsGrossIgnorieren", "rsZahlenIgnorieren", "rsPfadeIgnorieren", "rsGrammatik")}
-        for n in _pruefung.pruefer_namen():
+        for n in pruefer_namen():
             schalter["pruefer_" + n] = self.settings.pruefer_aktiv(n)
         return schalter
 
@@ -209,12 +210,12 @@ class Schreibassistent(QObject):
         """Eigene Funde (ganz oder nur die geprüfte Region) einsetzen; LanguageTool/KI gehen dabei nicht verloren."""
         fremd = [f for f in self._roh if f.quelle != "eigen"]
         if self._region is None:
-            self._roh = self._abstimmen(fundlib.loesen(roh + fremd) if fremd else roh)
+            self._roh = self._abstimmen(loesen(roh + fremd) if fremd else roh)
             return
         von, bis = self._region
-        eigene = fundlib.einsetzen([f for f in self._roh if f.quelle == "eigen"], von, bis, roh)
+        eigene = einsetzen([f for f in self._roh if f.quelle == "eigen"], von, bis, roh)
         fremd = [f for f in fremd if f.bis <= von or f.von >= bis]
-        self._roh = self._abstimmen(fundlib.loesen(eigene + fremd) if fremd else eigene)   # ohne fremde Funde nichts auflösen: Satz-Hinweise überlappen Wort-Funde gewollt
+        self._roh = self._abstimmen(loesen(eigene + fremd) if fremd else eigene)   # ohne fremde Funde nichts auflösen: Satz-Hinweise überlappen Wort-Funde gewollt
 
     def _fertig(self, rev: int, roh: list, doc=None) -> None:
         self._laeuft = False
@@ -225,7 +226,7 @@ class Schreibassistent(QObject):
             self._timer.start()
             return
         self._geprueft_rev = rev
-        self._eigene_funde_uebernehmen(fundlib.markieren(roh, "eigen", self._pruef_laenge))
+        self._eigene_funde_uebernehmen(markieren(roh, "eigen", self._pruef_laenge))
         self._region, self._schmutz, self._voll = None, None, True
         if getattr(self, "_zaehlen", False):
             self._zaehlen = False
@@ -235,7 +236,7 @@ class Schreibassistent(QObject):
 
     def _abstimmen(self, funde: list) -> list:
         """Konsens zwischen den Quellen (``fund.abstimmen``) mit den gelernten Daten und dem Schalter der Gegenprobe."""
-        return fundlib.abstimmen(funde, self._geprueft, self.gelernt.daten["inRuhe"], self.gelernt.daten["woerter"],
+        return abstimmen(funde, self._geprueft, self.gelernt.daten["inRuhe"], self.gelernt.daten["woerter"],
                                  self.settings.konsens_gegenprobe())
 
     def _text(self) -> str:
@@ -295,10 +296,10 @@ class Schreibassistent(QObject):
             return vorschlaege
         schon = {t for t, _f in vorschlaege}
         eigenes = (self.gelernt.daten.get("woerter") or {}).get(str(wort[0]).lower()) or ""
-        for k in V.vorschlaege_fuer(wort[0], 6, eigenes):
-            text = fundlib.uebernimm_schreibweise(wort[0], k)
+        for k in vorschlaege_fuer(wort[0], 6, eigenes):
+            text = uebernimm_schreibweise(wort[0], k)
             if text not in schon:
-                vorschlaege.append((text, fundlib.fund(von=wort[1], bis=wort[2], alt=wort[0], neu=k,
+                vorschlaege.append((text, fund_aus_fund(von=wort[1], bis=wort[2], alt=wort[0], neu=k,
                                                        wort_ebene=True, art="tipp", grund="Vorschlag")))
         return vorschlaege
 
@@ -346,10 +347,10 @@ class Schreibassistent(QObject):
     def _wort_an(self, pos: int):
         """(Wort, von, bis), wenn an der Stelle ein Wort steht, das das Wörterbuch nicht kennt."""
         text = self._text()
-        for m in re.finditer(fundlib.wort_muster(), text):
+        for m in re.finditer(wort_muster(), text):
             if m.start() <= pos <= m.end():
                 w = m.group(0)
-                if len(w) > 1 and not fundlib.wort_bekannt(w.lower()) and not self.gelernt.daten["inRuhe"].get(w.lower()):
+                if len(w) > 1 and not wort_bekannt(w.lower()) and not self.gelernt.daten["inRuhe"].get(w.lower()):
                     return w, m.start(), m.end()
         return None
 
@@ -371,7 +372,7 @@ class Schreibassistent(QObject):
     # ---- Gründlich prüfen (eigene Regeln + LanguageTool, wenn eingerichtet) -------------------
     def gruendlich(self) -> None:
         self.pruefen(voll=True)
-        if not languagetool.verfuegbar():
+        if not verfuegbar_aus_languagetool():
             self.status.emit("Gründlich: LanguageTool ist nicht eingerichtet — es gelten die eigenen Regeln. "
                              "Hinweise dazu: dokumentation/benutzerhandbuch/installation.md")
             return
@@ -387,8 +388,8 @@ class Schreibassistent(QObject):
 
             def run(self):
                 try:
-                    funde = list(languagetool.pruefe(text))
-                except languagetool.Sprachpruefungsfehler as e:
+                    funde = list(pruefe(text))
+                except Sprachpruefungsfehler as e:
                     try:
                         self.sig.fertig.emit(-1, [str(e)], self.doc)
                     except RuntimeError:
@@ -428,8 +429,8 @@ class Schreibassistent(QObject):
         # Konflikte nach Konfidenz, Art und Quelle auflösen: ein sicherer eigener Fund wird nicht von LanguageTool überschrieben
         laenge = ed.textlaenge()
         self._geprueft["languagetool"] = [(0, laenge)]
-        self._roh = self._abstimmen(fundlib.loesen([f for f in self._roh if f.quelle != "languagetool"]
-                                                   + fundlib.markieren(funde, "languagetool", laenge)))
+        self._roh = self._abstimmen(loesen([f for f in self._roh if f.quelle != "languagetool"]
+                                                   + markieren(funde, "languagetool", laenge)))
         lt = len([f for f in self._roh if f.quelle == "languagetool"])
         self._zeigen(f"Gründlich geprüft: {lt} zusätzliche Hinweise von LanguageTool ({vorher} eigene Funde vorher).")
 
@@ -456,10 +457,10 @@ class Schreibassistent(QObject):
         ed = self.editor
         if ed is None or (dokument is not None and dokument != ed.kennung) or rev != ed.revision:
             return 0
-        ki = fundlib.markieren(self._ki_roh(self._text(), vorschlaege), "ki", ed.textlaenge())
+        ki = markieren(self._ki_roh(self._text(), vorschlaege), "ki", ed.textlaenge())
         if vorschlaege:
             self._geprueft["ki"] = [(0, ed.textlaenge())]
-        self._roh = self._abstimmen(fundlib.loesen([f for f in self._roh if f.quelle != "ki"] + ki))
+        self._roh = self._abstimmen(loesen([f for f in self._roh if f.quelle != "ki"] + ki))
         n = len([f for f in self._roh if f.quelle == "ki"])
         self._zeigen(f"{n} Vorschläge der KI.")
         return n
@@ -506,9 +507,9 @@ class Schreibassistent(QObject):
     def vorschlaege(self, anfang: str) -> list[str]:
         if not self.an("vorhersage"):
             return []
-        return _vorhersage.faengt_an_mit(anfang, 8, self.gelernt.daten, _vorhersage.thema_woerter(self.thema))
+        return faengt_an_mit(anfang, 8, self.gelernt.daten, thema_woerter(self.thema))
 
     def autokorr(self, text_vor_cursor: str) -> str:
         if not self.an("autokorr"):
             return text_vor_cursor
-        return fundlib.autokorrigiere(text_vor_cursor, {name: self.ak_an(name) for name in _autokorrektur.schalter()})
+        return autokorrigiere(text_vor_cursor, {name: self.ak_an(name) for name in _autokorrektur_schalter()})

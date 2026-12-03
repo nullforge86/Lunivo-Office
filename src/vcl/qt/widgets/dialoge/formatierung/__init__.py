@@ -20,7 +20,7 @@ from .texteffekt_panel import TexteffektPanel
 from .textfeld_abschnitt import TextfeldAbschnitt
 from .umschlossen_dialog import UmschlosseneZeichenDialog
 
-__all__ = ["ABSATZ", "AbsatzDialog", "Abschnitt", "AutoFelderMixin", "NurDreiEffekteMixin", "ObjektFormatPanel", "RahmenSchattierungDialog", "RubyDialog",
-           "SchreibweiseDialog", "SchriftartDialog", "TEXTFORMAT_ZEICHEN", "TextFormatLeiste", "TextFuellartenMixin", "TextPanel", "TexteffektDialog",
-           "TexteffektPanel", "TextfeldAbschnitt", "UmschlosseneZeichenDialog", "aus_zeichen", "groesse_feld", "schrift_feld", "werte_an_marke", "werte_von",
-           "zeichne_absaetze", "zu_zeichen"]
+__all__ = ["ABSATZ", "AbsatzDialog", "Abschnitt", "AutoFelderMixin", "NurDreiEffekteMixin", "ObjektFormatPanel", "RahmenSchattierungDialog",
+           "RubyDialog", "SchreibweiseDialog", "SchriftartDialog", "TEXTFORMAT_ZEICHEN", "TextFormatLeiste", "TextFuellartenMixin", "TextPanel",
+           "TexteffektDialog", "TexteffektPanel", "TextfeldAbschnitt", "UmschlosseneZeichenDialog", "aus_zeichen", "groesse_feld", "schrift_feld",
+           "werte_an_marke", "werte_von", "zeichne_absaetze", "zu_zeichen"]

@@ -4,7 +4,7 @@ from __future__ import annotations
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.funktionen.objekte import ist_verknuepft, objekt_textfelder, textfeld_hat_nachfolger
 from vcl.qt.rendering import formen as BL
-import vcl.qt.rendering.formen.freiobjekt as FO
+from vcl.qt.widgets.objektwerkzeuge import verknuepfen, loesen
 
 
 class TextToolsVerknuepfung:
@@ -62,13 +62,13 @@ class TextToolsVerknuepfung:
 
     def ttVerknuepfen(self, k=None, ziel=None):
         """Das markierte Textfeld mit ``ziel`` verknüpfen: was nicht mehr hineinpasst, läuft dort weiter."""
-        if self.tt_art() != "textfeld" or ziel is None or not FO.verknuepfen(self.ed, self.ed._frei_sel, ziel):
+        if self.tt_art() != "textfeld" or ziel is None or not verknuepfen(self.ed, self.ed._frei_sel, ziel):
             self.w.lbl_msg.setText("Verknüpfen geht nur von einem markierten Textfeld zu einem freien Textfeld ohne Vorgänger.")
             return
         self.w._sync_format()
 
     def ttVerknuepfungLoesen(self, k=None):
-        if self.tt_art() != "textfeld" or not FO.loesen(self.ed, self.ed._frei_sel):
+        if self.tt_art() != "textfeld" or not loesen(self.ed, self.ed._frei_sel):
             self.w.lbl_msg.setText("Bitte zuerst ein verknüpftes Textfeld markieren.")
             return
         self.w._sync_format()

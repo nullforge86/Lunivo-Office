@@ -12,10 +12,10 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
 
 
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_AUSWAHL, HOEHE_LISTE_KURZ, RAND_KEIN
@@ -25,10 +25,10 @@ from vcl.qt.widgets.dialoge.ki.modell_zuweisung import modell_felder_fuellen
 
 
 from vcl.qt.widgets.seitenleisten.vorlagen import AufklappBereich
-from vcl.qt.widgets.dialoge.dokument.erstellen import ErstellenFenster
+from vcl.qt.widgets.dialoge.ki.erstellen_fenster import ErstellenFenster
 from writer.funktionen.ki import verzoegerung_max, verzoegerung_min, verzoegerung_vorgabe
 from vcl.qt.widgets.menues.dropdown.auswahl import SymbolWahl
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import spin
+from vcl.qt.widgets.bausteine.interaktion.felder import spin
 
 
 

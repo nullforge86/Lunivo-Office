@@ -89,7 +89,7 @@ def save_docx_daten(path: str, data: bytes, kennwort: str | None = None, sicheru
 
 def dokumentdaten_schreiben(path: str, daten: bytes, kennwort: str | None = None, sicherung: bool = True,
                             erwartet=sicher_schreiben.UNGEPRUEFT) -> None:
-    """Schreibt die fertigen Bytes eines Dokuments (``filter.speichern.dokument_daten``) nach ``path``: sicherer Austausch, auf Wunsch mit
+    """Schreibt die fertigen Bytes eines Dokuments (``filter.txt.speichern_umwandlung.dokument_daten``) nach ``path``: sicherer Austausch, auf Wunsch mit
     Sicherungskopie; DOCX wird mit ``kennwort`` verschlüsselt. Wirft ``DocumentIOError``."""
     endung = path.lower().rsplit(".", 1)[-1] if "." in path else ""
     if endung == "docx":

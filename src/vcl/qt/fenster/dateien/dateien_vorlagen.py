@@ -7,11 +7,11 @@ from datetime import datetime
 from PySide6.QtWidgets import QMessageBox
 
 from writer.werte import Dateifehler
-from writer.anbindung import dateiformate as formats
+from writer.anbindung import save_filters
 import writer.hauptfenster as dokumente
 from vcl.qt.widgets.dialoge.dokument import speicherort_waehlen
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
-from writer.anbindung.vorlagenordner import vorlagen_ordner_pfad
+from writer.anbindung import vorlagen_ordner_pfad
 
 
 class DateienVorlagenBaustein:
@@ -58,7 +58,7 @@ class DateienVorlagenBaustein:
         ordner = ordner or vorlagen_ordner_pfad(self.settings)
         os.makedirs(ordner, exist_ok=True)
         wahl = speicherort_waehlen(self, "Als Vorlage speichern", os.path.join(ordner, os.path.splitext(t.title)[0] + ".docx"),
-                                   [(".docx", formats.save_filters()[".docx"])], ".docx")
+                                   [(".docx", save_filters()[".docx"])], ".docx")
         if wahl:
             self._write(t, wahl[0], mark_saved=False)
 

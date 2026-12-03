@@ -5,11 +5,11 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QWidget
 from vcl.qt.rendering import formen as M
 import writer.funktionen.objekte as MW
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_RAHMENVORSCHAU, ICON_NORMAL, RAND_SCHATTIERUNG_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel, mittig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel, mittig
 from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_hilfen import _Vorschau
 
 

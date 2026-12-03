@@ -4,7 +4,7 @@ Der Änderungsstatus kommt aus dem Framework; ``geaendert_setzen(True)`` merkt z
 (Kennwort, Seiteneinrichtung, Felder)."""
 from __future__ import annotations
 
-from writer.anbindung import formatwerte as _formatwerte
+from writer.anbindung import standard_familie
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.dokumentansicht.bearbeitung.editor_zeichenformat import STANDARD_PT
 
@@ -32,7 +32,7 @@ class DokumentstandTeil:
     def standardschrift(self) -> tuple[str, float]:
         """Familie und Größe (Punkt) der Grundschrift des Dokuments, so wie der Kern sie führt."""
         sf = _bearbeiten.dok_standardformat(self.kennung)
-        return str(sf.get("schrift") or _formatwerte.standard_familie()), float(sf.get("groesse_pt") or STANDARD_PT)
+        return str(sf.get("schrift") or standard_familie()), float(sf.get("groesse_pt") or STANDARD_PT)
 
     def dokumenttext(self) -> str:
         """Der Text des Dokuments, Absätze durch Zeilenwechsel getrennt."""

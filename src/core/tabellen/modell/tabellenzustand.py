@@ -14,7 +14,7 @@ Nur Textfunktionen bei Text in einer Zelle oder außerhalb; nie im Nur-Lesen-Mod
 from __future__ import annotations
 
 from core.dokument import Position, absaetze_in
-from core.suche.textsuche import position_zu_offset
+from core.dokument import position_zu_offset
 
 AUSSEN, TEXT_IN_ZELLE, MEHRERE_ZELLEN, GANZE_TABELLE, EINZELZELLE_GANZ, NUR_LESEN = (
     "aussen", "text_in_zelle", "mehrere_zellen", "ganze_tabelle", "einzelzelle_ganz", "nur_lesen")

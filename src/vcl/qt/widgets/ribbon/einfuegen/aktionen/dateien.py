@@ -7,7 +7,7 @@ from writer.werkzeugleisten.einfuegen.aktionen import EinfuegenWerte
 from writer import referenzwerkzeuge as RW
 from vcl.qt.widgets.dialoge.einfuegen import HyperlinkDialog, ObjektDialog
 from writer.werte import Bildfehler, Dateifehler
-from vcl.qt.rendering import formen as E, formen as BE
+from vcl.qt.rendering import formen as BE
 from vcl.qt.widgets.dialoge.dokument import datei_waehlen
 from vcl.qt.rendering.formen.bedienung import text_aus_datei
 

@@ -6,7 +6,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 
 Stelle = tuple[int, int]

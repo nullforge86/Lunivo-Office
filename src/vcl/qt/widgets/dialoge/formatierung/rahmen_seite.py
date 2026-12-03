@@ -4,23 +4,23 @@ from vcl.qt.widgets.bausteine.farben import eigenschaft
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QToolButton, QWidget
-from writer.anbindung.linie_daten import linienbreiten
+from writer.anbindung import linienbreiten
 from vcl.qt.rendering.formen import STILE, Linie, KUNST
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
-from vcl.qt.widgets.bausteine.rahmen.linien import RahmenSeiten, rahmen_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.bausteine.rahmen import RahmenSeiten, rahmen_symbol
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LINIENBREITE_BILD, GROESSE_LINIENBREITE_BILD_STANDARD, GROESSE_RAHMENART_BILD, GROESSE_RAHMENSEITE_KNOPF, ICON_KNOPF_GROSS, ICON_MITTEL, RAND_RAHMEN_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_RAHMENARTEN, HOEHE_RAHMENARTEN_SEITENRAND, PT_JE_ZOLL, PX_JE_ZOLL
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_ZAHL, STIFT_BETONT
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
 from vcl.qt.widgets.dialoge.formatierung.kanten_flaeche import _KantenFlaeche
 from vcl.qt.widgets.dialoge.formatierung.polster_dialog import _PolsterDialog
 from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_hilfen import _KANTE, _Vorschau
 from vcl.qt.widgets.dialoge.formatierung.seiten_optionen_dialog import _SeitenOptionenDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
 
 
 KANTEN = (("t", "Oben", RahmenSeiten.OBEN), ("b", "Unten", RahmenSeiten.UNTEN), ("l", "Links", RahmenSeiten.LINKS),

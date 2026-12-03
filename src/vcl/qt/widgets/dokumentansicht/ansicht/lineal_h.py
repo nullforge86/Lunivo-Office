@@ -8,7 +8,7 @@ from vcl.qt.widgets.bausteine.farben import ABDUNKELUNG
 from vcl.qt.widgets.bausteine.abstaende import LINEAL_MARKE_RAND, LINEAL_MARKE_SPITZE
 from vcl.qt.widgets.dokumentansicht.ansicht.lineal_hilfen import HOEHE, _Lineal
 from vcl.qt.widgets.dokumentansicht.ansicht.lineal_tabs import LinealTabs
-from writer.anbindung.formatwerte import einzuege
+from writer.anbindung import einzuege
 
 
 FANG = 6            # so nahe (Bildpunkte) muss die Maus an einer Marke sein

@@ -9,5 +9,7 @@ from .lesen import LesenSeiten
 from .lunivo import LunivoSeiten
 from .name_ki import NameKiSeiten
 from .ki_seite import KiSeite
+from .oberflaeche_dialoge_hilfen import IMMER, erklaer_satz, lade_json
 
-__all__ = ["AnsichtSeiten", "BefehleSeiten", "DateiSeiten", "KiSeite", "LesenSeiten", "LunivoSeiten", "NameKiSeiten", "erklaerung"]
+__all__ = ["AnsichtSeiten", "BefehleSeiten", "DateiSeiten", "KiSeite", "LesenSeiten", "LunivoSeiten", "NameKiSeiten", "erklaerung", "IMMER",
+           "erklaer_satz", "lade_json"]

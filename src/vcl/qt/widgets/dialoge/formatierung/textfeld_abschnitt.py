@@ -9,8 +9,8 @@ from __future__ import annotations
 from PySide6.QtCore import QLocale, Signal
 from PySide6.QtWidgets import QComboBox, QLabel
 
-import writer.funktionen.objekte as F
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
+from writer.objektwerkzeuge.diagramme import diagramm_vertikal_ausrichtungen
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -29,7 +29,7 @@ class TextfeldAbschnitt(Abschnitt):
     def __init__(self, parent=None):
         super().__init__("Ausrichtung")
         self.vertikal, self.richtung = Auswahlfeld(), Auswahlfeld()
-        for k, n in F.diagramm_vertikal_ausrichtungen():
+        for k, n in diagramm_vertikal_ausrichtungen():
             self.vertikal.addItem(n, k)
         for k, n in RICHTUNGEN:
             self.richtung.addItem(n, k)

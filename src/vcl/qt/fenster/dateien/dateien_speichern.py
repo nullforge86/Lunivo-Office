@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 from PySide6.QtWidgets import QMessageBox
-from writer.anbindung import dateiformate as formats
-from writer.anbindung import dateizugriff as sicher_schreiben
+from writer.anbindung import ext as formats_ext, pdf_filter, save_filters
+from writer.anbindung import stand, fremd_geoeffnet
 from writer import hauptfenster as _dienste
 from writer.werte import Dateifehler
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
@@ -20,7 +20,7 @@ class DateienSpeichernBaustein:
 
 
     def _save_tab(self, tab: DocumentTab) -> bool:
-        if tab.path is None or formats.ext(tab.path) not in (".docx", ".odt", ".rtf", ".txt"):
+        if tab.path is None or formats_ext(tab.path) not in (".docx", ".odt", ".rtf", ".txt"):
             return self._save_tab_as(tab)
         return self._write(tab, tab.path)
 
@@ -48,7 +48,7 @@ class DateienSpeichernBaustein:
         default = only or self.settings.get("speichern/standard", ".docx")
         if default not in self.SPEICHER_FORMATE:
             default = ".docx"
-        filter_von = lambda e: formats.pdf_filter() if e == ".pdf" else formats.save_filters()[e]
+        filter_von = lambda e: pdf_filter() if e == ".pdf" else save_filters()[e]
         # Lunivos eigenes Fenster statt des Systemdialogs: Der Dateiauswahldialog des Desktops (Portal/Dateimanager)
         # blendet die Dateityp-Auswahl je nach System aus — hier stehen Dateiname und Dateityp immer sichtbar da.
         wahl = speicherort_waehlen(self, title, os.path.join(folder, base + default),
@@ -56,7 +56,7 @@ class DateienSpeichernBaustein:
         if not wahl:
             return None
         path, gewaehlt = wahl
-        e = formats.ext(path)
+        e = formats_ext(path)
         if gewaehlt and e in self.SPEICHER_FORMATE and e != gewaehlt:  # der gewählte Dateityp gilt, auch wenn der Name noch die alte Endung trägt
             path = path[: -len(e)]
             e = ""
@@ -69,7 +69,7 @@ class DateienSpeichernBaustein:
         path = self._ask_path(tab, "Speichern unter", only=only)
         if not path or not self._write(tab, path):
             return False
-        if formats.ext(path) == ".pdf":                        # PDF ist eine Ausgabe; das Dokument bleibt bei seiner Datei
+        if formats_ext(path) == ".pdf":                        # PDF ist eine Ausgabe; das Dokument bleibt bei seiner Datei
             return True
         tab.set_path(path)
         self.settings.add_recent(path)
@@ -81,7 +81,7 @@ class DateienSpeichernBaustein:
         """Fragt nach, bevor eine Datei überschrieben wird, die außerhalb von Lunivo geändert wurde oder offen ist."""
         name = os.path.basename(path)
         bekannt = getattr(tab, "datei_stand", None)
-        jetzt = sicher_schreiben.stand(path)
+        jetzt = stand(path)
         if tab.path and os.path.abspath(tab.path) == os.path.abspath(path) and bekannt and jetzt and jetzt != bekannt:
             box = QMessageBox(QMessageBox.Warning, "Datei wurde geändert",
                               f"„{name}“ wurde seit dem Öffnen oder letzten Speichern außerhalb von Lunivo geändert "
@@ -93,7 +93,7 @@ class DateienSpeichernBaustein:
             box.exec()
             if box.clickedButton() is not ueber:
                 return False
-        programm = sicher_schreiben.fremd_geoeffnet(path) if jetzt else None
+        programm = fremd_geoeffnet(path) if jetzt else None
         if programm:
             box = QMessageBox(QMessageBox.Warning, "Datei ist geöffnet",
                               f"„{name}“ ist gerade in {programm} geöffnet. Speichert es die Datei danach, überschreibt es diese Fassung.",
@@ -107,10 +107,10 @@ class DateienSpeichernBaustein:
 
 
     def _write(self, tab: DocumentTab, path: str, mark_saved: bool = True) -> bool:
-        gesehen = sicher_schreiben.stand(path)               # was der Benutzer jetzt vor sich hat; ändert es sich bis zum Schreiben, meldet es die Sperre
+        gesehen = stand(path)               # was der Benutzer jetzt vor sich hat; ändert es sich bis zum Schreiben, meldet es die Sperre
         if not self._darf_ueberschreiben(tab, path):
             return False
-        if formats.ext(path) == ".pdf":
+        if formats_ext(path) == ".pdf":
             return self._pdf_schreiben(tab, path)
         try:
             hinweise = _dienste.dokument_speichern(self.dokumente, tab.editor.kennung, path, tab.editor.abschnitt_nr(), tab.meta, erwartet=(gesehen,))
@@ -119,7 +119,7 @@ class DateienSpeichernBaustein:
         if mark_saved:
             tab.editor.geaendert_setzen(False)
             self.dokumente.verwerfen(tab.token)
-            tab.datei_stand = sicher_schreiben.stand(path)
+            tab.datei_stand = stand(path)
         self.statusBar().showMessage(f"Gespeichert: {path}", 4000)
         self._zeige_hinweise(hinweise, "Hinweise zum Speichern", "beim Speichern")
         return True

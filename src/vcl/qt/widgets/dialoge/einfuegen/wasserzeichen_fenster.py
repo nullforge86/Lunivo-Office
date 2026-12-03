@@ -20,14 +20,14 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe, spalte
 from vcl.qt.rendering.formen import bild_aus_datei
 import vcl.qt.rendering.textfelder as WZ
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-from writer.anbindung.seite import standardmasse
+from writer.anbindung import standardmasse
 from writer.werte import mm_zu_px as mm_to_px
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import MassSpin
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.interaktion.felder import MassSpin
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_REGLER_MIN, HOEHE_KNOPF
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

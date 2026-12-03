@@ -5,10 +5,10 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QStandardItemModel
 from PySide6.QtWidgets import QWidget
 
-from writer.anbindung.ueberpruefen_anzeige import anzeigen as anzeige_namen
+from writer.anbindung import anzeigen as anzeige_namen
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_BREITE_MIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.menues.dropdown import DropdownKnopf
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
 
 

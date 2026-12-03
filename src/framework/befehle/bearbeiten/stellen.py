@@ -7,11 +7,11 @@ import base64
 import json
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 from core.dokument import Position, teile, InlineObjekt, absaetze_in, bloecke_zu_daten, bloecke_aus_daten, geruest_schreiben as schreiben, Absatz, Tabelle
 from core.layout.drucklayout import zeichenformat, absatzformat
-from core.suche.textsuche import position_zu_offset, offset_zu_position
+from core.dokument import position_zu_offset, offset_zu_position
 from core.bearbeitung import BearbeitungsFehler
 
 Stelle = tuple[int, int]

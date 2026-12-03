@@ -8,8 +8,8 @@ from PySide6.QtCore import QThreadPool, Signal
 from PySide6.QtWidgets import QLabel, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 from vcl.qt.widgets.bausteine.interaktion.felder import ListenLeiste
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KURZ
 from vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels_hilfen import _NetzLauf, _NetzSender

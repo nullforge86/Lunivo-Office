@@ -3,10 +3,10 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QMenu
 from vcl.qt.widgets.dialoge.ki import SchnelleAktionDialog, KIAssistentDialog, KIEinstellungenDialog, ErgebnisseDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from writer.anbindung import vorlesen as v
-from vcl.qt.widgets.dialoge.dokument.aenderungen import AenderungsFenster
+from writer.anbindung import beenden
+from vcl.qt.widgets.seitenleisten.chat import AenderungsFenster
 
 
 class KIBefehle:
@@ -93,7 +93,7 @@ class KIBefehle:
 
 
     def vorlesenStopp(self, k=None):
-        v.beenden()
+        beenden()
         self.w.lbl_msg.setText("Vorlesen angehalten.")
 
 

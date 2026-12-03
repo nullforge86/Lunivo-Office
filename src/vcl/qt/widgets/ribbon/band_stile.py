@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QSi
 
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe, GalerieAuswahl
-from vcl.qt.widgets.bausteine.interaktion.felder import tabellen_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import tabellen_gitter
 
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
@@ -22,8 +22,8 @@ from vcl.qt.widgets.bausteine.abstaende import BANDSTIL_SPALTENBREITE, BANDSTIL_
 from vcl.qt.widgets.bausteine.schrift import SANS
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_DICHT, BREITE_AUFKLAPPPFEIL, BREITE_VORLAGEN_AKTUALISIEREN, ICON_GROSS
-from writer import vorlagenkatalog as stile
-from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import Ueberfahren
+from writer.formatierungswerkzeuge.formatvorlagen import definition, ist_eigen, namen
+from vcl.qt.widgets.bausteine.hover import Ueberfahren
 
 STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3", "Überschrift 4", "Überschrift 5", "Überschrift 6", "Überschrift 7", "Überschrift 8", "Überschrift 9", "Titel", "Untertitel", "Zitat", "Kein Abstand"]
 
@@ -31,16 +31,16 @@ STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3
 def _kacheln(m, aktuell: str | None, mehr: bool) -> None:
     """Je Formatvorlage eine Kachel: in ihrer Schrift und Farbe, mit Hinweis; „Weitere Stile“ aus blendet die selten gebrauchten aus."""
     selten = {f"Überschrift {i}" for i in range(5, 10)}
-    for name in STILE_KATALOG + [n for n in stile.namen() if n not in STILE_KATALOG]:
+    for name in STILE_KATALOG + [n for n in namen() if n not in STILE_KATALOG]:
         if not mehr and name in selten and name != aktuell:
             continue
-        d = stile.definition(name)
+        d = definition(name)
         f = QFont(SANS)
         f.setPointSizeF(min(SCHRIFT_VORLAGENKACHEL_MAX_PT, max(SCHRIFT_VORLAGENKACHEL_MIN_PT, float(d["groesse"] or SCHRIFT_VORLAGENKACHEL_VORGABE_PT) * FAKTOR_SCHRIFT_VORLAGENKACHEL)))
         f.setBold(name.startswith("Überschrift") or name == "Titel" or bool(d["fett"]))
         f.setItalic(name in ("Untertitel", "Zitat") or bool(d["kursiv"]))
         m.kachel(name, name, f, farbe=d["farbe"] or None, aktuell=name == aktuell,
-                 tipp=name + (" (eigene Vorlage)" if stile.ist_eigen(name) else ""))
+                 tipp=name + (" (eigene Vorlage)" if ist_eigen(name) else ""))
 
 
 class BandStileBaustein:
@@ -87,14 +87,14 @@ class BandStileBaustein:
         m.verlassen.connect(w.vorschau.ende)
         m.aktion("Neue Formatvorlage …", lambda: self.b.neueFormatvorlage(), symbole.symbolbild("pinsel", ICON_GROSS))
         m.aktion("Stil löschen", lambda: self.b.formatvorlageLoeschen(aktuell), symbole.symbolbild("radierer", ICON_GROSS),
-                 aktiv=bool(aktuell) and stile.ist_eigen(aktuell))
+                 aktiv=bool(aktuell) and ist_eigen(aktuell))
         m.aktion("Formatvorlagen und Formatierung …", lambda: self.b.formatvorlagenBereich(), symbole.symbolbild("pinsel", ICON_GROSS))
         m.aktion("Weitere Stile anzeigen", lambda an: w.settings.set("ui/stile_mehr", an), haken=mehr)
 
         def kontext(name, pos):
             km = MenueListe(m)
             km.eintrag("Ändern …", lambda: (m.close(), self.b.formatvorlageAendern(name)))
-            if stile.ist_eigen(name):
+            if ist_eigen(name):
                 km.eintrag("Löschen", lambda: (m.close(), self.b.formatvorlageLoeschen(name)))
             km.exec(pos)
         m.kontext.connect(kontext)
@@ -112,18 +112,18 @@ class BandStileBaustein:
         for k in self._stil_knoepfe:
             g.removeWidget(k); k.hide(); k.setParent(None); k.deleteLater()
         self._stil_knoepfe = []
-        for i, name in enumerate(STILE_KATALOG + [n for n in stile.namen() if n not in STILE_KATALOG]):
-            d = stile.definition(name)
+        for i, name in enumerate(STILE_KATALOG + [n for n in namen() if n not in STILE_KATALOG]):
+            d = definition(name)
             k = werkzeugknopf("band_stil", f"Aa\n{name}")
             f = k.font()
             f.setPointSizeF(SCHRIFT_BANDSTIL_PT)
-            if name.startswith("Überschrift") or name == "Titel" or (stile.ist_eigen(name) and d["fett"]):
+            if name.startswith("Überschrift") or name == "Titel" or (ist_eigen(name) and d["fett"]):
                 f.setBold(True)
-            if name in ("Untertitel", "Zitat") or (stile.ist_eigen(name) and d["kursiv"]):
+            if name in ("Untertitel", "Zitat") or (ist_eigen(name) and d["kursiv"]):
                 f.setItalic(True)
             k.setFont(f)
             k.setFixedWidth(BREITE_VORLAGEN_AKTUALISIEREN)
-            k.setToolTip(name + (" (eigene Vorlage)" if stile.ist_eigen(name) else ""))
+            k.setToolTip(name + (" (eigene Vorlage)" if ist_eigen(name) else ""))
             k.clicked.connect(lambda _=False, n=name: self.b.stilAnwenden(n))
             k.setAccessibleName(f"Aa\n{name}")
             fl = Ueberfahren(self.b.w.vorschau, lambda e, n=name: self.b.stilVorschau(n, e))

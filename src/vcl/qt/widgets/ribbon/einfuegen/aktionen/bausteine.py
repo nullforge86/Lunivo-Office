@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from writer.anbindung import bausteine, verzeichnis as _verzeichnis
+from writer.anbindung import hinzufuegen, laden, standard_aus_bausteine, einfuegen, toc_vorgabe
 from vcl.qt.rendering import textfelder as F
 from vcl.qt.widgets.dialoge.einfuegen import AutoTextDialog, FelderDialog
 from writer import referenzwerkzeuge as RW
@@ -22,13 +22,13 @@ class EinfuegenBausteine:
         „AutoText hinzufügen …“ (nur mit Markierung)."""
         for name, teile in self.AUTOTEXTE_SEITE:
             m.eintrag(name, lambda teile=teile: self._autotext_seite(teile))
-        for titel, liste in (("Eigene", bausteine.laden()), ("Standard", bausteine.standard())):
+        for titel, liste in (("Eigene", laden()), ("Standard", standard_aus_bausteine())):
             if not liste:
                 continue
             m.addSection(titel)
             for b in liste:
                 m.eintrag(b.name + (f"   [{b.kuerzel}]" if b.kuerzel else ""),
-                            lambda b=b: self.ed and self.ed.ansicht._befehl(lambda: bausteine.einfuegen(self.ed.kennung, b)))
+                            lambda b=b: self.ed and self.ed.ansicht._befehl(lambda: einfuegen(self.ed.kennung, b)))
         m.addSeparator()
         m.eintrag("AutoText hinzufügen …", self.autotextHinzufuegen, symbol=self._sym("baustein"),
                   aktiv=bool(self.ed and self.ed.hat_auswahl()))
@@ -51,7 +51,7 @@ class EinfuegenBausteine:
             return
         d = AutoTextDialog(self.w, self.ed.auswahl_text().replace("\u2029", " "))
         if d.exec() and d.name():
-            bausteine.hinzufuegen(self.ed.kennung, d.name())
+            hinzufuegen(self.ed.kennung, d.name())
             self.w.statusBar().showMessage(f"AutoText „{d.name()}“ gespeichert.", 4000)
 
     def schnellbausteine(self, k=None):
@@ -72,6 +72,6 @@ class EinfuegenBausteine:
         anweisung, text = d.feld()
         if anweisung.upper().startswith("TOC"):
             m = re.search(r'\\o\s*"(\d)-(\d)"', anweisung)
-            RW.verweise_befehle(self.ed.kennung).verzeichnis_einfuegen("toc", dict(_verzeichnis.toc_vorgabe(), ebenen=int(m.group(2)) if m else 3))
+            RW.verweise_befehle(self.ed.kennung).verzeichnis_einfuegen("toc", dict(toc_vorgabe(), ebenen=int(m.group(2)) if m else 3))
             return
         F.feld_einfuegen(self.ed, anweisung, text, versteckt=anweisung.upper().startswith("TC"))

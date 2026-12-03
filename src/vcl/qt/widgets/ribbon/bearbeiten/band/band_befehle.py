@@ -1,4 +1,4 @@
-"""Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen."""
+"""Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``vcl/qt/fenster/fenster/befehlsliste.py``): setzt die feinen Teile zusammen."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.bearbeiten.band import BearbeitenAnschluss

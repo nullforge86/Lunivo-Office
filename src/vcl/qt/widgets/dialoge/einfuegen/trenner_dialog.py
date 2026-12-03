@@ -3,11 +3,11 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QSpinBox
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from writer.anbindung import tabelle_text as TT
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from writer.anbindung import zellen, trenner_aus_tabelle_text
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SCHIENE, HOEHE_KNOPF
@@ -32,7 +32,7 @@ class TrennerDialog(PanelFaehig, QDialog):
         t = QLabel("Text trennen bei"); f = t.font(); f.setBold(True); t.setFont(f)
         fg.breit(t)
         # Tabelle → Text wie in der Vorlage: Absätze, Tabstopps, Kommata, Andere (untereinander)
-        self._liste = TT.trenner() if zu_tabelle else [("\n", "&Absätze"), ("\t", "&Tabstopps"), (",", "&Kommata")]
+        self._liste = trenner_aus_tabelle_text() if zu_tabelle else [("\n", "&Absätze"), ("\t", "&Tabstopps"), (",", "&Kommata")]
         self._gruppe = QButtonGroup(self)
         g = FlussLayout(14) if zu_tabelle else _spalte("standard")                   # Text → Tabelle: Reihe, die umbricht; Tabelle → Text: untereinander
         for i, (_z, text) in enumerate(self._liste):
@@ -65,6 +65,6 @@ class TrennerDialog(PanelFaehig, QDialog):
     def _zaehlen(self) -> None:
         if not self.zu_tabelle:
             return
-        z = TT.zellen(self.texte, self.trenner())
+        z = zellen(self.texte, self.trenner())
         self._spalten.setValue(max((len(r) for r in z), default=1))
         self._zeilen.setText(str(len(z)))

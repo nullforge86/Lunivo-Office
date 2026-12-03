@@ -12,7 +12,7 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QPushButton, QWidget
 
 from writer.funktionen.ki import chat_vorschlaege
-from vcl.qt.widgets.bausteine.interaktion.felder import KartenRaster
+from vcl.qt.widgets.bausteine.zustaende.geruest import KartenRaster
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_RASTERZELLE_CHIP, CHAT_CHIP_HOEHE, CHAT_LEER_ICON, RAND_KEIN
 from vcl.qt.widgets.bausteine.schrift import hinweis_label

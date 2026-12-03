@@ -3,11 +3,12 @@ from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter
 from vcl.qt.rendering.formen import gespiegelt, seite_malen
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG, SCHATTENANSATZ
-from writer.anbindung.wordartobjekt import anzeige_laeufe
-from writer.anbindung.wordartobjekt import laeufe_text
-from writer.anbindung import zeichnen as ZW
-from writer.anbindung.frei_objekt_text_daten import gedreht as _gedreht
-from writer.anbindung.frei_objekt_text_daten import ss
+from writer.anbindung import anzeige_laeufe
+from writer.anbindung import laeufe_text
+from writer.anbindung import (wordart_objekt, textfeld_passt, textfeld_setzen, textfeld_freigeben, textfeld_farbe, textfeld_hoehe, textfeld_blatt, textfeld_zeilen,
+    textfeld_bild)
+from writer.anbindung import gedreht as _gedreht
+from writer.anbindung import ss
 from writer.werte import Rechteck
 from vcl.qt.rendering import wordart as WE
 
@@ -70,7 +71,7 @@ def wordart_zeichnen(d: dict) -> QImage:
     pt = float(d.get("pt", 36))
     if d.get("vorlage") is None:                                       # alter Weg: Stil und Farbe
         return WE.wordart_bild(text, d.get("stil", "Verlauf"), d.get("schrift", "Liberation Sans"), int(pt), d.get("farbe", Farbe.WORDART_BLAU))
-    (breite, hoehe, roh), baender = ZW.wordart_objekt(d)
+    (breite, hoehe, roh), baender = wordart_objekt(d)
     img = QImage(roh, breite, hoehe, breite * 4, QImage.Format_RGBA8888).copy()
     return richtung_anwenden(img, d.get("richtung"), list(baender))
 
@@ -81,25 +82,25 @@ class _Satz:
 
     def __init__(self, d: dict, laeufe: list[dict], b: float, h: float, farbe_ueber: str | None = None):
         import weakref
-        self._nummer = ZW.textfeld_setzen(d, laeufe, b, h, Farbe.TEXT_STANDARD, farbe_ueber)
-        self._freigabe = weakref.finalize(self, ZW.textfeld_freigeben, self._nummer)
-        self.farbe = ZW.textfeld_farbe(self._nummer)
+        self._nummer = textfeld_setzen(d, laeufe, b, h, Farbe.TEXT_STANDARD, farbe_ueber)
+        self._freigabe = weakref.finalize(self, textfeld_freigeben, self._nummer)
+        self.farbe = textfeld_farbe(self._nummer)
 
     def zeilen_seite1(self) -> list:
-        return [Rechteck(*r) for r in ZW.textfeld_zeilen(self._nummer)]
+        return [Rechteck(*r) for r in textfeld_zeilen(self._nummer)]
 
     def text_hoehe(self) -> float:
         """Obere Kante des Innenraums bis zur Unterkante der letzten Zeile auf dem Feld."""
-        return ZW.textfeld_hoehe(self._nummer)
+        return textfeld_hoehe(self._nummer)
 
     def malen(self, p: QPainter) -> None:
-        breite, hoehe = ZW.textfeld_blatt(self._nummer)
-        seite_malen(p, breite, hoehe, lambda faktor: ZW.textfeld_bild(self._nummer, faktor))
+        breite, hoehe = textfeld_blatt(self._nummer)
+        seite_malen(p, breite, hoehe, lambda faktor: textfeld_bild(self._nummer, faktor))
 
 
 def text_passt(d: dict, laeufe: list[dict], b: float, h: float) -> int:
     """Wie viele Zeichen der Läufe im Feld ``b`` x ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder."""
-    return ZW.textfeld_passt(d, laeufe, b, h, Farbe.TEXT_STANDARD)
+    return textfeld_passt(d, laeufe, b, h, Farbe.TEXT_STANDARD)
 
 
 def _text_malen(img: QImage, d: dict, satz: _Satz, b: float, h: float) -> None:

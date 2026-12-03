@@ -2,12 +2,12 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QDoubleSpinBox, QSpinBox, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from writer.anbindung.tabelleneigenschaften import vorgabe
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter, EinheitFeld
+from writer.anbindung import vorgabe_aus_tabelleneigenschaften as vorgabe
+from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter, EinheitFeld
 
 
 class TabellenEigenschaftenDialog(PanelFaehig, QDialog):

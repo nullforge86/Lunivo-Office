@@ -16,7 +16,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QButtonGroup, QCheckBox, QLabel, QRadioButton, QPushButton, QSlider, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole

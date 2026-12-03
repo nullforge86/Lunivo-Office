@@ -21,9 +21,9 @@ from PySide6.QtGui import QColor, QFontDatabase, QIcon
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFontComboBox, QGroupBox, QLabel, QPushButton, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld, spin
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.bausteine.interaktion.felder import PT_MM, EinheitFeld, spin
 from vcl.qt.widgets.dialoge.formatierung.text_format import BETONUNG, UNTERSTREICHUNG, TEXTFORMAT_ZEICHEN, groesse_feld, zeichne_absaetze, zu_zeichen
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SCHRIFTART, GROESSE_UNTERSTREICHUNG_BILD, GROESSE_UNTERSTREICHUNG_BILD_HOCH, RAND_DIALOG_GRUPPE, SCHRIFT_HINWEIS
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -32,7 +32,7 @@ from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MIN_ZEICHEN, DROPDOWN_ZE
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
 from vcl.qt.rendering.wordart import unter_symbol
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
 
 SCHNITTE = ("Regulär", "Kursiv", "Fett", "Fett Kursiv")
 _THEMA = {"+Textkörper": "", "+Überschrift": "", "+Textkörper asiatisch": "", "+Überschrift asiatisch": "", "+Textkörper komplex": "", "+Überschrift komplex": ""}
@@ -60,10 +60,10 @@ def _schnitt_combo() -> QComboBox:
     return c
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import AngepassteReiter
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.bausteine.farben import Farbe
 def _ueberschrift(text: str) -> QLabel:
     return abschnittstitel(text)

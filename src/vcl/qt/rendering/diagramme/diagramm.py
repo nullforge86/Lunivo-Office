@@ -1,4 +1,4 @@
-"""Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``). Keine Oberfläche.
+"""Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.diagramme.typen.diagrammzeichner``). Keine Oberfläche.
 
     bild("saeule_gestapelt", "Umsatz", ["Q1", "Q2"], {"Nord": [3, 4], "Süd": [2, 5]})   # → QImage
 
@@ -14,16 +14,16 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QImage
 
-from writer.anbindung import diagramm_zusatz as Z, zeichnen as ZW
+from writer.anbindung import elemente_wirksam, diagramm
 # Katalog und Gestaltung stehen in eigenen Modulen; die Namen bleiben hier erreichbar (``diagramm.TYPEN``, ``diagramm.STILE`` …)
-from writer.anbindung.diagrammtypen import art as diagramm_art
-from writer.anbindung.diagrammtypen import beispiel
-from writer.anbindung.diagrammtypen import hat_linien
-from writer.anbindung.diagrammtypen import ist_kreis
-from writer.anbindung.diagrammtypen import kombi_vorgabe
-from writer.anbindung.diagrammtypen import beispiel_kategorien
-from writer.anbindung.diagrammtypen import beispiel_reihen
-from writer.anbindung.diagramm_stile_modell import stile_liste
+from writer.anbindung import art as diagramm_art
+from writer.anbindung import beispiel
+from writer.anbindung import hat_linien
+from writer.anbindung import ist_kreis
+from writer.anbindung import kombi_vorgabe
+from writer.anbindung import beispiel_kategorien
+from writer.anbindung import beispiel_reihen
+from writer.anbindung import stile_liste
 from vcl.qt.rendering.formen import raster_bild
 
 
@@ -46,7 +46,7 @@ def bild(untertyp: str, titel: str, kategorien: list[str], reihen: dict[str, lis
     ``legende_pos``: ``unten`` | ``oben`` | ``links`` | ``rechts`` (``legende`` schaltet sie ganz ab); ``labels``: Datenbeschriftungen;
     ``stil``: Nummer in ``STILE``. ``elemente`` (achsen, achsentitel, datentabelle, fehlerindikatoren, gitter, trendlinie), ``ausgeblendet``
     (Diagrammfilter), ``teil_format`` (Formate je Diagrammteil); ``geo``: ein leeres Wörterbuch, das mit den Rechtecken der Teile gefüllt wird.
-    Gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``); hier entsteht nur der Qt-Behälter für die Anzeige."""
+    Gezeichnet wird vom Kern (``core.diagramme.typen.diagrammzeichner``); hier entsteht nur der Qt-Behälter für die Anzeige."""
     d = {"art": untertyp, "titel": titel, "kategorien": kategorien, "reihen": reihen, "legende": legende, "kombi": kombi, "farben": farben, "kachel": kachel,
          "titel_an": titel_an, "legende_pos": legende_pos, "labels": labels, "stil": stil, "elemente": elemente, "ausgeblendet": ausgeblendet,
          "teil_format": teil_format}
@@ -58,7 +58,7 @@ def _kern_bild(d: dict, b: float, h: float, skala: float, geo: dict | None) -> Q
     kern_geo: dict = {}
 
     def erzeuge(flaeche: tuple) -> tuple:
-        rasterbild, teile_geo = ZW.diagramm(flaeche, (0, 0, b, h), d, geo is not None)
+        rasterbild, teile_geo = diagramm(flaeche, (0, 0, b, h), d, geo is not None)
         kern_geo.update(teile_geo)
         return rasterbild
     bild = raster_bild(b, h, erzeuge, (255, 255, 255, 255), skala)
@@ -122,7 +122,7 @@ def teile(daten: dict) -> list[tuple[str, str]]:
     Zeichnungsbereich, Diagrammtitel, Legende, Achsen, Reihen, Legendeneinträge. Teile, die ausgeschaltet sind (Titel, Legende, Achsen,
     ausgeblendete Reihen), fehlen."""
     u = diagramm_art(daten)
-    el = Z.elemente_wirksam(daten)
+    el = elemente_wirksam(daten)
     kat = list(daten.get("kategorien") or beispiel_kategorien())
     reihen = dict(daten.get("reihen") or beispiel_reihen())
     nummern, _keep, kat_f, _rf = _filtern(kat, reihen, daten.get("ausgeblendet"))

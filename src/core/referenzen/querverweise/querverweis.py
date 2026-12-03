@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from core.suche.textsuche import offset_zu_position
+from core.dokument import offset_zu_position
 from core.dokument import Auswahl
 from core.formatvorlagen import ueberschriftsebene
 from core.listen import listenmarken, nummer_text

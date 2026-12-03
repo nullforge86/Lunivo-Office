@@ -5,11 +5,11 @@ from PySide6.QtCore import QSize
 
 from vcl.qt.fenster.befehle.hauptreiter import ZEILENABSTAENDE
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from writer.anbindung import listen as L, mehrstufig as M
+from writer.anbindung import liste, stile_aus_listen, ist_aufzaehlung
 from vcl.qt.widgets.dialoge.listen import ListenDialog
 from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.bausteine.symbole.medien import textrichtung_zeichner
 
 
@@ -23,14 +23,14 @@ class TextToolsAbsatz:
         if not isinstance(spec, dict):
             return False
         if "ebenen" in spec:
-            return M.ist_aufzaehlung(spec) == aufzaehlung
-        return L.stile().get(spec.get("stil"), ("", None))[1] == aufzaehlung
+            return ist_aufzaehlung(spec) == aufzaehlung
+        return stile_aus_listen().get(spec.get("stil"), ("", None))[1] == aufzaehlung
 
     def ttPunkte(self, k=None):
-        self._tt_liste_setzen(None if self._tt_liste_ist(True) else L.liste("disc"))
+        self._tt_liste_setzen(None if self._tt_liste_ist(True) else liste("disc"))
 
     def ttZahlen(self, k=None):
-        self._tt_liste_setzen(None if self._tt_liste_ist(False) else L.liste("dezimal", "", "."))
+        self._tt_liste_setzen(None if self._tt_liste_ist(False) else liste("dezimal", "", "."))
 
     def _tt_listenraster(self, art: str, titel: str):
         """Dieselbe Auswahl wie bei Start (alle Aufzählungszeichen und Nummerierungen), gilt für den Text im Objekt."""

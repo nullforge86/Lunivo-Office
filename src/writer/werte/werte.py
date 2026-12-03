@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from types import MappingProxyType
-from framework.anbindung import FesteListe, FesteMenge
+from framework.schnittstellen.datentypen import FesteListe, FesteMenge
 
 
 def unveraenderlich(wert):

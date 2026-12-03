@@ -14,11 +14,11 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog, modell_felder_fuellen
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from writer.anbindung.vorhersage import empfaenger
+from writer.anbindung import empfaenger
 from writer.funktionen import ki as KD
 
 

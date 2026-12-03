@@ -4,13 +4,12 @@ from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from vcl.qt.rendering.formen import Linie  # noqa: F401
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
-from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl import RahmenMenue
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
-import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
-from writer import vorlagenkatalog as stile
-from vcl.qt.widgets.dialoge.formatvorlagen import FormatvorlageDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from writer.formatierungswerkzeuge.formatvorlagen import namen, anlegen, ist_eigen, loeschen, aendern, als_json, als_json_neu, definition
+from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlageDialog
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 
 
 class TextVorlagenBefehle:
@@ -29,8 +28,8 @@ class TextVorlagenBefehle:
         for a in self.w.findChildren(QAction):
             if any(s == seq for s in a.shortcuts()):
                 return a.text().replace("&", "").replace(" …", "").strip() or taste
-        for n in stile.namen():
-            if n != eigene and stile.definition(n).get("taste") == taste:
+        for n in namen():
+            if n != eigene and definition(n).get("taste") == taste:
                 return f"Formatvorlage „{n}“"
         return None
 
@@ -45,12 +44,12 @@ class TextVorlagenBefehle:
         if self.ed and std:
             self.ed.standard_tab_mm_setzen(std)
         merken = erg.pop("zur_vorlage", True)                 # „Zur Vorlage hinzufügen“: auch für künftige Dokumente speichern
-        grund = stile.anlegen(erg.pop("name"), basis=erg.pop("basis"), folge=erg.pop("folge"), **erg)
+        grund = anlegen(erg.pop("name"), basis=erg.pop("basis"), folge=erg.pop("folge"), **erg)
         if grund:
             QMessageBox.warning(self.w, "Neue Formatvorlage", grund)
             return
         if merken:
-            self.w.settings.set("stile/eigene", stile.als_json_neu())
+            self.w.settings.set("stile/eigene", als_json_neu())
         self._stile_fertig()
 
     def formatvorlageAendern(self, name: str):
@@ -64,26 +63,26 @@ class TextVorlagenBefehle:
             self.ed.standard_tab_mm_setzen(std)
         erg.pop("zur_vorlage", None)
         erg.pop("name"); basis, folge = erg.pop("basis"), erg.pop("folge")
-        if stile.ist_eigen(name):
-            stile.loeschen(name)
-            stile.anlegen(name, basis=basis, folge=folge, **erg)
+        if ist_eigen(name):
+            loeschen(name)
+            anlegen(name, basis=basis, folge=folge, **erg)
         else:
-            stile.aendern(name, **erg)
-        self.w.settings.set("stile/aenderungen", stile.als_json())
-        self.w.settings.set("stile/eigene", stile.als_json_neu())
+            aendern(name, **erg)
+        self.w.settings.set("stile/aenderungen", als_json())
+        self.w.settings.set("stile/eigene", als_json_neu())
         for t in self.w._doc_tabs():
             t.editor.stil_neu_anwenden(name)
         self._stile_fertig()
 
     def formatvorlageLoeschen(self, name: str):
-        if not stile.ist_eigen(name):
+        if not ist_eigen(name):
             return
         if QMessageBox.question(self.w, "Formatvorlage löschen", f"„{name}“ löschen? Absätze behalten ihr Aussehen, gelten aber wieder als „Standard“.") != QMessageBox.Yes:
             return
         for t in self.w._doc_tabs():
             t.editor.stil_entfernen(name)
-        stile.loeschen(name)
-        self.w.settings.set("stile/eigene", stile.als_json_neu())
+        loeschen(name)
+        self.w.settings.set("stile/eigene", als_json_neu())
         self._stile_fertig()
 
 

@@ -14,13 +14,13 @@ from vcl.qt.widgets.bausteine.abstaende import BREITE_ELEMENT_SINNBILD, GROESSE_
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl, zeilenkachel
 from vcl.qt.widgets.menues.dropdown.objektmenues import diagramm_strichbild as diagramm_sinnbild
-from writer.anbindung import diagrammtypen
+from writer.anbindung import beispiel
 from writer.werkzeugleisten.diagramm.band import TYP_KNOEPFE
 
 
 def _typ_bild(untertyp: str, groesse: QSize) -> QPixmap:
     """Das Bild eines Untertyps: das Diagramm selbst mit Beispieldaten, als Kachel ohne Beschriftung (wie im Fenster „Diagramm“)."""
-    _titel, rubriken, reihen = diagrammtypen.beispiel(untertyp)
+    _titel, rubriken, reihen = beispiel(untertyp)
     return QPixmap.fromImage(D.bild(untertyp, "", rubriken, reihen, groesse.width() * 2, groesse.height() * 2, kachel=True))
 
 

@@ -15,18 +15,18 @@ import json
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import md_label
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter, FormularGitter, tabellen_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter, FormularGitter, tabellen_gitter
 from vcl.qt.widgets.dialoge.lesen_hilfe import tastenkuerzel
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_NORMAL, ABSTAND_SPALTE, HOEHE_LISTE_BEFEHLE, ICON_GROSS, RAND_OBEN_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
-from vcl.qt.widgets.menues.dropdown import DropdownTaste
-from vcl.qt.widgets.dialoge.optionen_hilfen import IMMER
-from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
-from writer.werkzeugleisten.reiterplan import reiterplan as plan
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
+from vcl.qt.widgets.dialoge.optionen_seiten.oberflaeche_dialoge_hilfen import IMMER
+from vcl.qt.widgets.dialoge.optionen_seiten.oberflaeche_dialoge_hilfen import lade_json
+from writer.hauptfenster import reiterplan as plan
 from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT, RegisterBand
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-import writer.funktionen.ansicht as SB
+from writer.kommentarwerkzeuge import katalog
 from vcl.qt.widgets.dokumentansicht.bearbeitung import DEL_STILE, INS_STILE
 
 
@@ -246,7 +246,7 @@ class BefehleSeiten:
         m.setChecked(bool(e.markup) if e else True); m.setEnabled(e is not None)
         m.toggled.connect(lambda on: self.w.current_editor() and self.w.current_editor().markup_setzen(on))
         f.addRow(m)
-        kat = SB.katalog()
+        kat = katalog()
         neu = lambda _=None: self.w.markup_neu()                                               # noqa: E731
         f = p.gruppe(_t("optionen.befehle.markup"))
         p.auswahl(f, "aenderungen/ins_stil", _t("optionen.befehle.einfuegungen"), INS_STILE, _t("optionen.befehle.unterstrichen"), neu)

@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.formen.formen_katalog as K
-from writer.anbindung.einfuegen_hilfen import wordart_vorlagen
+from writer.anbindung import wordart_vorlagen
 from vcl.qt.rendering import diagramme as D
 
 

@@ -2,7 +2,8 @@
 from __future__ import annotations
 from dataclasses import dataclass
 from core.dokument import AUTOR_FARBEN
-from core.suche.textsuche import position_zu_offset, roh_text
+from core.dokument import position_zu_offset
+from core.suche.textsuche import roh_text
 from core.layout.drucklayout import STANDARD_FAMILIE
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.objekte import messen as blase_messen

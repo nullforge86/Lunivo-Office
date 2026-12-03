@@ -3,10 +3,10 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QSpinBox, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.bausteine.abstaende import RAND_KEIN
 
 

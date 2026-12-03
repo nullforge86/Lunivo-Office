@@ -33,7 +33,7 @@ ALT = "uebergang"
 WURZELN = frozenset({"core", "framework", "vcl", "writer", "pdf", "praesentation", "filter", "system"})
 UEBERGANGSORDNER = (
     "filter", "framework.ki",
-    "framework.dokumentverwaltung.ausgabe", "framework.dokumentverwaltung.dateizugriff",
+    "framework.dokumentverwaltung.vektor_bilder", "framework.dokumentverwaltung.dateizugriff",
     "framework.dokumentverwaltung.dokumentpflege", "framework.dokumentverwaltung.integrationen",
 )
 SCHICHT_PRAEFIXE = ((OBERFLAECHE, OBERFLAECHE), (VCL, VCL), (WRITER, WRITER), (PDF, PDF), (PRAESENTATION, PRAESENTATION), (FARMWORK, FARMWORK), (KERN, KERN),

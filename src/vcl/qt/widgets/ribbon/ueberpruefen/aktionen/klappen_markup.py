@@ -2,8 +2,8 @@
 Zustände und Filter kommen vom Farmwork."""
 from __future__ import annotations
 
-from writer.anbindung import ueberpruefen_einstellungen as ueberpruefen_einstellungen
-from writer.anbindung.ueberpruefen_einstellungen import ballon_werte
+from writer.anbindung import ballons_setzen, ballons as ueberpruefen_einstellungen_ballons
+from writer.anbindung import ballon_werte
 from writer.hauptfenster import entscheiden_zustand_leer
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
@@ -44,7 +44,7 @@ class MarkupKlappen:
         ballons = m.untermenue("Ballons verwenden", self._sym("sprechblase"))
 
         def setze_ballons(wert):
-            ueberpruefen_einstellungen.ballons_setzen(self.w.settings, wert)
+            ballons_setzen(self.w.settings, wert)
             self.w.markup_neu()
 
         def auffrischen():
@@ -58,7 +58,7 @@ class MarkupKlappen:
             form.setChecked(True)
             self._bearbeiter_fuellen(bearb)
             ballons.clear()
-            jetzt = ueberpruefen_einstellungen.ballons(self.w.settings)
+            jetzt = ueberpruefen_einstellungen_ballons(self.w.settings)
             for text, wert in ballon_werte():
                 ballons.eintrag(text, lambda w=wert: setze_ballons(w), haken=jetzt == wert)
         m.aboutToShow.connect(auffrischen)

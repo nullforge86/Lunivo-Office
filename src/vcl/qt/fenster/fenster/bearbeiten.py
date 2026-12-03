@@ -5,20 +5,20 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster, TabstoppDialog, StimmeDialog
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import weitere_farben
+from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
 from vcl.qt.widgets.dialoge.seite import PageSetupDialog
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER
 from vcl.qt.widgets.bausteine.abstaende import PROZENT_GANZ, SCHRIFT_OBERFLAECHE_MIN_PT
 from vcl.qt.fenster.fenster.gemeinsam import _QuickInfo
 from vcl.qt.widgets.dialoge.formatierung import AbsatzDialog, werte_an_marke
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
-from vcl.qt.widgets.menues.kontext import MiniLeiste
-import writer.funktionen.ansicht as SB
+from vcl.qt.widgets.kontextmenues import MiniLeiste
+from writer.kommentarwerkzeuge import konfig_lesen
 import writer.formatierungswerkzeuge.schrift as W
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from writer.anbindung import vorlesen as v
+from writer.anbindung import Vorlesefehler, stimmen, vorlesetext, lies_vor, tempo_grenzen, einstellung_stimme, einstellung_tempo
 from vcl.qt.widgets.bausteine.symbole.bauteile import LeseEndeKnopf
 from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
 
@@ -114,7 +114,7 @@ class BearbeitenBaustein:
     def markup_neu(self) -> None:
         """Markup- und Sprechblasen-Einstellungen haben sich geändert: Seitenrand für Blasen und Auszeichnung neu aufbauen."""
         for t in self._doc_tabs():
-            t.editor.blasen_setzen(SB.konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
+            t.editor.blasen_setzen(konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
             t.editor.ansicht.update()
 
 
@@ -221,14 +221,14 @@ class BearbeitenBaustein:
         if e is None:
             return
         if e.hat_auswahl():
-            text = v.vorlesetext(e.kennung, *e.auswahl_grenzen())
+            text = vorlesetext(e.kennung, *e.auswahl_grenzen())
         elif ab_hier:
-            text = v.vorlesetext(e.kennung, e.schreibmarke())
+            text = vorlesetext(e.kennung, e.schreibmarke())
         else:
-            text = v.vorlesetext(e.kennung)            # Bilder mit Beschreibung ansagen, dekorative überspringen
+            text = vorlesetext(e.kennung)            # Bilder mit Beschreibung ansagen, dekorative überspringen
         try:
-            ok = v.lies_vor(text, self.settings.get(v.einstellung_stimme(), ""), self.settings.get_int(v.einstellung_tempo(), 0))
-        except v.Vorlesefehler as ex:
+            ok = lies_vor(text, self.settings.get(einstellung_stimme(), ""), self.settings.get_int(einstellung_tempo(), 0))
+        except Vorlesefehler as ex:
             QMessageBox.information(self, "Vorlesen", str(ex))
             return
         if ok:
@@ -238,15 +238,15 @@ class BearbeitenBaustein:
 
 
     def stimme_waehlen(self):
-        liste = v.stimmen()
+        liste = stimmen()
         if not liste:
             QMessageBox.information(self, "Stimme", "Es ist keine Stimme eingerichtet. Siehe dokumentation/benutzerhandbuch/installation.md.")
             return
-        d = StimmeDialog(self, liste, self.settings.get(v.einstellung_stimme(), ""), self.settings.get_int(v.einstellung_tempo(), 0),
-                         v.tempo_grenzen())
+        d = StimmeDialog(self, liste, self.settings.get(einstellung_stimme(), ""), self.settings.get_int(einstellung_tempo(), 0),
+                         tempo_grenzen())
         if d.exec():
-            self.settings.set(v.einstellung_stimme(), d.stimme())
-            self.settings.set(v.einstellung_tempo(), d.tempo())
+            self.settings.set(einstellung_stimme(), d.stimme())
+            self.settings.set(einstellung_tempo(), d.tempo())
 
 
     def _nav_aktion(self, name: str, b: dict):

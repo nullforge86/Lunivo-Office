@@ -11,7 +11,7 @@ from core.geometrie import Point, Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import Style
 from core.layout.drucklayout.ausgabe.bild.bildeffekte import png_bytes
-from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
+from core.layout.drucklayout.ausgabe.textpfad import gemeinsame_engine
 from core.layout.drucklayout.ausgabe.bild.bilddecoder import raster_dekodieren
 
 _EMF_SIGNATUR = b" EMF"

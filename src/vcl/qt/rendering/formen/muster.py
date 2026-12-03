@@ -3,7 +3,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QBrush, QColor, QImage, QPixmap
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
-from writer.anbindung.formen_daten import muster_an as _an
+from writer.anbindung import muster_an as _an
 
 
 def kachel(schluessel: str, muster: str = Farbe.SCHWARZ, fuell: str | None = None) -> QPixmap:

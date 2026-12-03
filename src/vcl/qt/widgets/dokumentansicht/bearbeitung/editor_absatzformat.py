@@ -5,9 +5,10 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 
-from writer.anbindung import absatzoptionen as _absatzoptionen
-from writer.anbindung import formatwerte as _formatwerte
+from writer.anbindung import aus_text, als_text, vorgabe_aus_absatzoptionen
+from writer.anbindung import richtung
 from writer.funktionen import bearbeiten as _bearbeiten
+from writer.formatierungswerkzeuge.formatvorlagen import formatvorlage_anwenden as _bearbeiten_formatvorlage_anwenden
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
 from vcl.qt.rendering.formen import Linie
 
@@ -77,7 +78,7 @@ class AbsatzformatTeil:
 
     def formatvorlage_anwenden(self, name: str) -> None:
         """Formatvorlage ``name`` auf die Auswahl anwenden – das Framework holt sie aus dem Katalog ins Dokument."""
-        _bearbeiten.formatvorlage_anwenden(self.kennung, name)
+        _bearbeiten_formatvorlage_anwenden(self.kennung, name)
 
     def liste_umschalten(self, art: str, stil=None) -> None:
         a = self._absatz_an_marke()
@@ -114,16 +115,16 @@ class AbsatzformatTeil:
     def absatz_option(self, name: str):
         """Eine Absatzoption (``core/formatierung/absatz/absatzopt.py``) des Absatzes an der Schreibmarke."""
         roh = _bearbeiten.wirksames_absatzformat(self.kennung).get("optionen")
-        return _absatzoptionen.aus_text(roh if isinstance(roh, str) else "").get(name, _absatzoptionen.vorgabe().get(name))
+        return aus_text(roh if isinstance(roh, str) else "").get(name, vorgabe_aus_absatzoptionen().get(name))
 
     def absatz_option_setzen(self, name: str, wert) -> None:
         roh = _bearbeiten.wirksames_absatzformat(self.kennung).get("optionen")
-        w = _absatzoptionen.aus_text(roh if isinstance(roh, str) else "")
+        w = aus_text(roh if isinstance(roh, str) else "")
         w[name] = wert
-        self._af({"optionen": _absatzoptionen.als_text(w) or None})
+        self._af({"optionen": als_text(w) or None})
 
     def absatzoptionen_setzen(self, opt) -> None:
-        text = opt if isinstance(opt, str) else _absatzoptionen.als_text(opt or {})
+        text = opt if isinstance(opt, str) else als_text(opt or {})
         self._af({"optionen": text or None})
 
     def tabstopps_setzen(self, stopps) -> None:
@@ -140,7 +141,7 @@ class AbsatzformatTeil:
 
     def rtl_umschalten(self) -> None:
         a = _bearbeiten.wirksames_absatzformat(self.kennung)
-        self._af({"richtung": "ltr" if _formatwerte.richtung(a) == "rtl" else "rtl", "ausrichtung": None if a.get("ausrichtung") in (None, "links", "rechts") else a["ausrichtung"]})
+        self._af({"richtung": "ltr" if richtung(a) == "rtl" else "rtl", "ausrichtung": None if a.get("ausrichtung") in (None, "links", "rechts") else a["ausrichtung"]})
 
     # ---- Rahmen und Schattierung -----------------------------------------------------------------------------------------------------
     def absatzrahmen(self):

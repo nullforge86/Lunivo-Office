@@ -9,7 +9,7 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QLabel, QWidget
 
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_MITTEL, DROPDOWN_ZEILE_PAD_V, ICON_NORMAL
-from vcl.qt.widgets.bausteine.interaktion.felder import KippSchalter
+from vcl.qt.widgets.bausteine.interaktion.haken import KippSchalter
 
 
 class SchalterZeile(QWidget):

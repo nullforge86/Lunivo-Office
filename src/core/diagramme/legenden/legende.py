@@ -1,4 +1,4 @@
-"""Legende: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
+"""Legende: aus ``core.diagramme.typen.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Rect
 from core.layout.drucklayout.ausgabe import Style

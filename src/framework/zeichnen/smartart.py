@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen, _rect
 from core.objekte.smartart import beginnen, grundschrift_setzen, schrift_uebernehmen, format_von, gruppen, baum, schrift
 from core.layout.drucklayout.ausgabe import Style

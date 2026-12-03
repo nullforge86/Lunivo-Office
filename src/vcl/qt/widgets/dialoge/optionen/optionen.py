@@ -26,8 +26,8 @@ import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 from vcl.qt.widgets.bausteine.zustaende.geruest import liste as module_liste
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
 from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
 from vcl.qt.widgets.dialoge.optionen_seiten import AnsichtSeiten
 from vcl.qt.widgets.dialoge.optionen_seiten import DateiSeiten

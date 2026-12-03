@@ -12,28 +12,12 @@ from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QToolButton, QWidget, QWidgetAction
 from vcl.qt.widgets.menues.dropdown.zeile import dropdown_zeile
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
 from vcl.qt.widgets.bausteine.abstaende import RASTER_BESCHRIFTUNG_ZUGABE, RASTER_KACHEL_ZUGABE, SCHRIFT_RASTER_TEXT_ABZUG_PX, SCHRIFT_RASTER_TEXT_MIN_PX
 from vcl.qt.widgets.bausteine.abstaende import RASTER_ROLLE_ZUGABE, SCHRIFT_RASTER_ZAHL_PX
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ABSTAND_KLEIN, GROESSE_RASTERKACHEL_RAND, GROESSE_RASTER_STANDARD_KACHEL, RAND_PANEL_KLEIN, RAND_RASTER_FUSS
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
-
-
-def raster_symbol(bild, groesse: QSize, blass: bool = False) -> QIcon:
-    """Aus QIcon, QPixmap oder einer Zeichenfunktion ``f(QPainter, QRectF)`` ein Symbol machen; ``blass``: für Graues (nicht möglich)."""
-    if bild is None:
-        return QIcon()
-    if isinstance(bild, QIcon):
-        return bild
-    if isinstance(bild, QPixmap):
-        return QIcon(bild)
-    pm = QPixmap(groesse); pm.fill(Qt.transparent)
-    p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
-    if blass:
-        p.setOpacity(0.4)
-    bild(p, QRectF(0, 0, groesse.width(), groesse.height()))
-    p.end()
-    return QIcon(pm)
+from vcl.qt.widgets.bausteine.symbole import raster_symbol
 
 
 def textkachel(text: str, pixel: int = 17) -> Callable:

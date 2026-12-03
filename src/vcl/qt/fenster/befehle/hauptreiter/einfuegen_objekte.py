@@ -11,18 +11,17 @@ from vcl.qt.widgets.bausteine.abstaende import (
     GROESSE_OBJEKTKACHEL_INNEN, RADIUS_ZEICHNUNG_MITTEL, STIFT_BILDCHEN_LINIE, DECKBLATT_GALERIE_HOEHE, DECKBLATT_KACHEL, DECKBLATT_SPALTEN,
     DECKBLATT_HINWEIS_MS,
 )
-from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen, dateiformate as formats, bausteine
-from writer.anbindung import frei_objekt_text_daten as _frei_objekt_text_daten
-from vcl.qt.rendering import formen as BE, formen as E, formen as K, formen as F, smartart as SA, wordart as WE, textfelder as FE, textfelder as F_rendering
+from writer.anbindung import wordart_vorlagen, open_filter, finde_kuerzel, einfuegen as bausteine_einfuegen
+from writer.anbindung import form_standard, standard_mass
+from vcl.qt.rendering import formen as BE, formen as K, wordart as WE, textfelder as FE, textfelder as F_rendering
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
-import vcl.qt.rendering.formen.freiobjekt as FO
-import writer.funktionen.objekte as SW
+from vcl.qt.widgets.objektwerkzeuge import (einfuegen_aus_frei_objekt as FO_einfuegen, daten_lesen, aendern_aus_frei_objekt, bild_einfuegen_aus_frei_objekt)
+from writer.objektwerkzeuge.smartart import katalog
 import writer.funktionen.objekte as FW
 import vcl.qt.widgets.dokumentansicht.bearbeitung as TE
-import vcl.qt.rendering.formen as E_formen
-import vcl.qt.rendering.textfelder.deckblatt as DB
+from vcl.qt.rendering.textfelder import einfuegen as DB_einfuegen, einfuegen_bild, zeichnen as DB_zeichnen
 import writer.funktionen.objekte as DBW
-import writer.funktionen.objekte as ST
+from writer.tabellenwerkzeuge import schnelltabellen_namen, schnelltabelle_einfuegen
 from vcl.qt.widgets.dialoge.einfuegen import (
     FormDialog, SmartArtDialogFoto, SmartArtDialog, WordArtDialog, DiagrammDialog, PiktogrammDialog, BereichWahl, FormelDialog, DeckblattDialog, DatumDialog,
     BausteinDialog,
@@ -35,7 +34,7 @@ from writer.werte import Dateifehler, Bereich, Stelle
 from vcl.qt.rendering.formen.bedienung import (
     zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale as initiale_einfuegen, GLEICHUNGEN,
 )
-from vcl.qt.rendering.smartart.bedienung import aendern, daten_der_auswahl, einfuegen
+from vcl.qt.widgets.objektwerkzeuge import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
 
 
 class EinfuegenObjektBefehle:
@@ -76,7 +75,7 @@ class EinfuegenObjektBefehle:
     def formEinfuegen(self, k=None, name=None):
         """Die Form ``name`` (Katalog ``formen_katalog``, auch Linien und Pfeile) einfügen: im Zeichenbereich dort, sonst als freies Objekt."""
         if self.ed and name and K.form_vorhanden(name) and not in_zeichenbereich(self.ed, name):
-            return FO.einfuegen(self.ed, "form", {**_frei_objekt_text_daten.form_standard(), "form": name}, *((240, 60) if K.ist_linie(name) else (160, 120)))
+            return FO_einfuegen(self.ed, "form", {**form_standard(), "form": name}, *((240, 60) if K.ist_linie(name) else (160, 120)))
 
 
     def zeichenbereich(self, k=None):
@@ -89,7 +88,7 @@ class EinfuegenObjektBefehle:
         if self.ed:
             d = FormDialog(self.w)
             if d.exec():
-                FO.einfuegen(self.ed, "form", d.daten(), d.breite.value(), d.hoehe.value())
+                FO_einfuegen(self.ed, "form", d.daten(), d.breite.value(), d.hoehe.value())
 
 
     def smartart(self, k=None):
@@ -113,14 +112,14 @@ class EinfuegenObjektBefehle:
 
     def menue_smartartLayout(self):
         m = MenueListe()
-        for e in SW.katalog().galerie:
+        for e in katalog().galerie:
             m.eintrag(e.name, lambda n=e.schluessel: self.ed and aendern(self.ed, layout=n))
         return m
 
 
     def menue_smartartFarben(self):
         m = MenueListe()
-        for n, f in SW.katalog().farben.items():
+        for n, f in katalog().farben.items():
             m.eintrag(n, lambda n=n: self.ed and aendern(self.ed, farben=n), symbol=farbfeld(f[0]))
         return m
 
@@ -131,7 +130,7 @@ class EinfuegenObjektBefehle:
             if d.exec():
                 daten = {"text": d.text.text() or " ", "vorlage": d.vorlage_nr(), "schrift": d.schrift.text() or "Liberation Sans",
                          "pt": d.pt.value(), "stil": d.stil.currentText(), "farbe": d.farbe.farbe}
-                FO.einfuegen(self.ed, "wordart", daten)
+                FO_einfuegen(self.ed, "wordart", daten)
 
 
     def wordartVorgabe(self, k=None, nr=0):
@@ -141,7 +140,7 @@ class EinfuegenObjektBefehle:
             return
         from dataclasses import asdict
         text = self.ed.auswahl_text().replace("\u2029", " ").strip() or FW.wordart_standard().text
-        FO.einfuegen(self.ed, "wordart", {**asdict(FW.wordart_standard()), "text": text, "vorlage": nr})
+        FO_einfuegen(self.ed, "wordart", {**asdict(FW.wordart_standard()), "text": text, "vorlage": nr})
         self.w._sync_format()
 
 
@@ -149,13 +148,13 @@ class EinfuegenObjektBefehle:
         """Text und Stil des gewählten WordArt-Objekts im Fenster „WordArt“ ändern."""
         if not self.ed:
             return
-        d0 = FO.daten_lesen(self.ed, "wordart")
+        d0 = daten_lesen(self.ed, "wordart")
         if d0 is None:
             self.w.lbl_msg.setText("Bitte zuerst ein WordArt-Objekt markieren.")
             return
         d = WordArtDialog(self.w, d0.get("text", ""), d0.get("stil", "Verlauf"), d0.get("farbe", BF.VORGABE_WORDART), d0.get("vorlage"))
         if d.exec():
-            FO.aendern(self.ed, "wordart", text=d.text.text() or " ", vorlage=d.vorlage_nr(), schrift=d.schrift.text() or "Liberation Sans",
+            aendern_aus_frei_objekt(self.ed, "wordart", text=d.text.text() or " ", vorlage=d.vorlage_nr(), schrift=d.schrift.text() or "Liberation Sans",
                        pt=d.pt.value(), stil=d.stil.currentText(), farbe=d.farbe.farbe)
             self.w._sync_format()
 
@@ -172,7 +171,7 @@ class EinfuegenObjektBefehle:
         from PySide6.QtCore import QRectF, QSize
         from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
         m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=9, groesse=QSize(40, 40))
-        for i, (name, *_r) in enumerate(_einfuegen_hilfen.wordart_vorlagen()):
+        for i, (name, *_r) in enumerate(wordart_vorlagen()):
             img = WE.wordart_bild("A", vorlage=i, pt=80)
             pm = QPixmap(QSize(40, 40)); pm.fill(Qt.transparent)
             p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing); p.setRenderHint(QPainter.SmoothPixmapTransform)
@@ -216,7 +215,7 @@ class EinfuegenObjektBefehle:
         def zeichner(name):
             def f(p: QPainter, r: QRectF) -> None:
                 p.setPen(QColor(Farbe.LEISTE_RAND)); p.drawRect(r.adjusted(0.5, 0.5, -0.5, -0.5))
-                DB.zeichnen(p, name, r.adjusted(1, 1, -1, -1))
+                DB_zeichnen(p, name, r.adjusted(1, 1, -1, -1))
             return f
 
         for name in DBW.deckblatt_namen():
@@ -231,7 +230,7 @@ class EinfuegenObjektBefehle:
         if not self.ed:
             return
         name = vorlage or (k if isinstance(k, str) and k in DBW.deckblatt_namen() else DBW.deckblatt_namen()[0])
-        DB.einfuegen(self.ed, name, quer)
+        DB_einfuegen(self.ed, name, quer)
         self.ed.ansicht.nach_bewegung()
         self.w.statusBar().showMessage(f"Deckblatt „{name}“ eingefügt — die Textfelder lassen sich verschieben, ein Doppelklick ändert den Text.", DECKBLATT_HINWEIS_MS)
 
@@ -244,7 +243,7 @@ class EinfuegenObjektBefehle:
         pfad, _ = Dateifenster.getOpenFileName(self.w, "Eigenes Deckblatt aus Datei", self.w.settings.get("last_dir", os.path.expanduser("~")), BILD_FILTER)
         if not pfad:
             return
-        if not DB.einfuegen_bild(self.ed, pfad, quer):
+        if not einfuegen_bild(self.ed, pfad, quer):
             QMessageBox.warning(self.w, "Eigenes Deckblatt", "Die Datei ist kein lesbares Bild.")
             return
         self.ed.ansicht.nach_bewegung()
@@ -263,7 +262,7 @@ class EinfuegenObjektBefehle:
         if self.ed:
             d = DiagrammDialog(self.w)
             if d.exec():
-                FO.einfuegen(self.ed, "diagramm", d.daten(), *_frei_objekt_text_daten.standard_mass()["diagramm"])
+                FO_einfuegen(self.ed, "diagramm", d.daten(), *standard_mass()["diagramm"])
 
 
     def piktogramm(self, k=None):
@@ -272,7 +271,7 @@ class EinfuegenObjektBefehle:
             if d.exec():
                 n, farbe = d.ergebnis()
                 if n:
-                    FO.einfuegen(self.ed, "piktogramm", {"name": n, "farbe": farbe}, 96, 96)
+                    FO_einfuegen(self.ed, "piktogramm", {"name": n, "farbe": farbe}, 96, 96)
 
 
     def screenshot(self, k=None):
@@ -328,13 +327,13 @@ class EinfuegenObjektBefehle:
             return
         if pm is not None and not pm.isNull():
             img = pm.toImage()
-            FO.bild_einfuegen(ed, img, float(img.width()), float(img.height()), alt="Bildschirmfoto")
+            bild_einfuegen_aus_frei_objekt(ed, img, float(img.width()), float(img.height()), alt="Bildschirmfoto")
 
 
     def textfeld(self, k=None):
         if self.ed:
             from dataclasses import asdict
-            FO.einfuegen(self.ed, "textfeld", asdict(FW.textfeld_standard()), 240, 60)
+            FO_einfuegen(self.ed, "textfeld", asdict(FW.textfeld_standard()), 240, 60)
 
 
     def initiale(self, k=None):
@@ -346,7 +345,7 @@ class EinfuegenObjektBefehle:
     def textAusDatei(self, k=None):
         if not self.ed:
             return
-        wahl = datei_waehlen(self.w, "Text aus Datei einfügen", self.w.settings.get("last_dir", "") or "", formats.open_filter())
+        wahl = datei_waehlen(self.w, "Text aus Datei einfügen", self.w.settings.get("last_dir", "") or "", open_filter())
         if not wahl:
             return
         pfad = wahl[0]
@@ -369,8 +368,8 @@ class EinfuegenObjektBefehle:
         if not self.ed:
             return
         m = MenueListe()
-        for n in ST.schnelltabellen_namen():
-            m.eintrag(n, lambda n=n: self.ed.ansicht._befehl(lambda: ST.schnelltabelle_einfuegen(self.ed.kennung, n)))
+        for n in schnelltabellen_namen():
+            m.eintrag(n, lambda n=n: self.ed.ansicht._befehl(lambda: schnelltabelle_einfuegen(self.ed.kennung, n)))
         self._popup(m)
 
 
@@ -412,11 +411,11 @@ class EinfuegenObjektBefehle:
         if wahl.leer:
             a = _bearbeiten.dok_absatz_an_marke(self.ed.kennung)
             m_ = re.search(r"(\w+)$", a.text()[:wahl.kopf.versatz])
-            b = bausteine.finde_kuerzel(m_.group(1)) if m_ else None
+            b = finde_kuerzel(m_.group(1)) if m_ else None
             if b is not None:
                 start = wahl.kopf.versatz - len(m_.group(1))
                 self.ed.ansicht._befehl(lambda: _bearbeiten.aenderung_loeschen_von(self.ed.kennung, (a.id, start)))
-                self.ed.ansicht._befehl(lambda: bausteine.einfuegen(self.ed.kennung, b))
+                self.ed.ansicht._befehl(lambda: bausteine_einfuegen(self.ed.kennung, b))
                 return
         m = MenueListe()
         self._bausteine_fuellen(m)

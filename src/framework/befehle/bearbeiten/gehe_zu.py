@@ -1,10 +1,10 @@
 """„Gehe zu“ (Reiter im Feld „Suchen und ersetzen“): Sprungziele des Dokuments über das Framework.
 
-Die Fachlogik liegt in ``core.suche.gehe_zu.gehe_zu``; sie rechnet mit dem Kontext des Dokuments (Layout mit den Optionen der Ansicht). Ein Sprung
+Die Fachlogik liegt in ``core.suche.textsuche.gehe_zu``; sie rechnet mit dem Kontext des Dokuments (Layout mit den Optionen der Ansicht). Ein Sprung
 setzt nur die Auswahl, das Framework meldet ``auswahl_geaendert``, die Oberfläche zeigt daraufhin die Stelle."""
 from __future__ import annotations
 
-from core.suche.gehe_zu import GEHE_ZU_EINGABE, GEHE_ZU_ELEMENTE, sprungpositionen, springen, sprungziel
+from core.suche.textsuche import GEHE_ZU_EINGABE, GEHE_ZU_ELEMENTE, sprungpositionen, springen, sprungziel
 from framework.befehle.aenderung import im_kontext_bewegen, im_kontext_lesen
 
 ELEMENTE: tuple[str, ...] = tuple(GEHE_ZU_ELEMENTE)

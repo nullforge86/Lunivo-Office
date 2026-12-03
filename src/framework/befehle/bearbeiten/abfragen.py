@@ -6,11 +6,11 @@ import re
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.befehle.bearbeiten.stellen import _sitzung, _zeichen_an_marke
 from core.suche.textsuche import roh_text
 from core.formatvorlagen import ueberschriftsebene
-from core.suche.gehe_zu import gehe_zu_stellen, gehe_zu_tabellen
+from core.suche.textsuche import gehe_zu_stellen, gehe_zu_tabellen
 from core.layout.drucklayout import zeichenformat
 from core.dokument import InlineObjekt, Position, Tabelle, Lauf
 from core.bearbeitung import BearbeitungsFehler

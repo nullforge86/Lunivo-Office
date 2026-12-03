@@ -7,8 +7,8 @@ from PySide6.QtWidgets import QApplication
 
 import system.plattform as protokoll
 from writer import hauptfenster as _dienste
-from writer.anbindung import ansicht_einstellungen as ansicht_einstellungen
-from writer.anbindung import datei_einstellungen as datei_einstellungen
+from writer.anbindung import weich, thema
+from writer.anbindung import letztes_dokument_oeffnen
 from vcl.qt.fenster.fenster.programmfenster import MainWindow
 from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
 from system.pfade import programmsymbol_datei
@@ -43,8 +43,8 @@ class LunivoApplication:
                 self.app.installTranslator(t); self._uebersetzer.append(t)
         self.settings = _dienste.einstellungen()
         einmalig_uebernehmen(self.settings)                               # einmalig: frühere QSettings-Werte ins JSON übernehmen
-        weich_setzen(ansicht_einstellungen.weich(self.settings))
-        apply_theme(self.app, ansicht_einstellungen.thema(self.settings))
+        weich_setzen(weich(self.settings))
+        apply_theme(self.app, thema(self.settings))
         NamenFilter.einhaengen(self.app)                                  # Symbolknöpfe ohne Namen bekommen ihren Tooltip als Namen
         self.fenster = MainWindow(self.settings)
 
@@ -56,7 +56,7 @@ class LunivoApplication:
             win.open_path(f)
         if not dateien:
             win.offer_recovery()
-        if not dateien and win.tabs.count() == 0 and datei_einstellungen.letztes_dokument_oeffnen(self.settings):
+        if not dateien and win.tabs.count() == 0 and letztes_dokument_oeffnen(self.settings):
             import os
             letztes = next((p for p in self.settings.recent() if os.path.exists(p)), None)     # zuletzt geschriebenes Dokument
             if letztes:

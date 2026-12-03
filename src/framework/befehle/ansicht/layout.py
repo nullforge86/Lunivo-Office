@@ -8,7 +8,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
-from framework.anbindung import Daten
+from framework.schnittstellen.datentypen import Daten
 from framework.schnittstellen import SilbenEinstellung
 from framework.sitzungen import sitzung as _steuerung
 from core.layout import LayoutEngine

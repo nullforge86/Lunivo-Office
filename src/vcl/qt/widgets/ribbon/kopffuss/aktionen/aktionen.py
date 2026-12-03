@@ -1,7 +1,7 @@
 """Aktionen der Knöpfe im Reiter „Kopf- und Fußzeile“: ruft die Befehle des Frameworks auf."""
 from __future__ import annotations
 
-from vcl.qt.widgets.dialoge.kopffuss import optionen_fragen
+from vcl.qt.widgets.dialoge.seite import optionen_fragen
 
 
 class KopfFussAktionen:

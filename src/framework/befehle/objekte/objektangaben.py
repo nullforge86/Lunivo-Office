@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 from core.dokument import angabe_von, felder_aus_angabe, InlineObjekt
 from core.bearbeitung import BearbeitungsFehler

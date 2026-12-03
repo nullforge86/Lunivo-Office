@@ -6,7 +6,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.bausteine.farben import GITTER_FARBE, TABELLENRAND_STANDARD
 from vcl.qt.rendering.formen import Linie
-from writer.anbindung import tabellenstil as _tabellenstil
+from writer.anbindung import vorlagen_aus_tabellenstil
 
 
 class TabellenformatTeil:
@@ -71,7 +71,7 @@ class TabellenformatTeil:
     def tabelle_vorlage_anwenden(self, name: str, kopf: bool, streifen: bool, spalte: bool) -> bool:
         """Wendet eine Tabellenvorlage (Füllungen, Fettdruck, Rahmen) auf die Zellen an; die Optionen bleiben an der Tabelle gespeichert."""
         t = self.tabelle_an_marke()
-        if t is None or name not in _tabellenstil.vorlagen():
+        if t is None or name not in vorlagen_aus_tabellenstil():
             return False
         tid = t.id
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_tabellenvorlage_anwenden(self.kennung, tid, name, kopf, streifen, spalte, TABELLENRAND_STANDARD))

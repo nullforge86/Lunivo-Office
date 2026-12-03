@@ -6,8 +6,8 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.anbindung import diagramm_zusatz as _elemente
-from framework.anbindung import diagrammtypen as _typen
+from framework.anbindung import element_waehlen as _elemente_element_waehlen, standard_elemente, elemente_aufgeloest, element_schalter, element_menue
+from framework.anbindung import art, namen
 import framework.befehle.diagramm.datentabelle as datentabelle
 import framework.befehle.diagramm.menues as menues
 from framework.befehle.diagramm.typen import Typgruppe
@@ -47,7 +47,7 @@ class DiagrammBefehle:
     def untertyp(self) -> str:
         """Der Untertyp des gewählten Diagramms (leer ohne Diagramm)."""
         d = self._anzeige.diagramm_daten()
-        return _typen.art(d) if d is not None else ""
+        return art(d) if d is not None else ""
 
     # ---- Menüs und Galerien als Daten ----------------------------------------------------------------------------------------------
     def menue_elemente(self) -> tuple[Menueeintrag, ...]:
@@ -63,13 +63,13 @@ class DiagrammBefehle:
         ``<Element>:<Wahl>``. Enthält ``titel_an``, ``legende``, ``legende_pos``, ``labels``, ``elemente`` und ``varianten`` (einzeln aufgelöst)."""
         element, _trenner, wahl = symbol.partition(":")
         if not wahl:                                                    # das Element selbst: eingeschaltet in seiner ersten Variante
-            if element in _elemente.element_schalter():
+            if element in element_schalter():
                 wahl = "an"
             else:
-                wahl = next((s for e, _n, w in _elemente.element_menue() if e == element for s, _t in w if s != "aus"), "aus")
-        daten = {**SINNBILD_GRUND, **_elemente.element_waehlen(SINNBILD_GRUND, element, wahl)}
-        el = {**_elemente.standard_elemente(), **(daten.get("elemente") or {})}
-        return {**daten, "elemente": el, "varianten": _elemente.elemente_aufgeloest(el, False)}
+                wahl = next((s for e, _n, w in element_menue() if e == element for s, _t in w if s != "aus"), "aus")
+        daten = {**SINNBILD_GRUND, **_elemente_element_waehlen(SINNBILD_GRUND, element, wahl)}
+        el = {**standard_elemente(), **(daten.get("elemente") or {})}
+        return {**daten, "elemente": el, "varianten": elemente_aufgeloest(el, False)}
 
     # ---- Befehle -------------------------------------------------------------------------------------------------------------------
     def ausfuehren(self, aktion: str) -> None:
@@ -88,11 +88,11 @@ class DiagrammBefehle:
         if d is None:
             self._melden(KEIN_DIAGRAMM)
             return False
-        return self._aendern(_elemente.element_waehlen(d, element, wahl))
+        return self._aendern(_elemente_element_waehlen(d, element, wahl))
 
     def typ_setzen(self, untertyp: str) -> bool:
         """Die Diagrammart direkt setzen; eine eigene Kombination der Reihen gilt nur beim Untertyp ``kombi_eigen`` weiter."""
-        if untertyp not in _typen.namen():
+        if untertyp not in namen():
             return False
         return self._aendern({"untertyp": untertyp, **({} if untertyp == "kombi_eigen" else {"kombi": None})})
 

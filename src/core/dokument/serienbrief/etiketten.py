@@ -13,7 +13,7 @@ ETIKETTEN = {"70 × 37 mm — 24 Stück (3 × 8)": (3, 8, 70, 37), "70 × 42,3 m
 
 def etiketten_erstellen(bogen: str, text: str, gleich: bool) -> tuple[Dokument, PageSettings]:
     """Das Dokument des Etikettenbogens und seine Seiteneinrichtung; die Übernahme in das offene Dokument ist Sache des Frameworks
-    (``framework.serienbriefe.befehle.etiketten_aufbauen``)."""
+    (``framework.serienbriefe.erstellung.befehle.etiketten_aufbauen``)."""
     sp, ze, b, h = ETIKETTEN[bogen]
     pg = PageSettings(margin_top_mm=8, margin_bottom_mm=8, margin_left_mm=5, margin_right_mm=5)
     zeilen = [z.strip() for z in text.splitlines() if z.strip()]

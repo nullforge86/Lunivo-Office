@@ -9,8 +9,8 @@ from PySide6.QtCore import QByteArray, QTimer, Signal
 from PySide6.QtGui import QAction, QActionGroup, QKeySequence, QPalette
 from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QWidget
 
-from writer.anbindung.version import version as _programmversion
-from writer import vorlagenkatalog as stile
+from writer.anbindung import version_aus_version as _programmversion
+from writer.formatierungswerkzeuge.formatvorlagen import laden, laden_neu
 from writer import hauptfenster as _dienste
 from vcl.qt.eingabe import KIDienst
 from vcl.qt.eingabe import Schreibassistent
@@ -18,7 +18,7 @@ from vcl.qt.widgets.statusleiste import StatusBar
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocTabs
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import NavigationPanel
 from vcl.qt.widgets.seitenleisten.panel import SchreibhilfePanel
-from vcl.qt.widgets.menues.befehle import Befehle
+from vcl.qt.fenster.fenster.befehlsliste import Befehle
 
 from vcl.qt.fenster.dateien import DateienBaustein
 from vcl.qt.fenster.fenster.bearbeiten import BearbeitenBaustein
@@ -30,8 +30,8 @@ from vcl.qt.fenster.fenster.fenster_verwaltung import FensterVerwaltungMixin
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_PROGRAMMFENSTER
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import set_einheit
-from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import LiveVorschau
+from vcl.qt.widgets.bausteine.interaktion.felder import set_einheit
+from vcl.qt.widgets.bausteine.hover import LiveVorschau
 from vcl.qt.widgets.dokumentansicht.kopffuss import NotenFeld
 from vcl.qt.widgets.bausteine.farben.thema import mint_abstaende
 from vcl.qt.widgets.menues.dropdown import MenueListe
@@ -83,8 +83,8 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         self._build_actions()
         self._zusatz_kuerzel()
         self._build_status()
-        stile.laden(self.settings.get("stile/aenderungen", ""))
-        stile.laden_neu(self.settings.get("stile/eigene", ""))
+        laden(self.settings.get("stile/aenderungen", ""))
+        laden_neu(self.settings.get("stile/eigene", ""))
         self.menubar_wanted = self.settings.get_bool("ui/menueleiste", False)
         self._symbole_anwenden()
         self.band = self._band_erzeugen()

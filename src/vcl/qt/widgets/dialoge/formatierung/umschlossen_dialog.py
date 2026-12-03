@@ -13,12 +13,12 @@ from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QPolygonF
 from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem, QToolButton
 
-from writer.anbindung.zeichenzusatz import formen
-from writer.anbindung.zeichenzusatz import vorlagen
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from writer.anbindung import formen_aus_zeichenzusatz as formen
+from writer.anbindung import vorlagen_aus_zeichenzusatz as vorlagen
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_UMSCHLOSSEN, ANTEIL_SCHRIFT_UMSCHLOSSEN_GROSS
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_RUBY_VORSCHAU_PX, SCHRIFT_VORSCHAU, STIFT_BILDCHEN_LINIE

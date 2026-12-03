@@ -1,12 +1,12 @@
-"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``smartart``).
+"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``smartart``).
 
 Die Knoten stehen als Baum in den Daten (``core/objekte/smartart/``); die Befehle wirken auf den gewählten Knoten (``daten["auswahl"]``, gesetzt über
 ``smartartKnotenWaehlen`` oder die Mausbedienung). Zum Ausgrauen gibt es zu jedem Befehl mit Richtung einen eigenen Namen samt ``kann_…``.
 Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
-from vcl.qt.rendering import smartart as SA
-import writer.funktionen.objekte as SW
-from vcl.qt.rendering.smartart.bedienung import kann, aendern, knoten_waehlen, daten_der_auswahl
+from vcl.qt.widgets import objektwerkzeuge as SW
+from writer.objektwerkzeuge.smartart import katalog
+from vcl.qt.widgets.objektwerkzeuge import kann, aendern, knoten_waehlen, daten_der_auswahl
 
 
 class SmartArtToolsBefehle:
@@ -20,7 +20,7 @@ class SmartArtToolsBefehle:
     def _sa_tun(self, f, *args) -> bool:
         if self._sa() is None:
             return self._sa_hinweis()
-        ok = getattr(SA, f)(self.ed, *args)
+        ok = getattr(SW, f)(self.ed, *args)
         self.w.band.aktualisieren()
         return ok
 
@@ -75,7 +75,7 @@ class SmartArtToolsBefehle:
         """Organigramm-Variante: ``standard`` | ``beide`` | ``haengend_links`` | ``haengend_rechts`` (nur bei den Layouts Organigramm/Hierarchie)."""
         if self._sa() is None:
             return self._sa_hinweis()
-        if not kann(self.ed, "hierarchie") or art not in dict(SW.katalog().hierarchien):
+        if not kann(self.ed, "hierarchie") or art not in dict(katalog().hierarchien):
             return False
         ok = aendern(self.ed, hierarchie=None if art == "standard" else art)
         self.w.band.aktualisieren()
@@ -85,7 +85,7 @@ class SmartArtToolsBefehle:
         """Formenstil 0 bis 4 (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D)."""
         if self._sa() is None:
             return self._sa_hinweis()
-        ok = aendern(self.ed, stil=max(0, min(int(nr), len(SW.katalog().stile) - 1)))
+        ok = aendern(self.ed, stil=max(0, min(int(nr), len(katalog().stile) - 1)))
         self.w.band.aktualisieren()
         return ok
 
@@ -93,7 +93,7 @@ class SmartArtToolsBefehle:
         """Layout wechseln (Schlüssel aus ``SA.LAYOUTS``); Knoten und Farben bleiben."""
         if self._sa() is None:
             return self._sa_hinweis()
-        if name not in SW.katalog().layouts:
+        if name not in katalog().layouts:
             return False
         ok = aendern(self.ed, layout=name)
         self.w.band.aktualisieren()

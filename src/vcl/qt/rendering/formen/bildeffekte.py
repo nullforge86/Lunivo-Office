@@ -5,7 +5,7 @@ from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter, QPainterPat
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import STAERKE_BILDEFFEKT_DUNKEL, STAERKE_BILDEFFEKT_HELL, STAERKE_BILDEFFEKT_RAND
 from vcl.qt.widgets.bausteine.farben import ALPHA_VOLL, DURCHSICHTIG, GRAU_RGB, SCHWARZ_RGB, WEISS_RGB
-from writer.anbindung.bildeffekte_daten import dreht as _dreht
+from writer.anbindung import dreht as _dreht
 
 _MERK: dict = {}                                                    # Schlüssel → fertiges Effektbild (kleiner Zwischenspeicher der Oberfläche)
 
@@ -16,9 +16,9 @@ def _merken(schluessel, bauen):
             _MERK.pop(next(iter(_MERK)))
         _MERK[schluessel] = bauen()
     return _MERK[schluessel]
-from writer.anbindung.bildeffekte_daten import px_pt
-from writer.anbindung.bildeffekte_daten import hat_abschluss
-from writer.anbindung.bildeffekte_daten import tiefe_richtung
+from writer.anbindung import px_pt_aus_bildeffekte_daten as px_pt
+from writer.anbindung import hat_abschluss
+from writer.anbindung import tiefe_richtung
 
 
 def gespiegelt(img: QImage, waagrecht: bool = False, senkrecht: bool = False) -> QImage:

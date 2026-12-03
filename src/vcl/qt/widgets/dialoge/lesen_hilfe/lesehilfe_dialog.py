@@ -11,9 +11,9 @@ from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import writer.werkzeugleisten.ansicht.aktionen as LS
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig, leiste_fuer
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig, leiste_fuer
 
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.farben import PAPIERTOENE  # noqa: F401

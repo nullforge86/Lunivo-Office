@@ -11,28 +11,28 @@ from writer.funktionen import ansicht as AN
 from writer.funktionen import bearbeiten as ST
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.rendering import formen as SB
-import writer.funktionen.ansicht as SW
+from writer.kommentarwerkzeuge import BlasenEinstellung, blasen_schrift, sammeln, aktiv, stapeln, breite_mm, messen, katalog, blasen_px
 
 
 class BlasenBedienung:
     def _blasen_init(self) -> None:
-        self.blasen_konfig: SW.BlasenEinstellung | None = None        # ``sprechblasen.konfig_lesen``; ``None``: keine Blasen
+        self.blasen_konfig: BlasenEinstellung | None = None        # ``sprechblasen.konfig_lesen``; ``None``: keine Blasen
         self.blasen_schrift = "mittel"
         self.blasen_hook = None                       # Rückruf(Art, Kommentar-Id, globale Stelle): ``menue`` oder ``bearbeiten``
         self._blasen_treffer: list = []
 
     def blasen_breite(self) -> float:
-        return mm_to_px(SW.breite_mm(self.blasen_konfig)) if self.blasen_konfig else 0.0
+        return mm_to_px(breite_mm(self.blasen_konfig)) if self.blasen_konfig else 0.0
 
     def blasen_aktiv(self) -> bool:
-        return bool(self.blasen_konfig) and SW.aktiv(self.blasen_konfig)
+        return bool(self.blasen_konfig) and aktiv(self.blasen_konfig)
 
     def blasen_vorhanden(self) -> bool:
         """Sind Sprechblasen eingeschaltet und gibt es im Dokument mindestens eine? Nur dann braucht die Ansicht Platz neben dem Blatt."""
-        return self.blasen_aktiv() and bool(SW.sammeln(self.kennung, self.blasen_konfig.verwenden))
+        return self.blasen_aktiv() and bool(sammeln(self.kennung, self.blasen_konfig.verwenden))
 
     def _blasen_schrift(self):
-        return SW.blasen_schrift(max(7, int(SW.blasen_px(self.blasen_schrift) * self.zoom)))
+        return blasen_schrift(max(7, int(blasen_px(self.blasen_schrift) * self.zoom)))
 
     def blasen_layout(self) -> list:
         """[(Blase, Rechteck in der Ansicht, y der Textstelle, x des Textendes)] aller Blasen, je Blatt gestapelt. ``y`` ist die Mitte der Zeile, ``x`` das Ende der
@@ -43,10 +43,10 @@ class BlasenBedienung:
         k = self.kennung
         rechts = self.blasen_konfig.rand == "Rechts"
         breite = self.blasen_breite() * self.zoom
-        luecke = mm_to_px(SW.katalog().luecke_mm) * self.zoom
+        luecke = mm_to_px(katalog().luecke_mm) * self.zoom
         font = self._blasen_schrift()
         je_seite: dict[int, list] = {}
-        for bl in SW.sammeln(self.kennung, self.blasen_konfig.verwenden):
+        for bl in sammeln(self.kennung, self.blasen_konfig.verwenden):
             pos = ST.stelle_von(k, bl.von)
             stelle = erg.cursor(pos.absatz_id, pos.versatz)
             if stelle is None:
@@ -62,8 +62,8 @@ class BlasenBedienung:
         aus = []
         for seite, liste in je_seite.items():
             blatt = self.blatt(seite)
-            hoehen = [SW.messen(bl, breite, font) for bl, _y, _x, _m in liste]
-            ys = SW.stapeln([y for _b, y, _x, _m in liste], hoehen, blatt.bottom())
+            hoehen = [messen(bl, breite, font) for bl, _y, _x, _m in liste]
+            ys = stapeln([y for _b, y, _x, _m in liste], hoehen, blatt.bottom())
             x = blatt.right() + luecke if rechts else blatt.left() - luecke - breite
             for (bl, _ytop, xtext, ymitte), y, h in zip(liste, ys, hoehen):
                 aus.append((bl, QRectF(x, y, breite, h), ymitte, xtext))
@@ -80,7 +80,7 @@ class BlasenBedienung:
             self._blasen_treffer.append((r, bl))
 
     def _blatt_kante(self, r: QRectF, rechts: bool) -> float:
-        luecke = mm_to_px(SW.katalog().luecke_mm) * self.zoom
+        luecke = mm_to_px(katalog().luecke_mm) * self.zoom
         return r.left() - luecke if rechts else r.right() + luecke
 
     def blase_bei(self, pos):

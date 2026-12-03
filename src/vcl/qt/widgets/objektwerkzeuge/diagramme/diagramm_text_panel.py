@@ -8,16 +8,16 @@ from PySide6.QtGui import QFont, QIcon, QPainter, QPainterPath, QPalette, QPixma
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte_rolle
 import vcl.qt.rendering.diagramme as F
-import writer.funktionen.objekte as FW
+from writer.objektwerkzeuge.diagramme import diagramm_vertikal_ausrichtungen
 from vcl.qt.rendering import wordart as T
-from writer.anbindung.textfx_daten import warp_formen
-from writer.anbindung.texteffekte import pfad_verformen
+from writer.anbindung import warp_formen
+from writer.anbindung import pfad_verformen
 from writer.werte import Vektorpfad
 from vcl.qt.rendering.formen import pfad_zu_vektor, vektor_zu_pfad
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
 from vcl.qt.widgets.menues.dropdown import KopfDropdown, keine_zeile
 from vcl.qt.widgets.dialoge.formatierung import TextfeldAbschnitt
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.menues.dropdown.objektmenues import TextKopfMenueMixin
 from vcl.qt.widgets.dialoge.formatierung import TextPanel as _TextPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
@@ -62,7 +62,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
             self._verbinde()
             return
         self.a_feld = Abschnitt("Textfeld")
-        self.f_vertikal, self.f_richtung = _combo(FW.diagramm_vertikal_ausrichtungen()), _combo(RICHTUNGEN)
+        self.f_vertikal, self.f_richtung = _combo(diagramm_vertikal_ausrichtungen()), _combo(RICHTUNGEN)
         self.f_winkel = SchrittFeld(-180, 180, "°", 5, 0, 0)
         self.f_rand = {k: SchrittFeld(0, 60, " pt", 1, 0, 0) for k in "lrou"}
         self.f_anpassen = UmbruchSchalter("Größe der Form dem Text anpassen"); self.f_anpassen.setChecked(True)

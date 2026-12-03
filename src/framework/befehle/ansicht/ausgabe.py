@@ -13,7 +13,7 @@ from framework.zeichnen import Rasterbild
 from core.layout import LayoutEngine
 from core.layout.drucklayout import schrift
 from core.layout.drucklayout.ausgabe.seite import DokumentRenderer, zeichne
-from core.suche.textsuche import offset_zu_position
+from core.dokument import offset_zu_position
 from framework.befehle.ansicht.sprechblasen import _blasen, aktiv
 from core.objekte.textfelder.modell import nur_formulardaten
 from core.bearbeitung.sitzung import Bearbeitungssitzung

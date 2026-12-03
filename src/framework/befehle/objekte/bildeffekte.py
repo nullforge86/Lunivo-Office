@@ -2,10 +2,10 @@
 Oberfläche erhält unveränderliche Beschreibungen."""
 from __future__ import annotations
 
-from core.objekte import formen as modell
+from core.formatierung.effekte import VORGABE, ABSCHLUSS as modell_ABSCHLUSS
 from framework.schnittstellen.datentypen import EffektDaten, EffektWert
 
-ABSCHLUSS: tuple[tuple[str, str], ...] = tuple((art, name) for art, name in modell.ABSCHLUSS)       # die Abschlussarten des 3D-Formats
+ABSCHLUSS: tuple[tuple[str, str], ...] = tuple((art, name) for art, name in modell_ABSCHLUSS)       # die Abschlussarten des 3D-Formats
 
 
 def _wert_aus_kern(w: object) -> EffektWert:
@@ -23,4 +23,4 @@ def _aus_kern(fx: dict) -> EffektDaten:
 
 def vorgabe() -> EffektDaten:
     """Die Vorgabewerte je Effekt (``schatten``, ``reflektion``, ``leuchten``, ``weich``, ``d3``, ``drehung``)."""
-    return _aus_kern(modell.VORGABE)
+    return _aus_kern(VORGABE)

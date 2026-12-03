@@ -10,6 +10,7 @@ from .einfuegen_reiter import einfuegen_reiter_bauen
 from .ki_reiter import ki_reiter_bauen
 from .layout_reiter import layout_reiter_bauen
 from .start_reiter import start_reiter_bauen
+from .ueberpruefen_reiter import bauen
 
-__all__ = ["abschnitt_reiter_bauen", "alle", "anordnen_gruppe", "anordnen_knopf", "datei_reiter_bauen", "einfuegen_reiter_bauen", "k", "ki_reiter_bauen",
-           "layout_reiter_bauen", "start_reiter_bauen", "uebrige"]
+__all__ = ["abschnitt_reiter_bauen", "alle", "anordnen_gruppe", "anordnen_knopf", "datei_reiter_bauen", "einfuegen_reiter_bauen", "k",
+           "ki_reiter_bauen", "layout_reiter_bauen", "start_reiter_bauen", "uebrige", "bauen"]

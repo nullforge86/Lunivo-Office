@@ -3,7 +3,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QScrollArea, QToolButton, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE, FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD, RAND_TEXTEFFEKT_GITTER
 
 

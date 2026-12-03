@@ -6,10 +6,10 @@ from PySide6.QtCore import QTimer, QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QMessageBox
 
-from writer.anbindung import ansicht_einstellungen as ansicht_einstellungen
-from writer.anbindung.vorlagenordner import vorlagen_ordner
+from writer.anbindung import symbolleisten_statt_register, oberflaeche_zuruecksetzen
+from writer.anbindung import vorlagen_ordner
 from vcl.qt.widgets.dialoge.optionen import RegisterAnpassenDialog, SchnellzugriffDialog, OberflaecheDialog
-from vcl.qt.widgets.dialoge.optionen_hilfen import lade_json
+from vcl.qt.widgets.dialoge.optionen_seiten import lade_json
 from vcl.qt.widgets.ribbon.band_leiste import RegisterBand
 from vcl.qt.widgets.dialoge.bild import SymbolTauschenDialog
 
@@ -49,15 +49,15 @@ class OberflaecheAktionen:
             self.w.oberflaeche_aendern(d.wahl(), d.menue.isChecked())
 
     def leistenZeigen(self, k=None):
-        neu = "register" if ansicht_einstellungen.symbolleisten_statt_register(self.w.settings) else "symbolleisten"
+        neu = "register" if symbolleisten_statt_register(self.w.settings) else "symbolleisten"
         self.w.oberflaeche_aendern(neu, self.w.menubar_wanted)
 
-    def an_leistenZeigen(self): return ansicht_einstellungen.symbolleisten_statt_register(self.w.settings)
+    def an_leistenZeigen(self): return symbolleisten_statt_register(self.w.settings)
 
     def vorlagenZurueck(self, k=None):
         if QMessageBox.question(self.w, "Vorlagen zurücksetzen",
                                 "Register, Schnellzugriff und ausgetauschte Symbole auf die Vorgabe zurücksetzen?") != QMessageBox.Yes:
             return
-        ansicht_einstellungen.oberflaeche_zuruecksetzen(self.w.settings)
+        oberflaeche_zuruecksetzen(self.w.settings)
         self.w._symbole_anwenden()
         self.w.neu_bauen_band()

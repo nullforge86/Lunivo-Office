@@ -9,9 +9,9 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.schrift import text_label
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_ANBIETER
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

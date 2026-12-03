@@ -3,10 +3,10 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EinheitFeld
+from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld
 from vcl.qt.widgets.bausteine.abstaende import RAND_DIALOG_GRUPPE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.felder import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
 
 
 class _Positionen(QWidget):

@@ -1,7 +1,7 @@
 """Die Daten eines Diagramms als Tabelle für ein Tabellenprogramm: Zeilen bilden, Zeilen zurücklesen, Arbeitsdatei anlegen und aufräumen.
 
 Aufbau der Tabelle wie in der Vorlage: die erste Zeile nennt die Datenreihen (erste Zelle leer), jede weitere Zeile eine Rubrik mit ihren Werten.
-Geschrieben und gelesen wird über den Filter ``filter.xlsx``; die Arbeitsdatei liegt im Zwischenspeicher des Programms."""
+Geschrieben und gelesen wird über den Filter ``filter.docx.xlsx_tabellenblatt``; die Arbeitsdatei liegt im Zwischenspeicher des Programms."""
 from __future__ import annotations
 
 import os
@@ -9,8 +9,8 @@ import shutil
 import tempfile
 from collections.abc import Mapping
 
-from filter.xlsx import XlsxFehler, tabelle_lesen, tabelle_schreiben
-from framework.anbindung import fest
+from filter.docx import XlsxFehler, tabelle_lesen, tabelle_schreiben
+from framework.schnittstellen.datentypen import fest
 from system.pfade import cache_dir
 
 ORDNER = "diagrammdaten"                              # Unterordner im Zwischenspeicher

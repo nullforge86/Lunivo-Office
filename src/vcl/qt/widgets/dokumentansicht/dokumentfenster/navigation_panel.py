@@ -3,14 +3,17 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import QTimer, Qt, Signal
 from PySide6.QtWidgets import QListWidget, QStackedWidget, QWidget
-from writer.ueberpruefung.korrektur.band import VORLESEN
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche, Werkbank
+from writer.ueberpruefung.korrektur import VORLESEN
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche, Werkbank
 from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SEITENLEISTE_PANEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import SEITEN
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import TITEL
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_suche import NavigationSuche
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_kommentare import NavigationKommentare
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_ueberschriften import NavigationUeberschriften
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_aenderungen import NavigationAenderungen
 
 
 class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen, QWidget):

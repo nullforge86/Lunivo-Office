@@ -2,16 +2,15 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QSpinBox
-import vcl.qt.rendering.formen as E
 from vcl.qt.rendering import wordart as WE
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.schrift import SANS
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _Farbknopf, _ok
-from writer.anbindung import einfuegen_hilfen as _einfuegen_hilfen
+from writer.anbindung import wordart_vorlagen
 from vcl.qt.rendering.formen.bedienung import WORDART_STILE
 
 
@@ -25,7 +24,7 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(WORDART_STILE)
         self.stil.setCurrentText(stil)
         self.vorlage = Auswahlfeld(); self.vorlage.addItem("(eigener Stil)")
-        self.vorlage.addItems([n for n, *_r in _einfuegen_hilfen.wordart_vorlagen()])
+        self.vorlage.addItems([n for n, *_r in wordart_vorlagen()])
         self.vorlage.setCurrentIndex(0 if vorlage is None else vorlage + 1)
         self.schrift = zeilenfeld("frei", SANS); self.pt = QSpinBox(); self.pt.setRange(12, 200); self.pt.setValue(48)
         self.farbe = _Farbknopf(farbe)
@@ -60,7 +59,7 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         self.text = zeilenfeld("frei", text or "Ihr Text"); self.stil = Auswahlfeld(); self.stil.addItems(WORDART_STILE)
         self.stil.setCurrentText(stil)
         self.vorlage = Auswahlfeld(); self.vorlage.addItem("(eigener Stil)")
-        self.vorlage.addItems([n for n, *_r in _einfuegen_hilfen.wordart_vorlagen()])
+        self.vorlage.addItems([n for n, *_r in wordart_vorlagen()])
         self.vorlage.setCurrentIndex(0 if vorlage is None else vorlage + 1)
         self.schrift = zeilenfeld("frei", SANS); self.pt = QSpinBox(); self.pt.setRange(12, 200); self.pt.setValue(48)
         self.farbe = _Farbknopf(farbe)

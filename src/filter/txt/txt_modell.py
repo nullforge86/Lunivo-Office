@@ -1,7 +1,7 @@
 """Qt-freie Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core.dokument.Dokument``)."""
 from __future__ import annotations
 
-from filter.grenzen import pruefe_dateigroesse
+from filter.docx import pruefe_dateigroesse
 from core.dokument import DocumentIOError, Absatz, Lauf, neues_dokument, Tabelle
 
 

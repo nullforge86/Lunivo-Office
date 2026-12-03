@@ -331,4 +331,4 @@ def anbieter_modelle(url: str, schluessel: str = "") -> tuple[str, ...]:
 
 
 # Wort-Diff bleibt unter dem bisherigen Importpfad verfügbar.
-from framework.ki.aenderungen import STUECKE as _STUECKE, aenderungen, ersetze_ergebnis
+from framework.ki.chat import STUECKE as _STUECKE, aenderungen, ersetze_ergebnis

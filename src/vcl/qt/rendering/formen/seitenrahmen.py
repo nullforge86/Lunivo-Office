@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from PySide6.QtCore import QRectF
 
-from writer.anbindung import zeichnen as ZW
-from writer.anbindung.seitenrahmen import abstaende_pt  # noqa: F401  (Rechnung und Zeichnen: Kern; ``abstaende_pt`` für das Rahmenfenster)
+from writer.anbindung import seitenrahmen_rechteck, seitenrahmen_aus_zeichnen
+from writer.anbindung import abstaende_pt  # noqa: F401  (Rechnung und Zeichnen: Kern; ``abstaende_pt`` für das Rahmenfenster)
 from vcl.qt.rendering.formen.anzeige import raster_malen
 
 KUNST = (("", "(keine)"), ("stars", "Sterne"), ("hearts", "Herzen"), ("triangles", "Dreiecke"), ("gems", "Edelsteine"), ("zigZag", "Zickzack"))
@@ -24,10 +24,10 @@ def _raender_mm(page) -> tuple[float, float, float, float]:
 
 def rechteck(b: dict, page, seite: QRectF) -> QRectF:
     """Das Rechteck des Rahmens in Bildpunkten, auf einer Seite mit dem Rechteck ``seite`` (gerechnet im Kern)."""
-    return QRectF(*ZW.seitenrahmen_rechteck(b, _raender_mm(page), (seite.x(), seite.y(), seite.width(), seite.height())))
+    return QRectF(*seitenrahmen_rechteck(b, _raender_mm(page), (seite.x(), seite.y(), seite.width(), seite.height())))
 
 
 def zeichnen(p, b: dict, page, seite: QRectF) -> None:
     """Den Seitenrahmen auf eine Seite zeichnen (Linie in ihrer Art oder Kunstrahmen), über das Rendering-Backend."""
     raender, r = _raender_mm(page), (seite.x(), seite.y(), seite.width(), seite.height())
-    raster_malen(p, seite, lambda f: ZW.seitenrahmen(f, b, raender, r), rand=16.0)
+    raster_malen(p, seite, lambda f: seitenrahmen_aus_zeichnen(f, b, raender, r), rand=16.0)

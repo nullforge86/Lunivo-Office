@@ -13,21 +13,20 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QMenu
 
-from vcl.qt.rendering import formen as M, formen as S
+from vcl.qt.rendering import formen as M
 import writer.funktionen.objekte as MW
-from writer.anbindung.linie_daten import linienbreiten
+from writer.anbindung import linienbreiten
 from vcl.qt.rendering.formen import Linie
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
-from vcl.qt.widgets.bausteine.rahmen.linien import linien_menue_zeile, linien_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
+from vcl.qt.widgets.menues.dropdown.objektmenues.linien import linien_menue_zeile, linien_symbol
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
-from writer.anbindung.linie_daten import objekt_striche                        # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
+from writer.anbindung import objekt_striche                        # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_STIFT_FORMSTIL, STIFT_FORMSTIL_MAX
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_GROSS
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_OBJEKT, GROESSE_SPALTENRASTER_KACHEL, GROESSE_STRICHART_MENUEBILD, GROESSE_STRICHART_MENUESYMBOL, GROESSE_TEXTUR_MUSTER_KACHEL, GROESSE_VERLAUF_KACHEL, ICON_NORMAL
-import vcl.qt.rendering.formen as S_formen
 from vcl.qt.rendering.formen.bedienung import formstil
 
 
@@ -36,8 +35,8 @@ def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRI
 
 
 from vcl.qt.rendering.formen import textur_bild as _textur  # noqa: E402
-from writer.anbindung import formen_stile_daten as _formen_stile_daten
-import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.anbindung import zeilen, spalten as _formen_stile_daten_spalten
+from vcl.qt.widgets.objektwerkzeuge import art_gewaehlt
 
 
 TEXTUREN = [("papier", "Papier"), ("granit", "Granit"), ("holz", "Holz"), ("stoff", "Stoff"), ("marmor", "Marmor"), ("sand", "Sand")]
@@ -153,10 +152,10 @@ def formstil_zeichner(schluessel: str):
 
 def formstile(parent=None) -> RasterAuswahl:
     """Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“."""
-    m = RasterAuswahl(parent, spalten=len(_formen_stile_daten.spalten()), groesse=QSize(*GROESSE_SPALTENRASTER_KACHEL))
-    for z in range(len(_formen_stile_daten.zeilen())):
-        for s in range(len(_formen_stile_daten.spalten())):
-            m.kachel(f"z{z}{s}", f"{_formen_stile_daten.zeilen()[z]} – {_formen_stile_daten.spalten()[s][0]}", formstil_zeichner(f"z{z}{s}"))
+    m = RasterAuswahl(parent, spalten=len(_formen_stile_daten_spalten()), groesse=QSize(*GROESSE_SPALTENRASTER_KACHEL))
+    for z in range(len(zeilen())):
+        for s in range(len(_formen_stile_daten_spalten())):
+            m.kachel(f"z{z}{s}", f"{zeilen()[z]} – {_formen_stile_daten_spalten()[s][0]}", formstil_zeichner(f"z{z}{s}"))
     return m
 
 
@@ -166,7 +165,7 @@ def formstile_menue(parent, editor_holen) -> RasterAuswahl:
 
     def waehlen(k: str) -> None:
         ed = editor_holen()
-        if FO.art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
+        if art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
             ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))
         else:                                                                           # Bild, Textfeld, WordArt: Füllung und Rand
             w = formstil_werte(k)

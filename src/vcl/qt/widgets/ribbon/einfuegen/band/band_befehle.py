@@ -1,4 +1,4 @@
-"""Baustein „Einfügen“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+"""Baustein „Einfügen“ für ``Befehle`` (``vcl/qt/fenster/fenster/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 Aktionen und Klappen stehen je Funktionsgruppe in ``vcl/qt/widgets/ribbon/einfuegen/aktionen``, die festen Werte Qt-frei in
 ``writer/werkzeugleisten/einfuegen/aktionen``; die Objektbefehle (Formen, Diagramme, Bildschirmfoto …) in ``EinfuegenObjektBefehle``."""

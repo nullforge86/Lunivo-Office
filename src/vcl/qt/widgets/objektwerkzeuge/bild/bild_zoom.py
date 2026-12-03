@@ -12,10 +12,10 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QImage, QPixmap
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QScrollArea, QSizePolicy
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import abschnittstitel
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, HOEHE_LISTE_REITER, RAND_KEIN
 
 ZOOM_MIN, ZOOM_MAX = 10, 400

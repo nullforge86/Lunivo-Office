@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from writer import referenzwerkzeuge as RW
-from writer.anbindung import verzeichnis as _verzeichnis
+from writer.anbindung import toc_vorgabe
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.dialoge.verweise import InhaltsverzeichnisDialog
 
@@ -13,7 +13,7 @@ class EinfuegenVerzeichnisse:
         vorhandene mit den neuen Einstellungen neu."""
         if not self.ed:
             return
-        d = InhaltsverzeichnisDialog(self.w, _bearbeiten.toc_optionen(self.ed.kennung) or _verzeichnis.toc_vorgabe())
+        d = InhaltsverzeichnisDialog(self.w, _bearbeiten.toc_optionen(self.ed.kennung) or toc_vorgabe())
         if d.exec() and not RW.verweise_befehle(self.ed.kennung).verzeichnis_einfuegen("toc", d.ergebnis()):
             self.w.statusBar().showMessage("Im Dokument gibt es keine Überschriften. Legen Sie sie mit Verweise ▸ Inhaltsverzeichnis "
                                            "(Ebene 1–9) oder den Formatvorlagen „Überschrift 1–9“ fest.", 6000)

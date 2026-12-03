@@ -3,9 +3,9 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from writer.anbindung import zahlformat as Z
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from writer.anbindung import typen_aus_zahlformat, zahl_text
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.bausteine.abstaende import EINFUEGEN_TYP_ZEILEN
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SEITENLEISTE, ZUGABE_LISTE
@@ -22,7 +22,7 @@ class ZahlDialog(PanelFaehig, QDialog):
         self.zahl = zeilenfeld("standard", name="Zahl")
         v.addWidget(_titel("&Zahl", self.zahl)); v.addWidget(self.zahl)
         self.typ = QListWidget(); self.typ.setAccessibleName("Zahlentyp")
-        for k, t in Z.typen():
+        for k, t in typen_aus_zahlformat():
             it = QListWidgetItem(t); it.setData(Qt.UserRole, k); self.typ.addItem(it)
         self.typ.setCurrentRow(0)
         self.typ.setMinimumHeight(self.typ.sizeHintForRow(0) * EINFUEGEN_TYP_ZEILEN + ZUGABE_LISTE)
@@ -39,7 +39,7 @@ class ZahlDialog(PanelFaehig, QDialog):
         text = self.zahl.text().strip().replace(".", "")
         if not text.isdigit():
             raise ValueError("Bitte eine ganze Zahl eingeben.")
-        return Z.zahl_text(int(text), self.typ.currentItem().data(Qt.UserRole))
+        return zahl_text(int(text), self.typ.currentItem().data(Qt.UserRole))
 
     def _pruefen(self) -> None:
         try:

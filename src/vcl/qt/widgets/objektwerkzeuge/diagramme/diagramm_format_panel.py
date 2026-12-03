@@ -25,15 +25,15 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QLabel, QTabBar, QLineEdit, QRadioButton, QWidget
 from vcl.qt.widgets.bausteine.farben import Farbe
-import writer.funktionen.objekte as F
+from writer.objektwerkzeuge.diagramme import diagramm_strichtypen, diagramm_pfeile, diagramm_pfeil_groessen
 from vcl.qt.rendering import wordart as T
 from vcl.qt.widgets.objektwerkzeuge.bild import AlternativtextAbschnitt
 from vcl.qt.widgets.dialoge.formatierung import AutoFelderMixin
 from vcl.qt.widgets.dialoge.formatierung import NurDreiEffekteMixin
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbFeld
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
 from vcl.qt.widgets.menues.dropdown.objektmenues import KopfMenueMixin
 from vcl.qt.widgets.menues.dropdown import TeilMenueKnopf
-from vcl.qt.widgets.bausteine.interaktion.felder import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
@@ -114,9 +114,9 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         self.l_kombi.gewaehlt.connect(lambda *_: (self._linie_waehlen(), self._neu()))
         self.k_wahl.breite.hide(); self.k_wahl.art.hide()                  # sie bleiben die Datenhalter der Basis; sichtbar sind Zähler und Strichauswahl
         self.k_art.clear()
-        for k, n in F.diagramm_strichtypen():
+        for k, n in diagramm_strichtypen():
             self.k_art.addItem(n, k)
-        self.s_art = StrichAuswahl([(k, _strich_zeichner(k), n) for k, n in F.diagramm_strichtypen()])
+        self.s_art = StrichAuswahl([(k, _strich_zeichner(k), n) for k, n in diagramm_strichtypen()])
         self.s_art.gewaehlt.connect(lambda k: self.k_art.setCurrentIndex(max(0, self.k_art.findData(k))))
         self.k_art.currentIndexChanged.connect(lambda *_: self.s_art.setze(str(self.k_art.currentData())))
         self.s_breite = SchrittFeld(0, 1584, "pt", 0.25, 2, 0.75)
@@ -132,8 +132,8 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         f.zeile("Verknüpfungstyp:", self.l_verknuepfung)
         # Pfeile (wie in der Vorlage in der Linie, immer zu sehen, grau außer bei Linienreihen): je Pfeil Art und Größe
         self._linienreihe = False
-        self.p_anfang, self.p_ende = _combo(F.diagramm_pfeile()), _combo(F.diagramm_pfeile())
-        self.p_groesse_anfang, self.p_groesse_ende = _combo(F.diagramm_pfeil_groessen()), _combo(F.diagramm_pfeil_groessen())
+        self.p_anfang, self.p_ende = _combo(diagramm_pfeile()), _combo(diagramm_pfeile())
+        self.p_groesse_anfang, self.p_groesse_ende = _combo(diagramm_pfeil_groessen()), _combo(diagramm_pfeil_groessen())
         self.l_pfeil_anfang, self.l_pfeil_ende = QLabel("Anfangspfeil:"), QLabel("Endpfeil:")
         for l, a, g in ((self.l_pfeil_anfang, self.p_anfang, self.p_groesse_anfang), (self.l_pfeil_ende, self.p_ende, self.p_groesse_ende)):
             f.zeile(l, a); f.zeile("Größe:", g)

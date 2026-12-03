@@ -14,7 +14,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QToolButton
 
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
+from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
 from vcl.qt.widgets.menues.dropdown.objektmenues.layout_optionen import LayoutOptionen
 from vcl.qt.widgets.bausteine.symbole.medien import umbruch_zeichner
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_OBJEKTLAYOUT_KACHEL, GROESSE_SCHLIESSEN_KNOPF, RAND_KEIN

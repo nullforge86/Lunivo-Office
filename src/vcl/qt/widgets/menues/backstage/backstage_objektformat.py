@@ -4,12 +4,12 @@ from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from vcl.qt.rendering.formen import bild_kodieren
 from vcl.qt.rendering.formen import bild_aus_datei
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from vcl.qt.rendering import formen as BL, smartart as SA, diagramme as F, diagramme as T
-import vcl.qt.rendering.formen.freiobjekt as FO
+from vcl.qt.rendering import formen as BL
+from vcl.qt.widgets.objektwerkzeuge import art_gewaehlt, ziel as FO_ziel, daten_lesen, text_werte_lesen, aendern_aus_frei_objekt, text_werte_anwenden
 import vcl.qt.rendering.diagramme as D
 from writer.werte import px_zu_mm as px_to_mm, mm_zu_px as mm_to_px
-from vcl.qt.rendering.diagramme.bedienung import diagramm_teil_format_lesen, teil_name, teil_gewaehlt
-from vcl.qt.rendering.smartart.bedienung import format_setzen, format_lesen
+from vcl.qt.widgets.objektwerkzeuge.diagramme import diagramm_teil_format_lesen, teil_name, teil_gewaehlt
+from vcl.qt.widgets.objektwerkzeuge import format_setzen, format_lesen
 
 
 class BackstageObjektformatBaustein:
@@ -49,7 +49,7 @@ class BackstageObjektformatBaustein:
 
     def formatierung_seitenleiste(self, reiter: int = 0) -> None:
         """Zahnrad am Diagramm und „Formatieren“ im Rechtsklick-Menü: die Seitenleiste „Formatierung“ passend zum gewählten Objekt."""
-        art = FO.art_gewaehlt(self.current_editor()) if self.current_editor() is not None else None
+        art = art_gewaehlt(self.current_editor()) if self.current_editor() is not None else None
         if art == "diagramm":
             self.diagrammformat_seitenleiste()
         elif art == "smartart" and hasattr(self, "smartartformat_seitenleiste"):
@@ -90,8 +90,8 @@ class BackstageObjektformatBaustein:
 
     def _diagramm_werte(self, e) -> dict | None:
         """Die Werte für die Seitenleiste „Formatierung“ des gewählten Diagrammteils (None ohne markiertes Diagramm)."""
-        z = FO.ziel(e) if e is not None else None
-        d = FO.daten_lesen(e, "diagramm") if e is not None else None
+        z = FO_ziel(e) if e is not None else None
+        d = daten_lesen(e, "diagramm") if e is not None else None
         if d is None or z is None:
             return None
         teil = teil_gewaehlt(e) or "diagrammbereich"
@@ -121,7 +121,7 @@ class BackstageObjektformatBaustein:
             if ed is not None and obj:
                 self.befehle._dg_set(**obj)
             if ed is not None and gr:
-                FO.aendern(ed, "diagramm", breite=mm_to_px(gr["breite_mm"]), hoehe=mm_to_px(gr["hoehe_mm"]))
+                aendern_aus_frei_objekt(ed, "diagramm", breite=mm_to_px(gr["breite_mm"]), hoehe=mm_to_px(gr["hoehe_mm"]))
             if ed is not None and dreh is not None:
                 BL.frei_aendern(ed, BL.bildlayout_ziel(ed), dreh=float(dreh) % 360.0)
             if angaben:
@@ -161,16 +161,16 @@ class BackstageObjektformatBaustein:
 
 
     def _objekt_text_verbinden(self) -> None:
-        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``)."""
+        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``)."""
         panel = self.sidebar.objekt_panel
         if panel is None:
             return
         if getattr(panel, "_objekt_text_verbunden", False):
             panel.text_geaendert.disconnect()
         panel._objekt_text_verbunden = True
-        panel.text_geaendert.connect(lambda w: FO.text_werte_anwenden(self.current_editor(), w) if self.current_editor() is not None else None)
+        panel.text_geaendert.connect(lambda w: text_werte_anwenden(self.current_editor(), w) if self.current_editor() is not None else None)
         e = self.current_editor()
-        w = FO.text_werte_lesen(e) if e is not None else None
+        w = text_werte_lesen(e) if e is not None else None
         if w is not None:
             panel.setze_text(w)
 
@@ -223,7 +223,7 @@ class BackstageObjektformatBaustein:
             return
         if getattr(e, "_frei_sel", None) is None:
             return
-        art = FO.art_gewaehlt(e)
+        art = art_gewaehlt(e)
         ziel = art if art in ("diagramm", "smartart") else "objekt"
         if ziel not in offen:
             self.formatierung_seitenleiste()                         # anderer Bereich offen: der passende ersetzt ihn

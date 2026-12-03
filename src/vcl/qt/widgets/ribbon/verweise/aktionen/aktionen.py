@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QMessageBox
 
-from writer.anbindung.verweise_konstanten import zitierweisen_namen
+from writer.anbindung import zitierweisen_namen
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
 from vcl.qt.widgets.dialoge.verweise import IndexeintragDialog

@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from PySide6.QtGui import QImage
 from PySide6.QtCore import QRectF
-from writer.anbindung import zeichnen as ZW
-from writer.funktionen.objekte import knotentext as _knotentext, knoten_von
+from writer.anbindung import smartart_beginnen
+from writer.objektwerkzeuge.smartart import knotentext as _knotentext, knoten_von
 import vcl.qt.rendering.smartart.smartart_zeichnen as zeichner
 
 
@@ -13,7 +13,7 @@ def zeichnen_mit_knoten(daten: dict) -> tuple[QImage, dict[str, QRectF]]:
 
     kn = knoten_von(daten)
     pts = [(k["ebene"], _knotentext(k)) for k in kn] or [(0, "…")]
-    ZW.smartart_beginnen(kn, [k.get("format") for k in kn], daten.get("format") or {})
+    smartart_beginnen(kn, [k.get("format") for k in kn], daten.get("format") or {})
     zeichner._ZU.update(stil=int(daten.get("stil", 1)), rtl=bool(daten.get("rtl")), b=520, reg={}, ids=[k["id"] for k in kn], hier=daten.get("hierarchie", "standard"),
                         bilder=[k.get("bild") for k in kn], bildreg={}, punktreg={})
     img = zeichner._ZEICHNER.get(daten.get("layout", "Liste"), zeichner._pyramide)(daten, pts, 520)

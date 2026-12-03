@@ -1,4 +1,4 @@
-"""Skala: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
+"""Skala: aus ``core.diagramme.typen.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 import math
 

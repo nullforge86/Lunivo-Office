@@ -6,13 +6,13 @@ import json
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QListWidget, QListWidgetItem, QWidget
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from writer.werkzeugleisten.reiterplan import reiterplan as plan
+from writer.hauptfenster import reiterplan as plan
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KNOEPFE, HOEHE_LISTE_REITER, ICON_GROSS
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.dialoge.optionen_hilfen import erklaer_satz, lade_json, IMMER
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz, lade_json, IMMER
 from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
 
 

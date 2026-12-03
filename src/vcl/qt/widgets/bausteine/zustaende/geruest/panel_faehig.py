@@ -1,0 +1,40 @@
+"""Zusatzfenster, die sich in der Seitenleiste zeigen: ``PanelFaehig`` für das Fenster und ``leiste_fuer``, das die passende Leiste findet.
+
+Die Seite selbst, in der das Fenster dann liegt, ist ``ZusatzPanel`` (``vcl/qt/widgets/seitenleisten/panel/zusatz_panel.py``)."""
+from __future__ import annotations
+
+from PySide6.QtWidgets import QApplication, QDialog
+
+
+def leiste_fuer(d: QDialog):
+    """Die Seitenleiste, in der ``d`` sich zeigen soll — oder None (dann wie bisher als Fenster): Panels aus, kein Hauptfenster, oder ein anderes Fenster hält schon den Fokus."""
+    el = d.parentWidget()
+    if el is None or QApplication.activeModalWidget() is not None:
+        return None
+    fenster = el.window()
+    arbeit = getattr(fenster, "arbeit", None)
+    if not fenster.isVisible() or (arbeit is not None and arbeit.isHidden()):         # zum Beispiel bei geöffneter Datei-Ansicht: die Seitenleiste wäre verdeckt
+        return None
+    leiste = getattr(fenster, "sidebar", None)
+    if getattr(fenster, "zusatz_seite", "rechts") == "links":                           # der Klick kam aus der linken Leiste: dort zeigen
+        links = getattr(fenster, "navigation", None)
+        if links is not None and links.isVisible() and hasattr(links, "zusatz_ausfuehren"):
+            leiste = links
+    if leiste is None or not hasattr(leiste, "zusatz_ausfuehren"):
+        return None
+    st = getattr(fenster, "settings", None)
+    if st is not None and not st.get_bool("ui/zusatz_panels", True):
+        return None
+    return leiste
+
+
+class PanelFaehig:
+    """Zusatzfenster (Einstellungen, die man selten braucht): ``exec()`` zeigt sie in der Seitenleiste statt über dem Text.
+    ``class MeinDialog(PanelFaehig, QDialog)``; ein Fenster mit festem Platzbedarf kann ``kompakt_machen()`` anbieten."""
+    ALS_PANEL = True
+
+    def exec(self):
+        leiste = leiste_fuer(self)
+        if leiste is None:
+            return super().exec()
+        return QDialog.Accepted if leiste.zusatz_ausfuehren(self) else QDialog.Rejected

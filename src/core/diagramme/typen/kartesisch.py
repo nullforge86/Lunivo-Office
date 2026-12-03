@@ -1,4 +1,4 @@
-"""Kartesisch: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
+"""Kartesisch: aus ``core.diagramme.typen.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 import math
 from core.geometrie import Point, Rect

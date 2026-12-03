@@ -2,12 +2,12 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QTableWidget, QTableWidgetItem, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, FlussLayout
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_TABELLE, HOEHE_LISTE_MITTEL
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 
 
 class DiagrammDatenDialog(PanelFaehig, QDialog):

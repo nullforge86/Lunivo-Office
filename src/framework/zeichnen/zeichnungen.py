@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.schnittstellen import BlasenSchrift
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen, _rect
 import core.layout.drucklayout.ausgabe.objekte as blasen
@@ -13,9 +13,9 @@ import core.layout.drucklayout.ausgabe.text as W
 from core.formatierung.schrift import standard_engine
 from core.layout.drucklayout.ausgabe.objekte import zeichne_linie, zeichne_rahmen, zeichne_platzhalter, zeichne_bild
 from core.layout.drucklayout.ausgabe.seite import zeichne, rechteck, zeichnen
-from core.dokument.abschnitte.deckblatt import zeichnen_mit, grafik
+from core.formatvorlagen.seiten import zeichnen_mit, grafik
 from core.layout.drucklayout.ausgabe.bild import svg_zeichnen
-from core.layout.drucklayout.ausgabe.diagramm.zeichner import zeichne_diagramm
+from core.diagramme.typen import zeichne_diagramm
 from core.objekte.anordnung import FillStyle, ImageObject, StrokeStyle, Transform
 from core.geometrie import Point
 from core.layout.drucklayout.ausgabe.text import zeichne_text_mit_effekt

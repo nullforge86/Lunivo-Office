@@ -3,10 +3,10 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import spin as _spin
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.interaktion.felder import spin as _spin
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 
 
 class BildGroesseDialog(PanelFaehig, QDialog):

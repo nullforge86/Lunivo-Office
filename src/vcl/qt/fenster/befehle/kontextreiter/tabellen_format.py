@@ -9,10 +9,10 @@ from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from writer import referenzwerkzeuge as RW
 from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
-from writer.anbindung import tabellenstil as TS
+from writer.anbindung import vorlagen_aus_tabellenstil
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.werte import px_zu_mm as px_to_mm
 
@@ -72,7 +72,7 @@ class TabellenFormatBefehle:
     # Tabellenformatvorlagen und Formatoptionen
     def menue_tabelleVorlagen(self):
         m = MenueListe()
-        for n, (kopf, _s, streifen, _r) in TS.vorlagen().items():
+        for n, (kopf, _s, streifen, _r) in vorlagen_aus_tabellenstil().items():
             m.eintrag(n, lambda n=n: self._tabelle_vorlage(n), symbol=farbfeld(kopf or streifen or Farbe.WEISS))
         return m
 

@@ -12,7 +12,7 @@ from PySide6.QtGui import QColor, QLinearGradient, QPainter, QPen, QPixmap
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SMARTART_STIL_BAND, GROESSE_SMARTART_STIL_POPUP, STIFT_BETONT
-import writer.funktionen.objekte as SW
+from writer.objektwerkzeuge.smartart import katalog
 from .smartart_menues import _sa
 
 BAND_KACHEL = QSize(*GROESSE_SMARTART_STIL_BAND)
@@ -52,7 +52,7 @@ def stil_bild_org(nr: int, groesse: QSize = BAND_KACHEL, blau: str | None = None
 
 
 def stile_menue_org(b) -> RasterAuswahl:
-    stile = SW.katalog().stile
+    stile = katalog().stile
     m = RasterAuswahl(b.w, spalten=len(stile), groesse=POPUP_KACHEL)
     aktuell = _sa(b).get("stil", 1)
     for i, name in enumerate(stile):
@@ -62,5 +62,5 @@ def stile_menue_org(b) -> RasterAuswahl:
 
 
 def stile_galerie_org(b) -> dict:
-    return {"kacheln": [(name, stil_bild_org(i), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(SW.katalog().stile)],
+    return {"kacheln": [(name, stil_bild_org(i), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(katalog().stile)],
             "menue": stile_menue_org(b), "name": "SmartArt-Stile"}

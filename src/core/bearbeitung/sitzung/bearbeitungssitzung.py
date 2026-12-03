@@ -25,10 +25,10 @@ from __future__ import annotations
 
 from core.dokument import Auswahl, Dokument, neues_dokument
 from core.dokument import pruefe_dokument
-from core.dokument.abschnitte.bearbeitung import AbschnittTeil
+from core.bearbeitung.abschnittsbearbeitung import AbschnittTeil
 from core.auswahl.text import AuswahlTeil
 from core.suche.ersetzen import ErsatzTeil
-from core.formatierung.bearbeitung import FormatTeil
+from core.bearbeitung.formatbearbeitung import FormatTeil
 from core.objekte.basis import ObjektTeil
 from core.suche.textsuche import SuchTeil
 from core.tabellen.modell import TabellenTeil

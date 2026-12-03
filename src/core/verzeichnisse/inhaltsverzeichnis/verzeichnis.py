@@ -12,7 +12,7 @@ from __future__ import annotations
 from core.dokument import Auswahl, Position
 from core.formatvorlagen import ueberschriftsebene
 from core.geometrie import mm_to_px
-from core.suche.textsuche import offset_zu_position, position_zu_offset
+from core.dokument import offset_zu_position, position_zu_offset
 from core.referenzen.querverweise import aus_text, lesezeichen_liste
 from core.verzeichnisse.inhaltsverzeichnis.verzeichnis_kern import index_zeilen_bilden
 from core.referenzen.literaturverzeichnis import literaturverzeichnis

@@ -5,11 +5,11 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog
 from vcl.qt.rendering.formen import Linie
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import PT_MM, EinheitFeld
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
+from vcl.qt.widgets.bausteine.interaktion.felder import PT_MM, EinheitFeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_RAHMENABSTAND, HOEHE_BEREICH_MITTEL
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
 from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_hilfen import _blatt_vorschau
 
 

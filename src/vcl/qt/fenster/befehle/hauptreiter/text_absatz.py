@@ -5,15 +5,14 @@ from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
 from vcl.qt.rendering.formen import Linie  # noqa: F401
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
-from vcl.qt.widgets.menues.dropdown.auswahl.rahmen import RahmenMenue
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl import RahmenMenue
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl  # noqa: F401
 from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
-import vcl.qt.widgets.bausteine.farben as BF  # noqa: F401
 from vcl.qt.widgets.dialoge.dokument import SortierenDialog
 from vcl.qt.widgets.dialoge.listen import ListenDialog
 from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 from vcl.qt.widgets.menues.dropdown import MenueListe
 import vcl.qt.schrift as S
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog

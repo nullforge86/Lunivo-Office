@@ -17,7 +17,7 @@ from PySide6.QtWidgets import QStackedWidget, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
-from writer.werkzeugleisten.register import lade_register
+from writer.werkzeugleisten import lade_register
 
 NICHT_DA = "{} — in der nativen Fassung noch nicht umgesetzt"
 MIN_KNOPF = 36                                                  # kleinste Breite eines Bandknopfes in px

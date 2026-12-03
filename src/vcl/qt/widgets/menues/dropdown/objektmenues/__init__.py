@@ -15,9 +15,11 @@ from .smartart_stil_kacheln import stile_galerie_org
 from .text_kopf_menue_mixin import TextKopfMenueMixin
 from .schnelllayouts import SCHNELLLAYOUTS, SCHNELLLAYOUT_ANZEIGE
 from .band_register import FELDER, GALERIEN, KLAPPEN
+from .linien import Linie, LinienWahl, linien_menue_zeile, linien_symbol
 
 __all__ = ["FELDER", "FuellMenue", "FuellPalette", "GALERIEN", "KLAPPEN", "KonturMenue", "KopfMenueMixin", "LayoutOptionenObjekt", "SCHNELLLAYOUTS",
            "SCHNELLLAYOUT_ANZEIGE", "TEXTUREN", "TextKopfMenueMixin", "diagramm_strichbild", "elemente_popup", "filter_popup", "formstil_werte",
            "formstil_zeichner", "formstile", "formstile_menue", "fuell_bild", "fuell_menue", "graduell_paar", "linien_bild", "linien_menue",
            "linien_schluessel", "miniatur", "smartart_form_menue", "smartart_hierarchie_menue", "smartart_layout_menue", "smartart_level_menue",
-           "stile_galerie_org", "stile_menue", "stile_popup", "zeichne_miniatur", "zuschneiden_menue"]
+           "stile_galerie_org", "stile_menue", "stile_popup", "zeichne_miniatur", "zuschneiden_menue", "Linie", "LinienWahl", "linien_menue_zeile",
+           "linien_symbol"]

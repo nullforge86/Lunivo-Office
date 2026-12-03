@@ -5,15 +5,15 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont, QPixmap
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem, QMessageBox
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, abschnittstitel
-from writer.anbindung import bausteine
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from writer.anbindung import hinzufuegen, entfernen, standard_aus_bausteine, laden, einfuegen
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_EINFUEGEN_VORSCHAU_PT, SCHRIFT_GRUPPENKOPF_FAKTOR
 from vcl.qt.widgets.bausteine.schrift import SERIF
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_EINFUEGEN_GROSS, HOEHE_BEREICH_MITTEL, HOEHE_LISTE_HOCH, RAND_ZEILE
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 
 
 class BausteinDialog(PanelFaehig, QDialog):
@@ -53,7 +53,7 @@ class BausteinDialog(PanelFaehig, QDialog):
 
     def _fuellen(self, wahl: str | None = None) -> None:
         self.liste.clear()
-        gruppen = (("Standard", bausteine.standard()), ("Eigene", bausteine.laden()))
+        gruppen = (("Standard", standard_aus_bausteine()), ("Eigene", laden()))
         for titel, eintraege in gruppen:
             if not eintraege:
                 continue
@@ -134,7 +134,7 @@ class BausteinDialog(PanelFaehig, QDialog):
 
     def _fuellen(self, wahl: str | None = None) -> None:
         self.liste.clear()
-        gruppen = (("Standard", bausteine.standard()), ("Eigene", bausteine.laden()))
+        gruppen = (("Standard", standard_aus_bausteine()), ("Eigene", laden()))
         for titel, eintraege in gruppen:
             if not eintraege:
                 continue
@@ -201,18 +201,18 @@ class BausteinDialog(PanelFaehig, QDialog):
             if not ok or not n.strip():
                 return
             n = n.strip()
-        if any(b.name == n for b in bausteine.standard()):
+        if any(b.name == n for b in standard_aus_bausteine()):
             QMessageBox.information(self, "Textbaustein", "Dieser Name gehört zu einem mitgelieferten Baustein. Bitte einen anderen wählen.")
             return
-        bausteine.hinzufuegen(self.ed.kennung, n, self.kuerzel.text())
+        hinzufuegen(self.ed.kennung, n, self.kuerzel.text())
         self._fuellen(n)
 
     def _weg(self) -> None:
         b = self._aktuell()
         if b and not b.standard:
-            bausteine.entfernen(b.name); self._fuellen()
+            entfernen(b.name); self._fuellen()
 
     def _einfuegen(self) -> None:
         b = self._aktuell()
         if b:
-            self.ed.ansicht._befehl(lambda: bausteine.einfuegen(self.ed.kennung, b)); self.accept()
+            self.ed.ansicht._befehl(lambda: einfuegen(self.ed.kennung, b)); self.accept()

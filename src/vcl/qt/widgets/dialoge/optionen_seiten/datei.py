@@ -4,21 +4,21 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
-from writer.anbindung import schriften as standard_datenbank, wiederherstellung, dateizugriff as sicher_schreiben
+from writer.anbindung import familien, recovery_dir, sicherungs_ordner
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
 
 import os
 from PySide6.QtWidgets import QComboBox, QLineEdit, QMessageBox, QPushButton, QSpinBox
-from writer.anbindung import autokorrektur as autokorrektur
+from writer.anbindung import schalter
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dokumentansicht.bearbeitung import EINFUEGE_MODI
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import EINHEITEN, set_einheit
+from vcl.qt.widgets.bausteine.interaktion.felder import EINHEITEN, set_einheit
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from writer.anbindung.orte import data_dir
+from writer.anbindung import data_dir
 
 
 anmelden("optionen", "schreiben", "optionen.seite.schreiben", "_schreiben", 30)
@@ -34,7 +34,7 @@ class DateiSeiten:
         p = _Seite(self.w, titel)
         f = p.gruppe(_t("optionen.datei.schrift_fuer_neuen_text"))
         fam = Auswahlfeld(); fam.setEditable(True)
-        fam.addItems(standard_datenbank.familien())
+        fam.addItems(familien())
         fam.setCurrentText(p.s.get("standard/schrift", "Liberation Sans"))
         fam.currentTextChanged.connect(lambda t: p.s.set("standard/schrift", t))
         fam.setAccessibleName(_t("optionen.datei.schrift_fuer_neuen_text"))
@@ -51,11 +51,11 @@ class DateiSeiten:
         e = p.mehr()
         f = p.unter(e, _t("optionen.datei.autokorrektur_gross_und_kleinschreibung"))
         for name in ("akSatzGross", "akWochentage", "akFeststelltaste", "akOrdnungszahlen"):
-            std, text = autokorrektur.schalter()[name]
+            std, text = schalter()[name]
             p.haken(f, "schreibhilfe/" + name, text, std)
         f = p.unter(e, _t("optionen.datei.autokorrektur_zeichen"))
         for name in ("akAnfuehrung", "akGedankenstrich", "akAuslassung"):
-            std, text = autokorrektur.schalter()[name]
+            std, text = schalter()[name]
             p.haken(f, "schreibhilfe/" + name, text, std)
         p.haken(f, "schreibhilfe/akPfade", _t("optionen.datei.internet_und_netzwerkpfade_durch_hyperli"), True)
         f = p.unter(e, _t("optionen.datei.autokorrektur_einzuege_und_leerzeichen"))
@@ -132,7 +132,7 @@ class DateiSeiten:
 
     def _zwischenstaende_loeschen(self):
         import shutil
-        ordner = wiederherstellung.recovery_dir()
+        ordner = recovery_dir()
         if QMessageBox.question(self, _t("optionen.datei.zwischenstaende_loeschen"), _t("optionen.datei.alle_gesicherten_zwischenstaende_in_0_wi").format(ordner)) != QMessageBox.Yes:
             return
         n = 0
@@ -149,7 +149,7 @@ class DateiSeiten:
     def _sicherungskopien_oeffnen(self):
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
-        ordner = sicher_schreiben.sicherungs_ordner()
+        ordner = sicherungs_ordner()
         os.makedirs(ordner, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(ordner))
 

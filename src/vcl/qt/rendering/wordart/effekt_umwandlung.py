@@ -1,7 +1,7 @@
 """Umwandlung zwischen den unveränderlichen Effektbeschreibungen des Frameworks und den Wörterbüchern, mit denen die Darstellung der Effekte arbeitet."""
 from __future__ import annotations
 
-from writer.funktionen.objekte import EffektDaten
+from writer.objektwerkzeuge.wordart import EffektDaten
 
 
 def _wert_zu_dict(w):

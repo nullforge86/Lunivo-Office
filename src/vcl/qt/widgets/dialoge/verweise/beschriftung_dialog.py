@@ -9,17 +9,17 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QDialog
 
-from writer.anbindung.verweise_konstanten import beschriftungs_bezeichnungen
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
+from writer.anbindung import beschriftungs_bezeichnungen
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MIN_ZEICHEN
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.dialoge.verweise.dialog_hilfen import titel as _titel
 from vcl.qt.widgets.dialoge.verweise.nummerierung_dialog import NummerierungDialog
 

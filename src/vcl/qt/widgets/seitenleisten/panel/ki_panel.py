@@ -9,13 +9,13 @@ from PySide6.QtWidgets import QWidget
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 
 from writer.funktionen.ki import kern_von
-from writer.anbindung import ki_markdown as ki_markdown
+from writer.anbindung import hat_struktur, normalisieren
 from vcl.qt.widgets.seitenleisten.chat import TITEL_DOKUMENT, TITEL_KI, FehlerKarte, KiBlase, NutzerBlase
 from vcl.qt.widgets.seitenleisten.chat import ChatEingabeKasten      # ChatEingabe bleibt hier importierbar
 from vcl.qt.widgets.seitenleisten.chat import ChatLeerzustand
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_MITTEL, RAND_CHAT
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 
 
@@ -159,8 +159,8 @@ class ChatPanel(QWidget):
     def _teil_label_format(self, teil: str) -> None:
         """Streaming-Text wie die fertige Antwort: mit Struktur als Markdown (Qt, ``ki_markdown``), sonst einfacher Text — nie Markup."""
         lb = self._teil_label
-        if teil and ki_markdown.hat_struktur(teil):
-            lb.setTextFormat(Qt.MarkdownText); lb.setText(ki_markdown.normalisieren(teil))
+        if teil and hat_struktur(teil):
+            lb.setTextFormat(Qt.MarkdownText); lb.setText(normalisieren(teil))
         else:
             lb.setTextFormat(Qt.PlainText); lb.setText(teil or "Die KI schreibt …")
 

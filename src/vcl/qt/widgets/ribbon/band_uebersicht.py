@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QLabel, QScrollArea, QToolButton, QWidget
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe, spalte
 from vcl.qt.widgets.ribbon.band_bausteine import _GruppenTrenner
-from writer.werkzeugleisten.gruppen import kacheln, uebersicht
+from writer.werkzeugleisten import kacheln, uebersicht
 
 
 @dataclass

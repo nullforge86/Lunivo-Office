@@ -1,4 +1,4 @@
-"""Baustein „Texttools“ (Kontext-Reiter für WordArt und Textfeld) für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``).
+"""Baustein „Texttools“ (Kontext-Reiter für WordArt und Textfeld) für ``Befehle`` (``vcl/qt/fenster/fenster/befehlsliste.py``).
 
 Alle ``tt…``-Befehle ändern die Angaben des markierten freien Objekts über ``vcl/qt/rendering/formen``; die Form (Füllung, Kontur,
 Effekte, Formstile) nutzt dieselben Wege und Menüs wie der Reiter Zeichentools. Aktionen und Klappen stehen je Funktionsgruppe in

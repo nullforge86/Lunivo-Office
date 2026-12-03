@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 from collections.abc import Mapping
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 from core.dokument import LISTEN_EBENEN, ListenEbene, AUFZAEHLUNGEN
 from core.listen import PLATZHALTER, ZEICHEN_DER_AUFZAEHLUNG

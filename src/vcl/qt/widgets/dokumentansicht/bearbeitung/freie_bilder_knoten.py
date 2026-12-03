@@ -1,5 +1,5 @@
 """Frei positionierte Bilder im Editor: Teile eines Diagramms und Knoten eines SmartArt — Lage der Knoten, Teil bzw. Knoten per Klick wählen,
-Tooltip des Teils unter der Maus, Text im Knoten schreiben (Eingabefeld). Die Fachlogik liegt in ``vcl/qt/rendering/diagramme/bedienung/diagramm_teile.py`` und
+Tooltip des Teils unter der Maus, Text im Knoten schreiben (Eingabefeld). Die Fachlogik liegt in ``vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_teile.py`` und
 ``core/objekte/smartart/``; hier steht nur die Bedienung im Editor. Zusammengesetzt wird in ``freie_bilder_bedienung.py`` (``FreieBilderMixin``).
 """
 from __future__ import annotations
@@ -16,11 +16,9 @@ from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import GR
 from vcl.qt.rendering.formen import bild_aus_datei
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from vcl.qt.rendering.diagramme.bedienung import teil_bei, teil_waehlen, teil_geo_gemerkt
-from vcl.qt.rendering.smartart.bedienung import (
-    knoten_text_setzen, knoten_text, knoten_zeilen_setzen, knoten_zeilen, knoten_waehlen, bildfeld_bei, punktfeld_bei, knoten_bei, knoten_bild_setzen,
-    knoten_bild,
-)
+from vcl.qt.widgets.objektwerkzeuge.diagramme import teil_bei, teil_waehlen, teil_geo_gemerkt
+from vcl.qt.widgets.objektwerkzeuge import (knoten_text_setzen, knoten_text, knoten_zeilen_setzen, knoten_zeilen, knoten_waehlen, bildfeld_bei, punktfeld_bei, knoten_bei,
+    knoten_bild_setzen, knoten_bild)
 
 
 class FreieBilderKnotenMixin:

@@ -1,4 +1,4 @@
-"""Kursdiagramm: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
+"""Kursdiagramm: aus ``core.diagramme.typen.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style

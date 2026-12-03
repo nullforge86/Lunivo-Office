@@ -1,7 +1,7 @@
 from __future__ import annotations
 from PySide6.QtGui import QColor
-from writer.anbindung.formen_stile_daten import spalten
-from writer.anbindung.formen_stile_daten import zeilen
+from writer.anbindung import spalten
+from writer.anbindung import zeilen
 from vcl.qt.rendering.wordart import zu_dict
 import writer.funktionen.objekte as BEW
 

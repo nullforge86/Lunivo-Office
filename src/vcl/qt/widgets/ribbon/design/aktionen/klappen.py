@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import QSize
 
-from writer import vorlagenkatalog as D
+from writer.formatierungswerkzeuge.formatvorlagen import designs, farbschemen, schriftpaare, effekte
 from vcl.qt.widgets.bausteine.symbole.medien import design_zeichner, effekt_zeichner, farbreihe_zeichner, schriftpaar_zeichner
 from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 
@@ -11,14 +11,14 @@ from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 class DesignKlappen:
     def menue_designsKlappe(self):
         m = RasterAuswahl(self.w, spalten=4, groesse=QSize(72, 50), hoehe_max=620)
-        for name, (schema, paar) in D.designs().items():
-            m.kachel(name, name, design_zeichner(D.farbschemen()[schema], D.schriftpaare()[paar][0]))
+        for name, (schema, paar) in designs().items():
+            m.kachel(name, name, design_zeichner(farbschemen()[schema], schriftpaare()[paar][0]))
         m.gewaehlt.connect(lambda n: self.designSetzen(None, n))
         return m
 
     def menue_farbenKlappe(self):
         m = RasterAuswahl(self.w, titel="Farbschemen", spalten=1, groesse=QSize(310, 24), hoehe_max=620)
-        for name, farben in D.farbschemen().items():
+        for name, farben in farbschemen().items():
             m.kachel(name, name, farbreihe_zeichner(farben, name))
         m.trenner()
         m.fuss("Benutzerdefinierte Farbe …", self._farbe_eigen)
@@ -27,14 +27,14 @@ class DesignKlappen:
 
     def menue_schriftartenKlappe(self):
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(290, 70), hoehe_max=640)
-        for name, (kopf, text) in D.schriftpaare().items():
+        for name, (kopf, text) in schriftpaare().items():
             m.kachel(name, f"{name}: Überschriften {kopf}, Text {text}", schriftpaar_zeichner(name, kopf, text))
         m.gewaehlt.connect(lambda n: self.schriftpaarSetzen(None, n))
         return m
 
     def menue_effekteKlappe(self):
         m = RasterAuswahl(self.w, spalten=4, groesse=QSize(112, 60), beschriftet=True, hoehe_max=640)
-        for name, fx in D.effekte().items():
+        for name, fx in effekte().items():
             m.kachel(name, name, effekt_zeichner(fx))
         m.gewaehlt.connect(lambda n: self.effektSetzen(None, n))
         return m

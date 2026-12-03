@@ -31,8 +31,8 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.farben import BILDCHEN_AKZENT_DUNKEL, BILDCHEN_BLATT_DUNKEL   # Sinnbild „dunkles Blatt“: bewusst fest, unabhängig vom Thema
 from vcl.qt.drucken import FORMATE, QUALITAET, BildWahl
 
-from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE, FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.dialoge.dokument import ordner_waehlen
 

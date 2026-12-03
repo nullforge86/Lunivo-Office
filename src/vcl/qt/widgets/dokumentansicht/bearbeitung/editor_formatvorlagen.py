@@ -2,22 +2,23 @@
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
-from writer.anbindung import mehrstufig as _mehrstufig
-from writer import vorlagenkatalog as stile
+from writer.formatierungswerkzeuge.formatvorlagen import formatvorlage_abgleichen, formatvorlage_aus_auswahl
+from writer.anbindung import liste_als_text
+from writer.formatierungswerkzeuge.formatvorlagen import namen, definition
 
 
 class FormatvorlagenTeil:
     def stil_aus_auswahl(self) -> dict:
         """Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor)."""
-        werte = dict(_bearbeiten.formatvorlage_aus_auswahl(self.kennung))
+        werte = dict(formatvorlage_aus_auswahl(self.kennung))
         spec = self.liste_spec()
         if spec:
-            werte["liste"] = _mehrstufig.liste_als_text(spec)
+            werte["liste"] = liste_als_text(spec)
         return {k: v for k, v in werte.items() if v not in (None, "", 0, 0.0, False)}
 
     def stil_neu_anwenden(self, name: str) -> None:
         """Nach dem Ändern einer Vorlage im Katalog: das Dokument übernimmt die neue Definition (über das Framework)."""
-        _bearbeiten.formatvorlage_abgleichen(self.kennung, name)
+        formatvorlage_abgleichen(self.kennung, name)
 
     def stil_entfernen(self, name: str) -> None:
         if _bearbeiten.dok_vorlage_vorhanden(self.kennung, name):
@@ -30,8 +31,8 @@ class FormatvorlagenTeil:
             k.setParent(None)
             k.deleteLater()
         self._stil_kuerzel = []
-        for name in stile.namen():
-            taste = stile.definition(name).get("taste")
+        for name in namen():
+            taste = definition(name).get("taste")
             if taste:
                 sc = QShortcut(QKeySequence(taste), self.ansicht)
                 sc.activated.connect(lambda n=name: self.formatvorlage_anwenden(n))

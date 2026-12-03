@@ -6,7 +6,7 @@ from core.formatierung.absatz import tabs_als_text as _als_text, tabs_aus_text a
 from collections.abc import Mapping
 from types import MappingProxyType
 
-from core.formatvorlagen.katalog import vorlage_abgleichen, vorlage_anwenden, werte_aus_auswahl
+from core.formatvorlagen.absatz import vorlage_abgleichen, vorlage_anwenden, werte_aus_auswahl
 from framework.befehle.aenderung import ausfuehren, lesen
 
 

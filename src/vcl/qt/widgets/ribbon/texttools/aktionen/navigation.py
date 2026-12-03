@@ -1,7 +1,7 @@
 """Texttools ▸ Navigation zwischen den Textobjekten des Dokuments (WordArt und Textfelder)."""
 from __future__ import annotations
 
-from writer.anbindung import frei_objekt_text_daten as _frei_objekt_text_daten
+from writer.anbindung import text_arten
 
 
 class TextToolsNavigation:
@@ -10,7 +10,7 @@ class TextToolsNavigation:
         e = self.ed
         if not e:
             return
-        schluessel = [key for key, a, *_r in e._frei_liste() if a.get("art") in _frei_objekt_text_daten.text_arten()]
+        schluessel = [key for key, a, *_r in e._frei_liste() if a.get("art") in text_arten()]
         if not schluessel:
             self.w.lbl_msg.setText("Im Dokument gibt es kein WordArt und kein Textfeld.")
             return

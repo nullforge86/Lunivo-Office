@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from core.suche.textsuche import position_zu_offset
+from core.dokument import position_zu_offset
 
 
 def lesezeichen_liste(k, versteckte: bool = True) -> list[dict]:

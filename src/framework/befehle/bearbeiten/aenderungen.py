@@ -7,7 +7,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten
+from framework.schnittstellen.datentypen import Daten
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from framework.sitzungen import sitzung as _steuerung
 from core.bearbeitung import BearbeitungsFehler

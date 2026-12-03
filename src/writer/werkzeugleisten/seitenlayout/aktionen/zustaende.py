@@ -3,8 +3,8 @@
 ``self.w`` ist das Hauptfenster, ``self.ed`` der Editor; die festen Werte kommen aus ``SeitenlayoutWerte``."""
 from __future__ import annotations
 
-from writer.anbindung import ansicht_einstellungen
-from writer.anbindung.formatwerte import richtung as richtung_von
+from writer.anbindung import thema
+from writer.anbindung import richtung as richtung_von
 
 
 class SeitenlayoutZustaende:
@@ -42,7 +42,7 @@ class SeitenlayoutZustaende:
         return bool(t) and t.editor.abschnitt_seite().landscape
 
     def w_themaJetzt(self):
-        return ansicht_einstellungen.thema(self.w.settings)
+        return thema(self.w.settings)
 
     def _ohne_zeilennr(self) -> bool:
         return self.ed.absatz_option("ohne_zeilennr")

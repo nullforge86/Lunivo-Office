@@ -4,48 +4,49 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPainterPath, QPainterPathStroker, QPen, QTransform
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
-from writer.anbindung.textfx_daten import bahnen
-from writer.anbindung.textfx_daten import tiefe_faktor
+from writer.anbindung import bahnen
+from writer.anbindung import tiefe_faktor
 from vcl.qt.rendering.wordart.effekt_umwandlung import zu_daten, zu_dict
-import writer.funktionen.objekte as _wa
-from writer.funktionen.objekte import wordart_px
+from writer.objektwerkzeuge.wordart import (hat_effekt as _wa_hat_effekt, als_text as _wa_als_text, aus_text as _wa_aus_text, schatten_vorgaben as _wa_schatten_vorgaben,
+    reflektion_vorgaben as _wa_reflektion_vorgaben, leuchten_vorgaben as _wa_leuchten_vorgaben, wordart_vorgaben as _wa_wordart_vorgaben)
+from writer.objektwerkzeuge.wordart import wordart_px
 from vcl.qt.rendering import formen as M
 from vcl.qt.rendering.formen import textur_bild as textur, raster_malen
 from vcl.qt.rendering.formen import bild_dekodieren
 from vcl.qt.rendering.wordart.kontur_arten import KONTUR_ARTEN, KONTUR_ARTEN_PLUS
-from writer.anbindung import zeichnen as ZW
+from writer.anbindung import text_mit_effekt
 
 
 def schatten_vorgaben() -> list[tuple[str, str, dict]]:
     """[(Abschnitt, Name, Schatten)]."""
-    return [(v.abschnitt, v.name, zu_dict(v.effekt)) for v in _wa.schatten_vorgaben()]
+    return [(v.abschnitt, v.name, zu_dict(v.effekt)) for v in _wa_schatten_vorgaben()]
 
 
 def reflektion_vorgaben() -> list[tuple[str, dict]]:
     """[(Name, Spiegelung)]."""
-    return [(v.name, zu_dict(v.effekt)) for v in _wa.reflektion_vorgaben()]
+    return [(v.name, zu_dict(v.effekt)) for v in _wa_reflektion_vorgaben()]
 
 
 def leuchten_vorgaben() -> list[tuple[str, dict]]:
     """[(Name, Leuchteffekt)]."""
-    return [(v.name, zu_dict(v.effekt)) for v in _wa.leuchten_vorgaben()]
+    return [(v.name, zu_dict(v.effekt)) for v in _wa_leuchten_vorgaben()]
 
 
 def wordart_vorgaben() -> list[tuple[str, dict]]:
     """[(Name, vollständiger Effekt)]."""
-    return [(v.name, zu_dict(v.effekt)) for v in _wa.wordart_vorgaben()]
+    return [(v.name, zu_dict(v.effekt)) for v in _wa_wordart_vorgaben()]
 
 
 def hat_effekt(fx: dict | None) -> bool:
-    return _wa.hat_effekt(zu_daten(fx))
+    return _wa_hat_effekt(zu_daten(fx))
 
 
 def als_text(fx: dict | None) -> str:
-    return _wa.als_text(zu_daten(fx))
+    return _wa_als_text(zu_daten(fx))
 
 
 def aus_text(text: str | None) -> dict:
-    return zu_dict(_wa.aus_text(text))
+    return zu_dict(_wa_aus_text(text))
 
 
 def _farbe(hexwert: str, transparenz: float = 0.0) -> QColor:
@@ -321,4 +322,4 @@ def vorschau_zeichnen(p: QPainter, rect: QRectF, text: str, font, fx: dict, farb
     if kontur is not None:
         c, breite = kontur[0], float(kontur[1])
         k = ((c.red(), c.green(), c.blue(), c.alpha()), breite)
-    raster_malen(p, rect, lambda f: ZW.text_mit_effekt(f, text, mitte, schrift, (farbe.red(), farbe.green(), farbe.blue(), farbe.alpha()), fx, k), rand=24.0)
+    raster_malen(p, rect, lambda f: text_mit_effekt(f, text, mitte, schrift, (farbe.red(), farbe.green(), farbe.blue(), farbe.alpha()), fx, k), rand=24.0)

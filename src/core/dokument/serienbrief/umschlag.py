@@ -13,7 +13,7 @@ UMSCHLAEGE = {"DIN lang (220 × 110 mm)": (220, 110), "C6 (162 × 114 mm)": (162
 
 def umschlag_erstellen(format_name: str, absender: str, empfaenger: str) -> tuple[Dokument, PageSettings]:
     """Das Dokument des Umschlags und seine Seiteneinrichtung; die Übernahme in das offene Dokument ist Sache des Frameworks
-    (``framework.serienbriefe.befehle.umschlag_aufbauen``)."""
+    (``framework.serienbriefe.erstellung.befehle.umschlag_aufbauen``)."""
     b, h = UMSCHLAEGE[format_name]
     pg = PageSettings(width_mm=b, height_mm=h, margin_top_mm=12, margin_bottom_mm=10, margin_left_mm=15, margin_right_mm=12)
     neu = neues_dokument()

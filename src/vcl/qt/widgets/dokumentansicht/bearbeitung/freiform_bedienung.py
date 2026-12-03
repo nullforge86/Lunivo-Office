@@ -13,8 +13,8 @@ from PySide6.QtGui import QColor, QPen, QTransform
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.rendering import formen as FF
 from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN
-from writer.anbindung import frei_objekt_text_daten as _frei_objekt_text_daten
-import vcl.qt.rendering.formen.freiobjekt as FO
+from writer.anbindung import form_standard
+from vcl.qt.widgets.objektwerkzeuge import ziel, aendern_aus_frei_objekt, zeichnen as FO_zeichnen
 
 TREFFER = 8.0                                                 # so nah (Bildschirmpunkte) trifft die Maus einen Punkt
 KANTE = 6.0                                                   # so nah trifft sie eine Kante
@@ -28,12 +28,12 @@ def aktiv(ed) -> bool:
 
 def starten(ed) -> bool:
     """Die gewählte Form in eine Freiform umwandeln (falls nötig; ein Schritt für Rückgängig) und den Modus einschalten."""
-    z = FO.ziel(ed)
+    z = ziel(ed)
     if z is None or z[0] != "form":
         return False
     _art, d, _key, a, _bild = z
     if not d.get("punkte"):
-        if not FO.aendern(ed, "form", form=FF.NAME, punkte=FF.aus_form(d, float(a["b"]), float(a["h"])), adj=None):
+        if not aendern_aus_frei_objekt(ed, "form", form=FF.NAME, punkte=FF.aus_form(d, float(a["b"]), float(a["h"])), adj=None):
             return False
     ed.__dict__["_fp_key"] = ed._frei_sel
     ed.__dict__["_fp_sel"] = None
@@ -126,16 +126,16 @@ def zeichnen(ed, p, r: QRectF, a: dict) -> None:
 def _speichern(ed, punkte: list) -> None:
     ed._frei_vorlaeufig.clear()
     ed.__dict__["_fp_arbeit"] = None
-    FO.aendern(ed, "form", punkte=punkte)
+    aendern_aus_frei_objekt(ed, "form", punkte=punkte)
     ed.ansicht.update()
 
 
 def _vorschau(ed, key, a, punkte) -> None:
     """Das Bild der Form mit den vorläufigen Punkten neu zeichnen — ohne Dokumentschritt."""
-    d = {**_frei_objekt_text_daten.form_standard(), **(a.get("daten") or {}), "form": FF.NAME, "punkte": punkte}
+    d = {**form_standard(), **(a.get("daten") or {}), "form": FF.NAME, "punkte": punkte}
     n = ed.__dict__.get("_fp_vz", 0) + 1
     ed.__dict__["_fp_vz"] = n
-    ed._frei_vorlaeufig[key] = {**a, "_vorschau": FO.zeichnen("form", d, a["b"], a["h"]), "_vz": n}
+    ed._frei_vorlaeufig[key] = {**a, "_vorschau": FO_zeichnen("form", d, a["b"], a["h"]), "_vz": n}
     ed.ansicht.update()
 
 

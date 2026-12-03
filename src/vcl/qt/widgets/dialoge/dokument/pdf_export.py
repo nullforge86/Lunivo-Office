@@ -23,10 +23,10 @@ from PySide6.QtWidgets import (
     QToolButton, QWidget,
 )
 
-from writer.anbindung import dateizugriff as _dateizugriff
+from writer.anbindung import pdf_druckrechte, pdf_wahl, pdf_wahl_mit, pdf_kennwort_fehler
 
-from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE as FELD_H, FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE as FELD_H, FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_EXPORT_ABSCHNITT, ABSTAND_KLEIN, ABSTAND_NORMAL, ABSTAND_ZEILE, RAND_EXPORT_ABSCHNITT, RAND_EXPORT_FENSTER, RAND_EXPORT_SCHUTZ, RAND_EXPORT_SEITENZEILE, RAND_EXPORT_WEITERE, RAND_KEIN, RAND_OBEN_SEITE, RAND_ZEILE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.dokument.speichern_fenster import datei_speichern
@@ -183,7 +183,7 @@ class PdfExportAnsicht(QWidget):
             box = haken("standard", label, an=getattr(s, key)); self.rechte[key] = box
             g.breit(box)
         self.druck = Auswahlfeld()
-        for text, value in _dateizugriff.pdf_druckrechte():
+        for text, value in pdf_druckrechte():
             label = {_t("pdf.freier_druck"): _t("pdf.drucken"), _t("pdf.nur_niedrige_aufloesung"): _t("pdf.drucken_in_niedriger_aufloesung"),
                      _t("pdf.kein_druck"): _t("pdf.drucken_nicht_erlauben")}.get(text, text)
             self.druck.addItem(label, value)
@@ -212,10 +212,10 @@ class PdfExportAnsicht(QWidget):
 
     def ergebnis(self):
         bereich = next(key for key, button in self._bereiche.items() if button.isChecked())
-        w = _dateizugriff.pdf_wahl(pfad=os.path.expanduser(self.pfad.text().strip()), bereich=bereich, von=self.von.value(), bis=self.bis.value(),
+        w = pdf_wahl(pfad=os.path.expanduser(self.pfad.text().strip()), bereich=bereich, von=self.von.value(), bis=self.bis.value(),
                     verschluesseln=self.verschluesseln.isChecked(), kennwort_rechte=self.rechte_kw.text(),
                     kennwort_oeffnen=self.oeffnen_kw.text(), druck=self.druck.currentData(), schliessen=self.schliessen.isChecked())
-        return _dateizugriff.pdf_wahl_mit(w, **{key: box.isChecked() for key, box in {**self.optionen, **self.rechte}.items()})
+        return pdf_wahl_mit(w, **{key: box.isChecked() for key, box in {**self.optionen, **self.rechte}.items()})
 
     def _ok(self) -> None:
         w = self.ergebnis()
@@ -227,7 +227,7 @@ class PdfExportAnsicht(QWidget):
         if fehler:
             self.pfad.setFocus()
         elif w.verschluesseln:
-            fehler = _dateizugriff.pdf_kennwort_fehler(w, self.rechte_kw2.text(), self.oeffnen_kw2.text())
+            fehler = pdf_kennwort_fehler(w, self.rechte_kw2.text(), self.oeffnen_kw2.text())
             if fehler:
                 self.schutz_knopf.setChecked(True)
                 if fehler.startswith(_t("pdf.das_kennwort_fuer_die_berechtigungen")):

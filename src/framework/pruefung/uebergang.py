@@ -10,7 +10,7 @@ vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddaten
 
 vcl.qt.rendering.formen.bildeffekte 
 
-vcl.qt.rendering.formen.freiobjekt.frei_objekt 
+vcl.qt.widgets.objektwerkzeuge.frei_objekt 
 
 vcl.qt.rendering.formen.muster vcl.qt.rendering.wordart.texteffekt
 
@@ -62,7 +62,7 @@ vcl.qt.widgets.bausteine.symbole.bauteile.symbole
 
 
 vcl.qt.widgets.bausteine.symbole.medien.datei_symbole
-vcl.qt.widgets.bausteine.symbole.piktogramme.piktogramme
+vcl.qt.widgets.bausteine.symbole.piktogramme
 
 
 
@@ -88,13 +88,13 @@ core.aenderungsverfolgung.vergleich.vergleich core.aenderungsverfolgung.vergleic
 core.diagramme.daten.diagramm_zusatz 
 vcl.qt.rendering.diagramme.diagramm_format core.diagramme.typen.diagramm_typen
 vcl.qt.rendering.textfelder.felder core.dokument.felder_text_kern 
-core.suche.gehe_zu.gehe_zu core.dokument.je_stand core.dokument.vorlagen core.dokument.zusatz
+core.suche.textsuche.gehe_zu core.dokument.je_stand core.dokument.vorlagen core.dokument.zusatz
 core.formatierung.absatz.absatzopt vcl.qt.rendering.wordart.texteffekt vcl.qt.rendering.formen.muster 
 
 core.formatierung.schrift.zeichenzusatz core.formatvorlagen.zeichen.designs core.formatvorlagen.zeichen.stile core.korrektur.fund
 core.korrektur.inkrement vcl.qt.eingabe.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
 core.korrektur.silbentrennung.silben_de core.korrektur.sprache.klang core.korrektur.sprache.phonetik core.korrektur.woerterbuecher.haeufig
-core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.rendering.formen.freiobjekt.frei_objekt
+core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.widgets.objektwerkzeuge.frei_objekt
 vcl.qt.rendering.formen.bilddaten vcl.qt.rendering.formen.bildeffekte 
 
 
@@ -109,7 +109,7 @@ framework.serienbriefe.datenquellen.serienquelle
 """.split())
 
 # Die Übergangsliste der Darstellung (Bausteine, Farben, Maße, Schriften, Stile) steht beim Wächter selbst:
-# ``writer/baukasten/pruefung/darstellung_waechter.py`` (``DARSTELLUNG_NOCH_NICHT_UMGESTELLT``, Datei → Anzahl; darf nur kleiner werden).
+# ``vcl/qt/widgets/bausteine/zustaende/darstellung_waechter.py`` (``DARSTELLUNG_NOCH_NICHT_UMGESTELLT``, Datei → Anzahl; darf nur kleiner werden).
 
 # Schnittstellen, die noch ``object`` oder fehlende Typangaben enthalten (die Editor-Fassade gibt dort noch Objekte des Kerns weiter). Auch diese Liste darf nur
 # kleiner werden; sie ist leer, wenn das Farmwork die Dokumente selbst hält und nur eigene ``frozen``-Datentypen herausgibt.

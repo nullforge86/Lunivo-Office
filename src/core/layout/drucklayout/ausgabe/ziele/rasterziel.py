@@ -14,7 +14,7 @@ from core.layout.drucklayout.ausgabe.backend import RenderBackend
 from core.layout.drucklayout.ausgabe.bild import (
     raster_dekodieren, ist_emf, ist_wmf, ist_svg, emf_kopf, wmf_kopf, begrenzt, emf_zeichnen, wmf_zeichnen, svg_masse, svg_zeichnen,
 )
-from core.layout.drucklayout.ausgabe.schrift import TextAusKern, gemeinsame_engine
+from core.layout.drucklayout.ausgabe.textpfad import TextAusKern, gemeinsame_engine
 from core.layout.drucklayout.ausgabe.ziele.rasterflaeche import RasterFlaeche
 from core.layout.drucklayout.ausgabe.ziele.rasterpfade import RasterPfade
 from core.layout.drucklayout.ausgabe.ziele.rasterbilder import RasterBilder

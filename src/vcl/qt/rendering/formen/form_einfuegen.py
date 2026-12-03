@@ -8,7 +8,7 @@ import vcl.qt.rendering.formen.formen_katalog as K
 import vcl.qt.rendering.formen.freiform as FF
 from vcl.qt.rendering.formen.anzeige import raster_bild
 from vcl.qt.rendering.formen.pfad import pfad_zu_vektor
-from writer.anbindung import zeichnen as ZW
+from writer.anbindung import form
 
 
 # ---- Formen ---------------------------------------------------------------------------------------------------
@@ -85,5 +85,5 @@ def form_bild(art: str, breite: int = 240, hoehe: int = 140, fuell: str = Farbe.
     else:
         ops, offen = _grundform_ops(art, x, y, w, h)
 
-    return raster_bild(breite, hoehe, lambda f: ZW.form(f, ops, offen, art == "Linie", art == TEXTFELD_VERTIKAL, (x, y, w, h), fuell, fuell_art, linie, strich, text),
+    return raster_bild(breite, hoehe, lambda f: form(f, ops, offen, art == "Linie", art == TEXTFELD_VERTIKAL, (x, y, w, h), fuell, fuell_art, linie, strich, text),
                        faktor=skala)

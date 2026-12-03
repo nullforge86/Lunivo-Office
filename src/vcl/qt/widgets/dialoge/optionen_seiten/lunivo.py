@@ -4,7 +4,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
 
-from writer.anbindung import schriften as standard_datenbank, languagetool
+from writer.anbindung import hat_familie, jar_finden, ordner
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
@@ -16,12 +16,12 @@ import os
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QListWidget, QMessageBox, QWidget
 from vcl.qt.widgets.bausteine.schrift import text_label
-from writer.anbindung import vorlesen
+from writer.anbindung import piper_programm, piper_stimmen
 from system import pfade
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
 from vcl.qt.widgets.bausteine.abstaende import BREITE_KNOPF_KLEIN, HOEHE_VORSCHAU_KLEIN
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from writer.anbindung.orte import data_dir
+from writer.anbindung import data_dir
 from vcl.qt.widgets.dialoge.optionen_seiten.ki_seite import KiSeite
 
 
@@ -127,13 +127,13 @@ class LunivoSeiten:
             mb = gesamt / 1048576
             return "" if not gesamt else (_t("optionen.lunivo.0_0f_mb").format(mb) if mb >= 10 else _t("optionen.lunivo.0_1f_mb").format(mb).replace(".", ","))
 
-        lt = languagetool.jar_finden()
-        _prog, piper = vorlesen.piper_programm()
-        stimmen = vorlesen.piper_stimmen() if piper else []
-        schriften = [n for n in LESESCHRIFTEN if standard_datenbank.hat_familie(n)]
+        lt = jar_finden()
+        _prog, piper = piper_programm()
+        stimmen = piper_stimmen() if piper else []
+        schriften = [n for n in LESESCHRIFTEN if hat_familie(n)]
         schr_ordner = pfade.schriften_dir()
         karten = [
-            ("LanguageTool", _t("optionen.lunivo.gruendlich_pruefen_grammatik_ueber_die_e"), bool(lt), languagetool.ordner(), _t("optionen.lunivo.holen")),
+            ("LanguageTool", _t("optionen.lunivo.gruendlich_pruefen_grammatik_ueber_die_e"), bool(lt), ordner(), _t("optionen.lunivo.holen")),
             (_t("optionen.lunivo.stimmen_zum_vorlesen_0").format(len(stimmen)), _t("optionen.lunivo.aufgenommene_stimmen_statt_der_blecherne"), bool(stimmen), piper, "stimme-holen.sh"),
             (_t("optionen.lunivo.schriften_zum_leichteren_lesen_0").format(len(schriften)), ", ".join(schriften) or _t("optionen.lunivo.opendyslexic_lexend_atkinson_hyperlegibl"),
              bool(schriften), schr_ordner, "schrift-holen.sh"),

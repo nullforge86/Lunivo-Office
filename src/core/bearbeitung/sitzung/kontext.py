@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from core.bearbeitung.verlauf import BearbeitungsFehler
 from core.dokument import teile, Auswahl
-from core.suche.textsuche import offset_zu_position, position_zu_offset
+from core.dokument import offset_zu_position, position_zu_offset
 from core.layout import LayoutEngine
 from core.layout.drucklayout import absatzformat
 

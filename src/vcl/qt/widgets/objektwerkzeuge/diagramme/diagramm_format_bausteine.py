@@ -11,7 +11,7 @@ from PySide6.QtCore import QPointF, Qt, Signal
 from PySide6.QtGui import QPainterPath
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QWidget
 from vcl.qt.rendering import diagramme as F
-from vcl.qt.widgets.bausteine.rahmen.linien import Linie
+from vcl.qt.widgets.menues.dropdown.objektmenues import Linie
 from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

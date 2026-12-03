@@ -5,14 +5,14 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte a
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog, QLabel
-from writer.anbindung import listen as L
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from writer.anbindung import liste, marke, stile_aus_listen
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_LISTENVORSCHAU, GROESSE_FENSTER_NUMMERIERUNG_ANPASSEN
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_LISTE_ZAHL_PX, STIFT_STARK
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import gruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe
 from vcl.qt.widgets.dialoge.listen.liste_dialog_hilfen import _Zahlenformat
 from vcl.qt.widgets.dialoge.dokument import _Positionen
 
@@ -24,7 +24,7 @@ class NummerierungAnpassenDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, spec: dict | None = None):
         super().__init__(parent)
         self.setWindowTitle("Nummerierung anpassen"); self.resize(*GROESSE_FENSTER_NUMMERIERUNG_ANPASSEN)
-        s = L.liste("dezimal") if not spec or L.stile()[spec["stil"]][1] else spec
+        s = liste("dezimal") if not spec or stile_aus_listen()[spec["stil"]][1] else spec
         v = _spalte("standard", self)
         self.zf = _Zahlenformat(f"{PLATZHALTER} steht für die Nummer; davor und danach darf Text stehen")
         self.format, self.art, self.start, self.schrift = self.zf.format, self.zf.art, self.zf.start, self.zf.schrift
@@ -58,7 +58,7 @@ class NummerierungAnpassenDialog(PanelFaehig, QDialog):
         if t.count(PLATZHALTER) != 1:
             return None
         a, b = t.split(PLATZHALTER)
-        return L.liste(self.art.currentData(), a, b, self.start.value(), self._zeichen, self.position.werte() if self._pos_geaendert else None)
+        return liste(self.art.currentData(), a, b, self.start.value(), self._zeichen, self.position.werte() if self._pos_geaendert else None)
 
     @property
     def _zeichen(self) -> dict:
@@ -82,7 +82,7 @@ class NummerierungAnpassenDialog(PanelFaehig, QDialog):
         for y in (r.top() + 6, r.top() + 20):
             p.setPen(grau); p.drawLine(int(r.left() + 4), int(y), int(r.right() - 4), int(y))
         if s:
-            marken = L.marke({**s, "start": 1}).split("|") if L.marke({**s, "start": 1}) else ["", "", ""]
+            marken = marke({**s, "start": 1}).split("|") if marke({**s, "start": 1}) else ["", "", ""]
             f = p.font(); f.setPixelSize(SCHRIFT_LISTE_ZAHL_PX); p.setFont(f)
             y = r.top() + 50
             for t in marken[:3]:

@@ -9,9 +9,9 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QButtonGroup, QStackedWidget, QWidget
 
-from writer.ueberpruefung.korrektur.band import VORLESEN, REITER
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelRahmen, rollflaeche, Werkbank
-from writer.anbindung.vorhersage import empfaenger as _empfaenger
+from writer.ueberpruefung.korrektur import VORLESEN, REITER
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche, Werkbank
+from writer.anbindung import empfaenger as _empfaenger
 from vcl.qt.widgets.seitenleisten.panel.schreib_panel import FundKarte
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 
@@ -25,11 +25,14 @@ from vcl.qt.widgets.bausteine.abstaende import (
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, KartenRaster
-from writer.anbindung import dateizugriff as sicher_schreiben
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, KartenRaster
+from writer.anbindung import sicherungs_ordner
 from vcl.qt.widgets.seitenleisten.panel.ki_panel import ChatPanel
 from vcl.qt.widgets.dialoge.lesen_hilfe import HilfeWannDialog
-from vcl.qt.widgets.seitenleisten.panel.schreibhilfe import SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, SchreibhilfeUnterfunktionen
+from vcl.qt.widgets.seitenleisten.panel.schreib_ki import SchreibhilfeKI
+from vcl.qt.widgets.seitenleisten.panel.schreib_funde import SchreibhilfeFunde
+from vcl.qt.widgets.seitenleisten.panel.schreib_format import SchreibhilfeFormat
+from vcl.qt.widgets.seitenleisten.panel.schreib_unterfunktionen import SchreibhilfeUnterfunktionen
 def werk_reiter_stil() -> str:
     """Stylesheet beim Aufruf formatiert, damit das Thema gilt."""
     return (('QPushButton { border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: ' f"{PADDING_SEITENLEISTE_REITER}" '; font-weight: bold; color: palette(mid); background: transparent; }QPushButton:checked { color: palette(window-text); border-bottom: 3px solid palette(highlight); }QPushButton:hover { color: palette(window-text); }QPushButton:focus { border-bottom: 3px solid palette(highlight); }'))
@@ -181,7 +184,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         import os
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
-        ordner = sicher_schreiben.sicherungs_ordner()
+        ordner = sicherungs_ordner()
         os.makedirs(ordner, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(ordner))
 

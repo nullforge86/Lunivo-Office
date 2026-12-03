@@ -14,7 +14,8 @@ from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_FORM, GROESSE_FORM
 from vcl.qt.rendering import formen as K
 from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import _form_bild
 from vcl.qt.widgets.menues.dropdown.objektmenues.objekt_menues import formstil_zeichner, formstile_menue
-from vcl.qt.widgets.menues.dropdown.auswahl import raster_symbol, RasterAuswahl
+from vcl.qt.widgets.bausteine.symbole import raster_symbol
+from vcl.qt.widgets.menues.dropdown.auswahl import RasterAuswahl
 
 # Welche sechs Stile die Kacheln im Band zeigen (Reihenfolge wie in der Vorlage: Umriss grün, schwarz, blau, orange, grau, gelb): (Zeile, Spalte) des Rasters
 BAND_STILE = ((0, 6), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4))

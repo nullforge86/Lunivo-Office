@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from writer.werte import px_zu_mm as px_to_mm
 from vcl.qt.rendering import formen as BL, smartart as SA
-import writer.funktionen.objekte as SW
-from vcl.qt.rendering.smartart.bedienung import daten_der_auswahl, knoten_gewaehlt
+from writer.objektwerkzeuge.smartart import katalog
+from vcl.qt.widgets.objektwerkzeuge import daten_der_auswahl, knoten_gewaehlt
 
 
 class SmartArtKnotenZustand:
@@ -31,7 +31,7 @@ class SmartArtKnotenZustand:
     def kann_smartartAufzaehlung(self) -> bool:
         """Ein Knoten ist gewählt und das Layout erlaubt Aufzählungspunkte (im Organigramm sind Unterpunkte eigene Knoten: im Foto grau)."""
         d = self._sa()
-        return self._sa_kann("knoten") and d is not None and d.get("layout", "Liste") not in SW.katalog().hierarchie_layouts
+        return self._sa_kann("knoten") and d is not None and d.get("layout", "Liste") not in katalog().hierarchie_layouts
 
     def smartartAufzaehlung(self, k=None):
         """Ohne Wirkung, solange der Knopf grau ist."""

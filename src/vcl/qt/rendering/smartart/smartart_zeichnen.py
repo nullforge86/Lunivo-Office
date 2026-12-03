@@ -7,8 +7,8 @@ from vcl.qt.widgets.bausteine.abstaende import (ABSTAND_STAPEL, HOEHE_STAPEL, RA
                                                      RAND_SPALTE_OBEN, STIFT_AUSWAHL, STIFT_BETONT, STIFT_STARK)
 from vcl.qt.widgets.bausteine.farben import WEISS_GLANZ
 import vcl.qt.rendering.diagramme as F
-import writer.funktionen.objekte as SM
-from writer.anbindung import zeichnen as ZW
+from writer.objektwerkzeuge.smartart import katalog
+from writer.anbindung import smartart_schrift, smartart_format_von, smartart_gruppen, smartart_baum, smartart_schrift_uebernehmen, smartart_text
 from vcl.qt.rendering.formen import raster_malen, bild_dekodieren
 
 _ZU: dict = {"stil": 1, "rtl": False, "b": 520, "reg": {}, "ids": [], "hier": "standard", "bilder": [], "bildreg": {}, "punktreg": {}}      # Zeichenlauf der Oberfläche; Knoten, Formate und Schrift hält der Kern
@@ -31,7 +31,7 @@ def _merke(i, r: QRectF) -> None:
 
 
 def _farbe(daten: dict, ebene: int) -> QColor:
-    farben = SM.katalog().farben
+    farben = katalog().farben
     f = farben.get(daten.get("farben", "Blau"), farben["Blau"])
     return QColor(f[min(ebene, 2)] if daten.get("farben") != "Bunt" else f[ebene % 3])
 
@@ -71,7 +71,7 @@ def _text_zeichnen(p: QPainter, r: QRectF, flags, t: str) -> None:
     umbruch = bool(flags & Qt.TextWordWrap)
 
     def malen(rr: QRectF) -> None:
-        raster_malen(p, rr, lambda f: ZW.smartart_text(f, t, (rr.x(), rr.y(), rr.width(), rr.height()), farbe, ausr, umbruch), 2.0, 1.0)
+        raster_malen(p, rr, lambda f: smartart_text(f, t, (rr.x(), rr.y(), rr.width(), rr.height()), farbe, ausr, umbruch), 2.0, 1.0)
     if _ZU["rtl"]:
         p.save(); p.resetTransform(); malen(_spiegel(r)); p.restore()
     else:
@@ -79,11 +79,11 @@ def _text_zeichnen(p: QPainter, r: QRectF, flags, t: str) -> None:
 
 
 def _schrift(p: QPainter, text: str, groesse: float) -> None:
-    ZW.smartart_schrift(groesse if "\n" not in text else min(groesse, 9.0))
+    smartart_schrift(groesse if "\n" not in text else min(groesse, 9.0))
 
 
 def _kasten(p: QPainter, r: QRectF, text: str, c: QColor, rund: float = 8, nr=None) -> None:
-    fm = ZW.smartart_format_von(nr)
+    fm = smartart_format_von(nr)
     _fuellen(p, c, r)
     if fm:                                                                   # eigenes Format (Füllung, Linie, Effekte, Text) über dem Formenstil
         _kasten_format(p, r, c, fm)
@@ -95,7 +95,7 @@ def _kasten(p: QPainter, r: QRectF, text: str, c: QColor, rund: float = 8, nr=No
     _schrift(p, text, 11)
     t = (fm or {}).get("text")
     if t:
-        ZW.smartart_schrift_uebernehmen(t)
+        smartart_schrift_uebernehmen(t)
         if t.get("farbe") or t.get("effekt"):
             p.setPen(F.textfarbe(t, p.pen().color().name()))
     _text_zeichnen(p, r.adjusted(6, 3, -6, -3), Qt.AlignCenter | Qt.TextWordWrap, text)
@@ -150,7 +150,7 @@ def _bunt(daten: dict, i: int) -> QColor:
 
 
 def _spalten(daten: dict, pts, b: int) -> QImage:
-    g = ZW.smartart_gruppen(pts)
+    g = smartart_gruppen(pts)
     n = len(g)
     bw = (b - 16 - (n - 1) * 10) / n
     zeilen = max(len(k) for _i, _t, k in g)
@@ -169,7 +169,7 @@ def _spalten(daten: dict, pts, b: int) -> QImage:
 
 
 def _gruppenliste(daten: dict, pts, b: int) -> QImage:
-    g = ZW.smartart_gruppen(pts)
+    g = smartart_gruppen(pts)
     img, p = _bild(b, 16 + len(g) * 62)
     for i, (ni, t, kinder) in enumerate(g):
         y = 8 + i * 62
@@ -405,7 +405,7 @@ def _haengend_baum(daten: dict, wurzeln, b: int, variante: str) -> QImage:
 
 
 def _organigramm(daten: dict, pts, b: int) -> QImage:
-    wurzeln = ZW.smartart_baum(pts)
+    wurzeln = smartart_baum(pts)
     v = _ZU["hier"]
     return _haengend_baum(daten, wurzeln, b, v) if v in ("beide", "haengend_links", "haengend_rechts") else _standard_baum(daten, wurzeln, b)
 
@@ -474,8 +474,8 @@ def _pyramide(daten: dict, pts, b: int) -> QImage:
 def _eintraege(pts) -> list[tuple[int, str, list[str], list[int]]]:
     """Oberste Ebene als Eintrag: [(Nr., Überschrift, Textzeilen (Aufzählungspunkte und Unterpunkte), [Nr. der Unterpunkte])]."""
     out = []
-    punkt = SM.katalog().aufzaehlungspunkt
-    for ni, t, kinder in ZW.smartart_gruppen(pts):
+    punkt = katalog().aufzaehlungspunkt
+    for ni, t, kinder in smartart_gruppen(pts):
         kopf, *rest = t.split("\n")
         zeilen = [z.removeprefix(punkt).strip() for z in rest]
         for _nj, k in kinder:
@@ -492,7 +492,7 @@ def _merke_mehrere(nummern, r: QRectF) -> None:
 def _zeilen(p: QPainter, r: QRectF, zeilen: list[str], grund: QColor, kopf: str = "") -> None:
     """Aufzählungszeilen linksbündig in ``r`` (Textfarbe nach dem Untergrund ``grund``); ``kopf`` steht vorweg, wenn gegeben."""
     p.setPen(_text_farbe(_stilfarbe(grund))); _schrift(p, "x", 10)
-    punkt = SM.katalog().aufzaehlungspunkt
+    punkt = katalog().aufzaehlungspunkt
     t = "\n".join(([kopf] if kopf else []) + [punkt + z for z in zeilen])
     _text_zeichnen(p, r, Qt.AlignLeft | Qt.AlignVCenter, t)
 
@@ -559,7 +559,7 @@ def _beschreibungsliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _spaltenrahmen(daten: dict, pts, b: int) -> QImage:
-    g = ZW.smartart_gruppen(pts)
+    g = smartart_gruppen(pts)
     spalten = g[0][2] if g else []
     fuss = g[-1] if len(g) > 1 else None
     n = max(1, len(spalten))

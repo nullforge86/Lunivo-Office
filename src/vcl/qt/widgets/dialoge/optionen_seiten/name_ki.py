@@ -9,10 +9,10 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
 
 from PySide6.QtWidgets import QDialog, QScrollArea
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_NAME_KI
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
 
 
 anmelden("optionen", "ki", "optionen.seite.ki", "_name_ki", 60)

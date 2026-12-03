@@ -7,7 +7,7 @@ from PySide6.QtGui import QAction, QActionGroup
 from PySide6.QtWidgets import QSpinBox, QWidget
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from writer.funktionen.ansicht import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN, ZOOMWAHLEN, Zoomwahl
+from writer.statusleiste import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN, ZOOMWAHLEN, Zoomwahl
 
 
 class ZoomKlappe(MenueListe):

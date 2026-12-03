@@ -5,7 +5,7 @@ from PySide6.QtCore import QSize, Signal
 from PySide6.QtWidgets import QWidget
 from vcl.qt.widgets.bausteine.abstaende import KACHEL_SEITENVERHAELTNIS
 from vcl.qt.widgets.bausteine.abstaende import BREITE_KACHEL_VORSCHAU, ZUGABE_KACHEL
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import KachelFeld
+from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
 
 
 class _LayoutGalerie(QWidget):

@@ -18,7 +18,7 @@ from PySide6.QtWidgets import QApplication, QFrame, QLabel, QMenu, QPushButton, 
 from vcl.qt.widgets.menues.dropdown.zeile import dropdown_zeile
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
 from vcl.qt.widgets.bausteine.abstaende import STIFT_GALERIE_AKTUELL
 from vcl.qt.widgets.bausteine.abstaende import GALERIE_KACHEL_LUECKE, GALERIE_RAND_BREIT, GALERIE_RAND_UNTEN, RADIUS_ZEICHNUNG_MITTEL, SCHRIFT_GALERIE_ABZUG_PT, SCHRIFT_GALERIE_BESCHRIFTUNG_PT
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_GALERIE, SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ABSTAND_NORMAL, GROESSE_GALERIE_KACHEL, ICON_GROSS, PADDING_GALERIE_TITEL, RAND_KEIN, RAND_PANEL_KLEIN

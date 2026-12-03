@@ -9,7 +9,7 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
 
-from vcl.qt.widgets.menues.dropdown.dropdown_knopf import DropdownTaste
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
 from vcl.qt.widgets.menues.dropdown.auswahl.raster_auswahl import RasterAuswahl
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SYMBOLWAHL, GROESSE_SYMBOLWAHL_KACHEL, ICON_NORMAL
 import vcl.qt.widgets.bausteine.symbole.bauteile as icons

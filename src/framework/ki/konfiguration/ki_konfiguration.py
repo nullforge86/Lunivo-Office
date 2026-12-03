@@ -16,7 +16,7 @@ import urllib.request
 import framework.ki.transport as MF
 from framework.schnittstellen.datentypen import (ChatOptionen, DokumentsucheOptionen, Einwilligung, JsonObjekt, KiAnbieter, KiAssistent, KiModell, McpServer,
                                                  WebsucheOptionen)
-from framework.ki.assistent import VERZOEGERUNG_VORGABE, verzoegerung_begrenzen
+from framework.ki.konfiguration.assistent_lauf import VERZOEGERUNG_VORGABE, verzoegerung_begrenzen
 from framework.ki.suche import WEBSUCHE_VORGABE, DOKUMENTENSUCHE_VORGABE, suchdienst_datei
 
 OLLAMA_URL = "http://127.0.0.1:11434"

@@ -14,21 +14,24 @@ from typing import Callable
 
 from PySide6.QtCore import Qt, Signal
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
+from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
 from PySide6.QtWidgets import QComboBox, QDialog, QFrame, QLabel, QPushButton, QStackedWidget, QToolButton, QWidget
 
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import SUCHEN_KNOPF_ZUGABE
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, HOEHE_SUCHOPTION
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.menues.dropdown import DropdownTaste
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
 
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import KNOPF_H, _format_text
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import KNOPF_H, _format_text
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_gehe_zu import SuchenGeheZu
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_auftrag import SuchenAuftrag
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_ablauf import SuchenAblauf
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_format import SuchenFormat
 
 RICHTUNGEN = (("abwaerts", "Abwärts"), ("aufwaerts", "Aufwärts"), ("alles", "Alles"))
 

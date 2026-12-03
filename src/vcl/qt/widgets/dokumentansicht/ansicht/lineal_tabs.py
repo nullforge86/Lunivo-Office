@@ -10,7 +10,7 @@ from __future__ import annotations
 from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPainter, QPen
 
-from writer.anbindung.formatwerte import tabstopps
+from writer.anbindung import tabstopps
 from writer.werte import px_zu_mm
 from vcl.qt.widgets.bausteine.abstaende import LINEAL_FANG, LINEAL_MARKE_RAND, LINEAL_TAB_ARM, LINEAL_TAB_PUNKT, LINEAL_TAB_WEG, STIFT_LINEAL_TAB
 from vcl.qt.widgets.bausteine.farben import Farbe

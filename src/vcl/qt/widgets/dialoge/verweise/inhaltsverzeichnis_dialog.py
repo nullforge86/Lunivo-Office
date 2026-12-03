@@ -9,16 +9,16 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFontMetricsF, QPainter
 from PySide6.QtWidgets import QDialog, QLabel, QSpinBox, QWidget
 
-from writer.anbindung.verweise_konstanten import fuellzeichen, inhaltsverzeichnis_fuell, inhaltsverzeichnis_vorgabe
-from vcl.qt.widgets.bausteine.rahmen.dialog import VorschauFlaeche, fussleiste
+from writer.anbindung import fuellzeichen, inhaltsverzeichnis_fuell, inhaltsverzeichnis_vorgabe
+from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, DROPDOWN_ZEICHEN_KURZ, HOEHE_KNOPF, HOEHE_KNOPF_GROSS, RAND_KEIN, SCHRIFT_VORSCHAU_VERZEICHNIS
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter, gruppe
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, gruppe
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.dialoge.verweise.dialog_hilfen import titel as _titel
 
 _FUELL_ANZEIGE = {"": "(ohne)", "punkt": "." * 24, "strich": "-" * 20, "linie": "_" * 18}

@@ -5,13 +5,13 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping, Sequence
 
-from framework.anbindung import Daten, fest
+from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 from framework.dokumentverwaltung.dateizugriff import lade_modell, dokumentdaten_schreiben
 from core.bearbeitung import BearbeitungsFehler
 from core.aenderungsverfolgung.vergleich import vergleichen as kern_vergleichen, zusammenfuehren as kern_zusammenfuehren
 from core.dokument import serienbrief as kern_serienbrief
-from filter.speichern import dokument_daten
+from filter.txt import dokument_daten
 from core.text import texte_des_dokuments as texte
 
 _ERGEBNISSE: dict = {}                 # Nummer → Dokument (oder ``None``), bis es eingesetzt oder verworfen ist

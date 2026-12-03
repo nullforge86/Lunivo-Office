@@ -35,12 +35,12 @@ from vcl.qt.widgets.bausteine.abstaende import (
 )
 from vcl.qt.widgets.menues.dropdown.auswahlfeld import Auswahlfeld
 
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
-from vcl.qt.widgets.bausteine.interaktion.felder import FELDHOEHE, abschnittsband, reiter_knopf_stil
+from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, abschnittsband, reiter_knopf_stil
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 from vcl.qt.widgets.menues.dropdown.objektmenues.diagramm_sinnbild import diagramm_strichbild
-import vcl.qt.rendering.formen.freiobjekt as FO
+from vcl.qt.widgets.objektwerkzeuge import daten_lesen
 import vcl.qt.rendering.diagramme as D
 from vcl.qt.widgets.menues.dropdown.objektmenues.schnelllayouts import SCHNELLLAYOUTS, SCHNELLLAYOUT_ANZEIGE
 from vcl.qt.widgets.menues.dropdown.objektmenues.bild_diagramm_menues import stil_bild, BAND_STILE, _stilname
@@ -50,7 +50,7 @@ BREITE = 340
 
 
 def _dg(b) -> dict:
-    return (FO.daten_lesen(b.ed, "diagramm") if getattr(b, "ed", None) else None) or {}
+    return (daten_lesen(b.ed, "diagramm") if getattr(b, "ed", None) else None) or {}
 
 
 def _kopfknopf(text: str, i: int, gruppe: QButtonGroup) -> QToolButton:

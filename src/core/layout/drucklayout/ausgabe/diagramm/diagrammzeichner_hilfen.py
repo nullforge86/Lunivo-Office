@@ -1,10 +1,10 @@
-"""Diagrammzeichner hilfen: aus ``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner`` herausgelöst."""
+"""Diagrammzeichner hilfen: aus ``core.diagramme.typen.diagrammzeichner`` herausgelöst."""
 from __future__ import annotations
 from core.geometrie import Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
 import core.layout.drucklayout.ausgabe.diagramm.diagrammformat as DF
-from core.layout.drucklayout.ausgabe.schrift import gemeinsame_engine
+from core.layout.drucklayout.ausgabe.textpfad import gemeinsame_engine
 
 
 _SCHRIFT = "Liberation Sans"

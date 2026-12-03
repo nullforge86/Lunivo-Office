@@ -15,7 +15,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.rendering import wordart as T
 from .fuell_voreinstellungen import FuellPalette, fuell_bild
-from vcl.qt.widgets.menues.dropdown.auswahl.farben import FarbPalette
+from vcl.qt.widgets.menues.dropdown.auswahl import FarbPalette
 from vcl.qt.widgets.menues.dropdown.kopf_dropdown import KopfDropdown
 from .linien_voreinstellungen import linien_bild, linien_menue, linien_schluessel
 

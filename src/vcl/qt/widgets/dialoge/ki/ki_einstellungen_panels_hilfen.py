@@ -5,7 +5,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Signal
 from PySide6.QtWidgets import QSizePolicy, QLabel, QMessageBox, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_KNOPF_GROSS
 from writer.funktionen import ki as argos
 

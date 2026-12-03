@@ -3,7 +3,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog
 from vcl.qt.widgets.bausteine.schrift import text_label
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.dialoge.ki.modell_liste import ModellListe
 from vcl.qt.widgets.dialoge.ki.modell_zuweisung import ModellZuweisung
 

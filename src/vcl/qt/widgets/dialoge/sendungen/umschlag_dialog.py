@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QDialog, QPlainTextEdit
 
-from writer.anbindung.sendungsformate import umschlag_formate
+from writer.anbindung import umschlag_formate
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXT_KURZ, HOEHE_TEXT_MITTEL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.dialoge.sendungen.dialog_hilfen import hinweis, ok_zeile
 
 

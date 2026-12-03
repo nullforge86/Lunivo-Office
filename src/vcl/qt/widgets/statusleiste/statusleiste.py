@@ -11,7 +11,7 @@ from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, wer
 from vcl.qt.widgets.bausteine.abstaende import BREITE_ZOOM_REGLER, RAND_STATUSLEISTE
 from vcl.qt.widgets.statusleiste.ansichtswahl import Ansichtswahl
 from vcl.qt.widgets.statusleiste.zoomklappe import ZoomKlappe
-from writer.funktionen.ansicht import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN
+from writer.statusleiste import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN
 
 
 class StatusBar(QStatusBar):

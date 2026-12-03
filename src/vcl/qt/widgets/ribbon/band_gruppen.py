@@ -17,9 +17,9 @@ from vcl.qt.widgets.menues.dropdown.objektmenues import FELDER, GALERIEN
 from vcl.qt.widgets.dialoge.formatierung import groesse_feld, schrift_feld
 from vcl.qt.widgets.dokumentansicht.bearbeitung import STYLES
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder import MassSpin as _MassSpin
-from vcl.qt.widgets.bausteine.interaktion.felder import tabellen_gitter
-from vcl.qt.widgets.bausteine.interaktion.felder import kachel_gitter
+from vcl.qt.widgets.bausteine.interaktion.felder import MassSpin as _MassSpin
+from vcl.qt.widgets.bausteine.zustaende.geruest import tabellen_gitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
 from vcl.qt.widgets.ribbon.band_bausteine import _SperrKasten
 
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
@@ -31,8 +31,8 @@ from vcl.qt.widgets.bausteine.abstaende import (
     RAND_BANDGALERIE, RAND_KEIN, SCHRIFT_BANDGRUPPE_TITEL,
 )
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
-from vcl.qt.widgets.menues.dropdown import DropdownKnopf
-from vcl.qt.widgets.bausteine.symbole.bauteile.leisten import VorschauCombo, VorschauFontCombo
+from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
+from vcl.qt.widgets.bausteine.hover import VorschauCombo, VorschauFontCombo
 
 
 def _zeilen_teilen(eintraege: list) -> tuple[bool, list]:

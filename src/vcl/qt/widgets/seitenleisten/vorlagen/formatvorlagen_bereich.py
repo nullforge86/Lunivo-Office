@@ -21,23 +21,23 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QFont, QPalette
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QLabel, QListWidget, QListWidgetItem, QPushButton, QStyledItemDelegate
 
-from vcl.qt.widgets.bausteine.rahmen.dialog import knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.felder import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import knopfzeile
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_REITER
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from writer import vorlagenkatalog as stile
-from writer.werkzeugleisten.register import STILE_KATALOG
+from writer.formatierungswerkzeuge.formatvorlagen import definition, namen as stile_namen
+from writer.werkzeugleisten import STILE_KATALOG
 
 ANZEIGEN = (("gueltig", "Gültige Formatvorlagen"), ("verwendet", "Verwendete Formatvorlagen"), ("alle", "Alle Formatvorlagen"))
 
 
 def vorlagen_namen(art: str = "gueltig", ed=None) -> list[str]:
     """Die Namen für die Liste: gültige (Katalog und eigene), verwendete (im Dokument) oder alle."""
-    alle = STILE_KATALOG + [n for n in stile.namen() if n not in STILE_KATALOG]
+    alle = STILE_KATALOG + [n for n in stile_namen() if n not in STILE_KATALOG]
     if art != "verwendet" or ed is None:
         return alle
     da = set(_bearbeiten.dok_verwendete_vorlagen(ed.kennung))
@@ -49,7 +49,7 @@ def vorlagen_schrift(name: str, vorschau: bool = True) -> QFont:
     f = QFont()
     if not vorschau:
         return f
-    d = stile.definition(name)
+    d = definition(name)
     if d.get("schrift"):
         f.setFamily(d["schrift"])
     f.setPointSizeF(min(SCHRIFT_VORLAGENKACHEL_MAX_PT, max(SCHRIFT_VORLAGENKACHEL_MIN_PT, float(d.get("groesse") or SCHRIFT_VORLAGENKACHEL_VORGABE_PT) * FAKTOR_SCHRIFT_VORLAGENKACHEL)))
@@ -118,7 +118,7 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         for n in namen:
             it = QListWidgetItem(n); it.setData(Qt.UserRole, n); it.setFont(vorlagen_schrift(n, self.vorschau.isChecked()))
             it.setToolTip(n)
-            farbe = stile.definition(n).get("farbe")
+            farbe = definition(n).get("farbe")
             if farbe and self.vorschau.isChecked():
                 it.setForeground(QColor(farbe))
             self.liste.addItem(it)

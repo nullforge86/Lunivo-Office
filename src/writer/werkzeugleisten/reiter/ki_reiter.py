@@ -1,11 +1,11 @@
 """Reiter „Schreibhilfe“: Lesen, Prüfen, Beim Schreiben, Vorlesen, Sprache, Bausteine, KI und Anzeigen — jede Funktion einmal, jede mit eigenem Symbol.
 
-Die Knöpfe kommen aus ``writer/ueberpruefung/korrektur/band/schreibhilfe_katalog.py`` (derselbe Katalog wie die Werkbank in der Seitenleiste); nur die Menüknöpfe Dokumentprüfung, Vorlesen und
+Die Knöpfe kommen aus ``writer/ueberpruefung/korrektur/schreibhilfe_katalog.py`` (derselbe Katalog wie die Werkbank in der Seitenleiste); nur die Menüknöpfe Dokumentprüfung, Vorlesen und
 Textbausteine sowie die Seitenleiste kommen aus register.json."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.reiter.baustein import k as _k
-from writer.ueberpruefung.korrektur.band import fuer_gruppe
+from writer.ueberpruefung.korrektur import fuer_gruppe
 
 
 def _knoepfe(gruppe: str) -> list[dict]:

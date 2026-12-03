@@ -14,7 +14,7 @@ from writer.funktionen import ansicht as AN
 from writer.funktionen import bearbeiten as ST
 from writer.werte import Punkt, Stelle
 from writer.werte import mm_zu_px as mm_to_px
-from writer.anbindung.geometrie import blatt_abstand_px
+from writer.anbindung import blatt_abstand_px
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import AUTOR_FARBEN, WELLEN_FARBE, WELLEN_STANDARD
 from vcl.qt.widgets.bausteine.abstaende import BLATTSCHATTEN_VERSATZ, BLATTSCHATTEN_WEITE

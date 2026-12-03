@@ -9,7 +9,7 @@ from PySide6.QtGui import QBrush, QColor, QTextCharFormat, QTextCursor, QTextDoc
 from PySide6.QtWidgets import QSizePolicy, QTextEdit
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from writer.anbindung import ki_markdown as ki_markdown
+from writer.anbindung import normalisieren
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import BEIDSEITIG
 from vcl.qt.widgets.bausteine.abstaende import AENDERUNG_DECKKRAFT, CHAT_VORSCHAU_MAX
@@ -49,7 +49,7 @@ class AenderungsVorschau(QTextEdit):
     def _markdown_dokument(text: str) -> QTextDocument:
         """Markdown für die Anzeige in diesem Vorschaufeld lesen (nur Darstellung; die Übernahme ins Dokument geht über die zentrale Bearbeitung)."""
         d = QTextDocument()
-        d.setMarkdown(ki_markdown.normalisieren(text), QTextDocument.MarkdownDialectGitHub)
+        d.setMarkdown(normalisieren(text), QTextDocument.MarkdownDialectGitHub)
         return d
 
     def _zeichnen(self) -> None:

@@ -17,8 +17,8 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_KNOPF_KLEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
-from vcl.qt.widgets.bausteine.interaktion.felder import FlussLayout
-from writer.anbindung import formatwerte as F, zeichnen as ZW
+from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from writer.anbindung import schrift, absaetze as ZW_absaetze
 from vcl.qt.rendering.formen import raster_malen
 
 GROESSEN = (8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72)
@@ -239,7 +239,7 @@ def aus_zeichen(z: dict, standard_schrift: str = "", standard_groesse: float = 0
     fam = z.get("schrift")
     fam = fam[0] if isinstance(fam, (list, tuple)) and fam else fam
     w["schrift"] = (fam if isinstance(fam, str) else "") or standard_schrift
-    w["fett"], w["kursiv"] = F.schrift(z).weight >= 600, bool(z.get("kursiv"))
+    w["fett"], w["kursiv"] = schrift(z).weight >= 600, bool(z.get("kursiv"))
     w["groesse"] = z.get("groesse_pt") or standard_groesse
     w["farbe"] = str(z.get("farbe") or "")[:7]
     w["unter"] = z.get("unter_art") or ("einfach" if z.get("unterstrichen") else "")
@@ -274,5 +274,5 @@ def zeichne_absaetze(p: QPainter, rect, absaetze: list[tuple[dict, dict, str]], 
     feld = (float(rect.left()), float(rect.top()), float(rect.width()), float(rect.height()))
     p.save()
     p.setClipRect(rect)
-    raster_malen(p, QRectF(rect), lambda f: ZW.absaetze(f, feld, absaetze, mittig), rand=0.0)
+    raster_malen(p, QRectF(rect), lambda f: ZW_absaetze(f, feld, absaetze, mittig), rand=0.0)
     p.restore()

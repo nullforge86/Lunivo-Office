@@ -9,7 +9,7 @@ import os
 from PySide6.QtCore import QPoint, Qt, QTimer, Signal
 from PySide6.QtWidgets import QScrollArea
 
-from writer.anbindung import wiederherstellung as wiederherstellung
+from writer.anbindung import new_token
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.dokumentansicht.bearbeitung import KernEditor
 from vcl.qt.widgets.dokumentansicht.ansicht import LinealH, LinealV, HOEHE
@@ -45,7 +45,7 @@ class DocumentTab(QScrollArea):
         self.path = path
         self.title = title or (os.path.basename(path) if path else "Unbenannt")
         self.meta: dict = self.editor.meta
-        self.token = wiederherstellung.new_token()
+        self.token = new_token()
         self.untitled = path is None
         self.editor.ansicht.setFocus()
 

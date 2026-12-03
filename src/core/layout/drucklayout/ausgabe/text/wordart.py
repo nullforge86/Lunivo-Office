@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from core.geometrie import Point
 from core.layout.drucklayout.ausgabe.backend import LinearGradient, RenderTarget, Style, rgba
-from core.layout.drucklayout.ausgabe.schrift import zeichne_text_kontur
+from core.layout.drucklayout.ausgabe.textpfad import zeichne_text_kontur
 from core.textsatz import FontSpec, TextLayoutEngine
 
 RAND = 20                                        # Bildpunkte Rand um den Text

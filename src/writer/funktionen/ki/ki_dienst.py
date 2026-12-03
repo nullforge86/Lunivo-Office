@@ -6,8 +6,11 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import assistent as _assistent, chat as _chat, dienst as _dienst
-import framework.ki.aenderungen as aenderungen
+from framework.ki import chat as _chat, dienst as _dienst
+from framework.ki.konfiguration import (MINDESTABSTAND, Drossel, verzoegerung_begrenzen as _assistent_verzoegerung_begrenzen, absatz_geaendert as _assistent_absatz_geaendert,
+    eingabe_kuerzen as _assistent_eingabe_kuerzen, ergebnis_wirkt as _assistent_ergebnis_wirkt,
+    trenne_begruendung as _assistent_trenne_begruendung)
+from framework.ki.chat import ersetze_ergebnis as aenderungen_ersetze_ergebnis
 import framework.ki.konfiguration as konfiguration
 import framework.ki.transport as _anbieter
 from framework.schnittstellen.datentypen import ChatBezug, ChatBild, ChatNachricht, ChatVorschlag, KiAntwort
@@ -38,7 +41,7 @@ def text_aktionen() -> tuple[tuple[str, str], ...]:
 
 def mindestabstand() -> float:
     """Sekunden zwischen zwei Anfragen fortlaufender Assistenten."""
-    return float(_assistent.MINDESTABSTAND)
+    return float(MINDESTABSTAND)
 
 
 def denkstufen() -> Mapping[str, Mapping[str, str]]:
@@ -78,7 +81,7 @@ def chat_verlauf():
 
 def assistenten_drossel():
     """Mindestabstand und Höchstzahl je Stunde für fortlaufende Assistenten (``Drossel``)."""
-    return _assistent.Drossel()
+    return Drossel()
 
 
 def ki_fehler(meldung: str) -> KiAntwort:
@@ -93,7 +96,7 @@ def als_geld(cent) -> str:
 
 def ersetze_ergebnis(alt: str, neu: str):
     """→ (Ersetzungen (von, bis, Text) von hinten nach vorn, ganz, Absätze)."""
-    return aenderungen.ersetze_ergebnis(alt, neu)
+    return aenderungen_ersetze_ergebnis(alt, neu)
 
 
 # ---- Chat-Bezug: Antwort und Stelle im Text ----------------------------------------------------------------------------------------------
@@ -149,20 +152,20 @@ def denkstufe(schluessel) -> str:
 
 # ---- Fortlaufende Assistenten -------------------------------------------------------------------------------------------------------------
 def verzoegerung_begrenzen(wert) -> float:
-    return _assistent.verzoegerung_begrenzen(wert)
+    return _assistent_verzoegerung_begrenzen(wert)
 
 
 def absatz_geaendert(zuletzt: str | None, jetzt: str) -> bool:
-    return _assistent.absatz_geaendert(zuletzt, jetzt)
+    return _assistent_absatz_geaendert(zuletzt, jetzt)
 
 
 def eingabe_kuerzen(text: str) -> str:
-    return _assistent.eingabe_kuerzen(text)
+    return _assistent_eingabe_kuerzen(text)
 
 
 def ergebnis_wirkt(alt: str, neu: str) -> bool:
-    return _assistent.ergebnis_wirkt(alt, neu)
+    return _assistent_ergebnis_wirkt(alt, neu)
 
 
 def trenne_begruendung(text: str) -> tuple[str, str]:
-    return _assistent.trenne_begruendung(text)
+    return _assistent_trenne_begruendung(text)

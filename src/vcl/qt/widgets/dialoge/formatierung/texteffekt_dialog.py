@@ -1,8 +1,8 @@
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtWidgets import QDialog
-from vcl.qt.widgets.bausteine.rahmen.dialog import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau import PanelFaehig
+from vcl.qt.widgets.bausteine.rahmen import fussleiste
+from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXTEFFEKT_KNOPFZEILE, HOEHE_TEXTEFFEKT_MIN
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_TEXTEFFEKT
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_panel import TexteffektPanel

@@ -11,7 +11,7 @@ from PySide6.QtGui import QColor, QPainter, QPen, QPixmap, QPolygonF
 
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SCHNELLLAYOUT_BILD, STIFT_BILDCHEN
 from vcl.qt.widgets.bausteine.farben import Farbe
-from writer.anbindung import diagramm_zusatz as Z
+from writer.anbindung import standard_elemente
 
 SAEULEN = (0.55, 0.85, 0.40, 0.70)                    # Höhen der vier Beispielsäulen als Anteil der Zeichenfläche
 
@@ -119,7 +119,7 @@ def diagramm_strichbild(angaben: dict, groesse: QSize = QSize(*GROESSE_SCHNELLLA
     """Strichbild des Diagramms mit den Angaben ``angaben`` in der Größe ``groesse``: Titelbalken, Legende (Lage), Datenbeschriftungen,
     Achsen, Achsentitel, Gitternetz, Datentabelle, Fehlerindikatoren, Trendlinie."""
     voll = QSize(*GROESSE_SCHNELLLAYOUT_BILD)
-    el = {**Z.standard_elemente(), **(angaben.get("elemente") or {})}
+    el = {**standard_elemente(), **(angaben.get("elemente") or {})}
     pm = QPixmap(voll); pm.fill(QColor(Farbe.WEISS))
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     w, h = float(voll.width()), float(voll.height())

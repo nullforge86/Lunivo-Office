@@ -8,6 +8,6 @@ from .linien import ALLE_SEITEN, PX_JE_PT, RAHMEN_POLSTER, STILE, rahmen_aus_tex
 from .objekte import STRICH, dunkler, form_pfad, fuellstil, heller, kontur_stil, zeichne_bild, zeichne_form, zeichne_platzhalter
 
 __all__ = ["ALLE_SEITEN", "ANKER_RADIUS", "FORMATZEICHEN_FARBE", "KOPF_HOEHE", "LINIE_BREITE", "PX_JE_PT", "RAHMEN_POLSTER", "SCHATTEN_DECKKRAFT",
-           "SCHATTEN_VERSATZ", "SCHATTEN_WEICH", "STILE", "STRICH", "dunkler", "form_pfad", "fuellstil", "heller", "kontur_stil", "messen", "rahmen_aus_text",
-           "schrift_von", "verbindung", "zeichne_absatzrahmen", "zeichne_auswahl", "zeichne_bild", "zeichne_blase", "zeichne_cursor", "zeichne_form",
-           "zeichne_formatzeichen", "zeichne_linie", "zeichne_platzhalter", "zeichne_rahmen", "zeilen"]
+           "SCHATTEN_VERSATZ", "SCHATTEN_WEICH", "STILE", "STRICH", "dunkler", "form_pfad", "fuellstil", "heller", "kontur_stil", "messen",
+           "rahmen_aus_text", "schrift_von", "verbindung", "zeichne_absatzrahmen", "zeichne_auswahl", "zeichne_bild", "zeichne_blase",
+           "zeichne_cursor", "zeichne_form", "zeichne_formatzeichen", "zeichne_linie", "zeichne_platzhalter", "zeichne_rahmen", "zeilen"]

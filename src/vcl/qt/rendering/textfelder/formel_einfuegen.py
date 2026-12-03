@@ -3,7 +3,7 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
-from writer.anbindung import zeichnen as ZW
+from writer.anbindung import formel
 
 
 # ---- Formel -----------------------------------------------------------------------------------------------------------------
@@ -44,7 +44,7 @@ def formel_teile(text: str) -> list[tuple[str, str]]:
 
 def formel_bild(text: str, pt: int = 16, farbe: str = Farbe.SCHWARZ) -> QImage:
     """Die Formel als Bild (Vorschau im Fenster „Formel“ und in der Gleichungsgalerie): kursive Stücke, Hoch- und Tiefgestelltes verkleinert und versetzt; gezeichnet vom Kern."""
-    breite, hoehe, roh = ZW.formel(tuple(formel_teile(text)), pt, farbe)
+    breite, hoehe, roh = formel(tuple(formel_teile(text)), pt, farbe)
     return QImage(roh, breite, hoehe, breite * 4, QImage.Format_RGBA8888).copy()
 
 

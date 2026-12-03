@@ -2,8 +2,7 @@
 Statusleiste und kennt den Dokumentschutz des Dokumentfensters. ``self.w`` ist das Hauptfenster, ``self.ed`` der Editor."""
 from __future__ import annotations
 
-from writer.ueberpruefung.befehle import (aenderungen_befehle, anzeige_befehle, ist_geschuetzt, kommentare_befehle, markup_befehle,
-                                         meldungen_an, noten_befehle, schutz_hinweis)
+from writer.ueberpruefung import (aenderungen_befehle, anzeige_befehle, ist_geschuetzt, kommentare_befehle, markup_befehle, meldungen_an, noten_befehle, schutz_hinweis)
 from vcl.qt.widgets.ribbon.ueberpruefen.band.vorschau_adapter import VorschauAdapter
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 

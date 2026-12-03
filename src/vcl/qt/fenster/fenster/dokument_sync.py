@@ -3,7 +3,7 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 
 from PySide6.QtGui import QFont
-from writer.anbindung.formatwerte import schrift as schrift_von
+from writer.anbindung import schrift as schrift_von
 
 
 def _feld_setzen(feld, setter: str, wert) -> None:
