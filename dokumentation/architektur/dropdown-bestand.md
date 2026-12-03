@@ -32,14 +32,15 @@ Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern).
 | `SymbolKnopf` | DropdownKnopf | `vcl/qt/widgets/seitenleisten/chat/chat_blase.py` |
 | `ZoomKlappe` | MenueListe | `vcl/qt/widgets/statusleiste/zoomklappe.py` |
 
-## Verwendung von `MenueListe(…` außerhalb des Pakets (91 Stellen in 53 Dateien)
+## Verwendung von `MenueListe(…` außerhalb des Pakets (91 Stellen in 56 Dateien)
 
 - `vcl/qt/fenster/befehle/hauptreiter/datei.py`: 1
 - `vcl/qt/fenster/befehle/hauptreiter/einfuegen_objekte.py`: 5
 - `vcl/qt/fenster/befehle/hauptreiter/ki.py`: 3
 - `vcl/qt/fenster/befehle/hauptreiter/serien.py`: 1
 - `vcl/qt/fenster/befehle/hauptreiter/text_absatz.py`: 1
-- `vcl/qt/fenster/befehle/hauptreiter/text_zeichen.py`: 6
+- `vcl/qt/fenster/befehle/hauptreiter/textzeichen/dialoge.py`: 1
+- `vcl/qt/fenster/befehle/hauptreiter/textzeichen/klappen.py`: 5
 - `vcl/qt/fenster/befehle/kontextreiter/bildtools.py`: 1
 - `vcl/qt/fenster/befehle/kontextreiter/diagrammtools.py`: 2
 - `vcl/qt/fenster/befehle/kontextreiter/formtools.py`: 1
@@ -58,7 +59,9 @@ Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern).
 - `vcl/qt/widgets/dokumentansicht/ansicht/absatz_symbol.py`: 1
 - `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_anmerkungen.py`: 1
 - `vcl/qt/widgets/dokumentansicht/bearbeitung/freie_bilder_knoepfe.py`: 1
-- `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation_panel.py`: 3
+- `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/aenderungen.py`: 1
+- `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/kommentare.py`: 1
+- `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/ueberschriften.py`: 1
 - `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen_feld.py`: 4
 - `vcl/qt/widgets/dokumentansicht/kopffuss/absatz_knopf.py`: 1
 - `vcl/qt/widgets/dokumentansicht/kopffuss/kopffuss_leiste.py`: 1
@@ -135,7 +138,7 @@ Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern).
 - `vcl/qt/widgets/dialoge/optionen_seiten/befehle.py`: 1
 - `vcl/qt/widgets/dialoge/optionen_seiten/datei.py`: 1
 - `vcl/qt/widgets/dialoge/optionen_seiten/gemeinsam.py`: 3
-- `vcl/qt/widgets/dialoge/optionen_seiten/lunivo.py`: 3
+- `vcl/qt/widgets/dialoge/optionen_seiten/ki_seite.py`: 3
 - `vcl/qt/widgets/dialoge/seite/dokument_dialoge.py`: 3
 - `vcl/qt/widgets/dialoge/sendungen/etiketten_dialog.py`: 2
 - `vcl/qt/widgets/dialoge/sendungen/umschlag_dialog.py`: 1
@@ -176,7 +179,7 @@ Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern).
 - `vcl/qt/widgets/ribbon/band_knoepfe.py`: 1
 - `vcl/qt/widgets/ribbon/ueberpruefen/felder/felder.py`: 1
 - `vcl/qt/widgets/ribbon/werkzeugleisten.py`: 1
-- `vcl/qt/widgets/seitenleisten/panel/seitenleiste.py`: 1
+- `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/format.py`: 1
 
 ## Verwendung von `DropdownTaste(…` außerhalb des Pakets (4 Stellen in 4 Dateien)
 
@@ -203,4 +206,4 @@ Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern).
 - `vcl/qt/widgets/seitenleisten/chat/chat_blase.py`: 1
 - `vcl/qt/widgets/seitenleisten/chat/chat_eingabe.py`: 2
 - `vcl/qt/widgets/seitenleisten/panel/ki_panel.py`: 1
-- `vcl/qt/widgets/seitenleisten/panel/seitenleiste.py`: 1
+- `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/format.py`: 1

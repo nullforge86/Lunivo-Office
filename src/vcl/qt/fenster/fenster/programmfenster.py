@@ -13,7 +13,7 @@ from writer.anbindung.version import version as _programmversion
 from writer import vorlagenkatalog as stile
 from writer import hauptfenster as _dienste
 from vcl.qt.eingabe import KIDienst
-from vcl.qt.eingabe import WritingAssistant
+from vcl.qt.eingabe import Schreibassistent
 from vcl.qt.widgets.statusleiste import StatusBar
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocTabs
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import NavigationPanel
@@ -71,7 +71,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         self.leer.setAutoFillBackground(True)
         self.docs.stack.insertWidget(0, self.leer)
         self.docs.stack.setCurrentWidget(self.leer)
-        self.assistant = WritingAssistant(_dienste.korrektur_anbieter(self.settings), parent=self)       # das Farmwork meldet seinen Anbieter beim Dienst an
+        self.assistant = Schreibassistent(_dienste.korrektur_anbieter(self.settings), parent=self)       # das Farmwork meldet seinen Anbieter beim Dienst an
         self.assistant.status.connect(lambda t: self.lbl_msg.setText(t))
         self.ki = KIDienst(self.assistant, self)
         self.ki.status.connect(lambda t: self.lbl_msg.setText(t))

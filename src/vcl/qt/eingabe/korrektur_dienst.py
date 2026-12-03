@@ -45,7 +45,7 @@ class _Lauf(QRunnable):
             pass                                      # Prüfdienst wurde beim Schließen bereits freigegeben
 
 
-class WritingAssistant(QObject):
+class Schreibassistent(QObject):
     fundeGeaendert = Signal(list)         # sichtbare Funde (ohne die weggewinkten)
     status = Signal(str)
     schalterGeaendert = Signal(str, bool)  # „wellen“, „vorhersage“, „autokorr“ — aus der Seitenleiste oder den Optionen
