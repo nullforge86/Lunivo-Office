@@ -1,4 +1,4 @@
-"""Websuche panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst."""
+"""Websuche panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken

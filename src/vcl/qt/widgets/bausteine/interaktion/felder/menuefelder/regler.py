@@ -1,4 +1,4 @@
-"""Regler: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Regler: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from PySide6.QtGui import QColor

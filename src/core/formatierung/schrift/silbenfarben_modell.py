@@ -1,4 +1,4 @@
-"""Silbenfarben modell: aus ``vcl.qt.schrift.silbenfarben`` herausgelöst."""
+"""Silbenfarben modell: aus dem früheren Modul „silbenfarben“ herausgelöst."""
 from __future__ import annotations
 import re
 from core.formatierung.farben import Farbe

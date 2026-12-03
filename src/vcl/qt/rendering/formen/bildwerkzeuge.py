@@ -6,7 +6,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRect, Qt
 from PySide6.QtGui import QColor, QImage
 
-from vcl.qt.rendering.formen.bild_lesen import bild_aus_datei
+from vcl.qt.rendering.formen.bildleser import bild_aus_datei
 import vcl.qt.rendering.formen.bildlayout as BL
 from vcl.qt.rendering.formen.zuschnitt_werte import zuschnitt_lesen
 

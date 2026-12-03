@@ -1,7 +1,8 @@
 """Objektformatierung in der Backstage-Seitenleiste."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-from vcl.qt.rendering.formen import bild_aus_datei, bild_kodieren
+from vcl.qt.rendering.formen import bild_kodieren
+from vcl.qt.rendering.formen import bild_aus_datei
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 from vcl.qt.rendering import formen as BL, smartart as SA, diagramme as F, diagramme as T
 import vcl.qt.rendering.formen.freiobjekt as FO

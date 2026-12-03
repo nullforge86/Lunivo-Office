@@ -1,4 +1,4 @@
-"""Sonderzeichen dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst."""
+"""Sonderzeichen dialog: aus dem früheren Modul „sonderzeichen“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf

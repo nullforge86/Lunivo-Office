@@ -1,4 +1,4 @@
-"""Dokumente panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst."""
+"""Dokumente panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf

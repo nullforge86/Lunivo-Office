@@ -1,4 +1,4 @@
-"""Einwilligungen panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst."""
+"""Einwilligungen panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte

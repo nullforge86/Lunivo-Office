@@ -1,4 +1,4 @@
-"""Lineal h: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst."""
+"""Lineal h: aus dem früheren Modul „lineal“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen, QPolygonF

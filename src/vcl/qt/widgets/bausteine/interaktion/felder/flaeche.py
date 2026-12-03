@@ -1,4 +1,4 @@
-"""Flaeche: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Flaeche: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QPointF, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPen

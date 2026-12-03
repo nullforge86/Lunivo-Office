@@ -1,4 +1,4 @@
-"""Zeichenraster: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst."""
+"""Zeichenraster: aus dem früheren Modul „sonderzeichen“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QRect, QSize, Qt, Signal
 from PySide6.QtGui import QFont, QPainter, QPen

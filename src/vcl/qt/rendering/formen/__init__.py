@@ -32,9 +32,9 @@ from .sprechblasen import menue_rect, sprechblase_zeichnen, verbindung
 from .textur import textur_bild
 from .vektor_bilder import emf_bild, emf_zeichnen, wmf_bild, wmf_zeichnen
 from .zuschnitt_werte import GRENZE, zuschnitt_lesen
-from .bild_lesen import bild_aus_datei, bild_lesen
 from .bild_kodierung import bild_dekodieren, bild_kodieren
 from .zeichenbereich import zeichenbereich_bild
+from .bildleser import bild_aus_datei, bild_lesen
 
 __all__ = ["ANPASS", "AUSRICHTEN", "AUSR_H", "AUSR_V", "BD_svg_daten", "BILD_ARTEN", "BildFehler", "BildQuelle", "C", "D", "ERSATZ_SEITE", "FX_SCHLUESSEL",
            "GRENZE", "KATEGORIEN", "KOMPRIMIEREN_FAKTOR", "KUNST", "L", "LINIENARTEN", "Linie", "M", "MAX_ABLAGE_BYTES", "MAX_DATEI_BYTES", "NAME", "NS_SVG",

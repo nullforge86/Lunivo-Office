@@ -11,7 +11,7 @@
     core         darf nur ``core`` importieren, kein Qt
     system       darf nur ``system`` importieren, kein Qt
 
-Bis zur vollständigen Umstellung gibt es Übergangsordner (``core.editor``, ``core.korrektur``, ``filter``, ``framework.ki`` und ``framework.dokumentverwaltung``
+Bis zur vollständigen Umstellung gibt es Übergangsordner (früher „editor“ im Kern, ``core.korrektur``, ``filter``, ``framework.ki`` und ``framework.dokumentverwaltung``
 mit ``ausgabe``, ``dateizugriff``, ``dokumentpflege``, ``integrationen``; früher ``editor``, ``korrektur``, ``dienste``, ``ki``). Sie dürfen ``core``, ``system`` und sich
 gegenseitig importieren, nie ``framework`` (außerhalb der Übergangsordner), ``writer`` oder ``vcl``; das Framework darf sie vorübergehend importieren.
 Jeder Verstoß steht auf der Übergangsliste, die nur kleiner werden darf.

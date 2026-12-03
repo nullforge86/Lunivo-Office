@@ -1,4 +1,4 @@
-"""Kacheln: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Kacheln: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QRectF, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen

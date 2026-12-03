@@ -1,4 +1,4 @@
-"""Sonderzeichen hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst."""
+"""Sonderzeichen hilfen: aus dem früheren Modul „sonderzeichen“ herausgelöst."""
 from __future__ import annotations
 import json
 from vcl.qt.widgets.dialoge.dokument import TastenDialog

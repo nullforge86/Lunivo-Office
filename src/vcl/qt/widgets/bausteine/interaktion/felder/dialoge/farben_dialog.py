@@ -1,4 +1,4 @@
-"""Farben dialog: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Farben dialog: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import Qt

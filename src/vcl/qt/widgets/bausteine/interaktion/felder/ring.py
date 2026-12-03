@@ -1,4 +1,4 @@
-"""Ring: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Ring: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 import math
 from PySide6.QtCore import QPointF, Qt

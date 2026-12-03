@@ -1,4 +1,4 @@
-"""Farbwaehler hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst."""
+"""Farbwaehler hilfen: aus dem früheren Modul „farbwaehler“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QObject, QPointF, QRectF, Qt, Signal
 from PySide6.QtGui import QBrush, QColor, QLinearGradient, QPainter, QPen, QPolygonF

@@ -1325,7 +1325,7 @@ Eine geladene Schrift in einer Größe: HarfBuzz-Font zum Formen, FreeType-Schri
 
 ### `core/formatierung/schrift/silbenfarben_modell.py`
 
-Silbenfarben modell: aus ``vcl.qt.schrift.silbenfarben`` herausgelöst.
+Silbenfarben modell: aus dem früheren Modul „silbenfarben“ herausgelöst.
 
 - `konfig_speichern(settings, k)`
 - `farben(k)`
@@ -2183,8 +2183,8 @@ Tür des Pakets ``core.layout.drucklayout.ausgabe.objekte``: alle öffentlichen 
 
 Auswahl, Schreibmarke und Formatierungszeichen auf dem Blatt zeichnen, ohne Qt. Alle Maße kommen aus dem Layout (``core.layout.drucklayout.schreibmarke``).
 
-- `zeichne_auswahl(b, rechtecke, farbe)` — Die Flächen einer Auswahl auf der Seite (``core.layout.drucklayout.navigation.auswahl_rechtecke``) in der Auswahlfarbe.
-- `zeichne_cursor(b, rect, farbe)` — Die Schreibmarke (``core.layout.drucklayout.navigation.cursor_rechteck``).
+- `zeichne_auswahl(b, rechtecke, farbe)` — Die Flächen einer Auswahl auf der Seite (``core.layout.drucklayout.schreibmarke.auswahl_rechtecke``) in der Auswahlfarbe.
+- `zeichne_cursor(b, rect, farbe)` — Die Schreibmarke (``core.layout.drucklayout.schreibmarke.cursor_rechteck``).
 - `zeichne_formatzeichen(b, erg, index, absatzmarken, leerzeichen)` — Formatierungszeichen auf der Seite: ¶ am Ende jedes Absatzes, ↵ am Zeilenwechsel, · für Leerzeichen und → für Tabulatoren.
 
 ### `core/layout/drucklayout/ausgabe/objekte/blasen.py`
@@ -8701,7 +8701,7 @@ Tür des Pakets ``vcl.qt.rendering.diagramme``: alle öffentlichen Namen des Pak
 
 ### `vcl/qt/rendering/diagramme/diagramm.py`
 
-Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagrammzeichner``). Keine Oberfläche.
+Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``). Keine Oberfläche.
 
 - `_filtern(kategorien, reihen, ausgeblendet)` — Diagrammfilter: → (Stellen der sichtbaren Reihen, Stellen der sichtbaren Rubriken, Rubriken, Reihen) ohne die ausgeblendeten.
 - `bild(untertyp, titel, kategorien, reihen, b, h, legende, kombi, farben, kachel, titel_an, legende_pos, labels, stil, skala, elemente, ausgeblendet, teil_format, geo)` — ``skala``: Bild in dieser Auflösung (Maße ``b``/``h`` logisch, das Bild ist ``skala``-mal so groß, Schrift bleibt scharf).
@@ -8802,14 +8802,6 @@ Füllbilder als Text in den Objektdaten: ein Bild verkleinert als PNG kodieren u
 - `bild_kodieren(img, laengste_seite)` — Ein Füllbild für die Daten des Diagramms: höchstens ``laengste_seite`` Bildpunkte, PNG, als Text (steckt im „lunivo:“-Titel der DOCX-Datei).
 - `bild_dekodieren(text)`
 
-### `vcl/qt/rendering/formen/bild_lesen.py`
-
-Bilder lesen: aus einer Datei oder aus eingebetteten Daten; Pixelformate direkt, EMF/WMF über den Interpreter des Kerns.
-
-- `bild_aus_datei(pfad, still)` — Eine Bilddatei als QImage laden und ihr Original ablegen. Leeres QImage, wenn sie sich nicht lesen lässt;
-- `_aus_datei(pfad)`
-- `bild_lesen(blob)` — Ein eingebettetes Bild lesen: Pixelformate direkt, EMF/WMF über den Interpreter des Kerns (auch gepackt als EMZ/WMZ). Leeres QImage, wenn es sich nicht lesen lässt.
-
 ### `vcl/qt/rendering/formen/bilddaten.py`
 
 Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
@@ -8887,6 +8879,14 @@ Das Fenster „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) mit 
 - `frei_original(ed, z)` — Farbänderung und Zuschnitt zurücknehmen (das ursprüngliche Bild, gleiche Anzeigebreite).
 - `frei_original_groesse(ed, z)` — Das Bild in seiner Pixelgröße.
 - `frei_entfernen(ed)` — Das gewählte Bild löschen (wie die Entf-Taste).
+
+### `vcl/qt/rendering/formen/bildleser.py`
+
+Bilder lesen: aus einer Datei oder aus eingebetteten Daten; Pixelformate direkt, EMF/WMF über den Interpreter des Kerns.
+
+- `bild_aus_datei(pfad, still)` — Eine Bilddatei als QImage laden und ihr Original ablegen. Leeres QImage, wenn sie sich nicht lesen lässt;
+- `_aus_datei(pfad)`
+- `bild_lesen(blob)` — Ein eingebettetes Bild lesen: Pixelformate direkt, EMF/WMF über den Interpreter des Kerns (auch gepackt als EMZ/WMZ). Leeres QImage, wenn es sich nicht lesen lässt.
 
 ### `vcl/qt/rendering/formen/bildwerkzeuge.py`
 
@@ -9766,7 +9766,7 @@ Auswahlliste mit Rahmen und hohen Zeilen — der eine Baustein für „Eintrag a
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/farbwaehler_hilfen.py`
 
-Farbwaehler hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Farbwaehler hilfen: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `Modell`**(QObject) — Die gewählte Farbe, als Farbton/Sättigung/Wert gehalten (der Farbton geht bei Grau nicht verloren).
   - `__init__(start)`
@@ -9791,7 +9791,7 @@ Farbwaehler hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehle
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/flaeche.py`
 
-Flaeche: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Flaeche: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `_Flaeche`**(QWidget) — Farbton quer, Sättigung von oben (voll) nach unten (grau).
   - `__init__(modell)`
@@ -9870,7 +9870,7 @@ Formular gitter hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formul
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/kacheln.py`
 
-Kacheln: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Kacheln: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `_Kacheln`**(QWidget) — Rundes Kachelraster: Farbton quer, oben hell und blass, unten dunkel; ganz unten die Graustufen.
   - `__init__(modell)`
@@ -9938,7 +9938,7 @@ Die Pipette: eine Farbe vom Bildschirm aufnehmen.
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/ring.py`
 
-Ring: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Ring: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `_Ring`**(QWidget) — Farbring (Farbton) mit Dreieck (Sättigung und Wert). Das Dreieck dreht mit: Die reine Farbe zeigt auf ihren Farbton.
   - `__init__(modell)`
@@ -10009,7 +10009,7 @@ Der Bereich „Auswahl“ (Start ▸ Auswählen ▸ Auswahlbereich) als Baustein
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/farben_dialog.py`
 
-Farben dialog: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Farben dialog: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `FarbenDialog`**(PanelFaehig, QDialog) — Das Fenster „Farben“ (öffnet sich in der Seitenleiste). ``farbe()`` gibt nach OK die gewählte Farbe zurück.
   - `__init__(parent, start, titel)`
@@ -10121,7 +10121,7 @@ Zahlenfeld mit Maßeinheit: intern immer Millimeter, angezeigt in der gewählten
 
 ### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/regler.py`
 
-Regler: aus ``vcl.qt.widgets.bausteine.interaktion.felder.farbwaehler`` herausgelöst.
+Regler: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
 - **class `Regler`**(QWidget) — Farbmodell (RGB, HSV, HSL), drei Zahlenfelder und die Schreibweise #rrggbb — gleich in allen Karteireitern.
   - `__init__(modell)`
@@ -11428,7 +11428,7 @@ SmartArt-Auswahl nach der Vorlage (Foto „Grafik auswählen“): Reiter „Alle
 
 ### `vcl/qt/widgets/dialoge/einfuegen/sonderzeichen_dialog.py`
 
-Sonderzeichen dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst.
+Sonderzeichen dialog: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
 - **class `SonderzeichenDialog`**(PanelFaehig, QDialog)
   - `__init__(parent, einfuegen, daten, *, bei_tasten)`
@@ -11459,7 +11459,7 @@ Sonderzeichen dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` her
 
 ### `vcl/qt/widgets/dialoge/einfuegen/sonderzeichen_hilfen.py`
 
-Sonderzeichen hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst.
+Sonderzeichen hilfen: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
 - **class `SymbolDaten`** — Zuletzt verwendet, benutzerdefinierte Symbole (Zeichen, Haken) und Tastenkombinationen — in den Einstellungen (``get``/``set``).
   - `__init__(einstellungen, standard, anzahl)`
@@ -11524,7 +11524,7 @@ Word art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` hera
 
 ### `vcl/qt/widgets/dialoge/einfuegen/zeichenraster.py`
 
-Zeichenraster: aus ``vcl.qt.widgets.dialoge.einfuegen.sonderzeichen`` herausgelöst.
+Zeichenraster: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
 - **class `Zeichenraster`**(QWidget) — Zeichen in Zellen, die sich der Breite anpassen: Spaltenzahl = Breite / Zelle, Höhe folgt der Zahl der Zeilen (``heightForWidth``).
   - `__init__(parent)`
@@ -11962,7 +11962,7 @@ Reglerblock für den KI-Chat: Länge, Temperatur, Top P, Stoppfolgen, „Antwort
 
 ### `vcl/qt/widgets/dialoge/ki/dokumente_panel.py`
 
-Dokumente panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Dokumente panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `DokumentePanel`**(QWidget)
   - `__init__(konfig)`
@@ -11977,7 +11977,7 @@ Dokumente panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herau
 
 ### `vcl/qt/widgets/dialoge/ki/einwilligungen_panel.py`
 
-Einwilligungen panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Einwilligungen panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `EinwilligungenPanel`**(QWidget) — Wer darf welchen Text bekommen: die gespeicherten Einwilligungen, einzeln oder alle widerrufbar. Ohne Einwilligung wird nichts gesendet.
   - `__init__(konfig)`
@@ -12016,7 +12016,7 @@ KI-Konfiguration: Aufgaben-Modellzuweisung, Liste der KI-Modelle, „Eigenen Anb
 
 ### `vcl/qt/widgets/dialoge/ki/ki_einstellungen_panels_hilfen.py`
 
-Ki einstellungen panels hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Ki einstellungen panels hilfen: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `_NetzLauf`**(QRunnable) — Ein Netzaufruf der Sprachpakete im Hintergrund; das Ergebnis kommt als Signal zurück.
   - `__init__(sender, funktion, *args)`
@@ -12054,7 +12054,7 @@ Ki modelle dialoge hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` 
 
 ### `vcl/qt/widgets/dialoge/ki/mcp_dialog.py`
 
-Mcp dialog: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Mcp dialog: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `McpDialog`**(QDialog) — Ein MCP-Server: Name, Startbefehl, ein/aus; „Testen“ startet ihn kurz und zeigt seine Werkzeuge.
   - `__init__(fenster, e)`
@@ -12064,7 +12064,7 @@ Mcp dialog: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgel�
 
 ### `vcl/qt/widgets/dialoge/ki/mcp_liste.py`
 
-Mcp liste: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Mcp liste: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `McpListe`**(QWidget) — Die eingetragenen MCP-Server: hinzufügen, bearbeiten, entfernen.
   - `__init__(fenster, konfig)`
@@ -12101,7 +12101,7 @@ Modell zuweisung: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgel
 
 ### `vcl/qt/widgets/dialoge/ki/sprache_panel.py`
 
-Sprache panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Sprache panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `SprachePanel`**(QWidget) — Die Sprachen der Schreibhilfe, nebeneinander: „Sprache für die Überprüfung“ (Sprache des Dokuments) und „Übersetzen nach“ (Ziel der KI-Übersetzung).
   - `__init__(fenster)`
@@ -12110,7 +12110,7 @@ Sprache panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausg
 
 ### `vcl/qt/widgets/dialoge/ki/websuche_panel.py`
 
-Websuche panel: aus ``vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels`` herausgelöst.
+Websuche panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
 - **class `WebsuchePanel`**(QWidget) — Websuche für den KI-Chat: Anbieter, Adresse oder Schlüssel, Zahl der Treffer. Ein: die Frage geht an den Suchanbieter.
   - `__init__(konfig)`
@@ -12794,7 +12794,7 @@ Eingabe der Dokument-Ansicht: Tastatur, Maus, Eingabemethoden und Zwischenablage
 
 ### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_h.py`
 
-Lineal h: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst.
+Lineal h: aus dem früheren Modul „lineal“ herausgelöst.
 
 - **class `LinealH`**(LinealTabs, _Lineal)
   - `_einzuege()`
@@ -12809,7 +12809,7 @@ Lineal h: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst.
 
 ### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_hilfen.py`
 
-Lineal hilfen: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst.
+Lineal hilfen: aus dem früheren Modul „lineal“ herausgelöst.
 
 - **class `_Lineal`**(QWidget)
   - `__init__(tab)`
@@ -12849,7 +12849,7 @@ Tabstopps im waagerechten Lineal: anzeigen, per Klick setzen, mit der Maus versc
 
 ### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_v.py`
 
-Lineal v: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst.
+Lineal v: aus dem früheren Modul „lineal“ herausgelöst.
 
 - **class `LinealV`**(_Lineal)
   - `_zieh_y()` — y der gezogenen Randgrenze im Lineal (vor der ersten Bewegung: die jetzige Grenze).

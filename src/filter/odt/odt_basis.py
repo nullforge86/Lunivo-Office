@@ -1,5 +1,5 @@
 """Gemeinsame Bausteine zum Schreiben von ODT aus dem Dokumentmodell — ohne Qt: Namensräume, Maße, Textmaskierung, Vorlagen, Manifest, Metadaten, Bilder und
-frei positionierte Rahmen. Bilder kommen als Bytes; ihr Format und ihre Größe werden am Dateikopf erkannt (``core.dokument.bildformat``)."""
+frei positionierte Rahmen. Bilder kommen als Bytes; ihr Format und ihre Größe werden am Dateikopf erkannt (``core.objekte.bilder.modell.bildformat``)."""
 from __future__ import annotations
 
 from xml.sax.saxutils import escape

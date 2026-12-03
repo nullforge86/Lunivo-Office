@@ -1,4 +1,4 @@
-"""Lineal hilfen: aus ``vcl.qt.widgets.dokumentansicht.ansicht.lineal`` herausgelöst."""
+"""Lineal hilfen: aus dem früheren Modul „lineal“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtGui import QColor, QFont, QPainter

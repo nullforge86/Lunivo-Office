@@ -1,4 +1,4 @@
-"""Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagrammzeichner``). Keine Oberfläche.
+"""Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``). Keine Oberfläche.
 
     bild("saeule_gestapelt", "Umsatz", ["Q1", "Q2"], {"Nord": [3, 4], "Süd": [2, 5]})   # → QImage
 
@@ -46,7 +46,7 @@ def bild(untertyp: str, titel: str, kategorien: list[str], reihen: dict[str, lis
     ``legende_pos``: ``unten`` | ``oben`` | ``links`` | ``rechts`` (``legende`` schaltet sie ganz ab); ``labels``: Datenbeschriftungen;
     ``stil``: Nummer in ``STILE``. ``elemente`` (achsen, achsentitel, datentabelle, fehlerindikatoren, gitter, trendlinie), ``ausgeblendet``
     (Diagrammfilter), ``teil_format`` (Formate je Diagrammteil); ``geo``: ein leeres Wörterbuch, das mit den Rechtecken der Teile gefüllt wird.
-    Gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.diagrammzeichner``); hier entsteht nur der Qt-Behälter für die Anzeige."""
+    Gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``); hier entsteht nur der Qt-Behälter für die Anzeige."""
     d = {"art": untertyp, "titel": titel, "kategorien": kategorien, "reihen": reihen, "legende": legende, "kombi": kombi, "farben": farben, "kachel": kachel,
          "titel_an": titel_an, "legende_pos": legende_pos, "labels": labels, "stil": stil, "elemente": elemente, "ausgeblendet": ausgeblendet,
          "teil_format": teil_format}
