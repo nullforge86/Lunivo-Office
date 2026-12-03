@@ -20,6 +20,8 @@ Prüft den Quellbaum ``src/`` statisch über den Syntaxbaum (``ast``), auch tran
     lokaler_import          Import aus einer Projektschicht, der nicht auf oberster Ebene der Datei steht (in Funktion, Methode, Klasse,
                             ``if``/``try``/``with``, auch ``if TYPE_CHECKING``); je Importanweisung gezählt
     modul_getattr           ``__getattr__`` auf Modulebene (späte Paket-Tür oder verdeckter Zugriff)
+    ordner_eine_datei       zusätzlicher Ordner außerhalb des Zielbaums (ZIELBAUM) mit genau einer Datei und ohne Unterordner; ausgenommen
+                            die Rollenordner ``band``/``aktionen``/``felder`` des Oberflächenaufbaus nach Vorbild kopffuss
     platzhalter             ``.gitkeep`` und Reste unter ``src/lunivo_writer``
     zyklen                  Importzyklen (Anzahl und beteiligte Module), auch über übergeordnete Pakete, deren ``__init__.py`` beim Import
                             mitgeladen wird
@@ -66,6 +68,48 @@ ERLAUBT = {
 # „Sitzung gehört dem Framework“ erreicht KernEditor sie nur über dieses Modul. Eigene Regel ``altlast_sitzungszugang``, Stand darf nur sinken.
 ALTLAST_ZUGANG = "framework.sitzungen.altlast"
 ALTLAST_ERLAUBT_AUS = "vcl.qt.widgets.dokumentansicht.bearbeitung.kern_editor"
+
+# Zielbaum der Migrations-README (vorbereitete Ablageorte; dürfen eine einzige Datei enthalten) und die in CLAUDE.md ergänzten Ordner.
+ZIELBAUM = """
+core/aenderungsverfolgung/{annahme_ablehnung,modell,vergleich} core/auswahl/{mehrfachauswahl,objekte,tabellen,text} core/barrierefreiheit core/bearbeitung
+core/diagramme/{achsen,beschriftungen,daten,formatierung,legenden,typen} core/dokument/{abschnitte,kopf_fusszeilen,schutz,wasserzeichen}
+core/formatierung/{absatz,abstaende,effekte,farben,fuellung,rahmen,schrift} core/formatvorlagen/{absatz,objekte,seiten,tabellen,zeichen}
+core/geometrie core/kommentare/{modell,verwaltung} core/korrektur/{grammatik,rechtschreibung,silbentrennung,sprache,woerterbuecher}
+core/layout/{drucklayout,seitenumbruch} core/listen/{aufzaehlungen,mehrstufig,nummerierungen}
+core/objekte/{anordnung,basis,formen,gruppierung,smartart,transformation,verbindungen,wordart} core/objekte/bilder/{modell,positionierung,skalierung,zuschneiden}
+core/objekte/formeln/{layout,modell} core/objekte/textfelder/{formatierung,modell,positionierung,textfluss}
+core/referenzen/{endnoten,fussnoten,literaturverzeichnis,querverweise} core/suche/{ersetzen,formatsuche,textsuche}
+core/tabellen/{berechnungen,formatierung,layout,modell,spalten,zeilen,zellen} core/text core/textsatz
+core/verzeichnisse/{abbildungsverzeichnis,inhaltsverzeichnis,tabellenverzeichnis}
+framework/befehle framework/dokumentverwaltung framework/ereignisse framework/schnittstellen framework/sitzungen
+framework/serienbriefe/{datenquellen,erstellung,platzhalter} framework/zwischenablage/{einfuegen,formatuebertragung,kopieren}
+vcl/schnittstellen vcl/schrift vcl/headless/{dokumentausgabe,layoutpruefung}
+vcl/rendering/{diagramme,drucklayout,formen,seitenlayout,smartart,tabellen,textfelder,wordart} vcl/qt/{drucken,eingabe,fenster,schrift}
+vcl/qt/rendering/{diagramme,formen,smartart,tabellen,textfelder,wordart}
+vcl/qt/widgets/{dialoge,dokumentansicht,kontextmenues,menues,objektwerkzeuge,ribbon,seitenleisten,statusleiste,tabellenwerkzeuge,textfeldwerkzeuge}
+vcl/qt/widgets/bausteine/{abstaende,animationen,barrierefreiheit,drag_drop,farben,fokus,hover,interaktion,rahmen,schrift,skalierung,symbole,tastaturnavigation,tooltips,zustaende}
+writer/dialoge writer/hauptfenster writer/kommentarwerkzeuge writer/kontextmenues writer/menues writer/modulverwaltung writer/referenzwerkzeuge
+writer/serienbriefwerkzeuge writer/statusleiste writer/tabellenwerkzeuge writer/ueberpruefung writer/werkzeugleisten writer/anbindung writer/funktionen writer/werte
+writer/dokumentansicht/{drucklayout,entwurfsansicht,gliederungsansicht,lineale,navigation,webansicht,zoom} writer/formatierungswerkzeuge/{absatz,formatvorlagen,schrift}
+writer/objektwerkzeuge/{diagramme,formen,smartart,textfelder,wordart}
+writer/seitenleisten/{formatvorlagen,kommentare,navigation,objektformatierung,tabellenformatierung,textfeldformatierung}
+filter/{docx,odt,pdf,rtf,txt} system/{dateisystem,konfiguration,plattform,ressourcen}
+"""
+GERUEST = ("pdf", "praesentation")
+ROLLENORDNER = re.compile(r"^(vcl/qt/widgets/ribbon|writer/werkzeugleisten)/[^/]+/(band|aktionen|felder)$")
+
+
+def zielbaum() -> set[str]:
+    soll: set[str] = set()
+    for eintrag in ZIELBAUM.split():
+        m = re.match(r"(.*)/\{(.*)\}$", eintrag)
+        if m:
+            soll |= {f"{m.group(1)}/{x}" for x in m.group(2).split(",")}
+            eintrag = m.group(1)
+        teile = eintrag.split("/")
+        soll |= {"/".join(teile[:i]) for i in range(1, len(teile) + 1)}
+    return soll
+
 
 GESCHUETZT = ("werkzeuge/pruefungen/architektur_grenze.py", "werkzeuge/pruefungen/startpruefung.py", "werkzeuge/pruefungen/architektur_grenze_stand.json",
               ".claude/settings.json", ".claude/settings.local.json", ".githooks/", "CLAUDE.md", "AGENTS.md")
@@ -320,6 +364,15 @@ def analysieren():
                 funde["platzhalter"][os.path.relpath(os.path.join(d, f), PROJEKT)] += 1
     if os.path.isdir(os.path.join(SRC, "lunivo_writer")):
         funde["platzhalter"]["src/lunivo_writer"] += 1
+    # Ordnerregeln: zusätzliche Ordner außerhalb des Zielbaums brauchen mindestens zwei Dateien (Rollenordner nach Vorbild kopffuss ausgenommen)
+    soll = zielbaum()
+    for d, unter, dateien in os.walk(SRC):
+        unter[:] = [u for u in unter if u != "__pycache__"]
+        r_ = os.path.relpath(d, SRC).replace(os.sep, "/")
+        if r_ == "." or r_.split("/")[0] in GERUEST or r_ in soll or ROLLENORDNER.match(r_):
+            continue
+        if not unter and len([f for f in dateien if f.endswith(".py") and f != "__init__.py"]) == 1:
+            funde["ordner_eine_datei"][os.path.relpath(d, PROJEKT).replace(os.sep, "/")] += 1
     # Lokale Projektimporte und __getattr__ auf Modulebene
     for m, baum in baeume.items():
         oben = {id(x) for x in baum.body}
