@@ -11,14 +11,16 @@ class EinfuegenTabellen:
         self.w.insert_table()
 
     def tabelleZeichnen(self, k=None):
-        """Stift: Rechteck aufziehen, die Tabelle kommt dorthin (``tabellen_bedienung.py`` der Zeichenfläche); Esc beendet."""
+        """Stift: Rechteck aufziehen, die Tabelle kommt dorthin (``tabellen_bedienung.py`` der Zeichenfläche); erneuter Klick oder Esc beendet."""
         if self.ed and not self.ed.nur_lesen():
-            self.ed.ansicht.tabellen_modus_setzen("stift")
+            self.ts_zeichnen_vorbereiten()
+            self.ed.ansicht.tabellen_modus_setzen(None if self.ed.ansicht.tabellen_modus == "stift" else "stift")
 
     def tabelleRadierer(self, k=None):
-        """Radiergummi: Klick auf eine Zellenlinie verbindet die Zellen daneben (``tabellen_bedienung.py``); Esc beendet."""
+        """Radiergummi: Klick auf eine Zellenlinie verbindet die Zellen daneben (``tabellen_bedienung.py``); erneuter Klick oder Esc beendet."""
         if self.ed and not self.ed.nur_lesen() and self.ed.tabelle_an_marke() is not None:
-            self.ed.ansicht.tabellen_modus_setzen("radierer")
+            self.ts_zeichnen_vorbereiten()
+            self.ed.ansicht.tabellen_modus_setzen(None if self.ed.ansicht.tabellen_modus == "radierer" else "radierer")
 
     def menue_tabelleKlappe(self):
         """Tabelle wie in der Vorlage: 10 × 10 Zellen (fügt an der Schreibmarke ein), darunter Einfügen, Zeichnen, Text ↔ Tabelle;

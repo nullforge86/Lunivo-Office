@@ -405,6 +405,24 @@ RAND_VORLAGEN_FUSS = (0, 8, 0, 12)   # Fußzeile der Vorlagengalerie
 RAND_TEXTEFFEKT_GITTER = (0, 0, 0, 6)   # Gitter im Texteffekt-Fenster
 RAND_KARTE_NAVIGATION = (10, 8, 10, 8)   # Karten der Navigation (Kommentare, Überschriften)
 RAND_BANDGALERIE = (3, 3, 3, 3)   # Galerie im Band
+
+# Reiter „Tabellenstil“
+GROESSE_TABELLENSTIL_KACHEL = (58, 40)   # Stilkachel in der Galerie des Bandes
+GROESSE_TABELLENSTIL_VORSCHAU = (96, 54)   # Stilkachel im Popup „Voreingestellter Stil“
+GROESSE_THEMENFARBE = (24, 24)   # runder Knopf einer Themenfarbe
+GROESSE_DIAGONALE_KACHEL = (104, 56)   # Kachel der multidiagonalen Zellformatvorlage
+BREITE_TABELLENSTIL_LINIENART = 150   # Auswahl der Linienart im Reiter „Tabellenstil“
+BREITE_TABELLENSTIL_STAERKE = 115   # Auswahl der Linienstärke daneben der Farbknopf
+KACHELN_TABELLENSTIL_BAND = 6   # sichtbare Stile in der Galerie
+SPALTEN_TABELLENSTILE = 4   # Stile je Zeile im Popup
+SPALTEN_TABELLENSTIL_HAKEN = 3   # Haken „Schattierungsfüllung“ je Zeile
+SPALTEN_DIAGONALEN = 4   # Muster je Zeile im Fenster der Zelldiagonalen
+ZELLEN_TABELLENSTIL_VORSCHAU = 5   # Zeilen und Spalten der Beispieltabelle einer Stilkachel
+RAND_TABELLENSTIL_BILD = 3   # Rand um die Beispieltabelle im Kachelbild
+RAND_DIAGONALE_BILD = 6   # Rand um die Beispielzelle im Diagonalbild
+RAND_THEMENFARBE = 2   # Rand um den Farbkreis
+ANTEIL_TABELLENSTIL_STRICH = 0.25   # Abstand des Textstrichs zum Zellrand (Anteil der Zellbreite)
+BILDPUNKTE_JE_PUNKT = 96 / 72   # Linienstärke in pt als Bildpunkte in den Vorschaubildern
 RAND_MENUE_KOPF = (6, 4, 6, 4)   # Kopf der Bild-/Diagramm-Menüs
 RAND_POPUP_KOPF = (6, 2, 6, 0)   # Kopf der Diagramm-Popups
 RAND_LAYOUTOPTIONEN = (10, 8, 10, 8)   # Fenster Layoutoptionen

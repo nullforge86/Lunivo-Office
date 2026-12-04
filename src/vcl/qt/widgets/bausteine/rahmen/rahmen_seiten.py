@@ -25,7 +25,7 @@ RAHMEN_EINTRAEGE = (
     ("links", "Rahmenlinie links", RahmenSeiten.LINKS), ("rechts", "Rahmenlinie rechts", RahmenSeiten.RECHTS),
     None,
     ("kein", "Kein Rahmen", RahmenSeiten.KEINE), ("alle", "Alle Rahmenlinien", RahmenSeiten.ALLE),
-    ("aussen", "Rahmenlinien außen", RahmenSeiten.AUSSEN),
+    ("aussen", "Rahmenlinien außen", RahmenSeiten.AUSSEN), ("innen", "Rahmenlinie innen", RahmenSeiten.INNEN_H | RahmenSeiten.INNEN_V),
     ("innen_h", "Innere horizontale Rahmenlinie", RahmenSeiten.INNEN_H), ("innen_v", "Innere vertikale Rahmenlinie", RahmenSeiten.INNEN_V),
 )
 

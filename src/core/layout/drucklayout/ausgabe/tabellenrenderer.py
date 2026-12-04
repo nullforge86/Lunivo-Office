@@ -9,6 +9,7 @@ from __future__ import annotations
 from core.geometrie import Rect
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
 from core.layout.drucklayout.ausgabe.linien import STILE, zeichne_linie
+from core.tabellen.formatierung import diagonal_strecken
 
 PX_JE_PT = 96.0 / 72.0
 KANTEN = (("oben", "t"), ("links", "l"), ("unten", "b"), ("rechts", "r"))
@@ -56,7 +57,9 @@ def zeichne_zelle(b: RenderTarget, rect: Rect, zelle: dict, tabelle: dict) -> No
             _linie(b, k, rect, kante[0], kante[1], kante[2])
     diagonal = _kante(zelle.get("rahmen_diagonal"))
     if diagonal is not None:
-        zeichne_linie(b, diagonal[0], diagonal[1] / PX_JE_PT, diagonal[2], rect.x, rect.y, rect.right, rect.bottom, PX_JE_PT)
+        for (ax, ay), (ex, ey) in diagonal_strecken(zelle["rahmen_diagonal"]):
+            zeichne_linie(b, diagonal[0], diagonal[1] / PX_JE_PT, diagonal[2], rect.x + ax * (rect.right - rect.x), rect.y + ay * (rect.bottom - rect.y),
+                          rect.x + ex * (rect.right - rect.x), rect.y + ey * (rect.bottom - rect.y), PX_JE_PT)
 
 
 def zeichne_textrahmen(b: RenderTarget, rect: Rect, rahmen: dict) -> None:

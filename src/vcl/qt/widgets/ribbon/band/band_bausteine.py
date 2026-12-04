@@ -204,7 +204,6 @@ KURZ = {
     'Thesaurus': 'Synonyme',
     'Markup anzeigen': 'Markierungen',
     'Einstellungen': 'Optionen',
-    'Tabelle zeichnen': 'Zeichnen',
     'Absatzabstand': 'Abstand',
     'Format übertragen': 'Format kopieren',
 }

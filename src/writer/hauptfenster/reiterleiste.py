@@ -14,7 +14,8 @@ from writer.werkzeugleisten.reiter import bauen as ueberpruefen_reiter_bauen
 from writer.referenzwerkzeuge.band import bauen as verweise_reiter_bauen
 from writer.serienbriefwerkzeuge.band import SERIENDRUCK
 from writer.kontextmenues import BILDTOOLS, SMARTARTTOOLS, ZEICHENTOOLS
-from writer.tabellenwerkzeuge import TABELLENSTIL, TABELLENTOOLS
+from writer.tabellenwerkzeuge import TABELLENTOOLS
+from writer.werkzeugleisten.tabellenstil import TABELLENSTIL
 from writer.kontextmenues import TEXTTOOLS
 from writer.werkzeugleisten.reiter import (abschnitt_reiter_bauen, datei_reiter_bauen, einfuegen_reiter_bauen, ki_reiter_bauen, layout_reiter_bauen,
     start_reiter_bauen)

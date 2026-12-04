@@ -6,19 +6,20 @@ Die Mischklasse ``TabellenBedienung`` gehört zur Zeichenfläche (``dokument_ans
 * Verschiebegriff oben links: Klick wählt die ganze Tabelle (Minileiste), Ziehen versetzt sie frei auf dem Blatt (der Text läuft darum herum), „+“ rechts und unten hängt eine Spalte bzw. Zeile an, der Aufziehgriff unten rechts
   ändert die Größe der ganzen Tabelle.
 * Ränder zwischen Spalten und Zeilen lassen sich mit der Maus ziehen.
-* Stift: ein Rechteck aufziehen, dort entsteht eine Tabelle; Radiergummi: ein Klick auf eine Zellenlinie verbindet die beiden Zellen daneben.
+* Stift: ein Klick oder Zug über Zellenlinien bemalt sie mit dem gewählten Rahmenstift; ein abseits der Linien aufgezogenes Rechteck wird zur Tabelle.
+  Radiergummi: ein Klick auf eine Zellenlinie verbindet die beiden Zellen daneben. Die Griffe der Tabelle bleiben dabei sichtbar.
 """
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, QPointF, Qt
-from PySide6.QtGui import QColor, QFont, QPainter, QPen
+from PySide6.QtGui import QColor, QCursor, QFont, QPainter, QPen
 
 from PySide6.QtWidgets import QApplication
 
 from writer.funktionen import bearbeiten as ST
 from writer.tabellenwerkzeuge import ganze_tabelle_gewaehlt, tabelle_gewaehlt_zustaende, tabellen_zustand
-from vcl.qt.widgets.bausteine.farben import GRIFF_FLAECHE, KNOPF_SYMBOLFARBE, TABELLE_AKZENT, TABELLE_AKZENT_FLAECHE, TABELLE_GRIFF_RAND
-from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG, STIFT_AUSWAHL, STIFT_BILDCHEN
+from vcl.qt.widgets.bausteine.farben import Farbe, GRIFF_FLAECHE, KNOPF_SYMBOLFARBE, TABELLE_AKZENT, TABELLE_AKZENT_FLAECHE, TABELLE_GRIFF_RAND
+from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RADIUS_ZEICHNUNG, STIFT_AUSWAHL, STIFT_BILDCHEN
 import vcl.qt.widgets.bausteine.symbole as symbole
 
 GRIFF = 14.0                    # Seitenlänge der Griffe (Bildpunkte der Ansicht)
@@ -35,7 +36,10 @@ class TabellenBedienung:
         self.tabelle_waehlen = None                  # Rückruf(Tabellen-Id) beim Klick auf den Verschiebegriff
         self.tabelle_zeichnen = None                 # Rückruf(Stelle, Zeilen, Spalten, Breite bei 100 %) beim Loslassen des Stifts
         self.tabelle_linie_loeschen = None           # Rückruf(Tabellen-Id, (Zeile, Spalte), (Zeile, Spalte)) beim Klick des Radiergummis
-        self.tabellen_modus = None                   # None | "stift" | "radierer"
+        self.tabelle_linie_malen = None              # Rückruf(Tabellen-Id, (Zeile, Spalte), Kante) beim Klick des Stifts auf eine Linie
+        self.tabelle_gezeichnet = None               # Rückruf(), nachdem der Stift eine Tabelle gezeichnet hat
+        self.tabellen_modus_gemeldet = None          # Rückruf(), wenn Stift oder Radiergummi an- oder ausgeht
+        self.tabellen_modus = None                  # None | "stift" | "radierer"
         self._tab_zug = None
         self._tab_per_griff = None                   # Id der Tabelle, die zuletzt über den Verschiebegriff gewählt wurde (bis zum nächsten Mausklick)
 
@@ -77,7 +81,7 @@ class TabellenBedienung:
 
     def tabellen_griffe(self) -> dict:
         """{Name: QRectF} der Griffe der Tabelle an der Schreibmarke in Koordinaten der Ansicht; leer ohne Tabelle."""
-        tid = None if self.nur_lesen or self.tabellen_modus else self.tabelle_aktiv()
+        tid = None if self.nur_lesen else self.tabelle_aktiv()
         rahmen = self._tabellen_rahmen(tid) if tid is not None else None
         if rahmen is None:
             return {}
@@ -150,7 +154,13 @@ class TabellenBedienung:
     def tabellen_maus_druecken(self, ev) -> bool:
         pos = ev.position()
         self._tab_per_griff = None
+        if not self.nur_lesen and self._griff_druecken(pos):            # die Griffe gehen auch mit Stift oder Radiergummi in der Hand
+            return True
         if self.tabellen_modus == "stift":
+            if self.tabelle_linie_malen is not None and self._linie_bei(pos, aussen=True) is not None:
+                self._tab_zug = {"art": "malen", "letzte": None, "vorschau": None}
+                self._malen(pos)
+                return True
             stelle = self.stelle(pos)
             if stelle is not None:
                 self._tab_zug = {"art": "stift", "start": pos, "stelle": stelle, "vorschau": QRectF(pos, pos), "zeilen": 1, "spalten": 1}
@@ -160,6 +170,21 @@ class TabellenBedienung:
             return True
         if self.nur_lesen:
             return False
+        rand = self._rand_bei(pos)
+        if rand is not None:
+            self._tab_zug = {"art": rand[0], "start": pos, "tid": rand[1], "index": rand[2], "vorschau": None, "delta": 0.0}
+            return True
+        return False
+
+    def _malen(self, pos) -> None:
+        """Die Linie unter dem Punkt bemalen, jede nur einmal, solange der Stift auf ihr bleibt."""
+        linie = self._linie_bei(pos, aussen=True)
+        if linie is not None and linie[:3] != self._tab_zug["letzte"]:
+            self._tab_zug["letzte"] = linie[:3]
+            self.tabelle_linie_malen(*linie[:3])
+
+    def _griff_druecken(self, pos) -> bool:
+        """Verschiebegriff, „+“ oder Aufziehgriff unter dem Punkt bedienen; ``False``, wenn dort keiner ist."""
         for name, rc in self.tabellen_griffe().items():
             if not rc.contains(pos):
                 continue
@@ -173,33 +198,31 @@ class TabellenBedienung:
                 seite, r = self._tabellen_rahmen(tid)
                 self._tab_zug = {"art": "aufziehen", "start": pos, "tid": tid, "seite": seite, "rect0": r, "vorschau": self._ansicht_rect(seite, r), "faktor": (1.0, 1.0)}
             return True
-        rand = self._rand_bei(pos)
-        if rand is not None:
-            self._tab_zug = {"art": rand[0], "start": pos, "tid": rand[1], "index": rand[2], "vorschau": None, "delta": 0.0}
-            return True
         return False
 
     def tabellen_maus_bewegen(self, ev) -> bool:
         z, pos = self._tab_zug, ev.position()
         if z is None:
+            for name, rc in self.tabellen_griffe().items():
+                if rc.contains(pos):
+                    self.setCursor(Qt.SizeFDiagCursor if name == "aufziehen" else Qt.PointingHandCursor)
+                    return True
             if self.tabellen_modus == "stift":
-                self.setCursor(Qt.CrossCursor)
+                self.setCursor(self._stiftzeiger())
                 return True
             if self.tabellen_modus == "radierer":
                 self.setCursor(Qt.PointingHandCursor)
                 return True
             if self.nur_lesen:
                 return False
-            for name, rc in self.tabellen_griffe().items():
-                if rc.contains(pos):
-                    self.setCursor(Qt.SizeFDiagCursor if name == "aufziehen" else Qt.PointingHandCursor)
-                    return True
             rand = self._rand_bei(pos)
             if rand is not None:
                 self.setCursor(Qt.SplitHCursor if rand[0] == "spalte" else Qt.SplitVCursor)
                 return True
             return False
-        if z["art"] == "stift":
+        if z["art"] == "malen":
+            self._malen(pos)
+        elif z["art"] == "stift":
             r = QRectF(z["start"], pos).normalized()
             z["vorschau"] = r
             z["spalten"], z["zeilen"] = max(1, round(r.width() / self.zoom / ZELLE_B)), max(1, round(r.height() / self.zoom / ZELLE_H))
@@ -223,10 +246,14 @@ class TabellenBedienung:
         z, self._tab_zug = self._tab_zug, None
         if z is None:
             return False
-        if z["art"] == "stift":
+        if z["art"] == "malen":
+            pass                                                  # der Stift bleibt in der Hand
+        elif z["art"] == "stift":
             if self.tabelle_zeichnen is not None and z["vorschau"].width() > 6 and z["vorschau"].height() > 6:
                 self.tabelle_zeichnen(z["stelle"], z["zeilen"], z["spalten"], z["vorschau"].width() / self.zoom)
-            self.tabellen_modus_setzen(None)
+                if self.tabelle_gezeichnet is not None:
+                    self.tabelle_gezeichnet()
+                self.tabellen_modus_setzen(None)                  # ein bloßer Klick daneben legt den Stift nicht weg
         elif z["art"] == "versetzen":
             if z["vorschau"] is None:
                 if self.tabelle_waehlen is not None:
@@ -254,12 +281,32 @@ class TabellenBedienung:
         self._tab_zug = None
         if modus is None:
             self.unsetCursor()
+        else:
+            self.setCursor(self._stiftzeiger() if modus == "stift" else Qt.PointingHandCursor)
         self.update()
+        if self.tabellen_modus_gemeldet is not None:
+            self.tabellen_modus_gemeldet()
+
+    @staticmethod
+    def _stiftzeiger() -> QCursor:
+        """Mauszeiger in Stiftform; die Spitze unten links ist der Treffpunkt."""
+        bild = symbole.symbolbild("pencil", ICON_NORMAL, Farbe.SCHWARZ).pixmap(ICON_NORMAL, ICON_NORMAL)
+        return QCursor(bild, 0, bild.height() - 1)
 
     def _radieren(self, pos) -> None:
         """Eine Zellenlinie unter dem Punkt löschen: die beiden Zellen daneben werden zu einer."""
         if self.tabelle_linie_loeschen is None:
             return
+        linie = self._linie_bei(pos)
+        if linie is None:
+            return
+        tid, (zeile, spalte), kante, (zeilenspanne, spaltenspanne) = linie
+        nachbar = (zeile, spalte + spaltenspanne) if kante == "rechts" else (zeile + zeilenspanne, spalte)
+        self.tabelle_linie_loeschen(tid, (zeile, spalte), nachbar)
+
+    def _linie_bei(self, pos, aussen: bool = False):
+        """(Tabellen-Id, (Zeile, Spalte), Kante, Spannen) der Zellenlinie unter dem Punkt, sonst ``None``. Innere Linien heißen ``rechts`` oder
+        ``unten``; ``aussen``: auch der Rand der Tabelle zählt (dann auch ``links`` und ``oben``)."""
         masse: dict = {}                                                       # Tabellen-Id → (Zeilen, Spalten, Spannen), je Tabelle einmal geholt
         for s in self.ergebnis().seiten:
             for p in s.plaetze:
@@ -270,11 +317,16 @@ class TabellenBedienung:
                     masse[tid] = ST.tabellenmasse(self.kennung, tid)
                 zeilen, spalten, spannen = masse[tid]
                 zeilenspanne, spaltenspanne = spannen[(p.zeile, p.spalte)]
+                stelle, spannen_hier = (p.zeile, p.spalte), (zeilenspanne, spaltenspanne)
                 a, b = self._v(s.index, p.rect.right, p.rect.y), self._v(s.index, p.rect.right, p.rect.bottom)
-                if abs(pos.x() - a.x()) <= RAND_TREFFER and a.y() <= pos.y() <= b.y() and p.spalte + spaltenspanne < spalten:
-                    self.tabelle_linie_loeschen(tid, (p.zeile, p.spalte), (p.zeile, p.spalte + spaltenspanne))
-                    return
+                if abs(pos.x() - a.x()) <= RAND_TREFFER and a.y() <= pos.y() <= b.y() and (aussen or p.spalte + spaltenspanne < spalten):
+                    return tid, stelle, "rechts", spannen_hier
                 a, b = self._v(s.index, p.rect.x, p.rect.bottom), self._v(s.index, p.rect.right, p.rect.bottom)
-                if abs(pos.y() - a.y()) <= RAND_TREFFER and a.x() <= pos.x() <= b.x() and p.zeile + zeilenspanne < zeilen:
-                    self.tabelle_linie_loeschen(tid, (p.zeile, p.spalte), (p.zeile + zeilenspanne, p.spalte))
-                    return
+                if abs(pos.y() - a.y()) <= RAND_TREFFER and a.x() <= pos.x() <= b.x() and (aussen or p.zeile + zeilenspanne < zeilen):
+                    return tid, stelle, "unten", spannen_hier
+                ecke = self._v(s.index, p.rect.x, p.rect.y)
+                if aussen and p.spalte == 0 and abs(pos.x() - ecke.x()) <= RAND_TREFFER and ecke.y() <= pos.y() <= b.y():
+                    return tid, stelle, "links", spannen_hier
+                if aussen and p.zeile == 0 and abs(pos.y() - ecke.y()) <= RAND_TREFFER and ecke.x() <= pos.x() <= b.x():
+                    return tid, stelle, "oben", spannen_hier
+        return None

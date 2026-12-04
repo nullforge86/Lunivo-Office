@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .tabellen_eigenschaften_dialog import TabellenEigenschaftenDialog
+from .multidiagonal_dialog import MultidiagonaleDialog
 from .table_dialog import TableDialog
 
-__all__ = ["TabellenEigenschaftenDialog", "TableDialog"]
+__all__ = ["MultidiagonaleDialog", "TabellenEigenschaftenDialog", "TableDialog"]

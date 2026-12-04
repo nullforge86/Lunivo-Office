@@ -20,7 +20,7 @@ class RahmenMenue(MenueListe):
             if e is None:
                 self.trenner(); continue
             schl, text, seiten = e
-            if schl.startswith("innen_") and schl[-1] not in erlaubt:
+            if schl.startswith("innen_") and schl[-1] not in erlaubt or schl == "innen" and erlaubt != "hv":
                 continue
             self.eintrag(text, lambda s=seiten, k=schl: self.gewaehlt.emit(s, k), symbol=rahmen_symbol(seiten))
         if mehr_text and mehr is not None:

@@ -1,4 +1,5 @@
-"""Befehle: Kontext-Reiter „Tabellentools“, Gestaltung: Rahmen, Schattierung, Vorlagen, Optionen, Zellausrichtung, Maße, Gitternetz, Textrichtung.
+"""Befehle: Kontext-Reiter „Tabellentools“, Gestaltung: Rahmen, Zellausrichtung, Maße, Gitternetz, Textrichtung (Reiter „Tabellenstil“:
+``vcl/qt/widgets/ribbon/tabellenstil``).
 
 Ein Baustein von ``KontextBefehle`` (``vcl/qt/fenster/befehle/kontextreiter/kontext.py``); nutzt ``_tab`` aus ``TabellenBefehle`` (``tabellen.py``).
 Alle Befehle wirken über den ``KernEditor`` auf das Dokumentmodell (Tabellen- und Zellformate)."""
@@ -6,13 +7,10 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
 from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 import writer.referenzwerkzeuge.steuerung as RW
 from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
-from writer.anbindung import vorlagen_aus_tabellenstil
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.werte import px_zu_mm as px_to_mm
 
@@ -61,51 +59,6 @@ class TabellenFormatBefehle:
         if ok:
             r = d.ergebnis()
             RW.verweise_befehle(e.kennung).beschriftung_einfuegen(r["label"], r["oben"], r["nach"], r["ohne"], r["zahl"])
-
-    def menue_tabelleSchattierung(self):
-        def setze(col):
-            e, t = self._tab()
-            if t:
-                e.zellformat({"hintergrund": col.name() if col else None})
-        return self._farbmenue(setze, "Keine Schattierung")
-
-    # Tabellenformatvorlagen und Formatoptionen
-    def menue_tabelleVorlagen(self):
-        m = MenueListe()
-        for n, (kopf, _s, streifen, _r) in vorlagen_aus_tabellenstil().items():
-            m.eintrag(n, lambda n=n: self._tabelle_vorlage(n), symbol=farbfeld(kopf or streifen or Farbe.WEISS))
-        return m
-
-    def _tabelle_vorlage(self, name):
-        """Vorlage auf die Tabelle der Schreibmarke anwenden; Kopfzeile/Streifen/Erste Spalte stehen je Tabelle."""
-        e, t = self._tab()
-        if t:
-            o = e.tabelle_optionen()
-            if not o["gesetzt"]:                                  # noch nie gestaltet: wie bisher Kopfzeile und Streifen an
-                o.update(kopf=True, streifen=True, spalte=False)
-            e.tabelle_vorlage_anwenden(name, o["kopf"], o["streifen"], o["spalte"])
-
-    def _tabellen_option(self, key):
-        """Option (kopf/streifen/spalte) der Tabelle der Schreibmarke umschalten; ist eine Vorlage gesetzt, wird sie neu angewendet."""
-        e, t = self._tab()
-        if t:
-            e.tabelle_option_umschalten(key)
-
-    def tabelleKopfzeile(self, k=None): self._tabellen_option("kopf")
-
-    def tabelleStreifen(self, k=None): self._tabellen_option("streifen")
-
-    def tabelleErsteSpalte(self, k=None): self._tabellen_option("spalte")
-
-    def _an_tabellen_option(self, key):
-        e, t = self._tab()
-        return bool(t) and e.tabelle_optionen()[key]
-
-    def an_tabelleKopfzeile(self): return self._an_tabellen_option("kopf")
-
-    def an_tabelleStreifen(self): return self._an_tabellen_option("streifen")
-
-    def an_tabelleErsteSpalte(self): return self._an_tabellen_option("spalte")
 
     def _zelle_ausrichten(self, wo):
         e, t = self._tab()
