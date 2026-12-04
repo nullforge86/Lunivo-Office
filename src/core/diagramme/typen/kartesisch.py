@@ -3,9 +3,9 @@ from __future__ import annotations
 import math
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
-from core.layout.drucklayout.ausgabe import diagramm as DF
+import core.layout.drucklayout.ausgabe as DF
 from core.diagramme.achsen import printf_format, achsenskala, zahl_text
-from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, farbe_rgba, heller, reihenfarbe
+from core.layout.drucklayout.ausgabe import Zeichenlauf, farbe_rgba, diagramm_heller as heller, reihenfarbe
 from core.diagramme.daten import elemente_aufgeloest
 from core.diagramme.typen.elementrechnung import FEHLER_ANTEIL, beschriftungsfeld, fehler_spanne, trend_punkte  # noqa: F401  (FEHLER_ANTEIL: Name an der Paket-Tür)
 from core.diagramme.typen.elementrechnung import gerade as trend  # noqa: F401  (Name an der Paket-Tür)

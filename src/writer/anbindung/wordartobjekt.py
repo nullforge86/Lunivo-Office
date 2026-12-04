@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.text.wordartobjekt`` über ``framework.anbindung.wordartobjekt``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.wordartobjekt`` über ``framework.anbindung.wordartobjekt``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

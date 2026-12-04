@@ -2,13 +2,14 @@ from __future__ import annotations
 from core.geometrie import Rect
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe import RenderTarget, Style
-from core.layout.drucklayout.ausgabe.diagramm import ALT, BEISPIEL_KATEGORIEN, BEISPIEL_REIHEN, FARBEN, FX_SCHLUESSEL, VORLAGEN, hat_effekte, ist_kreis, teil_zeichnen, text_zeichnen
+from core.layout.drucklayout.ausgabe import (ALT, BEISPIEL_KATEGORIEN, BEISPIEL_REIHEN, FARBEN, FX_SCHLUESSEL, VORLAGEN, hat_effekte, ist_kreis, teil_zeichnen,
+                                             text_zeichnen)
 from core.diagramme.legenden import legende_zeichnen
 from core.diagramme.typen.kartesisch import kartesisch_zeichnen
 from core.diagramme.typen.kreisdiagramm import kreis_zeichnen
 from core.diagramme.typen.kursdiagramm import kurs_zeichnen
 from core.diagramme.typen.netzdiagramm import netz_zeichnen
-from core.layout.drucklayout.ausgabe.diagramm import STILE, DIAGRAMM_SCHRIFT as _SCHRIFT, Zeichenlauf, farbe_rgba
+from core.layout.drucklayout.ausgabe import DIAGRAMM_STILE as STILE, DIAGRAMM_SCHRIFT as _SCHRIFT, Zeichenlauf, farbe_rgba
 
 
 STIL_EXTRA = {4: {"titel_pt": 16, "titel_fett": True}, 5: {"labels": True}, 6: {"rahmen": "#1f3864"}, 7: {"raster_farbe": "#b9d4f5"}, 8: {"raster_farbe": "#ffd8a8"},

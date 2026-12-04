@@ -5,7 +5,7 @@ from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QAction, QFont
 from PySide6.QtWidgets import QToolButton
 
-from vcl.qt.widgets.menues.dropdown.objektmenues import KLAPPEN
+from vcl.qt.widgets.menues.objektmenues import KLAPPEN
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole

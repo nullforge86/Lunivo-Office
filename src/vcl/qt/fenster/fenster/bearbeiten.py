@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster, TabstoppDialog, StimmeDialog
-from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
+from vcl.qt.widgets.menues.auswahl import weitere_farben
 from vcl.qt.widgets.dialoge.seite import PageSetupDialog
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER

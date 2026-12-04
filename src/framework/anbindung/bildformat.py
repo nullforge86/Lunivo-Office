@@ -7,7 +7,7 @@ from functools import cache
 import core.objekte.bilder.modell as _k
 from framework.schnittstellen.datentypen import fest
 from framework.schnittstellen import Bildfehler
-from core.layout.drucklayout.ausgabe.bild import svg_masse as masse
+from core.layout.drucklayout.ausgabe import svg_masse as masse
 
 
 @cache

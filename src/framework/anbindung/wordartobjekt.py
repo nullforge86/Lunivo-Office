@@ -1,10 +1,10 @@
-"""Anbindung an ``core.layout.drucklayout.ausgabe.text.wordartobjekt``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.layout.drucklayout.ausgabe.wordartobjekt``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from functools import cache
 
-import core.layout.drucklayout.ausgabe.text as _k
+import core.layout.drucklayout.ausgabe as _k
 from framework.schnittstellen.datentypen import fest
 
 

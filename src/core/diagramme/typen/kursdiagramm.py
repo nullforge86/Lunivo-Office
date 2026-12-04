@@ -3,7 +3,7 @@ from __future__ import annotations
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
 from core.diagramme.achsen import achsenskala, zahl_text
-from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf
+from core.layout.drucklayout.ausgabe import Zeichenlauf
 
 
 # ---- Kurs ---------------------------------------------------------------------------------------------------------------------

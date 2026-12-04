@@ -3,7 +3,7 @@ from __future__ import annotations
 import math
 from core.geometrie import Rect
 from core.layout.drucklayout.ausgabe import Style
-from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, dunkler, heller
+from core.layout.drucklayout.ausgabe import Zeichenlauf, diagramm_dunkler as dunkler, diagramm_heller as heller
 
 
 # ---- Kreis ----------------------------------------------------------------------------------------------------------------------

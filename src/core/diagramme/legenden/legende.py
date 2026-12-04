@@ -2,9 +2,9 @@
 from __future__ import annotations
 from core.geometrie import Rect
 from core.layout.drucklayout.ausgabe import Style
-from core.layout.drucklayout.ausgabe import diagramm as DF
-from core.layout.drucklayout.ausgabe.diagramm import ist_kreis
-from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, reihenfarbe
+import core.layout.drucklayout.ausgabe as DF
+from core.layout.drucklayout.ausgabe import ist_kreis
+from core.layout.drucklayout.ausgabe import Zeichenlauf, reihenfarbe
 
 
 # ---- Legende ------------------------------------------------------------------------------------------------------------------

@@ -6,19 +6,19 @@ from collections.abc import Mapping, Sequence
 from framework.schnittstellen.datentypen import Daten, fest
 from framework.schnittstellen import BlasenSchrift
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen, _rect
-import core.layout.drucklayout.ausgabe.objekte as blasen
-import core.layout.drucklayout.ausgabe.text as Z
-import core.layout.drucklayout.ausgabe.text as wordart_text
-import core.layout.drucklayout.ausgabe.text as W
+import core.layout.drucklayout.ausgabe as blasen
+import core.layout.drucklayout.ausgabe as Z
+import core.layout.drucklayout.ausgabe as wordart_text
+import core.layout.drucklayout.ausgabe as W
 from core.formatierung.schrift import standard_engine
-from core.layout.drucklayout.ausgabe.objekte import zeichne_linie, zeichne_rahmen, zeichne_platzhalter, zeichne_bild
-from core.layout.drucklayout.ausgabe.seite import zeichne, rechteck, zeichnen
+from core.layout.drucklayout.ausgabe import zeichne_linie, zeichne_rahmen, zeichne_platzhalter, zeichne_bild
+from core.layout.drucklayout.seitenausgabe import wasserzeichen_zeichne as zeichne, rechteck, zeichnen
 from core.formatvorlagen.seiten import zeichnen_mit, grafik
-from core.layout.drucklayout.ausgabe.bild import svg_zeichnen
+from core.layout.drucklayout.ausgabe import svg_zeichnen
 from core.diagramme.typen import zeichne_diagramm
 from core.objekte.anordnung import FillStyle, ImageObject, StrokeStyle, Transform
 from core.geometrie import Point
-from core.layout.drucklayout.ausgabe.text import zeichne_text_mit_effekt
+from core.layout.drucklayout.ausgabe import zeichne_text_mit_effekt
 from core.textsatz import FontSpec
 from core.bearbeitung import WORDART_VORLAGEN
 
@@ -156,4 +156,4 @@ def wordart_masse(text: str, schrift: str, pt: int) -> tuple[float, float]:
 def wordart(flaeche: Flaeche, text: str, nr: int, schrift: str, pt: int) -> Rasterbild:
     """WordArt nach einem der Stile der Galerie."""
     engine = standard_engine()
-    return _malen(flaeche, lambda z: W.zeichne(z, engine, text, WORDART_VORLAGEN[nr], schrift, pt))
+    return _malen(flaeche, lambda z: W.wordart_zeichne(z, engine, text, WORDART_VORLAGEN[nr], schrift, pt))

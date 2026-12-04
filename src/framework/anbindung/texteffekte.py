@@ -1,9 +1,9 @@
-"""Anbindung an ``core.layout.drucklayout.ausgabe.text.texteffekte``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.layout.drucklayout.ausgabe.texteffekte``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-import core.layout.drucklayout.ausgabe.text as _k
+import core.layout.drucklayout.ausgabe as _k
 from framework.schnittstellen.datentypen import fest
 
 

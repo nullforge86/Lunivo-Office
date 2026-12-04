@@ -1,4 +1,4 @@
-"""Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst."""
+"""Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
 from PySide6.QtCore import QTimer, Qt, Signal
@@ -9,11 +9,11 @@ from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SEITENLEISTE_PANEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import SEITEN
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import TITEL
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import NavigationSuche
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import NavigationKommentare
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import NavigationUeberschriften
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation import NavigationAenderungen
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suche import NavigationSuche
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.kommentare import NavigationKommentare
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.ueberschriften import NavigationUeberschriften
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.aenderungen import NavigationAenderungen
 
 
 class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen, QWidget):

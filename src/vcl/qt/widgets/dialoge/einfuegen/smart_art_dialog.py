@@ -12,7 +12,7 @@ from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMi
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
 from vcl.qt.rendering import smartart as SA
 import writer.objektwerkzeuge.smartart as SW
-from vcl.qt.widgets.menues.dropdown.objektmenues import miniatur, zeichne_miniatur
+from vcl.qt.widgets.menues.objektmenues import miniatur, zeichne_miniatur
 
 
 class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):

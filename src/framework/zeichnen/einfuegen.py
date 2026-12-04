@@ -6,10 +6,10 @@ from collections.abc import Sequence
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import LinearGradient, Style, rgba
-from core.layout.drucklayout.ausgabe.objekte import dunkler, heller
+from core.layout.drucklayout.ausgabe import dunkler, heller
 from core.textsatz import FontSpec
 from core.formatierung.schrift import standard_engine
-from core.layout.drucklayout.ausgabe.bild import png_bytes
+from core.layout.drucklayout.ausgabe import png_bytes
 
 Pfad = Sequence[tuple[str | float, ...]]
 

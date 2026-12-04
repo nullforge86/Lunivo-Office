@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.diagramm.diagrammtypen`` über ``framework.anbindung.diagrammtypen``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.diagrammtypen`` über ``framework.anbindung.diagrammtypen``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from functools import cache

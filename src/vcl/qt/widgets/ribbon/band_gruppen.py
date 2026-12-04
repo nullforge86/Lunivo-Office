@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from vcl.qt.widgets.menues.dropdown.objektmenues import FELDER, GALERIEN
+from vcl.qt.widgets.menues.objektmenues import FELDER, GALERIEN
 from vcl.qt.widgets.dialoge.formatierung import groesse_feld, schrift_feld
 from vcl.qt.widgets.dokumentansicht.bearbeitung import STYLES
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole

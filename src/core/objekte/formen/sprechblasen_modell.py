@@ -6,7 +6,7 @@ from core.dokument import position_zu_offset
 from core.suche.textsuche import roh_text
 from core.layout.drucklayout import STANDARD_FAMILIE
 from core.textsatz import FontSpec
-from core.layout.drucklayout.ausgabe.objekte import messen as blase_messen
+from core.layout.drucklayout.ausgabe import messen as blase_messen
 
 
 EMPFOHLENE_BREITE_MM = 60.0

@@ -1,8 +1,8 @@
-"""Anbindung an ``core.layout.drucklayout.ausgabe.objekte.objekte``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.layout.drucklayout.ausgabe.objekte``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 
-import core.layout.drucklayout.ausgabe.objekte as _k
+import core.layout.drucklayout.ausgabe as _k
 from framework.schnittstellen.datentypen import fest
 
 

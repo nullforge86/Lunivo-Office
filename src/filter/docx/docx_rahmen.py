@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from filter.docx.docx_erhalt import Beziehung, W, W_NS, als_text, hat_beziehung
-from core.layout.drucklayout.ausgabe.objekte import STILE, rahmen_aus_text
-from core.layout.drucklayout.ausgabe.seite import abstaende_pt
+from core.layout.drucklayout.ausgabe import STILE, rahmen_aus_text
+from core.layout.drucklayout.seitenausgabe import abstaende_pt
 from lxml import etree
 
 

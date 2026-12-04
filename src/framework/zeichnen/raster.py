@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import NamedTuple
 from core.geometrie import Point, Rect
-from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.layout.drucklayout.ausgabe import RasterZiel
 from core.formatierung.schrift import standard_engine
 
 

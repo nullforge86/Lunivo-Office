@@ -1,11 +1,11 @@
 """Vektorbilder aus Textprogrammen (EMF und WMF, Windows-Metafiles): erkennen, Größe bestimmen und vom Kern rastern lassen – ohne Qt.
 
-Ausgewertet und gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.bild.metafile``); die Oberfläche legt das fertige Rasterbild nur
+Ausgewertet und gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.metafile``); die Oberfläche legt das fertige Rasterbild nur
 auf ihre Zeichenfläche (``vcl.qt.rendering.formen.vektor_bilder``)."""
 from __future__ import annotations
 
-from core.layout.drucklayout.ausgabe import bild as _mf
-from core.layout.drucklayout.ausgabe.ziele import metafile_rgba as _metafile_rgba
+import core.layout.drucklayout.ausgabe as _mf
+from core.layout.drucklayout.ausgabe import metafile_rgba as _metafile_rgba
 
 
 def ist_emf(blob: bytes) -> bool:

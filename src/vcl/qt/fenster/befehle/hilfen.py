@@ -1,7 +1,7 @@
 """Gemeinsame Kleinigkeiten der Befehls-Bausteine."""
 from __future__ import annotations
 
-from vcl.qt.widgets.menues.dropdown.auswahl import farb_symbol
+from vcl.qt.widgets.menues.auswahl import farb_symbol
 from vcl.qt.widgets.dokumentansicht.bearbeitung import FreieBilderKnoepfeMixin as F
 
 farbfeld = farb_symbol

@@ -1,11 +1,11 @@
-"""PDF-Ausgabe des Dokuments ohne Qt: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.ziele.pdfziel``."""
+"""PDF-Ausgabe des Dokuments ohne Qt: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.pdfziel``."""
 from __future__ import annotations
 
 from core.dokument import Dokument
 from core.layout import LayoutEngine
 from core.layout import drucklayout as F
-from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
-from core.layout.drucklayout.ausgabe.ziele import PdfZiel
+from core.layout.drucklayout.seitenausgabe import DokumentRenderer
+from core.layout.drucklayout.ausgabe import PdfZiel
 import filter.pdf.pdf_struktur as PS
 
 

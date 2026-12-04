@@ -30,13 +30,13 @@ from vcl.qt.rendering import wordart as T
 from vcl.qt.widgets.objektwerkzeuge.bild import AlternativtextAbschnitt
 from vcl.qt.widgets.dialoge.formatierung import AutoFelderMixin
 from vcl.qt.widgets.dialoge.formatierung import NurDreiEffekteMixin
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
-from vcl.qt.widgets.menues.dropdown.objektmenues import KopfMenueMixin
+from vcl.qt.widgets.menues.auswahl import FarbFeld
+from vcl.qt.widgets.menues.objektmenues import KopfMenueMixin
 from vcl.qt.widgets.menues.dropdown import TeilMenueKnopf
 from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
-from vcl.qt.widgets.menues.dropdown.auswahl import StrichAuswahl
+from vcl.qt.widgets.menues.auswahl import StrichAuswahl
 from vcl.qt.widgets.dialoge.formatierung import Abschnitt
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_MITTEL

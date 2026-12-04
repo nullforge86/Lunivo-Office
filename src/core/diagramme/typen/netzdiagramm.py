@@ -5,7 +5,7 @@ from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe import Style
 from core.diagramme.achsen import achsenskala
 from core.diagramme.typen.kartesisch import _marke
-from core.layout.drucklayout.ausgabe.diagramm import Zeichenlauf, reihenfarbe
+from core.layout.drucklayout.ausgabe import Zeichenlauf, reihenfarbe
 
 
 # ---- Netz (Radar) -------------------------------------------------------------------------------------------------------------

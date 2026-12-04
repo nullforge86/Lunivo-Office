@@ -7,7 +7,7 @@ from PySide6.QtWidgets import QScrollArea, QLabel, QPushButton, QSizePolicy, QWi
 from vcl.qt.rendering import wordart as T
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as XV
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
 from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter

@@ -10,7 +10,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Callable
 
-from framework.ki.dienst import KI
+from framework.ki import KI
 import framework.dokumentverwaltung.integrationen.languagetool as LT
 import framework.dokumentverwaltung.dokumentpflege as vorlesen
 from system import plattform as sprachausgabe

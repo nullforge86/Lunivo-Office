@@ -6,7 +6,8 @@ Die Befehle sind dieselben wie im Band (``fenster.befehle``); das Menü hat kein
 from __future__ import annotations
 
 from PySide6.QtGui import QKeySequence
-from vcl.qt.widgets.menues.dropdown import MenueListe, objektmenues as OM
+import vcl.qt.widgets.menues.objektmenues as OM
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL

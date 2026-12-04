@@ -23,6 +23,8 @@ Prüft den Quellbaum ``src/`` statisch über den Syntaxbaum (``ast``), auch tran
     ordner_eine_datei       zusätzlicher Ordner außerhalb des Zielbaums (ZIELBAUM) mit genau einer Datei und ohne Unterordner; ausgenommen
                             die Rollenordner ``band``/``aktionen``/``felder`` des Oberflächenaufbaus nach Vorbild kopffuss
     ordner_zu_tief          Ordner mehr als eine Ebene unterhalb des nächsten Zielbaum-Ordners (Übersicht: höchstens eine Ebene unter dem Zielbaum)
+    datei_zu_tief           Datei mehr als drei Ordnerebenen unter ihrer Schicht (``vcl/qt`` zählt als eigene Schicht); je Datei gezählt
+    ordner_gemischt         lose Datei in einem Ordner, der Unterordner hat (erlaubt sind nur ``__init__.py`` und die Hauptdatei ``<ordner>.py``)
     platzhalter             ``.gitkeep`` und Reste unter ``src/lunivo_writer``
     zyklen                  Importzyklen (Anzahl und beteiligte Module), auch über übergeordnete Pakete, deren ``__init__.py`` beim Import
                             mitgeladen wird
@@ -374,6 +376,22 @@ def analysieren():
             continue
         if not unter and len([f for f in dateien if f.endswith(".py") and f != "__init__.py"]) == 1:
             funde["ordner_eine_datei"][os.path.relpath(d, PROJEKT).replace(os.sep, "/")] += 1
+    # Dateien höchstens drei Ebenen unter ihrer Schicht; Ordner mit Unterordnern enthalten nur ihre Hauptdatei
+    for d, unter, dateien in os.walk(SRC):
+        unter[:] = [u for u in unter if u != "__pycache__" and not u.startswith(".")]
+        r_ = os.path.relpath(d, SRC).replace(os.sep, "/")
+        if r_ == "." or r_.split("/")[0] in GERUEST:
+            continue
+        teile = r_.split("/")
+        py = [f for f in dateien if f.endswith(".py")]
+        rel_d = os.path.relpath(d, PROJEKT).replace(os.sep, "/")
+        ebene = len(teile) - (2 if teile[:2] == ["vcl", "qt"] else 1)
+        if py and ebene > 3:
+            funde["datei_zu_tief"][rel_d] += len(py)
+        if unter:
+            lose = [f for f in py if f != "__init__.py" and f[:-3] != teile[-1]]
+            if lose:
+                funde["ordner_gemischt"][rel_d] += len(lose)
     # Tiefe: unterhalb eines Zielbaum-Ordners höchstens eine weitere Ebene
     for d, unter, dateien in os.walk(SRC):
         unter[:] = [u for u in unter if u != "__pycache__" and not u.startswith(".")]

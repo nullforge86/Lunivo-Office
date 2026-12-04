@@ -27,11 +27,11 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, HOEHE_SUCHOPTION
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
 
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import KNOPF_H, _format_text
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import SuchenGeheZu
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import SuchenAuftrag
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import SuchenAblauf
-from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen import SuchenFormat
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import KNOPF_H, _format_text
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.gehe_zu import SuchenGeheZu
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.auftrag import SuchenAuftrag
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.ablauf import SuchenAblauf
+from vcl.qt.widgets.dokumentansicht.dokumentfenster.format import SuchenFormat
 
 RICHTUNGEN = (("abwaerts", "Abwärts"), ("aufwaerts", "Aufwärts"), ("alles", "Alles"))
 

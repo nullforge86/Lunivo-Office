@@ -9,9 +9,9 @@ from PySide6.QtGui import QColor
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
-from vcl.qt.widgets.menues.dropdown.objektmenues import zuschneiden_menue, FuellMenue, KonturMenue, LayoutOptionenObjekt, formstile_menue
-import vcl.qt.widgets.menues.dropdown.objektmenues as DP
-import vcl.qt.widgets.menues.dropdown.objektmenues as SM
+from vcl.qt.widgets.menues.objektmenues import zuschneiden_menue, FuellMenue, KonturMenue, LayoutOptionenObjekt, formstile_menue
+import vcl.qt.widgets.menues.objektmenues as DP
+import vcl.qt.widgets.menues.objektmenues as SM
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.rendering import formen as BL
 from vcl.qt.widgets.dialoge.dokument import Dateifenster, layout_dialog_fuer

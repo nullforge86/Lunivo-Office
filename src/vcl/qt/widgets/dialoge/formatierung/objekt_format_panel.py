@@ -8,11 +8,11 @@ from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
 import writer.funktionen.objekte as M
 from vcl.qt.rendering import wordart as T
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
 from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
-from vcl.qt.widgets.menues.dropdown.objektmenues import Linie, LinienWahl
-from vcl.qt.widgets.menues.dropdown.objektmenues import TEXTUREN
+from vcl.qt.widgets.menues.objektmenues import Linie, LinienWahl
+from vcl.qt.widgets.menues.objektmenues import TEXTUREN
 from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_panel import TexteffektPanel

@@ -6,13 +6,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import chat as _chat, dienst as _dienst
-from framework.ki.konfiguration import (MINDESTABSTAND, Drossel, verzoegerung_begrenzen as _assistent_verzoegerung_begrenzen, absatz_geaendert as _assistent_absatz_geaendert,
-    eingabe_kuerzen as _assistent_eingabe_kuerzen, ergebnis_wirkt as _assistent_ergebnis_wirkt,
-    trenne_begruendung as _assistent_trenne_begruendung)
-from framework.ki.chat import ersetze_ergebnis as aenderungen_ersetze_ergebnis
-import framework.ki.konfiguration as konfiguration
-import framework.ki.transport as _anbieter
+import framework.ki as _chat
+import framework.ki as _dienst
+from framework.ki import (MINDESTABSTAND, Drossel, verzoegerung_begrenzen as _assistent_verzoegerung_begrenzen,
+                          absatz_geaendert as _assistent_absatz_geaendert, eingabe_kuerzen as _assistent_eingabe_kuerzen,
+                          ergebnis_wirkt as _assistent_ergebnis_wirkt, trenne_begruendung as _assistent_trenne_begruendung)
+from framework.ki import ersetze_ergebnis as aenderungen_ersetze_ergebnis
+import framework.ki as konfiguration
+import framework.ki as _anbieter
 from framework.schnittstellen.datentypen import ChatBezug, ChatBild, ChatNachricht, ChatVorschlag, KiAntwort
 from writer.werte import unveraenderlich
 

@@ -1,4 +1,4 @@
-"""Navigation hilfen: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst."""
+"""Navigation hilfen: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft, stufe_mit_farbe
 from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte

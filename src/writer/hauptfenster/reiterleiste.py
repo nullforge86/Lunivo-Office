@@ -6,9 +6,9 @@ Die Prüfungen der Schreibhilfe stehen zusätzlich in der rechten Seitenleiste.
 """
 from __future__ import annotations
 
-from writer.werkzeugleisten.diagramm.band import DIAGRAMMTOOLS
-from writer.werkzeugleisten.kopffuss.band import KOPFFUSS
-from writer.werkzeugleisten.ansicht.band import bauen as ansicht_reiter_bauen
+from writer.werkzeugleisten.diagramm import DIAGRAMMTOOLS
+from writer.werkzeugleisten.kopffuss import KOPFFUSS
+from writer.werkzeugleisten.ansicht import bauen as ansicht_reiter_bauen
 from writer.serienbriefwerkzeuge.band import bauen as sendungen_reiter_bauen
 from writer.werkzeugleisten.reiter import bauen as ueberpruefen_reiter_bauen
 from writer.referenzwerkzeuge.band import bauen as verweise_reiter_bauen

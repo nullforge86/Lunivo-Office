@@ -12,9 +12,9 @@ from framework.zeichnen import Rasterbild
 from core.geometrie import mm_to_px
 from core.layout.drucklayout import schrift, auswahl_rechtecke, cursor_rechteck
 from core.layout.drucklayout.ausgabe import rgba
-from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.layout.drucklayout.ausgabe import RasterZiel
 from core.dokument import teile, Auswahl
-from core.layout.drucklayout.ausgabe.seite import Ueberlagerung, rendere_ueberlagerung, rendere_cursor
+from core.layout.drucklayout.seitenausgabe import Ueberlagerung, rendere_ueberlagerung, rendere_cursor
 from core.dokument import offset_zu_position
 
 Farbe = tuple[int, int, int, int]

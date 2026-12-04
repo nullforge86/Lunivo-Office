@@ -12,7 +12,7 @@ from framework.schnittstellen.datentypen import Daten
 from framework.schnittstellen import SilbenEinstellung
 from framework.sitzungen import sitzung as _steuerung
 from core.layout import LayoutEngine
-from core.layout.drucklayout.ausgabe.seite import DokumentRenderer
+from core.layout.drucklayout.seitenausgabe import DokumentRenderer
 from core.dokument import Position
 from core.layout.drucklayout.ausgabe import rgba
 from framework.befehle.ansicht.silbenfarben import farben, silben

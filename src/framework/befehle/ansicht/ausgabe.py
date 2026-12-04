@@ -12,7 +12,7 @@ from framework.sitzungen import sitzung as _steuerung
 from framework.zeichnen import Rasterbild
 from core.layout import LayoutEngine
 from core.layout.drucklayout import schrift
-from core.layout.drucklayout.ausgabe.seite import DokumentRenderer, zeichne
+from core.layout.drucklayout.seitenausgabe import DokumentRenderer, wasserzeichen_zeichne as zeichne
 from core.dokument import offset_zu_position
 from framework.befehle.ansicht.sprechblasen import _blasen, aktiv
 from core.objekte.textfelder.modell import nur_formulardaten
@@ -20,7 +20,7 @@ from core.bearbeitung.sitzung import Bearbeitungssitzung
 from core.dokument import geruest_schreiben, neues_dokument
 from framework.dokumentverwaltung.dateizugriff import lade_modell
 from core.geometrie import Rect, mm_to_px
-from core.layout.drucklayout.ausgabe.ziele import RasterZiel
+from core.layout.drucklayout.ausgabe import RasterZiel
 from filter.pdf import dokument_als_pdf
 
 STANDARD_BLATT_MM = (210.0, 297.0)

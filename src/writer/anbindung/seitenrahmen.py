@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.seite.seitenrahmen`` über ``framework.anbindung.seitenrahmen``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.seitenrahmen`` über ``framework.anbindung.seitenrahmen``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from collections.abc import Mapping

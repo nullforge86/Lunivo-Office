@@ -1,5 +1,5 @@
 """Frei objekt text daten: aus ``vcl.qt.rendering.textfelder.frei_objekt_text`` herausgelöst."""
-from core.layout.drucklayout.ausgabe.text import ZEICHEN_SCHLUESSEL
+from core.layout.drucklayout.ausgabe import ZEICHEN_SCHLUESSEL
 
 
 FREI_OBJEKT_ARTEN = ("wordart", "textfeld", "form", "diagramm", "smartart", "piktogramm", "zeichenbereich")

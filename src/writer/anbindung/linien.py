@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.objekte.linien`` über ``framework.anbindung.linien``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.linien`` über ``framework.anbindung.linien``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from functools import cache

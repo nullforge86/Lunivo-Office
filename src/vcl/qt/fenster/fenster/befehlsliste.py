@@ -12,30 +12,30 @@ from __future__ import annotations
 
 import json
 from PySide6.QtGui import QCursor
-from vcl.qt.widgets.ribbon.ansicht.band import AnsichtBandBefehle
-from vcl.qt.widgets.ribbon.bearbeiten.band import BearbeitenBandBefehle
-from vcl.qt.fenster.befehle.hauptreiter import DateiBefehle
-from vcl.qt.widgets.ribbon.einfuegen.band import EinfuegenBandBefehle
-from vcl.qt.fenster.befehle.hauptreiter import KIBefehle
-from vcl.qt.widgets.ribbon.ueberpruefen.band import UeberpruefenBandBefehle
-from vcl.qt.widgets.ribbon.kopffuss.band import KopfFussBandBefehle
-from vcl.qt.widgets.ribbon.diagramm.band import DiagrammBandBefehle
-from vcl.qt.fenster.befehle.kontextreiter import KontextBefehle
-from vcl.qt.fenster.befehle.hauptreiter import PruefenBefehle
-from vcl.qt.widgets.ribbon.abschnitte.band import AbschnitteBandBefehle
-from vcl.qt.widgets.ribbon.design.band import DesignBandBefehle
-from vcl.qt.widgets.ribbon.seitenhintergrund.band import SeitenhintergrundBandBefehle
-from vcl.qt.widgets.ribbon.seitenlayout.band import SeitenlayoutBandBefehle
-from vcl.qt.fenster.befehle.hauptreiter import SerienBefehle
-from vcl.qt.fenster.befehle.hauptreiter import TextBefehle
-from vcl.qt.fenster.befehle.kontextreiter import BildToolsBefehle
-from vcl.qt.fenster.befehle.kontextreiter import DiagrammToolsBefehle
-from vcl.qt.fenster.befehle.kontextreiter import FormToolsBefehle
-from vcl.qt.fenster.befehle.kontextreiter import SmartArtKnotenZustand
-from vcl.qt.fenster.befehle.kontextreiter import SmartArtToolsBefehle
-from vcl.qt.widgets.ribbon.texttools.band import TextToolsBandBefehle
+from vcl.qt.widgets.ribbon.ansicht import AnsichtBandBefehle
+from vcl.qt.widgets.ribbon.bearbeiten import BearbeitenBandBefehle
+from vcl.qt.fenster.befehle import DateiBefehle
+from vcl.qt.widgets.ribbon.einfuegen import EinfuegenBandBefehle
+from vcl.qt.fenster.befehle import KIBefehle
+from vcl.qt.widgets.ribbon.ueberpruefen import UeberpruefenBandBefehle
+from vcl.qt.widgets.ribbon.kopffuss import KopfFussBandBefehle
+from vcl.qt.widgets.ribbon.diagramm import DiagrammBandBefehle
+from vcl.qt.fenster.befehle import KontextBefehle
+from vcl.qt.fenster.befehle import PruefenBefehle
+from vcl.qt.widgets.ribbon.abschnitte import AbschnitteBandBefehle
+from vcl.qt.widgets.ribbon.design import DesignBandBefehle
+from vcl.qt.widgets.ribbon.seitenhintergrund import SeitenhintergrundBandBefehle
+from vcl.qt.widgets.ribbon.seitenlayout import SeitenlayoutBandBefehle
+from vcl.qt.fenster.befehle import SerienBefehle
+from vcl.qt.fenster.befehle import TextBefehle
+from vcl.qt.fenster.befehle import BildToolsBefehle
+from vcl.qt.fenster.befehle import DiagrammToolsBefehle
+from vcl.qt.fenster.befehle import FormToolsBefehle
+from vcl.qt.fenster.befehle import SmartArtKnotenZustand
+from vcl.qt.fenster.befehle import SmartArtToolsBefehle
+from vcl.qt.widgets.ribbon.texttools import TextToolsBandBefehle
 
-from vcl.qt.widgets.ribbon.verweise.band import VerweiseBandBefehle
+from vcl.qt.widgets.ribbon.verweise import VerweiseBandBefehle
 from vcl.qt.fenster.befehle import FreiMenue, farbfeld  # noqa: F401  (andere Module holen sie hier)
 from vcl.qt.widgets.menues.dropdown import MenueListe
 

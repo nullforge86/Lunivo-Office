@@ -22,7 +22,7 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFontComboBox, QGro
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.interaktion.felder import PT_MM, EinheitFeld, spin
 from vcl.qt.widgets.dialoge.formatierung.text_format import BETONUNG, UNTERSTREICHUNG, TEXTFORMAT_ZEICHEN, groesse_feld, zeichne_absaetze, zu_zeichen
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SCHRIFTART, GROESSE_UNTERSTREICHUNG_BILD, GROESSE_UNTERSTREICHUNG_BILD_HOCH, RAND_DIALOG_GRUPPE, SCHRIFT_HINWEIS

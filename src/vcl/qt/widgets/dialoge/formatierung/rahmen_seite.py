@@ -6,7 +6,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QListWidget, QListWidgetItem, QToolButton, QWidget
 from writer.anbindung import linienbreiten
 from vcl.qt.rendering.formen import STILE, Linie, KUNST
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.rahmen import RahmenSeiten, rahmen_symbol
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LINIENBREITE_BILD, GROESSE_LINIENBREITE_BILD_STANDARD, GROESSE_RAHMENART_BILD, GROESSE_RAHMENSEITE_KNOPF, ICON_KNOPF_GROSS, ICON_MITTEL, RAND_RAHMEN_SEITE

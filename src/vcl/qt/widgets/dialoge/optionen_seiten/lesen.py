@@ -18,7 +18,7 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QButtonGroup, QCheckBox, QComboBox, QFrame, QLabel, QRadioButton, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import text_label
-import writer.werkzeugleisten.ansicht.aktionen as LS
+import writer.werkzeugleisten.ansicht as LS
 from writer.anbindung import verfuegbar_aus_vorlesen
 from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
 from vcl.qt.widgets.bausteine.farben import Farbe

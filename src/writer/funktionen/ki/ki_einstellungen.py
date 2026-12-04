@@ -4,9 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 
-from framework.ki import anbieter as _anbieter, dienst as _dienst, suche as _suche
-from framework.ki.konfiguration import VERZOEGERUNG_MIN, VERZOEGERUNG_MAX, VERZOEGERUNG_VORGABE
-import framework.ki.konfiguration as konfiguration
+import framework.ki as _anbieter
+import framework.ki as _dienst
+import framework.ki as _suche
+from framework.ki import VERZOEGERUNG_MIN, VERZOEGERUNG_MAX, VERZOEGERUNG_VORGABE
+import framework.ki as konfiguration
 from framework.schnittstellen.datentypen import Sprachpakete, Sprachrichtung, WebsucheOptionen, Webtreffer
 from writer.werte import unveraenderlich
 

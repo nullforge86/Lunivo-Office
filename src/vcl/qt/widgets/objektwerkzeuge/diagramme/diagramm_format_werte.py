@@ -6,7 +6,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.diagramme as F
 from writer.objektwerkzeuge.diagramme import strich_schluessel
-from vcl.qt.widgets.menues.dropdown.objektmenues import Linie
+from vcl.qt.widgets.menues.objektmenues import Linie
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import _OHNE, _optionen_name, _text_teil, _still
 from writer.anbindung import fx_schluessel
 

@@ -19,7 +19,7 @@ from dataclasses import replace
 
 import writer.formatierungswerkzeuge.schrift as W
 from PySide6.QtGui import QBrush, QColor, QFont, QSyntaxHighlighter, QTextCharFormat
-from vcl.qt.widgets.menues.dropdown.auswahl import weitere_farben
+from vcl.qt.widgets.menues.auswahl import weitere_farben
 
 
 from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig

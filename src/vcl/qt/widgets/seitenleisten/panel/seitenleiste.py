@@ -29,10 +29,10 @@ from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, KartenRas
 from writer.anbindung import sicherungs_ordner
 from vcl.qt.widgets.seitenleisten.panel.ki_panel import ChatPanel
 from vcl.qt.widgets.dialoge.lesen_hilfe import HilfeWannDialog
-from vcl.qt.widgets.seitenleisten.panel.schreibhilfe import SchreibhilfeKI
-from vcl.qt.widgets.seitenleisten.panel.schreibhilfe import SchreibhilfeFunde
-from vcl.qt.widgets.seitenleisten.panel.schreibhilfe import SchreibhilfeFormat
-from vcl.qt.widgets.seitenleisten.panel.schreibhilfe import SchreibhilfeUnterfunktionen
+from vcl.qt.widgets.seitenleisten.panel.ki import SchreibhilfeKI
+from vcl.qt.widgets.seitenleisten.panel.funde import SchreibhilfeFunde
+from vcl.qt.widgets.seitenleisten.panel.format import SchreibhilfeFormat
+from vcl.qt.widgets.seitenleisten.panel.unterfunktionen import SchreibhilfeUnterfunktionen
 def werk_reiter_stil() -> str:
     """Stylesheet beim Aufruf formatiert, damit das Thema gilt."""
     return (('QPushButton { border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: ' f"{PADDING_SEITENLEISTE_REITER}" '; font-weight: bold; color: palette(mid); background: transparent; }QPushButton:checked { color: palette(window-text); border-bottom: 3px solid palette(highlight); }QPushButton:hover { color: palette(window-text); }QPushButton:focus { border-bottom: 3px solid palette(highlight); }'))

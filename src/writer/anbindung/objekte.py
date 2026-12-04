@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.objekte.objekte`` über ``framework.anbindung.objekte``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.ausgabe.objekte`` über ``framework.anbindung.objekte``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 

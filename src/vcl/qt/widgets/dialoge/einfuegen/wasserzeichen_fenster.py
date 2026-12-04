@@ -23,7 +23,7 @@ from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
 from writer.anbindung import standardmasse
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.menues.dropdown.auswahl import FarbFeld
+from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
 from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.interaktion.felder import MassSpin
