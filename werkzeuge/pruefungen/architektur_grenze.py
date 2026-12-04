@@ -22,6 +22,7 @@ Prüft den Quellbaum ``src/`` statisch über den Syntaxbaum (``ast``), auch tran
     modul_getattr           ``__getattr__`` auf Modulebene (späte Paket-Tür oder verdeckter Zugriff)
     ordner_eine_datei       zusätzlicher Ordner außerhalb des Zielbaums (ZIELBAUM) mit genau einer Datei und ohne Unterordner; ausgenommen
                             die Rollenordner ``band``/``aktionen``/``felder`` des Oberflächenaufbaus nach Vorbild kopffuss
+    ordner_zu_tief          Ordner mehr als eine Ebene unterhalb des nächsten Zielbaum-Ordners (Übersicht: höchstens eine Ebene unter dem Zielbaum)
     platzhalter             ``.gitkeep`` und Reste unter ``src/lunivo_writer``
     zyklen                  Importzyklen (Anzahl und beteiligte Module), auch über übergeordnete Pakete, deren ``__init__.py`` beim Import
                             mitgeladen wird
@@ -373,6 +374,18 @@ def analysieren():
             continue
         if not unter and len([f for f in dateien if f.endswith(".py") and f != "__init__.py"]) == 1:
             funde["ordner_eine_datei"][os.path.relpath(d, PROJEKT).replace(os.sep, "/")] += 1
+    # Tiefe: unterhalb eines Zielbaum-Ordners höchstens eine weitere Ebene
+    for d, unter, dateien in os.walk(SRC):
+        unter[:] = [u for u in unter if u != "__pycache__" and not u.startswith(".")]
+        r_ = os.path.relpath(d, SRC).replace(os.sep, "/")
+        if r_ == "." or r_.split("/")[0] in GERUEST:
+            continue
+        teile = r_.split("/")
+        i = len(teile)
+        while i and "/".join(teile[:i]) not in soll:
+            i -= 1
+        if len(teile) - i > 1:
+            funde["ordner_zu_tief"][os.path.relpath(d, PROJEKT).replace(os.sep, "/")] += 1
     # Lokale Projektimporte und __getattr__ auf Modulebene
     for m, baum in baeume.items():
         oben = {id(x) for x in baum.body}
