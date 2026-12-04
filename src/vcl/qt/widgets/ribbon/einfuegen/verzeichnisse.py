@@ -1,7 +1,7 @@
 """Einfügen ▸ Inhaltsverzeichnis: Fenster „Inhaltsverzeichnis“ und „Verzeichnisse aktualisieren“."""
 from __future__ import annotations
 
-from writer import referenzwerkzeuge as RW
+import writer.referenzwerkzeuge.steuerung as RW
 from writer.anbindung import toc_vorgabe
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.dialoge.verweise import InhaltsverzeichnisDialog

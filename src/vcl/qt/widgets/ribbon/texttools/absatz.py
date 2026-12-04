@@ -9,8 +9,8 @@ from writer.anbindung import liste, stile_aus_listen, ist_aufzaehlung
 from vcl.qt.widgets.dialoge.listen import ListenDialog
 from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl, zeilenkachel
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
-from vcl.qt.widgets.bausteine.symbole.medien import textrichtung_zeichner
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
+from vcl.qt.widgets.menues.vorschaubilder import textrichtung_zeichner
 
 
 class TextToolsAbsatz:

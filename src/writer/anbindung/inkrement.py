@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.korrektur.inkrement`` über ``framework.anbindung.inkrement``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.korrektur.funde.inkrement`` über ``framework.anbindung.inkrement``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 

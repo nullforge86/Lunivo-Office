@@ -9,14 +9,14 @@ from dataclasses import dataclass
 from types import MappingProxyType
 
 from framework.schnittstellen.datentypen import Daten
-from framework.schnittstellen import SilbenEinstellung
+from framework.schnittstellen.datentypen import SilbenEinstellung
 from framework.sitzungen import sitzung as _steuerung
-from core.layout import LayoutEngine
+from core.layout.drucklayout.satzlauf import LayoutEngine
 from core.layout.drucklayout.seitenausgabe import DokumentRenderer
 from core.dokument import Position
 from core.layout.drucklayout.ausgabe import rgba
 from framework.befehle.ansicht.silbenfarben import farben, silben
-from core.layout.drucklayout import cursor_rechteck as _cursor_rechteck, bewegen as _bewegen, wort_bei as _wort_bei
+from core.layout.drucklayout.marke import cursor_rechteck as _cursor_rechteck, bewegen as _bewegen, wort_bei as _wort_bei
 from core.geometrie import Point
 
 Stelle = tuple[int, int]

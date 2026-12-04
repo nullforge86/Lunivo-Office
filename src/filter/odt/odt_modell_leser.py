@@ -6,9 +6,9 @@ from __future__ import annotations
 import base64
 import xml.etree.ElementTree as ET
 
-from core.dokument import Brush, Color, Length
+from core.dokument.modell import Brush, Color, Length
 from filter.odt.odt_xml import GRENZE_BYTES, MAX_WIEDERHOLUNG, NS, _kurz, _px, _pt, _q, _text_von
-from core.dokument import DocumentIOError, IOReport
+from core.dokument.austausch import DocumentIOError, IOReport
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.geometrie import px_to_mm
 from filter.docx import sicheres_xml

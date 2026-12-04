@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 from collections.abc import Sequence
 
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 BESCHRIFTUNGEN = "verweise/beschriftungen"
 

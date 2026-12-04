@@ -3,7 +3,7 @@
 Autokorrektur, Wellenlinien, Vorhersage, Sprache. Die Werte gehen als Parameter an den Kern; der Kern liest keine Einstellungen."""
 from __future__ import annotations
 
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 VORSCHLAEGE = "schreibhilfe/vorschlaege"
 KONSENS_GEGENPROBE = "schreibhilfe/konsens_gegenprobe"

@@ -1,9 +1,9 @@
 from __future__ import annotations
 import dataclasses
 from core.dokument import Absatz, Auswahl, Lauf, Position, Rahmen, Tabelle, Zelle, normalisiere, teile
-from core.dokument import pruefe, verschmelze
-from core.bearbeitung import alle_absaetze
-from core.bearbeitung import BearbeitungsFehler, schritt
+from core.dokument.modell import pruefe, verschmelze
+from core.bearbeitung.operationen import alle_absaetze
+from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
 from core.tabellen.zeilen import zeilen_dehnen, zeilen_einfuegen, zeilen_loeschen
 from core.tabellen.zellen import verbund_aufteilung, verbinden
 

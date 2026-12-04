@@ -1,4 +1,4 @@
-"""Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/qt/rendering/formen/freiform.py``.
+"""Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/qt/rendering/formen/katalog/freiform.py``.
 
 Im Bearbeitungsmodus zeigt die gewählte Form ihre Punkte als kleine Quadrate (Kurven-Steuerpunkte als Kreise): Ziehen verschiebt einen Punkt
 (das Bild zeichnet sich dabei laufend neu, gespeichert wird erst beim Loslassen — ein Rückgängig-Schritt), Rechtsklick oder Entf löscht den
@@ -11,10 +11,10 @@ from PySide6.QtCore import QPointF, QRectF, Qt
 from PySide6.QtGui import QColor, QPen, QTransform
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.rendering import formen as FF
+import vcl.qt.rendering.formen.katalog as FF
 from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN
 from writer.anbindung import form_standard
-from vcl.qt.widgets.objektwerkzeuge import ziel, aendern_aus_frei_objekt, zeichnen as FO_zeichnen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import ziel, aendern_aus_frei_objekt, zeichnen as FO_zeichnen
 
 TREFFER = 8.0                                                 # so nah (Bildschirmpunkte) trifft die Maus einen Punkt
 KANTE = 6.0                                                   # so nah trifft sie eine Kante

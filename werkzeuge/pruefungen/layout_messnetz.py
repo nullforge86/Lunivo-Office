@@ -43,7 +43,7 @@ def dateien_sammeln(quellen: list[str]) -> list[str]:
 def messen(pfad: str) -> dict:
     """Eine Datei setzen und messen (läuft in einem eigenen Prozess), mit der Layout-Engine des Kerns."""
     sys.path.insert(0, os.path.join(WURZEL, "src"))
-    from core.layout import LayoutEngine
+    from core.layout.drucklayout.satzlauf import LayoutEngine
     from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell
     geladen = lade_modell(pfad)
     dok = geladen.document

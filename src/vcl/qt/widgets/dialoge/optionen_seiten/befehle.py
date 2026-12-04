@@ -1,13 +1,13 @@
 """Optionen: Menüband, Schnellzugriff, Sicherheit."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken_baustein
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle, FESTE_FARBEN
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import raender, reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -15,17 +15,17 @@ import json
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import md_label
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter, FormularGitter, tabellen_gitter
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter, FormularGitter, tabellen_gitter
 from vcl.qt.widgets.dialoge.lesen_hilfe import tastenkuerzel
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_NORMAL, ABSTAND_SPALTE, HOEHE_LISTE_BEFEHLE, ICON_GROSS, RAND_OBEN_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
+from vcl.qt.widgets.bausteine.interaktion import DropdownTaste
 from vcl.qt.widgets.dialoge.optionen_seiten.oberflaeche_dialoge_hilfen import IMMER
 from vcl.qt.widgets.dialoge.optionen_seiten.oberflaeche_dialoge_hilfen import lade_json
 from writer.hauptfenster import reiterplan as plan
-from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT, RegisterBand
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.ribbon.band import STANDARD_VERSTECKT, RegisterBand
+import vcl.qt.widgets.bausteine.symbole as symbole
 from writer.kommentarwerkzeuge import katalog
 from vcl.qt.widgets.dokumentansicht.bearbeitung import DEL_STILE, INS_STILE
 

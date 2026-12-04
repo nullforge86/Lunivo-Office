@@ -19,7 +19,7 @@ from writer.funktionen import bearbeiten as ST
 from writer.tabellenwerkzeuge import ganze_tabelle_gewaehlt, tabelle_gewaehlt_zustaende, tabellen_zustand
 from vcl.qt.widgets.bausteine.farben import GRIFF_FLAECHE, KNOPF_SYMBOLFARBE, TABELLE_AKZENT, TABELLE_AKZENT_FLAECHE, TABELLE_GRIFF_RAND
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG, STIFT_AUSWAHL, STIFT_BILDCHEN
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 GRIFF = 14.0                    # Seitenlänge der Griffe (Bildpunkte der Ansicht)
 RAND_TREFFER = 4.0              # Abstand zu einem Zellenrand, bis zu dem er getroffen wird

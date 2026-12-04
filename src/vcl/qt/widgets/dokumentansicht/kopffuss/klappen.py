@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QLabel, QSpinBox, QWidget, QWidgetAction
 
 from writer.funktionen.kopffuss import blattklappen as K, blatttexte as T
 from vcl.qt.widgets.bausteine.abstaende import KOPFFUSS_NUMMER_MAX
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
+from vcl.qt.widgets.bausteine.zustaende import reihe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 

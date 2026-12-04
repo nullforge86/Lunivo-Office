@@ -1,15 +1,16 @@
 """Objektformatierung in der Backstage-Seitenleiste."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-from vcl.qt.rendering.formen import bild_kodieren
-from vcl.qt.rendering.formen import bild_aus_datei
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
+from vcl.qt.rendering.formen.bilddateien import bild_kodieren
+from vcl.qt.rendering.formen.bildbearbeitung import bild_aus_datei
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from vcl.qt.rendering import formen as BL
-from vcl.qt.widgets.objektwerkzeuge import art_gewaehlt, ziel as FO_ziel, daten_lesen, text_werte_lesen, aendern_aus_frei_objekt, text_werte_anwenden
+import vcl.qt.rendering.formen.bildbearbeitung as BL
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import (art_gewaehlt, ziel as FO_ziel, daten_lesen, text_werte_lesen, aendern_aus_frei_objekt,
+    text_werte_anwenden)
 import vcl.qt.rendering.diagramme as D
 from writer.werte import px_zu_mm as px_to_mm, mm_zu_px as mm_to_px
 from vcl.qt.widgets.objektwerkzeuge.diagramme import diagramm_teil_format_lesen, teil_name, teil_gewaehlt
-from vcl.qt.widgets.objektwerkzeuge import format_setzen, format_lesen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import format_setzen, format_lesen
 
 
 class BackstageObjektformatBaustein:
@@ -161,7 +162,7 @@ class BackstageObjektformatBaustein:
 
 
     def _objekt_text_verbinden(self) -> None:
-        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``)."""
+        """Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/widgets/objektwerkzeuge/freiobjekte/frei_objekt.py``)."""
         panel = self.sidebar.objekt_panel
         if panel is None:
             return

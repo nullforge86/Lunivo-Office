@@ -1,12 +1,12 @@
 """Mcp liste: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QListWidgetItem, QMessageBox, QWidget
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder import ListenLeiste
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.felder import ListenLeiste
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KURZ
 from vcl.qt.widgets.dialoge.ki.mcp_dialog import McpDialog
 

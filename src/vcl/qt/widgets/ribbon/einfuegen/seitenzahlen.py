@@ -4,7 +4,7 @@ from __future__ import annotations
 from writer.anbindung import vorgaben
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-from vcl.qt.widgets.bausteine.symbole.medien import seitenzahl_zeichner
+from vcl.qt.widgets.menues.vorschaubilder import seitenzahl_zeichner
 from vcl.qt.widgets.dialoge.einfuegen import SeitenzahlDialog
 
 

@@ -10,7 +10,7 @@ from core.dokument import Abschnitt, Absatz, Dokument, FreiesObjekt, InlineObjek
 from core.formatvorlagen import eingebaute_vorlagen
 from filter.rtf.modell import Abschnittswechsel, daten_lesen as _daten_lesen, Absatz as RtfAbsatz, NichtImModell, Tabelle as RtfTabelle, Ziel
 from filter.rtf.zerleger import Zerleger
-from core.dokument import IOReport
+from core.dokument.austausch import IOReport
 from core.dokument.abschnitte import HeaderFooter
 
 _TWIP_JE_PX = 15.0

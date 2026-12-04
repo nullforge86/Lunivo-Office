@@ -10,7 +10,7 @@ from collections.abc import Mapping, Sequence
 from framework.schnittstellen.datentypen import Daten
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from framework.sitzungen import sitzung as _steuerung
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument import Auswahl, Position
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.formatierung.schrift import ruby_text

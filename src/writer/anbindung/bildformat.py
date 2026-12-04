@@ -6,7 +6,7 @@ from functools import cache
 from framework.anbindung import (svg_masse as _fw_svg_masse, formate as _fw_formate, max_entpackt_bytes as _fw_max_entpackt_bytes,
     format_erkennen as _fw_format_erkennen, entpacken as _fw_entpacken)
 from writer.werte import eigene_kopie, Bildfehler
-from framework.schnittstellen import Bildfehler as _Bildfehler
+from framework.schnittstellen.datentypen import Bildfehler as _Bildfehler
 
 
 @cache

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from framework.befehle import bearbeiten as _befehle
-from framework.schnittstellen import Dateifehler as _Dateifehler
+from framework.schnittstellen.datentypen import Dateifehler as _Dateifehler
 from writer.werte import Dateifehler
 
 

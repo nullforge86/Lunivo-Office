@@ -88,7 +88,7 @@ class MenueListe(PopupVerhalten, QMenu):
 
     def kompakt(self) -> "MenueListe":
         """Layoutvariante „kompakt“ (schmalere Zeilen) — für das Tabellenmenü; die übrigen Menüs behalten das Standardmaß.
-        Die Maße stehen im Thema (``QMenu[variante="kompakt"]`` in ``vcl/qt/widgets/bausteine/farben/thema/thema.py``), nicht hier."""
+        Die Maße stehen im Thema (``QMenu[variante="kompakt"]`` in ``vcl/qt/widgets/bausteine/rahmen/thema.py``), nicht hier."""
         self.setProperty("variante", "kompakt")
         self.style().unpolish(self); self.style().polish(self)
         return self

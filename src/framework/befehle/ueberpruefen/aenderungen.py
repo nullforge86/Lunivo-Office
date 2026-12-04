@@ -4,7 +4,7 @@ Verfolgen gehört zur Bearbeitungssitzung, das Markup zur Anzeige des Dokuments 
 from __future__ import annotations
 
 from core.bearbeitung.sitzung import Kontext
-from framework.befehle.aenderung import ausfuehren, im_kontext_bewegen, im_kontext_lesen, lesen
+from framework.befehle.ausfuehrung import ausfuehren, im_kontext_bewegen, im_kontext_lesen, lesen
 from framework.befehle.ueberpruefen.schutz import SCHUTZ_HINWEIS, ist_geschuetzt
 from framework.ereignisse import Melder
 from framework.schnittstellen.datentypen import Art, Ereignis

@@ -17,7 +17,7 @@ from core.objekte.bilder.modell import masse, format_erkennen as _fe
 from filter.odt.odt_formen_schreiben import FORMEN as _ZEICHENARTEN, FormenSchreiber
 from filter.odt.odt_seite_schreiben import _styles_xml
 from filter.rtf import verluste_melden
-from core.dokument import IOReport
+from core.dokument.austausch import IOReport
 
 _AUSRICHTUNG = {"mitte": "center", "rechts": "end", "block": "justify"}
 _ZAHLENART = {"dezimal": "1", "klein": "a", "gross": "A", "roem_klein": "i", "roem_gross": "I"}

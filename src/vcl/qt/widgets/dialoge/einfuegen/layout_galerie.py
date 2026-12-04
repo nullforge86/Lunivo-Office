@@ -1,11 +1,11 @@
 """Layout galerie: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtWidgets import QWidget
 from vcl.qt.widgets.bausteine.abstaende import KACHEL_SEITENVERHAELTNIS
 from vcl.qt.widgets.bausteine.abstaende import BREITE_KACHEL_VORSCHAU, ZUGABE_KACHEL
-from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
+from vcl.qt.widgets.bausteine.felder import KachelFeld
 
 
 class _LayoutGalerie(QWidget):

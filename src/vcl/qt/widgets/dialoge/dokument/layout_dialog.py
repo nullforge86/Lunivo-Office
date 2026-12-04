@@ -4,15 +4,15 @@
     if d.exec(): neu = d.werte()
 
 ``werte`` und der Rückgabewert sind ein Wörterbuch (siehe ``STANDARD``); das Fenster verändert nichts selbst. Wer es aufruft
-(``vcl/qt/rendering/formen/bildlayout.py``), liest die Werte vom Bild und schreibt sie zurück. Alle Längen sind in Millimetern; angezeigt wird in der
+(``vcl/qt/rendering/formen/bildbearbeitung/bildlayout.py``), liest die Werte vom Bild und schreibt sie zurück. Alle Längen sind in Millimetern; angezeigt wird in der
 Einheit der Oberfläche über ``EinheitFeld``.
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import copy
 
@@ -20,9 +20,9 @@ from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QDialog, QDoubleSpinBox, QGroupBox, QLabel, QPushButton, QRadioButton, QWidget
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld
-from vcl.qt.widgets.bausteine.symbole.medien import ARTEN, umbruch_zeichner
+from vcl.qt.widgets.bausteine.felder import KachelFeld
+from vcl.qt.widgets.bausteine.felder import EinheitFeld
+from vcl.qt.widgets.bausteine.symbole import ARTEN, umbruch_zeichner
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KACHELFELD_STANDARD, RAND_DIALOG_GRUPPE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
@@ -34,7 +34,7 @@ BUCH = [("innen", "Innen"), ("aussen", "Außen")]
 ZEILEN = [("beide", "Beide Seiten"), ("links", "Nur links"), ("rechts", "Nur rechts"), ("groesste", "Nur größte Seite")]
 UMFLIESSEND = ("quadrat", "passend", "transparent")                 # nur hier gelten „Zeilenumbruch“ und „Abstand zum Text“
 
-from vcl.qt.rendering.formen import STANDARD  # noqa: E402
+from vcl.qt.rendering.formen.bildbearbeitung import STANDARD  # noqa: E402
 
 
 def _combo(eintraege, aktuell) -> QComboBox:
@@ -52,10 +52,10 @@ def _zeile(g: FormularGitter, _r: int, radio: QRadioButton, *rest) -> None:
         g.zeile(rest[1], rest[2])
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
 class LayoutDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, werte: dict | None = None):
         super().__init__(parent)

@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from framework.befehle import ansicht as befehle
-from framework.schnittstellen import Einstellungen
-from framework.schnittstellen import SilbenEinstellung, SilbenKatalog
+from framework.schnittstellen.programm import Einstellungen
+from framework.schnittstellen.datentypen import SilbenEinstellung, SilbenKatalog
 
 
 def katalog() -> SilbenKatalog:

@@ -2,14 +2,14 @@
 Gebaut aus ``MenueListe.schalter``; Maße aus ``mass.py``, Farben aus der Palette."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QLabel, QWidget
 
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_MITTEL, DROPDOWN_ZEILE_PAD_V, ICON_NORMAL
-from vcl.qt.widgets.bausteine.interaktion.haken import KippSchalter
+from vcl.qt.widgets.bausteine.interaktion import KippSchalter
 
 
 class SchalterZeile(QWidget):

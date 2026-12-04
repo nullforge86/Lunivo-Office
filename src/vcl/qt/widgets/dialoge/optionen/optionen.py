@@ -5,13 +5,13 @@ Lesen · Anzeige · Schreiben · Speichern · Drucken und PDF · Name und KI. Je
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
 from vcl.qt.widgets.bausteine.farben import grundschrift
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -24,11 +24,11 @@ from PySide6.QtWidgets import (
 
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.skalierung import text as _t
-from vcl.qt.widgets.bausteine.zustaende.geruest import liste as module_liste
+from vcl.qt.widgets.bausteine.zustaende import liste as module_liste
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
+from vcl.qt.widgets.bausteine.zustaende import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter
 from vcl.qt.widgets.dialoge.optionen_seiten import AnsichtSeiten
 from vcl.qt.widgets.dialoge.optionen_seiten import DateiSeiten
 from vcl.qt.widgets.dialoge.optionen_seiten import BefehleSeiten

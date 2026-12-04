@@ -9,7 +9,7 @@ from dataclasses import dataclass
 
 from core.dokument import Dokument
 import framework.dokumentverwaltung.dateizugriff.dateiformate as D
-from core.dokument import DocumentIOError, IOReport
+from core.dokument.austausch import DocumentIOError, IOReport
 from filter.txt import dokument_laden
 from filter.odt import lese_odt_dokument
 from filter.rtf import lese_rtf_dokument

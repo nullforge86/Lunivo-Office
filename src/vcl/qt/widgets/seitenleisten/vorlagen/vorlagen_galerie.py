@@ -12,33 +12,33 @@ from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import os
 
 from PySide6.QtCore import QSize, Qt, QTimer, QUrl, Signal
 from PySide6.QtGui import QColor, QDesktopServices, QIcon, QImage, QPainter, QPixmap
-from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
+from vcl.qt.widgets.bausteine.felder import UeberlaufLeiste
 from PySide6.QtWidgets import QFrame, QLabel, QLineEdit, QPushButton, QScrollArea, QToolButton, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter, kacheln_legen
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter, kacheln_legen
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 
 from writer.anbindung import muster_aus_vorlagen, rubriken
 from writer.anbindung import vorlagen_ordner_pfad
 from writer.funktionen import ansicht as AN
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import (
     ABSTAND_PAAR, BREITE_GALERIE_HINWEIS_MIN, BREITE_VORLAGENSUCHE, GROESSE_VORLAGE_KACHEL, HOEHE_FELD, HOEHE_KNOPF, ICON_GROSS, ICON_VORLAGE_PLATZHALTER,
 )
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KACHEL, VORLAGENKACHEL_ZUGABE_BREIT, VORLAGENKACHEL_ZUGABE_HOCH
 from vcl.qt.widgets.bausteine.farben import BILDCHEN_FLAECHE_HELL as _FLAECHE_HELL, SCHATTEN_KACHEL # Vordergrund der Stapel-Kachel: bewusst fest
 from vcl.qt.drucken import Ausgabe

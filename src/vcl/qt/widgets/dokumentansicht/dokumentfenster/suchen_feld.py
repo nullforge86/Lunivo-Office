@@ -8,24 +8,24 @@ Seitenleiste bleibt, wie sie ist. Die Suche selbst steht ohne Oberfläche in ``c
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from typing import Callable
 
 from PySide6.QtCore import Qt, Signal
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
 from PySide6.QtWidgets import QComboBox, QDialog, QFrame, QLabel, QPushButton, QStackedWidget, QToolButton, QWidget
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende import EinklappGruppe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import SUCHEN_KNOPF_ZUGABE
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, HOEHE_SUCHOPTION
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
+from vcl.qt.widgets.bausteine.interaktion import DropdownTaste
 
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import KNOPF_H, _format_text
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.gehe_zu import SuchenGeheZu

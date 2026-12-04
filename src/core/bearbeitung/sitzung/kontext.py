@@ -4,11 +4,11 @@ Ersetzt den früheren Zugriff des Kerns auf den Editor der Oberfläche (``ed``).
 ein Zeichen getrennt). Seitenzahlen kommen aus dem Druck-Layout des Kerns."""
 from __future__ import annotations
 
-from core.bearbeitung.verlauf import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument import teile, Auswahl
-from core.dokument import offset_zu_position, position_zu_offset
-from core.layout import LayoutEngine
-from core.layout.drucklayout import absatzformat
+from core.dokument.modell import offset_zu_position, position_zu_offset
+from core.layout.drucklayout.satzlauf import LayoutEngine
+from core.layout.drucklayout.grundlagen import absatzformat
 
 
 class Kontext:

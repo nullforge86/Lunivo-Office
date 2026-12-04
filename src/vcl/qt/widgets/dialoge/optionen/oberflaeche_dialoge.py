@@ -1,19 +1,19 @@
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 import json
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QListWidget, QListWidgetItem, QWidget
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from writer.hauptfenster import reiterplan as plan
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KNOEPFE, HOEHE_LISTE_REITER, ICON_GROSS
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz, lade_json, IMMER
-from vcl.qt.widgets.ribbon import STANDARD_VERSTECKT
+from vcl.qt.widgets.ribbon.band import STANDARD_VERSTECKT
 
 
 class RegisterAnpassenDialog(PanelFaehig, QDialog):

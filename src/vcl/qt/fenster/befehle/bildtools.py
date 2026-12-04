@@ -1,6 +1,6 @@
 """Befehle: Kontext-Reiter „Bildtools“ für frei positionierte Bilder (Datei, Bildschirmfoto, Piktogramm): Zuschneiden, Größe, Farbe.
 
-Die Fachlogik steht in ``vcl/qt/rendering/formen/bildzuschnitt.py`` (Zuschneiden, nicht zerstörend) und ``vcl/qt/rendering/formen/bildwerkzeuge.py``; hier nur die Befehle.
+Die Fachlogik steht in ``vcl/qt/rendering/formen/bildbearbeitung/bildzuschnitt.py`` (Zuschneiden, nicht zerstörend) und ``vcl/qt/rendering/formen/bildbearbeitung/bildwerkzeuge.py``; hier nur die Befehle.
 Auch die Bildbefehle des Kontext-Reiters (Bild im Text und frei: Farbe, Zuschneiden, Drehen, Größe, Anordnen) stehen hier.
 Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``). Ohne gewähltes freies Bild zeigen alle Befehle einen Hinweis in der Statuszeile."""
 from __future__ import annotations
@@ -10,12 +10,15 @@ import os
 from PySide6.QtCore import Qt, QUrl
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster, Dateifenster
 from vcl.qt.widgets.menues.auswahl import weitere_farben
-from vcl.qt.rendering import formen as BW, formen as BZ, formen as BL, formen as E
+import vcl.qt.rendering.formen.bildbearbeitung as BW
+import vcl.qt.rendering.formen.bildbearbeitung as BZ
+import vcl.qt.rendering.formen.bildbearbeitung as BL
+import vcl.qt.rendering.formen.bildbearbeitung as E
 from vcl.qt.widgets.objektwerkzeuge.bild import BildZoomFenster
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-from vcl.qt.rendering.formen import BildFehler
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
+from vcl.qt.rendering.formen.bilddateien import BildFehler
 from vcl.qt.widgets.dialoge.seite import BildZuschneidenDialog
-import vcl.qt.rendering.formen as BZ_formen
+import vcl.qt.rendering.formen.bildbearbeitung as BZ_formen
 from vcl.qt.widgets.dialoge.bild import BildGroesseDialog
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
@@ -104,7 +107,7 @@ class BildToolsBefehle:
 
     def bildHelligkeit(self, k=None, schritt=10):
         """Heller (+10) oder dunkler (-10): Helligkeit des Bildes um ``schritt`` Prozent ändern (-100 bis 100). Nicht zerstörend: der Wert steht als
-        ``hell`` in der Angabe des Bildes (``vcl/qt/rendering/formen/bildwerkzeuge.py``); „Bild zurücksetzen“ und „Farbe ▸ Original“ nehmen ihn zurück."""
+        ``hell`` in der Angabe des Bildes (``vcl/qt/rendering/formen/bildbearbeitung/bildwerkzeuge.py``); „Bild zurücksetzen“ und „Farbe ▸ Original“ nehmen ihn zurück."""
         z = self._bz()
         return z is not None and BW.korrektur_schritt(self.ed, z, hell=int(schritt))
 
@@ -183,7 +186,7 @@ class BildToolsBefehle:
         d = BildZuschneidenDialog(self.w)
         if d.exec():
             l, o, r, u = d.werte()
-            if z is not None:                                            # freies Bild: nicht zerstörend als Anteil (vcl/qt/rendering/formen/bildzuschnitt.py)
+            if z is not None:                                            # freies Bild: nicht zerstörend als Anteil (vcl/qt/rendering/formen/bildbearbeitung/bildzuschnitt.py)
                 q = BZ_formen.zuschnitt_quelle(e, z[2])
                 if q is not None:
                     BZ_formen.zuschnitt_setzen(e, z, (l / q.width(), o / q.height(), r / q.width(), u / q.height()))

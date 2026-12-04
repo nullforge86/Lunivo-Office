@@ -1,8 +1,8 @@
 """Hilfe: Handbuch, Tastenkürzel, Erweiterungen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
 from writer.anbindung import hat_familie, piper_da, verfuegbar_aus_languagetool
@@ -10,12 +10,12 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN as _A_KLEIN
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import anwenden, raender, reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
 import os
-from vcl.qt.widgets.bausteine.symbole.bauteile import absatz_fragmente
+from vcl.qt.widgets.bausteine.symbole import absatz_fragmente
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from system import pfade
 
@@ -23,11 +23,11 @@ from PySide6.QtCore import Qt, QSize
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QLineEdit, QPushButton, QTextBrowser, QWidget, QListWidget, QListWidgetItem
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel, gruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import Kachelraster
-from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel, gruppe
+from vcl.qt.widgets.bausteine.zustaende import Kachelraster
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 import vcl.qt.widgets.bausteine.tastaturnavigation as kuerzel
 

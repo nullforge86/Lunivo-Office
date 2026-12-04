@@ -5,9 +5,9 @@ from PySide6.QtGui import QIcon
 
 from vcl.qt.widgets.dokumentansicht.bearbeitung import KernEditor as DocumentEditor
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocumentTab
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_TAB_GEAENDERT
-from vcl.qt.widgets.bausteine.symbole.bauteile import SchwebKnopf
+from vcl.qt.widgets.bausteine.symbole import SchwebKnopf
 from writer.kommentarwerkzeuge import konfig_lesen
 
 

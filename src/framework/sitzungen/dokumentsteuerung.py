@@ -9,14 +9,15 @@ from dataclasses import dataclass, field
 from types import MappingProxyType
 
 from core.bearbeitung.sitzung import Bearbeitungssitzung
-from core.dokument import neues_dokument, DocumentIOError, PasswortNoetig
+from core.dokument import neues_dokument
+from core.dokument.austausch import DocumentIOError, PasswortNoetig
 from core.aenderungsverfolgung.vergleich import STANDARD as _MARKUP_STANDARD
 from core.formatvorlagen import eingebaute_vorlagen
 from framework.dokumentverwaltung.dateizugriff import lade_modell
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.schnittstellen.datentypen import Geoeffnet
 from framework.ereignisse import melder
-from framework.schnittstellen import Dateifehler, KennwortNoetig
+from framework.schnittstellen.datentypen import Dateifehler, KennwortNoetig
 
 
 ANZEIGE = "anzeige_geaendert"            # Markup oder Verfolgen umgeschaltet: die Oberfläche zeigt den neuen Zustand

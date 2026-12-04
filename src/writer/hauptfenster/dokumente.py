@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 
-from framework.befehle import AUSWAHL, GEAENDERT
+from framework.befehle.ausfuehrung import AUSWAHL, GEAENDERT
 from framework.ereignisse import melder
 from framework.schnittstellen.datentypen import Art, Ereignis, Geoeffnet
 from framework.sitzungen import ANZEIGE, sitzung
-from framework.schnittstellen import Dateifehler as _Dateifehler, KennwortNoetig as _KennwortNoetig
+from framework.schnittstellen.datentypen import Dateifehler as _Dateifehler, KennwortNoetig as _KennwortNoetig
 from writer.werte import Dateifehler, KennwortNoetig
 
 

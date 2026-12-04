@@ -1,9 +1,9 @@
-"""Anbindung an ``core.dokument.vorlagen``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.formatvorlagen.seiten.geruest_vorlagen``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 
-import core.dokument as _k
+import core.formatvorlagen.seiten as _k
 from framework.schnittstellen.datentypen import fest
 
 

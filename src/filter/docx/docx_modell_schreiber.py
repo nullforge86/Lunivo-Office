@@ -18,7 +18,8 @@ from __future__ import annotations
 
 import io
 
-from core.dokument import Dokument, IOReport, DocumentIOError
+from core.dokument import Dokument
+from core.dokument.austausch import IOReport, DocumentIOError
 from core.dokument.abschnitte import PageSettings
 from filter.docx.docx_schreiber_absatz import SchreiberAbsatz
 from filter.docx.docx_schreiber_hilfen import _Nicht, _pruefen

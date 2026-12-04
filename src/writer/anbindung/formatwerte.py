@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.formatwerte`` über ``framework.anbindung.formatwerte``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.grundlagen.formatwerte`` über ``framework.anbindung.formatwerte``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from collections.abc import Mapping

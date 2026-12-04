@@ -1,17 +1,17 @@
 """Eigene zeichnung dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QDialog, QLabel, QMessageBox, QPlainTextEdit, QWidget
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_UEBERSCHRIFT_PLUS_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_VORSCHAU_QUADRAT, HOEHE_BEREICH_MITTEL
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz as _satz
 
 

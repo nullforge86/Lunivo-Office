@@ -5,7 +5,8 @@ import json
 import os
 from collections.abc import Sequence
 
-from core.dokument import bloecke_aus_daten, bloecke_zu_daten, Absatz, Lauf
+from core.dokument.daten import bloecke_aus_daten, bloecke_zu_daten
+from core.dokument import Absatz, Lauf
 from framework.schnittstellen.datentypen import JsonFolge, JsonObjekt
 from system.pfade import data_dir
 from system import pfade

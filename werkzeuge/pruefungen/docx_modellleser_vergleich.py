@@ -16,7 +16,7 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from filter.docx.docx_modell_schreiber import docx_dokument_daten  # noqa: E402
 from framework.dokumentverwaltung.dateizugriff.modell_laden import lade_modell  # noqa: E402
-from core.dokument.bericht import DocumentIOError  # noqa: E402
+from core.dokument.austausch.bericht import DocumentIOError  # noqa: E402
 
 
 def pruefen(pfad: str) -> tuple[str, str]:

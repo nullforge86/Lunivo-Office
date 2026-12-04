@@ -24,12 +24,18 @@ from .suchdaten import Fundstelle, IndexBericht, Webtreffer
 from .wasserzeichendaten import Wasserzeichenangabe
 from .zeichenliste import Zeichenbefehl, Zeichenliste
 from .festwerte import Daten, FesteListe, FesteMenge, fest
+from .fehler import Bildfehler, Dateifehler, KennwortNoetig
+from .silbenfarben import SilbenEinstellung, SilbenKatalog
+from .smartart import SmartArtKatalog, SmartArtLayout
+from .sprechblasen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
+from .unveraenderlich import Daten as EigeneDaten, auftauen, einfrieren
 
-__all__ = ["AnbieterAntwort", "Art", "Auswahlansicht", "Baustein", "BausteinAbsatz", "BausteinLauf", "Befehl", "ChatBezug", "ChatBild", "ChatFehler",
-           "ChatGespraech", "ChatNachricht", "ChatOptionen", "ChatVorschlag", "DeckblattTextfeld", "DokumentsucheOptionen", "EffektDaten",
-           "EffektVorgabe", "EffektWert", "Einwilligung", "Ereignis", "Ergebnis", "Farbwert", "FeldTreffer", "Feldbeschreibung", "Fundstelle",
-           "Geoeffnet", "IndexBericht", "JsonFolge", "JsonObjekt", "JsonWert", "KiAnbieter", "KiAntwort", "KiAssistent", "KiModell", "KiOptionen",
-           "KiVorschlag", "Kopfzeilen", "McpServer", "Menueeintrag", "PruefdienstStatus", "Rechteck", "Schreibmarke", "Seitenansicht",
-           "Seitenuebersicht", "Sprachpakete", "Sprachrichtung", "Stimme", "TextfeldVorgabe", "Wasserzeichenangabe", "WebsucheOptionen",
-           "Webtreffer", "Wert", "WordartVorgabe", "WortFund", "Zeichenbefehl", "Zeichenliste", "grundfarben", "Daten", "FesteListe", "FesteMenge",
-           "fest"]
+__all__ = ["Baustein", "BausteinAbsatz", "BausteinLauf", "Stimme", "Befehl", "Ergebnis", "ChatBezug", "ChatBild", "ChatFehler", "ChatGespraech",
+           "ChatNachricht", "ChatVorschlag", "Schreibmarke", "Auswahlansicht", "Rechteck", "EffektDaten", "EffektVorgabe", "EffektWert", "Wert",
+           "Art", "Ereignis", "Farbwert", "grundfarben", "FeldTreffer", "Feldbeschreibung", "Geoeffnet", "JsonFolge", "JsonObjekt", "JsonWert",
+           "Kopfzeilen", "AnbieterAntwort", "KiAntwort", "KiOptionen", "KiVorschlag", "ChatOptionen", "DokumentsucheOptionen", "Einwilligung",
+           "KiAnbieter", "KiAssistent", "KiModell", "McpServer", "WebsucheOptionen", "Seitenansicht", "Seitenuebersicht", "Menueeintrag",
+           "DeckblattTextfeld", "TextfeldVorgabe", "WordartVorgabe", "PruefdienstStatus", "WortFund", "Sprachpakete", "Sprachrichtung", "Fundstelle",
+           "IndexBericht", "Webtreffer", "Wasserzeichenangabe", "Zeichenbefehl", "Zeichenliste", "Daten", "FesteListe", "FesteMenge", "fest",
+           "Bildfehler", "Dateifehler", "KennwortNoetig", "SilbenEinstellung", "SilbenKatalog", "SmartArtKatalog", "SmartArtLayout",
+           "BlasenEinstellung", "BlasenKatalog", "BlasenSchrift", "Sprechblase", "EigeneDaten", "auftauen", "einfrieren"]

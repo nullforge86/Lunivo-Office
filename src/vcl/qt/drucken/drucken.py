@@ -14,7 +14,7 @@ from PySide6.QtGui import QImage, QPageLayout, QPageSize, QPainter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import ansicht as AN
 from writer.werte import mm_zu_px as mm_to_px
-from vcl.qt.rendering import formen as SB
+import vcl.qt.rendering.formen.seite as SB
 from writer.kommentarwerkzeuge import blasen_schrift, stapeln, messen, breite_mm, blasen_px, katalog
 
 PAPIER = {"A3": (297, 420), "A4": (210, 297), "A5": (148, 210), "B5": (176, 250), "Letter": (216, 279), "Legal": (216, 356)}

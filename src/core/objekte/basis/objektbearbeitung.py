@@ -5,9 +5,9 @@ from __future__ import annotations
 import dataclasses
 
 from core.dokument import OBJEKT_ARTEN, UMBRUCH_ARTEN, WIEDERHOLUNGEN, Absatz, FreiesObjekt, InlineObjekt, Position, Rahmen, normalisiere
-from core.dokument import pruefe, verschmelze
-from core.bearbeitung import alle_absaetze
-from core.bearbeitung import BearbeitungsFehler, schritt
+from core.dokument.modell import pruefe, verschmelze
+from core.bearbeitung.operationen import alle_absaetze
+from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
 
 _FELDER_INLINE = {f.name for f in dataclasses.fields(InlineObjekt)} - {"id"}
 _FELDER_FREI = {f.name for f in dataclasses.fields(FreiesObjekt)} - {"id"}

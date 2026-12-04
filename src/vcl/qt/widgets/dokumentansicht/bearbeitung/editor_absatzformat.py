@@ -10,7 +10,7 @@ from writer.anbindung import richtung
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.formatierungswerkzeuge.formatvorlagen import formatvorlage_anwenden as _bearbeiten_formatvorlage_anwenden
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 
 LISTEN_ART = {"bullet": "disc", "number": "dezimal"}
 

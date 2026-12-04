@@ -4,20 +4,20 @@ Die Schalter der ersten Stufe sind dieselben wie in der Seitenleiste und in den 
 Tastenkürzel rufen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QFrame, QLabel, QPushButton, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.schrift import marke_faerben
 
 from vcl.qt.widgets.bausteine.farben import Farbe

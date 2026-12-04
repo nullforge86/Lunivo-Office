@@ -5,7 +5,7 @@ from __future__ import annotations
 import dataclasses
 
 from core.dokument import Absatz, InlineObjekt, ListenDefinition, Position
-from core.bearbeitung import BearbeitungsFehler, schritt
+from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
 
 
 class ErsatzTeil:

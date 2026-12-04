@@ -4,7 +4,7 @@ from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.rendering.formen.formen_katalog as K
+import vcl.qt.rendering.formen.katalog as K
 from writer.anbindung import wordart_vorlagen
 from vcl.qt.rendering import diagramme as D
 

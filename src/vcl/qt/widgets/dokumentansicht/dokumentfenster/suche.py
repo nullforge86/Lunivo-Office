@@ -1,7 +1,7 @@
 """Navigationsleiste, Feld Suchen und Ersetzen: Aufbau, Unterfenster und die Weitergabe an das Suchfeld."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen
 from vcl.qt.widgets.seitenleisten.panel import ausfuehren_im_stapel
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_feld import SuchenFeld
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL

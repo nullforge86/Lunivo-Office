@@ -1,14 +1,14 @@
 """Felder dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QListWidget, QSpinBox, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.rendering import textfelder as F
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import EINFUEGEN_LISTE_ZEILEN
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_KNOPF_GROSS, ZUGABE_LISTE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel

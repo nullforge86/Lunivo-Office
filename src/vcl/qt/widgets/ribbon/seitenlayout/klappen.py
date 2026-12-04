@@ -3,11 +3,11 @@ from __future__ import annotations
 
 from PySide6.QtCore import QSize
 
-from vcl.qt.widgets.bausteine.symbole.bauteile import symbolbild
-from vcl.qt.widgets.bausteine.symbole.medien import format_zeichner, papier_zeichner, raender_zeichner, textrichtung_zeichner
+from vcl.qt.widgets.bausteine.symbole import symbolbild
+from vcl.qt.widgets.menues.vorschaubilder import format_zeichner, papier_zeichner, raender_zeichner, textrichtung_zeichner
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl, zeilenkachel
-from vcl.qt.rendering import formen as BL
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 
 
 class SeitenlayoutKlappen:

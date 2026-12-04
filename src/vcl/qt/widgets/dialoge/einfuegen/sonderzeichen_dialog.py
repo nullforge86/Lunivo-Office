@@ -1,18 +1,18 @@
 """Sonderzeichen dialog: aus dem früheren Modul „sonderzeichen“ herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from writer.anbindung import familien
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from typing import Callable
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QFont, QFontMetrics, QKeySequence
 from PySide6.QtWidgets import QAbstractItemView, QApplication, QDialog, QHeaderView, QLabel, QScrollArea, QSizePolicy, QTreeWidget, QTreeWidgetItem, QWidget
 from vcl.qt.widgets.bausteine.rahmen import fussleiste, Knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_SONDERZEICHEN_PX, SONDERZEICHEN_KOPF_ZEILEN, SONDERZEICHEN_SONDER_ZEILEN, SONDERZEICHEN_ZELLEN_REIHEN
 from vcl.qt.widgets.bausteine.abstaende import BREITE_FELD_ZEICHENCODE, BREITE_ZEILENHINWEIS, GROESSE_FENSTER_SONDERZEICHEN, HOEHE_ZEILE_SONDER, ZUGABE_LISTE_KOPF, ZUGABE_LISTE_SONDER, ZUGABE_RAHMEN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

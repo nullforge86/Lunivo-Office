@@ -1,7 +1,7 @@
-"""Frei objekt daten: aus ``vcl.qt.widgets.objektwerkzeuge.frei_objekt`` herausgelöst."""
+"""Frei objekt daten: aus ``vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt`` herausgelöst."""
 from __future__ import annotations
 
-from core.dokument import angabe_von
+from core.objekte.basis import angabe_von
 
 NEU_ZEICHNEN = ("textfeld", "form", "diagramm", "zeichenbereich")                      # Arten, die nach einer Größenänderung in der neuen Größe frisch gezeichnet werden
 

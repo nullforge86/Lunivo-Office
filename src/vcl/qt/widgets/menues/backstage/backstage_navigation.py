@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from PySide6.QtCore import QSize
 from vcl.qt.widgets.menues.dropdown import MenueTafel
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.rahmen import kopf_symbolfarbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, PADDING_BACKSTAGE_STEUERKNOPF
 
 

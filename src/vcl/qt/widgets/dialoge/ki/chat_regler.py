@@ -3,18 +3,18 @@
 Liest und schreibt nur die KI-Konfiguration (``chat_optionen``/``chat_setzen``); der Chat liest ``direkt`` beim Antwortende aus derselben Konfiguration."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QLabel, QLineEdit, QPushButton, QSlider, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, ICON_NORMAL, RAND_KEIN
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from writer.funktionen import ki as _ki
 
 

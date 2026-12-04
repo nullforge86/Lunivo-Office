@@ -6,7 +6,7 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPalette, QPixmap
 from PySide6.QtWidgets import QApplication, QComboBox, QWidget
 
 from writer.anbindung import linienbreiten
-from vcl.qt.rendering.formen import LINIENARTEN, Linie  # noqa: F401
+from vcl.qt.rendering.formen.flaechen import LINIENARTEN, Linie  # noqa: F401
 from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
@@ -15,7 +15,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LINIENART_AUSWAHL_BILD, GROESSE_LINIENART_BILD, HOEHE_LINIENZEILE, RAND_KEIN, BREITE_LINIENZEILE_MIT_TEXT, BREITE_LINIENZEILE_OHNE_TEXT
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_SCHMAL, DROPDOWN_ZEICHEN_ZAHL
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
+from vcl.qt.widgets.bausteine.zustaende import reihe
 def linien_symbol(art: str, groesse: QSize = QSize(*GROESSE_LINIENART_BILD), farbe: str | None = None, breite_pt: float = 1.5) -> QIcon:
     farbe = Farbe.TINTE if farbe is None else farbe
     pm = QPixmap(groesse); pm.fill(Qt.transparent)

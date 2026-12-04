@@ -9,7 +9,8 @@ from vcl.qt.widgets.bausteine.farben import WEISS_GLANZ
 import vcl.qt.rendering.diagramme as F
 from writer.objektwerkzeuge.smartart import katalog
 from writer.anbindung import smartart_schrift, smartart_format_von, smartart_gruppen, smartart_baum, smartart_schrift_uebernehmen, smartart_text
-from vcl.qt.rendering.formen import raster_malen, bild_dekodieren
+from vcl.qt.rendering.formen.grundlagen import raster_malen
+from vcl.qt.rendering.formen.bilddateien import bild_dekodieren
 
 _ZU: dict = {"stil": 1, "rtl": False, "b": 520, "reg": {}, "ids": [], "hier": "standard", "bilder": [], "bildreg": {}, "punktreg": {}}      # Zeichenlauf der Oberfläche; Knoten, Formate und Schrift hält der Kern
 

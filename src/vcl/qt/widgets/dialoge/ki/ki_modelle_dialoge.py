@@ -1,5 +1,5 @@
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog
 from vcl.qt.widgets.bausteine.schrift import text_label
 from writer.funktionen import ki as KD

@@ -1,7 +1,7 @@
 """Hauptfenster: Menüleiste, Schnellzugriff, Ribbon, Dokumentreiter, Statusleiste."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import os
 
@@ -12,8 +12,8 @@ from PySide6.QtWidgets import QApplication, QMainWindow, QMessageBox, QWidget
 from writer.anbindung import version_aus_version as _programmversion
 from writer.formatierungswerkzeuge.formatvorlagen import laden, laden_neu
 from writer import hauptfenster as _dienste
-from vcl.qt.eingabe import KIDienst
-from vcl.qt.eingabe import Schreibassistent
+from vcl.qt.eingabe.ki import KIDienst
+from vcl.qt.eingabe.pruefung import Schreibassistent
 from vcl.qt.widgets.statusleiste import StatusBar
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import DocTabs
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import NavigationPanel
@@ -27,13 +27,13 @@ from vcl.qt.widgets.menues.backstage import BackstageBaustein, Backstage
 from vcl.qt.fenster.fenster.dokument_sync import DokumentSyncMixin
 from vcl.qt.fenster.fenster.reiter_zustand import ReiterZustandMixin
 from vcl.qt.fenster.fenster.fenster_verwaltung import FensterVerwaltungMixin
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_PROGRAMMFENSTER
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
-from vcl.qt.widgets.bausteine.interaktion.felder import set_einheit
+from vcl.qt.widgets.bausteine.felder import set_einheit
 from vcl.qt.widgets.bausteine.hover import LiveVorschau
 from vcl.qt.widgets.dokumentansicht.kopffuss import NotenFeld
-from vcl.qt.widgets.bausteine.farben.thema import mint_abstaende
+from vcl.qt.widgets.bausteine.rahmen import mint_abstaende
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.dialoge.optionen import OptionenDialog
 import vcl.qt.widgets.dialoge.lesen_hilfe as hilfe_dialoge

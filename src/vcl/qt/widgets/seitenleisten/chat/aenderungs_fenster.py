@@ -6,10 +6,10 @@ Alles Fachliche liefert der Dienst (``antwort_lage``, ``antwort_einfuegen``, ``a
 ``chatGeaendert``/``kontextGeaendert`` neu und hält keine Widgets der Chat-Blase."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein
 
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtWidgets import QDialog, QPushButton, QWidget
 
@@ -20,14 +20,14 @@ from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.drag_drop import in_zwischenablage
 from vcl.qt.widgets.seitenleisten.chat.chat_blase import SymbolKnopf
 from vcl.qt.widgets.dialoge.dokument import AenderungsVorschau
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 TITEL_AENDERUNG = "Änderung der KI"
 TITEL_VORHER, TITEL_NACHHER = "Vorher", "Nachher"
 TEXT_SCHLIESSEN, TEXT_EINFUEGEN, TEXT_ERSETZEN, TEXT_KOPIEREN = "Schließen", "Einfügen", "Ersetzen", "Nachher-Text kopieren"
 TEXT_REZENSION = "Als Rezension"
 TIPP_REZENSION = "Als nachverfolgte Änderungen eintragen – danach im Reiter „Überprüfen“ einzeln annehmen oder ablehnen"
-HAUPTKNOPF = "optFertig"                                   # Objektname des gefüllten Hauptknopfs, siehe ``vcl/qt/widgets/bausteine/farben/thema/thema.py``
+HAUPTKNOPF = "optFertig"                                   # Objektname des gefüllten Hauptknopfs, siehe ``vcl/qt/widgets/bausteine/rahmen/thema.py``
 TEXT_ANTWORT_WEG = "Diese Antwort steht nicht mehr im Gespräch."
 
 

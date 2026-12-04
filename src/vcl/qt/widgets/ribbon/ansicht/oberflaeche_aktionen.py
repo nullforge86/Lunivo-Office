@@ -10,7 +10,7 @@ from writer.anbindung import symbolleisten_statt_register, oberflaeche_zurueckse
 from writer.anbindung import vorlagen_ordner
 from vcl.qt.widgets.dialoge.optionen import RegisterAnpassenDialog, SchnellzugriffDialog, OberflaecheDialog
 from vcl.qt.widgets.dialoge.optionen_seiten import lade_json
-from vcl.qt.widgets.ribbon.band_leiste import RegisterBand
+from vcl.qt.widgets.ribbon.band import RegisterBand
 from vcl.qt.widgets.dialoge.bild import SymbolTauschenDialog
 
 

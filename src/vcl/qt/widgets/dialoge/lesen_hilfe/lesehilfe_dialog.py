@@ -4,7 +4,7 @@ Das Fenster klappt unter dem Knopf „Lesehilfe“ auf (Titel, Erklärung, siebe
 ``writer/werkzeugleisten/ansicht/lesestufen.py`` und sind dieselben wie in den Optionen ▸ Lesehilfe; geschrieben wird in dieselben Einstellungen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QPoint
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QWidget
@@ -12,8 +12,8 @@ from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import writer.werkzeugleisten.ansicht as LS
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig, leiste_fuer
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig, leiste_fuer
 
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.farben import PAPIERTOENE  # noqa: F401

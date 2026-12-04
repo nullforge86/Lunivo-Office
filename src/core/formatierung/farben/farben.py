@@ -1,7 +1,7 @@
 """Die Grundfarben des Programms mit Namen — der eine Ort, an dem ein Farbwert steht.
 
 Wer eine Farbe braucht, schreibt ``Farbe.AKZENT`` statt ``"#2f6fb5"``. Ändert sich ein Farbton, ändert er sich hier und überall zugleich.
-Die Namen sagen, wofür die Farbe da ist, nicht, wie sie aussieht. Die Farbtafeln des Designs (hell/dunkel) stehen in ``vcl/qt/widgets/bausteine/farben/thema/thema.py``.
+Die Namen sagen, wofür die Farbe da ist, nicht, wie sie aussieht. Die Farbtafeln des Designs (hell/dunkel) stehen in ``vcl/qt/widgets/bausteine/rahmen/thema.py``.
 """
 from __future__ import annotations
 

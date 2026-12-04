@@ -11,12 +11,12 @@ from vcl.qt.widgets.bausteine.abstaende import Anordnung
 from vcl.qt.widgets.bausteine.abstaende import PlanRaster
 from vcl.qt.widgets.bausteine.abstaende import kanten_anordnung
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, felder_angleichen, kurze_gruppen_ins_raster
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, felder_angleichen, kurze_gruppen_ins_raster
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.zustaende import spalte
 
 
 

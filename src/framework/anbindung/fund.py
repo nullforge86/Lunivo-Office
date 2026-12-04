@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, replace
 
 import core.korrektur as _k
+import core.korrektur.funde as _k_funde
 from core.korrektur.rechtschreibung import finde_probleme as finde, korrigiere
 from core.korrektur.woerterbuecher import uebernimm_schreibweise as uebernimm, WORT_MUSTER, lade_woerter, thema_aufnehmen as aufnehmen
 
@@ -92,28 +93,28 @@ def finde_probleme(text: str, gelernt: Mapping | None = None, schalter: Mapping 
 
 def verschieben(funde: Sequence[Fund], pos: int, entfernt: int, hinzu: int) -> tuple[Fund, ...]:
     """Die Funde nach einer Textänderung an ``pos`` (so viele Zeichen entfernt und hinzugefügt) an ihre neuen Stellen schieben."""
-    return _hinaus(_k.verschieben(_hinein(funde), pos, entfernt, hinzu))
+    return _hinaus(_k_funde.verschieben(_hinein(funde), pos, entfernt, hinzu))
 
 
 def einsetzen(alt: Sequence[Fund], von: int, bis: int, neue_relativ: Sequence[Fund | Mapping]) -> tuple[Fund, ...]:
     """Die Funde des neu geprüften Bereichs ``von``–``bis`` an die Stelle der alten Funde dieses Bereichs setzen."""
-    return _hinaus(_k.einsetzen(_hinein(alt), von, bis, _hinein(neue_relativ)))
+    return _hinaus(_k_funde.einsetzen(_hinein(alt), von, bis, _hinein(neue_relativ)))
 
 
 def markieren(funde: Sequence[Fund | Mapping], quelle: str, text_laenge: int | None = None) -> tuple[Fund, ...]:
     """Funde gegen den Datenvertrag prüfen (ungültige fallen weg; Wörterbücher von außen werden umgewandelt), dann Quelle und Standard-Konfidenz eintragen."""
-    return _hinaus(_k.markieren(_hinein(funde), quelle, text_laenge))
+    return _hinaus(_k_funde.markieren(_hinein(funde), quelle, text_laenge))
 
 
 def loesen(funde: Sequence[Fund]) -> tuple[Fund, ...]:
     """Überlappende Funde verschiedener Quellen auflösen: der bessere bleibt, die anderen stehen in ``verdraengt``."""
-    return _hinaus(_k.loesen(_hinein(funde)))
+    return _hinaus(_k_funde.loesen(_hinein(funde)))
 
 
 def abstimmen(funde: Sequence[Fund], geprueft: Mapping | None = None, in_ruhe: Mapping | None = None, selbst: Mapping | None = None,
               gegenprobe: bool = False) -> tuple[Fund, ...]:
     """Konsens zwischen den Quellen nach ``loesen``."""
-    return _hinaus(_k.abstimmen(_hinein(funde), geprueft, in_ruhe, selbst, gegenprobe))
+    return _hinaus(_k_funde.abstimmen(_hinein(funde), geprueft, in_ruhe, selbst, gegenprobe))
 
 
 def uebernimm_schreibweise(original: str, verbesserung: str) -> str:

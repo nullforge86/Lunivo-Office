@@ -1,9 +1,10 @@
 """Oberfläche: Register oder Symbolleisten."""
 from __future__ import annotations
 
-from vcl.qt.widgets.ribbon import RegisterBand, Symbolleisten
-from writer.werkzeugleisten import lade_register
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.ribbon.band import RegisterBand
+from vcl.qt.widgets.ribbon.leisten import Symbolleisten
+from writer.werkzeugleisten.reiter import lade_register
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.dialoge.optionen_seiten import lade_json
 
 

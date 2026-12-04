@@ -4,15 +4,15 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.abstaende import BREITE_VERFOLGEN_KNOPF, HOEHE_FELD, PADDING_MARKE, RADIUS_MARKE, RasterSpalte, SCHRIFT_KLEIN
 from vcl.qt.widgets.bausteine.farben import FUSSNOTE_VIOLETT, Farbe, als_karte, eigenschaft
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen
 from PySide6.QtWidgets import QFrame, QLabel
 from PySide6.QtCore import Qt
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import _datum
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, marke_faerben
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
 
 class NavigationAenderungen:

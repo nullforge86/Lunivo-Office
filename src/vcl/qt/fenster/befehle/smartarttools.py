@@ -1,4 +1,4 @@
-"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``smartart``).
+"""Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/freiobjekte/frei_objekt.py``, Art ``smartart``).
 
 Die Knoten stehen als Baum in den Daten (``core/objekte/smartart/``); die Befehle wirken auf den gewählten Knoten (``daten["auswahl"]``, gesetzt über
 ``smartartKnotenWaehlen`` oder die Mausbedienung). Zum Ausgrauen gibt es zu jedem Befehl mit Richtung einen eigenen Namen samt ``kann_…``.
@@ -6,7 +6,7 @@ Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
 from vcl.qt.widgets import objektwerkzeuge as SW
 from writer.objektwerkzeuge.smartart import katalog
-from vcl.qt.widgets.objektwerkzeuge import kann, aendern, knoten_waehlen, daten_der_auswahl
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import kann, aendern, knoten_waehlen, daten_der_auswahl
 
 
 class SmartArtToolsBefehle:

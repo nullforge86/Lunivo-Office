@@ -5,7 +5,7 @@ setzt nur die Auswahl, das Framework meldet ``auswahl_geaendert``, die Oberfläc
 from __future__ import annotations
 
 from core.suche.textsuche import GEHE_ZU_EINGABE, GEHE_ZU_ELEMENTE, sprungpositionen, springen, sprungziel
-from framework.befehle.aenderung import im_kontext_bewegen, im_kontext_lesen
+from framework.befehle.ausfuehrung import im_kontext_bewegen, im_kontext_lesen
 
 ELEMENTE: tuple[str, ...] = tuple(GEHE_ZU_ELEMENTE)
 

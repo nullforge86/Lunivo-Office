@@ -5,7 +5,7 @@ from collections.abc import Sequence
 
 import framework.ki.ki_transport as T
 from framework.schnittstellen.datentypen import JsonWert, KiAntwort, KiVorschlag
-from core.korrektur import klemmen
+from core.korrektur.funde import klemmen
 
 FEHLER_FORM = KiAntwort(fehler="Die Antwort kam nicht in der erwarteten Form.")
 SYNONYM_MAX, SYNONYM_LAENGE = 8, 40

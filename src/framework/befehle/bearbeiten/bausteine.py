@@ -4,7 +4,7 @@ from __future__ import annotations
 from framework.schnittstellen.datentypen import Baustein, BausteinAbsatz, BausteinLauf
 from framework.sitzungen import sitzung as _steuerung
 from framework.dokumentverwaltung.dokumentpflege import laden, standard, finde_kuerzel, blockdaten, hinzufuegen, entfernen
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from framework.dokumentverwaltung import dokumentpflege
 
 

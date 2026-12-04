@@ -10,12 +10,13 @@ from dataclasses import dataclass
 from framework.befehle.ansicht.layout import Kasten, _ergebnis, _kasten, _layout, _sitzung
 from framework.zeichnen import Rasterbild
 from core.geometrie import mm_to_px
-from core.layout.drucklayout import schrift, auswahl_rechtecke, cursor_rechteck
+from core.layout.drucklayout.grundlagen import schrift
+from core.layout.drucklayout.marke import auswahl_rechtecke, cursor_rechteck
 from core.layout.drucklayout.ausgabe import rgba
 from core.layout.drucklayout.ausgabe import RasterZiel
 from core.dokument import teile, Auswahl
 from core.layout.drucklayout.seitenausgabe import Ueberlagerung, rendere_ueberlagerung, rendere_cursor
-from core.dokument import offset_zu_position
+from core.dokument.modell import offset_zu_position
 
 Farbe = tuple[int, int, int, int]
 

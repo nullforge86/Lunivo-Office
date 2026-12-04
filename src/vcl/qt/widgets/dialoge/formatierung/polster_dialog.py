@@ -1,15 +1,15 @@
 """Polster dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import PT_MM, EinheitFeld
+from vcl.qt.widgets.bausteine.felder import PT_MM, EinheitFeld
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_RAHMENABSTAND, HOEHE_BEREICH_MITTEL
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung_hilfen import _blatt_vorschau
 
 

@@ -3,7 +3,7 @@
 Die Umrechnung der Bildpunkte (96 dpi) in Twip steht hier einmal; ``rtf_modell_schreiber`` baut darauf auf."""
 from __future__ import annotations
 
-from core.dokument import IOReport
+from core.dokument.austausch import IOReport
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 
 TWIP_PRO_MM = 1440 / 25.4

@@ -9,11 +9,12 @@ from collections.abc import Collection, Mapping, Sequence
 import os
 
 import framework.dokumentverwaltung.dokumentpflege as wiederherstellung
-from framework.schnittstellen import Einstellungen, Dateifehler
+from framework.schnittstellen.programm import Einstellungen
+from framework.schnittstellen.datentypen import Dateifehler
 from framework.schnittstellen.datentypen import JsonObjekt
 import framework.befehle.datei.einstellungen as datei_einstellungen
 from framework.dokumentverwaltung.dateizugriff import lade_modell, UNGEPRUEFT, dokumentdaten_schreiben
-from core.dokument import DocumentIOError
+from core.dokument.austausch import DocumentIOError
 from filter.txt import dokument_daten
 from framework.sitzungen import sitzung as _steuerung
 

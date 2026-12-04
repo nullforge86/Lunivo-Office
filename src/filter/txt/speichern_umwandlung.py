@@ -4,7 +4,8 @@ Hier entsteht nur der Inhalt der Datei. Geschrieben (sicherer Austausch, Sicheru
 (``framework.dokumentverwaltung.dateizugriff``). PDF entsteht nicht hier, sondern über ``filter/pdf/pdf_ausgabe.py``."""
 from __future__ import annotations
 
-from core.dokument import Dokument, DocumentIOError, IOReport
+from core.dokument import Dokument
+from core.dokument.austausch import DocumentIOError, IOReport
 from filter.txt.txt_modell import dokument_als_text
 from filter.odt import odt_modell_daten
 from filter.rtf import rtf_modell_daten

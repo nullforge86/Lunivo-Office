@@ -1,18 +1,18 @@
 """Baustein dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont, QPixmap
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QListWidgetItem, QMessageBox
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from writer.anbindung import hinzufuegen, entfernen, standard_aus_bausteine, laden, einfuegen
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_EINFUEGEN_VORSCHAU_PT, SCHRIFT_GRUPPENKOPF_FAKTOR
 from vcl.qt.widgets.bausteine.schrift import SERIF
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_EINFUEGEN_GROSS, HOEHE_BEREICH_MITTEL, HOEHE_LISTE_HOCH, RAND_ZEILE
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 
 

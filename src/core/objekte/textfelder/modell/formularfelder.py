@@ -2,7 +2,7 @@
 in den Editor."""
 from __future__ import annotations
 
-from core.dokument import offset_zu_position
+from core.dokument.modell import offset_zu_position
 from core.dokument import Auswahl
 
 KASTEN_LEER, KASTEN_VOLL = "☐", "☒"

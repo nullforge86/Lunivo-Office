@@ -1,6 +1,6 @@
 """Dropdown-Zeile: die eine Gestalt jeder Zeilentaste in aufklappenden Fenstern (Menütafel, Raster, Galerie, Bildmenüs).
 
-Aufrufer setzen kein Stylesheet: ``dropdown_zeile`` markiert die Taste, Abstand, Ausrichtung, Rand und Schrift stehen in ``vcl/qt/widgets/bausteine/farben/thema/thema.py``
+Aufrufer setzen kein Stylesheet: ``dropdown_zeile`` markiert die Taste, Abstand, Ausrichtung, Rand und Schrift stehen in ``vcl/qt/widgets/bausteine/rahmen/thema.py``
 (Regel ``QPushButton[dropdownZeile]``, Maße aus ``mass.py``)."""
 from __future__ import annotations
 

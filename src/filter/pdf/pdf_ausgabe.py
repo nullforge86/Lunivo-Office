@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from core.dokument import Dokument
-from core.layout import LayoutEngine
-from core.layout import drucklayout as F
+from core.layout.drucklayout.satzlauf import LayoutEngine
+import core.layout.drucklayout.grundlagen as F
 from core.layout.drucklayout.seitenausgabe import DokumentRenderer
 from core.layout.drucklayout.ausgabe import PdfZiel
 import filter.pdf.pdf_struktur as PS

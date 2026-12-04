@@ -9,9 +9,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QDialog, QLabel
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 ZEILEN = (("seiten", "Seiten"), ("woerter", "Wörter"), ("zeichen_ohne", "Zeichen (keine Leerzeichen)"),
           ("zeichen_mit", "Zeichen (mit Leerzeichen)"), ("absaetze", "Absätze"), ("nicht_asiatisch", "Nicht-asiatische Wörter"),

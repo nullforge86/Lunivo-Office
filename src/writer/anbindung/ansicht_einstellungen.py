@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import framework.befehle.ansicht as _fw
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 
 def oberflaeche_zuruecksetzen(e: Einstellungen) -> None:

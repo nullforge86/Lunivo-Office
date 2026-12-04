@@ -4,7 +4,7 @@ Der Editor kommt über den ``EditorPort`` herein; Meldungen gehen als Ereignis a
 from __future__ import annotations
 
 from framework.schnittstellen.datentypen import Art, Ereignis
-from framework.schnittstellen import EditorPort
+from framework.schnittstellen.anzeigeports import EditorPort
 from framework.ereignisse import Melder
 
 

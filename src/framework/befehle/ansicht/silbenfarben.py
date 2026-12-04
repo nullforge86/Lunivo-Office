@@ -5,8 +5,8 @@ import re
 from dataclasses import replace
 
 from core.formatierung import schrift as modell
-from framework.schnittstellen import Einstellungen
-from framework.schnittstellen import SilbenEinstellung, SilbenKatalog
+from framework.schnittstellen.programm import Einstellungen
+from framework.schnittstellen.datentypen import SilbenEinstellung, SilbenKatalog
 
 _SCHLUESSEL = "lesehilfe/silben/"
 _FARBE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")

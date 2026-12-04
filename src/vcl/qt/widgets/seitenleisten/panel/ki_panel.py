@@ -1,12 +1,12 @@
 """KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und Logik liegen im Dienst (``dienst.chat_modell``), die Bausteine in ``vcl/qt/widgets/seitenleisten/chat/``."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 from PySide6.QtCore import Qt, QTimer, Signal
 from PySide6.QtWidgets import QWidget
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
 from writer.funktionen.ki import kern_von
 from writer.anbindung import hat_struktur, normalisieren
@@ -15,7 +15,7 @@ from vcl.qt.widgets.seitenleisten.chat import ChatEingabeKasten      # ChatEinga
 from vcl.qt.widgets.seitenleisten.chat import ChatLeerzustand
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_MITTEL, RAND_CHAT
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen, rollflaeche
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 
 

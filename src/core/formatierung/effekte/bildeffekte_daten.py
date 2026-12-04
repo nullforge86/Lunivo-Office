@@ -1,4 +1,4 @@
-"""Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildeffekte`` herausgelöst."""
+"""Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildbearbeitung.bildeffekte`` herausgelöst."""
 from __future__ import annotations
 import math
 from core.formatierung.farben import Farbe

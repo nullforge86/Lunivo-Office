@@ -1,15 +1,15 @@
 """Trenner dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QSpinBox
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from writer.anbindung import zellen, trenner_aus_tabelle_text
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SCHIENE, HOEHE_KNOPF
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
 

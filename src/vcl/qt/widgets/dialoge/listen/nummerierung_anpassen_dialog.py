@@ -1,7 +1,7 @@
 """Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog, QLabel
@@ -9,10 +9,10 @@ from writer.anbindung import liste, marke, stile_aus_listen
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_LISTENVORSCHAU, GROESSE_FENSTER_NUMMERIERUNG_ANPASSEN
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_LISTE_ZAHL_PX, STIFT_STARK
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import gruppe
 from vcl.qt.widgets.dialoge.listen.liste_dialog_hilfen import _Zahlenformat
 from vcl.qt.widgets.dialoge.dokument import _Positionen
 

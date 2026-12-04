@@ -1,18 +1,18 @@
 """Hyperlink dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QButtonGroup, QDialog, QListWidget, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_QUADRAT, GROESSE_RASTER_DATEIEN, HOEHE_KNOPF_HOCH, HOEHE_LISTE_MITTEL, ICON_GROSS, ICON_LISTE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 class HyperlinkDialog(PanelFaehig, QDialog):

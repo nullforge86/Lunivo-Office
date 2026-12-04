@@ -1,7 +1,7 @@
-"""Anbindung der Oberfläche an ``framework.schnittstellen.version``: Funktionen mit derselben Signatur, Werte als unveränderliche Kopie."""
+"""Anbindung der Oberfläche an ``framework.schnittstellen.programm.version``: Funktionen mit derselben Signatur, Werte als unveränderliche Kopie."""
 from __future__ import annotations
 
-import framework.schnittstellen as _fw
+import framework.schnittstellen.programm as _fw
 
 
 def version():

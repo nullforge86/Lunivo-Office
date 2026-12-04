@@ -7,9 +7,9 @@ from PySide6.QtWidgets import QComboBox, QDialog, QLabel
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 OHNE = "(nicht zugeordnet)"
 

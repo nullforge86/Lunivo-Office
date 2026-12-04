@@ -2,7 +2,7 @@
 from __future__ import annotations
 import dataclasses
 from core.dokument import Absatz, Zelle
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 
 def verbund_anker(gitter: list):

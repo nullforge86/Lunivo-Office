@@ -9,16 +9,16 @@ Das Fenster ändert nichts selbst; der Aufrufer wertet das Ergebnis aus. Als ``P
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QDate, Qt
 from PySide6.QtWidgets import QCalendarWidget, QDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QWidget
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import EINGABELISTE_ZUGABE_HOCH, HOEHE_EINGABELISTE_LEER
 from vcl.qt.widgets.bausteine.abstaende import BREITE_EINGABEFENSTER, HOEHE_EINGABEFELD, HOEHE_EINGABE_TEXT
 from vcl.qt.widgets.menues.dropdown import MenueListe

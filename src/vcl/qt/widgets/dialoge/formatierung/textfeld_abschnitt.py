@@ -10,8 +10,8 @@ from PySide6.QtCore import QLocale, Signal
 from PySide6.QtWidgets import QComboBox, QLabel
 
 from writer.objektwerkzeuge.diagramme import diagramm_vertikal_ausrichtungen
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
-from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter
+from vcl.qt.widgets.bausteine.felder import SchrittFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 

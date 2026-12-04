@@ -6,7 +6,7 @@ from PySide6.QtGui import (QBrush, QColor, QImage, QLinearGradient, QPainter, QP
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
-import vcl.qt.rendering.formen as FB
+import vcl.qt.rendering.formen.flaechen as FB
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as T
 from writer.anbindung import fuell_dict
@@ -19,7 +19,7 @@ from writer.anbindung import fx_schluessel
 from writer.anbindung import px_pt_aus_diagramm_format_daten as px_pt
 from writer.anbindung import effekt_von
 from writer.anbindung import feld_von
-from vcl.qt.rendering.formen import bild_dekodieren
+from vcl.qt.rendering.formen.bilddateien import bild_dekodieren
 
 
 def pinsel(fuell, r: QRectF | None = None) -> tuple[QBrush | None, float]:

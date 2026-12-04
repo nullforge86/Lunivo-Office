@@ -7,7 +7,7 @@ import logging
 import os
 
 import framework.dokumentverwaltung.dateizugriff.sicher_schreiben as sicher_schreiben
-from core.dokument import DocumentIOError, PasswortNoetig
+from core.dokument.austausch import DocumentIOError, PasswortNoetig
 
 _log = logging.getLogger("lunivo.dateien")
 OPEN_FILTER = ("Dokumente (*.docx *.dotx *.docm *.odt *.fodt *.rtf *.txt);;DOCX-Dokument (*.docx);;OpenDocument-Text (*.odt);;"

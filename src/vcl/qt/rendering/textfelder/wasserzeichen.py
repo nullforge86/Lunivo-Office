@@ -3,7 +3,7 @@ import base64
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRectF
 from PySide6.QtGui import QImage, QPainter
 from writer.anbindung import wasserzeichen
-from vcl.qt.rendering.formen import raster_malen
+from vcl.qt.rendering.formen.grundlagen import raster_malen
 
 
 def bild_zu_text(img: QImage) -> str:

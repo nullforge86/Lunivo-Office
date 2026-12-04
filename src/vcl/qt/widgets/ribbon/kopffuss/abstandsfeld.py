@@ -8,9 +8,9 @@ from PySide6.QtWidgets import QLabel, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.farben import zahlfeld_ohne_pfeilknoepfe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_ZAHLFELD_BAND, GROESSE_ZAHLFELD_KNOPF, HOEHE_ZAHLFELD_BAND, ICON_ZAHLFELD
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
-from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende import reihe
+from vcl.qt.widgets.bausteine.felder import SchrittFeld
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 class _Zeile(QWidget):

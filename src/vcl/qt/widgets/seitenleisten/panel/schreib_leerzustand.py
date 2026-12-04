@@ -8,8 +8,8 @@ from PySide6.QtWidgets import QLabel, QSizePolicy, QWidget
 
 from vcl.qt.widgets.bausteine.abstaende import LEERZUSTAND_ICON
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
-from vcl.qt.widgets.bausteine.symbole.bauteile import symbolbild
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.symbole import symbolbild
+from vcl.qt.widgets.bausteine.zustaende import spalte
 
 
 class SchreibLeerzustand(QWidget):

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from core.tabellen.modell import AUSSEN, EINZELZELLE_GANZ, GANZE_TABELLE, MEHRERE_ZELLEN
 from core.tabellen.modell import tabellenmodus as _kern_modus, zustand as _kern_zustand
-from framework.befehle.aenderung import lesen
+from framework.befehle.ausfuehrung import lesen
 from framework.sitzungen import sitzung as _steuerung
 
 TABELLE_GEWAEHLT: tuple[str, ...] = (MEHRERE_ZELLEN, GANZE_TABELLE, EINZELZELLE_GANZ)     # Zellen als Ganzes markiert

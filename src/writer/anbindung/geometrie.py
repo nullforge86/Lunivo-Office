@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.layout.drucklayout.geometrie`` über ``framework.anbindung.geometrie``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.layout.drucklayout.grundlagen.geometrie`` über ``framework.anbindung.geometrie``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from functools import cache

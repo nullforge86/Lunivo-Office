@@ -5,15 +5,15 @@
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK as _A_BLOCK, ABSTAND_GROSS as _A_GROSS, ABSTAND_MITTEL as _A_MITTEL
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import anwenden, raender, reihe as _reihe, spalte as _spalte
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft, farbflaeche, rolle as _rolle
 
@@ -23,7 +23,7 @@ from PySide6.QtWidgets import QComboBox, QDialog, QFrame, QLabel, QPushButton, Q
 
 from vcl.qt.widgets.bausteine.schrift import trennlinie
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_DRUCKVORSCHAU_SEITEN, ABSTAND_MITTEL, BREITE_DRUCKVORSCHAU_SYMBOLKNOPF, BREITE_DRUCKVORSCHAU_ZOOMKNOPF, BREITE_SCHIENE, GROESSE_FENSTER_DRUCKVORSCHAU, HOEHE_FELD, ICON_GROSS, RAND_DRUCKVORSCHAU_SEITEN, RAND_KEIN, RAND_ZEILE_KARTE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 ANSICHTEN = [(_t("druckvorschau.eine_seite"), 1), (_t("druckvorschau.zwei_seiten"), 2), (_t("druckvorschau.alle_seiten"), 0)]

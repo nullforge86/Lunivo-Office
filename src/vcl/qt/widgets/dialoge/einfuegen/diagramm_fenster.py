@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon, QPixmap
@@ -21,19 +21,19 @@ from PySide6.QtWidgets import (
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 import vcl.qt.rendering.diagramme as D
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig, zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig, zeige_unter
 from vcl.qt.widgets.bausteine.abstaende import QWIDGETSIZE_MAX, SCHRIFT_DIAGRAMMNAME_FAKTOR
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_KEIN, BREITE_LISTE_ARTEN, BREITE_VORSCHAU_DIAGRAMM, BREITE_VORSCHAU_DIAGRAMM_SCHMAL, GROESSE_BILD_DIAGRAMM, GROESSE_BILD_DIAGRAMM_SCHMAL, HOEHE_FELD, HOEHE_VORSCHAU_DIAGRAMM, ICON_MITTEL, RAND_BOX_KOMPAKT, RAND_KARTE_ZEILE, RAND_KEIN, RAND_OBEN_SEITE, ZUGABE_KNOPF, ZUGABE_LISTE_ARTEN, ZUGABE_RAHMEN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_MITTEL
 from writer.anbindung import (typen_aus_diagrammtypen, kombi_typen, vorlagen_aus_diagrammtypen, beispiel_kategorien, beispiel_reihen, alt as _diagrammtypen_alt,
     namen as _diagrammtypen_namen)
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.dialoge.einfuegen.diagramm_daten_dialog import DiagrammDatenDialog
 

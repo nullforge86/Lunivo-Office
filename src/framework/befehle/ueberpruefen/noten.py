@@ -1,7 +1,7 @@
 """Befehle der Fuß- und Endnoten: neue Note anlegen und Noten durchgehen – für das Dokument mit der Kennung."""
 from __future__ import annotations
 
-from framework.befehle.aenderung import ausfuehren, im_kontext_bewegen
+from framework.befehle.ausfuehrung import ausfuehren, im_kontext_bewegen
 
 
 class NotenBefehle:

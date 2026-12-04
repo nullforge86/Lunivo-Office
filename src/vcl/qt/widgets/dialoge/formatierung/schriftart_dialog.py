@@ -13,8 +13,8 @@ für Zeichen, die die erste Schrift nicht hat.
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QColor, QFontDatabase, QIcon
@@ -23,16 +23,16 @@ from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFontComboBox, QGro
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.menues.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import PT_MM, EinheitFeld, spin
+from vcl.qt.widgets.bausteine.felder import PT_MM, EinheitFeld, spin
 from vcl.qt.widgets.dialoge.formatierung.text_format import BETONUNG, UNTERSTREICHUNG, TEXTFORMAT_ZEICHEN, groesse_feld, zeichne_absaetze, zu_zeichen
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SCHRIFTART, GROESSE_UNTERSTREICHUNG_BILD, GROESSE_UNTERSTREICHUNG_BILD_HOCH, RAND_DIALOG_GRUPPE, SCHRIFT_HINWEIS
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MIN_ZEICHEN, DROPDOWN_ZEICHEN_MITTEL
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte
 from vcl.qt.rendering.wordart import unter_symbol
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog import TexteffektDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
 
 SCHNITTE = ("Regulär", "Kursiv", "Fett", "Fett Kursiv")
 _THEMA = {"+Textkörper": "", "+Überschrift": "", "+Textkörper asiatisch": "", "+Überschrift asiatisch": "", "+Textkörper komplex": "", "+Überschrift komplex": ""}
@@ -60,10 +60,10 @@ def _schnitt_combo() -> QComboBox:
     return c
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
 from vcl.qt.widgets.bausteine.farben import Farbe
 def _ueberschrift(text: str) -> QLabel:
     return abschnittstitel(text)

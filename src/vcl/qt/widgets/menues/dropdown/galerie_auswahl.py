@@ -6,9 +6,9 @@ der Maus liegt (``ueberfahren`` / ``verlassen``, für die Live-Vorschau).
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from typing import Callable
 
@@ -17,8 +17,8 @@ from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QPainter, QPalette
 from PySide6.QtWidgets import QApplication, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QWidget, QWidgetAction
 from vcl.qt.widgets.menues.dropdown.zeile import dropdown_zeile
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
 from vcl.qt.widgets.bausteine.abstaende import STIFT_GALERIE_AKTUELL
 from vcl.qt.widgets.bausteine.abstaende import GALERIE_KACHEL_LUECKE, GALERIE_RAND_BREIT, GALERIE_RAND_UNTEN, RADIUS_ZEICHNUNG_MITTEL, SCHRIFT_GALERIE_ABZUG_PT, SCHRIFT_GALERIE_BESCHRIFTUNG_PT
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_GALERIE, SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ABSTAND_NORMAL, GROESSE_GALERIE_KACHEL, ICON_GROSS, PADDING_GALERIE_TITEL, RAND_KEIN, RAND_PANEL_KLEIN

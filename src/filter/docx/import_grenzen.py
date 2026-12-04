@@ -19,7 +19,7 @@ import zipfile
 from dataclasses import dataclass
 from xml.etree import ElementTree as ET
 
-from core.dokument import DocumentIOError
+from core.dokument.austausch import DocumentIOError
 
 _log = logging.getLogger("lunivo.dateien")
 MB = 1024 * 1024

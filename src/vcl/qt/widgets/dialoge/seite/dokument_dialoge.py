@@ -1,12 +1,12 @@
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QPlainTextEdit, QSpinBox, QWidget
 from writer.anbindung import paper_mm
-from vcl.qt.widgets.bausteine.interaktion.felder import spin as _spin
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.felder import spin as _spin
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.rahmen import fussleiste, knopfzeile
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 

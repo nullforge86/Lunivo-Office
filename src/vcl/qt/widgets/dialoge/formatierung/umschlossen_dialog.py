@@ -7,7 +7,7 @@ Das Fenster ändert keinen Text; der Aufrufer setzt ``P_UMSCHLOSSEN`` (``Befehle
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QPolygonF
@@ -16,15 +16,15 @@ from PySide6.QtWidgets import QButtonGroup, QDialog, QLabel, QLineEdit, QListWid
 from writer.anbindung import formen_aus_zeichenzusatz as formen
 from writer.anbindung import vorlagen_aus_zeichenzusatz as vorlagen
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_UMSCHLOSSEN, ANTEIL_SCHRIFT_UMSCHLOSSEN_GROSS
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_RUBY_VORSCHAU_PX, SCHRIFT_VORSCHAU, STIFT_BILDCHEN_LINIE
 from vcl.qt.widgets.bausteine.schrift import SERIF
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, GROESSE_UMSCHLOSSEN_VORLAGENBILD, HOEHE_BEREICH_MITTEL, HOEHE_KNOPF, HOEHE_VORSCHAU_KLEIN, ICON_FORMENLISTE, RAND_PANEL_KLEIN
 
 VORSCHLAEGE = ("√", "A", "a", "!", "?", "1", "2", "3", "★", "●", "✓", "※")

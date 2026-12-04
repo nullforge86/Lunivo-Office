@@ -2,19 +2,19 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage, QPainter
-import vcl.qt.rendering.formen.bild_einfuegen as BE
+import vcl.qt.rendering.formen.bildbearbeitung as BE
 from writer.anbindung import fo_schluessel
 from writer.anbindung import vorlagen_aus_formen_daten as vorlagen
 from writer.anbindung import form_daten
-from vcl.qt.widgets.objektwerkzeuge import daten_lesen, aendern_aus_frei_objekt, einfuegen_aus_frei_objekt, ziel, art_gewaehlt
-import vcl.qt.rendering.formen.formen_anpassen as A
-import vcl.qt.rendering.formen.formen_katalog as K
-from vcl.qt.rendering.formen.zeichenbereich import _zeichnen, _gruppe_zeichnen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen, aendern_aus_frei_objekt, einfuegen_aus_frei_objekt, ziel, art_gewaehlt
+import vcl.qt.rendering.formen.katalog as A
+import vcl.qt.rendering.formen.katalog as K
+from vcl.qt.rendering.formen.einfuegen import _zeichnen, _gruppe_zeichnen
 
 
 def form_aendern(ed, **felder) -> bool:
     """Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
-    gewählte Form (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
+    gewählte Form (``vcl/qt/widgets/objektwerkzeuge/freiobjekte/frei_objekt.py``) geht vor; sonst gilt das Bild im Text (ältere Dokumente)."""
     if art_gewaehlt(ed) == "form":
         schluessel = fo_schluessel()
         kw = {schluessel[k]: v for k, v in felder.items() if v is not None and k in schluessel}

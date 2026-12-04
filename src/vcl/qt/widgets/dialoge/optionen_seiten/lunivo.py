@@ -1,13 +1,13 @@
 """Optionen: KI, Gedächtnis, Erweitert."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
 from writer.anbindung import hat_familie, jar_finden, ordner
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 

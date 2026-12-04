@@ -5,9 +5,9 @@ from writer.dokumentansicht.navigation import gehe_zu_eingabe_titel, gehe_zu_ele
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import KNOPF_H
 from PySide6.QtWidgets import QLabel, QListWidget, QWidget
 from vcl.qt.widgets.bausteine.abstaende import SUCHEN_ELEMENTE_ZUGABE
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
 
 class SuchenGeheZu:

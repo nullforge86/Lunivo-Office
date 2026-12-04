@@ -9,10 +9,12 @@ from collections.abc import Mapping, Sequence
 
 from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
-from core.dokument import Position, teile, InlineObjekt, absaetze_in, bloecke_zu_daten, bloecke_aus_daten, geruest_schreiben as schreiben, Absatz, Tabelle
-from core.layout.drucklayout import zeichenformat, absatzformat
-from core.dokument import position_zu_offset, offset_zu_position
-from core.bearbeitung import BearbeitungsFehler
+from core.dokument import Position, teile, InlineObjekt, absaetze_in, Absatz, Tabelle
+from core.dokument.daten import bloecke_zu_daten, bloecke_aus_daten
+from core.formatvorlagen.seiten import geruest_schreiben as schreiben
+from core.layout.drucklayout.grundlagen import zeichenformat, absatzformat
+from core.dokument.modell import position_zu_offset, offset_zu_position
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 Stelle = tuple[int, int]
 

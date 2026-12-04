@@ -8,7 +8,7 @@ import copy
 import re
 
 from core.bearbeitung.sitzung import Bearbeitungssitzung
-from core.dokument import position_zu_offset
+from core.dokument.modell import position_zu_offset
 from core.dokument.dokument import Dokument, Position
 from core.dokument.serienbrief.konstanten import NAECHSTER
 

@@ -4,7 +4,7 @@ Texte in Tabellen bleiben unberührt; leere Absätze, Bilder und Zeilenumbrüche
 from __future__ import annotations
 from core.dokument import Auswahl, Position
 from core.formatvorlagen import ueberschriftsebene
-from core.layout import drucklayout as F
+import core.layout.drucklayout.grundlagen as F
 
 
 ZEILENUMBRUCH = " "

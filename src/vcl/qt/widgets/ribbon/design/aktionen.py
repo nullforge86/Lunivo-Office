@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from writer.formatierungswerkzeuge.formatvorlagen import design, designs as D_designs, farbschemen, ueberschrift_farbe, schriftpaare, effekte
 from vcl.qt.widgets.menues.auswahl import weitere_farben
-from vcl.qt.rendering import formen as BL
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 
 
 class DesignAktionen:

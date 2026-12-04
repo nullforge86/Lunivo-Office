@@ -9,7 +9,7 @@ from vcl.qt.fenster.befehle import FreiMenue
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.werkzeugleisten.texttools import FORMSTIL_KACHELN
 from vcl.qt.widgets.menues.objektmenues import formstil_werte, formstil_zeichner
-from vcl.qt.rendering import formen as BL
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 
 
 class TextToolsForm:

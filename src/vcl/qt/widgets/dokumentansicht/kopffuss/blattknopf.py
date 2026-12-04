@@ -6,7 +6,7 @@ from __future__ import annotations
 from PySide6.QtWidgets import QToolButton
 
 from vcl.qt.widgets.bausteine.farben import KOPFFUSS_PILLE_TEXT
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 
 
 def blattknopf(beschreibung) -> QToolButton:

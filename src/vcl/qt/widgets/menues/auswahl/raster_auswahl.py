@@ -1,9 +1,9 @@
 """Kachel-Auswahl: ein Popup mit Bildchen im Raster und einem „Mehr …“-Fuß (Aufzählung, Vorlagen, Ränder, Deckblätter …)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from typing import Callable
 
@@ -12,7 +12,7 @@ from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QApplication, QFrame, QLabel, QMenu, QPushButton, QScrollArea, QToolButton, QWidget, QWidgetAction
 from vcl.qt.widgets.menues.dropdown import dropdown_zeile
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
 from vcl.qt.widgets.bausteine.abstaende import RASTER_BESCHRIFTUNG_ZUGABE, RASTER_KACHEL_ZUGABE, SCHRIFT_RASTER_TEXT_ABZUG_PX, SCHRIFT_RASTER_TEXT_MIN_PX
 from vcl.qt.widgets.bausteine.abstaende import RASTER_ROLLE_ZUGABE, SCHRIFT_RASTER_ZAHL_PX
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ABSTAND_KLEIN, GROESSE_RASTERKACHEL_RAND, GROESSE_RASTER_STANDARD_KACHEL, RAND_PANEL_KLEIN, RAND_RASTER_FUSS

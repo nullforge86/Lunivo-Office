@@ -5,8 +5,8 @@ from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import Punkt
-from vcl.qt.rendering import formen as BD
-from vcl.qt.widgets.objektwerkzeuge import daten_lesen, daten_still, einfuegen_aus_frei_objekt as einfuegen
+import vcl.qt.rendering.formen.bilddateien as BD
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen, daten_still, einfuegen_aus_frei_objekt as einfuegen
 
 
 class BildObjekteTeil:

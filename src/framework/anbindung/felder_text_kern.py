@@ -1,8 +1,8 @@
-"""Anbindung an ``core.dokument.felder_text_kern``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.text.feldanweisung``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 
-import core.dokument as _k
+import core.text as _k
 from framework.schnittstellen.datentypen import fest
 
 

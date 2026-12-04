@@ -1,12 +1,12 @@
 """Objektformat panel hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from PySide6.QtCore import QSize
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
-from vcl.qt.rendering import formen as BE
+import vcl.qt.rendering.formen.bildbearbeitung as BE
 import writer.funktionen.objekte as BEW
-from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
+from vcl.qt.widgets.bausteine.felder import SchiebeFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt, seitengitter
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_panel import TexteffektPanel
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue

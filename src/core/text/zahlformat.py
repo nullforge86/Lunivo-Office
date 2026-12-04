@@ -4,7 +4,7 @@
 """
 from __future__ import annotations
 
-from core.dokument import roemisch
+from core.dokument.modell import roemisch
 
 # Schlüssel → Beschriftung in der Liste „Zahlentyp“, in dieser Reihenfolge
 TYPEN = [("arabisch", "1, 2, 3, …"), ("gross", "A, B, C, …"), ("klein", "a, b, c, …"), ("roemisch", "I, II, III, …"),

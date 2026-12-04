@@ -1,10 +1,10 @@
 """KI-Aktionsfenster: Schnelle KI-Aktion, Neuer Assistent, Alle Ergebnisse (Erstellen-Fenster nach dem Baukasten)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget, QPushButton
@@ -13,9 +13,9 @@ from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
 
 
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_AUSWAHL, HOEHE_LISTE_KURZ, RAND_KEIN
@@ -28,7 +28,7 @@ from vcl.qt.widgets.seitenleisten.vorlagen import AufklappBereich
 from vcl.qt.widgets.dialoge.ki.erstellen_fenster import ErstellenFenster
 from writer.funktionen.ki import verzoegerung_max, verzoegerung_min, verzoegerung_vorgabe
 from vcl.qt.widgets.menues.auswahl import SymbolWahl
-from vcl.qt.widgets.bausteine.interaktion.felder import spin
+from vcl.qt.widgets.bausteine.felder import spin
 
 
 

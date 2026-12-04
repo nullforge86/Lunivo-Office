@@ -1,4 +1,4 @@
 """Anwendungskern: Befehle (commands), Pfade — ohne Oberflächenlogik."""
-from framework.dokumentverwaltung import anmelden as _orte_anmelden
+from framework.dokumentverwaltung.kerndienste import anmelden as _orte_anmelden
 
 _orte_anmelden()                                 # der Kern bekommt seine Orte vom Framework, nicht aus ``system``

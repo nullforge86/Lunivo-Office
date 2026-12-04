@@ -1,8 +1,8 @@
 """Vektorbilder (EMF/WMF): reicht Erkennen, Größe und Rastern an das Framework weiter; die Oberfläche zeigt nur das fertige Bild."""
 from __future__ import annotations
 
-from framework.dokumentverwaltung import ist_emf, ist_wmf, masse_px
-from framework.dokumentverwaltung import metafile_rgba as _rgba
+from framework.dokumentverwaltung.kerndienste import ist_emf, ist_wmf, masse_px
+from framework.dokumentverwaltung.kerndienste import metafile_rgba as _rgba
 
 
 def ist_metafile_emf(blob: bytes) -> bool:

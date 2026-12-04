@@ -1,12 +1,12 @@
 """Diagramm daten dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QTableWidget, QTableWidgetItem, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, FlussLayout
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, FlussLayout
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_TABELLE, HOEHE_LISTE_MITTEL
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 
 

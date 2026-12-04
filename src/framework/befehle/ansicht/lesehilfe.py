@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from core.formatierung import schrift as silbenfarben_modell
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 SILBEN_AN = "lesehilfe/silben/an"
 

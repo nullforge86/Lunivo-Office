@@ -20,11 +20,11 @@ from PySide6.QtGui import QColor, QIcon, QLinearGradient, QPainter, QPen, QPixma
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KLEIN, STIFT_BETONT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SMARTART_LAYOUT_MINIATUR, GROESSE_SMARTART_MINIATUR, GROESSE_SMARTART_STIL_GALERIE, GROESSE_SMARTART_STIL_MENUE, ICON_NORMAL
 from writer.objektwerkzeuge.smartart import katalog
-from vcl.qt.widgets.objektwerkzeuge import daten_der_auswahl
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_der_auswahl
 
 STIL_KACHEL = QSize(*GROESSE_SMARTART_STIL_MENUE)
 

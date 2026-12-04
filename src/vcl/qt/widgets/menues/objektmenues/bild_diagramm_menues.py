@@ -3,14 +3,14 @@
 ``zuschneiden_menue(b)``  Klappe von „Zuschneiden“: oben die Reiter „Nach Form zuschneiden“ / „Nach Skala zuschneiden“, darunter die Formen nach
                           Gruppen (Rechteck, Standardformen, Blockpfeile …) oder die Seitenverhältnisse, unten „Form und Größe zurücksetzen“.
 ``diagramm_stile_galerie(b)``  die vier Stilkacheln im Band samt Menü; ``diagramm_stile_menue(b)`` ist dasselbe Menü neben dem markierten Diagramm.
-``KLAPPEN`` und ``GALERIEN`` melden diese Bausteine dem Band (``vcl/qt/widgets/ribbon/band_leiste.py``) unter dem Namen aus dem Reiter-Plan.
-Die Daten kommen aus ``vcl/qt/rendering/formen/bildzuschnitt.py`` (Formen, Seitenverhältnisse) und ``vcl/qt/rendering/diagramme/diagramm.py`` (Stile); gerechnet wird hier nichts.
+``KLAPPEN`` und ``GALERIEN`` melden diese Bausteine dem Band (``vcl/qt/widgets/ribbon/band/band_leiste.py``) unter dem Namen aus dem Reiter-Plan.
+Die Daten kommen aus ``vcl/qt/rendering/formen/bildbearbeitung/bildzuschnitt.py`` (Formen, Seitenverhältnisse) und ``vcl/qt/rendering/diagramme/diagramm.py`` (Stile); gerechnet wird hier nichts.
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
@@ -19,16 +19,17 @@ from PySide6.QtWidgets import QFrame, QLabel, QMenu, QPushButton, QScrollArea, Q
 from vcl.qt.widgets.menues.dropdown import dropdown_zeile
 from vcl.qt.widgets.bausteine.schrift import trennlinie
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittsband, reiter_knopf_stil
+from vcl.qt.widgets.bausteine.zustaende import abschnittsband, reiter_knopf_stil
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_KACHEL_ABZUG_FLACH, RADIUS_ZEICHNUNG_FEIN, STIFT_BILDCHEN_LINIE
 from vcl.qt.widgets.bausteine.abstaende import (
     DROPDOWN_FORMEN_SPALTEN, DROPDOWN_KACHEL, DROPDOWN_KACHEL_ABSTAND, DROPDOWN_ROLLRAND, HOEHE_FORMENMENUE, ABSTAND_ENG, GROESSE_DIAGRAMMSTIL_KACHEL,
     GROESSE_FORMBILD_KACHEL, ICON_GROSS, ICON_KNOPF_GROSS, RAND_ZUSCHNEIDEN_KACHELN,
 )
-from vcl.qt.rendering import formen as K, formen as BZ
+import vcl.qt.rendering.formen.katalog as K
+import vcl.qt.rendering.formen.bildbearbeitung as BZ
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.anbindung import stile_aus_diagramm_stile_modell, farben
 

@@ -9,14 +9,14 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QDialog
 
-from vcl.qt.widgets.bausteine.interaktion.felder import AuswahlListe
+from vcl.qt.widgets.bausteine.felder import AuswahlListe
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, PANEL_HOEHE_ABZUG
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.felder import SchiebeFeld
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 PROZENT = " %"
 HINWEIS_TEMPO = "Links langsamer, rechts schneller; 0 ist das normale Tempo."

@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QWidget
 
 from writer.funktionen.kopffuss import blattknoepfe
 from vcl.qt.widgets.bausteine.farben import papierleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe
+from vcl.qt.widgets.bausteine.zustaende import reihe
 import vcl.qt.widgets.dokumentansicht.kopffuss.klappen as klappen
 from vcl.qt.widgets.dokumentansicht.kopffuss.blattknopf import blattknopf
 from vcl.qt.widgets.dokumentansicht.kopffuss.seitenzahl_panel import SeitenzahlPanel

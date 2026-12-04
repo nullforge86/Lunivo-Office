@@ -6,8 +6,8 @@ from collections.abc import Mapping, Sequence
 from types import MappingProxyType
 
 from core.objekte import smartart as modell
-from framework.schnittstellen import SmartArtKatalog, SmartArtLayout
-from framework.schnittstellen import Daten, auftauen, einfrieren
+from framework.schnittstellen.datentypen import SmartArtKatalog, SmartArtLayout
+from framework.schnittstellen.datentypen import EigeneDaten as Daten, auftauen, einfrieren
 
 FORMAT_SCHLUESSEL: tuple[str, ...] = modell.FORMAT_SCHLUESSEL
 

@@ -10,9 +10,10 @@ from vcl.qt.rendering.wordart.effekt_umwandlung import zu_daten, zu_dict
 from writer.objektwerkzeuge.wordart import (hat_effekt as _wa_hat_effekt, als_text as _wa_als_text, aus_text as _wa_aus_text, schatten_vorgaben as _wa_schatten_vorgaben,
     reflektion_vorgaben as _wa_reflektion_vorgaben, leuchten_vorgaben as _wa_leuchten_vorgaben, wordart_vorgaben as _wa_wordart_vorgaben)
 from writer.objektwerkzeuge.wordart import wordart_px
-from vcl.qt.rendering import formen as M
-from vcl.qt.rendering.formen import textur_bild as textur, raster_malen
-from vcl.qt.rendering.formen import bild_dekodieren
+import vcl.qt.rendering.formen.flaechen as M
+from vcl.qt.rendering.formen.flaechen import textur_bild as textur
+from vcl.qt.rendering.formen.grundlagen import raster_malen
+from vcl.qt.rendering.formen.bilddateien import bild_dekodieren
 from vcl.qt.rendering.wordart.kontur_arten import KONTUR_ARTEN, KONTUR_ARTEN_PLUS
 from writer.anbindung import text_mit_effekt
 

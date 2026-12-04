@@ -4,7 +4,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlagenBereich
 from PySide6.QtGui import QColor
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 import vcl.qt.widgets.bausteine.farben as BF
 
 

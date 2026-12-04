@@ -1,7 +1,7 @@
 """Der Zettel für die KI: die Steuerung der Oberfläche. Reicht die Abfrage an das Framework weiter."""
 from __future__ import annotations
 
-from framework.befehle import ZETTEL_GRENZE
+from framework.befehle.korrektur import ZETTEL_GRENZE
 
 
 def zettel_grenze() -> int:

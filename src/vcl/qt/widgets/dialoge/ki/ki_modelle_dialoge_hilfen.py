@@ -1,8 +1,8 @@
 """Ki modelle dialoge hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QObject, QRunnable, QThreadPool, Qt, Signal
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QLineEdit, QMessageBox
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
@@ -10,8 +10,8 @@ from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.schrift import text_label
 from writer.funktionen import ki as KD
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_ANBIETER
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

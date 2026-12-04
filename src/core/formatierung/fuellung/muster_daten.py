@@ -1,7 +1,7 @@
-"""Muster daten: aus ``vcl.qt.rendering.formen.muster`` herausgelöst."""
+"""Muster daten: aus ``vcl.qt.rendering.formen.flaechen.muster`` herausgelöst."""
 from __future__ import annotations
 from core.formatierung.farben import Farbe
-from core.dokument import MUSTER
+from core.formatierung.fuellung.musterschluessel import MUSTER
 
 
 _BAYER = ((0, 32, 8, 40, 2, 34, 10, 42), (48, 16, 56, 24, 50, 18, 58, 26), (12, 44, 4, 36, 14, 46, 6, 38), (60, 28, 52, 20, 62, 30, 54, 22),

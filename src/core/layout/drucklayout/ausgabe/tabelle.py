@@ -2,7 +2,7 @@
 entstehen ``("rect", Rect, Style)`` und ``("line", Point, Point, Style)``; ``ausfuehren`` gibt sie an ein ``RenderTarget``. Die Rechnung hängt nicht vom Backend ab."""
 from __future__ import annotations
 
-from core.dokument import Brush
+from core.dokument.modell import Brush
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
 

@@ -1,14 +1,14 @@
 """Dokumentreiter ganz oben (mit „+“) und der Stapel der Dokumente darunter."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtWidgets import QStackedWidget, QTabBar, QToolButton, QWidget
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from vcl.qt.widgets.bausteine.interaktion.felder import UeberlaufLeiste
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.farben.thema import kopf_symbolfarbe
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.qt.widgets.bausteine.felder import UeberlaufLeiste
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.rahmen import kopf_symbolfarbe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ICON_NORMAL, RAND_DOKUMENTREITER
 
 

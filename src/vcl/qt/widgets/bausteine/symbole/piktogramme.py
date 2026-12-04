@@ -1,6 +1,6 @@
 """Der Piktogramm-Katalog (Name → 24×24-Pfad) und das Bild eines Piktogramms — neutral, ohne Oberfläche.
 
-Gebraucht von ``vcl/qt/rendering/formen/bild_einfuegen.py`` (Piktogramm ins Dokument) und von ``vcl/qt/widgets/bausteine/symbole/bauteile/symbole.py`` (Symbole der Oberfläche).
+Gebraucht von ``vcl/qt/rendering/formen/bildbearbeitung/bild_einfuegen.py`` (Piktogramm ins Dokument) und von ``vcl/qt/widgets/bausteine/symbole/symbole.py`` (Symbole der Oberfläche).
 Gezeichnet wird mit ``QPainter`` und ``QSvgRenderer``; das SVG entsteht nur im Speicher als Zeichenvorschrift für den Renderer.
 """
 from __future__ import annotations

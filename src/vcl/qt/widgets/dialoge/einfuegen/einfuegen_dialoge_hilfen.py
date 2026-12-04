@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QPixmap
 from PySide6.QtWidgets import QLabel, QSizePolicy
 from vcl.qt.widgets.menues.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_VORSCHAU_KLEIN
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.menues.objektmenues import zeichne_miniatur

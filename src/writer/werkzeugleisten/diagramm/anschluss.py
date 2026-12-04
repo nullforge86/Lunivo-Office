@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from framework.befehle.diagramm import DiagrammBefehle, tabelle_aufraeumen
 from framework.ereignisse import Melder
-from framework.schnittstellen import DiagrammPort
+from framework.schnittstellen.anzeigeports import DiagrammPort
 from framework.schnittstellen.datentypen import Art
 
 

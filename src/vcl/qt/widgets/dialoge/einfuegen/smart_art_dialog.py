@@ -1,13 +1,13 @@
 """Smart art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QSize
 from PySide6.QtWidgets import QDialog, QLabel, QPlainTextEdit, QSizePolicy, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_MINIATUR_LAYOUT, HOEHE_EINGABE_TEXT
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import VorschauMixin, _ok
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
 from vcl.qt.rendering import smartart as SA

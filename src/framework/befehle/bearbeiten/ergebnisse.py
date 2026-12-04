@@ -8,7 +8,7 @@ from collections.abc import Mapping, Sequence
 from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
 from framework.dokumentverwaltung.dateizugriff import lade_modell, dokumentdaten_schreiben
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.aenderungsverfolgung.vergleich import vergleichen as kern_vergleichen, zusammenfuehren as kern_zusammenfuehren
 from core.dokument import serienbrief as kern_serienbrief
 from filter.txt import dokument_daten

@@ -9,7 +9,7 @@ Das Fenster ändert keinen Text; der Aufrufer setzt ``P_RUBY`` (``Befehle.phonet
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
@@ -17,17 +17,17 @@ from PySide6.QtWidgets import QAbstractItemView, QComboBox, QDialog, QFontComboB
 
 from writer.anbindung import ausrichtungen
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder import spin
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.felder import spin
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import FAKTOR_SCHRIFT_RUBY_VORSCHAU, SCHRIFT_RUBY_VORSCHAU_MIN_PX
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_RUBY_VORSCHAU_PX
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_PHONETISCH, HOEHE_EINGABE_TEXT, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte
 
 STANDARD = {"ausrichtung": "zentriert", "abstand": 0.0, "groesse": 7.0}
 

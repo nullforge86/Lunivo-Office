@@ -1,10 +1,10 @@
-"""Anbindung an ``core.bearbeitung.einfuegen_hilfen``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.objekte.wordart.wordart_galerie``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 from collections.abc import Sequence
 from functools import cache
 
-import core.bearbeitung as _k
+import core.objekte.wordart as _k
 from framework.schnittstellen.datentypen import fest
 
 

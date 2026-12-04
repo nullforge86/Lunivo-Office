@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 from framework.schnittstellen.datentypen import Daten, fest
-from framework.schnittstellen import BlasenSchrift
+from framework.schnittstellen.datentypen import BlasenSchrift
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen, _rect
 import core.layout.drucklayout.ausgabe as blasen
 import core.layout.drucklayout.ausgabe as Z
@@ -20,7 +20,7 @@ from core.objekte.anordnung import FillStyle, ImageObject, StrokeStyle, Transfor
 from core.geometrie import Point
 from core.layout.drucklayout.ausgabe import zeichne_text_mit_effekt
 from core.textsatz import FontSpec
-from core.bearbeitung import WORDART_VORLAGEN
+from core.objekte.wordart import WORDART_VORLAGEN
 
 Farbe = tuple[int, int, int, int]
 

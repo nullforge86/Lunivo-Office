@@ -12,9 +12,9 @@ from dataclasses import dataclass, field
 from typing import Callable
 
 from core.dokument import Absatz, Auswahl, Dokument, InlineObjekt, Lauf, Position, Zelle, format_an
-from core.dokument import offset_zu_position, position_zu_offset, verschmelze
-from core.bearbeitung import NICHT_ERSETZEN, tippformat_bei
-from core.bearbeitung import schritt
+from core.dokument.modell import offset_zu_position, position_zu_offset, verschmelze
+from core.bearbeitung.operationen import NICHT_ERSETZEN, tippformat_bei
+from core.bearbeitung.protokoll import schritt
 
 ABSATZ = "\u2029"
 ZEILE = "\u2028"

@@ -5,12 +5,12 @@ import os
 
 from writer.funktionen import bearbeiten as _bearbeiten, ansicht as AN
 from writer.anbindung import quelle_lesen, zugeordnet
-from writer import serienbriefwerkzeuge as sendungen
+import writer.serienbriefwerkzeuge.band as sendungen
 import vcl.qt.widgets.dokumentansicht.ansicht as vorschau_ansicht
 from vcl.qt.widgets.dialoge.dokument import datei_waehlen, ordner_waehlen
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.dialoge.sendungen import EmpfaengerDialog, FeldDialog, ZuordnenDialog
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
 
 class SerienBefehle:

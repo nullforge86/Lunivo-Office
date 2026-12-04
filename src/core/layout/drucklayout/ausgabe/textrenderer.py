@@ -4,7 +4,7 @@ hier wird nur gezeichnet."""
 from __future__ import annotations
 
 from core.geometrie import Point, Rect
-from core.layout.drucklayout.ergebnis import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
 from core.layout.drucklayout.ausgabe.textpfad import gemeinsame_engine as engine_fuer_standard, zeichne_text
 from core.textsatz import FontSpec, TextLayoutEngine

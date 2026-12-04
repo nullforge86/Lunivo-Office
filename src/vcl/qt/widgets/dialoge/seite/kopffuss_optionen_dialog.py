@@ -4,10 +4,10 @@ from __future__ import annotations
 from PySide6.QtWidgets import QDialog, QWidget
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import spalte
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 
 class _Fenster(PanelFaehig, QDialog):

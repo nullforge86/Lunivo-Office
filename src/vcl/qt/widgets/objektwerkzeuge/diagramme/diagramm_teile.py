@@ -11,7 +11,7 @@ import json
 from PySide6.QtCore import QPointF, QRectF
 
 from vcl.qt.rendering.diagramme import fx_normal, teil_geo, teile
-from vcl.qt.widgets.objektwerkzeuge.frei_objekt import daten_lesen, daten_still, ziel, aendern as aendern_aus_frei_objekt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen, daten_still, ziel, aendern_aus_frei_objekt
 
 # Angaben, die ``diagramm_teil_format_setzen`` kennt (Aufbau: ``diagramm_format``); die Wörterbücher in ``_ZUSAMMEN`` werden mit den vorhandenen
 # Angaben zusammengeführt (Angaben mit dem Wert None fallen dabei heraus). Die Effekte des Diagrammbereichs gehören dem Objekt (``a["fx"]``):

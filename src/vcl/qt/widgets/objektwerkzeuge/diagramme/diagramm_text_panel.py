@@ -6,25 +6,25 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QFont, QIcon, QPainter, QPainterPath, QPalette, QPixmap
 from PySide6.QtWidgets import QApplication, QLabel, QPushButton, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte_rolle
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte_rolle
 import vcl.qt.rendering.diagramme as F
 from writer.objektwerkzeuge.diagramme import diagramm_vertikal_ausrichtungen
 from vcl.qt.rendering import wordart as T
 from writer.anbindung import warp_formen
 from writer.anbindung import pfad_verformen
 from writer.werte import Vektorpfad
-from vcl.qt.rendering.formen import pfad_zu_vektor, vektor_zu_pfad
+from vcl.qt.rendering.formen.grundlagen import pfad_zu_vektor, vektor_zu_pfad
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
 from vcl.qt.widgets.menues.dropdown import KopfDropdown, keine_zeile
 from vcl.qt.widgets.dialoge.formatierung import TextfeldAbschnitt
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter
 from vcl.qt.widgets.menues.objektmenues import TextKopfMenueMixin
 from vcl.qt.widgets.dialoge.formatierung import TextPanel as _TextPanel
-from vcl.qt.widgets.bausteine.interaktion.felder import SchrittFeld
+from vcl.qt.widgets.bausteine.felder import SchrittFeld
 from vcl.qt.widgets.dialoge.formatierung import TextFuellartenMixin
 from vcl.qt.widgets.dialoge.formatierung import Abschnitt
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_TEXTVERFORMUNG_KACHEL, ICON_MITTEL, FAMILIE_TEXTVERFORMUNG_KACHEL, SCHRIFT_TEXTVERFORMUNG_PFAD_PT
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import RICHTUNGEN, _combo, _still

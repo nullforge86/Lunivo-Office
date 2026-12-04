@@ -1,19 +1,19 @@
 """Optionen: Leichter lesen, Sprache."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
 from writer.anbindung import familien
 from vcl.qt.widgets.bausteine.farben import farbflaeche, rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
+from vcl.qt.widgets.bausteine.zustaende import anmelden
 
 from PySide6.QtGui import QFont
 from PySide6.QtWidgets import QButtonGroup, QCheckBox, QComboBox, QFrame, QLabel, QRadioButton, QPushButton, QWidget
@@ -24,7 +24,7 @@ from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import LESESCHRIFTEN, _Seite
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_PAPIERTON_NAME_PT
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.dialoge.ki import KIEinstellungenDialog
 
 

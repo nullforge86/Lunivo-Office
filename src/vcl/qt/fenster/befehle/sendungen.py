@@ -5,7 +5,7 @@ from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.dialoge.sendungen import EtikettenDialog, RegelDialog, SeriendruckDialog, UmschlagDialog
 from PySide6.QtWidgets import QMessageBox
 from writer.funktionen import bearbeiten as _bearbeiten
-from writer import serienbriefwerkzeuge as sendungen
+import writer.serienbriefwerkzeuge.band as sendungen
 from writer.anbindung import tabelle_lesen
 
 

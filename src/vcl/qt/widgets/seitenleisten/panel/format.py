@@ -3,17 +3,17 @@ from __future__ import annotations
 
 from vcl.qt.widgets.objektwerkzeuge.bild import BildAlternativtextPanel
 from vcl.qt.widgets.objektwerkzeuge.diagramme import DiagrammFormatPanel, SmartArtFormatPanel
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
+from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel, TexteffektPanel
 from PySide6.QtWidgets import QSizePolicy, QWidget
 from PySide6.QtCore import Qt
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.interaktion.felder import alle_flach
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.felder import alle_flach
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import felder_angleichen
-from vcl.qt.widgets.bausteine.zustaende.geruest import panel_kopf
+from vcl.qt.widgets.bausteine.zustaende import felder_angleichen
+from vcl.qt.widgets.bausteine.zustaende import panel_kopf
 from vcl.qt.widgets.seitenleisten.panel.zusatz_panel import zusatz_knopf
-import vcl.qt.widgets.bausteine.symbole.bauteile as _ic
+import vcl.qt.widgets.bausteine.symbole as _ic
 
 
 class SchreibhilfeFormat:

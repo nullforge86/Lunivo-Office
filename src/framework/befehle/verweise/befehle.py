@@ -1,7 +1,7 @@
 """Befehle der Funktion „Verweise“: Beschriftungen, Verzeichnisse, Textmarken, Querverweise, Index, Fuß-/Endnoten, Quellen und Zitate.
 
 Arbeitet mit der Kennung des Dokuments, nie mit dem Editor der Oberfläche. Lesen, Ändern und Springen laufen über den Änderungsrahmen
-(``framework.befehle.aenderung``); die Fachlogik liegt im Kern und bekommt einen ``Kontext`` der Sitzung."""
+(``framework.befehle.ausfuehrung.aenderung``); die Fachlogik liegt im Kern und bekommt einen ``Kontext`` der Sitzung."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
@@ -17,10 +17,10 @@ from core.verzeichnisse import inhaltsverzeichnis as verzeichnis
 from core.referenzen.querverweise import Eintrag
 from core.referenzen.literaturverzeichnis import eintrag as literatur_eintrag
 from framework.schnittstellen.datentypen import Art, Ereignis
-from framework.befehle.aenderung import ausfuehren, bewegen, lesen
+from framework.befehle.ausfuehrung import ausfuehren, bewegen, lesen
 import framework.befehle.verweise.einstellungen as verweise_einstellungen
 from framework.befehle.verweise.typen import Beschriftung, BeschriftungsStart, IndexEintrag, IndexStart, Quelle, QuerverweisZiel, Textmarke
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 from framework.ereignisse import Melder
 
 _OBJEKT = "\ufffc"                                             # Platzhalterzeichen eines Objekts im Rohtext

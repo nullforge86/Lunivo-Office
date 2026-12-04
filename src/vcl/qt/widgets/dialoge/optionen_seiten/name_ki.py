@@ -1,18 +1,18 @@
 """Optionen: Name und KI, dazu die Werkzeug-Fenster (Menüband, Schnellzugriff, Kennwort, Änderungen verfolgen)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
+from vcl.qt.widgets.bausteine.zustaende import anmelden
 
 from PySide6.QtWidgets import QDialog, QScrollArea
 
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_NAME_KI
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 
 
 anmelden("optionen", "ki", "optionen.seite.ki", "_name_ki", 60)

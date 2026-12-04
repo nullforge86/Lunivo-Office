@@ -8,8 +8,8 @@ from PySide6.QtWidgets import QWidget
 from writer.anbindung import anzeigen as anzeige_namen
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_BREITE_MIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
+from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
+from vcl.qt.widgets.bausteine.zustaende import spalte
 
 
 class UeberpruefenFelder:

@@ -9,7 +9,7 @@ from vcl.qt.fenster.befehle.tabellen_format import TabellenFormatBefehle
 from vcl.qt.fenster.befehle.zeichentools import ZeichenToolsBefehle
 from writer.funktionen import bearbeiten as _bearbeiten, bearbeiten as WX
 from vcl.qt.widgets.menues.dropdown import MenueListe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle):

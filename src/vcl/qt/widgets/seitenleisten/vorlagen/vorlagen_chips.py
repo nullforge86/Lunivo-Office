@@ -5,14 +5,14 @@
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QPushButton, QWidget
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import KartenRaster
+from vcl.qt.widgets.bausteine.zustaende import KartenRaster
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, ABSTAND_NORMAL, BREITE_RASTERZELLE_CHIP, RAND_KEIN
 from vcl.qt.widgets.bausteine.farben import als_karte
 

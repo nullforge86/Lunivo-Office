@@ -7,7 +7,7 @@ from vcl.qt.widgets.bausteine.farben import eigenschaft
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QSlider, QStatusBar, QToolButton
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 from vcl.qt.widgets.bausteine.abstaende import BREITE_ZOOM_REGLER, RAND_STATUSLEISTE
 from vcl.qt.widgets.statusleiste.ansichtswahl import Ansichtswahl
 from vcl.qt.widgets.statusleiste.zoomklappe import ZoomKlappe

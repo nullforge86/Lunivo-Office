@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from core.tabellen import modell
 from framework.sitzungen import sitzung as _steuerung
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 SCHNELLTABELLEN: tuple[str, ...] = tuple(modell.SCHNELLTABELLEN)
 

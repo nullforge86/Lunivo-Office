@@ -9,8 +9,8 @@ from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.fenster.befehle.hilfen import farbfeld
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
-from writer import referenzwerkzeuge as RW
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
+import writer.referenzwerkzeuge.steuerung as RW
 from vcl.qt.widgets.dialoge.verweise import BeschriftungDialog
 from writer.anbindung import vorlagen_aus_tabellenstil
 from vcl.qt.widgets.menues.dropdown import MenueListe

@@ -13,9 +13,12 @@ from vcl.qt.widgets.bausteine.abstaende import (
 )
 from writer.anbindung import wordart_vorlagen, open_filter, finde_kuerzel, einfuegen as bausteine_einfuegen
 from writer.anbindung import form_standard, standard_mass
-from vcl.qt.rendering import formen as BE, formen as K, wordart as WE, textfelder as FE, textfelder as F_rendering
+from vcl.qt.rendering import wordart as WE, textfelder as FE, textfelder as F_rendering
+import vcl.qt.rendering.formen.bildbearbeitung as BE
+import vcl.qt.rendering.formen.katalog as K
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-from vcl.qt.widgets.objektwerkzeuge import (einfuegen_aus_frei_objekt as FO_einfuegen, daten_lesen, aendern_aus_frei_objekt, bild_einfuegen_aus_frei_objekt)
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import (einfuegen_aus_frei_objekt as FO_einfuegen, daten_lesen, aendern_aus_frei_objekt,
+    bild_einfuegen_aus_frei_objekt)
 from writer.objektwerkzeuge.smartart import katalog
 import writer.funktionen.objekte as FW
 import vcl.qt.widgets.dokumentansicht.bearbeitung as TE
@@ -28,13 +31,13 @@ from vcl.qt.widgets.dialoge.einfuegen import (
 )
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.funktionen.objekte import deckblatt_gruppe
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
 from vcl.qt.widgets.dialoge.dokument import Dateifenster, datei_waehlen
 from writer.werte import Dateifehler, Bereich, Stelle
 from vcl.qt.rendering.formen.bedienung import (
     zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale as initiale_einfuegen, GLEICHUNGEN,
 )
-from vcl.qt.widgets.objektwerkzeuge import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
 
 
 class EinfuegenObjektBefehle:

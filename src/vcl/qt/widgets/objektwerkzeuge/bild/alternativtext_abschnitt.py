@@ -6,8 +6,8 @@ gesperrt. ``mit_titel=False`` lässt das Titelfeld weg (Bilder haben nur eine Be
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
 
 from PySide6.QtCore import QTimer, Signal
 from PySide6.QtWidgets import QCheckBox, QLineEdit, QPlainTextEdit

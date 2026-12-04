@@ -13,8 +13,8 @@ from __future__ import annotations
 from PySide6.QtWidgets import QLabel
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinzelOffen
-from vcl.qt.widgets.bausteine.interaktion.felder import WinkelFeld
+from vcl.qt.widgets.bausteine.zustaende import EinzelOffen
+from vcl.qt.widgets.bausteine.felder import WinkelFeld
 
 
 class NurDreiEffekteMixin:

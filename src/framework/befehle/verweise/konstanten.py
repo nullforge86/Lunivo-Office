@@ -6,7 +6,7 @@ from core.verzeichnisse import abbildungsverzeichnis as beschriftung
 from core.referenzen import querverweise as querverweis
 from core.referenzen.literaturverzeichnis import TYPEN, ZITIERWEISEN
 from core.verzeichnisse.inhaltsverzeichnis import TOC_FUELL, TOC_VORGABE
-from core.dokument import BESCHRIFTUNGEN
+from core.dokument.modell import BESCHRIFTUNGEN
 from core import text as zahlformat
 from core.formatierung.absatz import FUELL
 

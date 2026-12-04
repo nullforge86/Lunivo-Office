@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from core.objekte import formen as sprechblasen
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 BALLONS = "sprechblasen/verwenden"
 BALLON_WERTE = (("Sprechblasen für Überarbeitungen verwenden", "Immer"), ("Alle Überarbeitungen inline anzeigen", "Nie"),

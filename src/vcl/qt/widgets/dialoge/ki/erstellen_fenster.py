@@ -8,17 +8,17 @@
 Die Felder landen in ``self.gitter`` (FormularGitter); Unterklassen hängen eigene Zeilen dazwischen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 from PySide6.QtWidgets import QDialog, QLabel, QLineEdit, QMessageBox, QPlainTextEdit, QWidget
 
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import GEWICHT_SYMBOL_NAME, HOEHE_TEXT_NORMAL, NAME_MAX_ZEICHEN
 from vcl.qt.widgets.seitenleisten.vorlagen import VorlagenChips
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 TITEL_VORLAGEN = "Mit einer Vorlage beginnen"
 

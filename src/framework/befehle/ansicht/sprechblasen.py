@@ -8,8 +8,8 @@ from dataclasses import asdict
 from core.objekte import formen as modell
 from core.formatierung.schrift import standard_engine
 from framework.sitzungen import sitzung as _steuerung
-from framework.schnittstellen import Einstellungen
-from framework.schnittstellen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
+from framework.schnittstellen.programm import Einstellungen
+from framework.schnittstellen.datentypen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
 from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 

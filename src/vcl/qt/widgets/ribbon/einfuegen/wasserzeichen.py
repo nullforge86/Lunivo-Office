@@ -5,7 +5,7 @@ from PySide6.QtCore import Qt
 
 from vcl.qt.widgets.bausteine.farben import VORGABE_WASSERZEICHEN
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-from vcl.qt.widgets.bausteine.symbole.medien import plus_zeichner, wasserzeichen_vorschau, wasserzeichen_zeichner
+from vcl.qt.widgets.menues.vorschaubilder import plus_zeichner, wasserzeichen_vorschau, wasserzeichen_zeichner
 from vcl.qt.widgets.dialoge.einfuegen import WasserzeichenDialog
 
 

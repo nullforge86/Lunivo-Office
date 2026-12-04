@@ -2,7 +2,7 @@
 
 Das Modell kennt eine Füllung als Wörterbuch ``{"art": "farbe" | "graduell" | "muster" | "textur" | "bild", "farbe": "#rrggbb", …}``:
 * ``graduell``: ``stops`` = [[Stelle 0…1, "#rrggbb"], …] und ``winkel`` (Grad, 0 = von links nach rechts, 90 = von oben nach unten); ``hell``/``dunkel`` sind erster und letzter Farbwert;
-* ``muster``: ``key`` (Schlüssel aus ``core/dokument/musterschluessel.py``), ``farbe`` = Musterfarbe, ``grund`` = Hintergrundfarbe;
+* ``muster``: ``key`` (Schlüssel aus ``core/formatierung/fuellung/musterschluessel.py``), ``farbe`` = Musterfarbe, ``grund`` = Hintergrundfarbe;
 * ``bild``: ``n`` = Name der Bildressource des Dokuments.
 Farben aus dem Farbschema (``a:schemeClr``) werden mit den Werten des Dokumentdesigns (oder den Standardwerten von Office) in feste Farben umgerechnet.
 """
@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import colorsys
 
-from core.dokument import patt_von_schluessel, schluessel_von_patt
+from core.formatierung.fuellung import patt_von_schluessel, schluessel_von_patt
 
 _A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 _R = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"

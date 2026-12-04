@@ -10,14 +10,14 @@ Das Popup merkt nichts: es meldet nur den Schlüssel des gewählten Bildchens; w
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QLabel, QMenu, QToolButton, QWidget, QWidgetAction
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, ABSTAND_ZEILE, GROESSE_VORGABEMENUE_KACHEL, GROESSE_VORGABEMENUE_RAND, RAND_KEIN, RAND_PANEL_KLEIN
 from vcl.qt.widgets.menues.dropdown.menue_liste import MenueListe
 

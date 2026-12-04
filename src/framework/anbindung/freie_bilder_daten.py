@@ -6,7 +6,7 @@ from functools import cache
 
 import core.objekte.formen as _k
 from framework.schnittstellen.datentypen import Daten, fest
-from core.layout.drucklayout import objekt_rechteck
+from core.layout.drucklayout.objektlage import objekt_rechteck
 from core.objekte.anordnung import Anchor
 
 

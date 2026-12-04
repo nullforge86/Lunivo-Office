@@ -17,14 +17,14 @@ from PySide6.QtWidgets import QToolButton
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_GRIFF as GRIFF       # Seitenlänge der Griffe: eine Quelle in mass.py
 
 
 def dunkel(symbol: str, px: int = 16) -> QIcon:
     """Symbol in dunkler Tinte für die hellen Knöpfe auf dem Papier."""
     return QIcon(symbole.symbol_pixmap(symbol, Farbe.TINTE, max(10, px)))
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
+from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
 
 OPTION = "ui/absatz_symbol"
 

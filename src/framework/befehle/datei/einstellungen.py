@@ -1,7 +1,7 @@
 """Einstellungen der Funktion „Datei“: Schlüssel, Vorgaben, Lesen und Ändern (Speichern, Sicherung, Verfasser, Kompatibilität, zuletzt benutzt)."""
 from __future__ import annotations
 
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 LETZTER_ORDNER = "last_dir"
 BILDER_NICHT_KOMPRIMIEREN = "speichern/bilder_nicht_komprimieren"

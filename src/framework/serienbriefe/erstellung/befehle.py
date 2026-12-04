@@ -3,7 +3,7 @@ Kennung, über den Änderungsrahmen. Die Fachlogik steht im Kern (``core.dokumen
 from __future__ import annotations
 
 from core.dokument import serienbrief as kern_serienbrief
-from framework.befehle import ausfuehren, lesen
+from framework.befehle.ausfuehrung import ausfuehren, lesen
 
 
 def _blatt_ersetzen(kennung: int, dokument, seite) -> None:

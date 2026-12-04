@@ -1,4 +1,4 @@
-"""Füllung und Rahmen von Tabellenzellen und Textrahmen des Dokumentmodells, ohne Qt: aus den Formaten (``core/dokument/formate.py``) entstehen
+"""Füllung und Rahmen von Tabellenzellen und Textrahmen des Dokumentmodells, ohne Qt: aus den Formaten (``core/dokument/modell/formate.py``) entstehen
 Zeichenanweisungen für ein ``RenderTarget``.
 
 Eine Kante der Zelle (``rahmen_oben`` …) und der Rahmen der Tabelle (``rahmen``) tragen die Angabe „Farbe|Breite pt|Art“ (Art wie in ``linien.STILE``);

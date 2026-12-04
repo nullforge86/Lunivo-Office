@@ -4,10 +4,10 @@ Baut nur auf Bausteinen auf (Karte ``eingabe`` und ``senden`` aus ``karte.py``, 
 aus dem Thema, der Fokusrahmen über die Eigenschaft ``fokus``. Die Logik bleibt im Dienst: der Kasten meldet ``senden(text)`` (dazu ``anhang()``), ``bild(text)``, ``stopp``, ``meldung(text)``."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QEvent, Qt, Signal
 from PySide6.QtGui import QTextCursor
@@ -23,7 +23,7 @@ from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, CHAT_EINGABE_MAX, CHAT_EINGABE_MIN, CHAT_SENDEN, DROPDOWN_ZEICHEN_KURZ, ICON_NORMAL
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.dialoge.ki import modell_felder_fuellen
 
 WERKZEUG_NAMEN = {"fragen": "Vor Ausführung fragen", "automatisch": "Automatisch genehmigen"}      # Reihenfolge wie ``KD.werkzeug_modi()``

@@ -5,7 +5,7 @@
     formstile()     → RasterAuswahl mit 6 × 7 Stilen (Raster aus vcl/qt/rendering/formen/bedienung/formen_stile.py); gewaehlt(Schlüssel); ``formstil_werte(schluessel)`` übersetzt in Füllung und Kontur
 
 Die Menüs bauen auf den vorhandenen Bausteinen auf (``FarbPalette``, ``RasterAuswahl``, ``Linie``, ``muster``) und ändern nichts am Objekt:
-sie melden die Wahl, ``vcl/qt/rendering/formen/bildlayout.py`` schreibt sie ins Bild.
+sie melden die Wahl, ``vcl/qt/rendering/formen/bildbearbeitung/bildlayout.py`` schreibt sie ins Bild.
 """
 from __future__ import annotations
 
@@ -13,14 +13,14 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QMenu
 
-from vcl.qt.rendering import formen as M
+import vcl.qt.rendering.formen.flaechen as M
 import writer.funktionen.objekte as MW
 from writer.anbindung import linienbreiten
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 from vcl.qt.widgets.menues.auswahl import FarbPalette
 from vcl.qt.widgets.menues.objektmenues.linien import linien_menue_zeile, linien_symbol
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 from writer.anbindung import objekt_striche                        # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
 from vcl.qt.widgets.bausteine.farben import Farbe
@@ -34,9 +34,9 @@ def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRI
     return linien_symbol(art, groesse, Farbe.TINTE, breite)                # der vorhandene Baustein
 
 
-from vcl.qt.rendering.formen import textur_bild as _textur  # noqa: E402
+from vcl.qt.rendering.formen.flaechen import textur_bild as _textur  # noqa: E402
 from writer.anbindung import zeilen, spalten as _formen_stile_daten_spalten
-from vcl.qt.widgets.objektwerkzeuge import art_gewaehlt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import art_gewaehlt
 
 
 TEXTUREN = [("papier", "Papier"), ("granit", "Granit"), ("holz", "Holz"), ("stoff", "Stoff"), ("marmor", "Marmor"), ("sand", "Sand")]

@@ -7,16 +7,16 @@ Das Fenster ändert keinen Text; der Aufrufer wendet die Art an (``Befehle.schre
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtWidgets import QButtonGroup, QDialog, QRadioButton
 
 from vcl.qt.schrift import SCHREIBWEISEN
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, RAND_PANEL_KLEIN
 
 

@@ -1,4 +1,4 @@
-"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``diagramm``).
+"""Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/widgets/objektwerkzeuge/freiobjekte/frei_objekt.py``, Art ``diagramm``).
 
 Alle ``diagramm…``-Befehle ändern die Daten des gewählten Diagramms über ``FO.aendern`` und zeichnen es neu (``vcl/qt/rendering/diagramme/diagramm.py``).
 Gespeichert sind: ``art`` (Diagrammart), ``titel``, ``kategorien``, ``reihen``, ``kombi``, ``farben`` sowie die Darstellung
@@ -12,7 +12,7 @@ from vcl.qt.fenster.befehle.hilfen import farbfeld
 from writer.anbindung import elemente, elemente_wirksam, element_schalter, legenden_lagen, element_waehlen, element_namen
 from writer.anbindung import stile_aus_diagramm_stile_modell
 from writer.anbindung import namen as _diagrammtypen_namen, vorlagen_aus_diagrammtypen, beispiel_reihen, beispiel_kategorien
-from vcl.qt.widgets.objektwerkzeuge import daten_lesen, aendern_aus_frei_objekt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen, aendern_aus_frei_objekt
 import vcl.qt.rendering.diagramme as D
 from vcl.qt.widgets.dialoge.einfuegen import DiagrammDatenDialog, DiagrammDialog
 from vcl.qt.widgets.menues.dropdown import MenueListe

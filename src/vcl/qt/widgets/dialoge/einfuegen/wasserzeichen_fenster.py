@@ -8,26 +8,26 @@ Das Fenster ändert das Dokument nicht. Aufbau des Wörterbuchs: ``core/layout/d
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
 import os
 
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QImage, QPen
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDialog, QFontComboBox, QLabel, QPushButton, QSlider, QSpinBox
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe, spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe, spalte
 
-from vcl.qt.rendering.formen import bild_aus_datei
+from vcl.qt.rendering.formen.bildbearbeitung import bild_aus_datei
 import vcl.qt.rendering.textfelder as WZ
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
 from writer.anbindung import standardmasse
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
 from vcl.qt.widgets.menues.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import MassSpin
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.felder import MassSpin
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import BREITE_REGLER_MIN, HOEHE_KNOPF
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld

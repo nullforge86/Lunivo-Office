@@ -15,7 +15,7 @@ from functools import partial
 
 from PySide6.QtWidgets import QGroupBox, QPushButton
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter
 from vcl.qt.widgets.dialoge.dokument.layout_dialog import LayoutDialog
 from vcl.qt.widgets.bausteine.abstaende import RAND_DIALOG_GRUPPE
 

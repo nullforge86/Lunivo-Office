@@ -4,7 +4,7 @@ Die Oberfläche ruft diese Klasse auf und abonniert die Ereignisse beim ``Melder
 setzt ihn um). Nach außen gehen nur Grundtypen und die Datentypen aus ``typen.py``; die Seiteneinrichtung des Kerns bleibt im Framework."""
 from __future__ import annotations
 
-from framework.schnittstellen import SeitenPort
+from framework.schnittstellen.anzeigeports import SeitenPort
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.ereignisse import Melder
 import framework.befehle.kopffuss.menues as menues

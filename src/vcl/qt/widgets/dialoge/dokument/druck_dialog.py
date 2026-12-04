@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -23,20 +23,20 @@ from PySide6.QtWidgets import QButtonGroup, QCheckBox, QComboBox, QDialog, QLabe
 
 from vcl.qt.drucken import PAPIER, PRO_BLATT, blatt_zeichnen, papier_name, seiten_nach_wahl
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_MITTEL, BREITE_AB_ZWEISPALTER, BREITE_KNOPF_KLEIN, GROESSE_FENSTER_DRUCKEN, HOEHE_KNOPF_GROSS, ICON_GROSS, RAND_DRUCK_FUSS, RAND_DRUCK_SEITE, RAND_DRUCK_SPALTEN, RAND_FENSTER_DRUCKEN, RAND_FUSS_BACKSTAGE, RAND_KEIN, RAND_OBEN_SEITE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.farben import SCHATTEN_BLATT
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken_baustein
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
 KEIN_DRUCKER = _t("druck.kein_drucker_eingerichtet")
 KEIN_DRUCKER_HINWEIS = _t("druck.kein_drucker_eingerichtet_es_wird_das_fe")

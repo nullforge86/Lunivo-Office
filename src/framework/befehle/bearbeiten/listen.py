@@ -11,7 +11,7 @@ from core.dokument import LISTEN_EBENEN, ListenEbene, AUFZAEHLUNGEN
 from core.listen import PLATZHALTER, ZEICHEN_DER_AUFZAEHLUNG
 from core.listen.aufzaehlungen import liste
 from core.listen.mehrstufig import ebene
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 PUNKTE = ("disc", "circle", "square")
 ZAHLEN_TIEFER = ("dezimal", "klein", "roem_klein")

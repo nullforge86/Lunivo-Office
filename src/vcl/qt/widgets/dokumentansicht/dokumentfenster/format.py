@@ -5,9 +5,9 @@ from vcl.qt.widgets.dialoge.formatierung import ABSATZ, AbsatzDialog, Schriftart
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen_werte import ABSATZ_NAMEN, _absatz_format, _gleich
 from PySide6.QtWidgets import QDialog, QLabel, QListWidget
 from PySide6.QtCore import Qt
-from writer.werkzeugleisten import STILE_KATALOG
+from writer.werkzeugleisten.reiter import STILE_KATALOG
 from vcl.qt.widgets.dialoge.dokument import TabstoppDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from writer.anbindung import spezial_ersetzen, spezial
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from writer.formatierungswerkzeuge.formatvorlagen import namen

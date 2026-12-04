@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from core.dokument import Dokument, InlineObjekt
 from core.geometrie import Point, Rect, mm_to_px
-from core.layout.drucklayout.ergebnis import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis
 from core.textsatz import FontSpec, TextLayoutEngine
 from core.layout.drucklayout.ausgabe import RenderTarget, Style
 from core.layout.drucklayout.ausgabe import zeichne_absatzrahmen
@@ -19,7 +19,7 @@ from core.layout.drucklayout.seitenausgabe.seitenschmuck import zeichne_seitensc
 from core.layout.drucklayout.ausgabe import zeichne_textrahmen, zeichne_zelle
 from core.layout.drucklayout.ausgabe import zeichne_listenmarke, zeichne_tabfuellung, zeichne_zeile, zeichne_zeilennummern
 from core.objekte.anordnung import ImageObject
-from core.layout.drucklayout.objekte import objekt_rechteck
+from core.layout.drucklayout.objektlage import objekt_rechteck
 
 NOTENLINIE = Style(color=(128, 128, 128, 255), width=1.0)             # Trennstrich über Fuß- und Endnoten
 HINTER_DEM_TEXT = ("hinter",)

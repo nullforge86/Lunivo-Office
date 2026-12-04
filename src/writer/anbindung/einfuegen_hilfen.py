@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.bearbeitung.einfuegen_hilfen`` über ``framework.anbindung.einfuegen_hilfen``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.objekte.wordart.wordart_galerie`` über ``framework.anbindung.einfuegen_hilfen``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from functools import cache

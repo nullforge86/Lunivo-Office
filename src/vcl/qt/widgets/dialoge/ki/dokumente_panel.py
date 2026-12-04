@@ -1,16 +1,16 @@
 """Dokumente panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 import os
 from PySide6.QtCore import QThreadPool, Signal
 from PySide6.QtWidgets import QLabel, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder import ListenLeiste
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.felder import ListenLeiste
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_KURZ
 from vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels_hilfen import _NetzLauf, _NetzSender
 from vcl.qt.widgets.dialoge.dokument import Dateifenster

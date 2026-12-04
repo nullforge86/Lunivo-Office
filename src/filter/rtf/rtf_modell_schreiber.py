@@ -13,7 +13,7 @@ from core.listen import listenmarken
 from core.objekte.bilder.modell import masse
 from filter.rtf.formen_schreiben import shape_rtf
 from filter.rtf.rtf_basis import RtfBasis, _px, _text, verluste_melden
-from core.dokument import IOReport
+from core.dokument.austausch import IOReport
 
 _AUSRICHTUNG = {"mitte": r"\qc", "rechts": r"\qr", "block": r"\qj"}
 _PUNKTE = {"scheibe": "•", "kreis": "◦", "quadrat": "▪", "disc": "•", "circle": "◦", "square": "▪"}

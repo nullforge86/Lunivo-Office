@@ -6,10 +6,10 @@ from collections.abc import Mapping, Sequence
 
 from framework.schnittstellen.datentypen import Daten
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
-from core.bearbeitung import WORDART_VORLAGEN
+from core.objekte.wordart import WORDART_VORLAGEN
 from core.dokument import Absatz, Lauf, neues_dokument
 from core.dokument.abschnitte import PageSettings
-from core.layout import LayoutEngine
+from core.layout.drucklayout.satzlauf import LayoutEngine
 from core.layout.drucklayout.ausgabe import listenmarken, zeilen_laeufe, laeufe_text, wordart_rgba
 from core.objekte.textfelder.modell import innen, zeichen_dict, SS
 from core.geometrie import mm_to_px, Point

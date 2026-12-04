@@ -4,7 +4,7 @@ Nur Darstellung: Rahmen und Farben kommen aus dem Thema (Karten-Arten ``anhang``
 und meldet das Entfernen über ``entfernt``; geprüft und gesendet wird im Dienst."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import os
 

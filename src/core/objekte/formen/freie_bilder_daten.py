@@ -1,4 +1,4 @@
-"""Freie bilder daten: aus ``vcl.qt.rendering.formen.freie_bilder`` herausgelöst."""
+"""Freie bilder daten: aus ``vcl.qt.rendering.formen.flaechen.freie_bilder`` herausgelöst."""
 from __future__ import annotations
 from core.formatierung.farben import Farbe
 

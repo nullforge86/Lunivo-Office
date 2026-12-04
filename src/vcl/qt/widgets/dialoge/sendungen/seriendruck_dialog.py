@@ -5,11 +5,11 @@ from PySide6.QtWidgets import QDialog, QPlainTextEdit
 
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_SENDUNG
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.dialoge.sendungen.dialog_hilfen import ok_zeile
 
 

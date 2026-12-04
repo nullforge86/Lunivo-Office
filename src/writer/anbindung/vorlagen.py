@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.dokument.vorlagen`` über ``framework.anbindung.vorlagen``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.formatvorlagen.seiten.geruest_vorlagen`` über ``framework.anbindung.vorlagen``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence

@@ -7,7 +7,7 @@ from __future__ import annotations
 from core.objekte.textfelder import modell
 from framework.sitzungen import sitzung as _steuerung
 from framework.schnittstellen.datentypen import FeldTreffer, Feldbeschreibung
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 AKTIONEN: tuple[str, ...] = tuple(modell.AKTIONEN)
 DATUMSFORMAT: str = modell.DATUMSFORMAT

@@ -7,7 +7,7 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 from core.formatvorlagen.absatz import vorlage_abgleichen, vorlage_anwenden, werte_aus_auswahl
-from framework.befehle.aenderung import ausfuehren, lesen
+from framework.befehle.ausfuehrung import ausfuehren, lesen
 
 
 def formatvorlage_anwenden(kennung: int, name: str) -> bool:

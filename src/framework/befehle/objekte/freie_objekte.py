@@ -5,7 +5,7 @@ from __future__ import annotations
 from core.objekte import formen as verknuepfung
 from core.objekte import formen as angaben
 from core.objekte.textfelder import modell
-from framework.befehle.aenderung import lesen
+from framework.befehle.ausfuehrung import lesen
 from framework.schnittstellen.datentypen import TextfeldVorgabe, WordartVorgabe
 
 TEXTFELD_STANDARD: TextfeldVorgabe = TextfeldVorgabe(text=modell.TEXTFELD_STANDARD["text"], schrift=modell.TEXTFELD_STANDARD["schrift"],

@@ -5,7 +5,7 @@ from collections.abc import Mapping
 
 from core.formatvorlagen.seiten import NAMEN as modell_NAMEN, entfernen as modell_entfernen, gestaltung, textfelder as modell_textfelder
 from framework.schnittstellen.datentypen import Daten, fest
-from framework.befehle.aenderung import ausfuehren
+from framework.befehle.ausfuehrung import ausfuehren
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from core.formatierung.schrift import standard_engine
 

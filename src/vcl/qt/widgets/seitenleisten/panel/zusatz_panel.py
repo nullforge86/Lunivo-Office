@@ -8,24 +8,24 @@ falls vorhanden). Bedienung ohne Maus: der Fokus steht gleich im Fenster, Esc br
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from typing import Callable
 
 from PySide6.QtCore import QEventLoop, Qt
 from PySide6.QtWidgets import QDialog, QFrame, QSizePolicy, QLabel, QScrollArea, QStackedWidget, QToolButton, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import felder_angleichen, kurze_gruppen_ins_raster
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende import felder_angleichen, kurze_gruppen_ins_raster
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.schrift import trennlinie
-from vcl.qt.widgets.bausteine.zustaende.geruest import PANEL_INHALT_RAND, rollflaeche, panel_kopf
+from vcl.qt.widgets.bausteine.zustaende import PANEL_INHALT_RAND, rollflaeche, panel_kopf
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, GROESSE_PANELKNOPF, ICON_NORMAL, MARGIN_OBEN_GRUPPE_ZUSATZ, MARGIN_RECHTS_ZUSATZ_REITER, PADDING_GRUPPENTITEL, PADDING_GRUPPE_OBEN, PADDING_ZUSATZ_REITER, RAND_KEIN, SCHRIFT_KLEIN
 from vcl.qt.widgets.bausteine.rahmen import Knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder import alle_flach
-from vcl.qt.widgets.bausteine.zustaende.geruest import schmal_machen
+from vcl.qt.widgets.bausteine.felder import alle_flach
+from vcl.qt.widgets.bausteine.zustaende import schmal_machen
 
 
 class _Seite(QWidget):

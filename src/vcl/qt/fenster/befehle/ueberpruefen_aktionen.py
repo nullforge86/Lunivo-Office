@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QMessageBox
 from vcl.qt.widgets.dialoge.ueberpruefen import WoerterDialog
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.anbindung import zaehlen_aus_statistik
-from vcl.qt.eingabe import pruefe
+from vcl.qt.eingabe.pruefung import pruefe
 from writer.ueberpruefung.korrektur import pruefsprache, pruefsprache_setzen
 
 

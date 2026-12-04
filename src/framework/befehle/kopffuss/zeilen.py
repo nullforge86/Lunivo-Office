@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from framework.befehle.kopffuss.typen import BlattZeilen
 from framework.sitzungen import sitzung as _steuerung
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument.abschnitte import HeaderFooter
 import core.dokument.kopf_fusszeilen as _k
 

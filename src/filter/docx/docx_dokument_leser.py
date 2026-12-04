@@ -8,7 +8,7 @@ Fußzeile mit Seitenzahlfeldern; Titel und Autor.
 
 Dazu: Formen und Textfelder (im Text und frei verankert), Seitenrahmen, Wasserzeichen (Text), Absatzrahmen, Inhaltssteuerelemente (``w:sdt``), Zeichen- und Tabellenvorlagen;
 alles, was der Leser nicht selbst abbildet (unbekannte Eigenschaften an Läufen, Absätzen, Tabellen, Zellen, Zeilen und Abschnitten), bleibt als ``docx_roh`` im Modell erhalten
-(``docx_erhalt``); die Regeln dafür stehen in ``core/dokument/kompatibilitaet.py``.
+(``docx_erhalt``); die Regeln dafür stehen in ``core/dokument/austausch/kompatibilitaet.py``.
 
 Trifft der Leser auf etwas, das er weder abbildet noch erhalten kann (Gruppen und verknüpfte Textfelder, Bild-Wasserzeichen und andere VML-Objekte, Elemente mit Verweisen auf
 andere Teile der Datei, Tabellen in Steuerelementen, Textmarken ohne Inhalt, Abschnitte in Absätzen …), gibt ``lese_docx_dokument`` ``None`` zurück und der Aufrufer liest mit
@@ -18,7 +18,8 @@ Der Leser ist nach Dokumentteilen zerlegt, je Teil eine Datei ``docx_leser_*.py`
 Seite; die gemeinsamen Werte und Hilfen stehen in ``docx_leser_hilfen.py``. Hier stehen der Zustand eines Leselaufs und der Ablauf."""
 from __future__ import annotations
 
-from core.dokument import Abschnitt, Absatz, IOReport, Tabelle, neues_dokument, hinweis_erhalten, DocumentIOError
+from core.dokument import Abschnitt, Absatz, Tabelle, neues_dokument
+from core.dokument.austausch import IOReport, hinweis_erhalten, DocumentIOError
 from core.dokument.abschnitte import PageSettings
 from core.formatvorlagen import eingebaute_vorlagen
 from filter.docx.docx_leser_absatz import LeserAbsatz

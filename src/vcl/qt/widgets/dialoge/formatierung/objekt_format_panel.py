@@ -1,19 +1,19 @@
 """Objekt format panel: aus ``vcl.qt.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QWidget
 import writer.funktionen.objekte as M
 from vcl.qt.rendering import wordart as T
 from vcl.qt.widgets.menues.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter
 from vcl.qt.widgets.menues.objektmenues import Linie, LinienWahl
 from vcl.qt.widgets.menues.objektmenues import TEXTUREN
-from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld
+from vcl.qt.widgets.bausteine.felder import SchiebeFeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_panel import TexteffektPanel
 from writer.anbindung import objekt_striche
@@ -21,10 +21,10 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
 from vcl.qt.widgets.dialoge.formatierung.objektformat_panel_hilfen import _DreiDUntereinander, _Felder, TextPanel
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
-STRICHE = [k for k, _name in objekt_striche()]                                    # die eine Liste der Strichlinien (vcl/qt/rendering/formen/linie.py)
+STRICHE = [k for k, _name in objekt_striche()]                                    # die eine Liste der Strichlinien (vcl/qt/rendering/formen/flaechen/linie.py)
 
 
 WEICH_STUFEN = (1, 2.5, 5, 10, 25, 50)

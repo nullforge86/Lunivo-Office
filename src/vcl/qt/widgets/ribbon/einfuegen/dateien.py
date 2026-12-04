@@ -1,13 +1,13 @@
 """Einfügen ▸ Bild, Hyperlink, Objekt und Datei-Objekt und die Klappen „Objekt“ und „Bild“."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_ENDUNGEN, BILD_MUSTER, datei_symbol
+from vcl.qt.widgets.bausteine.symbole import BILD_ENDUNGEN, BILD_MUSTER, datei_symbol
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.werkzeugleisten.reiter import EinfuegenWerte
-from writer import referenzwerkzeuge as RW
+import writer.referenzwerkzeuge.steuerung as RW
 from vcl.qt.widgets.dialoge.einfuegen import HyperlinkDialog, ObjektDialog
 from writer.werte import Bildfehler, Dateifehler
-from vcl.qt.rendering import formen as BE
+import vcl.qt.rendering.formen.bildbearbeitung as BE
 from vcl.qt.widgets.dialoge.dokument import datei_waehlen
 from vcl.qt.rendering.formen.bedienung import text_aus_datei
 

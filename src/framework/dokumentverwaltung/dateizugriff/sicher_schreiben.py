@@ -31,7 +31,7 @@ from contextlib import contextmanager
 from typing import Callable, TypeVar
 from xml.etree import ElementTree
 
-from core.dokument import DocumentIOError
+from core.dokument.austausch import DocumentIOError
 from system import dateisystem
 from system import plattform as _sperre
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from PySide6.QtGui import QCursor
 from vcl.qt.fenster.befehle.hilfen import FreiMenue
-from vcl.qt.rendering import formen as BL
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 

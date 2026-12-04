@@ -5,14 +5,14 @@ from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_werte import ANZE
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXT_MITTEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import KommentarKarte
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen, rollflaeche
 from PySide6.QtGui import QActionGroup
 from PySide6.QtWidgets import QPlainTextEdit, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from writer.kommentarwerkzeuge import karten_pt
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
 
 class NavigationKommentare:

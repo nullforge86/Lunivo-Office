@@ -17,10 +17,10 @@ Diagramms, z. B. ``legende_pos``), ``groesse`` ({"breite_mm", "hoehe_mm"}) und `
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 from PySide6.QtCore import Signal
 from PySide6.QtWidgets import QLabel, QTabBar, QLineEdit, QRadioButton, QWidget
@@ -33,12 +33,12 @@ from vcl.qt.widgets.dialoge.formatierung import NurDreiEffekteMixin
 from vcl.qt.widgets.menues.auswahl import FarbFeld
 from vcl.qt.widgets.menues.objektmenues import KopfMenueMixin
 from vcl.qt.widgets.menues.dropdown import TeilMenueKnopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel
-from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
+from vcl.qt.widgets.bausteine.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.auswahl import StrichAuswahl
 from vcl.qt.widgets.dialoge.formatierung import Abschnitt
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_MITTEL
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_bausteine import LEGENDEN_LAGEN, ABSCHLUSS, VERKNUEPFUNG, _combo, _strich_zeichner, _kombi_zeichner, _still, _AutoWert
 from vcl.qt.widgets.objektwerkzeuge.diagramme.diagramm_format_werte import DiagrammFormatWerteMixin

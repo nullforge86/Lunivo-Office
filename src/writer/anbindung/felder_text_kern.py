@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.dokument.felder_text_kern`` über ``framework.anbindung.felder_text_kern``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.text.feldanweisung`` über ``framework.anbindung.felder_text_kern``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 

@@ -8,14 +8,14 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QLabel, QWidget, QWidgetAction
 
-import vcl.qt.widgets.bausteine.interaktion.option as _option
+import vcl.qt.widgets.bausteine.interaktion as _option
 from writer.anbindung import muster_aus_seitenzahl
 from writer.funktionen.kopffuss import blattklappen as K, blatttexte as T
 from vcl.qt.widgets.bausteine.abstaende import KOPFFUSS_KACHEL, KOPFFUSS_KACHEL_BILD
 from vcl.qt.widgets.bausteine.farben import papierpanel
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from vcl.qt.widgets.bausteine.symbole.medien import seitenzahl_zeichner
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe, spalte
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.qt.widgets.menues.vorschaubilder import seitenzahl_zeichner
+from vcl.qt.widgets.bausteine.zustaende import reihe, spalte
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 

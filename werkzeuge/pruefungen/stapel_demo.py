@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 from PySide6.QtWidgets import QApplication
 
-from vcl.qt.widgets.bausteine.farben.thema.thema import apply_theme
+from vcl.qt.widgets.bausteine.rahmen.thema import apply_theme
 from vcl.qt.widgets.bausteine.zustaende.geruest.aufbau.fenster_stapel import FensterStapel
 from vcl.qt.widgets.dialoge.formatvorlagen.formatvorlage_dialog import FormatvorlageDialog
 

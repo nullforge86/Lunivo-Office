@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from core.diagramme.formatierung import schrift_aus
-from core.layout.drucklayout import STANDARD_FAMILIE
+from core.layout.drucklayout.grundlagen import STANDARD_FAMILIE
 from core.textsatz import FontSpec
 
 _ZU: dict = {"schrift": None, "knoten": [], "fmt": [], "fmt_alle": {}}

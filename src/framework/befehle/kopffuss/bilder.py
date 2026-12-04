@@ -5,7 +5,7 @@ des Abschnitts verankert und liegt bezogen auf das Blatt, zunächst links am Sei
 from __future__ import annotations
 
 from framework.sitzungen import sitzung as _steuerung
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument import absaetze_in
 from core.geometrie import mm_to_px
 

@@ -61,7 +61,7 @@ def auffrischen(widget) -> None:
 
 def marke_faerben(w, grund: str, schrift: str, rest: str) -> None:
     """Farbige Marke (Chip-Label): ``grund``/``schrift`` sind Farben; ist ``grund`` die Akzentfarbe, kommen Fläche und Schrift aus dem Thema
-    (Eigenschaft ``akzentFlaeche``, Regel in vcl/qt/widgets/bausteine/farben/thema/thema.py), das Widget-Stylesheet trägt dann nur ``rest`` (Nicht-Farbwerte)."""
+    (Eigenschaft ``akzentFlaeche``, Regel in vcl/qt/widgets/bausteine/rahmen/thema.py), das Widget-Stylesheet trägt dann nur ``rest`` (Nicht-Farbwerte)."""
     if grund == Farbe.AKZENT:
         w.setProperty("akzentFlaeche", True)
         w.setStyleSheet(rest)

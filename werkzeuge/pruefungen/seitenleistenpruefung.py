@@ -54,7 +54,7 @@ from PySide6.QtWidgets import (QAbstractSpinBox, QApplication, QCheckBox, QCombo
 
 from vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.mass_feld import EinheitFeld  # noqa: E402
 from vcl.qt.widgets.menues.dropdown.auswahl.farben.farb_feld import FarbFeld  # noqa: E402
-from vcl.qt.widgets.bausteine.interaktion.felder.schiebe_feld import SchiebeFeld, SchrittFeld  # noqa: E402
+from vcl.qt.widgets.bausteine.felder.schiebe_feld import SchiebeFeld, SchrittFeld  # noqa: E402
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt  # noqa: E402
 
 LIMIT_ELEMENT, LIMIT_TEIL = 5.0, 60.0
@@ -220,7 +220,7 @@ class DiagrammAnbindung(Anbindung):
         ereignisse()
 
     def zuruecksetzen(self) -> None:
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         import vcl.qt.rendering.formen.freiobjekt.frei_objekt as FO
         w, ed = self.w, self.ed
         w.befehle.diagrammZuruecksetzen()
@@ -262,7 +262,7 @@ class ObjektAnbindung(Anbindung):
             FO.bild_einfuegen(ed, img, 160, 100)
         self.w._sync_format()
         ereignisse()
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         self.a0 = json.loads(_json({k: v for k, v in BL.bildlayout_ziel(ed)[2].items() if k in ("fuell", "rand", "fx", "dreh")}))
         return [(gruppe, "Form" if gruppe == "form" else "Freies Bild")]
 
@@ -273,26 +273,26 @@ class ObjektAnbindung(Anbindung):
         self.neu_laden()
 
     def neu_laden(self) -> None:
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         werte = BL.format_lesen(self.ed, BL.bildlayout_ziel(self.ed))
         if werte is not None:
             self.panel.setze(werte)
         ereignisse()
 
     def zuruecksetzen(self) -> None:
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         BL.frei_aendern(self.ed, BL.bildlayout_ziel(self.ed), **{k: None for k in ("fuell", "rand", "fx")}, dreh=0)
         BL.frei_aendern(self.ed, BL.bildlayout_ziel(self.ed), **{k: v for k, v in self.a0.items() if v is not None})
         self.neu_laden()
 
     def momentaufnahme(self) -> str:
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         z = BL.bildlayout_ziel(self.ed)
         a = z[2] if z and z[0] == "frei" else {}
         return _json({k: a.get(k) for k in ("fuell", "rand", "fx", "dreh")})
 
     def bild_roh(self) -> QImage:
-        from vcl.qt.rendering.formen import bildlayout as BL
+        from vcl.qt.rendering.formen.bildbearbeitung import bildlayout as BL
         z = BL.bildlayout_ziel(self.ed)
         return z[3] if z and z[0] == "frei" else QImage()
 

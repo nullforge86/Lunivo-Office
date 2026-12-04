@@ -13,10 +13,10 @@ from vcl.qt.widgets.menues.objektmenues import zuschneiden_menue, FuellMenue, Ko
 import vcl.qt.widgets.menues.objektmenues as DP
 import vcl.qt.widgets.menues.objektmenues as SM
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.rendering import formen as BL
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 from vcl.qt.widgets.dialoge.dokument import Dateifenster, layout_dialog_fuer
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
-from vcl.qt.rendering.formen import bild_aus_datei
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
+from vcl.qt.rendering.formen.bildbearbeitung import bild_aus_datei
 
 
 class FreieBilderKnoepfeMixin:

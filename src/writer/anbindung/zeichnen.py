@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 import framework.zeichnen as _fw
-from framework.schnittstellen import BlasenSchrift
+from framework.schnittstellen.datentypen import BlasenSchrift
 from writer.werte import eigene_kopie
 
 

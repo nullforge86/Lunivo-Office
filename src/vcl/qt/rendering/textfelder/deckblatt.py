@@ -8,7 +8,7 @@ from writer.werte import mm_zu_px as mm_to_px
 from writer.funktionen.objekte import deckblatt_entfernen
 from writer.funktionen.objekte import deckblatt_kennzeichen
 from writer.funktionen.objekte import deckblatt_textfelder
-from vcl.qt.rendering.formen import raster_malen, raster_bild
+from vcl.qt.rendering.formen.grundlagen import raster_malen, raster_bild
 from writer.anbindung import deckblatt, deckblatt_grafik
 from vcl.qt.rendering.textfelder.wasserzeichen import bild_zu_text
 

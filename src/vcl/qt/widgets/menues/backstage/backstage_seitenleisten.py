@@ -3,17 +3,17 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK as _A_BLOCK, ABSTAND_GROSS as _A_GROSS, ABSTAND_MITTEL as _A_MITTEL
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QFrame
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import SEITEN
 from vcl.qt.widgets.dokumentansicht.dokumentfenster import TITEL
-import vcl.qt.widgets.bausteine.symbole.bauteile as icons
+import vcl.qt.widgets.bausteine.symbole as icons
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_SCHIENE_FAKTOR, SCHRIFT_SCHIENE_MIN_PT
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_NORMAL, BREITE_SCHIENE, BREITE_SCHIENE_BESCHRIFTET, GROESSE_KNOPF_SCHIENE, GROESSE_KNOPF_SCHIENE_TEXT, ICON_ASSISTENT, ICON_KNOPF_GROSS, ICON_LISTE, ICON_MITTEL, RAND_SCHIENE
 

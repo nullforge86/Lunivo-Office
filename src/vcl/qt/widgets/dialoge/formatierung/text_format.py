@@ -5,21 +5,21 @@ niemand baut sie nach. Die Bausteine kennen den Editor nicht: ``TextFormatLeiste
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QFontComboBox, QFrame, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import trennlinie
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_KNOPF_KLEIN, ICON_GROSS, ICON_TEXTFORMATLEISTE, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.menues.dropdown import Schriftauswahl
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import spalte
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
 from writer.anbindung import schrift, absaetze as ZW_absaetze
-from vcl.qt.rendering.formen import raster_malen
+from vcl.qt.rendering.formen.grundlagen import raster_malen
 
 GROESSEN = (8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 24, 28, 36, 48, 72)
 AUSRICHTUNG = (("links", "Linksbündig"), ("mitte", "Zentriert"), ("rechts", "Rechtsbündig"), ("block", "Blocksatz"))

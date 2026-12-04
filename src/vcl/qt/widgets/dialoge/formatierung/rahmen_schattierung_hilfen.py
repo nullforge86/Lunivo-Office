@@ -3,7 +3,7 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QPen
 from PySide6.QtWidgets import QSizePolicy, QWidget
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_RAHMENKANTEN_MIN, GROESSE_RAHMENKANTEN_WUNSCH
 from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN

@@ -1,7 +1,7 @@
 """Klappen (Pfeilmenüs) für den Seitenhintergrund: Seitenfarbe mit Palette und dem Untermenü Wasserzeichen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.symbole.bauteile import symbolbild
+from vcl.qt.widgets.bausteine.symbole import symbolbild
 
 
 class SeitenhintergrundKlappen:

@@ -9,12 +9,12 @@ Die Seiten werden bei jedem Öffnen neu gelesen. Gerechnet wird hier nichts; ``b
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QPointF, QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
@@ -22,7 +22,7 @@ from PySide6.QtWidgets import (
     QButtonGroup, QCheckBox, QComboBox, QFrame, QLabel, QLineEdit, QMenu, QPushButton, QRadioButton, QScrollArea,
     QSizePolicy, QStackedWidget, QToolButton, QWidget, QWidgetAction,
 )
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte_rolle
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte_rolle
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.bausteine.abstaende import (
@@ -35,12 +35,12 @@ from vcl.qt.widgets.bausteine.abstaende import (
 )
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, abschnittsband, reiter_knopf_stil
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
+from vcl.qt.widgets.bausteine.zustaende import FELDHOEHE, abschnittsband, reiter_knopf_stil
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.objektmenues.diagramm_sinnbild import diagramm_strichbild
-from vcl.qt.widgets.objektwerkzeuge import daten_lesen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen
 import vcl.qt.rendering.diagramme as D
 from vcl.qt.widgets.menues.objektmenues.schnelllayouts import SCHNELLLAYOUTS, SCHNELLLAYOUT_ANZEIGE
 from vcl.qt.widgets.menues.objektmenues.bild_diagramm_menues import stil_bild, BAND_STILE, _stilname

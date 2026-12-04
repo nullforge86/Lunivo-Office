@@ -12,15 +12,15 @@ from vcl.qt.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER
 from vcl.qt.widgets.bausteine.abstaende import PROZENT_GANZ, SCHRIFT_OBERFLAECHE_MIN_PT
 from vcl.qt.fenster.fenster.gemeinsam import _QuickInfo
 from vcl.qt.widgets.dialoge.formatierung import AbsatzDialog, werte_an_marke
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.dialoge.lesen_hilfe import PAPIERTOENE
 from vcl.qt.widgets.kontextmenues import MiniLeiste
 from writer.kommentarwerkzeuge import konfig_lesen
 import writer.formatierungswerkzeuge.schrift as W
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from writer.anbindung import Vorlesefehler, stimmen, vorlesetext, lies_vor, tempo_grenzen, einstellung_stimme, einstellung_tempo
-from vcl.qt.widgets.bausteine.symbole.bauteile import LeseEndeKnopf
-from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
+from vcl.qt.widgets.bausteine.symbole import LeseEndeKnopf
+from vcl.qt.widgets.bausteine.rahmen import apply_theme, weich_setzen
 
 
 class BearbeitenBaustein:

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.objektwerkzeuge import einfuegen_aus_frei_objekt as einfuegen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import einfuegen_aus_frei_objekt as einfuegen
 from writer.funktionen.objekte import textfeld_standard
 
 

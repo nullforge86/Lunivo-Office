@@ -3,7 +3,7 @@ herein; Meldungen gehen als Ereignis an den ``Melder``. Fenster, Band und Dialog
 from __future__ import annotations
 
 from framework.schnittstellen.datentypen import Art, Ereignis
-from framework.schnittstellen import EditorPort
+from framework.schnittstellen.anzeigeports import EditorPort
 from framework.ereignisse import Melder
 
 GLIEDERUNG_AN = "Gliederung: nur Überschriften. Alt+Umschalt+←/→ ändert die Ebene."

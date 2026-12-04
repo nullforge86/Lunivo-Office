@@ -1,11 +1,12 @@
 """Text aus einer Datei in ein Dokument einfügen: Die Datei wird geladen und bereitgehalten, dann fügt ein Befehl ihren Haupttext an der Schreibmarke ein."""
 from __future__ import annotations
 
-from framework.schnittstellen import Dateifehler
+from framework.schnittstellen.datentypen import Dateifehler
 from framework.sitzungen import sitzung as _steuerung
-from core.dokument import Absatz, InlineObjekt, Rahmen, Tabelle, DocumentIOError
+from core.dokument import Absatz, InlineObjekt, Rahmen, Tabelle
+from core.dokument.austausch import DocumentIOError
 from framework.dokumentverwaltung.dateizugriff import lade_modell
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 _GELADEN: dict = {}                    # Nummer → geladenes Dokument, bis es eingefügt oder verworfen ist
 _naechste = [1]

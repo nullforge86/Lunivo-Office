@@ -6,7 +6,7 @@ from PySide6.QtWidgets import QMessageBox
 from writer.funktionen import ki as KD
 from vcl.qt.eingabe.ki.arbeitslauf import _Lauf
 import writer.funktionen.ki as Z
-from vcl.qt.rendering import formen as E
+import vcl.qt.rendering.formen.bildbearbeitung as E
 
 
 class KIAnfragenMixin:

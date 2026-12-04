@@ -15,7 +15,7 @@ from core.formatvorlagen import eingebaute_vorlagen
 import filter.odt.odt_formen as OF
 from filter.odt.odt_modell_leser import _Leser, _farbe, _xml
 from filter.odt.odt_xml import GRENZE_BYTES, _kurz, _px, _pt, _q
-from core.dokument import DocumentIOError
+from core.dokument.austausch import DocumentIOError
 from filter.docx import pruefe_paket
 from filter.odt.odt_formate_lesen import _absatz, _zeichen
 

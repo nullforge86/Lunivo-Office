@@ -1,11 +1,11 @@
 """Table dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QLabel, QSpinBox, QWidget
-from vcl.qt.widgets.bausteine.interaktion.felder import spin as _spin
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter
+from vcl.qt.widgets.bausteine.felder import spin as _spin
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 
 

@@ -10,7 +10,7 @@ from vcl.qt.widgets.bausteine.abstaende import ABSTAND_MITTEL as _A_MITTEL
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import raender, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import raender, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -26,14 +26,14 @@ from vcl.qt.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG, STIFT_BETONT, S
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_EXPORTKARTE, ICON_GROSS
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.farben import BILDCHEN_AKZENT_DUNKEL, BILDCHEN_BLATT_DUNKEL   # Sinnbild „dunkles Blatt“: bewusst fest, unabhängig vom Thema
 from vcl.qt.drucken import FORMATE, QUALITAET, BildWahl
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.zustaende import FELDHOEHE, FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.dialoge.dokument import ordner_waehlen
 
 

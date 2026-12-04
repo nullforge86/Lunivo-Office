@@ -1,6 +1,6 @@
 """Listen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 import json
 from PySide6.QtCore import QRectF, QSize, Qt
 from writer.hauptfenster import einstellungen as _einstellungen
@@ -9,15 +9,15 @@ from PySide6.QtWidgets import QDialog, QListView, QListWidget, QListWidgetItem, 
 from writer.anbindung import liste, stile_aus_listen, marke, nummerierungen
 from writer.anbindung import aufzaehlung, ist_aufzaehlung, glyphen, vorlagen_aus_mehrstufig
 from vcl.qt.widgets.bausteine.rahmen import VorschauFlaeche, fussleiste
-from vcl.qt.widgets.bausteine.symbole.medien import liste_zeichner
+from vcl.qt.widgets.bausteine.symbole import liste_zeichner
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_LISTE, HOEHE_EINGABE_TEXT, HOEHE_LISTENVORSCHAU, HOEHE_TEXT_NORMAL, HOEHE_ZEILE_ZULETZT, RAND_FENSTER_LISTE, RAND_KEIN
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import LISTE_KACHEL_ZUGABE, LISTE_KACHELN_REIHEN, SCHRIFT_LISTE_TITEL_PT
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig, zeige_unter
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig, zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
 from vcl.qt.widgets.dialoge.listen.gliederung_anpassen_dialog import GliederungAnpassenDialog
 from vcl.qt.widgets.dialoge.dokument import _KachelFueller
 from vcl.qt.widgets.dialoge.listen.liste_dialog_hilfen import _KACHEL, _bild, _gl_bild

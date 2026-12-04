@@ -5,7 +5,7 @@ Alle Stellen sind Zeichenstellen im Rohtext (Absätze durch ein Zeichen getrennt
 from __future__ import annotations
 
 from core.dokument import InlineObjekt, Tabelle
-from core.dokument import position_zu_offset
+from core.dokument.modell import position_zu_offset
 from core.verzeichnisse.abbildungsverzeichnis import beschriftungen_liste
 from core.referenzen.querverweise import querverweis_ziele
 from core.referenzen.querverweise import lesezeichen_liste

@@ -1,7 +1,7 @@
 """RTF-Zwischenmodell: Absätze, Tabellen und das Sammelziel (Haupttext, Kopf- oder Fußzeile)."""
 from __future__ import annotations
 
-from core.dokument import DocumentIOError
+from core.dokument.austausch import DocumentIOError
 
 GRENZE_BYTES = 512 * 1024 * 1024
 

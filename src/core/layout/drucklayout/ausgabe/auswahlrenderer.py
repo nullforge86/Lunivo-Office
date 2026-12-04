@@ -1,20 +1,20 @@
-"""Auswahl, Schreibmarke und Formatierungszeichen auf dem Blatt zeichnen, ohne Qt. Alle Maße kommen aus dem Layout (``core.layout.drucklayout.schreibmarke``)."""
+"""Auswahl, Schreibmarke und Formatierungszeichen auf dem Blatt zeichnen, ohne Qt. Alle Maße kommen aus dem Layout (``core.layout.drucklayout.marke.schreibmarke``)."""
 from __future__ import annotations
 
 from core.geometrie import Point, Rect
-from core.layout.drucklayout.absatzlayout import umbruch_art
-from core.layout.drucklayout.ergebnis import Ergebnis
+from core.layout.drucklayout.fluss import umbruch_art
+from core.layout.drucklayout.grundlagen import Ergebnis
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
 
 def zeichne_auswahl(b: RenderTarget, rechtecke: list[Rect], farbe: tuple[int, int, int, int]) -> None:
-    """Die Flächen einer Auswahl auf der Seite (``core.layout.drucklayout.schreibmarke.auswahl_rechtecke``) in der Auswahlfarbe."""
+    """Die Flächen einer Auswahl auf der Seite (``core.layout.drucklayout.marke.schreibmarke.auswahl_rechtecke``) in der Auswahlfarbe."""
     for r in rechtecke:
         b.draw_rect(r, Style(color=farbe, width=0, filled=True))
 
 
 def zeichne_cursor(b: RenderTarget, rect: Rect, farbe: tuple[int, int, int, int]) -> None:
-    """Die Schreibmarke (``core.layout.drucklayout.schreibmarke.cursor_rechteck``)."""
+    """Die Schreibmarke (``core.layout.drucklayout.marke.schreibmarke.cursor_rechteck``)."""
     b.draw_rect(rect, Style(color=farbe, width=0, filled=True))
 
 

@@ -6,9 +6,10 @@ das Layout bestimmt sie. Das Band zeigt sie schreibgeschützt."""
 from __future__ import annotations
 
 from writer.werte import px_zu_mm as px_to_mm
-from vcl.qt.rendering import formen as BL, smartart as SA
+from vcl.qt.rendering import smartart as SA
+import vcl.qt.rendering.formen.bildbearbeitung as BL
 from writer.objektwerkzeuge.smartart import katalog
-from vcl.qt.widgets.objektwerkzeuge import daten_der_auswahl, knoten_gewaehlt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_der_auswahl, knoten_gewaehlt
 
 
 class SmartArtKnotenZustand:

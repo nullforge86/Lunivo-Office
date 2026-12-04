@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Mapping
 
-from vcl.qt.widgets.objektwerkzeuge import daten_lesen, aendern_aus_frei_objekt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import daten_lesen, aendern_aus_frei_objekt
 
 ART = "diagramm"
 

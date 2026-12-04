@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import os
 
-from core import dokument as vorlagen
-from framework.schnittstellen import Einstellungen
+import core.formatvorlagen.seiten as vorlagen
+from framework.schnittstellen.programm import Einstellungen
 
 
 def vorlagen_ordner_pfad(e: Einstellungen) -> str:

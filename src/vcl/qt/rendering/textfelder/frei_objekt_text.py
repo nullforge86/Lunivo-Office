@@ -1,6 +1,7 @@
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter
-from vcl.qt.rendering.formen import gespiegelt, seite_malen
+from vcl.qt.rendering.formen.bildbearbeitung import gespiegelt
+from vcl.qt.rendering.formen.grundlagen import seite_malen
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG, SCHATTENANSATZ
 from writer.anbindung import anzeige_laeufe

@@ -4,7 +4,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
-from vcl.qt.rendering.formen import Linie  # noqa: F401
+from vcl.qt.rendering.formen.flaechen import Linie  # noqa: F401
 from vcl.qt.widgets.menues.auswahl import FarbPalette
 from vcl.qt.widgets.menues.auswahl import RahmenMenue
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl  # noqa: F401
@@ -12,7 +12,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe  # noqa: F401
 from vcl.qt.widgets.dialoge.dokument import SortierenDialog
 from vcl.qt.widgets.dialoge.listen import ListenDialog
 from vcl.qt.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.menues.dropdown import MenueListe
 import vcl.qt.schrift as S
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog

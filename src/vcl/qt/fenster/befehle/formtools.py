@@ -1,6 +1,6 @@
 """Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-Palette, Anpassungsgriff, Form tauschen, Punkte bearbeiten.
 
-Wirken auf die gewählte freie Form (``vcl/qt/widgets/objektwerkzeuge/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
+Wirken auf die gewählte freie Form (``vcl/qt/widgets/objektwerkzeuge/freiobjekte/frei_objekt.py``, Art ``form``). Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF
@@ -11,7 +11,7 @@ from vcl.qt.widgets.menues.auswahl import FarbPalette
 from vcl.qt.widgets.menues.auswahl import weitere_farben
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from writer.anbindung import vorlagen_aus_formen_daten
-from vcl.qt.widgets.objektwerkzeuge import aendern_aus_frei_objekt, daten_lesen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import aendern_aus_frei_objekt, daten_lesen
 import vcl.qt.widgets.bausteine.farben as F
 import vcl.qt.widgets.dokumentansicht.bearbeitung as FP
 from vcl.qt.widgets.menues.dropdown import MenueListe
@@ -70,7 +70,7 @@ class FormToolsBefehle:
         return ok
 
     def formPunkteBearbeiten(self, k=None):
-        """„Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/qt/rendering/formen/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
+        """„Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/qt/rendering/formen/katalog/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
         Punkte zum Ziehen; Rechtsklick/Entf löscht einen Punkt, Doppelklick auf eine Kante fügt einen ein, Esc beendet."""
         if self._form() is None:
             return self._form_hinweis()

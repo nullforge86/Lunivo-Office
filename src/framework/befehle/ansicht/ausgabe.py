@@ -7,17 +7,18 @@ from __future__ import annotations
 import copy
 from collections.abc import Mapping, Sequence
 
-from framework.schnittstellen import BlasenEinstellung, Sprechblase
+from framework.schnittstellen.datentypen import BlasenEinstellung, Sprechblase
 from framework.sitzungen import sitzung as _steuerung
 from framework.zeichnen import Rasterbild
-from core.layout import LayoutEngine
-from core.layout.drucklayout import schrift
+from core.layout.drucklayout.satzlauf import LayoutEngine
+from core.layout.drucklayout.grundlagen import schrift
 from core.layout.drucklayout.seitenausgabe import DokumentRenderer, wasserzeichen_zeichne as zeichne
-from core.dokument import offset_zu_position
+from core.dokument.modell import offset_zu_position
 from framework.befehle.ansicht.sprechblasen import _blasen, aktiv
 from core.objekte.textfelder.modell import nur_formulardaten
 from core.bearbeitung.sitzung import Bearbeitungssitzung
-from core.dokument import geruest_schreiben, neues_dokument
+from core.formatvorlagen.seiten import geruest_schreiben
+from core.dokument import neues_dokument
 from framework.dokumentverwaltung.dateizugriff import lade_modell
 from core.geometrie import Rect, mm_to_px
 from core.layout.drucklayout.ausgabe import RasterZiel

@@ -3,13 +3,13 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Qt  # noqa: F401
 from PySide6.QtGui import QColor, QFont  # noqa: F401
 from PySide6.QtWidgets import QMenu, QMessageBox  # noqa: F401
-from vcl.qt.rendering.formen import Linie  # noqa: F401
+from vcl.qt.rendering.formen.flaechen import Linie  # noqa: F401
 from vcl.qt.widgets.menues.auswahl import FarbPalette
 from vcl.qt.widgets.menues.auswahl import RahmenMenue
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl  # noqa: F401
 from writer.formatierungswerkzeuge.formatvorlagen import namen, anlegen, ist_eigen, loeschen, aendern, als_json, als_json_neu, definition
 from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlageDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 
 
 class TextVorlagenBefehle:

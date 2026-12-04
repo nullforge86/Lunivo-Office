@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from framework.befehle.korrektur import pruefsprache as _lesen, pruefsprache_setzen as _setzen
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 
 def pruefsprache(e: Einstellungen) -> str:

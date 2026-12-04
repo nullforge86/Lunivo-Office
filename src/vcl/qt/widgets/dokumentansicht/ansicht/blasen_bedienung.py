@@ -2,7 +2,7 @@
 
 Die Mischklasse ``BlasenBedienung`` gehört zur Zeichenfläche (``dokument_ansicht.py``). Die Blasen stehen rechts oder links neben jedem Blatt auf einem eigenen
 Streifen, so nah wie möglich an der Stelle, auf die sie sich beziehen; Klick wählt die Textstelle, das Zeichen „☰“ öffnet das Menü des Kommentars,
-Doppelklick bearbeitet ihn. Die Einstellungen kommen aus ``vcl/qt/rendering/formen/sprechblasen.py`` (``konfig_lesen``)."""
+Doppelklick bearbeitet ihn. Die Einstellungen kommen aus ``vcl/qt/rendering/formen/seite/sprechblasen.py`` (``konfig_lesen``)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRectF, Qt
@@ -10,7 +10,7 @@ from PySide6.QtCore import QRectF, Qt
 from writer.funktionen import ansicht as AN
 from writer.funktionen import bearbeiten as ST
 from writer.werte import mm_zu_px as mm_to_px
-from vcl.qt.rendering import formen as SB
+import vcl.qt.rendering.formen.seite as SB
 from writer.kommentarwerkzeuge import BlasenEinstellung, blasen_schrift, sammeln, aktiv, stapeln, breite_mm, messen, katalog, blasen_px
 
 

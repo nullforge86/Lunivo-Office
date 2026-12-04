@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen
 from PySide6.QtGui import QActionGroup, QFont
 from PySide6.QtWidgets import QFrame, QTreeWidget, QTreeWidgetItem
 from PySide6.QtCore import Qt

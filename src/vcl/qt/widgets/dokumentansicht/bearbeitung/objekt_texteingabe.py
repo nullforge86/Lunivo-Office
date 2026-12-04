@@ -7,11 +7,11 @@ from __future__ import annotations
 from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QFont, QPen, QTextCursor
 
-from vcl.qt.widgets.objektwerkzeuge import ziel
-from vcl.qt.widgets.objektwerkzeuge import aendern_innen, laeufe_zusammen
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import ziel
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import aendern_innen, laeufe_zusammen
 from writer.anbindung import text_arten
 from writer.anbindung import zeichen_schluessel
-from vcl.qt.widgets.bausteine.symbole.bauteile import absatz_fragmente
+from vcl.qt.widgets.bausteine.symbole import absatz_fragmente
 from vcl.qt.widgets.bausteine.abstaende import PT_JE_ZOLL, PX_JE_ZOLL, SCHRIFT_OBJEKTTEXT_MIN_PX, SCHRIFT_OBJEKTTEXT_VORGABE_PT, SCHRIFT_WORDART_VORGABE_PT
 from vcl.qt.widgets.bausteine.farben import objekttext_eingabe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG, TEXTOBJEKT_FUELLUNG, WORDART_FUELLUNG

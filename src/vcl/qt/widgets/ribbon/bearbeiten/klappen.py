@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 class BearbeitenKlappen:

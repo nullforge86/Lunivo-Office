@@ -2,8 +2,8 @@
 from __future__ import annotations
 
 from framework.befehle import ansicht as befehle
-from framework.schnittstellen import Einstellungen
-from framework.schnittstellen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
+from framework.schnittstellen.programm import Einstellungen
+from framework.schnittstellen.datentypen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
 
 
 def katalog() -> BlasenKatalog:

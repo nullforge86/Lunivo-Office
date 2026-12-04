@@ -6,7 +6,7 @@ from vcl.qt.widgets.bausteine.farben import Farbe, VORGABE_MARKER
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.rendering.wordart import unter_zeichnen
 from vcl.qt.widgets.menues.objektmenues import linien_menue_zeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN
 
 

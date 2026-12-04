@@ -10,13 +10,13 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtGui import QKeySequence
 from PySide6.QtWidgets import QDialog, QKeySequenceEdit, QLabel, QWidget
 
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 
 
 from vcl.qt.widgets.bausteine.farben import Farbe

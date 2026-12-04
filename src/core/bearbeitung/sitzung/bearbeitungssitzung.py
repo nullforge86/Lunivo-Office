@@ -24,18 +24,18 @@ Beispiel::
 from __future__ import annotations
 
 from core.dokument import Auswahl, Dokument, neues_dokument
-from core.dokument import pruefe_dokument
-from core.bearbeitung.abschnittsbearbeitung import AbschnittTeil
+from core.dokument.daten import pruefe_dokument
+from core.bearbeitung.operationen import AbschnittTeil
 from core.auswahl.text import AuswahlTeil
 from core.suche.ersetzen import ErsatzTeil
-from core.bearbeitung.formatbearbeitung import FormatTeil
+from core.bearbeitung.operationen import FormatTeil
 from core.objekte.basis import ObjektTeil
 from core.suche.textsuche import SuchTeil
 from core.tabellen.modell import TabellenTeil
-from core.bearbeitung.texteingabe import TextTeil
-from core.bearbeitung.verlauf import Verlauf, schritt
-from core.bearbeitung.zusatzbearbeitung import ZusatzTeil
-from core.bearbeitung.zwischenablage import ZwischenablageTeil
+from core.bearbeitung.operationen import TextTeil
+from core.bearbeitung.protokoll import Verlauf, schritt
+from core.bearbeitung.operationen import ZusatzTeil
+from core.bearbeitung.operationen import ZwischenablageTeil
 
 _FELDER = ("abschnitte", "vorlagen", "listen", "kommentare", "noten", "objekte", "ressourcen", "quellen", "eigenschaften", "standardformat")
 

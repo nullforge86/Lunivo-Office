@@ -1,13 +1,13 @@
 """Gemeinsame Werte der Bausteine."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken_baustein
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken_baustein
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft, rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import raender, reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -17,9 +17,9 @@ from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QCheckBox, QComboBox, QDoubleSpinBox, QGroupBox, QLabel, QLineEdit, QPushButton, QSpinBox, QWidget
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.schrift import text_label
-from vcl.qt.widgets.bausteine.zustaende.geruest import EinklappGruppe
-from vcl.qt.widgets.bausteine.zustaende.geruest import Kachelraster
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import EinklappGruppe
+from vcl.qt.widgets.bausteine.zustaende import Kachelraster
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_MITTEL, ABSTAND_NORMAL, HOEHE_FELD
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.dokument import Dateifenster

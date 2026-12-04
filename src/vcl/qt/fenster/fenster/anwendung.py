@@ -10,10 +10,10 @@ from writer import hauptfenster as _dienste
 from writer.anbindung import weich, thema
 from writer.anbindung import letztes_dokument_oeffnen
 from vcl.qt.fenster.fenster.programmfenster import MainWindow
-from vcl.qt.widgets.bausteine.farben.thema import apply_theme, weich_setzen
+from vcl.qt.widgets.bausteine.rahmen import apply_theme, weich_setzen
 from system.pfade import programmsymbol_datei
 from vcl.qt.fenster.fenster.einstellungen_uebernahme import einmalig_uebernehmen
-from vcl.qt.widgets.bausteine.zustaende.geruest import NamenFilter
+from vcl.qt.widgets.bausteine.zustaende import NamenFilter
 
 
 def programm_symbol(anwendung: str = "writer") -> QIcon:

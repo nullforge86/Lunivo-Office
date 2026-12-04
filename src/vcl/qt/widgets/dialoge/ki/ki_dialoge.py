@@ -4,26 +4,26 @@ Der Anbieter wird hier festgelegt — in „KI-Konfiguration“ (Reiter Schreibh
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QSizePolicy, QDialog, QLabel, QPushButton, QWidget
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 
 
-from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
+from vcl.qt.widgets.bausteine.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_KI
 from vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge_hilfen import AnbieterDialog
 from vcl.qt.widgets.dialoge.ki.modell_liste import ModellListe
 from vcl.qt.widgets.dialoge.ki.modell_zuweisung import ModellZuweisung, modell_felder_fuellen
 from vcl.qt.widgets.dialoge.ki.chat_regler import ChatReglerBlock
-from vcl.qt.widgets.bausteine.interaktion.felder import AssistentenListe
+from vcl.qt.widgets.bausteine.felder import AssistentenListe
 
 REITER = ("KI-Modelle", "Modellzuweisung", "Sprache", "KI-Werkzeuge", "Websuche", "Datenschutz", "Assistenten", "Dokumente")
 

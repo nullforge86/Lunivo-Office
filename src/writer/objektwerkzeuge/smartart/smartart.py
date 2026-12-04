@@ -5,8 +5,8 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 
 from framework.befehle import objekte as befehle
-from framework.schnittstellen import SmartArtKatalog, SmartArtLayout
-from framework.schnittstellen import auftauen
+from framework.schnittstellen.datentypen import SmartArtKatalog, SmartArtLayout
+from framework.schnittstellen.datentypen import auftauen
 
 
 def format_schluessel() -> tuple[str, ...]:

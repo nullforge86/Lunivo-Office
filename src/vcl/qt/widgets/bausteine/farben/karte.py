@@ -1,7 +1,7 @@
 """Karte/Zeile: die eine Quelle für abgesetzte Flächen in den Seitenleisten (Kommentar, Fund, Funktionszeile, KI-Blase).
 
 Ein Widget wird nur mit ``als_karte(widget, art)`` gekennzeichnet (Eigenschaft ``karte``); die Regeln dazu stehen genau einmal hier und werden vom Thema
-(``vcl/qt/widgets/bausteine/farben/thema/thema.py``) in das Programm-Stylesheet aufgenommen. Kein Widget setzt dafür ein eigenes Stylesheet."""
+(``vcl/qt/widgets/bausteine/rahmen/thema.py``) in das Programm-Stylesheet aufgenommen. Kein Widget setzt dafür ein eigenes Stylesheet."""
 from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.abstaende import CHAT_CHIP_HOEHE, PADDING_KI_ANBIETER_EINTRAG, PADDING_KI_LISTENEINTRAG, RADIUS_FELD, CHAT_SENDEN, SCHRIFT_HINWEIS, PADDING_HILFE_CHIP, RADIUS_CHIP, RADIUS_EINGABEKASTEN, RADIUS_KLEIN, RADIUS_KARTE, RADIUS_MITTEL

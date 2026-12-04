@@ -11,9 +11,9 @@ from framework.befehle.bearbeiten.stellen import _sitzung, _zeichen_an_marke
 from core.suche.textsuche import roh_text
 from core.formatvorlagen import ueberschriftsebene
 from core.suche.textsuche import gehe_zu_stellen, gehe_zu_tabellen
-from core.layout.drucklayout import zeichenformat
+from core.layout.drucklayout.grundlagen import zeichenformat
 from core.dokument import InlineObjekt, Position, Tabelle, Lauf
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument.kopf_fusszeilen import seitenzahl_setzen as setzen, seitenzahlen_entfernen as entfernen
 from framework.dokumentverwaltung.dokumentpflege import vorlesetext as text_von
 from core.verzeichnisse.inhaltsverzeichnis import toc_optionen as optionen

@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 from filter.docx import pruefe_dateigroesse
-from core.dokument import DocumentIOError, Absatz, Lauf, neues_dokument, Tabelle
+from core.dokument.austausch import DocumentIOError
+from core.dokument import Absatz, Lauf, neues_dokument, Tabelle
 
 
 def textdatei_lesen(path: str) -> str:

@@ -9,9 +9,9 @@ Der Baustein liefert nur den Pfad und die Endung (``speicherort_waehlen``); was 
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf_baustein, werkzeugknopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf_baustein, werkzeugknopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
@@ -19,11 +19,11 @@ from vcl.qt.widgets.bausteine.farben import grundschrift, rolle as _rolle
 
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK as _A_BLOCK, ABSTAND_GROSS as _A_GROSS, ABSTAND_MITTEL as _A_MITTEL
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import anwenden, raender, reihe as _reihe, spalte as _spalte
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import os
 import re
@@ -36,9 +36,9 @@ from PySide6.QtWidgets import (
 )
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
+import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KLEIN, BREITE_NAVIGATION_OPTIONEN, BREITE_ORDNERNAME_DIALOG, BREITE_SPEICHERN_KNOPF, GROESSE_FENSTER_SPEICHERN, GROESSE_ORDNERNAME_KNOPF, GROESSE_SPEICHERN_KACHEL, GROESSE_SPEICHERN_WERKZEUGKNOPF, HOEHE_KNOPF_GROSS, HOEHE_KNOPF_HOCH, ICON_GROSS, ICON_PFADTRENNER, ICON_SPEICHERN_KACHEL, ICON_SPEICHERN_ORT, ICON_SPEICHERN_WERKZEUG, PADDING_LINKS_SPEICHERN_ORT, PADDING_SPEICHERN_DATEIZEILE, PADDING_SPEICHERN_PFADKNOPF, PADDING_SPEICHERN_TITEL, RADIUS_FELD, RADIUS_KLEIN, RADIUS_MARKE, RAND_KEIN, RAND_ORDNERNAME_DIALOG, RAND_PFADTRENNER, RAND_SPEICHERN_LINKS, RAND_SPEICHERN_PFAD, RAND_SPEICHERN_RECHTS, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 

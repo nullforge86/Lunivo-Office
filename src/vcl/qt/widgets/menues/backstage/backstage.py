@@ -9,7 +9,7 @@ from __future__ import annotations
 from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
 from vcl.qt.widgets.bausteine.farben import grundschrift, rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anwenden, raender, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import anwenden, raender, reihe as _reihe, spalte as _spalte
 
 import os
 
@@ -24,16 +24,16 @@ from PySide6.QtWidgets import (
 
 import vcl.qt.widgets.bausteine.skalierung as daten
 from vcl.qt.widgets.bausteine.skalierung import text as _t
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
-from vcl.qt.widgets.bausteine.symbole.medien import datei_symbol
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.zustaende import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
+from vcl.qt.widgets.bausteine.symbole import datei_symbol
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.zustaende.geruest import ZweiSpalter
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter
 from vcl.qt.widgets.dialoge.lesen_hilfe import erweiterungen_inhalt, handbuch_ansicht, tastenkuerzel_inhalt, ueber_inhalt
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_KLEIN, ABSTAND_MITTEL, ABSTAND_SPALTE, ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_FELD_ORT, BREITE_NAMENSFELD, BREITE_NAVIGATION_BACKSTAGE, BREITE_NAVIGATION_OPTIONEN, BREITE_ZEILENHINWEIS, HOEHE_ABSTAND_LISTE, HOEHE_TRENNER_LISTE, HOEHE_ZEILE_ZULETZT, ICON_GROSS, ICON_KACHEL, ICON_KLEIN, ICON_KNOPF_GROSS, ICON_LISTE, ICON_NORMAL, PADDING_BACKSTAGE_KNOPF, PADDING_BACKSTAGE_ZURUECK, PADDING_LINKS_BACKSTAGE_LISTE, PADDING_NAVIGATION_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RAND_BACKSTAGE_SEITE, RAND_FUSS_BACKSTAGE, RAND_FUSS_RECHTS, RAND_KEIN, RAND_KOPF_LINKS, RAND_LISTENKOPF, RAND_ZEILE, RAND_ZEILE_BACKSTAGE, RAND_ZULETZT_ZEILE, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT, SCHRIFT_UEBERSCHRIFT_KLEIN
 from vcl.qt.widgets.dialoge.optionen import OptionenAnsicht

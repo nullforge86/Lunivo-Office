@@ -20,7 +20,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 import vcl.qt.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
 import vcl.qt.widgets.dokumentansicht.bearbeitung.freiform_bedienung as FB
 from vcl.qt.widgets.dokumentansicht.bearbeitung.freie_bilder_geometrie import abbilden
-from vcl.qt.rendering import formen as BZ
+import vcl.qt.rendering.formen.bildbearbeitung as BZ
 
 class _BildFormat:
     """Maße eines Bildes im Text (die Fenster fragen ``width()``, ``height()`` und ``name()``)."""

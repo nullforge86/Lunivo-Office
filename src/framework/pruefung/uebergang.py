@@ -6,17 +6,15 @@ from __future__ import annotations
 
 _NAMEN = """
 vcl.qt.rendering.diagramme.diagramm_format 
-vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddaten
+vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddateien.bilddaten
 
-vcl.qt.rendering.formen.bildeffekte 
+vcl.qt.rendering.formen.bildbearbeitung.bildeffekte 
 
-vcl.qt.widgets.objektwerkzeuge.frei_objekt 
+vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt 
 
-vcl.qt.rendering.formen.muster vcl.qt.rendering.wordart.texteffekt
+vcl.qt.rendering.formen.flaechen.muster vcl.qt.rendering.wordart.texteffekt
 
-vcl.qt.eingabe.korrektur_dienst
-
-
+vcl.qt.eingabe.pruefung.korrektur_dienst
 
 
 
@@ -25,13 +23,15 @@ vcl.qt.eingabe.korrektur_dienst
 
 
 
-vcl.qt.eingabe.ki_dienst 
+
+
+vcl.qt.eingabe.ki.ki_dienst 
 
 
 vcl.qt.fenster.fenster.anwendung 
 
 
-vcl.qt.widgets.bausteine.symbole.bauteile.symbole 
+vcl.qt.widgets.bausteine.symbole.symbole 
 
 
 
@@ -61,7 +61,7 @@ vcl.qt.widgets.bausteine.symbole.bauteile.symbole
 
 
 
-vcl.qt.widgets.bausteine.symbole.medien.datei_symbole
+vcl.qt.widgets.bausteine.symbole.datei_symbole
 vcl.qt.widgets.bausteine.symbole.piktogramme
 
 
@@ -75,8 +75,8 @@ vcl.qt.widgets.dialoge.optionen_seiten.lunivo
 
 
 
-vcl.qt.widgets.ribbon.band_leiste 
-vcl.qt.widgets.bausteine.skalierung.daten vcl.qt.widgets.bausteine.symbole.bauteile.symbole_hybrid
+vcl.qt.widgets.ribbon.band.band_leiste 
+vcl.qt.widgets.bausteine.skalierung.daten vcl.qt.widgets.bausteine.symbole.symbole_hybrid
 """.split()
 
 NOCH_NICHT_UMGESTELLT: frozenset[str] = frozenset(_NAMEN)
@@ -87,15 +87,15 @@ ALT_MODULE_KERN: frozenset[str] = frozenset("""
 core.aenderungsverfolgung.vergleich.vergleich core.aenderungsverfolgung.vergleich.vergleich_datum_kern 
 core.diagramme.daten.diagramm_zusatz 
 vcl.qt.rendering.diagramme.diagramm_format core.diagramme.typen.diagramm_typen
-vcl.qt.rendering.textfelder.felder core.dokument.felder_text_kern 
-core.suche.textsuche.gehe_zu core.dokument.je_stand core.dokument.vorlagen core.dokument.zusatz
-core.formatierung.absatz.absatzopt vcl.qt.rendering.wordart.texteffekt vcl.qt.rendering.formen.muster 
+vcl.qt.rendering.textfelder.felder core.text.feldanweisung 
+core.suche.textsuche.gehe_zu core.dokument.umgebung.je_stand core.formatvorlagen.seiten.geruest_vorlagen core.dokument.modell.zusatz
+core.formatierung.absatz.absatzopt vcl.qt.rendering.wordart.texteffekt vcl.qt.rendering.formen.flaechen.muster 
 
-core.formatierung.schrift.zeichenzusatz core.formatvorlagen.zeichen.designs core.formatvorlagen.zeichen.stile core.korrektur.fund
-core.korrektur.inkrement vcl.qt.eingabe.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
+core.formatierung.schrift.zeichenzusatz core.formatvorlagen.zeichen.designs core.formatvorlagen.zeichen.stile core.korrektur.funde.fund
+core.korrektur.funde.inkrement vcl.qt.eingabe.pruefung.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
 core.korrektur.silbentrennung.silben_de core.korrektur.sprache.klang core.korrektur.sprache.phonetik core.korrektur.woerterbuecher.haeufig
-core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.widgets.objektwerkzeuge.frei_objekt
-vcl.qt.rendering.formen.bilddaten vcl.qt.rendering.formen.bildeffekte 
+core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt
+vcl.qt.rendering.formen.bilddateien.bilddaten vcl.qt.rendering.formen.bildbearbeitung.bildeffekte 
 
 
 
@@ -103,7 +103,7 @@ core.tabellen.formatierung.tabellenstil core.tabellen.modell.tabelle_text
 core.tabellen.modell.tabelleneigenschaften core.tabellen.modell.tabellenzustand core.text.ki_markdown core.text.statistik core.text.wortextras
 core.text.zahlformat
 
-core.tabellen.modell.tabelle_einfuegen core.bearbeitung.einfuegen_hilfen core.korrektur.woerterbuecher.pruefung_hilfen core.korrektur.sprache.klangpruefung
+core.tabellen.modell.tabelle_einfuegen core.objekte.wordart.wordart_galerie core.korrektur.woerterbuecher.pruefung_hilfen core.korrektur.sprache.klangpruefung
 core.korrektur.grammatik.satzbau core.korrektur.grammatik.zusammenschreibung core.korrektur.rechtschreibung.pruefung
 framework.serienbriefe.datenquellen.serienquelle
 """.split())

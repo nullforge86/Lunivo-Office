@@ -7,8 +7,8 @@ from datetime import datetime
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QMessageBox
 
-from vcl.qt.rendering.formen import BildFehler
-from vcl.qt.widgets.bausteine.symbole.medien import BILD_FILTER
+from vcl.qt.rendering.formen.bilddateien import BildFehler
+from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
 from vcl.qt.widgets.dialoge.dokument import Dateifenster
 from vcl.qt.widgets.dialoge.seite import HeaderFooterDialog

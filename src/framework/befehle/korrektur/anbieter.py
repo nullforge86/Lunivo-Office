@@ -5,7 +5,7 @@ Der Dienst in ``korrektur/`` erwartet ``thema``, ``thema_setzen``, ``schalter``,
 from __future__ import annotations
 
 import framework.befehle.korrektur.einstellungen as korrektur_einstellungen
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 
 class KorrekturEinstellungenAnbieter:

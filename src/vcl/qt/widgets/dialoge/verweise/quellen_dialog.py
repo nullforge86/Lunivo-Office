@@ -6,10 +6,10 @@ from PySide6.QtWidgets import QDialog, QListWidget, QListWidgetItem
 
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_VERWEIS
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.dialoge.verweise.quelle_dialog import QuelleDialog
 
 

@@ -7,16 +7,16 @@ Baut auf ``LayoutOptionen`` (layout_optionen.py, unverändert) auf; Signale und 
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QToolButton
 
-from vcl.qt.widgets.bausteine.interaktion.felder import KachelFeld
+from vcl.qt.widgets.bausteine.felder import KachelFeld
 from vcl.qt.widgets.menues.objektmenues.layout_optionen import LayoutOptionen
-from vcl.qt.widgets.bausteine.symbole.medien import umbruch_zeichner
+from vcl.qt.widgets.bausteine.symbole import umbruch_zeichner
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_OBJEKTLAYOUT_KACHEL, GROESSE_SCHLIESSEN_KNOPF, RAND_KEIN
 
 KACHEL = QSize(*GROESSE_OBJEKTLAYOUT_KACHEL)                                   # wie in der Vorlage (bei 300 px Breite: 3 Kacheln = rund 160 px)

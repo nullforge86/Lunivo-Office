@@ -1,11 +1,11 @@
 """Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QTimer, Qt, Signal
 from PySide6.QtWidgets import QListWidget, QStackedWidget, QWidget
 from writer.ueberpruefung.korrektur import VORLESEN
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche, Werkbank
-from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen, rollflaeche, Werkbank
+from vcl.qt.widgets.bausteine.rahmen import karte_einrichten
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import BREITE_SEITENLEISTE_PANEL
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import SEITEN

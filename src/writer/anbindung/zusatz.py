@@ -1,4 +1,4 @@
-"""Anbindung der Oberfläche an ``core.dokument.zusatz`` über ``framework.anbindung.zusatz``: Ergebnisse als eigene Kopie der Oberfläche."""
+"""Anbindung der Oberfläche an ``core.dokument.modell.zusatz`` über ``framework.anbindung.zusatz``: Ergebnisse als eigene Kopie der Oberfläche."""
 from __future__ import annotations
 
 from functools import cache

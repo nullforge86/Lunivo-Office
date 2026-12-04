@@ -4,7 +4,7 @@ from __future__ import annotations
 from PySide6.QtCore import QSize
 
 from writer.formatierungswerkzeuge.formatvorlagen import designs, farbschemen, schriftpaare, effekte
-from vcl.qt.widgets.bausteine.symbole.medien import design_zeichner, effekt_zeichner, farbreihe_zeichner, schriftpaar_zeichner
+from vcl.qt.widgets.menues.vorschaubilder import design_zeichner, effekt_zeichner, farbreihe_zeichner, schriftpaar_zeichner
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
 
 

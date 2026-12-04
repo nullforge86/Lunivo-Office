@@ -1,7 +1,7 @@
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
-from vcl.qt.rendering.formen import raster_bild, raster_malen
+from vcl.qt.rendering.formen.grundlagen import raster_bild, raster_malen
 from vcl.qt.widgets.bausteine.farben import Farbe
 from writer.anbindung import unterstrich, doppelt_durch, betonung, umschlossen, ruby as ZW_ruby
 

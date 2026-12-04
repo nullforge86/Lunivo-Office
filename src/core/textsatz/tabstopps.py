@@ -4,7 +4,7 @@ from __future__ import annotations
 import math
 
 TAB = "\t"
-TAB_LINKS, TAB_RECHTS, TAB_MITTE, TAB_TRENNZEICHEN = 0, 1, 2, 3          # Art eines Tabstopps (Zählung wie ``core.dokument.values.TabStop``)
+TAB_LINKS, TAB_RECHTS, TAB_MITTE, TAB_TRENNZEICHEN = 0, 1, 2, 3          # Art eines Tabstopps (Zählung wie ``core.dokument.modell.values.TabStop``)
 
 
 def naechster_stopp(x: float, tabs: tuple, abstand: float, haengend: float | None) -> tuple:

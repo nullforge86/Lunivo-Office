@@ -1,23 +1,23 @@
 """Dialog zum Anlegen eines Formularfelds (Textfeld, Auswahlliste, Datum, Kontrollkästchen, Schaltfläche)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtWidgets import QComboBox, QDialog, QLabel, QLineEdit, QPlainTextEdit
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import vcl.qt.rendering.textfelder as FO
 from vcl.qt.rendering.textfelder import Feldbeschreibung
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_TEXT_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 
 TITEL = {"text": "Textfeld", "auswahl": "Auswahlliste", "datum": "Datumsfeld", "kasten": "Kontrollkästchen", "knopf": "Schaltfläche"}
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
 from writer.funktionen.objekte import formular_aktionen
 class FormFeldDialog(PanelFaehig, QDialog):

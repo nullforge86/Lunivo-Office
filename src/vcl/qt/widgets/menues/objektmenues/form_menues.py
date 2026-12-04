@@ -1,6 +1,6 @@
 """Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeiten“ und die Stilgalerie „Abc“ (nur Aussehen; jede Wahl ruft einen Befehl).
 
-``form_bearbeiten_menue(b)``  Form ändern ▸ (die Formen des Katalogs nach Gruppen, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, siehe ``vcl/qt/rendering/formen/freiform.py``)
+``form_bearbeiten_menue(b)``  Form ändern ▸ (die Formen des Katalogs nach Gruppen, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, siehe ``vcl/qt/rendering/formen/katalog/freiform.py``)
 ``formstile_galerie(b)``      sechs Kacheln „Abc“ im Band; der Pfeil öffnet das Raster 6 × 7 (``objekt_menues.formstile``), Wahl ``formStilRaster``
 ``KLAPPEN`` / ``GALERIEN``    melden sie dem Band (``bild_diagramm_menues.py``)
 """
@@ -11,7 +11,7 @@ from PySide6.QtCore import QSize, Qt
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_AUSWAHL
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_FORM, GROESSE_FORMLINIE_KACHEL, GROESSE_FORMSTIL_KACHEL
-from vcl.qt.rendering import formen as K
+import vcl.qt.rendering.formen.katalog as K
 from vcl.qt.widgets.menues.objektmenues.bild_diagramm_menues import _form_bild
 from vcl.qt.widgets.menues.objektmenues.objekt_menues import formstil_zeichner, formstile_menue
 from vcl.qt.widgets.bausteine.symbole import raster_symbol

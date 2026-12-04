@@ -1,9 +1,9 @@
-"""Anbindung an ``core.layout.drucklayout.geometrie``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.layout.drucklayout.grundlagen.geometrie``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 from functools import cache
 
-import core.layout.drucklayout as _k
+import core.layout.drucklayout.grundlagen as _k
 from framework.schnittstellen.datentypen import fest
 
 

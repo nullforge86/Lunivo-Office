@@ -5,7 +5,7 @@ from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.werte import mm_zu_px as mm_to_px
 from vcl.qt.widgets.bausteine.farben import GITTER_FARBE, TABELLENRAND_STANDARD
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 from writer.anbindung import vorlagen_aus_tabellenstil
 
 

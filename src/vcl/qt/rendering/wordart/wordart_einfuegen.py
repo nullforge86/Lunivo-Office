@@ -2,7 +2,7 @@
 from __future__ import annotations
 from PySide6.QtGui import QImage
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.rendering.formen import raster_bild
+from vcl.qt.rendering.formen.grundlagen import raster_bild
 from writer.anbindung import wordart_masse, wordart_stil, wordart
 
 

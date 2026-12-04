@@ -3,8 +3,8 @@ from __future__ import annotations
 
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.funktionen.objekte import ist_verknuepft, objekt_textfelder, textfeld_hat_nachfolger
-from vcl.qt.rendering import formen as BL
-from vcl.qt.widgets.objektwerkzeuge import verknuepfen, loesen
+import vcl.qt.rendering.formen.bildbearbeitung as BL
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import verknuepfen, loesen
 
 
 class TextToolsVerknuepfung:

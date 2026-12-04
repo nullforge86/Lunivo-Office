@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import framework.befehle.datei as _fw
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 
 def letztes_dokument_oeffnen(e: Einstellungen) -> bool:

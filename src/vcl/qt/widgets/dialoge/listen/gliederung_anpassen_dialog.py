@@ -1,7 +1,7 @@
 """Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QPen
 from PySide6.QtWidgets import QDialog, QLabel, QListView, QListWidget, QWidget
@@ -12,9 +12,9 @@ from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_EBENENBILD, SCHRIFT_EBENENBILD_MIN_PX, STIFT_EBENENLINIE
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, GROESSE_EBENENZEILE, GROESSE_FENSTER_GLIEDERUNG_ANPASSEN, HOEHE_KNOPF_HOCH, RAND_DIALOG_GRUPPE, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import gruppe, FormularGitter, UmbruchSchalter, abschnittstitel
 from vcl.qt.widgets.dialoge.listen.liste_dialog_hilfen import _Zahlenformat
 from vcl.qt.widgets.dialoge.dokument import _Positionen
 from writer.formatierungswerkzeuge.formatvorlagen import namen

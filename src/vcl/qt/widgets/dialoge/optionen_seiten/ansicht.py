@@ -1,25 +1,25 @@
 """Optionen: Ansicht und Darstellung."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
 from vcl.qt.widgets.bausteine.farben import rolle as _rolle
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from vcl.qt.widgets.bausteine.skalierung import text as _t
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import anmelden
+from vcl.qt.widgets.bausteine.zustaende import anmelden
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QButtonGroup, QCheckBox, QLabel, QRadioButton, QPushButton, QSlider, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import UmbruchSchalter
+from vcl.qt.widgets.bausteine.zustaende import UmbruchSchalter
 from vcl.qt.widgets.bausteine.schrift import text_label
 from vcl.qt.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_ANSICHT_PROBE_PT
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD, ICON_NORMAL
 

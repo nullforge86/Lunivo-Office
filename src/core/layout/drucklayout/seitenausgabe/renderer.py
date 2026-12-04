@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from core.dokument import Dokument
-from core.layout.drucklayout.ergebnis import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe import RenderTarget
 from core.layout.drucklayout.seitenausgabe.seitenrenderer import SeitenRenderer

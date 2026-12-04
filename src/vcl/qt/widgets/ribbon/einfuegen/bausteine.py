@@ -5,7 +5,7 @@ from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.anbindung import hinzufuegen, laden, standard_aus_bausteine, einfuegen, toc_vorgabe
 from vcl.qt.rendering import textfelder as F
 from vcl.qt.widgets.dialoge.einfuegen import AutoTextDialog, FelderDialog
-from writer import referenzwerkzeuge as RW
+import writer.referenzwerkzeuge.steuerung as RW
 
 
 class EinfuegenBausteine:

@@ -1,9 +1,9 @@
 """Das ☰ Menü: links die Datei-Befehle, rechts der Inhalt (zuletzt verwendete Dateien oder die Punkte eines Untermenüs)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 import os
 from datetime import datetime
@@ -14,8 +14,8 @@ from PySide6.QtWidgets import QFrame, QLabel, QPushButton, QToolButton, QWidget
 
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 from vcl.qt.widgets.bausteine.schrift import md_escape, md_label, text_label
-from vcl.qt.widgets.bausteine.symbole.medien import datei_symbol
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+from vcl.qt.widgets.bausteine.symbole import datei_symbol
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KEIN, ABSTAND_BLOCK, BREITE_MENUETAFEL, BREITE_NAVIGATION_OPTIONEN, ICON_KNOPF_GROSS, ICON_MITTEL, RAND_PANEL_KLEIN
 from vcl.qt.widgets.menues.dropdown.zeile import dropdown_zeile
 from vcl.qt.widgets.menues.dropdown.popup_lage import PopupVerhalten

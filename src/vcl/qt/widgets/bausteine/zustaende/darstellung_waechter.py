@@ -33,9 +33,10 @@ QUELLE = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path
 OBERFLAECHEN = tuple(os.path.join(QUELLE, n) for n in ("vcl", "writer", "pdf", "praesentation"))                                # die Oberfläche: Qt-Darstellung und Steuerung
 BAUKASTEN = os.path.join(QUELLE, "vcl", "qt", "widgets", "bausteine")
 # Das Fundament des Baukastens (Maße, Farben, Schriften, Rahmen, Bausteine, Thema, dieser Wächter) legt das Aussehen fest und ist von der Prüfung ausgenommen.
-AUSGENOMMEN = tuple(os.path.join(BAUKASTEN, n) + os.sep for n in (
-    "abstaende", "farben", "schrift", "rahmen", "skalierung", "drag_drop", os.path.join("interaktion", "knopf"), os.path.join("interaktion", "haken"),
-    os.path.join("interaktion", "option"), os.path.join("interaktion", "feld"))) + (os.path.join(BAUKASTEN, "zustaende", "darstellung_waechter.py"),)
+AUSGENOMMEN = (tuple(os.path.join(BAUKASTEN, n) + os.sep for n in ("abstaende", "farben", "schrift", "rahmen", "skalierung", "drag_drop"))
+               + tuple(os.path.join(BAUKASTEN, "interaktion", name + teil + ".py") for name in ("knopf", "haken", "option", "feld")
+                       for teil in ("", "_form", "_inhalt", "_verhalten"))
+               + (os.path.join(BAUKASTEN, "zustaende", "darstellung_waechter.py"),))
 
 # Datei (Pfad ab ``src/``, mit ``/``) → Anzahl der Stellen. Zu Beginn mit dem Ist-Stand gefüllt; darf nur kleiner werden.
 DARSTELLUNG_NOCH_NICHT_UMGESTELLT: dict[str, int] = {}

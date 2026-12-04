@@ -9,12 +9,12 @@ from PySide6.QtGui import QKeySequence
 import vcl.qt.widgets.menues.objektmenues as OM
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL
 from vcl.qt.widgets.kontextmenues.mini_leiste import _symbole as lade
 from vcl.qt.widgets.tabellenwerkzeuge import EINFUEGEN, LOESCHEN
 from vcl.qt.widgets.objektwerkzeuge.diagramme import teil_name
-from vcl.qt.widgets.objektwerkzeuge import knoten_gewaehlt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import knoten_gewaehlt
 
 
 def _symbole() -> dict[str, str]:

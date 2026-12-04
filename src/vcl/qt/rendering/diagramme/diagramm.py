@@ -24,7 +24,7 @@ from writer.anbindung import kombi_vorgabe
 from writer.anbindung import beispiel_kategorien
 from writer.anbindung import beispiel_reihen
 from writer.anbindung import stile_liste
-from vcl.qt.rendering.formen import raster_bild
+from vcl.qt.rendering.formen.grundlagen import raster_bild
 
 
 def _filtern(kategorien: list[str], reihen: dict, ausgeblendet: dict | None) -> tuple[list[int], list[int], list[str], dict]:

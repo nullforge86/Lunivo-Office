@@ -12,7 +12,7 @@ import framework.befehle.diagramm.datentabelle as datentabelle
 import framework.befehle.diagramm.menues as menues
 from framework.befehle.diagramm.typen import Typgruppe
 from framework.ereignisse import Melder
-from framework.schnittstellen import DiagrammPort
+from framework.schnittstellen.anzeigeports import DiagrammPort
 from framework.schnittstellen.datentypen import Art, Ereignis, Menueeintrag
 
 KEIN_DIAGRAMM = "Bitte zuerst ein Diagramm auswählen."

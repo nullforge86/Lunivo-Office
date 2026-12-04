@@ -8,11 +8,11 @@ Das Fenster legt nichts an; es liefert die Werte, der Aufrufer ruft ``stile.anle
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor
@@ -26,13 +26,13 @@ from vcl.qt.widgets.dialoge.formatierung import TextFormatLeiste, zeichne_absaet
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_FORMATVORLAGE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.interaktion import DropdownTaste
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
 from vcl.qt.widgets.dialoge.formatierung import SchriftartDialog
 from writer.anbindung import aus_text as absatzopt_aus_text, als_text as absatzopt_als_text, liste_aus_text, liste_als_text
 from writer.formatierungswerkzeuge.formatvorlagen import tabs_als_text as als_text, tabs_aus_text as aus_text
 from vcl.qt.widgets.dialoge.formatierung import AbsatzDialog
-from vcl.qt.rendering.formen import Linie
+from vcl.qt.rendering.formen.flaechen import Linie
 from vcl.qt.widgets.dialoge.formatierung import RahmenSchattierungDialog
 from vcl.qt.widgets.dialoge.dokument import TabstoppDialog, TastenDialog
 from vcl.qt.widgets.dialoge.listen import ListenDialog
@@ -46,8 +46,8 @@ KEINE = "(keine)"
 GLEICHE = "(dieselbe Vorlage)"
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, UmbruchSchalter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
 class FormatvorlageDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, *, start: dict | None = None, vorlagen: list[str] | None = None, name: str = "Formatvorlage1",
                  basis: str = "Standard", aendern: str | None = None, belegt=None, standard_tab_mm: float | None = None):

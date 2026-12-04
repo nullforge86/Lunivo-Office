@@ -4,7 +4,7 @@ Gemeinsame Grundlage der übrigen Bausteine dieses Reiters; ``self.w`` ist das H
 from __future__ import annotations
 
 from writer.anbindung import text_arten
-from vcl.qt.widgets.objektwerkzeuge import art_gewaehlt, ziel, aendern_aus_frei_objekt
+from vcl.qt.widgets.objektwerkzeuge.freiobjekte import art_gewaehlt, ziel, aendern_aus_frei_objekt
 
 
 class TextToolsAnschluss:

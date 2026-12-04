@@ -5,7 +5,7 @@ from __future__ import annotations
 from xml.sax.saxutils import escape
 
 from core.objekte.bilder.modell import FORMATE, format_erkennen, masse
-from core.dokument import IOReport
+from core.dokument.austausch import IOReport
 
 MIMETYPE = b"application/vnd.oasis.opendocument.text"
 _NS = ('xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '

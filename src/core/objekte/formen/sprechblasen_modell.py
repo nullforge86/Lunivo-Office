@@ -1,10 +1,10 @@
-"""Sprechblasen modell: aus ``vcl.qt.rendering.formen.sprechblasen`` herausgelöst."""
+"""Sprechblasen modell: aus ``vcl.qt.rendering.formen.seite.sprechblasen`` herausgelöst."""
 from __future__ import annotations
 from dataclasses import dataclass
-from core.dokument import AUTOR_FARBEN
-from core.dokument import position_zu_offset
+from core.dokument.modell import AUTOR_FARBEN
+from core.dokument.modell import position_zu_offset
 from core.suche.textsuche import roh_text
-from core.layout.drucklayout import STANDARD_FAMILIE
+from core.layout.drucklayout.grundlagen import STANDARD_FAMILIE
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe import messen as blase_messen
 

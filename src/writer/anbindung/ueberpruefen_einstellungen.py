@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import framework.befehle.ueberpruefen as _fw
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 from writer.werte import unveraenderlich
 
 

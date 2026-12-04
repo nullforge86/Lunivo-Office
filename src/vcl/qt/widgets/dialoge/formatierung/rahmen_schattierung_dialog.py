@@ -1,13 +1,14 @@
 """Rahmen schattierung dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog
-from vcl.qt.rendering.formen import Linie, abstaende_pt
+from vcl.qt.rendering.formen.flaechen import Linie
+from vcl.qt.rendering.formen.seite import abstaende_pt
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_FENSTER_RAHMEN_SCHATTIERUNG
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
 from vcl.qt.widgets.dialoge.formatierung.rahmen_seite import _RahmenSeite
 from vcl.qt.widgets.dialoge.formatierung.schattierung_seite import _SchattierungSeite
 

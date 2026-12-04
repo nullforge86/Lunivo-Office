@@ -1,9 +1,9 @@
 """Texteffekt dialog hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QScrollArea, QToolButton, QWidget
-from vcl.qt.widgets.bausteine.zustaende.geruest import FELDHOEHE, FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import FELDHOEHE, FormularGitter, abschnittstitel
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_FELD, RAND_TEXTEFFEKT_GITTER
 
 

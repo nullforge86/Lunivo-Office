@@ -6,19 +6,19 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.abstaende import RasterZeile
 from writer.anbindung import familien
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, QTimer, Qt
 from PySide6.QtWidgets import QApplication, QComboBox, QFrame, QMenu, QToolButton, QWidget
 
 from vcl.qt.widgets.tabellenwerkzeuge import GRUPPEN
 from writer.tabellenwerkzeuge import tabelle_gewaehlt_zustaende, tabellen_zustand, tabellenmodus
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import ICON_KNOPF_GROSS, ICON_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownKnopf
-from writer.werkzeugleisten import lade_register
+from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
+from writer.werkzeugleisten.reiter import lade_register
 from writer.anbindung import schrift as schrift_von
 
 # Zwei Zeilen wie in der Vorlage, je Modus eine eigene Anordnung. Eintrag: Name -> (Tooltip, Art) — Art: "" (Knopf) · "klappe:…" (Pfeil mit Menü des Bandes)
@@ -119,7 +119,7 @@ class MiniLeiste(QFrame):
         self._anordnen(False)
 
     def _stil_setzen(self) -> None:
-        """Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``vcl/qt/widgets/bausteine/farben/thema/thema.py``)."""
+        """Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``vcl/qt/widgets/bausteine/rahmen/thema.py``)."""
         farbe = self.palette().buttonText().color().name()
         if farbe != self._stil_farbe:
             alt, self._stil_farbe = self._stil_farbe, farbe

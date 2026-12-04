@@ -7,7 +7,7 @@ from vcl.qt.widgets.dialoge.formatierung import (
 )
 from writer.anbindung import umschlossen_text
 from writer.funktionen import bearbeiten as _bearbeiten
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from writer.anbindung import schrift as schrift_von
 from vcl.qt.rendering import wordart as texteffekt
 

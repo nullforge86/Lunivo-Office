@@ -8,17 +8,17 @@ Die Füllzeichen zeichnet Lunivo selbst (``core/formatierung/absatz/tabfuell.py`
 """
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QAbstractItemView, QButtonGroup, QDialog, QLabel, QListWidget
 
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.interaktion.felder import EinheitFeld, einheit
+from vcl.qt.widgets.bausteine.felder import EinheitFeld, einheit
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_FENSTER_TABSTOPP, HOEHE_TABSTOPP_LISTE, PANEL_HOEHE_ABZUG, RAND_KEIN
 from writer.anbindung import tabfuellung, tabstopps
 from writer.werte import px_zu_mm as px_to_mm
@@ -42,8 +42,8 @@ def _text(mm: float, art: str, fuell: str = "") -> str:
     return f"{mm * f:.2f} {kurz}".replace(".", ",") + "  ·  " + dict(ARTEN)[art] + (f"  ·  {_fuell()[fuell][1]}{_fuell()[fuell][1]}{_fuell()[fuell][1]}" if fuell else "")
 
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 class TabstoppDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, stopps=(), standard_mm: float | None = None):
         """``standard_mm``: Standardabstand der Tabstopps des Dokuments (``None``: das Feld bleibt weg)."""

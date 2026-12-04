@@ -6,8 +6,9 @@ from collections.abc import Mapping
 
 from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
-from core.dokument import angabe_von, felder_aus_angabe, InlineObjekt
-from core.bearbeitung import BearbeitungsFehler
+from core.objekte.basis import angabe_von, felder_aus_angabe
+from core.dokument import InlineObjekt
+from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.objekte.formen import textfelder as kern_textfelder
 
 

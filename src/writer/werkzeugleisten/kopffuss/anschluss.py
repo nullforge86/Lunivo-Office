@@ -3,7 +3,7 @@
 Gemeinsame Grundlage der übrigen Bausteine dieser Funktion; ``self.w`` ist das Hauptfenster, ``self.ed`` der Editor."""
 from __future__ import annotations
 
-from framework.schnittstellen import SeitenPort
+from framework.schnittstellen.anzeigeports import SeitenPort
 from framework.schnittstellen.datentypen import Art
 from framework.ereignisse import Melder
 from framework.befehle.kopffuss import KopfFussBefehle

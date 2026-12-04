@@ -19,8 +19,8 @@ from PySide6.QtCore import QDateTime, QLocale
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.anbindung import ohne_schalter as kernfunktion
 from writer.anbindung import zahl_text
-from writer.referenzwerkzeuge import feld_ergebnis
-from writer import referenzwerkzeuge as RW
+from writer.referenzwerkzeuge.steuerung import feld_ergebnis
+import writer.referenzwerkzeuge.steuerung as RW
 
 
 # Feldname (wie in der Vorlage) → (Beschreibung, Feldanweisung zu Beginn)

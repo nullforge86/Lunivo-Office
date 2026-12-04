@@ -1,7 +1,7 @@
 """Einstellungen der Funktion „Ansicht“: Schlüssel, Vorgaben, Lesen und Ändern (Lineal, versteckter Text, Oberflächenart, Thema)."""
 from __future__ import annotations
 
-from framework.schnittstellen import Einstellungen
+from framework.schnittstellen.programm import Einstellungen
 
 LINEAL = "ansicht/lineal"
 LINEAL_HOCH = "ansicht/lineal_hoch"

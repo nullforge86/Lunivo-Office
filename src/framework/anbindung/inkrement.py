@@ -1,8 +1,8 @@
-"""Anbindung an ``core.korrektur.inkrement``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
+"""Anbindung an ``core.korrektur.funde.inkrement``: reine Daten und Rechenfunktionen des Kerns, Ergebnisse als feste Kopie."""
 from __future__ import annotations
 
 
-import core.korrektur as _k
+import core.korrektur.funde as _k
 from framework.schnittstellen.datentypen import fest
 
 

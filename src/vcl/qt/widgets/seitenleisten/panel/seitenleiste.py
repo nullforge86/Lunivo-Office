@@ -3,29 +3,29 @@ from __future__ import annotations
 
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QButtonGroup, QStackedWidget, QWidget
 
 from writer.ueberpruefung.korrektur import VORLESEN, REITER
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelRahmen, rollflaeche, Werkbank
+from vcl.qt.widgets.bausteine.zustaende import PanelRahmen, rollflaeche, Werkbank
 from writer.anbindung import empfaenger as _empfaenger
 from vcl.qt.widgets.seitenleisten.panel.schreib_panel import FundKarte
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.farben.thema import karte_einrichten, karten_luft
+from vcl.qt.widgets.bausteine.rahmen import karte_einrichten, karten_luft
 from vcl.qt.widgets.bausteine.schrift import hinweis_label, kleintext_label
 from vcl.qt.widgets.bausteine.abstaende import (
     BREITE_AKTIONSKNOPF_MIN, BREITE_SEITENLEISTE_PANEL, ABSTAND_MITTEL, ABSTAND_NORMAL, BREITE_SCHREIBHILFE_MAX, BREITE_SCHREIBHILFE_MIN, HOEHE_LISTE_HOCH,
     ICON_NORMAL, PADDING_SEITENLEISTE_REITER, RAND_KEIN,
 )
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, KartenRaster
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, KartenRaster
 from writer.anbindung import sicherungs_ordner
 from vcl.qt.widgets.seitenleisten.panel.ki_panel import ChatPanel
 from vcl.qt.widgets.dialoge.lesen_hilfe import HilfeWannDialog

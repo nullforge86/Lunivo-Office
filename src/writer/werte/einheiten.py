@@ -1,7 +1,7 @@
 """Maßeinheiten für die Oberfläche: Millimeter und Bildpunkte (96 dpi), über das Framework."""
 from __future__ import annotations
 
-from framework.schnittstellen import mm_zu_px as _mm_zu_px, px_je_mm as _px_je_mm, px_zu_mm as _px_zu_mm
+from framework.schnittstellen.programm import mm_zu_px as _mm_zu_px, px_je_mm as _px_je_mm, px_zu_mm as _px_zu_mm
 
 
 def px_je_mm() -> float:

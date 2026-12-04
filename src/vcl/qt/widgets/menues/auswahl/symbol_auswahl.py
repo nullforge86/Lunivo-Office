@@ -9,10 +9,10 @@ from __future__ import annotations
 from PySide6.QtCore import QSize, Signal
 from PySide6.QtGui import QIcon
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import DropdownTaste
+from vcl.qt.widgets.bausteine.interaktion import DropdownTaste
 from vcl.qt.widgets.menues.auswahl.raster_auswahl import RasterAuswahl
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_SYMBOLWAHL, GROESSE_SYMBOLWAHL_KACHEL, ICON_NORMAL
-import vcl.qt.widgets.bausteine.symbole.bauteile as icons
+import vcl.qt.widgets.bausteine.symbole as icons
 
 # (Schlüssel, Name) — Symbole des Katalogs, die zu Assistenten passen
 ASSISTENT_SYMBOLE = (("ki", "KI"), ("assistent", "Assistent"), ("chat", "Chat"), ("sprechblase", "Sprechblase"), ("rechtschreibpruefung", "Rechtschreibung"),

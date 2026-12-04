@@ -4,19 +4,19 @@ Ein Klick auf einen Chip meldet die Anweisung (``gewaehlt``) — der Chat füllt
 ``ki.chat_vorschlaege`` und ``dienst.kontext()``; ``neu_aufbauen`` wird bei ``kontextGeaendert``/``geaendert`` gerufen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import Qt, Signal
 from PySide6.QtWidgets import QLabel, QPushButton, QWidget
 
 from writer.funktionen.ki import chat_vorschlaege
-from vcl.qt.widgets.bausteine.zustaende.geruest import KartenRaster
+from vcl.qt.widgets.bausteine.zustaende import KartenRaster
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_RASTERZELLE_CHIP, CHAT_CHIP_HOEHE, CHAT_LEER_ICON, RAND_KEIN
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 TEXT = "Ihr KI-Assistent für Dokumente"
 

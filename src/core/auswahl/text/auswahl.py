@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from core.dokument import Absatz, Auswahl, Position
-from core.bearbeitung import BearbeitungsFehler
+from core.bearbeitung.protokoll import BearbeitungsFehler
 
 
 class AuswahlTeil:

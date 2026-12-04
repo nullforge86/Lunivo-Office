@@ -8,7 +8,7 @@ from vcl.qt.widgets.menues.objektmenues import linien_menue_zeile
 from vcl.qt.rendering import wordart as texteffekt, wordart as textfx, wordart as textfx_vorgaben
 from vcl.qt.rendering.wordart import unter_zeichnen
 import vcl.qt.widgets.bausteine.farben as BF
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 class TextZeichenKlappen:

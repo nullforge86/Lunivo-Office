@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 import freetype
 
-from core.dokument import schrift_ordner
+from core.dokument.umgebung import schrift_ordner
 
 from core.formatierung.schrift.ersatz import ersatzfamilien
 

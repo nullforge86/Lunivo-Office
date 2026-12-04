@@ -4,10 +4,10 @@ Ein Baustein von ``KontextBefehle`` (``vcl/qt/fenster/befehle/kontextreiter/kont
 from __future__ import annotations
 
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.dialoge.tabellen import TabellenEigenschaftenDialog
 from vcl.qt.widgets.tabellenwerkzeuge import GRUPPEN
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 

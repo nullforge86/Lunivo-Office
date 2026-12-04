@@ -1,6 +1,6 @@
 """Texteffekt panel: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 from PySide6.QtCore import QRectF, QSize, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QScrollArea, QLabel, QPushButton, QSizePolicy, QWidget
@@ -8,20 +8,20 @@ from vcl.qt.rendering import wordart as T
 import vcl.qt.rendering.wordart as X
 from vcl.qt.rendering import wordart as XV
 from vcl.qt.widgets.menues.auswahl import FarbFeld
-from vcl.qt.widgets.bausteine.interaktion.felder import SchiebeFeld, SchrittFeld
+from vcl.qt.widgets.bausteine.felder import SchiebeFeld, SchrittFeld
 from vcl.qt.widgets.menues.dropdown import VoreinstellungMenue
-from vcl.qt.widgets.bausteine.interaktion.felder import AngepassteReiter
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.farben import DURCHSICHTIG
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.interaktion.option import option_option as option
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import option_option as option
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_TEXTEFFEKT_VORSCHAU_PX
 from vcl.qt.widgets.bausteine.schrift import SANS
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_TEXTEFFEKT_LINIENART_BILD, ICON_NORMAL
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog_hilfen import Abschnitt, seitengitter
 from writer.objektwerkzeuge.wordart import wordart_beleuchtungen, wordart_materialien, wordart_px
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 
 
 def _linien_icon(art: str, form: str, groesse: QSize = QSize(*GROESSE_TEXTEFFEKT_LINIENART_BILD)) -> QIcon:

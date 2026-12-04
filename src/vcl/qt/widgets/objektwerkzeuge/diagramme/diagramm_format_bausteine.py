@@ -3,9 +3,9 @@
 Genutzt von ``diagramm_format_panel.py`` (Diagramm-Teile), ``diagramm_format_werte.py`` (Werte lesen/setzen) und ``diagramm_text_panel.py`` (Textoptionen)."""
 from __future__ import annotations
 
-from vcl.qt.widgets.bausteine.interaktion.haken import haken_haken as haken
+from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
 
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QPointF, Qt, Signal
 from PySide6.QtGui import QPainterPath

@@ -2,7 +2,7 @@
 import json
 import os
 from core.korrektur.korrektur import ProofingIssue
-from core.dokument import ressourcen
+from core.dokument.umgebung import ressourcen
 import re
 
 

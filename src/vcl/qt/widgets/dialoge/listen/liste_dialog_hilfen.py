@@ -5,16 +5,16 @@ from PySide6.QtGui import QColor, QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QSpinBox, QWidget
 from writer.anbindung import zeichen_filtern, marke, stile_aus_listen
 from writer.anbindung import ist_aufzaehlung, ebenen, zaehlen_aus_mehrstufig, nummer_der_ebene
-from vcl.qt.widgets.bausteine.symbole.medien import liste_zeichner
+from vcl.qt.widgets.bausteine.symbole import liste_zeichner
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_LISTENSTIL_KACHEL, RAND_KEIN
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_KURZ
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_LISTE_BEISPIEL_PX, SCHRIFT_LISTE_KLEIN_PX
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
 from vcl.qt.widgets.dialoge.formatierung import TEXTFORMAT_ZEICHEN as ZEICHEN, SchriftartDialog
 
 

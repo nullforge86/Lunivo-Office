@@ -1,13 +1,13 @@
 """Navigation hilfen: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster`` herausgelöst."""
 from __future__ import annotations
 from vcl.qt.widgets.bausteine.farben import eigenschaft, stufe_mit_farbe
-from vcl.qt.widgets.bausteine.zustaende.geruest import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 import datetime
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QFrame, QLabel, QPlainTextEdit, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from vcl.qt.widgets.bausteine.farben import als_karte
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.schrift import hinweis_label
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_KOMMENTARDATUM_ABZUG_PT, SCHRIFT_KOMMENTARDATUM_MIN_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_STUFE, HOEHE_TEXT_NORMAL

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from core.dokument import Formatvorlage, Position
 from core.formatierung.absatz import tabs_als_text, tabs_aus_text
-from core.layout.drucklayout import FUELLZEICHEN, absatzformat, tabfuellung, tabstopps, zeichenformat
+from core.layout.drucklayout.grundlagen import FUELLZEICHEN, absatzformat, tabfuellung, tabstopps, zeichenformat
 from core.formatvorlagen.zeichen import definition as _definition, namen as _namen
 from core.geometrie import mm_to_px, px_to_mm
 

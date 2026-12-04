@@ -9,7 +9,7 @@ from vcl.qt.widgets.bausteine.abstaende import RasterSpalte
 from PySide6.QtCore import QSize
 
 from vcl.qt.widgets.bausteine.rahmen import knopfzeile
-from vcl.qt.widgets.bausteine.interaktion.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter, KachelFeld
+from vcl.qt.widgets.bausteine.felder import HAUPT, FlacheReiterLeiste, abstand_unter_reiter, KachelFeld
 from vcl.qt.widgets.dialoge.einfuegen.smart_art_dialog import SmartArtDialog, _layout_bildchen
 from vcl.qt.widgets.dialoge.einfuegen.layout_galerie import _LayoutGalerie
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KACHEL_FOTO

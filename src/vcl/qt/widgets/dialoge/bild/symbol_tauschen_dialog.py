@@ -1,23 +1,23 @@
 """Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.feld import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.rahmen.rahmen import rahmen_rahmen as rahmen_baustein
+from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_baustein
 from vcl.qt.widgets.bausteine.farben import eigenschaft
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 import json
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import QDialog, QLabel, QScrollArea, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from writer.hauptfenster import reiterplan as plan
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_UEBERSCHRIFT_PLUS_PT
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_KACHEL, GROESSE_SYMBOL_JETZT, HOEHE_LISTE_MITTEL, ICON_KACHEL, ICON_KNOPF_GROSS, RAND_BOX, RAND_GITTER
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende.geruest import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter
-from vcl.qt.widgets.bausteine.zustaende.geruest import PanelFaehig
+from vcl.qt.widgets.bausteine.zustaende import FlussLayout
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
 from .eigene_zeichnung_dialog import EigeneZeichnungDialog
 from vcl.qt.widgets.dialoge.optionen_seiten import erklaer_satz as _satz, lade_json
 

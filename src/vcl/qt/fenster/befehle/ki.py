@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtWidgets import QMenu
 from vcl.qt.widgets.dialoge.ki import SchnelleAktionDialog, KIAssistentDialog, KIEinstellungenDialog, ErgebnisseDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import ausfuehren
+from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.anbindung import beenden
 from vcl.qt.widgets.seitenleisten.chat import AenderungsFenster

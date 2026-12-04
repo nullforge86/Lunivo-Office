@@ -2,7 +2,7 @@ from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPixmap
 import vcl.qt.widgets.bausteine.farben as F
-from vcl.qt.widgets.bausteine.interaktion.felder import FarbenDialog
+from vcl.qt.widgets.bausteine.felder import FarbenDialog
 
 
 def weitere_farben(parent, start=None, titel: str = "Farbe") -> QColor | None:

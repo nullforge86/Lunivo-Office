@@ -1,21 +1,21 @@
 """Farb palette: aus ``vcl.qt.widgets.menues.dropdown.farbpalette`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion.knopf import knopf_knopf as knopf
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import QLabel, QLayout, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 import vcl.qt.widgets.bausteine.farben as F
-from vcl.qt.widgets.bausteine.zustaende.geruest import kachel_gitter
-from vcl.qt.widgets.bausteine.interaktion.felder import AKTIV as _pipette_aktiv, farbe_vom_bildschirm
+from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
+from vcl.qt.widgets.bausteine.felder import AKTIV as _pipette_aktiv, farbe_vom_bildschirm
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.widgets.bausteine.symbole.bauteile as symbole
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import SCHRIFT_GRUPPENTITEL_PX, ABSTAND_ENG, ICON_KLEIN, PADDING_PALETTE_TITEL_OBEN
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.menues.auswahl.farbpalette_hilfen import _BildKachel, _Kachel, _VerlaufKachel
-from vcl.qt.widgets.bausteine.interaktion.felder import FarbenDialog
-from vcl.qt.widgets.bausteine.zustaende.geruest import zeige_unter
+from vcl.qt.widgets.bausteine.felder import FarbenDialog
+from vcl.qt.widgets.bausteine.zustaende import zeige_unter
 
 
 def weitere_farben_unter(parent, fertig, start=None, titel: str = "Farbe") -> None:

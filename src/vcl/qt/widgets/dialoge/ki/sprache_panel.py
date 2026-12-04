@@ -1,11 +1,11 @@
 """Sprache panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende.geruest import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QSizePolicy, QLabel, QWidget
 from vcl.qt.widgets.bausteine.schrift import hinweis_stil
 from writer.funktionen import ki as KD
-from vcl.qt.widgets.bausteine.zustaende.geruest import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion.felder import AuswahlListe
+from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
+from vcl.qt.widgets.bausteine.felder import AuswahlListe
 from vcl.qt.widgets.bausteine.farben import als_karte
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_BEREICH_MITTEL
 from vcl.qt.widgets.dialoge.ki.ki_einstellungen_panels_hilfen import OfflineSprachen

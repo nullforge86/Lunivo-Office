@@ -4,7 +4,7 @@ Die Fachlogik liegt in ``core.text.wortextras``; hier läuft sie über den Ände
 from __future__ import annotations
 
 from core.text import AKTIONEN as _AKTIONEN, MENUE as _KERN_MENUE
-from framework.befehle.aenderung import ausfuehren
+from framework.befehle.ausfuehrung import ausfuehren
 from framework.schnittstellen.datentypen import Menueeintrag
 
 
