@@ -1,11 +1,10 @@
-"""Befehle: Kontext-Reiter „Tabellentools“, Aufbau: Zeilen/Spalten einfügen und löschen, Zellen verbinden/teilen, Tabelle teilen, Eigenschaften.
+"""Befehle: Kontext-Reiter „Tabellentools“, Aufbau: Zeilen/Spalten einfügen und löschen, Zellen verbinden, Tabelle nach Zeilen teilen
+(Eigenschaften, Zellen teilen, Formel, Sortieren, Auswählen: ``vcl/qt/widgets/ribbon/tabellentools``).
 
 Ein Baustein von ``KontextBefehle`` (``vcl/qt/fenster/befehle/kontextreiter/kontext.py``) und damit von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
 
 from vcl.qt.widgets.dialoge.dokument import EingabeFenster
-from vcl.qt.widgets.bausteine.zustaende import ausfuehren
-from vcl.qt.widgets.dialoge.tabellen import TabellenEigenschaftenDialog
 from vcl.qt.widgets.tabellenwerkzeuge import GRUPPEN
 import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
@@ -63,19 +62,6 @@ class TabellenBefehle:
         e, t = self._tab()
         if t: e.zellen_verbinden()
 
-    def tabelleTeilen(self, k=None):
-        e, t = self._tab()
-        if not t: return
-        text, ok = EingabeFenster.getText(self.w, "Zellen teilen", "Spalten,Zeilen:", text="2,1")
-        if not ok: return
-        try:
-            sp, ze = (int(x) for x in text.replace(";", ",").split(","))
-            if not (1 <= sp <= 20 and 1 <= ze <= 20): raise ValueError
-        except ValueError:
-            self.w.lbl_msg.setText("Ungültige Eingabe: bitte „Spalten,Zeilen“ angeben, zum Beispiel 2,1.")
-            return
-        e.zelle_teilen(sp, ze)
-
     def tabelleTabelleTeilen(self, k=None):
         """Tabelle oberhalb der Zeile der Schreibmarke teilen: die Zeilen ab hier kommen in eine neue Tabelle darunter."""
         e, t = self._tab()
@@ -92,14 +78,6 @@ class TabellenBefehle:
         if not e.tabelle_in_textfluss():
             self.w.lbl_msg.setText("Die Tabelle steht bereits im Textfluss.")
 
-    def tabelleEigenschaften(self, k=None):
-        e, t = self._tab()
-        if not t:
-            return
-        d = TabellenEigenschaftenDialog(self.w, werte={"kopf": bool(t.tabelle.format.get("kopfzeilen"))})
-        if ausfuehren(d):
-            e.tabellenformat({"kopfzeilen": 1 if d.kopf.isChecked() else None})
-
     def _tabellen_aktionsmenue(self, name: str):
         """Menü „Einfügen“ bzw. „Löschen“ aus der gemeinsamen Definition (``kern/tabellenaktionen.py``): Band, Mini-Leiste und Kontextmenü."""
         m = MenueListe()
@@ -112,16 +90,3 @@ class TabellenBefehle:
 
     def menue_tabelleLoeschenAktionen(self):
         return self._tabellen_aktionsmenue("Löschen")
-
-    def tabelleSortieren(self, k=None):
-        t = self.ed.tabelle_an_marke() if self.ed else None
-        if t is None:
-            return
-        namen = [f"Spalte {i + 1}" for i in range(t.columns())]
-        n, ok = EingabeFenster.getItem(self.w, "Tabelle sortieren", "Nach welcher Spalte?", namen, t.spalte, False)
-        if not ok:
-            return
-        auf, ok = EingabeFenster.getItem(self.w, "Tabelle sortieren", "Reihenfolge:", ["Aufsteigend", "Absteigend"], 0, False)
-        if not ok:
-            return
-        self.ed.tabelle_sortieren(t.id, namen.index(n), auf == "Aufsteigend")

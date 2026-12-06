@@ -1,6 +1,7 @@
 """Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten."""
 from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
+from writer.funktionen.kopffuss import blatttexte as KopfFussTexte
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox
@@ -27,7 +28,7 @@ import writer.funktionen.objekte as DBW
 from writer.tabellenwerkzeuge import schnelltabellen_namen, schnelltabelle_einfuegen
 from vcl.qt.widgets.dialoge.einfuegen import (
     FormDialog, SmartArtDialogFoto, SmartArtDialog, WordArtDialog, DiagrammDialog, PiktogrammDialog, BereichWahl, FormelDialog, DeckblattDialog, DatumDialog,
-    BausteinDialog,
+    BausteinDialog, InitialeDialog,
 )
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.funktionen.objekte import deckblatt_gruppe
@@ -35,7 +36,7 @@ from vcl.qt.widgets.bausteine.symbole import BILD_FILTER
 from vcl.qt.widgets.dialoge.dokument import Dateifenster, datei_waehlen
 from writer.werte import Dateifehler, Bereich, Stelle
 from vcl.qt.rendering.formen.bedienung import (
-    zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale as initiale_einfuegen, GLEICHUNGEN,
+    zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale_lesen, initiale_setzen, GLEICHUNGEN,
 )
 from vcl.qt.widgets.objektwerkzeuge.freiobjekte import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
 
@@ -51,12 +52,15 @@ class EinfuegenObjektBefehle:
             self._popup(self.menue_formenKlappe())
 
 
-    def menue_formenKlappe(self):
-        """Formen wie in der Vorlage: Gruppen (Linie, Rechteck, Standardformen, Blockpfeile, …) mit kleinen Umrissbildern."""
+    def _formen_raster(self, ohne: tuple = ()):
+        """Das Raster aller Formen des Katalogs nach Gruppen (Linie, Rechteck, Standardformen, Blockpfeile, …) mit kleinen Umrissbildern; ``ohne``: Gruppen,
+        die fehlen. Die Wahl meldet ``gewaehlt`` (Katalogname)."""
         from PySide6.QtCore import QRectF, QSize
         from PySide6.QtGui import QColor, QPalette, QPen
         m = None
         for gruppe, formen in K.KATEGORIEN:
+            if gruppe in ohne:
+                continue
             if m is None:
                 m = RasterAuswahl(self.w, titel=gruppe, spalten=16, groesse=QSize(22, 22))
             else:
@@ -67,7 +71,17 @@ class EinfuegenObjektBefehle:
                     p.setPen(QPen(QApplication.palette().color(QPalette.WindowText), STIFT_BILDCHEN_LINIE)); p.setBrush(Qt.NoBrush)
                     p.drawPath(K.form_pfad(name, QRectF(r).adjusted(2, 3, -2, -3)))
                 m.kachel(name, name, zeichne).setCheckable(False)
+        return m
 
+    def menue_formAendernRaster(self):
+        """„Form bearbeiten ▸ Form ändern“ wie in der Vorlage: dasselbe Formenraster ohne Linien; die Wahl ersetzt die gewählte Form."""
+        m = self._formen_raster(ohne=("Linie",))
+        m.gewaehlt.connect(lambda f: self.formAendern(None, f))
+        return m
+
+    def menue_formenKlappe(self):
+        """Formen wie in der Vorlage: das Formenraster zum Einfügen, darunter „Neuer Zeichenbereich“."""
+        m = self._formen_raster()
         m.gewaehlt.connect(lambda f: self.formEinfuegen(None, f))
         bereich = m.fuss("Neuer &Zeichenbereich", self.zeichenbereich)
         bereich.setIcon(self._sym("textrahmen"))
@@ -340,9 +354,14 @@ class EinfuegenObjektBefehle:
 
 
     def initiale(self, k=None):
-        if self.ed:
-            if not initiale_einfuegen(self.ed):
-                self.w.statusBar().showMessage("Der Absatz ist leer.", 3000)
+        """Fenster „Initiale“: der erste Buchstabe des Absatzes an der Schreibmarke wird groß, im Text oder im Rand."""
+        if not self.ed:
+            return
+        bisher = initiale_lesen(self.ed)
+        d = InitialeDialog(self.w, bisher.get("art", "ohne"), int(bisher.get("zeilen", 3)), str(bisher.get("schrift", "")),
+                           float(bisher.get("abstand_mm", 0.0)))
+        if d.exec():
+            initiale_setzen(self.ed, d.ergebnis())
 
 
     def textAusDatei(self, k=None):
@@ -389,7 +408,12 @@ class EinfuegenObjektBefehle:
             d = DatumDialog(self.w, self.w.settings.get("einfuegen/datum_sprache", "de_DE") or "de_DE")
             if d.exec() and d.ergebnis():
                 self.w.settings.set("einfuegen/datum_sprache", d.sprache.currentData())
-                if d.feldanweisung():
+                zeile = self.ed.kopffuss()
+                if zeile.aktiv and zeile.im_feld:                   # die Schreibmarke steht in der Kopf- oder Fußzeile
+                    zeile.text_einfuegen(d.ergebnis())
+                    if d.feldanweisung():
+                        self.w.statusBar().showMessage(KopfFussTexte.HINWEIS_DATUM_FEST, 6000)
+                elif d.feldanweisung():
                     F_rendering.feld_einfuegen(self.ed, d.feldanweisung(), d.ergebnis())
                 else:
                     self.ed.text_einfuegen(d.ergebnis())

@@ -8,6 +8,12 @@ from PySide6.QtGui import QColor
 # Eigene Grundfarben (Weiß, Schwarz, zwei Grautöne, dann die Farben der Oberfläche) — jede Spalte bekommt fünf Abstufungen.
 THEMA_FARBEN = ("#ffffff", "#000000", "#e9ecef", "#343a40", "#1971c2", "#e8590c", "#868e96", "#f08c00", "#1098ad", "#2f9e44")
 STANDARD_FARBEN = ("#c92a2a", "#f03e3e", "#f08c00", "#ffd43b", "#82c91e", "#2f9e44", "#1098ad", "#1971c2", "#364fc7", "#6741d9")
+# Das Farbraster „Kopfzeilenfarbe“ nach der Vorlage: acht Spalten, fünf Reihen.
+KOPFZEILEN_FARBRASTER = (("#000000", "#003366", "#000080", "#333399", "#0000ff", "#3366ff", "#666699", "#cc99ff"),
+                         ("#333333", "#9999ff", "#33cccc", "#00ccff", "#99ccff", "#ccffff", "#ff00ff", "#ff99cc"),
+                         ("#808080", "#339966", "#00ffff", "#ccffcc", "#ffffff", "#ffff99", "#ffcc99", "#800080"),
+                         ("#969696", "#003300", "#00ff00", "#ffff00", "#ffcc00", "#ff9900", "#ff0000", "#993366"),
+                         ("#c0c0c0", "#008000", "#99cc00", "#808000", "#333300", "#ff6600", "#993300", "#800000"))
 # Voreinstellungsfarben für Benutzerobjekte und Dokumentdaten (werden bewusst nicht thematisiert).
 VORGABE_WASSERZEICHEN = "#c0c0c0"      # Standardfarbe der Wasserzeichen
 VORGABE_WORDART = "#2f78bd"            # Standardfarbe eines WordArt-Objekts im Dialog
@@ -33,6 +39,7 @@ KNOPF_SYMBOLFARBE = "#283c5a"                                                   
 GITTER_FARBE = "#c8c8c8"                                                                           # Tabellengitter in der Ansicht
 FUSSNOTE_VIOLETT = "#7048a8"                                                                       # Kennfarbe der Endnoten-Karten
 HERVORHEBUNG_GELB = "#ffec99"                                                                      # Textmarker beim Hervorheben der Suche
+BEREICH_FREI = "#55fcc419"                                                                         # durchscheinend: trotz Dokumentschutz bearbeitbare Bereiche
 SINNBILD_GELB, SINNBILD_GELB_HELL, SINNBILD_KONTUR = "#f2c200", "#ffe45c", "#1c3faa"              # Sinnbilder der freien Bilder
 BILDCHEN_BLATT_DUNKEL, BILDCHEN_AKZENT_DUNKEL = "#3a3f45", "#6b5442"                              # Bildchen im dunklen Thema
 BILDCHEN_LINIE, BILDCHEN_RAND, BILDCHEN_STRICH_HELL, BILDCHEN_FLAECHE_HELL = "#5c636a", "#495057", "#ced4da", "#f1f3f5"   # Papier-Sinnbilder
@@ -132,8 +139,10 @@ KOPFFUSS_KNOPF_GRUND = "#eef2fb"       # Knöpfe der Leiste neben dem Etikett (S
 KOPFFUSS_KNOPF_GRUND_UEBER = "#dfe7f8"
 KOPFFUSS_PILLE_TEXT = "#2f4a7a"        # Schrift und Symbol der Pillen auf dem Blatt
 KOPFFUSS_PILLE_RAND = "#c9d4ee"
-KOPFFUSS_KNOPF_TEXT = "#333333"        # Schrift im Aufklappfeld „Seitenzahl einfügen“
-KOPFFUSS_KNOPF_RAND = "#c8c8c8"
-KOPFFUSS_KACHEL_GRUND = "#f7f7f7"      # Positionskachel im Feld „Seitenzahl einfügen“
-KOPFFUSS_KACHEL_GEWAEHLT = "#cfe0fb"   # gewählte Positionskachel
-KOPFFUSS_OPTION_RAND = "#8a8a8a"       # Rand eines Optionsfeldes im Feld „Seitenzahl einfügen“
+
+FENSTERPUNKT_SCHLIESSEN = "#ff5f57"            # Fensterpunkte wie macOS: schließen, minimieren, maximieren
+FENSTERPUNKT_MINIMIEREN = "#febc2e"
+FENSTERPUNKT_MAXIMIEREN = "#28c840"
+FENSTERPUNKT_FARBEN = {"minimieren": FENSTERPUNKT_MINIMIEREN, "maximieren": FENSTERPUNKT_MAXIMIEREN, "schliessen": FENSTERPUNKT_SCHLIESSEN}   # Farbe je Knopf (fensterknoepfe.json)
+FENSTERPUNKT_INAKTIV ="#8e8e93"               # alle drei, solange das Fenster nicht im Vordergrund ist
+FENSTERPUNKT_ZEICHEN = "#4d0000"               # Zeichen im Punkt beim Darüberfahren

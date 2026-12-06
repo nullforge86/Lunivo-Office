@@ -1,5 +1,5 @@
 """„Suchen und Ersetzen“ in der linken Seitenleiste — aufgebaut wie das Fenster der Vorlage, aber als Feld neben dem Text:
-Reiter Suchen, Ersetzen und Gehe zu. Oben das Suchfeld mit Pfeilen für vorherigen/nächsten Treffer und der Trefferzahl, im Reiter Ersetzen
+Reiter Suchen, Ersetzen, Gehe zu und „In Dateien“ (die Suche in den Dateien eines Ordners, siehe ``seitenleisten/lokalsuche``). Oben das Suchfeld mit Pfeilen für vorherigen/nächsten Treffer und der Trefferzahl, im Reiter Ersetzen
 das Ersatzfeld mit „Ersetzen“ und „Alle ersetzen“; darunter zwei einklappbare Abschnitte: „Suchoptionen“ (Richtung, Groß/klein …) und
 „Weitere Werkzeuge“ (Format, Sonderzeichen, Hervorheben, Suchen in). Eingabe sucht weiter, Umschalt+Eingabe zurück, Esc schließt.
 
@@ -32,6 +32,8 @@ from vcl.qt.widgets.dokumentansicht.dokumentfenster.gehe_zu import SuchenGeheZu
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.auftrag import SuchenAuftrag
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.ablauf import SuchenAblauf
 from vcl.qt.widgets.dokumentansicht.dokumentfenster.format import SuchenFormat
+from vcl.qt.widgets.seitenleisten.lokalsuche import DateiSuchSeite
+from writer.funktionen.lokalsuche import suchwerte
 
 RICHTUNGEN = (("abwaerts", "Abwärts"), ("aufwaerts", "Aufwärts"), ("alles", "Alles"))
 
@@ -54,12 +56,14 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
         self._fokus = "suchen"                    # für welches Feld „Format“ und „Spezial“ gelten
         v = _spalte("inhalt", self)
         self.reiter = FlacheReiterLeiste(HAUPT)                       # dieselbe flache Reiterleiste wie in allen Seitenleisten-Fenstern
-        for t in ("Suchen", "Ersetzen", "Gehe zu"):
+        for t in ("Suchen", "Ersetzen", "Gehe zu", suchwerte.REITER):
             self.reiter.addTab(t)
         v.addWidget(self.reiter); abstand_unter_reiter(v, self.reiter)
         self.seiten = QStackedWidget(); v.addWidget(self.seiten, 1)
         self.seiten.addWidget(self._bau_suchen())
         self.seiten.addWidget(self._bau_gehe_zu())
+        self.dateisuche = DateiSuchSeite()
+        self.seiten.addWidget(self.dateisuche)
         self.reiter.currentChanged.connect(self._reiter)
         self._reiter(0)
 
@@ -191,10 +195,12 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
 
     # ---- Steuerung ------------------------------------------------------------------------------------------------------------------
     def zeige(self, reiter: str = "Suchen", element: str = "") -> None:
-        """Reiter „Suchen“, „Ersetzen“ oder „Gehe zu“ zeigen; bei „Gehe zu“ optional das Element (Seite, Abschnitt …) wählen."""
-        i = {"Suchen": 0, "Ersetzen": 1, "Gehe zu": 2}.get(reiter, 0)
+        """Reiter „Suchen“, „Ersetzen“, „Gehe zu“ oder „In Dateien“ zeigen; bei „Gehe zu“ optional das Element (Seite, Abschnitt …) wählen."""
+        i = {"Suchen": 0, "Ersetzen": 1, "Gehe zu": 2, suchwerte.REITER: 3}.get(reiter, 0)
         self.reiter.setCurrentIndex(i); self._reiter(i)
-        if i == 2:
+        if i == 3:
+            self.dateisuche.aktivieren()
+        elif i == 2:
             gef = self.elemente.findItems({"Bild": "Grafik"}.get(element, element) or "Seite", Qt.MatchExactly)
             if gef:
                 self.elemente.setCurrentItem(gef[0])
@@ -203,7 +209,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
             self.suchfeld.setFocus(); self.suchfeld.selectAll()
 
     def _reiter(self, i: int) -> None:
-        self.seiten.setCurrentIndex(1 if i == 2 else 0)
+        self.seiten.setCurrentIndex({2: 1, 3: 2}.get(i, 0))
         ersetzen = i == 1
         self.ersatz_bereich.setVisible(ersetzen)
         self.ersatz_format.setVisible(ersetzen and bool(self.formate["ersetzen"]))

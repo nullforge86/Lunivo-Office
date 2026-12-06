@@ -13,7 +13,9 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from vcl.qt.widgets.bausteine.interaktion import haken_haken as haken
 from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 
-from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
+from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.bausteine.interaktion import DropdownTaste
+from vcl.qt.widgets.menues.dropdown import MenueListe
 
 from typing import Callable
 
@@ -29,8 +31,9 @@ from vcl.qt.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, S
                                                 SCHRIFT_VORLAGENKACHEL_VORGABE_PT)
 from vcl.qt.widgets.bausteine.abstaende import HOEHE_LISTE_REITER
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from writer.formatierungswerkzeuge.formatvorlagen import definition, namen as stile_namen
+from writer.formatierungswerkzeuge.formatvorlagen import definition, namen as stile_namen, vorlage_formate_entfernen, vorlage_stellen
 from writer.werkzeugleisten.reiter import STILE_KATALOG
+from writer.funktionen.xml_struktur import schemadokument
 
 ANZEIGEN = (("gueltig", "Gültige Formatvorlagen"), ("verwendet", "Verwendete Formatvorlagen"), ("alle", "Alle Formatvorlagen"))
 
@@ -38,6 +41,8 @@ ANZEIGEN = (("gueltig", "Gültige Formatvorlagen"), ("verwendet", "Verwendete Fo
 def vorlagen_namen(art: str = "gueltig", ed=None) -> list[str]:
     """Die Namen für die Liste: gültige (Katalog und eigene), verwendete (im Dokument) oder alle."""
     alle = STILE_KATALOG + [n for n in stile_namen() if n not in STILE_KATALOG]
+    if ed is not None:                      # Vorlagen, die nur das Dokument führt (angefügte Dokumentvorlage, geöffnete Datei)
+        alle += sorted(n for n in schemadokument.absatzvorlagen_im_dokument(ed.kennung) if n not in alle and n != "Fließtext")
     if art != "verwendet" or ed is None:
         return alle
     da = set(_bearbeiten.dok_verwendete_vorlagen(ed.kennung))
@@ -74,14 +79,24 @@ class _Absatzmarke(QStyledItemDelegate):
 
 class FormatvorlagenBereich(PanelFaehig, QDialog):
     def __init__(self, parent=None, get_editor: Callable | None = None, anwenden: Callable[[str], None] | None = None,
-                 neu: Callable[[], None] | None = None):
+                 neu: Callable[[], None] | None = None, aktualisieren: Callable[[str], None] | None = None,
+                 aendern: Callable[[str], None] | None = None):
         super().__init__(parent)
+        self._aktualisieren, self._aendern = aktualisieren, aendern
         self.setWindowTitle("Formatvorlagen und Formatierung")
         self.get_editor = get_editor or (lambda: None)
         self._anwenden, self._neu = anwenden, neu
         v = _spalte("panel", self)
         self.aktuell = Auswahlfeld()
-        v.addWidget(self.aktuell)
+        kopf = _reihe("eng")
+        kopf.addWidget(self.aktuell, 1)
+        self.stil_taste = DropdownTaste("")
+        self.stil_taste.setAccessibleName("Zur aktuellen Formatvorlage")
+        self.stil_menue = MenueListe(self.stil_taste)
+        self.stil_menue.aboutToShow.connect(self._stil_menue_fuellen)
+        self.stil_taste.menue_setzen(self.stil_menue)
+        kopf.addWidget(self.stil_taste)
+        v.addLayout(kopf)
         z = FlussLayout(6)
         self.neu_knopf = knopf("standard", "Neue Formatvorlage …"); self.loeschen = knopf("standard", "Formatierung löschen")
         for k in (self.neu_knopf, self.loeschen):
@@ -131,6 +146,37 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         if name and self._anwenden is not None:
             self._anwenden(name)
         self.aktuell.setCurrentText(name)
+
+    def _stil_menue_fuellen(self) -> None:
+        name = self._stil_jetzt()
+        m = self.stil_menue
+        m.clear()
+        m.eintrag(f"„{name}“ entsprechend der Auswahl aktualisieren", lambda: self._mit_stil(self._aktualisieren, name),
+                  aktiv=self._aktualisieren is not None)
+        m.eintrag("Formatierung löschen", self._formatierung_loeschen)
+        m.trenner()
+        m.eintrag("Neue Formatvorlage …", self._neu_vorlage, aktiv=self._neu is not None)
+        m.eintrag("Ändern …", lambda: self._mit_stil(self._aendern, name), aktiv=self._aendern is not None)
+        m.trenner()
+        ed = self.get_editor()
+        stellen = vorlage_stellen(ed.kennung, name) if ed is not None else ()
+        m.eintrag(f"Alles auswählen: {len(stellen)} Instanz(en)", lambda: self._instanzen_waehlen(stellen), aktiv=bool(stellen))
+        m.eintrag(f"Formate von {len(stellen)} Instanz(en) entfernen", lambda: self._instanzen_entfernen(name), aktiv=bool(stellen))
+
+    def _instanzen_waehlen(self, stellen: tuple) -> None:
+        """Alle Absätze mit der Vorlage farbig hinterlegen; der erste wird markiert (wie „Text mit ähnlicher Formatierung auswählen“)."""
+        ed = self.get_editor()
+        ed.suchtreffer_setzen(list(stellen))
+        ed.bereich_waehlen(*stellen[0])
+
+    def _instanzen_entfernen(self, name: str) -> None:
+        ed = self.get_editor()
+        ed.ansicht._befehl(lambda: vorlage_formate_entfernen(ed.kennung, name) > 0)
+        self.fuellen()
+
+    def _mit_stil(self, tat: Callable[[str], None], name: str) -> None:
+        tat(name)
+        self.fuellen()
 
     def _neu_vorlage(self) -> None:
         if self._neu is not None:

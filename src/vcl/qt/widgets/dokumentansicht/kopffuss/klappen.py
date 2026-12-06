@@ -29,14 +29,6 @@ def neu_aufbauen(m: MenueListe, bearbeiter) -> None:
     m.eintrag(T.NUMMERIERUNG_FORTSETZEN, lambda: bearbeiter.start_setzen(0), aktiv=bearbeiter.nummerierung_beginnt_neu())
 
 
-def zahlenformat(m: MenueListe, bearbeiter) -> None:
-    """„Seitenzahlenformat“: die Zahlenarten, die geltende mit Haken."""
-    m.clear()
-    aktuell = bearbeiter.seitenzahlenformat()
-    for schluessel, text in K.FORMATE:
-        m.eintrag(text, lambda s=schluessel: bearbeiter.seitenzahlenformat_setzen(s), haken=schluessel == aktuell)
-
-
 def loeschen(m: MenueListe, bearbeiter) -> None:
     """„Seitenzahl löschen“: wo die Seitenzahl entfernt wird."""
     m.clear()
@@ -51,4 +43,4 @@ def absatz(m: MenueListe, aktionen: dict) -> None:
         m.eintrag(text, aktionen[schluessel])
 
 
-FUELLER = {"neu": neu_aufbauen, "format": zahlenformat, "loeschen": loeschen}       # Schlüssel des Knopfes → seine Klappe
+FUELLER = {"neu": neu_aufbauen, "loeschen": loeschen}       # Schlüssel des Knopfes → seine Klappe

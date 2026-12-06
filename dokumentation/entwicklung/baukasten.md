@@ -32,9 +32,9 @@ In `src/vcl/qt/widgets/bausteine/` liegen die Bausteine, die an vielen Stellen g
 | 3 Aussehen (Farbe, Rand, Radius, Pfeil, Auswahlfarbe) | Stylesheet-Regeln `QComboBox`, `QMenu` | `vcl/qt/widgets/bausteine/farben/thema/thema.py` | zentral; keine Farben in Widget-Stylesheets |
 | 4 Bausteine | `Auswahlfeld`, `Schriftauswahl`, `MenueListe` (und `RasterAuswahl`, `GalerieAuswahl`, Kopf-Dropdowns), Reiter-Dropdown der `FlacheReiterLeiste` (`ReiterDropdown`), Überlaufmenü „•••“ der `UeberlaufLeiste` | `vcl/qt/widgets/menues/dropdown/`, Reiterleisten in `vcl/qt/widgets/bausteine/interaktion/felder/` | bauen auf 1–3 auf |
 
-**Verbindlich (Eigentümer):** Jedes Dropdown-Menü, jedes aufklappende Fenster, jeder Menüknopf und jedes Auswahlfeld gehört in dieses Paket; der Aufrufort entscheidet nie. Die aufrufende Funktion legt nur fest, *was* ein Menü enthält und *welche Aktion* läuft; *wie* es aufgebaut ist und sich öffnet, steht im Paket. Neue Menüs entstehen nur aus `MenueListe`, neue Auswahlfelder nur aus `Auswahlfeld`/`Schriftauswahl`, Knöpfe mit Menü nur aus `DropdownKnopf`/`DropdownTaste` (`menue_setzen`). Wächter (lokal) in `tests/oberflaeche/test_popup_lage.py`: kein rohes `QMenu(`, kein `addMenu("Text")`, kein `QComboBox(`, kein `setMenu(`/`setPopupMode(`/`setParent(…, Qt.Popup)` außerhalb des Pakets (Besitz über `menue_setzen(…, besitzen=True)`, Untermenü eines anderen Knopfes über `MenueListe.untermenue_einhaengen`), keine Dropdown-Größe und keine Dropdown-Farben außerhalb von Paket und Thema. Alle Stellen auf einen Blick: `dokumentation/architektur/dropdown-bestand.md` (erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py`).
+**Verbindlich (Eigentümer):** Jedes Dropdown-Menü, jedes aufklappende Fenster, jeder Menüknopf und jedes Auswahlfeld gehört in dieses Paket; der Aufrufort entscheidet nie. Die aufrufende Funktion legt nur fest, *was* ein Menü enthält und *welche Aktion* läuft; *wie* es aufgebaut ist und sich öffnet, steht im Paket. Neue Menüs entstehen nur aus `MenueListe`, neue Auswahlfelder nur aus `Auswahlfeld`/`Schriftauswahl`, Knöpfe mit Menü nur aus `DropdownKnopf`/`DropdownTaste` (`menue_setzen`). Wächter: kein rohes `QMenu(`, kein `addMenu("Text")`, kein `QComboBox(`, kein `setMenu(`/`setPopupMode(`/`setParent(…, Qt.Popup)` außerhalb des Pakets (Besitz über `menue_setzen(…, besitzen=True)`, Untermenü eines anderen Knopfes über `MenueListe.untermenue_einhaengen`), keine Dropdown-Größe und keine Dropdown-Farben außerhalb von Paket und Thema. Alle Stellen auf einen Blick: `dokumentation/architektur/dropdown-bestand.md`.
 
-**Layoutvarianten statt eigener Stile:** Zeilentasten in Popups sind `dropdown_zeile(taste)` (`vcl/qt/widgets/menues/dropdown/zeile.py`; Regel `QPushButton[dropdownZeile]` in `vcl/qt/widgets/bausteine/farben/thema/thema.py`), die schmale Menüzeile ist `MenueListe.kompakt()` (Regel `QMenu[variante="kompakt"]` im Thema). Weitere Eigenschaften im Thema: `dropdownFenster` (QFrame-Popups), `dropdownTitel` (Kopf, Abschnitt, Kopfzeile), `dropdownKachel` (Kachel, Stil), `dropdownKopf`, `dropdownLink`; Menü-Knopf und -Pfeil gestaltet nur das Thema, die Mini-Leiste hat dort keinen eigenen Stil mehr. Maße der Raster/Galerien/Paletten stehen in `mass.py` (`DROPDOWN_KACHEL`, `DROPDOWN_RASTERZELLE`, `DROPDOWN_FARBKACHEL` …). Neue Varianten entstehen als Eigenschaft + Themenregel, nie als `setStyleSheet` am Aufrufort (Wächter `test_dropdown_zeilen_und_menuemasse_nur_im_thema`).
+**Layoutvarianten statt eigener Stile:** Zeilentasten in Popups sind `dropdown_zeile(taste)` (`vcl/qt/widgets/menues/dropdown/zeile.py`; Regel `QPushButton[dropdownZeile]` in `vcl/qt/widgets/bausteine/farben/thema/thema.py`), die schmale Menüzeile ist `MenueListe.kompakt()` (Regel `QMenu[variante="kompakt"]` im Thema). Weitere Eigenschaften im Thema: `dropdownFenster` (QFrame-Popups), `dropdownTitel` (Kopf, Abschnitt, Kopfzeile), `dropdownKachel` (Kachel, Stil), `dropdownKopf`, `dropdownLink`; Menü-Knopf und -Pfeil gestaltet nur das Thema, die Mini-Leiste hat dort keinen eigenen Stil mehr. Maße der Raster/Galerien/Paletten stehen in `mass.py` (`DROPDOWN_KACHEL`, `DROPDOWN_RASTERZELLE`, `DROPDOWN_FARBKACHEL` …). Neue Varianten entstehen als Eigenschaft + Themenregel, nie als `setStyleSheet` am Aufrufort.
 
 Eine Änderung gehört in die tiefste Stufe, die sie betrifft: Lage in Stufe 1, Maße in Stufe 2, Farbe in Stufe 3. Die Bausteine selbst ändern daran nichts.
 
@@ -56,7 +56,7 @@ Eine neue Form entsteht in `form.py` des Bausteins mit einem Maß aus `vcl/qt/wi
 Maße, Linienbreiten, Radien und Schriftgrößen stehen in `vcl/qt/widgets/bausteine/abstaende/mass.py`, Schriftarten in `vcl/qt/widgets/bausteine/schrift/schriftarten.py`; Gestaltung nur über Rollen (`darstellung.rolle`, Aussehen in `vcl/qt/widgets/bausteine/farben/oberflaeche_regeln.py`).
 Die Knöpfe haben zusätzlich Optionen wie `umschaltbar=`, `hand=`, `ohne_rand=`, `symbol_merken=` (Symbol folgt dem Themenwechsel), `symbolfarbe=`, `groesse=` und `objektname=`/`rolle=`;
 das Eingabefeld hat `passwort=`, die Option hat `gruppe=`.
-Wächter: `vcl/qt/widgets/bausteine/zustaende/pruefung/darstellung_waechter.py` mit `tests/architektur/test_darstellung_baukasten.py`. Er meldet direkt gebaute Bedienelemente und Rahmen, `QGridLayout`,
+Wächter: `vcl/qt/widgets/bausteine/zustaende/pruefung/darstellung_waechter.py`. Er meldet direkt gebaute Bedienelemente und Rahmen, `QGridLayout`,
 eigene `setStyleSheet`, Farbtexte, feste Zahlen (außer 0, 1, -1; Halbieren erlaubt) und Schriftartnamen. `DARSTELLUNG_NOCH_NICHT_UMGESTELLT` (Datei → Anzahl) darf nur kleiner werden.
 
 ## Regeln
@@ -125,7 +125,6 @@ unten kommt überall von `fussleiste` (`dialog_rahmen.py`), Maße von `EinheitFe
 - **Chips und an/aus-Schalter** (`vcl/qt/widgets/bausteine/interaktion/felder/schalter.py`): `chip_stil` (Auswahl-Chip, gewählt = Akzent), `chip_gruen_stil`, `schalter_an_stil`/`schalter_aus_stil` (Kapseln der Werkbank), `CHIP_B`/`CHIP_H`; Farben zur Laufzeit aus `Farbe`.
 - **Zugängliche Namen** (`vcl/qt/widgets/bausteine/zustaende/geruest/zugaenglichkeit.py`): `NamenFilter` gibt jedem Knopf ohne Namen beim Anzeigen seinen Tooltip als Namen (ohne Tastenkombination); wird einmal in `vcl/qt/fenster/fenster/anwendung.py` eingehängt.
 
-Tests: `tests/oberflaeche/test_baukasten.py`.
 
 ## Zusatzfenster in der Seitenleiste
 
@@ -158,12 +157,10 @@ Form, SmartArt, WordArt, Diagramm, Piktogramm, Formel, Deckblatt, Baustein, Inha
 Beschriftung, Querverweis, Empfänger, Seriendruckfeld, Felder zuordnen, Wörter zählen, Wasserzeichen). Breite Fenster (Hyperlink,
 Inhaltsverzeichnis, Diagramm) stellen ihre Spalten in `kompakt_machen()` untereinander (ein so senkrecht gestelltes `QHBoxLayout` lässt
 `schmal_machen` in Ruhe). Was in der Vorlage rechts daneben steht (Vorschau, „Übernehmen für“), steht in der Seitenleiste darunter;
-Vorschaubilder verkleinern sich mit der Breite. Ebenfalls auf `FormularGitter`/`FlussLayout` umgebaut: Umschlag, Etiketten, Seriendruck, Regel, Quelle, Textmarke, Quellen verwalten, Formularfeld, Silben farbig (Test in `test_fenster_seitenleiste_weitere.py`). Weitere Fenster (Register anpassen, Symbole, Benutzeroberfläche, Lesehilfe, Welche Hilfe wann, Abfragen, Diagrammdaten, Tabelleneigenschaften, Bild zuschneiden): `tests/oberflaeche/test_fenster_seitenleiste_weitere.py`. Prüfung: `tests/oberflaeche/test_fenster_seitenleiste.py` prüft jedes Fenster bei 444 und bei 300 px,
-nichts darf links oder rechts herausragen. Neue Seitenleisten-Fenster dort in `FENSTER` eintragen.
+Vorschaubilder verkleinern sich mit der Breite. Ebenfalls auf `FormularGitter`/`FlussLayout` umgebaut: Umschlag, Etiketten, Seriendruck, Regel, Quelle, Textmarke, Quellen verwalten, Formularfeld, Silben farbig. Weitere Fenster (Register anpassen, Symbole, Benutzeroberfläche, Lesehilfe, Welche Hilfe wann, Abfragen, Diagrammdaten, Tabelleneigenschaften, Bild zuschneiden). Jedes Fenster muss bei 444 und bei 300 px passen, nichts darf links oder rechts herausragen.
 Unterfenster eines Seitenleisten-Fensters (z. B. Diagrammdaten) öffnen über `zeige_unter` im selben Stapel.
 
-Platz in der Seitenleiste: Wer Größen der Seitenleiste braucht, bietet `passe_an(breite, hoehe)` an (`ZusatzPanel` ruft es mit `verfuegbar` und `verfuegbar_hoehe` auf, die die Seitenleiste aus ihrer echten Größe setzt); Beispiele: Farbraster, Rahmenvorschau, Kachelzahl der Nummerierung, Texteffekte. `AngepassteReiter` und der Stapel der KI-Einstellungen richten die Höhe nach der gewählten Seite. Prüfung: `test_seitenleisten_seiten_passen_in_echte_groesse`.
-Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorschau, `schmal_nein` schützt die Kantenknöpfe) und die kleinen Fenster mit `QFormLayout`.
+Platz in der Seitenleiste: Wer Größen der Seitenleiste braucht, bietet `passe_an(breite, hoehe)` an (`ZusatzPanel` ruft es mit `verfuegbar` und `verfuegbar_hoehe` auf, die die Seitenleiste aus ihrer echten Größe setzt); Beispiele: Farbraster, Rahmenvorschau, Kachelzahl der Nummerierung, Texteffekte. `AngepassteReiter` und der Stapel der KI-Einstellungen richten die Höhe nach der gewählten Seite.Auf dem Notbehelf nur noch: Rahmen und Schattierung (bewusst: Spalten mit Vorschau, `schmal_nein` schützt die Kantenknöpfe) und die kleinen Fenster mit `QFormLayout`.
 
 ## Bausteine des Reiters Start
 
@@ -317,7 +314,7 @@ Jeder Baustein liegt in einer eigenen Datei unter `vcl/qt/widgets/objektwerkzeug
 (`diagramm_format_panel.py`) durch Mixins und Komposition. Die Basis (`objektformat_panel.py`, `texteffekt_dialog.py`, `formular_gitter.py`,
 `farbpalette.py`, `schiebe_feld.py`, `linien.py`) bleibt unverändert; Form-Panel, SmartArt-Panel und das Fenster „Texteffekte“ sehen aus wie zuvor
 (Schalter `NUR_DREI_EFFEKTE`, `AUTO_FELDER`, `KOPF_MENUES`, `FOTO` im SmartArt-Panel auf `False`).
-Vorlage: die Fotos in `~/Schreibtisch/Illustrationen/Diagram/`; Abgleich Foto für Foto in `dokumentation/entwicklung/pruefung-illustrationen.md`.
+Vorlage: die Fotos in `~/Schreibtisch/Illustrationen/Diagram/`.
 
 | Baustein | Datei | Aufgabe | Meldet |
 |---|---|---|---|

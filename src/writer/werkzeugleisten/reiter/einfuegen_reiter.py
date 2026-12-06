@@ -1,5 +1,6 @@
-"""Reiter „Einfügen“ in der Anordnung der Vorlagen (Ordner einfuegen/): Deckblatt, Leere Seite ▾, Umbrüche ▾, Tabelle ▾,
-Bild ▾, Formen, Diagramm, Kopf- und Fußzeile, Textfeld ▾, Schnellbausteine ▾, Symbol ▾, Gleichung, Zahl, Hyperlink.
+"""Reiter „Einfügen“ in der Anordnung der WPS-Vorlage: Jeder Abschnitt zwischen zwei Trennstrichen der Vorlage ist eine Gruppe
+(im schmalen Band ein Sammel-Symbol): Seiten | Tabelle bis WPSArt | Symbol, Gleichung | Kommentar, Umschläge | Hyperlink, Lesezeichen |
+Schnellbausteine, Datei, Initial.
 Die Klappmenüs baut ``vcl/qt/fenster/befehle/hauptreiter/einfuegen.py`` (``menue_…Klappe``). Keine Gruppe „Weitere“: was die Vorlage nicht im Band hat, steht in
 den Klappen (Bildschirmfoto und Piktogramm unter Bild, Text aus Datei unter Objekt, eigene Form unter
 Formen); die Tabellen-Eigenschaften im Kontext-Reiter Tabelle."""
@@ -17,33 +18,32 @@ def einfuegen_reiter_bauen(register: dict) -> dict:
         benutzt.add(_name)
         return {s: w for s, w in dict(kn[_name], **kw).items() if w is not None}
 
-    formulare = _k("formfeld", "Formulare", gross=True, menue=[
-        {"name": "Textfeld", "tun": "formTextfeld"}, {"name": "Auswahlliste", "tun": "formAuswahl"},
-        {"name": "Datumsfeld", "tun": "formDatum"}, {"name": "Kontrollkästchen", "tun": "formKasten"},
-        {"name": "Schaltfläche", "tun": "formKnopf"}, {"trenner": True}, {"name": "Felder zurücksetzen", "tun": "formLeeren"}])
     gruppen = [
         {"name": "Seiten", "reihenfolge": True, "knoepfe": [
-            nimm("Deckblatt", gross=True, klappe="deckblattKlappe", tun=None),
-            nimm("Leere Seite", text=True, tun="leereSeite", klappe="leereSeiteKlappe", menue=None),
-            nimm("Seitenumbruch", name="Umbrüche", text=True, klappe="umbruecheKlappe")]},
-        {"name": "Tabellen", "reihenfolge": True, "knoepfe": [
-            nimm("Tabelle einfügen", name="Tabelle", gross=True)]},
-        {"name": "Illustrationen", "reihenfolge": True, "knoepfe": [
-            nimm("Bild", gross=True, klappe="bildKlappe"), nimm("Formen", gross=True, tun=None, klappe="formenKlappe"),
-            nimm("Diagramm", text=True, klappe="diagrammKlappe"), nimm("SmartArt", text=True)]},
-        {"name": "Kopf- und Fußzeile", "kachel": "Kopf-/Fußzeile", "reihenfolge": True, "knoepfe": [
-            nimm("Kopf- und Fußzeile", gross=True), nimm("Seitenzahl", gross=False, text=True, tun=None),
+            nimm("Leere Seite", gross=True, tun="leereSeite", klappe="leereSeiteKlappe", menue=None),
+            nimm("Deckblatt", name="Deckblätter", gross=False, text=True, klappe="deckblattKlappe", tun=None),
+            nimm("Seitenumbruch", name="Umbrüche", text=True, klappe="umbruecheKlappe"),
+            nimm("Seitenzahl", gross=False, text=True, tun=None),
+            nimm("Kopf- und Fußzeile", gross=False, text=True),
             _k("wasserzeichen", "Wasserzeichen", text=True, klappe="wasserzeichenKlappe")]},
-        {"name": "Text", "kachel": "Textobjekte", "reihenfolge": True, "knoepfe": [
+        {"name": "Objekte", "kachel": "Tabellen & Bilder", "reihenfolge": True, "knoepfe": [
+            nimm("Tabelle einfügen", name="Tabelle", gross=True), nimm("Bild", gross=True, klappe="bildKlappe"),
+            _k("objekte", "Dokument", "dateiObjekt", gross=True),
+            nimm("Formen", gross=True, tun=None, klappe="formenKlappe"),
             nimm("Textfeld", gross=True, klappe="textfeldKlappe"), nimm("WordArt", gross=True, tun=None, klappe="wordartKlappe"),
-            nimm("Datum und Uhrzeit", gross=False, text=True),
-            _k("objekte", "Objekt", None, text=True, menue=[{"name": "Objekt einfügen", "tun": "objekt"}, {"name": "Objekt aus Datei", "tun": "dateiObjekt"}]),
-            nimm("Initiale", text=False), _k("baustein", "Schnellbausteine", text=False, klappe="schnellbausteineKlappe")]},
+            nimm("Diagramm", text=True, klappe="diagrammKlappe"), nimm("SmartArt", text=True)]},
         {"name": "Symbole", "kachel": "Symbole & Formeln", "reihenfolge": True, "knoepfe": [
-            nimm("Sonderzeichen", name="Symbol", gross=True, tun=None, klappe="symbolKlappe"), nimm("Formel", name="Gleichung", gross=False, text=True, klappe="gleichungKlappe"),
+            nimm("Sonderzeichen", name="Symbol", gross=True, tun=None, klappe="symbolKlappe"),
+            nimm("Formel", name="Gleichung", gross=True, klappe="gleichungKlappe"),
             _k("zahl", "Zahl", "zahl", text=True)]},
+        {"name": "Kommentar & Post", "reihenfolge": True, "knoepfe": [
+            _k("kommentarneu", "Kommentar", "kommentar", True), _k("briefumschlag", "Umschläge", "umschlaege", True)]},
         {"name": "Links", "kachel": "Verknüpfungen", "reihenfolge": True, "knoepfe": [
-            nimm("Hyperlink", gross=False, text=True), nimm("Lesezeichen / Textmarke", name="Lesezeichen", gross=False, text=True)]},
-        {"name": "Formulare", "reihenfolge": True, "knoepfe": [formulare]},
+            nimm("Hyperlink", gross=True), nimm("Lesezeichen / Textmarke", name="Lesezeichen", gross=True)]},
+        {"name": "Text", "kachel": "Textobjekte", "reihenfolge": True, "knoepfe": [
+            _k("baustein", "Schnellbausteine", gross=True, klappe="schnellbausteineKlappe"),
+            _k("objekte", "Datei Objekt", None, text=True, klappe="dateiObjektKlappe"),
+            nimm("Initiale", name="Initial", text=True)]},
     ]
+    benutzt.update(("Datum und Uhrzeit", "Text aus Datei"))
     return dict(tab, gruppen=gruppen)

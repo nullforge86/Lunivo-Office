@@ -192,6 +192,25 @@ class BandGruppenBaustein:
         groesse.activated.connect(lambda _i: self.b.ttGroesse(groesse.currentText()))
         groesse.lineEdit().returnPressed.connect(lambda: self.b.ttGroesse(groesse.currentText()))
         self.felder.update(tt_font=font, tt_groesse=groesse)
+        self._schrift_zeilen(g, inhalt, font, groesse)
+
+    def _knoepfe_tab_schrift(self, g: dict, inhalt: RasterZeile):
+        """Tabellentools: Schriftname und -größe mit Live-Vorschau wie im Reiter „Start“ (eigene Felder ``tab_font``/``tab_groesse``)."""
+        vs = self.b.w.vorschau
+
+        def _zu_pt(t):
+            try:
+                return float(t.replace(",", "."))
+            except ValueError:
+                return None
+        font = schrift_feld(VorschauFontCombo(lambda n: vs.zeigen(lambda e: e.schriftart_setzen(n)), vs.ende))
+        groesse = groesse_feld(VorschauCombo(lambda t: (pt := _zu_pt(t)) is not None and vs.zeigen(lambda e: e.schriftgroesse_setzen(pt)), vs.ende))
+        font.setAccessibleName("Schriftart"); groesse.setAccessibleName("Schriftgröße")
+        self.felder.update(tab_font=font, tab_groesse=groesse)
+        self._schrift_zeilen(g, inhalt, font, groesse)
+
+    def _schrift_zeilen(self, g: dict, inhalt: RasterZeile, font: QWidget, groesse: QWidget) -> None:
+        """Oben Schriftname und -größe, darunter die Knöpfe der Gruppe zeilenweise."""
         zeilen, aktuell = [], []
         for e in g["knoepfe"]:
             if e.get("zeilenumbruch"):
@@ -347,7 +366,8 @@ class BandGruppenBaustein:
         self.felder[vor + "verhaeltnis"] = verhaeltnis
         inhalt.addWidget(host, 0, Qt.AlignTop)
 
-    _FELDER_BAUER = {"raender": "_knoepfe_raender", "masse": "_knoepfe_masse", "zeile": "_knoepfe_schrift", "tt_zeile": "_knoepfe_tt_schrift"}
+    _FELDER_BAUER = {"raender": "_knoepfe_raender", "masse": "_knoepfe_masse", "zeile": "_knoepfe_schrift", "tt_zeile": "_knoepfe_tt_schrift",
+                     "tab_zeile": "_knoepfe_tab_schrift"}
 
     def _knoepfe(self, g: dict, inhalt: RasterZeile):
         art = g.get("felder")

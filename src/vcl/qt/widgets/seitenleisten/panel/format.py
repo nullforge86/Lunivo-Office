@@ -3,17 +3,16 @@ from __future__ import annotations
 
 from vcl.qt.widgets.objektwerkzeuge.bild import BildAlternativtextPanel
 from vcl.qt.widgets.objektwerkzeuge.diagramme import DiagrammFormatPanel, SmartArtFormatPanel
-from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
 from vcl.qt.widgets.dialoge.formatierung import ObjektFormatPanel, TexteffektPanel
 from PySide6.QtWidgets import QSizePolicy, QWidget
-from PySide6.QtCore import Qt
+from vcl.qt.widgets.seitenleisten.bereiche import bereichstitel
+from writer.funktionen.seitenbereiche import bereichskatalog
 from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from vcl.qt.widgets.bausteine.felder import alle_flach
 from vcl.qt.widgets.bausteine.farben import eigenschaft
 from vcl.qt.widgets.bausteine.zustaende import felder_angleichen
 from vcl.qt.widgets.bausteine.zustaende import panel_kopf
 from vcl.qt.widgets.seitenleisten.panel.zusatz_panel import zusatz_knopf
-import vcl.qt.widgets.bausteine.symbole as _ic
 
 
 class SchreibhilfeFormat:
@@ -44,11 +43,7 @@ class SchreibhilfeFormat:
         """Der gemeinsame Rahmen der Bereiche „Formatierung“: Kopf mit „Formatierung ▾“, Anheften und Schließen, darunter das Panel."""
         host = QWidget(); eigenschaft(host, reiterart="flach")        # dieselben flachen Reiter wie in den anderen Seitenleistenfenstern
         v = _spalte("kein", host)
-        titel = DropdownKnopf(); titel.setText("Formatierung"); titel.setAutoRaise(True)
-        titel.setToolButtonStyle(Qt.ToolButtonTextBesideIcon); titel.setIcon(_ic.symbolbild("chevron-down", 12))           # der Pfeil „▾“ ist sichtbar: das Titelmenü
-        titel.setLayoutDirection(Qt.RightToLeft)   # Symbol hinter dem Text
-        tf = titel.font(); tf.setBold(True); tf.setPointSizeF(tf.pointSizeF() + 1); titel.setFont(tf)       # Titel wie in der Titelzeile der anderen Seitenleistenfenster
-        titel.menue_setzen(self._bereiche_menue(titel, menue_text), geteilt=False)
+        titel = bereichstitel(self, bereichskatalog.FORMATIERUNG)
         anheften = zusatz_knopf("pin", "Anheften: der Bereich folgt der Markierung und bleibt offen", None, "Anheften"); anheften.setCheckable(True)
         zu = zusatz_knopf("x", "Schließen", self._format_schliessen)
         stretch = QWidget(); stretch.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)

@@ -1,0 +1,8 @@
+{
+  "_hinweis": "Die Fensterknöpfe oben rechts. Reihenfolge und Aussehen bestimmt das System (button-layout und Fensterthema, siehe system/plattform/fenstertheme.py); hier stehen nur Zuordnungen. funktion: Name des Knopfes im Fenstermanager; aktion: Schlüssel in fensterpunkte_aktionen.py; symbol/symbol_alt: Name im Symbolthema, falls das Fensterthema keine Knopfbilder hat (symbol_alt gilt, solange das Fenster maximiert ist); text/text_alt: Schlüssel in texte.json (text_alt gilt, solange das Fenster maximiert ist).",
+  "knoepfe": [
+    {"name": "minimieren", "funktion": "minimize", "aktion": "minimieren", "symbol": "window-minimize-symbolic", "text": "fenster.minimieren"},
+    {"name": "maximieren", "funktion": "maximize", "aktion": "maximieren", "symbol": "window-maximize-symbolic", "symbol_alt": "window-restore-symbolic", "text": "fenster.maximieren", "text_alt": "fenster.wiederherstellen"},
+    {"name": "schliessen", "funktion": "close", "aktion": "schliessen", "symbol": "window-close-symbolic", "text": "fenster.schliessen"}
+  ]
+}

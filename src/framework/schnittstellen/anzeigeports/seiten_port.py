@@ -33,10 +33,12 @@ class KopfFussBearbeiterPort(Protocol):
 
     def abschnitt_springen(self, richtung: int) -> bool: ...
 
-    def tabstopp_einfuegen(self) -> None: ...
+    def tabstopp_einfuegen(self, marke: str) -> None: ...
 
 
 class SeitenPort(Protocol):
+    kennung: int                            # Kennung des Dokuments für die Befehle des Frameworks
+
     def abschnitt_nr(self) -> int:
         """Nummer des Abschnitts an der Schreibmarke (ab 0)."""
 

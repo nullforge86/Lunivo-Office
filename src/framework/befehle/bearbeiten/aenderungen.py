@@ -424,6 +424,19 @@ def objekt_ebene(kennung: int, objekt_id: int, wohin: str) -> bool:
     return _tun(kennung, lambda s: s.objekt_ebene(objekt_id, wohin))
 
 
+def objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) -> bool:
+    """Frei positionierte Objekte ein- oder ausblenden (ein Rückgängig-Schritt). → ``False``, wenn sich nichts ändert."""
+    ziele = [o.id for o in _sitzung(kennung).dokument.objekte.values() if o.id in objekt_ids and o.versteckt == sichtbar]
+    if not ziele:
+        return False
+
+    def tat(s):
+        with s.gruppe("Objekte einblenden" if sichtbar else "Objekte ausblenden"):
+            for objekt_id in ziele:
+                s.objekt_aendern(objekt_id, versteckt=not sichtbar)
+    return _tun(kennung, tat)
+
+
 def objekt_zu_inline(kennung: int, objekt_id: int) -> bool:
     return _tun(kennung, lambda s: s.objekt_zu_inline(objekt_id))
 

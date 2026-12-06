@@ -3,10 +3,15 @@
 Ein Baustein von ``KontextBefehle`` (``vcl/qt/fenster/befehle/kontextreiter/kontext.py``)."""
 from __future__ import annotations
 
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QCursor
+from vcl.qt.widgets.bausteine.abstaende import ICON_GROSS
+from vcl.qt.widgets.bausteine.symbole import raster_symbol, umbruch_zeichner
 from vcl.qt.fenster.befehle.hilfen import FreiMenue
 import vcl.qt.rendering.formen.bildbearbeitung as BL
-from vcl.qt.widgets.menues.dropdown import MenueListe
+from vcl.qt.rendering import wordart as textfx
+from vcl.qt.widgets.dialoge.formatierung import WEICH_STUFEN, ObjektFormatPanel
+from vcl.qt.widgets.menues.dropdown import MenueListe, VoreinstellungMenue
 
 
 class ZeichenToolsBefehle:
@@ -33,12 +38,19 @@ class ZeichenToolsBefehle:
     def kann_klappe_zeichenFuellung(self) -> bool:
         return bool(self.ed) and self.ed.objekt_art() != "diagramm"
 
+    # ---- Die Textknöpfe am Ende der Leiste (Stile voreinstellen, Grafik füllen, Texteffekte) wirken nur auf WordArt und Textfelder, sonst grau.
+    def kann_klappe_ttStile(self) -> bool:
+        return self.tt_art() is not None
+
+    def kann_klappe_ttTextfuellung(self) -> bool:
+        return self.tt_art() is not None
+
+    def kann_klappe_ttTexteffekte(self) -> bool:
+        return self.tt_art() is not None
+
     def menue_zeichenAusrichten(self):
-        m = MenueListe()
-        for schl, text in (("links", "Links ausrichten"), ("mitte", "Waagerecht zentrieren"), ("rechts", "Rechts ausrichten"),
-                           ("oben", "Oben ausrichten"), ("mittig", "Senkrecht zentrieren"), ("unten", "Unten ausrichten")):
-            m.eintrag(text, lambda s=schl: self.zeichenAusrichten(None, s))
-        return m
+        """Dasselbe Menü mit Bildern wie im Reiter Seitenlayout (``menue_ausrichtenKlappe``): sechs Ausrichtungen, Verteilen, Gleiche Größe, Gitternetzlinien."""
+        return self.menue_ausrichtenKlappe()
 
     def menue_zeichenDrehen(self):
         m = MenueListe()
@@ -57,6 +69,53 @@ class ZeichenToolsBefehle:
         e, z = self._zeichen()
         if z is not None:
             e._frei_effekte()
+
+    def _zeichen_effekt_setzen(self, **teile):
+        """Einen Teil der Effekte (``None`` nimmt ihn weg) der gewählten freien Form setzen."""
+        e, z = self._zeichen()
+        if z is None or z[0] != "frei":
+            self.w.lbl_msg.setText("Bitte zuerst eine Form markieren.")
+            return
+        fx = dict(z[2].get("fx") or {})
+        for schl, v in teile.items():
+            if v is None:
+                fx.pop(schl, None)
+            else:
+                fx[schl] = dict(v)
+        BL.format_setzen(e, z, fx=fx)
+
+    def menue_zeichenEffekteKlappe(self):
+        """Menü am Knopf „Formeffekte“ wie in der Vorlage: Schatten, Spiegelung, Leuchteffekt (mit Bildchen), Weiche Kanten, 3D-Drehung und
+        „Weitere Effekte …“ (die Seitenleiste „Formatierung“)."""
+        m = MenueListe()
+        setzen = self._zeichen_effekt_setzen
+
+        def untermenue(titel: str, keine: str) -> VoreinstellungMenue:
+            u = VoreinstellungMenue(m, keine=(keine, textfx.form_kachel_icon({}))); u.setTitle(titel); m.addMenu(u)
+            return u
+        sc = untermenue("Schatten", "Kein Schatten")                         # die Bildchen zeigen die Form selbst mit dem Effekt, nicht ein „A“
+        sv = textfx.schatten_vorgaben()
+        for abschnitt in ("Außen", "Innen", "Perspektive"):
+            sc.abschnitt(abschnitt, [(str(i), textfx.form_kachel_icon({"schatten": s}), n) for i, (a, n, s) in enumerate(sv) if a == abschnitt], 3)
+        sc.gewaehlt.connect(lambda k: setzen(schatten=sv[int(k)][2] if k else None))
+        sp = untermenue("Spiegelung", "Keine Spiegelung")
+        rv = textfx.reflektion_vorgaben()
+        sp.abschnitt("Spiegelungsvarianten", [(str(i), textfx.form_kachel_icon({"reflektion": r}), n) for i, (n, r) in enumerate(rv)], 3)
+        sp.gewaehlt.connect(lambda k: setzen(reflektion=rv[int(k)][1] if k else None))
+        le = untermenue("Leuchteffekt", "Kein Leuchteffekt")
+        lv = textfx.leuchten_vorgaben()
+        le.abschnitt("Leuchtvarianten", [(str(i), textfx.form_kachel_icon({"leuchten": g}), n) for i, (n, g) in enumerate(lv)], 6)
+        le.gewaehlt.connect(lambda k: setzen(leuchten=lv[int(k)][1] if k else None))
+        weich = m.untermenue("Weiche Kanten")
+        weich.eintrag("Keine weichen Kanten", lambda: setzen(weich=None), symbol=ObjektFormatPanel.weich_symbol(0))
+        for stufe in WEICH_STUFEN:
+            weich.eintrag(f"{stufe:g} Punkt".replace(".", ","), lambda s=stufe: setzen(weich={"radius": s}), symbol=ObjektFormatPanel.weich_symbol(stufe))
+        dreh = m.untermenue("3D-Drehung")
+        dreh.eintrag("Keine Drehung", lambda: self._zeichen_effekt_setzen(drehung=None))
+        dreh.eintrag("Weitere 3D-Drehung …", self.zeichenEffekte)
+        m.addSeparator()
+        m.eintrag("Weitere Effekte …", self.zeichenEffekte)
+        return m
 
     def zeichenFormatUebertragen(self, k=None):
         e, z = self._zeichen()
@@ -83,6 +142,23 @@ class ZeichenToolsBefehle:
     def zeichenVorn(self, k=None): self.zeichenEbene(None, "vor")
 
     def zeichenHinten(self, k=None): self.zeichenEbene(None, "hinter")
+
+    # Textumbruch Stil wie in der Vorlage: Liste mit Bildchen (Schlüssel des Popups ``LayoutOptionenObjekt``, Beschriftung der Vorlage)
+    UMBRUCH_MENUE = (("textfluss", "Mit Text in Zeile"), ("quadrat", "Quadrat"), ("passend", "Eng"), ("hinter", "Hinter den Text"),
+                     ("vor", "Vor den Text"), ("obenunten", "Oben und unten"), ("transparent", "Durch"))
+
+    def _zeichen_umbruch_setzen(self, art: str):
+        e, z = self._zeichen()
+        if z is not None:
+            BL.anwenden(e, z, {"umbruch": art})
+
+    def menue_zeichenUmbruchKlappe(self):
+        m = MenueListe()
+        for art, text in self.UMBRUCH_MENUE:
+            m.eintrag(text, lambda a=art: self._zeichen_umbruch_setzen(a), symbol=raster_symbol(umbruch_zeichner(art), QSize(ICON_GROSS, ICON_GROSS)))
+        m.trenner()
+        m.eintrag("Weitere Layoutoptionen …", self.zeichenLayout)
+        return m
 
     def zeichenUmbruch(self, k=None):
         e, z = self._zeichen()

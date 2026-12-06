@@ -64,7 +64,8 @@ class TextZeichenAktionen:
         """„Formatvorlagen und Formatierung“: die Liste aller Formatvorlagen in der rechten Seitenleiste (wie der Bereich der Vorlage)."""
         if not self.ed:
             return
-        ausfuehren(FormatvorlagenBereich(self.w, self.w.current_editor, self.w.stil_anwenden, self.neueFormatvorlage))
+        ausfuehren(FormatvorlagenBereich(self.w, self.w.current_editor, self.w.stil_anwenden, self.neueFormatvorlage,
+                                         aktualisieren=self.formatvorlageAusAuswahl, aendern=self.formatvorlageAendern))
 
     def objekteWaehlen(self, k=None):
         """Springt zum nächsten Bild im Text und markiert es (dann erscheinen die Bildtools)."""

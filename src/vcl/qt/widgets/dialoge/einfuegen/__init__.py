@@ -12,6 +12,7 @@ from .felder_dialog import FelderDialog
 from .form_dialog import FormDialog
 from .formular_dialog import FormFeldDialog
 from .hyperlink_dialog import HyperlinkDialog
+from .initiale_dialog import InitialeDialog
 from .objekt_dialog import ObjektDialog
 from .piktogramm_dialog import PiktogrammDialog
 from .seitenzahl_dialog import SeitenzahlDialog
@@ -24,5 +25,5 @@ from .wasserzeichen_fenster import WasserzeichenDialog
 from .word_art_dialog import WordArtDialog
 
 __all__ = ["AutoTextDialog", "BausteinDialog", "BereichWahl", "DatumDialog", "DeckblattDialog", "DiagrammDatenDialog", "DiagrammDialog", "FelderDialog",
-           "FormDialog", "FormFeldDialog", "FormelDialog", "HyperlinkDialog", "ObjektDialog", "PiktogrammDialog", "SeitenzahlDialog", "SmartArtDialog",
+           "FormDialog", "FormFeldDialog", "FormelDialog", "HyperlinkDialog", "InitialeDialog", "ObjektDialog", "PiktogrammDialog", "SeitenzahlDialog", "SmartArtDialog",
            "SmartArtDialogFoto", "SonderzeichenDialog", "SymbolDaten", "TrennerDialog", "WasserzeichenDialog", "WordArtDialog", "ZahlDialog"]

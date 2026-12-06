@@ -12,11 +12,12 @@ from PySide6.QtWidgets import QAbstractScrollArea, QApplication, QScrollArea, QW
 
 from writer.funktionen import ansicht as AN
 from writer.funktionen import bearbeiten as ST
+from writer.funktionen.schutz import schutzsteuerung
 from writer.werte import Punkt, Stelle
 from writer.werte import mm_zu_px as mm_to_px
 from writer.anbindung import blatt_abstand_px
 from vcl.qt.widgets.bausteine.farben import Farbe
-from vcl.qt.widgets.bausteine.farben import AUTOR_FARBEN, WELLEN_FARBE, WELLEN_STANDARD
+from vcl.qt.widgets.bausteine.farben import AUTOR_FARBEN, BEREICH_FREI, WELLEN_FARBE, WELLEN_STANDARD
 from vcl.qt.widgets.bausteine.abstaende import BLATTSCHATTEN_VERSATZ, BLATTSCHATTEN_WEITE
 from vcl.qt.widgets.bausteine.rahmen import blattschatten
 
@@ -82,6 +83,8 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         self.wellen: list = []                        # Funde der Schreibhilfe (``ProofingIssue``) als Wellenlinien
         self.suchtreffer: list = []                   # Fundstellen als Stellen im Rohtext
         self.formatzeichen = (False, False)           # Absatzmarken, Leerzeichen und Tabulatoren zeigen
+        self.freie_bereiche = False                    # bearbeitbare Bereiche eines geschützten Dokuments hinterlegen
+        self._freie_flaechen: tuple = (None, ())       # (Layout, Flächen dazu)
         self.zoom = 1.0
         self.setFocusPolicy(Qt.StrongFocus)
         self.setCursor(Qt.IBeamCursor)
@@ -134,7 +137,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         ``zeilenluft`` und ``versteckt`` (ausgeblendeten Text zeigen)."""
         neu_setzen = False
         for k, v in werte.items():
-            if k in ("textgrenzen", "gitter", "zeilenfokus", "papier", "lesefokus"):
+            if k in ("textgrenzen", "gitter", "zeilenfokus", "papier", "lesefokus", "freie_bereiche"):
                 setattr(self, k, v)
             elif AN.layout_option_setzen(self.kennung, k, v):
                 neu_setzen = True
@@ -321,6 +324,14 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         c[i] = (schluessel, bild)
         return bild
 
+    def _freie_zeichnen(self, p: QPainter, erg, i: int) -> None:
+        """Bearbeitbare Bereiche des geschützten Dokuments auf Blatt ``i`` (Blattkoordinaten bei Zoom 1)."""
+        if self._freie_flaechen[0] is not erg:
+            self._freie_flaechen = (erg, schutzsteuerung.flaechen(self.kennung))
+        for seite, (x, y, breite, hoehe) in self._freie_flaechen[1]:
+            if seite == i:
+                p.fillRect(QRectF(x, y, breite, hoehe), QColor(BEREICH_FREI))
+
     def paintEvent(self, ev) -> None:
         erg = self.ergebnis()
         if self._ueberlagerungscache_erg is not erg:
@@ -348,6 +359,8 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
             p.setClipRect(blatt)
             p.translate(blatt.topLeft())
             p.scale(self.zoom, self.zoom)
+            if self.freie_bereiche:
+                self._freie_zeichnen(p, erg, i)
             self.objekt_zeichnen(p, i)                                     # Griffe und Rahmen zum Bedienen des gewählten Objekts
             p.restore()
             if marke is not None and marke[0] == i and self._an and self.hasFocus() and not self.nur_lesen and auswahl_leer:

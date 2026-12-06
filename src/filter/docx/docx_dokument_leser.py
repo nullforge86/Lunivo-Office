@@ -30,6 +30,8 @@ from filter.docx.docx_leser_noten import LeserNoten
 from filter.docx.docx_leser_objekte import LeserObjekte
 from filter.docx.docx_leser_seite import LeserSeite
 from filter.docx.docx_leser_tabelle import LeserTabelle
+from filter.docx.docx_schutz import lesen as schutz_lesen
+from filter.docx.docx_schemas import lesen as schemas_lesen
 from filter.docx.import_grenzen import pruefe_paket
 
 
@@ -46,6 +48,7 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
         self.nummern = self._nummerierung()
         self.listen: dict = {}
         self.vorlagen = False
+        self.initiale_wartet = None                     # großer Buchstabe einer Initiale (``dropCap``), der zum nächsten Absatz gehört
         self.umbruch_naechster = False                  # Seitenumbruch am Ende eines Absatzes: der nächste beginnt auf neuer Seite
         self.bilder = 0
         self.standard_stil = self.stile.standard
@@ -81,6 +84,10 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
         for kind in body:
             n = _name(kind)
             if n == "p":
+                ini = self.initiale_lesen(kind)
+                if ini is not None:                                     # Initiale: der Buchstabe kommt in den folgenden Absatz
+                    self.initiale_wartet = ini
+                    continue
                 aktuell.append(self.absatz(kind, ende_ok=True))
                 if kind.find(f"{_W}pPr/{_W}sectPr") is not None:        # der Absatz beschließt einen Abschnitt
                     teile.append(aktuell)
@@ -123,6 +130,12 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
         kern = self.d.core_properties
         meta = {"title": kern.title or "", "author": kern.author or ""}
         dok.eigenschaften.update({k: v for k, v in meta.items() if v})
+        schutz = schutz_lesen(self.d.settings.element)
+        if schutz:
+            dok.eigenschaften["schutz"] = schutz
+        schemas = schemas_lesen(self.d.settings.element)
+        if schemas:
+            dok.eigenschaften["xml_schemas"] = schemas
         hinweis = hinweis_erhalten(dok)
         if hinweis:
             self.report.warn(hinweis)

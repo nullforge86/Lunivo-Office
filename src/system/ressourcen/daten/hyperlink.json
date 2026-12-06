@@ -1,0 +1,17 @@
+{
+  "_hinweis": "Das Hyperlink-Fenster. ziele: Reihenfolge, Text (Schlüssel in texte.json) und Symbol der Einträge in der Seitenleiste; die Stelle in der Liste ist zugleich die Nummer der Seite. gruppen: Art eines Verweisziels im Dokument → Text der Gruppe. knoepfe: Form, Text, Hinweis und Symbol der beiden Knöpfe (knopf_aus_daten).",
+  "titel": "hyperlink.titel",
+  "ziele": [
+    {"schluessel": "datei", "text": "hyperlink.ziel.datei", "symbol": "kette"},
+    {"schluessel": "dokument", "text": "hyperlink.ziel.dokument", "symbol": "textmarke"},
+    {"schluessel": "mail", "text": "hyperlink.ziel.mail", "symbol": "briefumschlag"}
+  ],
+  "gruppen": {
+    "Überschrift": "hyperlink.gruppe.ueberschriften",
+    "Textmarke": "hyperlink.gruppe.textmarken"
+  },
+  "knoepfe": {
+    "quickinfo": {"form": "klein", "text": "hyperlink.quickinfo"},
+    "lesezeichen": {"form": "klein", "text": "hyperlink.lesezeichen", "hinweis": "hyperlink.lesezeichen_hinweis"}
+  }
+}

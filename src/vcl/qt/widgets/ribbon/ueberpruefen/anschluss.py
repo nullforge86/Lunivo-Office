@@ -5,6 +5,7 @@ from __future__ import annotations
 from writer.ueberpruefung.aktionen import (aenderungen_befehle, anzeige_befehle, ist_geschuetzt, kommentare_befehle, markup_befehle, meldungen_an,
     noten_befehle, schutz_hinweis)
 from vcl.qt.widgets.ribbon.ueberpruefen.vorschau_adapter import VorschauAdapter
+from writer.funktionen.schutz import schutzsteuerung
 import vcl.qt.widgets.bausteine.symbole as symbole
 
 
@@ -43,9 +44,9 @@ class UeberpruefenAnschluss:
         return noten_befehle(self._kennung()) if self.ed is not None else None
 
     def _schutz_wert(self) -> str | None:
-        """Der Dokumentschutz des aktuellen Dokumentfensters (``None``, ``lesen``, ``aenderungen``, ``kommentare``)."""
-        t = self.w.current_tab()
-        return getattr(t, "schutz", None) if t else None
+        """Der Dokumentschutz des aktuellen Dokuments (``None``, ``lesen``, ``aenderungen``, ``kommentare``, ``formulare``)."""
+        ed = self.ed
+        return None if ed is None else schutzsteuerung.zustand(ed.kennung).art or None
 
     def _geschuetzt(self, *arten) -> bool:
         """Steht ein Dokumentschutz dieser Art (Überprüfen ▸ Bearbeitung einschränken), Hinweis in der Statusleiste und True."""

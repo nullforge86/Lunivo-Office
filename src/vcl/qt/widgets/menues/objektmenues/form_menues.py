@@ -1,7 +1,7 @@
 """Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeiten“ und die Stilgalerie „Abc“ (nur Aussehen; jede Wahl ruft einen Befehl).
 
-``form_bearbeiten_menue(b)``  Form ändern ▸ (die Formen des Katalogs nach Gruppen, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, siehe ``vcl/qt/rendering/formen/katalog/freiform.py``)
-``formstile_galerie(b)``      sechs Kacheln „Abc“ im Band; der Pfeil öffnet das Raster 6 × 7 (``objekt_menues.formstile``), Wahl ``formStilRaster``
+``form_bearbeiten_menue(b)``  Form ändern ▸ (Raster der Formen des Katalogs nach Gruppen, ``b.menue_formAendernRaster``, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, Kern: ``core/geometrie/freiform.py``)
+``formstile_galerie(b)``      drei Kacheln „Abc“ im Band; der Pfeil öffnet das Raster 6 × 7 (``objekt_menues.formstile``), Wahl ``formStilRaster``
 ``KLAPPEN`` / ``GALERIEN``    melden sie dem Band (``bild_diagramm_menues.py``)
 """
 from __future__ import annotations
@@ -12,22 +12,17 @@ from vcl.qt.widgets.menues.dropdown import MenueListe
 from vcl.qt.widgets.bausteine.abstaende import STIFT_AUSWAHL
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_INNEN_FORM, GROESSE_FORMLINIE_KACHEL, GROESSE_FORMSTIL_KACHEL
 import vcl.qt.rendering.formen.katalog as K
-from vcl.qt.widgets.menues.objektmenues.bild_diagramm_menues import _form_bild
 from vcl.qt.widgets.menues.objektmenues.objekt_menues import formstil_zeichner, formstile_menue
 from vcl.qt.widgets.bausteine.symbole import raster_symbol
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
 
-# Welche sechs Stile die Kacheln im Band zeigen (Reihenfolge wie in der Vorlage: Umriss grün, schwarz, blau, orange, grau, gelb): (Zeile, Spalte) des Rasters
-BAND_STILE = ((0, 6), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4))
+# Welche Stile die Kacheln im Band zeigen (Reihenfolge wie in der Vorlage: Umriss, Voll, Voll mit Verlauf; alle blau): (Zeile, Spalte) des Rasters
+BAND_STILE = ((0, 1), (1, 1), (2, 1))
 
 
 def form_bearbeiten_menue(b) -> MenueListe:
     m = MenueListe()
-    aendern = m.untermenue("Form ändern")
-    for kat, formen in K.KATEGORIEN:
-        sub = aendern.untermenue(kat)
-        for name in formen:
-            sub.eintrag(name, lambda n=name: b.formAendern(None, n), symbol=_form_bild(name))
+    m.einhaengen("Form ändern", b.menue_formAendernRaster())              # wie in der Vorlage ein Raster nach Gruppen, nicht Untermenüs je Gruppe
     m.eintrag("Punkte bearbeiten", lambda: b.formPunkteBearbeiten(),
               tip="Die Punkte der Form ziehen; Rechtsklick löscht einen Punkt, Doppelklick auf eine Kante fügt einen ein")
     return m

@@ -3,13 +3,12 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from PySide6.QtCore import QPointF, QSize, Qt
+from PySide6.QtCore import QSize, Qt
 from PySide6.QtWidgets import QWidget
 
 from writer.funktionen.tabellenstil import OHNE_LINIE, breiten, breitentext
-from vcl.qt.rendering.formen.flaechen import LINIENARTEN, Linie
-from vcl.qt.widgets.bausteine.abstaende import (BILDPUNKTE_JE_PUNKT, BREITE_TABELLENSTIL_LINIENART, BREITE_TABELLENSTIL_STAERKE,
-    GROESSE_LINIENART_AUSWAHL_BILD, ICON_NORMAL)
+from vcl.qt.rendering.formen.flaechen import LINIENARTEN, strich_zeichner
+from vcl.qt.widgets.bausteine.abstaende import BREITE_TABELLENSTIL_LINIENART, BREITE_TABELLENSTIL_STAERKE, GROESSE_LINIENART_AUSWAHL_BILD, ICON_NORMAL
 from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
 from vcl.qt.widgets.bausteine.zustaende import reihe
 import vcl.qt.widgets.bausteine.symbole as symbole
@@ -19,13 +18,12 @@ from vcl.qt.widgets.menues.objektmenues import linien_symbol
 
 
 def _strich(art: str) -> Callable:
+    if art != OHNE_LINIE:
+        return strich_zeichner(art)
+
     def zeichnen(p, rechteck, farbe):
-        if art == OHNE_LINIE:
-            p.setPen(farbe)
-            p.drawText(rechteck, Qt.AlignVCenter | Qt.AlignLeft, "Kein Rahmen")
-            return
-        mitte = QPointF(rechteck.center()).y()
-        Linie(farbe.name(), art=art).zeichne(p, rechteck.left(), mitte, rechteck.right(), mitte, BILDPUNKTE_JE_PUNKT)
+        p.setPen(farbe)
+        p.drawText(rechteck, Qt.AlignVCenter | Qt.AlignLeft, "Kein Rahmen")
     return zeichnen
 
 

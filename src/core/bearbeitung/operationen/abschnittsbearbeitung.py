@@ -70,6 +70,17 @@ class AbschnittTeil:
         self._beruehrt(*(b.id for b in neu.bloecke))
         return n + 1
 
+    @schritt("Abschnitt voranstellen", "abschnitt")
+    def abschnitt_voranstellen(self, seite: PageSettings) -> int:
+        """Stellt vor den ersten Abschnitt einen neuen mit einem leeren Absatz und eigener Seiteneinrichtung; der bisherige Anfang beginnt
+        auf der nächsten Seite. Gibt die Id des leeren Absatzes zurück."""
+        absatz = Absatz(self._id())
+        neu = Abschnitt(self._id(), [absatz], seite.copy(), "naechste")
+        self._attr(self.dokument.abschnitte[0], "beginn", "naechste")
+        self._liste(self.dokument.abschnitte, 0, 0, [neu])
+        self._beruehrt(absatz.id)
+        return absatz.id
+
     @schritt("Abschnittswechsel entfernen", "abschnitt")
     def abschnitt_entfernen(self, index: int, behalte: str = "vorher") -> None:
         """Hebt den Wechsel vor dem Abschnitt ``index`` auf: Sein Text gehört danach zum Abschnitt davor. ``behalte`` bestimmt,

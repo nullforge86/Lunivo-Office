@@ -96,6 +96,14 @@ class EinfuegenDateien:
                else "text" if endung in (".docx", ".odt", ".rtf", ".txt", ".md") else "symbol")
         self._datei_einsetzen(pfad, art)
 
+    def menue_dateiObjektKlappe(self):
+        """Datei Objekt wie in der Vorlage: Datei Objekt …, Objekt …, Text aus Datei einfügen …"""
+        m = MenueListe()
+        m.eintrag("Datei Objekt …", self.dateiObjekt, symbol=self._sym("objekte"))
+        m.eintrag("Objekt …", self.objekt, symbol=self._sym("objekte"))
+        m.eintrag("Text aus Datei einfügen …", self.textAusDatei, symbol=self._sym("ausdatei"))
+        return m
+
     def menue_objektKlappe(self):
         m = MenueListe()
         m.eintrag("Objekt …", self.objekt, symbol=self._sym("objekte"))

@@ -111,7 +111,7 @@ class FunktionsZeile(QFrame):
             self.setAccessibleDescription(self._beschreibung(an))
         else:
             self.setAccessibleDescription(self._beschreibung())
-        if self.f.tun == "w.kiUebersetzenErsetzen":
+        if self.f.tun == "w.kiUebersetzen":
             self.untertitel.setText("Nach " + self.fenster.ki.konfig["sprache"])
 
 

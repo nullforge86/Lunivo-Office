@@ -20,3 +20,10 @@ __pycache__/
 /erstellung/
 *.spec.bak
 /Lunivo Office starten.desktop
+
+# Prüf- und Testlauf-Werkzeuge: nur lokal
+/werkzeuge/pruefungen/
+/werkzeuge/kompatibilitaetspruefer/
+/werkzeuge/erstellung/arbeitsplan_bauen.py
+/dokumentation/entwicklung/pruefung-illustrationen.md
+/tests.zip

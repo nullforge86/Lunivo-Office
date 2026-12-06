@@ -209,6 +209,21 @@ def sicherungen(path: str) -> tuple[str, ...]:
     return tuple(sorted((os.path.join(ordner, f) for f in os.listdir(ordner) if f != "pfad.txt"), reverse=True))
 
 
+def sicherung_loeschen(kopie: str) -> bool:
+    """Löscht eine Sicherungskopie. Dateien außerhalb des Sicherungsordners werden nie angefasst. → Wurde gelöscht?"""
+    voll = os.path.realpath(kopie)
+    ordner = os.path.dirname(voll)
+    if os.path.dirname(ordner) != os.path.realpath(sicherungs_ordner()) or os.path.basename(voll) == "pfad.txt":
+        return False
+    try:
+        os.remove(voll)
+        if not [f for f in os.listdir(ordner) if f != "pfad.txt"]:
+            shutil.rmtree(ordner)
+    except OSError:
+        return False
+    return True
+
+
 def _ordner_aufraeumen(ordner: str, grenze: float) -> None:
     """Zu viele oder zu alte Kopien eines Dokument-Ordners entfernen; ein leerer Ordner verschwindet."""
     if not os.path.isdir(ordner):

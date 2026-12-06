@@ -1,88 +1,53 @@
-"""Tabellen eigenschaften dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst."""
+"""„Tabelleneigenschaften“ mit den Reitern Tabelle, Zeile, Spalte, Zelle und Alternativtext; jeder Reiter steht in seiner eigenen Datei."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
-from PySide6.QtWidgets import QDialog, QDoubleSpinBox, QSpinBox, QWidget
-from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
-from vcl.qt.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
+
+from PySide6.QtWidgets import QDialog
+
+from vcl.qt.widgets.bausteine.felder import AngepassteReiter
 from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from writer.anbindung import vorgabe_aus_tabelleneigenschaften as vorgabe
-from vcl.qt.widgets.bausteine.felder import AngepassteReiter, EinheitFeld
+from vcl.qt.widgets.bausteine.zustaende import PanelFaehig, spalte
+from vcl.qt.widgets.dialoge.tabellen.eigenschaften_alternativtext import AlternativtextSeite
+from vcl.qt.widgets.dialoge.tabellen.eigenschaften_spalte import SpaltenSeite
+from vcl.qt.widgets.dialoge.tabellen.eigenschaften_tabelle import TabellenSeite
+from vcl.qt.widgets.dialoge.tabellen.eigenschaften_zeile import ZeilenSeite
+from vcl.qt.widgets.dialoge.tabellen.eigenschaften_zelle import ZellenSeite
 
 
 class TabellenEigenschaftenDialog(PanelFaehig, QDialog):
-    """„Tabelleneigenschaften“ (Reiter „Tabelle“ und „Spalte und Zelle“). Ändert die Tabelle nicht selbst; der Aufrufer liest ``werte()``
-    (Format wie ``editor.tabelle.tabelleneigenschaften.lesen``) oder die alten Felder breite/ausr/rand/pad/kopf.
+    """Ändert die Tabelle nicht selbst; der Aufrufer liest ``werte()`` (dieselben Namen wie ``stand``).
 
-    ``werte`` (optional) überschreibt die Einzelargumente; fehlende Schlüssel stammen aus ``VORGABE``."""
-    AUSRICHTUNGEN = ("Links", "Zentriert", "Rechts")
-    _AUSR = ("links", "mitte", "rechts")
-    _PT_MM = 25.4 / 72
-    _PX_MM = 25.4 / 96
+    ``stand``: der Stand der Tabelle an der Schreibmarke; ``breiten``/``hoehen``: die vom Layout gemessenen Maße in Bildpunkten;
+    ``rahmen``: öffnet „Rahmen und Schattierung“ (``None``: ohne diesen Knopf)."""
 
-    def __init__(self, parent, breite_prozent: int = 100, ausrichtung: int = 0, rand: float = 1.0, abstand: float = 4.0,
-                 kopfzeile: bool = False, *, werte: dict | None = None):
+    def __init__(self, parent, stand, *, breiten, hoehen, rahmen=None):
         super().__init__(parent)
         self.setWindowTitle("Tabelleneigenschaften")
-        v = _spalte("standard", self)
+        v = spalte("standard", self)
         self.reiter = AngepassteReiter(); v.addWidget(self.reiter, 1)
-        # ---- Tabelle
-        s = QWidget(); g = FormularGitter(s)
-        self.art = Auswahlfeld()
-        for k, n in (("auto", "Automatisch"), ("prozent", "Prozent des Textbereichs"), ("fest", "Feste Breite")):
-            self.art.addItem(n, k)
-        self.breite = QSpinBox(); self.breite.setRange(10, 100); self.breite.setSuffix(" %")
-        self.fest = EinheitFeld(0.0, 5.0, 1000.0, ("mm", "cm", "in"), "cm")
-        self.ausr = Auswahlfeld(); self.ausr.addItems(self.AUSRICHTUNGEN)
-        g.zeile("Breite", self.art)
-        g.reihe(("Prozent", self.breite), ("Feste Breite", self.fest))
-        g.zeile("Ausrichtung", self.ausr)
-        g.breit(abschnittstitel("Zellen"))
-        self.rand = QDoubleSpinBox(); self.rand.setRange(0, 15); self.rand.setDecimals(3); self.rand.setSingleStep(0.25); self.rand.setSuffix(" pt")
-        self.pad = QDoubleSpinBox(); self.pad.setRange(0, 100); self.pad.setDecimals(3); self.pad.setSuffix(" px")
-        self.abstand = EinheitFeld(0.0, 0.0, 50.0, ("mm", "cm", "pt"), "mm")
-        g.reihe(("Rahmenstärke", self.rand), ("Innenabstand", self.pad))
-        g.zeile("Zellenabstand", self.abstand)
-        self.kopf = UmbruchSchalter("Erste Zeile ist Kopfzeile (wiederholt sich auf jeder Seite)"); self.kopf.setChecked(kopfzeile)
-        g.breit(self.kopf)
-        self.reiter.addTab(s, "Tabelle")
-        # ---- Spalte und Zelle (die der Schreibmarke)
-        z = QWidget(); zg = FormularGitter(z)
-        self.sp_fest = UmbruchSchalter("Bevorzugte Breite der Spalte"); self.spalte = EinheitFeld(0.0, 5.0, 1000.0, ("mm", "cm", "in"), "cm")
-        zg.breit(abschnittstitel("Spalte")); zg.breit(self.sp_fest); zg.zeile("Breite", self.spalte)
-        zg.breit(abschnittstitel("Zelle"))
-        self.senkrecht = Auswahlfeld()
-        for k, n in (("oben", "Oben"), ("mitte", "Mittig"), ("unten", "Unten")):
-            self.senkrecht.addItem(n, k)
-        zg.zeile("Senkrechte Ausrichtung", self.senkrecht)
-        self.reiter.addTab(z, "Spalte und Zelle")
+        self.spaltenbreiten = list(stand.spaltenbreiten)
+        self.tabelle = TabellenSeite(self, stand, rahmen)
+        self.zeile = ZeilenSeite(stand, hoehen)
+        self.spalte = SpaltenSeite(stand, self.spaltenbreiten, breiten)
+        self.zelle = ZellenSeite(self, stand, self.spaltenbreiten, breiten, self.tabelle.polster)
+        self.alternativtext = AlternativtextSeite(stand)
+        for seite, name in ((self.tabelle, "&Tabelle"), (self.zeile, "Zei&le"), (self.spalte, "&Spalte"), (self.zelle, "&Zelle"),
+                            (self.alternativtext, "&Alternativtext")):
+            self.reiter.addTab(seite, name)
+        self._breitenfeld = None                                     # das Breitenfeld des gezeigten Reiters („Spalte“ oder „Zelle“)
+        self.reiter.currentChanged.connect(self._reiter_gewechselt)
         fussleiste(self, v)
-        # ---- Startwerte
-        w = {**vorgabe(), "breite": float(breite_prozent), "ausr": self._AUSR[max(0, min(2, ausrichtung))],
-             "rahmen": rand * self._PT_MM, "innen": abstand * self._PX_MM, **(werte or {})}
-        self.setze(w)
-        self.art.currentIndexChanged.connect(self._sichtbar); self._sichtbar()
 
-    def setze(self, w: dict) -> None:
-        a = w.get("breite_art", "prozent")
-        self.art.setCurrentIndex(max(0, self.art.findData(a)))
-        if a == "prozent":
-            self.breite.setValue(int(round(w["breite"])))
-        elif a == "fest":
-            self.fest.setValue(w["breite"])
-        self.ausr.setCurrentIndex(max(0, self._AUSR.index(w["ausr"]) if w["ausr"] in self._AUSR else 0))
-        self.rand.setValue(w["rahmen"] / self._PT_MM); self.pad.setValue(w["innen"] / self._PX_MM)
-        self.abstand.setValue(w["abstand"])
-        self.sp_fest.setChecked(bool(w["spalte_fest"])); self.spalte.setValue(w["spalte"] or 30.0)
-        self.senkrecht.setCurrentIndex(max(0, self.senkrecht.findData(w["senkrecht"])))
-
-    def _sichtbar(self, *_) -> None:
-        a = self.art.currentData()
-        self.breite.setEnabled(a == "prozent"); self.fest.setEnabled(a == "fest")
+    def _reiter_gewechselt(self, _index: int) -> None:
+        """Beide Breitenfelder zeigen dieselben Spaltenbreiten: das verlassene merkt, das neue liest."""
+        if self._breitenfeld is not None:
+            self._breitenfeld.merken()
+        seite = self.reiter.currentWidget()
+        self._breitenfeld = seite.feld if seite in (self.spalte, self.zelle) else None
+        if self._breitenfeld is not None:
+            seite.zeigen()
 
     def werte(self) -> dict:
-        a = self.art.currentData()
-        return {"breite_art": a, "breite": float(self.breite.value()) if a == "prozent" else self.fest.value() if a == "fest" else 0.0,
-                "ausr": self._AUSR[self.ausr.currentIndex()], "innen": self.pad.value() * self._PX_MM,
-                "abstand": self.abstand.value(), "rahmen": self.rand.value() * self._PT_MM,
-                "spalte_fest": self.sp_fest.isChecked(), "spalte": self.spalte.value(), "senkrecht": self.senkrecht.currentData()}
+        if self._breitenfeld is not None:
+            self._breitenfeld.merken()
+        return {**self.tabelle.werte(), **self.zeile.werte(), **self.zelle.werte(), **self.alternativtext.werte(),
+                "spaltenbreiten": tuple(self.spaltenbreiten)}

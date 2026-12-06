@@ -23,4 +23,7 @@ def kasten_umschalten(kennung: int, pos: int) -> bool:
     if ziel is None:
         return False
     auswahl, neu = ziel
-    return _geschuetzt(lambda sitzung: sitzung.ersetzen(neu, auswahl))(_sitzung(kennung))
+    def umschalten(sitzung) -> None:
+        with sitzung.gruppe("Formularfeld"):            # Formularfelder bleiben unter dem Schutz „Ausfüllen von Formularen“ bedienbar
+            sitzung.ersetzen(neu, auswahl)
+    return _geschuetzt(umschalten)(_sitzung(kennung))

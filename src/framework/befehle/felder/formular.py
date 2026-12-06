@@ -97,6 +97,18 @@ def alle_zuruecksetzen(kennung: int) -> int:
     return zaehler[0]
 
 
+def schattierung_an(kennung: int) -> bool:
+    """Ob die Formularfelder des Dokuments schattiert sind."""
+    return modell.schattierung_an(_sitzung(kennung).dokument)
+
+
+def schattierung_setzen(kennung: int, an: bool) -> int:
+    """Die Formularfelder schattieren oder die Schattierung entfernen. → Zahl der geänderten Felder."""
+    zaehler = [0]
+    _geschuetzt(lambda sitzung: zaehler.__setitem__(0, modell.schattierung_setzen(sitzung, an)))(_sitzung(kennung))
+    return zaehler[0]
+
+
 def nur_formulardaten(kennung: int) -> int:
     """„Nur Formulardaten drucken“ in der KOPIE eines Dokuments: Text außerhalb der Felder wird unsichtbar, Bilder entfallen. → Zahl der Felder."""
     return modell.nur_formulardaten(_sitzung(kennung).dokument)

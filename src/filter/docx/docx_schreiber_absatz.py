@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from docx.shared import Pt
+
 from core.dokument import Absatz, InlineObjekt, Lauf
 from core.formatvorlagen import wirksames_absatzformat, wirksames_zeichenformat
 import filter.docx.docx_erhalt as E
@@ -13,10 +15,19 @@ from core.formatierung.absatz import ELEMENTFOLGE, aus_text as optionen_aus_text
 from filter.docx.docx_rahmen import absatzrahmen_zu_xml
 
 
+from filter.docx.docx_schutz import absatz_freigeben
+
+
+INITIALE_ZEILEN = 3                       # Höhe der Initiale in Zeilen, wenn das Format keine nennt
+INITIALE_GRUNDGROESSE_PT = 11.0           # Schriftgröße des Absatzes, wenn weder Lauf noch Dokument eine nennen
+INITIALE_FAKTOR = 1.4                     # Schriftgröße des Buchstabens je Zeile (Vielfaches der Grundgröße), wie Word sie anlegt
+MM_JE_ZOLL = 25.4
+TWIP_JE_ZOLL = 1440
+
+
 class SchreiberAbsatz:
     def _absatzformat(self, para, f: dict) -> None:
         from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
-        from docx.shared import Pt
         for k in f:
             if k not in _ABSATZ:
                 raise _Nicht(f"Absatzformat {k}")
@@ -223,7 +234,40 @@ class SchreiberAbsatz:
             self._lauf(para, x, a)
         zeichen("end")
 
+    def _initiale_schreiben(self, container, a: Absatz, ini: dict) -> Absatz:
+        """Die Initiale wie in Word: ein eigener Absatz mit ``w:framePr w:dropCap`` und dem großen Buchstaben, danach der Absatz mit dem Rest des
+        Textes. → der Absatz ohne den ersten Buchstaben (Initiale entfernt)."""
+        from dataclasses import replace
+        from docx.oxml import OxmlElement
+        from docx.oxml.ns import qn
+        erste = a.inhalte[0]
+        zeilen = max(2, min(10, int(ini.get("zeilen") or INITIALE_ZEILEN)))
+        kappe = container.add_paragraph()
+        ppr = kappe._p.get_or_add_pPr()
+        rahmen = OxmlElement("w:framePr")
+        rahmen.set(qn("w:dropCap"), "margin" if ini.get("art") == "rand" else "drop")
+        rahmen.set(qn("w:lines"), str(zeilen))
+        rahmen.set(qn("w:wrap"), "around")
+        rahmen.set(qn("w:vAnchor"), "text")
+        rahmen.set(qn("w:hAnchor"), "text")
+        abstand = round(float(ini.get("abstand_mm") or 0.0) / MM_JE_ZOLL * TWIP_JE_ZOLL)
+        if abstand > 0:
+            rahmen.set(qn("w:hSpace"), str(abstand))
+        ppr.append(rahmen)
+        kappe.paragraph_format.space_before = kappe.paragraph_format.space_after = Pt(0)
+        E.ordnen(ppr, "pPr")
+        grund = float(erste.format.get("groesse_pt") or self.dok.standardformat.get("groesse_pt") or INITIALE_GRUNDGROESSE_PT)
+        fmt = dict(erste.format, groesse_pt=grund * zeilen * INITIALE_FAKTOR)
+        if ini.get("schrift"):
+            fmt["schrift"] = ini["schrift"]
+        self._lauf(kappe, replace(erste, text=erste.text[0], format=fmt), a)
+        rest = [replace(erste, text=erste.text[1:])] if erste.text[1:] else []
+        return replace(a, inhalte=rest + list(a.inhalte[1:]), format={k: v for k, v in a.format.items() if k != "initiale"})
+
     def absatz(self, container, a: Absatz) -> None:
+        ini = a.format.get("initiale")
+        if isinstance(ini, dict) and a.inhalte and isinstance(a.inhalte[0], Lauf) and a.inhalte[0].text and not a.inhalte[0].text[0].isspace():
+            a = self._initiale_schreiben(container, a, ini)
         para = container.add_paragraph()
         f = a.format
         vorlage = f.get("vorlage")
@@ -267,6 +311,8 @@ class SchreiberAbsatz:
             self._marke_ende(para, name)
         for o in self.frei_nach_anker.get(a.id, ()):
             self._frei(para, o)
+        if f.get("frei"):
+            absatz_freigeben(para._p, a.id)
 
     @staticmethod
     def _sdt_gruppe(x):

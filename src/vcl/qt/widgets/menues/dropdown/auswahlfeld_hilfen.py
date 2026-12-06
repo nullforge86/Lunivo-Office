@@ -1,8 +1,8 @@
 """Auswahlfeld hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahlfeld`` herausgelöst."""
 from __future__ import annotations
-from PySide6.QtCore import QRect
-from PySide6.QtWidgets import QComboBox
-from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MAX_ZEILEN
+from PySide6.QtCore import QPoint, QRect
+from PySide6.QtWidgets import QComboBox, QWidget
+from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_MAX_ZEILEN, POPUP_RAND
 from vcl.qt.widgets.menues.dropdown.popup_lage import popup_bereich, popup_klemmen
 
 
@@ -45,4 +45,17 @@ def popup_begrenzen(combo: QComboBox, popup_min: int = 0) -> None:
     view.setMinimumWidth(breite)
     pop.setMinimumWidth(breite)
     pop.resize(breite, pop.height())
+    _am_feld(combo, pop, bs.adjusted(POPUP_RAND, POPUP_RAND, -POPUP_RAND, -POPUP_RAND))
     popup_klemmen(pop, combo)                                                        # Qt legt lange Listen sonst über den Bildschirmrand
+
+
+def _am_feld(combo: QComboBox, pop: QWidget, bs: QRect) -> None:
+    """Die Liste klappt unter dem Feld auf, nie darüber hinweg (manche Stile legen die gewählte Zeile auf das Feld). Ist unten weniger Platz
+    als oben und reicht er nicht, klappt sie nach oben auf; passt sie nirgends ganz, wird sie gekürzt und rollt."""
+    oben = combo.mapToGlobal(QPoint(0, 0))
+    unten = oben.y() + combo.height()
+    platz_unten, platz_oben = bs.bottom() - unten, oben.y() - bs.top()
+    nach_unten = pop.height() <= platz_unten or platz_unten >= platz_oben
+    hoehe = min(pop.height(), platz_unten if nach_unten else platz_oben)
+    pop.resize(pop.width(), hoehe)
+    pop.move(oben.x(), unten if nach_unten else oben.y() - hoehe)

@@ -1,7 +1,11 @@
 """Seitenleiste, Teil Unterfunktionen: Zusatzbefehle ausführen und Unterfenster als Seiten zeigen und schließen."""
 from __future__ import annotations
 
+from PySide6.QtCore import QTimer
+
+from vcl.qt.widgets.seitenleisten.bereiche import bereichstitel
 from vcl.qt.widgets.seitenleisten.panel.zusatz_panel import ZusatzPanel, ausfuehren_in
+from writer.funktionen.seitenbereiche import bereichszuordnung
 
 
 class SchreibhilfeUnterfunktionen:
@@ -9,8 +13,8 @@ class SchreibhilfeUnterfunktionen:
         """Ein Zusatzfenster als Seite hier in der Seitenleiste zeigen, solange man es bearbeitet (wie ``d.exec()``). Die Breite bleibt."""
         if getattr(self, "_zusatz", None) is not None:                       # es ist schon eines offen: das neue legt sich als Seite darüber
             return self._zusatz.unter_ausfuehren(d)
-        seite = ZusatzPanel()
-        seite.verfuegbar = max(300, self.width()) - 36                      # Seitenleiste ohne Ränder und Rollbalken
+        seite = ZusatzPanel(self._titel_eines_bereichs)
+        seite.verfuegbar =max(300, self.width()) - 36                      # Seitenleiste ohne Ränder und Rollbalken
         seite.verfuegbar_hoehe = max(300, self.height() - 140)                      # ohne Kopf und Knopfzeile
         self._zusatz = seite
         i = self.stapel.addWidget(seite)
@@ -33,7 +37,20 @@ class SchreibhilfeUnterfunktionen:
             t = self.fenster.current_tab() if hasattr(self.fenster, "current_tab") else None
             if t is not None:
                 t.editor.fokus_setzen()                                 # Fenster zu: weiterschreiben, wo man war
+            danach = self.__dict__.pop("_danach", None)
+            if danach is not None:
+                QTimer.singleShot(0, danach)                            # erst wenn das alte Fenster ganz zu ist
         return ausfuehren_in(seite, d, zeigen, zurueck)
+
+    def _titel_eines_bereichs(self, fenstertitel: str):
+        """Gehört das Fenster zu einem Bereich der Seitenleiste, bekommt es dessen Titelmenü „▾“."""
+        schluessel = bereichszuordnung.zu_fenstertitel(fenstertitel)
+        return bereichstitel(self, schluessel) if schluessel else None
+
+    def zusatz_ersetzen(self, danach) -> None:
+        """Das offene Zusatzfenster schließen und anschließend ``danach`` ausführen."""
+        self._danach = danach
+        self._zusatz.oberste_schliessen()
 
     def _unterfunktion_seite(self):
         """Die Seite der offenen Unterfunktion: das Zusatzfenster, sonst der zuletzt geöffnete Bereich „Formatierung“ — oder None."""

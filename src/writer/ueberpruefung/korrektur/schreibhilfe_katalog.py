@@ -52,9 +52,8 @@ KATALOG: tuple[Funktion, ...] = (
     # ---- KI
     Funktion("KI-Korrektur", "assistent", "kiKorrektur", kuerzel="F8", reiter="KI", hinweis="Ton und Verständlichkeit prüfen lassen"),
     Funktion("Verbesserungsvorschläge", "vorschlag", "kiVorschlaege", reiter="KI", hinweis="Sätze, die sich leichter lesen ließen"),
-    Funktion("Übersetzen", "uebersetzen", "w.kiUebersetzenErsetzen", reiter="KI", gruppe="Sprache",
-             hinweis="Die Markierung durch die Übersetzung ersetzen"),
-    Funktion("Übersetzung zeigen", "uebersetzen", "w.kiUebersetzenZeigen", reiter="KI", hinweis="In Schreibhilfe und Chat, der Text bleibt"),
+    Funktion("Übersetzen", "uebersetzen", "w.kiUebersetzen", reiter="KI", gruppe="Sprache",
+             hinweis="Ansehen, vergleichen oder die Markierung ersetzen"),
     Funktion("Text entwerfen", "ki", "kiEntwerfen", reiter="KI", gruppe="KI", hinweis="Im KI-Chat einen Text schreiben lassen"),
     Funktion("Text umformulieren", "stift", "kiUmformulieren", reiter="KI", gruppe="KI", hinweis="Markierung oder ganzen Text anders sagen"),
     Funktion("Text zusammenfassen", "zusammenfassen", "kiZusammenfassen", reiter="KI", gruppe="KI", hinweis="Das Wichtigste in wenigen Sätzen"),

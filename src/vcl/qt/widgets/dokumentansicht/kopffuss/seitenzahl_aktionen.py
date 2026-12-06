@@ -38,9 +38,6 @@ class SeitenzahlAktionenTeil:
     def seitenzahlenformat(self) -> str:
         return self.ed.abschnitt_seite().seiten_format
 
-    def seitenzahlenformat_setzen(self, zahlenart: str) -> None:
-        self.aendern(lambda seite: setattr(seite, "seiten_format", zahlenart))
-
     def seitenzahl_loeschen(self, art: str) -> bool | None:
         """Seitenzahl entfernen (Schlüssel aus ``blattklappen.LOESCHEN``). ``True``/``False``: geändert / gab keine; ``None``: so nicht darstellbar."""
         self.speichern()

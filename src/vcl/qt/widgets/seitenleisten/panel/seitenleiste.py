@@ -13,26 +13,31 @@ from writer.ueberpruefung.korrektur import VORLESEN, REITER
 from vcl.qt.widgets.bausteine.zustaende import PanelRahmen, rollflaeche, Werkbank
 from writer.anbindung import empfaenger as _empfaenger
 from vcl.qt.widgets.seitenleisten.panel.schreib_panel import FundKarte
-import vcl.qt.widgets.bausteine.symbole as symbole
 
 from vcl.qt.widgets.bausteine.farben import Farbe
 from vcl.qt.widgets.bausteine.rahmen import karte_einrichten, karten_luft
 from vcl.qt.widgets.bausteine.schrift import hinweis_label, kleintext_label
 from vcl.qt.widgets.bausteine.abstaende import (
     BREITE_AKTIONSKNOPF_MIN, BREITE_SEITENLEISTE_PANEL, ABSTAND_MITTEL, ABSTAND_NORMAL, BREITE_SCHREIBHILFE_MAX, BREITE_SCHREIBHILFE_MIN, HOEHE_LISTE_HOCH,
-    ICON_NORMAL, PADDING_SEITENLEISTE_REITER, RAND_KEIN,
+    PADDING_SEITENLEISTE_REITER, RAND_KEIN,
 )
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld, MenueListe
+from vcl.qt.widgets.menues.dropdown import Auswahlfeld
 from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
 from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.zustaende import FormularGitter, KartenRaster
-from writer.anbindung import sicherungs_ordner
+from writer.funktionen.seitenbereiche import bereichskatalog
+from vcl.qt.widgets.seitenleisten.bereiche import SeitenleisteBereiche
+from vcl.qt.widgets.seitenleisten.sicherung import SicherungPanel
+from vcl.qt.widgets.seitenleisten.schutz import SchutzPanel
+from vcl.qt.widgets.seitenleisten.uebersetzung import UebersetzungAnsicht
+from vcl.qt.widgets.seitenleisten.xml_struktur import XmlPanel
 from vcl.qt.widgets.seitenleisten.panel.ki_panel import ChatPanel
 from vcl.qt.widgets.dialoge.lesen_hilfe import HilfeWannDialog
 from vcl.qt.widgets.seitenleisten.panel.ki import SchreibhilfeKI
 from vcl.qt.widgets.seitenleisten.panel.funde import SchreibhilfeFunde
 from vcl.qt.widgets.seitenleisten.panel.format import SchreibhilfeFormat
 from vcl.qt.widgets.seitenleisten.panel.unterfunktionen import SchreibhilfeUnterfunktionen
+from vcl.qt.widgets.seitenleisten.umschlag import SeitenleisteUmschlag
 def werk_reiter_stil() -> str:
     """Stylesheet beim Aufruf formatiert, damit das Thema gilt."""
     return (('QPushButton { border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: ' f"{PADDING_SEITENLEISTE_REITER}" '; font-weight: bold; color: palette(mid); background: transparent; }QPushButton:checked { color: palette(window-text); border-bottom: 3px solid palette(highlight); }QPushButton:hover { color: palette(window-text); }QPushButton:focus { border-bottom: 3px solid palette(highlight); }'))
@@ -42,9 +47,11 @@ NICHTS_GEFUNDEN = "Nichts gefunden."
 NICHTS_GEFUNDEN_HINWEIS = LEER.partition(". ")[2]        # dieselbe Aussage wie ``LEER``: Meldung und Hinweis getrennt gesetzt
 NOCH_NICHT = "Noch nicht geprüft."
 NOCH_NICHT_HINWEIS = "„Prüfen“ sucht die Fehler, die ein Rechtschreibprüfer nicht finden kann."
-class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, SchreibhilfeUnterfunktionen, QWidget):
+class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, SchreibhilfeUnterfunktionen, SeitenleisteUmschlag, SeitenleisteBereiche, QWidget):
     _ollama_gefunden = Signal(list)
     bereich_geaendert = Signal(int)
+    anheftung = None                                       # Anheften und Lösen (setzt das Hauptfenster, sobald die Randleiste steht)
+    BEREICHSSEITEN = {bereichskatalog.SCHUTZ: SchutzPanel, bereichskatalog.XML: XmlPanel, bereichskatalog.SICHERUNG: SicherungPanel}
 
     BREITE = BREITE_SEITENLEISTE_PANEL                                   # die Seitenleiste ist immer so breit (innerhalb 300–420); der Inhalt passt sich an, nie umgekehrt
 
@@ -56,6 +63,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         super().__init__(parent)
         self.setAttribute(Qt.WA_StyledBackground, True)     # Rahmen und Fläche aus dem Thema (Mint) sichtbar
         self.a = assistent
+        self._uebersetzung = None                           # beim ersten Öffnen gebaut
         self.setMinimumWidth(BREITE_SCHREIBHILFE_MIN)
         self.setMaximumWidth(BREITE_SCHREIBHILFE_MAX)
         aussen = _spalte("standard", self)
@@ -149,6 +157,10 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
             self.werk[name] = Werkbank(self.fenster, name, self.ki_banner if name == "KI" else None, ohne=VORLESEN if name == "Lesen" else None)
             seite = PanelRahmen(name, schliessbar=False)                 # Kopfzeile wie bei „Schreibhilfe“ und den Feldern links
             seite.inhalt.addWidget(self.werk[name], 1)
+            if name == "KI":                                             # die Übersetzung öffnet sich innerhalb der KI-Seite
+                self._ki_seiten = QStackedWidget()
+                self._ki_seiten.addWidget(seite)
+                seite = self._ki_seiten
             self.werk_stapel.addWidget(seite)
         self.a.schalterGeaendert.connect(lambda *_: self.werkbank_aktualisieren())
 
@@ -167,26 +179,21 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self.werk_stapel.setCurrentIndex(i)
         self.zeige_bereich(0)
 
-    def _bereiche_menue(self, eltern, menue_text: str):
-        """Das Menü am Titel „Formatierung ▾“: die Bereiche der Seitenleiste wie in der Vorlage (der eigene Bereich trägt den Haken)."""
-        m = MenueListe(eltern)
-        tun = lambda name: (lambda: self.fenster.befehle.tun(name))
-        m.eintrag("Formatvorlagen und Formatierung", tun("formatvorlagenBereich"), symbol=symbole.symbolbild("pen-line", ICON_NORMAL))
-        m.eintrag("Auswahlbereich", tun("auswahlbereich"), symbol=symbole.symbolbild("mouse-pointer", ICON_NORMAL))
-        m.eintrag("Bearbeitung einschränken", tun("bearbeitungEinschraenken"), symbol=symbole.symbolbild("lock", ICON_NORMAL))
-        m.eintrag("Formatierung", None, symbol=symbole.symbolbild("sliders-horizontal", ICON_NORMAL), haken=True)
-        m.eintrag("Sicherungsverwaltung", self._sicherungen_zeigen, symbol=symbole.symbolbild("rotate-ccw", ICON_NORMAL))
-        return m
+    # ---- Übersetzung (innerhalb der KI-Seite) ------------------------------------------------------
+    def uebersetzung_zeigen(self) -> None:
+        if self._uebersetzung is None:
+            self._uebersetzung = UebersetzungAnsicht(self.fenster, lambda: self._ki_seiten.setCurrentIndex(0))
+            self._ki_seiten.addWidget(self._uebersetzung)
+        if self.isHidden():
+            self.fenster.toggle_sidebar()
+        self._ki_seiten.setCurrentWidget(self._uebersetzung)
+        self.zeige_reiter("KI")
+        self._uebersetzung.oeffnen()
 
-    @staticmethod
-    def _sicherungen_zeigen() -> None:
-        """Der Ordner mit den Sicherungskopien (derselbe wie in den Optionen)."""
-        import os
-        from PySide6.QtCore import QUrl
-        from PySide6.QtGui import QDesktopServices
-        ordner = sicherungs_ordner()
-        os.makedirs(ordner, exist_ok=True)
-        QDesktopServices.openUrl(QUrl.fromLocalFile(ordner))
+    def bereich_nachziehen(self) -> None:
+        super().bereich_nachziehen()
+        if self._uebersetzung is not None and self._uebersetzung.isVisible():
+            self._uebersetzung.nachziehen()
 
     def zeige_bereich(self, i: int) -> None:
         """0 = Schreibhilfe, 1 = KI-Chat."""

@@ -16,7 +16,8 @@ import vcl.qt.widgets.bausteine.abstaende as m
 _REGELN = """
 /* ---- Knöpfe: EINE Höhe, EIN Innenabstand, EIN Rahmen für jeden Knopf der Dashboard-Seiten; Hauptknöpfe (Akzent) und Rolle "aktion" sind zusätzlich gleich breit ---- */
 QWidget[dashboard="true"] QPushButton { min-height: %(h_innen)spx; min-width: %(b_innen)spx; padding: 0 %(pad_h)spx; }
-QWidget[dashboard="true"] QPushButton#optFertig, QWidget[dashboard="true"] QPushButton#sfSpeichern { border: 1px solid %(akzent)s; min-width: %(b_aktion_innen)spx; }
+QWidget[dashboard="true"] QPushButton#optFertig { border: 1px solid %(akzent)s; min-width: %(b_aktion_innen)spx; }
+QWidget[dashboard="true"] QPushButton#sfSpeichern { border: 1px solid %(akzent)s; }
 QWidget[dashboard="true"] QPushButton#bsKnopf, QWidget[dashboard="true"] QPushButton#bsDatei, QWidget[dashboard="true"] QPushButton#optZurueck, QWidget[dashboard="true"] QPushButton#optWahl { min-width: 0; min-height: 0; }
 QWidget[dashboard="true"] QPushButton#bsDatei { min-height: %(h_zuletzt)spx; }
 QWidget[dashboard="true"] QPushButton#optWahl { min-height: %(h_wahl)spx; }
@@ -92,17 +93,24 @@ QListWidget#hilfeNav::item:selected { background: %(hover)s; color: %(text)s; }
 QFrame#erwKarte { border: 1px solid %(rand)s; border-radius: %(r_mittel)spx; }
 
 /* ---- Speichern-Fenster ---- */
-QWidget#sfLinks { background: %(bg)s; border-right: 1px solid %(rand)s; }
-QLabel#sfTitel { font-size: %(s_titel)spt; font-weight: 600; padding: %(pad_sf_titel)s; }
+QDialog#speichernFenster { border: 1px solid %(rand)s; }
+QWidget#sfLinks { background: %(bg)s; border: none; border-right: 1px solid %(rand)s; }
+QWidget#sfRechts { background: %(flaeche)s; }
+QLabel#sfTitel { font-size: %(s_liste)spt; font-weight: 600; padding: %(pad_sf_titel)s; }
+QWidget#sfLinks QLabel[rolle="hinweis"] { padding: %(pad_sf_titel)s; color: %(grau)s; }
 QListWidget#sfOrte { background: transparent; border: none; outline: none; font-size: %(s_liste)spt; }
 QListWidget#sfOrte::item { padding-left: %(pad_sf_ort)s; border-radius: %(r_feld)spx; }
-QListWidget#sfOrte::item:selected { background: %(hover)s; color: %(akzent)s; }
+QListWidget#sfOrte::item:selected { background: %(hover)s; color: %(akzent)s; font-weight: 600; }
 QListWidget#sfOrte::item:hover:!selected { background: %(hover)s; }
 QFrame#sfPfad { border: 1px solid %(grau)s; border-radius: %(r_klein)spx; }
 QFrame#sfPfad QToolButton { border: none; padding: %(pad_sf_pfad)s; }
 QFrame#sfPfad QToolButton:hover { background: %(hover)s; border-radius: %(r_marke)spx; }
 QPushButton#sfSpeichern { font-weight: 600; }
-QTreeView#sfListe::item { padding: %(pad_sf_datei)s; }
+QTreeView#sfListe { border: none; background: transparent; outline: none; }
+QTreeView#sfListe::item { padding: %(pad_sf_datei)s; border-radius: %(r_klein)spx; }
+QTreeView#sfListe QHeaderView { background: transparent; border: none; }
+QTreeView#sfListe QHeaderView::section { background: transparent; border: none; border-left: 1px solid %(rand)s; padding: 0; font-size: %(s_hinweis)spt; }
+QListView#sfKacheln { border: none; background: transparent; outline: none; }
 QPushButton#sfSpeichern:disabled { background: %(grau)s; }
 """
 

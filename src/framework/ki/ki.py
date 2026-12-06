@@ -203,24 +203,24 @@ class KI:
             self.k.setze("kosten", self.k["kosten"] + cent)
 
     def korrigieren(self, text): return self._text(anweisung_korrektur(self.k, self.gelernt), text)
-    def uebersetzen(self, text, sprache) -> KiAntwort:
+    def uebersetzen(self, text, sprache, quelle: str = "") -> KiAntwort:
         """Je nach Modell der Aufgabe: Argos (lokal), KI oder Automatisch (KI wenn eingeschaltet, erlaubt und erreichbar, sonst lokal;
-        schlägt die KI fehl, einmal lokal). Im Ergebnis steht ``methode`` („KI“ oder „Lokal“)."""
+        schlägt die KI fehl, einmal lokal). Im Ergebnis steht ``methode`` („KI“ oder „Lokal“). Ohne ``quelle`` wird die Ausgangssprache erkannt."""
         m = self.modell("uebersetzung")
         if m.startswith(ARGOS_MARKE):
-            return argos.uebersetze(text, sprache)
+            return argos.uebersetze(text, sprache, quelle or None)
         if m.startswith(AUTO_MARKE):
             std = self.k["modell"]
             if self.verfuegbar() and self.zustimmung_fehlt(std) is None:
-                r = self._uebersetzen_ki(text, sprache, std)
+                r = self._uebersetzen_ki(text, sprache, std, quelle)
                 if r.fehler is None:
                     return r
-            return argos.uebersetze(text, sprache)
-        r = self._text(anweisung_uebersetzung(sprache), text, "uebersetzung")
+            return argos.uebersetze(text, sprache, quelle or None)
+        r = self._text(anweisung_uebersetzung(sprache, quelle), text, "uebersetzung")
         return r if r.fehler is not None else replace(r, methode="KI")
 
-    def _uebersetzen_ki(self, text, sprache, modell) -> KiAntwort:
-        r = self._als_text(self.anfrage(anweisung_uebersetzung(sprache), text, None, modell), "KI")
+    def _uebersetzen_ki(self, text, sprache, modell, quelle: str = "") -> KiAntwort:
+        r = self._als_text(self.anfrage(anweisung_uebersetzung(sprache, quelle), text, None, modell), "KI")
         return r if r.fehler is not None else replace(r, abgeschnitten=False)
     def zusammenfassen(self, text): return self._text(ANWEISUNG_ZUSAMMENFASSUNG, text, "zusammenfassen")
     def text_analyse(self, text): return self._text(ANWEISUNG_ANALYSE, text, "textanalyse")

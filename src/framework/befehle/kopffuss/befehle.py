@@ -8,9 +8,13 @@ from framework.schnittstellen.anzeigeports import SeitenPort
 from framework.schnittstellen.datentypen import Art, Ereignis
 from framework.ereignisse import Melder
 import framework.befehle.kopffuss.menues as menues
+from core.layout.drucklayout.ausgabe import KOPFLINIE_VORGABE
+from framework.befehle.kopffuss.tabstopp import marke as tabstopp_marke
 from framework.befehle.kopffuss.typen import KopfFussOptionen, MenueEintrag
+from framework.befehle.kopffuss.zeilen import zeilen_leeren_dokument
 from core.dokument import kopf_fusszeilen as kern_optionen
 
+KOPFZEILEN = ("header", "first_header", "even_header")                       # die Zeilen, für die „Kopfzeilen ▾“ gilt
 KEIN_VORGAENGER = "Der erste Abschnitt hat keinen Vorgänger."
 KEINE_VORIGE = "Es gibt keine vorige Kopfzeile."
 KEINE_NAECHSTE = "Es gibt keine nächste Kopfzeile."
@@ -36,20 +40,11 @@ class KopfFussBefehle:
         self._melder.melden(Ereignis(Art.OEFFNEN, was, daten))
 
     # ---- Menüs als Daten -----------------------------------------------------------------------------------------------------------
-    def menue_gruppe(self) -> tuple[MenueEintrag, ...]:
-        return menues.gruppe(self.bearbeitung_aktiv())
-
     def menue_zone(self, zone: str) -> tuple[MenueEintrag, ...]:
         return menues.zone(zone)
 
-    def menue_linie(self) -> tuple[MenueEintrag, ...]:
-        return menues.linie()
-
-    def menue_einstellungen(self) -> tuple[MenueEintrag, ...]:
-        return menues.einstellungen()
-
     def ausfuehren(self, aktion: str) -> None:
-        """Führt eine Aktion aus einem Menüeintrag aus (``bearbeiten:kopf``, ``ausrichten:fuss:left``, ``leeren:header,footer`` …)."""
+        """Führt eine Aktion aus einem Menüeintrag aus (``bearbeiten:kopf``, ``leeren:header``, ``leeren_dokument:footer,first_footer`` …)."""
         name, *teile = aktion.split(":")
         if name == "bearbeiten":
             self.bearbeiten_starten(teile[0])
@@ -57,10 +52,12 @@ class KopfFussBefehle:
             self.ausrichten(teile[0], teile[1])
         elif name == "leeren":
             self.leeren(tuple(teile[0].split(",")))
+        elif name == "leeren_dokument":
+            self.leeren_dokument(tuple(teile[0].split(",")))
         elif name == "wechseln":
             self.wechseln()
-        elif name == "optionen_dialog":
-            self._oeffnen("optionen")
+        elif name == "bild_aus_datei":
+            self._oeffnen("bild")
         elif name == "seite_einrichten":
             self._oeffnen("seite_einrichten")
         elif name == "schliessen":
@@ -90,6 +87,16 @@ class KopfFussBefehle:
         if b is not None:
             b._laden()
 
+    def leeren_dokument(self, felder: tuple[str, ...]) -> None:
+        """Die genannten Zeilen in allen Abschnitten des Dokuments leeren."""
+        b = self._bearbeiter()
+        if b is not None:
+            b.speichern()
+        zeilen_leeren_dokument(self._editor.kennung, felder)
+        self._editor.seiteneinrichtung_geaendert(self._editor.abschnitt_seite())
+        if b is not None:
+            b._laden()
+
     def schliessen(self) -> None:
         b = self._bearbeiter()
         if b is not None:
@@ -105,16 +112,20 @@ class KopfFussBefehle:
         if b is not None and not b.abschnitt_springen(richtung):
             self._melden(KEINE_VORIGE if richtung < 0 else KEINE_NAECHSTE)
 
-    def tabstopp_einfuegen(self) -> None:
+    def tabstopp_einfuegen(self, ausrichtung: str, bezug: str, fuellung: str) -> None:
+        """Einen Ausrichtungstabstopp an die Schreibmarke der bearbeiteten Zeile setzen."""
         b = self._bearbeiter()
         if b is not None:
-            b.tabstopp_einfuegen()
+            b.tabstopp_einfuegen(tabstopp_marke(ausrichtung, bezug, fuellung))
 
     # ---- Optionen: erste Seite anders, gerade/ungerade, Abstand ---------------------------------------------------------------
     def optionen(self) -> KopfFussOptionen:
         seite = self._editor.abschnitt_seite()
         return KopfFussOptionen(bool(seite.diff_first), bool(seite.diff_even), kern_optionen.abstand_mm(seite, "kopf"),
-                                kern_optionen.abstand_mm(seite, "fuss"))
+                                kern_optionen.abstand_mm(seite, "fuss"), self.verknuepft("kopf"), self.verknuepft("fuss"),
+                                self.verknuepfung_moeglich(), bool(seite.header.linie), bool(seite.even_header.linie),
+                                bool(seite.first_header.linie), kern_optionen.zeilen_seitenzahl(seite, "kopf"),
+                                kern_optionen.zeilen_seitenzahl(seite, "fuss"))
 
     def erste_seite_anders(self) -> bool:
         return bool(self._editor.abschnitt_seite().diff_first)
@@ -134,6 +145,61 @@ class KopfFussBefehle:
         b = self._bearbeiter()
         if b is not None:
             b._laden()
+
+    def optionen_uebernehmen(self, neu: KopfFussOptionen) -> None:
+        """Alle Werte des Optionenfensters übernehmen; nur was sich ändert, wird geschrieben."""
+        alt = self.optionen()
+        if neu == alt:
+            return
+        self.optionen_setzen(neu.erste_seite_anders, neu.gerade_ungerade)
+
+        def aendern(seite) -> None:
+            for gilt, feld, an in ((True, "header", neu.linie_ungerade), (neu.gerade_ungerade, "even_header", neu.linie_gerade),
+                                   (neu.erste_seite_anders, "first_header", neu.linie_erste)):
+                zeile = getattr(seite, feld)
+                if gilt and an != bool(zeile.linie):
+                    zeile.linie = KOPFLINIE_VORGABE if an else ""
+            for ort, vorher, nachher in (("kopf", alt.kopf_verknuepft, neu.kopf_verknuepft), ("fuss", alt.fuss_verknuepft, neu.fuss_verknuepft)):
+                if self.verknuepfung_moeglich() and vorher != nachher:
+                    kern_optionen.verknuepfung_setzen(seite, ort, nachher)
+            for ort, vorher, nachher in (("kopf", alt.kopf_seitenzahl, neu.kopf_seitenzahl), ("fuss", alt.fuss_seitenzahl, neu.fuss_seitenzahl)):
+                if vorher != nachher:
+                    kern_optionen.zeilen_seitenzahl_setzen(seite, ort, nachher)
+        self._seite_aendern(aendern)
+
+    def _seite_aendern(self, aendern) -> None:
+        """Den Text eines aktiven Bearbeiters sichern, die Einrichtung ändern, zurückgeben und den Bearbeiter neu laden."""
+        b = self._bearbeiter()
+        if b is not None:
+            b.speichern()
+        seite = self._editor.abschnitt_seite()
+        aendern(seite)
+        self._editor.seiteneinrichtung_geaendert(seite)
+        if b is not None:
+            b._laden()
+
+    # ---- Linie unter der Kopfzeile --------------------------------------------------------------------------------------------------
+    def kopflinie(self) -> tuple[str, str]:
+        """(Art, Farbe) der Linie der gewöhnlichen Kopfzeile; leer = keine bzw. automatisch."""
+        zeile = self._editor.abschnitt_seite().header
+        return zeile.linie, zeile.linie_farbe
+
+    def kopflinie_setzen(self, art: str) -> None:
+        """Linienart für alle Kopfzeilen des Abschnitts; ``""``: keine Linie."""
+        def aendern(seite) -> None:
+            for feld in KOPFZEILEN:
+                getattr(seite, feld).linie = art
+        self._seite_aendern(aendern)
+
+    def kopflinie_farbe_setzen(self, farbe: str) -> None:
+        """Farbe der Linie (``""``: automatisch); ohne Linie entsteht dabei die einfache."""
+        def aendern(seite) -> None:
+            for feld in KOPFZEILEN:
+                zeile = getattr(seite, feld)
+                zeile.linie_farbe = farbe
+                if farbe and not zeile.linie:
+                    zeile.linie = KOPFLINIE_VORGABE
+        self._seite_aendern(aendern)
 
     def optionen_setzen(self, erste_seite_anders: bool, gerade_ungerade: bool) -> None:
         """Übernimmt die Werte des Optionenfensters: nur was sich ändert, wird umgeschaltet; danach lädt ein aktiver Bearbeiter neu."""

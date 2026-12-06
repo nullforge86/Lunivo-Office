@@ -19,6 +19,16 @@ def sicherungs_ordner() -> str:
     return _fw.sicherungs_ordner()
 
 
+def sicherungen(path: str) -> tuple[str, ...]:
+    """Sicherungskopien einer Datei, neueste zuerst."""
+    return _fw.sicherungen(path)
+
+
+def sicherung_loeschen(kopie: str) -> bool:
+    """Eine Sicherungskopie löschen. → Wurde gelöscht?"""
+    return _fw.sicherung_loeschen(kopie)
+
+
 def pdf_wahl(**felder):
     """Eine Exportwahl für die PDF-Ausgabe mit den angegebenen Feldern (alle übrigen mit ihren Vorgaben)."""
     return _datei.pdf_wahl(**felder)

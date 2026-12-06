@@ -31,12 +31,12 @@ TRENNER = [("-", "- (Bindestrich)", "hyphen"), (".", ". (Punkt)", "period"), (":
 # Zahlenart ↔ DOCX w:fmt
 DOCX_FORMAT = {"dezimal": "decimal", "klein": "lowerLetter", "gross": "upperLetter", "roem_klein": "lowerRoman", "roem_gross": "upperRoman"}
 # Die Galerie wie in der Vorlage: (Schlüssel, Beschriftung, Ort, Ausrichtung); innen/außen braucht gerade/ungerade Seiten
-VORGABEN = [("kopf_links", "Kopfzeile links", "kopf", "left"), ("kopf_mitte", "Kopfzeile Mitte", "kopf", "center"),
-            ("kopf_rechts", "Kopfzeile rechts", "kopf", "right"), ("kopf_aussen", "Kopfzeile außen", "kopf", "aussen"),
-            ("kopf_innen", "Kopfzeile innen", "kopf", "innen"),
-            ("fuss_links", "Fußzeile links", "fuss", "left"), ("fuss_mitte", "Fußzeile Mitte", "fuss", "center"),
-            ("fuss_rechts", "Fußzeile rechts", "fuss", "right"), ("fuss_aussen", "Fußzeile außen", "fuss", "aussen"),
-            ("fuss_innen", "Fußzeile innen", "fuss", "innen")]
+VORGABEN = [("kopf_links", "Kopfzeile links", "kopf", "left"), ("kopf_mitte", "Kopfzeile zentriert", "kopf", "center"),
+            ("kopf_rechts", "Kopfzeile rechts", "kopf", "right"), ("kopf_innen", "Kopfzeile innen", "kopf", "innen"),
+            ("kopf_aussen", "Kopfzeile außen", "kopf", "aussen"),
+            ("fuss_links", "Fußzeile links", "fuss", "left"), ("fuss_mitte", "Fußzeile zentriert", "fuss", "center"),
+            ("fuss_rechts", "Fußzeile rechts", "fuss", "right"), ("fuss_innen", "Fußzeile innen", "fuss", "innen"),
+            ("fuss_aussen", "Fußzeile außen", "fuss", "aussen")]
 _REST = re.compile(r"(Seite\s*)?\{PAGE\}(\s*(von|/)\s*\{PAGES\})?|-\s*\{PAGE\}\s*-")
 
 
@@ -63,6 +63,24 @@ def seitenzahl_setzen(page: PageSettings, ort: str, ausrichtung: str, muster: st
     if "{PAGE}" in zweite.text:
         setattr(page, andere, zweite.kopie(_ohne_zahl(zweite.text)))
     return page
+
+
+def zeilen_seitenzahl(page: PageSettings, ort: str) -> str:
+    """Die Ausrichtung der Seitenzahl in der gewöhnlichen Kopf- (``ort="kopf"``) bzw. Fußzeile; ``""``: dort steht keine."""
+    zeile = page.header if ort == "kopf" else page.footer
+    return zeile.align if "{PAGE" in zeile.text else ""
+
+
+def zeilen_seitenzahl_setzen(page: PageSettings, ort: str, ausrichtung: str) -> None:
+    """Die Seitenzahl nur in dieser Zeile setzen, verschieben oder (``ausrichtung=""``) entfernen; die andere Zeile bleibt, wie sie ist."""
+    ziel = "header" if ort == "kopf" else "footer"
+    alt = getattr(page, ziel)
+    if not ausrichtung:
+        setattr(page, ziel, alt.kopie(_ohne_zahl(alt.text).replace("{PAGES}", "").strip()))
+    elif "{PAGE" in alt.text:
+        setattr(page, ziel, alt.kopie(align=ausrichtung))
+    else:
+        setattr(page, ziel, alt.kopie((alt.text.strip() + " {PAGE}").strip(), ausrichtung))
 
 
 def seitenzahlen_entfernen(page: PageSettings) -> bool:

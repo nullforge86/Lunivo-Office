@@ -9,6 +9,9 @@ from xml.sax.saxutils import escape
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from filter.rtf import ausrichtung_seite
 from filter.odt.odt_basis import _NS, _mm, frei_rahmen as _frei_rahmen, frei_stil as _frei_stil
+from core.dokument.kopf_fusszeilen import ohne_tabstopp_marken
+from filter.odt.odt_kopflinie import linie_attribute
+from filter.odt.odt_tabstopp import stopp_xml
 
 _AUSRICHTUNG = {"left": "start", "center": "center", "right": "end", "justify": "justify"}
 ODF_ZAHL = {"dezimal": "1", "klein": "a", "gross": "A", "roem_klein": "i", "roem_gross": "I"}       # Zahlenart der Seitenzahl
@@ -23,19 +26,23 @@ _STIL_ARTEN = (("", "", 1), ("Erste", "first_", 1), ("Links", "", 2), ("Gerade",
 _PUFFER_MM = 5                                 # Abstand zwischen Kopf-/Fußzeilenbereich und Text
 
 
+def _mit_tabs(text: str) -> str:
+    return "<text:tab/>".join(escape(stueck) for stueck in text.split("\t"))
+
+
 def _absatz(hf: HeaderFooter, stil: str, rahmen: str = "") -> str:
     """Kopf-/Fußzeilentext als ODF-Absätze; {PAGE} und {PAGES} werden zu Feldern. ``rahmen`` (frei positionierte Bilder) hängt am
     ersten Absatz."""
     zeilen = []
-    for zeile in hf.text.split("\n"):
+    for zeile in ohne_tabstopp_marken(hf.text).split("\n"):
         teile, rest = [], zeile
         while rest:
             pos = [(rest.find(t), t) for t in _FELDER if rest.find(t) >= 0]
             if not pos:
-                teile.append(escape(rest))
+                teile.append(_mit_tabs(rest))
                 break
             i, t = min(pos)
-            teile.append(escape(rest[:i]))
+            teile.append(_mit_tabs(rest[:i]))
             teile.append(_FELD_XML[t])
             rest = rest[i + len(t):]
         zeilen.append(f'<text:p text:style-name="{stil}">{"" if zeilen else rahmen}{"".join(teile)}</text:p>')
@@ -68,7 +75,7 @@ def _bilder_rahmen(page: PageSettings, bilder: dict[str, bytes]) -> tuple[dict[s
 
 
 def _hat_inhalt(hf: HeaderFooter, ort: str, rahmen: dict[str, str]) -> bool:
-    return not hf.is_empty() or ort in rahmen
+    return hf.hat_inhalt() or ort in rahmen
 
 
 def _aktiv(page: PageSettings, rahmen: dict[str, str], art: tuple) -> bool:
@@ -76,7 +83,7 @@ def _aktiv(page: PageSettings, rahmen: dict[str, str], art: tuple) -> bool:
     _tag, attr, _stil, ort, ort1, _kante = art
     return (_hat_inhalt(getattr(page, attr), ort, rahmen)
             or (page.diff_first and _hat_inhalt(getattr(page, "first_" + attr), ort1, rahmen))
-            or (page.diff_even and not getattr(page, "even_" + attr).is_empty()))
+            or (page.diff_even and getattr(page, "even_" + attr).hat_inhalt()))
 
 
 def _bereich_stil(page: PageSettings, art: tuple, aktiv: bool, rand: float, seitenrand: float) -> str:
@@ -95,8 +102,10 @@ def _ausrichtungs_stile(page: PageSettings) -> list[str]:
     for ende, vorsatz, n in _STIL_ARTEN:
         for _tag, attr, stilname, _ort, _ort1, _kante in _KOPF_FUSS:
             hf = getattr(page, vorsatz + attr)
+            stopp_attribut, stopps = stopp_xml(hf.text, page.width_mm - page.margin_left_mm - page.margin_right_mm)
+            ausrichtung = "start" if stopp_attribut else _AUSRICHTUNG.get(ausrichtung_seite(hf.align, n), "center")
             stile.append(f'<style:style style:name="Lunivo{stilname}{ende}" style:family="paragraph"><style:paragraph-properties '
-                         f'fo:text-align="{_AUSRICHTUNG.get(ausrichtung_seite(hf.align, n), "center")}"/></style:style>')
+                         f'fo:text-align="{ausrichtung}"{linie_attribute(hf)}{stopp_attribut}>{stopps}</style:paragraph-properties></style:style>')
     return stile
 
 
@@ -111,7 +120,7 @@ def _master_teile(page: PageSettings, rahmen: dict[str, str], art: tuple, aktiv:
     teile = []
     if _hat_inhalt(hf, ort, rahmen):
         teile.append(f"<style:{tag}>{_absatz(hf, 'Lunivo' + stil, rahmen.get(ort, ''))}</style:{tag}>")
-    if page.diff_even and not gerade.is_empty():
+    if page.diff_even and gerade.hat_inhalt():
         teile.append(f"<style:{tag}-left>{_absatz(gerade, 'Lunivo' + stil + 'Gerade', '')}</style:{tag}-left>")
     elif _gespiegelt(hf):
         teile.append(f"<style:{tag}-left>{_absatz(hf, 'Lunivo' + stil + 'Links', rahmen.get(ort, ''))}</style:{tag}-left>")

@@ -7,9 +7,8 @@ from PySide6.QtGui import QFont
 
 from writer.funktionen.kopffuss import blatttexte as T
 from writer.werte import mm_zu_px
-from vcl.qt.widgets.bausteine.abstaende import (KOPFFUSS_ETIKETT_ABSTAND, KOPFFUSS_FELD_HOEHE_MM, KOPFFUSS_FUSS_VON_UNTEN_MM, KOPFFUSS_KOPF_OBEN_MM,
-                                                KOPFFUSS_LEISTE_ABSTAND, KOPFFUSS_LINIE_ABSTAND, KOPFFUSS_LINIE_HOEHE, KOPFFUSS_SCHRIFT_PX,
-                                                KOPFFUSS_SCHRIFT_PX_MIN)
+from vcl.qt.widgets.bausteine.abstaende import (KOPFFUSS_ETIKETT_ABSTAND, KOPFFUSS_FELD_HOEHE_MM, KOPFFUSS_FUSS_VON_UNTEN_MM, KOPFFUSS_LEISTE_ABSTAND,
+                                                KOPFFUSS_LINIE_ABSTAND, KOPFFUSS_LINIE_HOEHE, KOPFFUSS_SCHRIFT_PX, KOPFFUSS_SCHRIFT_PX_MIN)
 
 def _oben(zone: str) -> bool:
     """Ob die Zone am oberen Blattrand liegt (die erste der beiden Zonen)."""
@@ -26,7 +25,11 @@ class LageTeil:
         b = ed._blatt(self.blatt)
         oben = ed.blatt_oben(self.blatt)
         hoehe = mm_zu_px(KOPFFUSS_FELD_HOEHE_MM) * zoom
-        y = oben + mm_zu_px(KOPFFUSS_KOPF_OBEN_MM) * zoom if _oben(zone) else oben + b["H"] - mm_zu_px(KOPFFUSS_FUSS_VON_UNTEN_MM) * zoom
+        if _oben(zone):                                         # der Text im Feld liegt dort, wo die Seite ihn zeichnet: so deckt es auch ihre Linie
+            rand = self.felder[zone].document().documentMargin() if self.felder else 0
+            y = oben + mm_zu_px(ed.abschnitt_seite().kopf_abstand_mm) * zoom - rand
+        else:
+            y = oben + b["H"] - mm_zu_px(KOPFFUSS_FUSS_VON_UNTEN_MM) * zoom
         return QRectF(b["x"] + b["ml"], y, b["cw"], hoehe)
 
     def _felder_legen(self) -> None:

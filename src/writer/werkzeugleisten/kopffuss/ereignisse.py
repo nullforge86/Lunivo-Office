@@ -15,6 +15,8 @@ class KopfFussEreignisse:
             self.kfOptionen()
         elif e.text == "seite_einrichten":
             self.w.page_setup()
+        elif e.text == "bild":
+            self.w.insert_image()
 
     def _kf_start(self, zone: str):
         t = self.w.current_tab()

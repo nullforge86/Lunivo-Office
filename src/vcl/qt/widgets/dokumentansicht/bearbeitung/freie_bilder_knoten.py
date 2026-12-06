@@ -161,7 +161,7 @@ class FreieBilderKnotenMixin:
         ident = self._frei_bildfeld_gewaehlt()
         if ident is None:
             return False
-        pfad, _ = Dateifenster.getOpenFileName(self.window(), "Bild einfügen", "", BILD_FILTER)
+        pfad, _ = Dateifenster.getOpenFileName(self.ansicht.window(),"Bild einfügen", "", BILD_FILTER)
         if pfad:
             knoten_bild_setzen(self, ident, bild_aus_datei(pfad, still=True))
             self.ansicht.update()
@@ -215,7 +215,7 @@ class FreieBilderKnotenMixin:
     # ---- Teil eines Diagramms / Knoten eines SmartArt wählen -----------------------------------------------------------------------
     def _frei_teil_klick(self, pos: QPointF, a: dict) -> None:
         """Ein Klick in das markierte Diagramm wählt den Teil darunter, in das markierte SmartArt den Knoten darunter."""
-        fenster = self.window()
+        fenster = self.ansicht.window()
         if a.get("art") == "diagramm":
             teil = teil_bei(self, pos)
             if teil != (a.get("daten") or {}).get("teil"):

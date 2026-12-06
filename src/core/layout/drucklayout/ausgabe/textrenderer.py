@@ -153,6 +153,15 @@ def zeichne_marke(b: RenderTarget, engine: TextLayoutEngine, satz: Absatzsatz, m
         zeichne_text(b, marke, Point(x - engine.measure_text(marke + " ", erste.schrift), grundlinie), erste.schrift, Style(color=farbe))
 
 
+def zeichne_initiale(b: RenderTarget, satz: Absatzsatz, rect: Rect) -> None:
+    """Die Initiale des Absatzes (großer erster Buchstabe) an ihrer Stelle; ``rect`` ist die erste Zeile des Absatzes."""
+    ini = satz.initiale
+    if ini is None:
+        return
+    zeichne_text(b, ini.text, Point(rect.x + ini.x, rect.y + ini.grundlinie), ini.schrift,
+                 Style(color=ini.stil.get("color") or (0, 0, 0, 255)))
+
+
 def zeichne_zeilennummern(b: RenderTarget, erg: Ergebnis, index: int, grund: FontSpec) -> None:
     """Zeilennummern links neben dem Text der Seite (kleine graue Schrift, rechtsbündig), wenn die Seiteneinrichtung ``zeilennummern`` verlangt."""
     einr = erg.seiten[index].einrichtung

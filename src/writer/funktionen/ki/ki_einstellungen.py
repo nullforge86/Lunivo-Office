@@ -152,3 +152,8 @@ def dokumentindex_anzahl(pfad: str):
 def dokumentindex_aktualisieren(pfad: str, ordner):
     """Den Dokumentindex unter ``pfad`` aus ``ordner`` neu aufbauen; → Bericht."""
     return _suche.Index(pfad).aktualisieren(ordner)
+
+
+def dokumentindex_suchen(pfad: str, frage: str, ordner, anzahl: int):
+    """Die besten Abschnitte zur Frage aus den freigegebenen ``ordner`` im Dokumentindex unter ``pfad``."""
+    return _suche.Index(pfad).suchen(frage, ordner, anzahl)

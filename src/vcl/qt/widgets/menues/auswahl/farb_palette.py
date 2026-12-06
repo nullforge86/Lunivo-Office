@@ -1,11 +1,11 @@
 """Farb palette: aus ``vcl.qt.widgets.menues.dropdown.farbpalette`` herausgelöst."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf
+from vcl.qt.widgets.bausteine.interaktion import haken_haken, knopf_knopf as knopf
 from vcl.qt.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Signal
 from PySide6.QtGui import QColor, QIcon, QPixmap
 from PySide6.QtWidgets import QLabel, QLayout, QWidget
-from vcl.qt.widgets.bausteine.schrift import hinweis_stil
+from vcl.qt.widgets.bausteine.schrift import hinweis_stil, trennlinie
 import vcl.qt.widgets.bausteine.farben as F
 from vcl.qt.widgets.bausteine.zustaende import kachel_gitter
 from vcl.qt.widgets.bausteine.felder import AKTIV as _pipette_aktiv, farbe_vom_bildschirm
@@ -42,17 +42,29 @@ class FarbPalette(MenueListe):
     def __init__(self, parent=None, *, keine_text: str | None = "Keine Farbe", start=None, titel: str = "Farbe",
                  zuletzt: bool = True, weitere: bool = True, verlauf: bool = False, verlauf_titel: str = "Graduelle Füllung",
                  weitere_text: str = "Weitere Farben …", automatisch: str | None = None,
-                 pipette: bool = True, standard: bool = True, reihen: list[tuple[str, list[tuple[str, QPixmap, str]]]] | None = None):
+                 pipette: bool = True, standard: bool = True, reihen: list[tuple[str, list[tuple[str, QPixmap, str]]]] | None = None,
+                 raster: list[list[str]] | None = None, keine_haken: bool | None = None):
+        """``raster``: ein eigenes Farbfeld ohne Überschriften statt der Thema- und Standardfarben, darunter eine Trennlinie.
+        ``keine_haken``: die erste Zeile (``keine_text``) ist ein Kontrollkästchen mit diesem Zustand."""
         super().__init__(parent)
         self._start, self._titel = start, titel
         wid = QWidget()
         v = _spalte("panel", wid)
-        if keine_text:
+        self._keine_haken = None
+        if keine_text and keine_haken is not None:
+            self._keine_haken = haken_haken("standard", keine_text, an=keine_haken, aktion=lambda _an: self.waehle(None))
+            v.addWidget(self._keine_haken)
+        elif keine_text:
             keine = knopf("standard", keine_text, ohne_rand=True); keine.setProperty("listenzeile", True)
             keine.setIcon(self._keine_symbol()); keine.clicked.connect(lambda: self.waehle(None))
             v.addWidget(keine)
-        v.addWidget(self._titel_zeile("Thema-Farben"))
-        v.addLayout(self._raster(F.thema_raster()))
+        if raster:
+            v.addLayout(self._raster([list(zeile) for zeile in raster]))
+            v.addWidget(trennlinie())
+            standard = False
+        else:
+            v.addWidget(self._titel_zeile("Thema-Farben"))
+            v.addLayout(self._raster(F.thema_raster()))
         if standard:
             v.addWidget(self._titel_zeile("Standard-Farben"))
             v.addLayout(self._raster([list(F.STANDARD_FARBEN)]))
@@ -80,6 +92,13 @@ class FarbPalette(MenueListe):
                 v.addWidget(pip)
         self._spalte = v
         self.widget(wid)
+
+    def keine_haken_setzen(self, an: bool) -> None:
+        """Den Zustand des Kontrollkästchens (``keine_haken``) nachführen, ohne eine Wahl zu melden."""
+        if self._keine_haken is not None:
+            self._keine_haken.blockSignals(True)
+            self._keine_haken.setChecked(an)
+            self._keine_haken.blockSignals(False)
 
     def zusatz_eintrag(self, text: str, aktion) -> None:
         """Ein weiterer Eintrag unter „Weitere Farben …“ (z. B. „Rahmen und Schattierung …“); schließt die Palette und ruft ``aktion``."""

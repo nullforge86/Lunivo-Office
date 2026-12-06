@@ -17,7 +17,7 @@ _STIL = {"Standard": "Normal", "Titel": "Title", "Untertitel": "Subtitle", "Zita
 _ZEICHEN = {"schrift", "groesse_pt", "fett", "kursiv", "unterstrichen", "durchgestrichen", "hoch_tief", "farbe", "marker", "link", "kapitaelchen",
             "grossbuchstaben", "sprache", "tooltip", "gewicht", "vorlage", "docx_roh", "docx_sdt"}
 _ABSATZ = {"vorlage", "ausrichtung", "einzug_links", "einzug_rechts", "einzug_erste", "abstand_vor", "abstand_nach", "zeilenabstand_art", "zeilenabstand",
-           "seitenumbruch_vor", "hintergrund", "gliederungsebene", "liste_start", "tabstopps", "tabfuell", "rahmen", "richtung", "optionen", "docx_roh", "docx_sdt"}
+           "seitenumbruch_vor", "hintergrund", "gliederungsebene", "liste_start", "tabstopps", "tabfuell", "rahmen", "richtung", "optionen", "docx_roh", "docx_sdt", "frei"}
 _ERWEITERT = {"effekt", "ruby", "umschlossen", "unter_art", "unter_farbe", "doppelt_durch", "zeichenabstand", "zeichenabstand_art", "skalierung", "versatz_pt", "unterschneidung", "versteckt", "raster",
               "font_asien", "font_komplex", "betonung"}                  # Zeichenformate, die ``_zeichen_erweitert`` schreibt
 _UNTER_ART = {"doppelt": "double", "dick": "thick", "gepunktet": "dotted", "dick_gepunktet": "dottedHeavy", "gestrichelt": "dash", "dick_gestrichelt": "dashedHeavy",

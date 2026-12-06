@@ -14,6 +14,15 @@ def formatvorlage_abgleichen(kennung: int, name: str) -> bool:
     return _befehle.formatvorlage_abgleichen(kennung, name)
 
 
+def vorlage_stellen(kennung: int, name: str) -> tuple[tuple[int, int], ...]:
+    """(von, bis) für jeden Absatz mit der Vorlage ``name``."""
+    return _befehle.vorlage_stellen(kennung, name)
+
+
+def vorlage_formate_entfernen(kennung: int, name: str) -> int:
+    return _befehle.vorlage_formate_entfernen(kennung, name)
+
+
 def tabs_als_text(stopps: tuple[tuple[float, str, str], ...]) -> str:
     return _befehle.tabs_als_text(tuple(stopps))
 

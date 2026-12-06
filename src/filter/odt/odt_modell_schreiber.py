@@ -16,6 +16,7 @@ from filter.odt.odt_basis import ATTR_QUOTE as _ATTR_QUOTE, BILDTYPEN as _BILDTY
 from core.objekte.bilder.modell import masse, format_erkennen as _fe
 from filter.odt.odt_formen_schreiben import FORMEN as _ZEICHENARTEN, FormenSchreiber
 from filter.odt.odt_seite_schreiben import _styles_xml
+from filter.odt.odt_schutz import FREI_ATTRIBUT as _FREI_ATTRIBUT, mit_schutz as _mit_schutz
 from filter.rtf import verluste_melden
 from core.dokument.austausch import IOReport
 
@@ -118,7 +119,8 @@ class _InhaltModell(_Inhalt):
             stil = f"Fr{nr}"
             if o.art in _ZEICHENARTEN and not self.dok.ressourcen.get(o.ressource):
                 lage = {"ah": o.ausr_h, "av": o.ausr_v, "bh": o.bezug_h, "bv": o.bezug_v}
-                out.append(self.formen.element(o.art, o.breite, o.hoehe, o.daten, o.alt_text, lage, nr, o.x, o.y, o.umbruch == "hinter"))
+                out.append(self._versteckt_merken(self.formen.element(o.art, o.breite, o.hoehe, o.daten, o.alt_text, lage, nr, o.x, o.y, o.umbruch == "hinter"),
+                                                  o.versteckt))
                 continue
             roh = self.dok.ressourcen.get(o.ressource)
             rahmen = _frei_rahmen(ang, roh, nr, stil, self.bilder) if roh else ""
@@ -126,8 +128,13 @@ class _InhaltModell(_Inhalt):
                 self.rep.warn("Ein Bild war nicht lesbar oder hat ein Format, das ohne Qt nicht nach ODT geschrieben werden kann, und fehlt in der ODT-Datei.")
                 continue
             self.rahmen_stile.append(_frei_stil(stil, ang))
-            out.append(rahmen)
+            out.append(self._versteckt_merken(rahmen, o.versteckt))
         return out
+
+    @staticmethod
+    def _versteckt_merken(element: str, versteckt: bool) -> str:
+        """Ausgeblendete Objekte bekommen die eigene Angabe am Zeichenelement (ODF kennt dafür keine am Objekt)."""
+        return element.replace(" ", ' lunivo:versteckt="true" ', 1) if versteckt else element
 
     def _note_modell(self, text: str, marke: str, f: dict) -> str | None:
         art, _, nummer = marke.partition(":")
@@ -189,12 +196,13 @@ class _InhaltModell(_Inhalt):
         format = wirksames_absatzformat(self.dok, a)
         stufe = ueberschriftsebene(self.dok, a)
         aus = []
+        frei = _FREI_ATTRIBUT if a.format.get("frei") else ""
         for n, teil in enumerate(teile):
             stil = self._absatz_stil_modell(format if n == 0 else {**format, "seitenumbruch_vor": True})
             if 1 <= stufe <= 10 and n == 0:
-                aus.append(f'<text:h text:style-name="{stil}" text:outline-level="{stufe}">{"".join(teil)}</text:h>')
+                aus.append(f'<text:h{frei} text:style-name="{stil}" text:outline-level="{stufe}">{"".join(teil)}</text:h>')
             else:
-                aus.append(f'<text:p text:style-name="{stil}">{"".join(teil)}</text:p>')
+                aus.append(f'<text:p{frei} text:style-name="{stil}">{"".join(teil)}</text:p>')
         return "".join(aus)
 
     # ---- Tabellen ----
@@ -280,7 +288,7 @@ def odt_modell_daten(dok: Dokument, page, meta: dict | None = None) -> tuple[byt
     groesse = float(dok.standardformat.get("groesse_pt") or 11.0)
     teile = {"content.xml": inhalt.xml_modell().encode("utf-8"),
              "styles.xml": _styles_xml(page, schrift, groesse, kf_bilder, "".join(inhalt.formen.zeichen_vorlagen)).encode("utf-8"),
-             "meta.xml": _meta_xml(meta or {}).encode("utf-8")}
+             "meta.xml": _mit_schutz(dok, _meta_xml(meta or {})).encode("utf-8")}
     teile.update(inhalt.bilder)
     teile.update(kf_bilder)
     aus = io.BytesIO()

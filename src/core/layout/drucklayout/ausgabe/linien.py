@@ -33,8 +33,58 @@ def _bauen() -> dict:
 STILE = _bauen()
 
 
+# Arten, die sich nicht als Bahnen einer Farbe beschreiben lassen: Schlüssel (zugleich DOCX-Wert) → (Name, Höhe in Bildpunkten, Striche).
+# Ein Strich ist (Mitte unter der Oberkante, Stärke, Deckkraft); ohne Striche: die schräg geschnittene Linie. Sie stehen nicht in den Auswahlen der Absatzrahmen.
+SONDERARTEN = {"dashDotStroked": ("Schräg gestreift", 4.0, ()),
+               "threeDEmboss": ("3D erhaben", 5.5, ((1.0, 2.0, 0.25), (3.0, 2.0, 0.55), (4.75, 1.5, 1.0))),
+               "threeDEngrave": ("3D vertieft", 5.5, ((0.75, 1.5, 1.0), (2.5, 2.0, 0.55), (4.5, 2.0, 0.25))),
+               "outset": ("Abgesetzt", 4.5, ((0.5, 1.0, 1.0), (4.0, 1.0, 0.55)))}
+_SCHRAEG, _STREIFEN, _STREIFEN_LAENGE = 4.0, 8.0, 5.0          # schräg geschnittene Linie: Neigung, Abstand und Länge der Stücke in Bildpunkten
+
+# Die Linien unter der Kopfzeile in der Reihenfolge ihres Menüs
+KOPFLINIEN = (*STILE, *SONDERARTEN)
+KOPFLINIE_VORGABE = "einfach"
+_KOPFLINIE_PT, _KOPFLINIE_MEHRFACH_PT = 0.75, 1.5               # Mehrfachlinien brauchen mehr Breite, damit die Bahnen zu unterscheiden sind
+
+
+def kopflinie_breite(art: str) -> float:
+    """Die Linienstärke in pt, mit der die Linie unter der Kopfzeile gezeichnet und gespeichert wird."""
+    return _KOPFLINIE_MEHRFACH_PT if art in STILE and len(STILE[art][3]) > 1 else _KOPFLINIE_PT
+
+
+def linien_hoehe(art: str, breite_pt: float, massstab: float = 1.0) -> float:
+    """Wie hoch die Linie samt Bahnen und Welle ist, in Bildpunkten."""
+    if art in SONDERARTEN:
+        return SONDERARTEN[art][1] * massstab / PX_JE_PT
+    _n, _s, _d, bahnen, wellig = STILE.get(art, STILE["einfach"])
+    w = max(0.6, breite_pt * massstab)
+    aussen = max(abs(versatz) * w + max(0.6, w * dicke) / 2 for versatz, dicke in bahnen)
+    return 2 * (aussen + (max(1.2, w * 0.9) if wellig else 0.0))
+
+
+def _zeichne_sonderart(b: RenderTarget, farbe: str, art: str, x1: float, y: float, x2: float, massstab: float) -> None:
+    """Eine waagerechte Linie der ``SONDERARTEN`` um die Höhe ``y``."""
+    faktor = massstab / PX_JE_PT
+    _name, hoehe, striche = SONDERARTEN[art]
+    oben = y - hoehe * faktor / 2
+    for mitte, staerke, deckkraft in striche:
+        stil = Style(color=rgba(farbe, round(255 * deckkraft)), width=staerke * faktor, cap="flat")
+        b.draw_line(Point(x1, oben + mitte * faktor), Point(x2, oben + mitte * faktor), stil)
+    if striche:
+        return
+    stil = Style(color=rgba(farbe), width=faktor, cap="flat")
+    schraeg, x = _SCHRAEG * faktor, x1
+    while x + schraeg <= x2:
+        if (x - x1) % (_STREIFEN * faktor) < _STREIFEN_LAENGE * faktor:
+            b.draw_line(Point(x, oben + hoehe * faktor), Point(x + schraeg, oben), stil)
+        x += faktor
+
+
 def zeichne_linie(b: RenderTarget, farbe: str, breite_pt: float, art: str, x1: float, y1: float, x2: float, y2: float, massstab: float = 1.0) -> None:
     """Eine einzelne Linie in ihrer Art; ``massstab`` rechnet pt in Bildpunkte um (96/72 am Bildschirm, mal Zoom)."""
+    if art in SONDERARTEN:
+        _zeichne_sonderart(b, farbe, art, min(x1, x2), y1, max(x1, x2), massstab)
+        return
     _n, strich, _d, bahnen, wellig = STILE.get(art, STILE["einfach"])
     w = max(0.6, breite_pt * massstab)
     laenge = math.hypot(x2 - x1, y2 - y1)

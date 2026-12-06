@@ -1,14 +1,14 @@
 """DOCX: Absatzrahmen und Seitenrahmen zwischen XML und Dokumentmodell (ohne Qt)."""
 from __future__ import annotations
 
-from filter.docx.docx_erhalt import Beziehung, W, W_NS, als_text, hat_beziehung
-from core.layout.drucklayout.ausgabe import STILE, rahmen_aus_text
+from filter.docx.docx_erhalt import Beziehung, W, W_NS, als_text, einsetzen, hat_beziehung
+from core.layout.drucklayout.ausgabe import SONDERARTEN, STILE, kopflinie_breite, rahmen_aus_text
 from core.layout.drucklayout.seitenausgabe import abstaende_pt
 from lxml import etree
 
 
-_VON_DOCX = {v[2]: k for k, v in STILE.items()}
-_NACH_DOCX = {k: v[2] for k, v in STILE.items()}
+_VON_DOCX = {**{v[2]: k for k, v in STILE.items()}, **{k: k for k in SONDERARTEN}}
+_NACH_DOCX = {**{k: v[2] for k, v in STILE.items()}, **{k: k for k in SONDERARTEN}}
 
 
 _RAHMEN_SEITEN = (("top", "t"), ("bottom", "b"), ("left", "l"), ("right", "r"))
@@ -58,6 +58,23 @@ def absatzrahmen_zu_xml(text: str):
         e.set(W + "space", str(int(round(abstand[("top", "bottom", "left", "right").index(name)] if abstand else 4))))
         e.set(W + "color", farbe.lstrip("#").upper() or "000000")
     return bdr if len(bdr) else None
+
+
+def kopflinie_in_absatz(absatz, art: str, farbe: str) -> None:
+    """Die Linie unter der Kopfzeile als unteren Absatzrahmen an ``absatz`` (python-docx) setzen; ohne Linie bleibt der Absatz, wie er ist."""
+    if not art:
+        return
+    bdr = absatzrahmen_zu_xml(f"{farbe or '#000000'}|{kopflinie_breite(art):g}|{art}|b|0,1,0,0")
+    if bdr is not None:
+        einsetzen(absatz._p.get_or_add_pPr(), [als_text(bdr)], "pPr")
+
+
+def kopflinie_aus_ppr(ppr) -> tuple[str, str]:
+    """(Art, Farbe) der Linie unter der Kopfzeile aus ``w:pPr``; ``("", "")`` ohne unteren Rahmen. Schwarz gilt als automatisch (leere Farbe)."""
+    angabe = rahmen_aus_text(absatzrahmen_aus_xml(ppr.find(W + "pBdr"))) if ppr is not None else None
+    if angabe is None or "b" not in angabe[3]:
+        return "", ""
+    return angabe[2], "" if angabe[0] == "#000000" else angabe[0]
 
 
 def _name(e) -> str:

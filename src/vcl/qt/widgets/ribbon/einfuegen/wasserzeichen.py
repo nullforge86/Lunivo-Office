@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import Qt
 
+from vcl.qt.widgets.bausteine.abstaende import WASSERZEICHEN_GALERIE_HOEHE
 from vcl.qt.widgets.bausteine.farben import VORGABE_WASSERZEICHEN
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl
 from vcl.qt.widgets.menues.vorschaubilder import plus_zeichner, wasserzeichen_vorschau, wasserzeichen_zeichner
@@ -23,7 +24,8 @@ class EinfuegenWasserzeichen:
         """Wasserzeichen wie in der Vorlage: „Benutzerdefiniert“ (eigene + Hinzufügen), „Voreinstellung“, darunter Einfügen … und Entfernen."""
         import json
         from PySide6.QtCore import QSize
-        m = RasterAuswahl(self.w, titel="Benutzerdefiniertes Wasserzeichen", spalten=3, groesse=QSize(84, 112), beschriftet=True)
+        m = RasterAuswahl(self.w, titel="Benutzerdefiniertes Wasserzeichen", spalten=3, groesse=QSize(84, 112), beschriftet=True,
+                          hoehe_max=WASSERZEICHEN_GALERIE_HOEHE)
         for i in range(self.EIGENE_ANZAHL):
             m.kachel(f"eigen{i}")
         m.kachel("neu", "Hinzufügen", plus_zeichner())
@@ -32,8 +34,8 @@ class EinfuegenWasserzeichen:
             m.kachel(text, text, wasserzeichen_zeichner(text, winkel))
         for b in m.knoepfe.values():
             b.setCheckable(False)
-        m.fuss("Wasserzeichen einfügen …", self.wasserzeichen)
-        m.fuss("Wasserzeichen entfernen", lambda: self._wasserzeichen_setzen(None))
+        m.fuss("Wasserzeichen einfügen …", self.wasserzeichen, einrechnen=True)
+        m.fuss("Wasserzeichen entfernen", lambda: self._wasserzeichen_setzen(None), einrechnen=True)
 
         def auffrischen():
             eigene = self._eigene_wasserzeichen()
@@ -45,6 +47,8 @@ class EinfuegenWasserzeichen:
                     name = w.get("text") or w.get("bild_name") or "Bild"
                     m.bild_setzen(f"eigen{i}", wasserzeichen_vorschau(w), name)
                     b.setText(b.fontMetrics().elidedText(name, Qt.ElideRight, 88))
+            m.versetzen("neu", min(len(eigene), self.EIGENE_ANZAHL))          # „Hinzufügen“ steht neben den eigenen
+            m.neu_messen()          # eigene Kacheln ändern die Höhe der rollenden Galerie
 
         def gewaehlt(schl: str):
             if schl == "neu":

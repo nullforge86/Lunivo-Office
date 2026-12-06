@@ -28,9 +28,7 @@ class ShapeObject:
     def aus_parametern(d: dict) -> "ShapeObject":
         """Aus den Formparametern (``formen.STANDARD``: ``fuell`` Farbe, ``linie`` Farbe, ``strich`` Stärke)."""
         fuell = d.get("fuell") or ""
-        pfad = None
-        if d.get("punkte"):
-            pfad = VectorPath.polygon([(float(p[0]), float(p[1])) for p in d["punkte"]])
+        pfad = None                                          # eine Freiform (``punkte``: Elemente ``[typ, x, y]``) zeichnet der Kern aus ihren Punkten (``ausgabe/objekte.py``)
         return ShapeObject(str(d.get("form", "rechteck")), float(d.get("breite", 0)), float(d.get("hoehe", 0)),
                            FillStyle(str(d.get("fuell_art") or "farbe"), fuell) if fuell else None,
                            StrokeStyle(str(d.get("linie", "#000000")), float(d.get("strich", 1.0))) if d.get("linie") else None,

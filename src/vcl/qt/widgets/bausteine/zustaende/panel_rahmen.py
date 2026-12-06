@@ -14,6 +14,8 @@ from vcl.qt.widgets.bausteine.schrift import trennlinie
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_MITTEL, ICON_NORMAL, RAND_KEIN, RAND_PANEL_INHALT, RAND_PANEL_KOPF
 from vcl.qt.widgets.bausteine.interaktion import DropdownKnopf
 from vcl.qt.widgets.bausteine.zustaende.karten_raster import kurze_gruppen_ins_raster
+from vcl.qt.widgets.bausteine.zustaende.anheft_nadel import anheft_nadel
+from vcl.qt.widgets.bausteine.skalierung import lade, text as _t
 
 
 PANEL_KOPF_RAND = RAND_PANEL_KOPF         # Rand der Kopfzeile eines Seitenleistenfensters (links, oben, rechts, unten), aus mass
@@ -26,6 +28,8 @@ def panel_kopf(*teile: QWidget, dehnen: QWidget | None = None) -> QWidget:
     ``dehnen`` nimmt den freien Platz; ohne Angabe jedes QLabel. Benutzt von ``PanelRahmen``, ``zusatz_kopf`` (Zusatzfenster, Formatierung)."""
     ganz = QWidget(); gv = _spalte("kein", ganz)
     kopf = QWidget(); h = _reihe("panel_kopf", kopf)
+    nadel = anheft_nadel(_knopf)
+    teile = (*teile[:-1], nadel, teile[-1]) if len(teile) > 1 else (*teile, nadel)        # die Nadel steht vor dem letzten Knopf (✕)
     for t in teile:
         h.addWidget(t, 1 if (t is dehnen if dehnen is not None else isinstance(t, QLabel)) else 0)
     gv.addWidget(kopf)
@@ -64,12 +68,14 @@ class PanelRahmen(QWidget):
         self.knoepfe = []
         for zeichen, tipp, fn in knoepfe:
             b = _knopf(zeichen, tipp); b.clicked.connect(lambda _=False, fn=fn: fn()); teile.append(b); self.knoepfe.append(b)
+        kopf = lade("seitenleiste")["kopf"]
         self.menue_knopf = None
         if menue is not None:
-            self.menue_knopf = _knopf(menue_zeichen or "ellipsis", "Weitere Einstellungen")
+            self.menue_knopf = _knopf(menue_zeichen or kopf["menue"]["symbol"], _t(kopf["menue"]["text"]))
             self.menue_knopf.menue_setzen(menue, geteilt=False)
             teile.append(self.menue_knopf)
-        zu = _knopf("x", "Schließen"); zu.clicked.connect(self.schliessen.emit); teile.append(zu); zu.setVisible(schliessbar)
+        zu = _knopf(kopf["schliessen"]["symbol"], _t(kopf["schliessen"]["text"])); zu.clicked.connect(self.schliessen.emit)
+        teile.append(zu); zu.setVisible(schliessbar)
         v.addWidget(panel_kopf(*teile, dehnen=self.titel))
         self.inhalt = _spalte("panel_inhalt")
         v.addLayout(self.inhalt, 1)

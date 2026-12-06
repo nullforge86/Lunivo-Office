@@ -35,6 +35,10 @@ class StatusBar(QStatusBar):
         for w in (self.lbl_words, self.lbl_page):                 # links: was zum Dokument gehört; rechts: Design, Ansicht und Zoom
             w.setContentsMargins(*RAND_STATUSLEISTE)
             self.addWidget(w)
+        self.lbl_schutz = QLabel("")
+        self.lbl_schutz.setContentsMargins(*RAND_STATUSLEISTE)
+        self.lbl_schutz.hide()
+        self.addWidget(self.lbl_schutz)
         self.lbl_msg = QLabel("")
         self.addWidget(self.lbl_msg, 1)
         self.lesen_ende = knopf("leseende", "Lesemodus beenden", tooltip="Zurück zum Bearbeiten (Strg+Umschalt+L)", name="Lesemodus beenden", hand=True,
@@ -72,6 +76,11 @@ class StatusBar(QStatusBar):
 
     def thema_zeigen(self, dunkel: bool) -> None:
         self.thema.setText("Dunkel" if dunkel else "Hell")
+
+    def schutz_zeigen(self, text: str) -> None:
+        """Hinweis auf den Dokumentschutz; leer: kein Hinweis."""
+        self.lbl_schutz.setText(text)
+        self.lbl_schutz.setVisible(bool(text))
 
     def meldung(self, text: str) -> None:
         self.lbl_msg.setText(text)

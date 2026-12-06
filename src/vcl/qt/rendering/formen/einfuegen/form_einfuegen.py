@@ -8,7 +8,7 @@ import vcl.qt.rendering.formen.katalog as K
 import vcl.qt.rendering.formen.katalog as FF
 from vcl.qt.rendering.formen.grundlagen import raster_bild
 from vcl.qt.rendering.formen.grundlagen import pfad_zu_vektor
-from writer.anbindung import form
+from writer.anbindung import form, freiform_geschlossen
 
 
 # ---- Formen ---------------------------------------------------------------------------------------------------
@@ -37,7 +37,7 @@ def _polygon(punkte: list) -> list:
 def _form_pfad(art: str, r, adj, punkte):
     """(Umriss als Pfad, offen?) für Freiformen, Anpassungsformen und Katalogformen; ``None`` für die eingebauten Grundformen."""
     if punkte:
-        return FF.pfad(punkte, r), not FF.geschlossen(punkte)
+        return FF.pfad(punkte, r), not freiform_geschlossen(punkte)
     if adj and K.anpassbar(art):
         return K.form_pfad(art, r, adj), False
     if art not in _GRUNDFORMEN and K.form_vorhanden(art):
@@ -74,7 +74,7 @@ def _grundform_ops(art: str, x: float, y: float, w: float, h: float) -> tuple[li
 def form_bild(art: str, breite: int = 240, hoehe: int = 140, fuell: str = Farbe.AKZENT_DUNKEL, linie: str = Farbe.FORM_LINIE,
               strich: float = 2.0, text: str = "", skala: float = 1.0, adj=None, fuell_art: str = "", punkte=None) -> QImage:
     """``skala``: Bild in dieser Auflösung (Maße und Strich bleiben logisch, das Bild ist ``skala``-mal so groß) — für scharfe freie Formen.
-    ``adj``: Parameter der Anpassungsgriffe (``formen_anpassen``); ``fuell_art``: Verlauf der Füllung; ``punkte``: Punktliste einer Freiform (``vcl/qt/rendering/formen/katalog/freiform.py``).
+    ``adj``: Parameter der Anpassungsgriffe (``formen_anpassen``); ``fuell_art``: Verlauf der Füllung; ``punkte``: Punktliste einer Freiform (Rechnung im Kern: ``core/geometrie/freiform.py``).
     Gezeichnet wird vom Kern (``RasterZiel``); Qt liefert nur den Pfad der Katalog- und Freiformen als Geometrie."""
     strich = max(float(strich), 1.0)                         # eine Haarlinie (Word: 0,25–0,75 pt) bleibt auf dem Bildschirm mindestens einen Bildpunkt dick
     x, y, w, h = strich, strich, breite - 2 * strich, hoehe - 2 * strich

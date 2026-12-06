@@ -46,11 +46,13 @@ class LiveVorschau:
         if ed is None:
             return
         try:
+            if self._schritte and _bearbeiten.vorschau_schritte(ed.kennung) != self._schritte:
+                self._schritte = 0           # seit der Vorschau wurde weiter bearbeitet: nichts zurücknehmen, sonst ginge das Getippte verloren
             _bearbeiten.vorschau_beenden(ed.kennung, self._schritte)     # mit Schritten der Stand davor, sonst nur das Format am Zeiger
             if self._schritte:
                 ed.ansicht.nach_aenderung()
             ed.geaendert_setzen(self._modified)
-        except RuntimeError:                                         # Editor schon geschlossen
+        except (RuntimeError, KeyError):                             # Editor oder Dokument schon geschlossen
             pass
         self._schritte = 0
 
@@ -77,9 +79,15 @@ class VorschauCombo(Auswahlfeld):
     def __init__(self, vorschau_fn, ende_fn, parent=None):
         super().__init__(parent)
         self._ende = ende_fn
-        self.highlighted.connect(lambda i: vorschau_fn(self.itemText(i)))
+        self._schliesst = False                      # beim Schließen der Liste meldet Qt noch ein „highlighted“: das darf keine Vorschau mehr starten
+        self.highlighted.connect(lambda i: None if self._schliesst else vorschau_fn(self.itemText(i)))
+
+    def showPopup(self) -> None:
+        self._schliesst = False
+        super().showPopup()
 
     def hidePopup(self) -> None:
+        self._schliesst = True
         self._ende()
         super().hidePopup()
 
@@ -88,8 +96,14 @@ class VorschauFontCombo(Schriftauswahl):
     def __init__(self, vorschau_fn, ende_fn, parent=None):
         super().__init__(parent)
         self._ende = ende_fn
-        self.highlighted.connect(lambda i: vorschau_fn(self.itemText(i)))
+        self._schliesst = False
+        self.highlighted.connect(lambda i: None if self._schliesst else vorschau_fn(self.itemText(i)))
+
+    def showPopup(self) -> None:
+        self._schliesst = False
+        super().showPopup()
 
     def hidePopup(self) -> None:
+        self._schliesst = True
         self._ende()
         super().hidePopup()

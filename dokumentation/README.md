@@ -55,7 +55,7 @@ src/
       drucken/, schrift/
 ressourcen/        Symbole (`icons/`: `lunivo-hybrid/`, `symbole.json`, `symbolkatalog.json`), Programmbilder (`symbole/varianten/`), Bilder, Schriftarten
 dokumentation/     benutzerhandbuch/, architektur/, entwicklung/, konzepte/
-werkzeuge/         pruefungen/ (Architekturprüfung und weitere Prüfwerkzeuge), erstellung/ (Inventar, Bildschirmfotos, .deb), symbole/, kompatibilitaetspruefer/
+werkzeuge/         erstellung/ (Inventar, Bildschirmfotos, .deb), symbole/
 installationspakete/  PyInstaller-Spezifikation und Anleitungen für Linux, Windows und macOS
 skripte/           `starten-qt.sh`, `schrift-holen.sh`, `stimme-holen.sh`
 ```
@@ -75,9 +75,7 @@ Die Steuerschichten `writer`, `pdf` und `praesentation` verwenden ausschließlic
 
 Jedes Paket definiert seine öffentliche Schnittstelle in der jeweiligen `__init__.py` über `__all__`. Andere Pakete importieren ausschließlich über diese Schnittstelle und greifen nicht direkt auf einzelne Dateien innerhalb des Pakets zu.
 
-Die Einhaltung dieser Regeln wird durch `werkzeuge/pruefungen/architektur_grenze.py` geprüft. Das Werkzeug analysiert den Syntaxbaum des Quellcodes und berücksichtigt dabei auch indirekte Abhängigkeiten.
-
-Bereits bekannte Verstöße sind in `werkzeuge/pruefungen/architektur_grenze_stand.json` erfasst. Ihre Anzahl darf sich nur verringern (`--stand-senken`). Zusätzlich überwacht `framework/pruefung/importe.py` die Importe während der Programmausführung.
+Die Einhaltung dieser Regeln wird über den Syntaxbaum des Quellcodes geprüft, auch bei indirekten Abhängigkeiten. Zusätzlich überwacht `framework/pruefung/importe.py` die Importe während der Programmausführung.
 
 ## Einstiegspunkte
 
@@ -94,8 +92,6 @@ Bereits bekannte Verstöße sind in `werkzeuge/pruefungen/architektur_grenze_sta
 
 - **Pakete:** Die benötigten Python-Pakete sind in `pyproject.toml` definiert. `requirements.txt` enthält dieselben Abhängigkeiten für `./skripte/starten-qt.sh` und pip. Mit `uv sync --frozen --extra dev` lässt sich die in `uv.lock` festgelegte Entwicklungsumgebung reproduzieren. Qt wird über die Pakete `PySide6-Essentials`, `PySide6-Addons` und `PySide6-Pdf` eingebunden.
 - **Python:** Das Projekt verwendet Python 3.12. Auch die Installationspakete werden mit dieser Version erstellt.
-- **Architekturprüfung:** Die Schichtengrenzen lassen sich mit `python3 werkzeuge/pruefungen/architektur_grenze.py` prüfen. Zusätzlich steht der Git-Hook `.githooks/pre-commit` zur Verfügung. Er wird mit `git config core.hooksPath .githooks` eingerichtet.
-- **Tests:** Das Verzeichnis `tests/` ist nur lokal vorhanden und nicht Bestandteil des Repositorys.
 - **Installationspakete:** Der GitHub-Actions-Workflow `.github/workflows/build-installers.yml` erstellt Debian-Pakete, Windows-Installationsprogramme, macOS-Abbilder und portable Archive. Weitere Informationen stehen unter [installationspakete/README.md](../installationspakete/README.md).
 - **Protokollierung:** Fehler beim Laden, Speichern und Prüfen werden in `logs/lunivo.log` im Zwischenspeicherverzeichnis des Benutzers festgehalten. Zuständig dafür ist `system/plattform/protokoll.py`.
 
@@ -104,7 +100,7 @@ Bereits bekannte Verstöße sind in `werkzeuge/pruefungen/architektur_grenze_sta
 - [Qt-Entkopplung](architektur/qt-entkopplung.md) und [Layout-Schicht](architektur/layout-schicht.md): Zusammenspiel von Dokumentmodell, Layoutberechnung und Ausgabe unabhängig von Qt.
 - [UI-Technologie](architektur/ui-technologie.md): Qt Widgets, Seitendarstellung, Gestaltung der Oberfläche, Symbole und Formate.
 - [Aufbau: Registerband](architektur/aufbau-band.md), [Aufbau: Optionen](architektur/aufbau-optionen.md), [Dropdown-Architektur](architektur/dropdown-architektur.md), [Dropdown-Bestand](architektur/dropdown-bestand.md).
-- [Baukasten](entwicklung/baukasten.md), [Plattformen](entwicklung/plattformen.md), [Erweiterungen](entwicklung/erweiterungen.md), [Prüfung der Illustrationen](entwicklung/pruefung-illustrationen.md).
+- [Baukasten](entwicklung/baukasten.md), [Plattformen](entwicklung/plattformen.md), [Erweiterungen](entwicklung/erweiterungen.md).
 - [Interne Funktionen](entwicklung/interne-funktionen.md): Übersicht aller Module, Klassen und Funktionen unter `src/`. Sie wird mit `werkzeuge/erstellung/inventar_bauen.py` erzeugt.
 - [Entstehung](entwicklung/entstehung.md), [Wohin Lunivo gehen soll](konzepte/richtung.md), [Konzept: Optionen](konzepte/konzept-optionen.md), [Symbolsystem](konzepte/symbolsystem/konzept.md), [Optimierungspotenzial](konzepte/optimierungspotenzial.md).
 - Benutzerhandbuch: [Lies mich](benutzerhandbuch/liesmich.md), [Installation](benutzerhandbuch/installation.md), [Oberfläche](benutzerhandbuch/oberflaeche.md), [Lesen und Schreiben](benutzerhandbuch/lesen-und-schreiben.md), [Schreiben und Dokumente](benutzerhandbuch/schreiben-und-dokumente.md), [Tabellen und Steuerung](benutzerhandbuch/tabellen-und-steuerung.md), [Prüfung, Vorhersage und KI](benutzerhandbuch/pruefung-und-ki.md), [Einstellungen](benutzerhandbuch/einstellungen.md), [Speichern](benutzerhandbuch/speichern.md), [Dateiformate](benutzerhandbuch/formate.md).

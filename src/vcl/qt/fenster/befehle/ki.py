@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from PySide6.QtWidgets import QMenu
-from vcl.qt.widgets.dialoge.ki import SchnelleAktionDialog, KIAssistentDialog, KIEinstellungenDialog, ErgebnisseDialog
+from vcl.qt.widgets.dialoge.ki import KI_REITER, SchnelleAktionDialog, KIAssistentDialog, KIEinstellungenDialog, ErgebnisseDialog
 from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 from vcl.qt.widgets.menues.dropdown import MenueListe
 from writer.anbindung import beenden
@@ -112,9 +112,7 @@ class KIBefehle:
     def kiZusammenfassen(self, k=None):
         self.w.sidebar._funde_zeigen(); self.w.ki.zusammenfassen()
 
-    def w_kiUebersetzenErsetzen(self, k=None): self.w.ki.uebersetzen(modus="ersetzen")
-
-    def w_kiUebersetzenZeigen(self, k=None): self.w.ki.uebersetzen(modus="zeigen")
+    def w_kiUebersetzen(self, k=None): self.w.sidebar.uebersetzung_zeigen()
 
 
     def kiEntwerfen(self, k=None): self.w.chat_oeffnen("Entwirf einen Text zu folgendem Anliegen: ")
@@ -130,6 +128,8 @@ class KIBefehle:
     def w_kiKonfiguration(self, k=None): self._ki_einstellungen(1)
 
     def w_kiSprache(self, k=None): self._ki_einstellungen(2)
+
+    def w_kiDokumente(self, k=None): self._ki_einstellungen(KI_REITER.index("Dokumente"))
 
     def w_eigenenAnbieterHinzufuegen(self, k=None): self._ki_einstellungen(0)
 

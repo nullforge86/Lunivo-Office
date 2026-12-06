@@ -1,23 +1,22 @@
-"""Hyperlink dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst."""
+"""Hyperlink-Fenster: setzt die Teile zusammen und führt Auswahl, Prüfung und Ergebnis. Die Seiten stehen in ``hyperlink_seiten``,
+Texte in ``texte.json``, Reihenfolge und Knöpfe in ``hyperlink.json``."""
 from __future__ import annotations
-from vcl.qt.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
-from PySide6.QtCore import Qt
-from PySide6.QtWidgets import QButtonGroup, QDialog, QListWidget, QWidget
-from vcl.qt.widgets.bausteine.zustaende import PanelFaehig
-from vcl.qt.widgets.bausteine.rahmen import fussleiste
-from vcl.qt.widgets.bausteine.zustaende import FlussLayout
-from vcl.qt.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
-from vcl.qt.widgets.bausteine.interaktion import zeilenfeld
-from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
-from vcl.qt.widgets.bausteine.abstaende import GROESSE_KNOPF_QUADRAT, GROESSE_RASTER_DATEIEN, HOEHE_KNOPF_HOCH, HOEHE_LISTE_MITTEL, ICON_GROSS, ICON_LISTE
-from vcl.qt.widgets.menues.dropdown import Auswahlfeld
+
+from PySide6.QtWidgets import QDialog, QInputDialog, QStackedWidget, QWidget
+
+from vcl.qt.widgets.bausteine.abstaende import BREITE_NAVIGATION_OPTIONEN
+from vcl.qt.widgets.bausteine.interaktion import knopf_aus_daten, zeilenfeld
+from vcl.qt.widgets.bausteine.rahmen import rahmen_rahmen
+from vcl.qt.widgets.bausteine.skalierung import lade, text as _t
+from vcl.qt.widgets.bausteine.zustaende import ZweiSpalter, reihe as _reihe, spalte as _spalte
+from vcl.qt.widgets.dialoge.dokument import Ansichten, FensterHuelle, Ordnernavigation, Ordnerzeile, Seitenleiste, knopfzeile, symbol
 from vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster_hilfen import _titel
-import vcl.qt.widgets.bausteine.symbole as symbole
+from vcl.qt.widgets.dialoge.einfuegen.hyperlink_seiten import DateiSeite, DokumentSeite, MailSeite, adresse_zu_href
 
 
-class HyperlinkDialog(PanelFaehig, QDialog):
-    """„Hyperlink“ wie in der Vorlage: links „Link zu“ (Datei oder Webseite, Aktuelles Dokument, E-Mail-Adresse), oben „Anzuzeigender Text“
-    und „QuickInfo …“, darunter je Ziel eine Seite. Das Fenster fügt nichts ein; ``ergebnis()`` liefert, was der Aufrufer braucht.
+class HyperlinkDialog(FensterHuelle, Ordnernavigation, QDialog):
+    """„Hyperlink“ im Rahmen des Öffnen-Fensters: links die Ziele, rechts oben „Anzuzeigender Text“ und „QuickInfo …“, darunter die Seite des
+    gewählten Ziels. Das Fenster fügt nichts ein; ``ergebnis()`` liefert, was der Aufrufer braucht.
 
         d = HyperlinkDialog(parent, text="markierter Text", ziele=verweise.querverweis_ziele(), anfang=verweise.dokumentanfang(), ordner=..., adressen=[...])
         if d.exec(): d.ergebnis()   # {"art": "datei"|"dokument"|"mail", "href" | "ziel", "text", "tipp"}
@@ -26,155 +25,82 @@ class HyperlinkDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, *, text: str = "", ziele=None, anfang=None, ordner: str = "", adressen: list[str] | None = None):
         super().__init__(parent)
         import os
-        from PySide6.QtCore import QDir, QSize
-        from PySide6.QtWidgets import (
-            QFileSystemModel, QInputDialog, QListView, QPushButton, QStackedWidget, QToolButton, QTreeWidget, QTreeWidgetItem, QWidget,
-        )
-        self._os, self._QInputDialog = os, QInputDialog
-        self.setWindowTitle("Hyperlink")
+        from PySide6.QtCore import QDir
+        daten = lade("hyperlink")
+        self.huelle_einrichten(_t(daten["titel"]))
+        self.navigation_vorbereiten()
         self.tipp = ""
-        rechts = _spalte("standard", self)
-        z = FormularGitter()                                                   # passt sich der Breite an (Seitenleiste: untereinander)
-        z.breit(abschnittstitel("Link zu"))
-        self.arten = QButtonGroup(self)
-        fl = FlussLayout(6)                                                    # die drei Ziele, bei Platzmangel untereinander
-        for i, (sym, name) in enumerate((("kette", "&Datei oder Webseite"), ("textmarke", "Aktuelles D&okument"),
-                                         ("briefumschlag", "E-Mail-Adre&sse"))):
-            b = werkzeugknopf("band_menue", name, symbol=sym, symbolgroesse=ICON_LISTE, symbol_einpassen=True, umschaltbar=True)
-            b.setMinimumHeight(HOEHE_KNOPF_HOCH)
-            self.arten.addButton(b, i); fl.addWidget(b)
-        z.breit(fl)
-        self.text = zeilenfeld("standard", text)
-        quick = knopf("klein", "&QuickInfo …", aktion=self._quickinfo)
-        z.zeile(_titel("Anzuzeigender &Text:", self.text), self.text); z.breit(quick)
-        rechts.addLayout(z)
+        self._art = 0
+        self.seitenleiste = Seitenleiste(_t(daten["titel"]), self.art_waehlen,
+                                         [(_t(z["text"]), i, symbol(z["symbol"])) for i, z in enumerate(daten["ziele"])])
+        self.leiste = Ordnerzeile(self.zurueck, self.neuer_ordner, self.gehe_zu)
+        self.ansichten = Ansichten(self, self._angeklickt, self._doppelklick)
+        self.ansichten.als_fliessliste()
+        # Kopf: Anzuzeigender Text und QuickInfo
+        rechts_box = QWidget(); rechts_box.setObjectName("sfRechts")
+        rechts = _spalte("fenster", rechts_box)
+        rechts.addLayout(self.huelle_kopfzeile(maximieren=False))
+        kopf = _reihe("standard")
+        self.text = zeilenfeld("standard", text, platzhalter=_t("hyperlink.anzuzeigender_text_platzhalter"))
+        quickinfo = knopf_aus_daten(daten["knoepfe"]["quickinfo"], self._quickinfo)
+        kopf.addWidget(_titel(_t("hyperlink.anzuzeigender_text"), self.text)); kopf.addWidget(self.text, 1); kopf.addWidget(quickinfo)
+        rechts.addLayout(kopf)
+        # Seiten, in der Reihenfolge der Ziele
+        self.datei = DateiSeite(self.leiste, self.ansichten, self._pruefen)
+        self.dokument = DokumentSeite(ziele, anfang, self._pruefen)
+        self.mail_seite = MailSeite(adressen, self._pruefen)
+        seiten = {"datei": self.datei, "dokument": self.dokument, "mail": self.mail_seite}
         self.seiten = QStackedWidget(); rechts.addWidget(self.seiten, 1)
-        # Seite 1: Datei oder Webseite
-        s1 = QWidget(); v1 = _spalte("standard", s1)
-        oz = _reihe("standard")
-        self.ordner = Auswahlfeld(); self.ordner.setEditable(True); self.ordner.setAccessibleName("Ordner")
-        start = ordner if ordner and os.path.isdir(ordner) else QDir.homePath()
-        for p in dict.fromkeys([start, QDir.homePath()] + [os.path.join(QDir.homePath(), n) for n in ("Schreibtisch", "Desktop", "Dokumente")]):
-            if os.path.isdir(p):
-                self.ordner.addItem(symbole.symbolbild("oeffnen", ICON_GROSS), p)
-        hoch = werkzeugknopf("fest", symbol="trefferHoch", symbolgroesse="gross", tooltip="Übergeordneter Ordner", name="Übergeordneter Ordner",
-                             groesse=GROESSE_KNOPF_QUADRAT, flach=False)
-        oz.addWidget(self.ordner, 1); oz.addWidget(hoch); v1.addLayout(oz)
-        self.modell = QFileSystemModel(self); self.modell.setFilter(QDir.AllDirs | QDir.Files | QDir.NoDotAndDotDot)
-        self.dateien = QListView(); self.dateien.setModel(self.modell); self.dateien.setViewMode(QListView.ListMode)
-        self.dateien.setFlow(QListView.TopToBottom); self.dateien.setWrapping(True); self.dateien.setResizeMode(QListView.Adjust)
-        self.dateien.setGridSize(QSize(*GROESSE_RASTER_DATEIEN)); self.dateien.setUniformItemSizes(True); self.dateien.setMinimumHeight(HOEHE_LISTE_MITTEL)
-        self.dateien.setAccessibleName("Dateien")
-        v1.addWidget(self.dateien, 1)
-        az = FormularGitter()
-        self.adresse = zeilenfeld("standard", platzhalter="https://… oder Pfad einer Datei")
-        marken = knopf("klein", "&Lesezeichen …", aktiv=False)
-        marken.setToolTip("Sprungziele in fremden Dateien kann Lunivo noch nicht auslesen.")
-        az.zeile(_titel("Adr&esse:", self.adresse), self.adresse); az.breit(marken)
-        v1.addLayout(az)
-        self.seiten.addWidget(s1)
-        # Seite 2: Aktuelles Dokument
-        s2 = QWidget(); v2 = _spalte("standard", s2)
-        self.stellen = QTreeWidget(); self.stellen.setHeaderHidden(True); self.stellen.setAccessibleName("Stelle im Dokument")
-        v2.addWidget(_titel("&Wählen Sie eine Stelle im Dokument:", self.stellen)); v2.addWidget(self.stellen, 1)
-        anfang_zeile = QTreeWidgetItem(["Anfang des Dokuments"]); anfang_zeile.setData(0, Qt.UserRole, anfang)
-        self.stellen.addTopLevelItem(anfang_zeile)
-        gruppen = {}
-        for z_ in ziele or []:
-            art = "Überschriften" if z_.art == "Überschrift" else "Textmarken" if z_.art == "Textmarke" else None
-            if art is None:
-                continue
-            if art not in gruppen:
-                gruppen[art] = QTreeWidgetItem([art]); gruppen[art].setFlags(Qt.ItemIsEnabled); self.stellen.addTopLevelItem(gruppen[art])
-            it = QTreeWidgetItem([z_.text]); it.setData(0, Qt.UserRole, z_); gruppen[art].addChild(it)
-        self.stellen.expandAll(); self.stellen.setCurrentItem(anfang_zeile)
-        self.seiten.addWidget(s2)
-        # Seite 3: E-Mail-Adresse
-        s3 = QWidget(); v3 = _spalte("standard", s3); g3 = FormularGitter(); v3.addLayout(g3, 1)
-        self.mail = zeilenfeld("standard"); self.betreff = zeilenfeld("standard")
-        self.zuletzt = QListWidget(); self.zuletzt.addItems(adressen or []); self.zuletzt.setAccessibleName("Zuletzt verwendete E-Mail-Adressen")
-        g3.zeile(_titel("E-&Mail-Adresse:", self.mail), self.mail)
-        g3.zeile(_titel("&Betreff:", self.betreff), self.betreff)
-        g3.zeile(_titel("&Zuletzt verwendete E-Mail-Adressen:", self.zuletzt), self.zuletzt)
-        self.seiten.addWidget(s3)
-        self.ok = fussleiste(self, rechts)
-        # Verbindungen
-        self.arten.idClicked.connect(lambda i: (self.seiten.setCurrentIndex(i), self._pruefen()))
-        self.ordner.currentTextChanged.connect(self._ordner_zeigen)
-        hoch.clicked.connect(lambda: self._ordner_setzen(os.path.dirname(self.ordner.currentText().rstrip(os.sep)) or os.sep))
-        self.dateien.clicked.connect(lambda i: self.adresse.setText(self.modell.filePath(i)))
-        self.dateien.doubleClicked.connect(self._doppelklick)
-        self.zuletzt.currentTextChanged.connect(self.mail.setText)
-        for f in (self.adresse, self.mail):
-            f.textChanged.connect(lambda _t: self._pruefen())
-        self.stellen.currentItemChanged.connect(lambda *_: self._pruefen())
-        self.arten.button(0).setChecked(True)
-        self._ordner_zeigen(self.ordner.currentText())
-        self._pruefen()
+        self._reihenfolge = [z["schluessel"] for z in daten["ziele"]]
+        for schluessel in self._reihenfolge:
+            self.seiten.addWidget(seiten[schluessel])
+        self.adresse, self.stellen = self.datei.adresse, self.dokument.stellen
+        self.mail, self.betreff, self.zuletzt = self.mail_seite.mail, self.mail_seite.betreff, self.mail_seite.zuletzt
+        # Fuß: Abbrechen und Bestätigen wie im Öffnen-Fenster
+        fuss, self.ok, abbrechen = knopfzeile(_t("hyperlink.bestaetigen"))
+        rechts.addWidget(rahmen_rahmen("linie_waagerecht"))
+        rechts.addLayout(fuss)
+        self.ok.clicked.connect(self.accept); abbrechen.clicked.connect(self.reject)
+        self.spalten = ZweiSpalter(self.seitenleiste.widget, rechts_box, breit_ab=0, links_breite=BREITE_NAVIGATION_OPTIONEN)
+        _spalte("kein", self).addWidget(self.spalten)
+        self.ansicht(1)
+        self.gehe_zu(ordner if ordner and os.path.isdir(ordner) else QDir.homePath(), merken=False)
+        self.art_waehlen(0)
 
-    def _ordner_setzen(self, pfad: str) -> None:
-        if self.ordner.findText(pfad) < 0:
-            self.ordner.addItem(pfad)
-        self.ordner.setCurrentText(pfad)
-
-    def _ordner_zeigen(self, pfad: str) -> None:
-        if self._os.path.isdir(pfad):
-            self.dateien.setRootIndex(self.modell.setRootPath(pfad))
+    # ---- Dateiansicht --------------------------------------------------------------------------------------------------------
+    def _angeklickt(self, i) -> None:
+        if not self.ansichten.modell.isDir(i):
+            self.adresse.setText(self.ansichten.modell.filePath(i))
 
     def _doppelklick(self, i) -> None:
-        pfad = self.modell.filePath(i)
-        if self.modell.isDir(i):
-            self._ordner_setzen(pfad)
+        pfad = self.ansichten.modell.filePath(i)
+        if self.ansichten.modell.isDir(i):
+            self.gehe_zu(pfad)
         else:
             self.adresse.setText(pfad); self._pruefen()
             if self.ok.isEnabled():
                 self.accept()
 
+    # ---- Auswahl und Prüfung -------------------------------------------------------------------------------------------------
     def _quickinfo(self) -> None:
-        t, ok = self._QInputDialog.getText(self, "QuickInfo für Hyperlink", "QuickInfo-Text:", text=self.tipp)
+        t, ok = QInputDialog.getText(self, _t("hyperlink.quickinfo_titel"), _t("hyperlink.quickinfo_frage"), text=self.tipp)
         if ok:
             self.tipp = t.strip()
 
     def art_waehlen(self, i: int) -> None:
-        self.arten.button(i).setChecked(True); self.seiten.setCurrentIndex(i); self._pruefen()
+        self._art = i
+        self.seiten.setCurrentIndex(i); self.seitenleiste.markieren(i); self._pruefen()
 
     def _pruefen(self) -> None:
-        i = self.arten.checkedId()
-        if i == 0:
-            gut = bool(self.adresse.text().strip())
-        elif i == 1:
-            it = self.stellen.currentItem()
-            gut = it is not None and it.data(0, Qt.UserRole) is not None
-        else:
-            gut = "@" in self.mail.text()
-        self.ok.setEnabled(gut)
+        self.ok.setEnabled(self.seiten.currentWidget().gut())
 
+    # ---- Ergebnis ------------------------------------------------------------------------------------------------------------
     @staticmethod
     def adresse_zu_href(adresse: str) -> str:
-        """Eingabe → Linkziel: Dateipfad → file://…, „www.…“ → https://…, sonst unverändert."""
-        import os
-        from PySide6.QtCore import QUrl
-        a = adresse.strip()
-        if a.startswith(("/", "~")):
-            return QUrl.fromLocalFile(os.path.expanduser(a)).toString()
-        if "://" not in a and not a.startswith(("mailto:", "#")) and "." in a and " " not in a:
-            return "https://" + a
-        return a
+        return adresse_zu_href(adresse)
 
     def ergebnis(self) -> dict:
-        from PySide6.QtCore import QUrl, QUrlQuery
-        i = self.arten.checkedId()
-        r = {"text": self.text.text().strip(), "tipp": self.tipp}
-        if i == 1:
-            r.update(art="dokument", ziel=self.stellen.currentItem().data(0, Qt.UserRole))
-            r["text"] = r["text"] or (r["ziel"].text if r["ziel"] is not None else "") or "Anfang des Dokuments"
-        elif i == 2:
-            u = QUrl("mailto:" + self.mail.text().strip())
-            if self.betreff.text().strip():
-                q = QUrlQuery(); q.addQueryItem("subject", self.betreff.text().strip()); u.setQuery(q)
-            r.update(art="mail", href=u.toString(), adresse=self.mail.text().strip())
-            r["text"] = r["text"] or self.mail.text().strip()
-        else:
-            r.update(art="datei", href=self.adresse_zu_href(self.adresse.text()))
-            r["text"] = r["text"] or self.adresse.text().strip()
+        r = self.seiten.currentWidget().werte()
+        vorgabe = r.pop("standardtext")
+        r.update(text=self.text.text().strip() or vorgabe, tipp=self.tipp)
         return r

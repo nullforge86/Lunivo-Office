@@ -86,18 +86,20 @@ def zusatz_knopf(symbol: str, tipp: str, aktion: Callable | None, name: str = ""
     return k
 
 
-def zusatz_kopf(*teile: QWidget) -> QWidget:
+def zusatz_kopf(*teile: QWidget, **wahl) -> QWidget:
     """Die Titelzeile der Seitenleistenfenster samt Linie darunter: ``teile`` von links nach rechts; das erste QLabel/der Titel nimmt den freien Platz.
     Dünne Hülle um ``panel_kopf`` (``panel_rahmen.py``). Gemeinsam benutzt von ``ZusatzPanel`` und dem Bereich „Formatierung“ der Seitenleiste."""
-    return panel_kopf(*teile)
+    return panel_kopf(*teile, **wahl)
 
 
 class ZusatzPanel(QWidget):
     """Die Seite in der Seitenleiste. Unterfenster (``zeige_unter``) legen sich als weitere Seite darüber, mit „← Zurück“."""
     ist_stapel = True
 
-    def __init__(self):
+    def __init__(self, titelknopf: Callable | None = None):
+        """``titelknopf(fenstertitel)`` liefert für das unterste Fenster statt der Überschrift einen eigenen Titel (Bereichsmenü „▾“) oder None."""
         super().__init__()
+        self._titel_fuer, self._titelknopf = titelknopf, None
         self.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)                 # der Inhalt bestimmt nie die Breite der Seitenleiste
         self.setMinimumWidth(0)
         self.setProperty("popupGrenze", True)                                          # Popups aus dieser Seite bleiben in der Seitenleiste (siehe popup_lage.py)
@@ -108,7 +110,9 @@ class ZusatzPanel(QWidget):
         self.titel = QLabel(); self.titel.setWordWrap(True)
         f = self.titel.font(); f.setBold(True); f.setPointSizeF(f.pointSizeF() + 1); self.titel.setFont(f)
         zu = zusatz_knopf("x", "Schließen (Esc)", self._schliessen, "Schließen")
-        v.addWidget(zusatz_kopf(self.zurueck, self.titel, zu))
+        titelplatz = QWidget(); self._titelreihe = _reihe("kein", titelplatz)
+        self._titelreihe.addWidget(self.titel, 1)
+        v.addWidget(zusatz_kopf(self.zurueck, titelplatz, zu, dehnen=titelplatz))
         self.stapel = QStackedWidget(); v.addWidget(self.stapel, 1)
         eigenschaft(self, reiterart="flach")
         self._seiten: list[tuple[QDialog, Callable | None]] = []
@@ -177,10 +181,21 @@ class ZusatzPanel(QWidget):
         """Die oberste Seite schließen, wie der Knopf „Schließen“ der Titelzeile (für den Knopf der Unterfunktion in der Randleiste)."""
         self._schliessen()
 
+    def einzelseite(self) -> bool:
+        """Nur das unterste Fenster ist offen (kein Unterfenster darüber)."""
+        return len(self._seiten) == 1
+
     def _kopf_neu(self) -> None:
         self.zurueck.setVisible(len(self._seiten) > 1)
         self.titel.setText(self._seiten[-1][0].windowTitle() if self._seiten else "")
         self.setAccessibleName(self.titel.text())
+        if self._titelknopf is None and self._titel_fuer is not None and len(self._seiten) == 1:
+            self._titelknopf = self._titel_fuer(self.titel.text())
+            if self._titelknopf is not None:
+                self._titelreihe.insertWidget(0, self._titelknopf); self._titelreihe.addStretch(1)
+        if self._titelknopf is not None:
+            self._titelknopf.setVisible(len(self._seiten) == 1)
+        self.titel.setVisible(self._titelknopf is None or len(self._seiten) > 1)
 
     def raeumen(self) -> None:
         while self.stapel.count():

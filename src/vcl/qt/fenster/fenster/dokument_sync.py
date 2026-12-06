@@ -4,6 +4,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 
 from PySide6.QtGui import QFont
 from writer.anbindung import schrift as schrift_von
+from writer.funktionen.schutz import schutzsteuerung, schutztexte
 
 
 def _feld_setzen(feld, setter: str, wert) -> None:
@@ -42,6 +43,8 @@ class DokumentSyncMixin:
         self.band.aktualisieren(e is not None)
         self.band.kontext("tabelle", bool(e) and not e.nur_lesen() and e.tabelle_an_marke() is not None)
         text_art = self._sync_kontexte(e)
+        self.sidebar.bereich_nachziehen()
+        self._sync_schutz(e)
         self._zeichen_masse(e)
         self._tabelle_masse(e)
         f = self.band.felder
@@ -49,13 +52,13 @@ class DokumentSyncMixin:
             return
         z = e.zeichenformat()
         fam = schrift_von(z).family if z.get("schrift") else e.standardschrift()[0]
-        font_feld = f.get("font")
-        if font_feld is not None:
-            _feld_setzen(font_feld, "setCurrentFont", QFont(fam))
+        for font_feld in (f.get("font"), f.get("tab_font")):
+            if font_feld is not None:
+                _feld_setzen(font_feld, "setCurrentFont", QFont(fam))
         size = z.get("groesse_pt") or e.standardschrift()[1] or 11
-        groesse_feld = f.get("groesse")
-        if groesse_feld is not None:
-            _feld_setzen(groesse_feld, "setEditText", f"{size:g}")
+        for groesse_feld in (f.get("groesse"), f.get("tab_groesse")):
+            if groesse_feld is not None:
+                _feld_setzen(groesse_feld, "setEditText", f"{size:g}")
         self._sync_seitenmasse(f)
         if "tt_font" in f and text_art:                              # Schrift und Größe des markierten WordArt/Textfelds
             d = _bearbeiten.dok_objekt(e.kennung, e.ansicht.gewaehltes_objekt).daten
@@ -66,6 +69,20 @@ class DokumentSyncMixin:
         stil_feld = f.get("stil")
         if stil_feld is not None:
             _feld_setzen(stil_feld, "setCurrentText", "Fließtext" if st == "Standard" else st)
+
+    def _sync_schutz(self, e) -> None:
+        """Statusleiste: zeigt, dass die Bearbeitung eingeschränkt ist."""
+        z = None if e is None else schutzsteuerung.zustand(e.kennung)
+        self.statusleiste.schutz_zeigen(schutztexte.STATUS if z is not None and (z.art or z.formate) else "")
+
+    def schutz_meldungen_verbinden(self) -> None:
+        """Weist der Dokumentschutz eine Änderung ab, steht der Grund in der Statusleiste."""
+        def zeigen(text: str, dauer_ms: int, kennung: int) -> None:
+            e = self.current_editor()
+            if e is not None and e.kennung == kennung:
+                self.statusBar().showMessage(text, dauer_ms)
+        abmelden = schutzsteuerung.bei_ablehnung(zeigen)
+        self.destroyed.connect(lambda *_: abmelden())
 
     def _sync_kontexte(self, e):
         """Schaltet die Kontext-Reiter nach dem gewählten Objekt. → Art des Textobjekts (WordArt, Textfeld) oder None."""

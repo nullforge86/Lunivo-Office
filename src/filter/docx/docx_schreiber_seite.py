@@ -6,10 +6,13 @@ import re
 
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.objekte.bilder.modell import format_erkennen, FORMATE
+from core.dokument.kopf_fusszeilen import tabstopp_marken
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _ZAHLENART, _farbe
+from filter.docx.docx_rahmen import kopflinie_in_absatz
 from filter.docx.docx_rahmen import seitenrahmen_einstellungen, seitenrahmen_zu_xml
+from filter.docx.docx_tabstopp import tabstopp_schreiben
 from filter.docx.docx_wasserzeichen import wasserzeichen_zu_xml, ist_wasserzeichen
 
 
@@ -219,14 +222,16 @@ class SchreiberSeite:
         from docx.enum.text import WD_ALIGN_PARAGRAPH
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
-        if hf.is_empty():
-            if davor is not None and not davor.is_empty():
+        if not hf.hat_inhalt():
+            if davor is not None and davor.hat_inhalt():
                 teil.is_linked_to_previous = False                     # die eigene Zeile des Abschnitts bleibt leer
             return
         if davor is not None and hf == davor:
             return                                                     # gleich wie davor: verknüpft lassen
         teil.is_linked_to_previous = False
         ausr = {"left": WD_ALIGN_PARAGRAPH.LEFT, "center": WD_ALIGN_PARAGRAPH.CENTER, "right": WD_ALIGN_PARAGRAPH.RIGHT, "justify": WD_ALIGN_PARAGRAPH.JUSTIFY}.get(hf.align, WD_ALIGN_PARAGRAPH.CENTER)
+        if tabstopp_marken(hf.text):
+            ausr = WD_ALIGN_PARAGRAPH.LEFT                             # Ausrichtungstabstopps stehen in linksbündigen Zeilen
         para = teil.paragraphs[0]
         para.alignment = ausr
         for text, fmt in hf.laeufe():
@@ -234,8 +239,10 @@ class SchreiberSeite:
                 if k:
                     para = teil.add_paragraph()
                     para.alignment = ausr
-                for tok in re.split(r"(\{PAGE\}|\{PAGES\})", stueck):
-                    if tok in ("{PAGE}", "{PAGES}"):
+                for tok in re.split(r"(\{PAGE\}|\{PAGES\}|\{PTAB:[^{}]*\})", stueck):
+                    if tabstopp_marken(tok):
+                        tabstopp_schreiben(para, tok)
+                    elif tok in ("{PAGE}", "{PAGES}"):
                         feld = OxmlElement("w:fldSimple")
                         feld.set(qn("w:instr"), "PAGE" if tok == "{PAGE}" else "NUMPAGES")
                         lauf = OxmlElement("w:r")
@@ -247,6 +254,7 @@ class SchreiberSeite:
                     elif tok:
                         run = para.add_run(tok)
                         self._kopf_format(run, fmt or {})
+        kopflinie_in_absatz(para, hf.linie, hf.linie_farbe)
 
     @staticmethod
     def _kopf_format(run, fmt: dict) -> None:

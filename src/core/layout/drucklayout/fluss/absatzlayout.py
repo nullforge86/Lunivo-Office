@@ -4,7 +4,7 @@ from __future__ import annotations
 import dataclasses
 from core.dokument import Absatz, InlineObjekt, Lauf, Rahmen
 from core.geometrie import Rect, mm_to_px
-from core.textsatz import OBJEKT, Absatzsatz, Objekt, absatz_setzen
+from core.textsatz import OBJEKT, Absatzsatz, FontSpec, Initialensatz, Objekt, absatz_setzen, zeilenhoehe
 import core.layout.drucklayout.grundlagen as F
 import core.layout.seitenumbruch as regeln
 from core.layout.drucklayout.grundlagen import AbsatzOrt, Platz, Seite
@@ -26,6 +26,10 @@ def _umbruch_art(satz, z):
 
 
 umbruch_art = _umbruch_art                                                    # öffentlich für die Anzeige der Formatierungszeichen
+
+INITIALE_ZEILEN = 3                                                           # Höhe der Initiale in Zeilen, wenn das Format keine nennt
+INITIALE_MAX_ZEILEN = 10
+INITIALE_KAPITALHOEHE = 0.72                                                  # Höhe eines Großbuchstabens als Anteil der Schriftgröße
 
 class AbsatzLayout:
     """Absatzsatz im Fluss: Läufe, Listenmarken, Objekte in der Zeile, Absatzregeln."""
@@ -83,9 +87,56 @@ class AbsatzLayout:
             art, wert = ("proportional", 100.0 * luft) if art == "single" else (art, wert * luft if art == "proportional" else wert)
         leer = F.schrift(F.zeichenformat(self.dok, a, a.zeichenformat))
         tabs, tab_abstand = F.tabstopps(af, self.dok)
+        ini = self.initiale_planen(af, laeufe, art, wert, ausschluss, links + erste)
+        kopf = (0, 0.0)
+        if ini is not None:
+            ausschluss, kopf = ini[0], ini[2:]
         satz = absatz_setzen(self.engine, laeufe, breite, F.ausrichtung(af), erste, links, rechts, art, wert, leer, ausschluss, tabs, tab_abstand,
-                             F.tabfuellung(af), F.richtung(af), self.trenner())
+                             F.tabfuellung(af), F.richtung(af), self.trenner(), ini is not None, *kopf)
+        if ini is not None and satz.zeilen:
+            satz.initiale = self.initiale_setzen(ini[1], satz)
         return satz, F.abstaende(af), marke, marke_x
+
+    def initiale_planen(self, af: dict, laeufe: list, art: str, wert: float, ausschluss, x: float):
+        """Initiale des Absatzes (Absatzformat ``initiale``): das erste Zeichen des Satzes bekommt die Breite 0 und wird unsichtbar (``laeufe`` wird
+        dafür geändert), der Text läuft bei Position „im Text“ in den ersten Zeilen neben dem Buchstaben. → (Ausschlussfunktion, Daten für
+        ``initiale_setzen``) oder ``None``, wenn der Absatz keine Initiale hat."""
+        ini = af.get("initiale")
+        erste = laeufe[0] if laeufe else None
+        if not isinstance(ini, dict) or erste is None or not isinstance(erste[1], FontSpec) or not erste[0] or erste[0][0].isspace() or erste[0][0] == OBJEKT:
+            return None
+        zeilen = max(2, min(INITIALE_MAX_ZEILEN, int(F._zahl(ini.get("zeilen"), INITIALE_ZEILEN))))
+        basis = erste[1]
+        m = self.engine.font_metrics(basis)
+        hn = zeilenhoehe(m.ascent + m.descent, art, wert)
+        hoch = INITIALE_KAPITALHOEHE * basis.size_pt * F.PX_JE_PT
+        schrift = FontSpec(str(ini.get("schrift") or basis.family), ((zeilen - 1) * hn + hoch) / INITIALE_KAPITALHOEHE / F.PX_JE_PT, basis.weight, basis.italic)
+        buchstabe = erste[0][0]
+        breite = self.engine.measure_text(buchstabe, schrift)
+        abstand = mm_to_px(max(0.0, F._zahl(ini.get("abstand_mm"))))
+        im_text = ini.get("art") != "rand"
+        unsichtbar = dict(erste[2], color=(0, 0, 0, 0), underline=False, strike=False, highlight=None)
+        laeufe[0] = (buchstabe, basis, unsichtbar)
+        if len(erste[0]) > 1:
+            laeufe.insert(1, (erste[0][1:], basis, erste[2]))
+        daten = (buchstabe, schrift, erste[2], x if im_text else x - breite - abstand, zeilen, hn)
+        einzug = breite + abstand if im_text else 0.0
+        if ausschluss is None:                                                 # kein schwebendes Objekt: die ersten Zeilen einziehen, der Rest läuft in einem Zug
+            return None, daten, zeilen, einzug
+        grenze = (zeilen - 0.5) * hn
+
+        def mit_initiale(y: float, h: float):
+            links, rechts, unter = ausschluss(y, h)
+            return (links + einzug if y < grenze else links), rechts, unter
+        return mit_initiale, daten, 0, 0.0
+
+    @staticmethod
+    def initiale_setzen(plan: tuple, satz: Absatzsatz) -> Initialensatz:
+        """Die Initiale mit ihrer Grundlinie: die Grundlinie der letzten der ``zeilen`` Zeilen (bei kürzerem Absatz darüber hinaus fortgesetzt)."""
+        buchstabe, schrift, stil, x, zeilen, hn = plan
+        i = min(zeilen, len(satz.zeilen)) - 1
+        z = satz.zeilen[i]
+        return Initialensatz(buchstabe, schrift, stil, x, z.y + z.box.ascent + (zeilen - 1 - i) * hn)
 
     def trenner(self):
         """Die Trennfunktion der Silbentrennung (``textlayout.trennung``), wenn sie für den Abschnitt (``seite.silbentrennung``) oder die Ansicht

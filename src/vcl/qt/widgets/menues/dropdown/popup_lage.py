@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import QPoint, QRect, QTimer
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QApplication, QWidget
+from PySide6.QtWidgets import QApplication, QMenu, QWidget
 
 from vcl.qt.widgets.bausteine.abstaende import DROPDOWN_BREITE_MIN, POPUP_RAND
 
@@ -43,6 +43,9 @@ def popup_klemmen(pop: QWidget, anker: QWidget | None = None) -> bool:
     if anker is None:
         anker = pop.parentWidget() or QApplication.activeWindow()
     bereich = popup_bereich(anker, bs.adjusted(-POPUP_RAND, -POPUP_RAND, POPUP_RAND, POPUP_RAND))
+    eltern = pop.parentWidget()
+    if isinstance(pop, QMenu) and isinstance(eltern, QMenu) and eltern.isVisible():
+        return _neben_menue(pop, eltern, bs)
     g = pop.frameGeometry()
     if g.width() > bs.width():
         pop.setMaximumWidth(bs.width()); g = pop.frameGeometry()
@@ -50,6 +53,18 @@ def popup_klemmen(pop: QWidget, anker: QWidget | None = None) -> bool:
         pop.resize(pop.width(), pop.height() - (g.height() - bs.height())); g = pop.frameGeometry()
     region = bereich if g.width() <= bereich.width() else bs
     x = max(region.left(), min(g.left(), region.right() - g.width() + 1))
+    y = max(bs.top(), min(g.top(), bs.bottom() - g.height() + 1))
+    if (x, y) == (g.left(), g.top()):
+        return False
+    pop.move(pop.x() + x - g.left(), pop.y() + y - g.top())
+    return True
+
+
+def _neben_menue(pop: QWidget, eltern: QWidget, bs: QRect) -> bool:
+    """Ein Untermenü steht neben seinem Menü, nie darauf: rechts davon, ist dort kein Platz, links. Es darf dafür über die Seitenleiste
+    hinausragen; Grenze ist der Bildschirm."""
+    g, e = pop.frameGeometry(), eltern.frameGeometry()
+    x = e.right() + 1 if e.right() + g.width() <= bs.right() else max(bs.left(), e.left() - g.width())
     y = max(bs.top(), min(g.top(), bs.bottom() - g.height() + 1))
     if (x, y) == (g.left(), g.top()):
         return False

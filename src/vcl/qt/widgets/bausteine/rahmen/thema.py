@@ -264,8 +264,8 @@ QTabBar#bandReiter::tab { color: %(text2)s; }
 QTabBar#bandReiter[kompakt="true"]::tab { padding: """ f"{PADDING_BANDREITER_KOMPAKT}" """; margin: """ f"{MARGIN_REITER_KOMPAKT}" """; }
 QTabBar#bandReiter QToolButton { min-width: """ f"{BREITE_BANDREITER_KNOPF}" """px; min-height: """ f"{HOEHE_BANDREITER_KNOPF}" """px; }
 QTabBar#bandReiter::tab:hover { background: %(hover)s; }
-QTabBar#bandReiter::tab:selected { color: %(auf_akzent)s; font-weight: 600; background: %(akzent)s; }          /* der gewählte Reiter trägt die Kennfarbe der Anwendung */
-QTabBar#bandReiter::tab:selected:focus { border: 1px solid %(text)s; }
+QTabBar#bandReiter::tab:selected { color: %(akzent)s; font-weight: 600; background: transparent; }          /* der gewählte Reiter: nur Schrift in der Kennfarbe, keine Fläche (WPS, macOS) */
+QTabBar#bandReiter::tab:selected:focus { border: none; }
 QTabBar#dokReiter::tab { background: transparent; border: none; padding: """ f"{PADDING_DOKUMENTREITER}" """; margin: """ f"{MARGIN_REITER_KOMPAKT}" """;
     border-top-left-radius: 8px; border-top-right-radius: 8px; }
 QTabBar#dokReiter::tab:hover { background: %(hover)s; }

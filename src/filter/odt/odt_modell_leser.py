@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 
 from core.dokument.modell import Brush, Color, Length
 from filter.odt.odt_xml import GRENZE_BYTES, MAX_WIEDERHOLUNG, NS, _kurz, _px, _pt, _q, _text_von
+from filter.odt.odt_kopflinie import linie_lesen
+from filter.odt.odt_tabstopp import marken_einsetzen
 from core.dokument.austausch import DocumentIOError, IOReport
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.geometrie import px_to_mm
@@ -145,8 +147,10 @@ class _Leser:
             if el is not None:
                 text = "\n".join(_text_von(p) for p in el.iter() if p.tag in (_q("text:p"), _q("text:h"))).strip("\n")
                 para = next((p for p in el.iter() if p.tag in (_q("text:p"), _q("text:h"))), None)
-                align = self.stile.eigenschaften("paragraph", para.get(_q("text:style-name")) if para is not None else None, "paragraph").get("fo:text-align")
-                setattr(page, attr, HeaderFooter(text, {"start": "left", "left": "left", "center": "center", "end": "right", "right": "right", "justify": "justify"}.get(align, "center")))
+                absatz = self.stile.eigenschaften("paragraph", para.get(_q("text:style-name")) if para is not None else None, "paragraph")
+                align = {"start": "left", "left": "left", "center": "center", "end": "right", "right": "right", "justify": "justify"}.get(absatz.get("fo:text-align"), "center")
+                linie, linie_farbe = linie_lesen(absatz)
+                setattr(page, attr, HeaderFooter(marken_einsetzen(text, absatz), align, linie=linie, linie_farbe=linie_farbe))
         page.diff_first = master.find(_q("style:header-first")) is not None or master.find(_q("style:footer-first")) is not None
         for tag, ort in (("header", "kopf"), ("footer", "fuss"), ("header-first", "kopf1"), ("footer-first", "fuss1")):
             parent = master.find(_q("style:" + tag))

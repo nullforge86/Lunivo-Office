@@ -1,7 +1,7 @@
 """Aktionen der Knöpfe im Reiter „Kopf- und Fußzeile“: ruft die Befehle des Frameworks auf."""
 from __future__ import annotations
 
-from vcl.qt.widgets.dialoge.seite import optionen_fragen
+from vcl.qt.widgets.dialoge.seite import optionen_fragen, tabstopp_fragen
 
 
 class KopfFussAktionen:
@@ -33,18 +33,26 @@ class KopfFussAktionen:
             fw.bearbeiter_verknuepfen()
 
     def kfTabstopp(self, k=None):
+        """Seitenleistenfenster „Ausrichtungstabstopp“: Ausrichtung, Bezug, Füllzeichen; dann steht der Tabstopp an der Schreibmarke."""
         fw = self._fw()
-        if fw is not None:
-            fw.tabstopp_einfuegen()
+        if fw is None or not fw.bearbeitung_aktiv():
+            return
+        antwort = tabstopp_fragen(self.w)
+        if antwort is not None:
+            fw.tabstopp_einfuegen(*antwort)
 
     def kfOptionen(self, k=None):
-        """Seitenleistenfenster: Erste Seite anders; Gerade und ungerade Seiten unterschiedlich."""
+        """Seitenleistenfenster „Kopf- und Fußzeile“: unterschiedliche Seiten, Linie, Verknüpfung, Seitenzahl; auf Wunsch danach „Seite einrichten“."""
         fw = self._fw()
         if fw is None:
             return
         antwort = optionen_fragen(self.w, fw.optionen())
-        if antwort is not None:
-            fw.optionen_setzen(*antwort)
+        if antwort is None:
+            return
+        neu, einrichten = antwort
+        fw.optionen_uebernehmen(neu)
+        if einrichten:
+            fw.ausfuehren("seite_einrichten")
 
     def kopfVerknuepfen(self, k=None):
         fw = self._fw()

@@ -7,6 +7,10 @@ import math
 
 
 _TEIL = 4                                                                    # Teilzeilen je Pixelzeile
+_ABDECKUNGEN: dict = {}                                                      # gemerkte Abdeckungen: (Umrisse, Füllregel, Ausschnitt) → Pixelzeilen
+_abdeckung_zellen = 0
+_ABDECKUNG_ZELLEN_MAX = 1_500_000                                            # Speichergrenze des Merkers (Pixelzellen insgesamt)
+_ABDECKUNG_EINTRAG_MAX = 40_000                                              # größere Flächen (Hintergründe, Bilder) werden nicht gemerkt
 
 
 class RasterFlaeche:
@@ -123,6 +127,28 @@ class RasterFlaeche:
         if shader is None:
             r, g, bl, a0 = farbe
             fa = a0 / 255.0 * deck
+            if maske is None:                                              # häufigster Fall (Text ohne Ausschnittsmaske, einfarbig): schmale Schleife, gleiches Ergebnis
+                for i, c in enumerate(cov):
+                    if c <= 0.004:
+                        continue
+                    a = c * fa
+                    if a <= 0.004:
+                        continue
+                    o = (basis + i) * 4
+                    if a >= 0.996:
+                        px[o], px[o + 1], px[o + 2], px[o + 3] = r, g, bl, 255
+                    elif px[o + 3] == 255:
+                        px[o] = int(px[o] + (r - px[o]) * a + 0.5)
+                        px[o + 1] = int(px[o + 1] + (g - px[o + 1]) * a + 0.5)
+                        px[o + 2] = int(px[o + 2] + (bl - px[o + 2]) * a + 0.5)
+                    else:
+                        da = px[o + 3]
+                        ra = a + da / 255.0 * (1.0 - a)
+                        if ra > 0:
+                            for k, v in enumerate((r, g, bl)):
+                                px[o + k] = int((v * a + px[o + k] * da / 255.0 * (1.0 - a)) / ra + 0.5)
+                        px[o + 3] = int(ra * 255 + 0.5)
+                return
         for i, c in enumerate(cov):
             if c <= 0.004:
                 continue
@@ -154,5 +180,16 @@ class RasterFlaeche:
                     px[o + 3] = int(ra * 255 + 0.5)
 
     def _fuellen(self, polys, gerade: bool, farbe=None, shader=None) -> None:
-        for y, xa, cov in self._abdecken(polys, gerade):
+        schluessel = (tuple(tuple(p) for p in polys), gerade, self._clip[:4])
+        zeilen = _ABDECKUNGEN.get(schluessel)
+        if zeilen is None:                                                   # gleiche Umrisse an gleicher Stelle (unveränderter Text) nicht noch einmal abtasten
+            zeilen = list(self._abdecken(polys, gerade))
+            zellen = sum(len(c) for _y, _x, c in zeilen)
+            if zellen <= _ABDECKUNG_EINTRAG_MAX:
+                global _abdeckung_zellen
+                while _ABDECKUNGEN and _abdeckung_zellen + zellen > _ABDECKUNG_ZELLEN_MAX:
+                    _abdeckung_zellen -= sum(len(c) for _y, _x, c in _ABDECKUNGEN.pop(next(iter(_ABDECKUNGEN))))
+                _ABDECKUNGEN[schluessel] = zeilen
+                _abdeckung_zellen += zellen
+        for y, xa, cov in zeilen:
             self._zeile(y, xa, cov, farbe, shader)

@@ -1,7 +1,9 @@
-"""Felder im Reiter „Kopf- und Fußzeile“: Kopfzeilenhöhe und Fußzeilenhöhe; Werte kommen vom Framework, gebaut wird mit ``abstandsfeld``."""
+"""Felder im Reiter „Kopf- und Fußzeile“: die vier Haken (``haken_feld``), Kopfzeilenhöhe und Fußzeilenhöhe (``abstandsfeld``); Werte kommen
+vom Framework."""
 from __future__ import annotations
 
 from vcl.qt.widgets.ribbon.kopffuss.abstandsfeld import abstandsfeld
+from vcl.qt.widgets.ribbon.kopffuss.haken_feld import haken_block
 
 
 class KopfFussFelder:
@@ -18,6 +20,8 @@ class KopfFussFelder:
             if fw is not None:
                 fw.abstand_setzen(zone, float(wert))
         return abstandsfeld(name, symbol, lesen, schreiben)
+
+    def feld_kfHaken(self): return haken_block(self._fw)
 
     def feld_kopfHoehe(self): return self._kf_abstandsfeld("kopf", "Kopfzeilenhöhe", "kopfz")
 

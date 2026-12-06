@@ -20,6 +20,36 @@ def alle_zuruecksetzen(ed) -> int:
     return zahl[0]
 
 
+def schattierung_an(ed) -> bool:
+    """Ob die Formularfelder des Dokuments schattiert sind."""
+    return FW.schattierung_an(ed.kennung)
+
+
+def schattierung_setzen(ed, an: bool) -> int:
+    """Die Formularfelder schattieren oder die Schattierung entfernen. → Zahl der geänderten Felder."""
+    zahl = [0]
+
+    def f() -> bool:
+        zahl[0] = FW.schattierung_setzen(ed.kennung, an)
+        return True
+    ed.ansicht._befehl(f)
+    return zahl[0]
+
+
+def feld_bei_marke(ed):
+    """Das Feld an der Schreibmarke (Stellen und Beschreibung) oder ``None``."""
+    return FW.feld_an(ed.kennung, ed.schreibmarke())
+
+
+def feld_aendern(ed, treffer, m: Feldbeschreibung) -> None:
+    """Die Eigenschaften des Feldes ``treffer`` ersetzen; sein Wert bleibt, ein leeres Feld zeigt den neuen Platzhalter."""
+    if treffer.feld.leer:
+        text = m.platzhalter or {"text": "Text eingeben", "auswahl": "Auswahl treffen", "datum": "Datum wählen"}.get(m.art, "")
+    else:
+        text = wert_von(ed, treffer.von, treffer.bis)
+    _ersetzen(ed, treffer.von, treffer.bis, m, text, treffer.feld.leer)
+
+
 def nur_formulardaten(kennung: int) -> int:
     """„Nur Formulardaten drucken“ in der KOPIE hinter ``anschluss`` (Änderungs-Port). → Zahl der Felder."""
     return FW.nur_formulardaten(kennung)

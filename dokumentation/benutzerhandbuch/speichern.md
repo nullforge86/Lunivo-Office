@@ -2,8 +2,7 @@
 
 Hier steht alles zu den Dateiformaten, zum Speichern und zu den bekannten Grenzen an einer Stelle. Der zugehörige Code liegt in `src/framework/dokumentverwaltung/dateizugriff/` (Formate, Laden, Speichern und der sichere Schreibweg), in `src/filter/` (die Formate selbst) und in `src/vcl/qt/fenster/dateien/` (Oberfläche).
 
-Lunivo liest und schreibt alle unterstützten Formate selbst. Beim Öffnen und Speichern startet es kein anderes Office-Programm im Hintergrund. Das sichert der lokale Test `tests/dokument/formate/test_odt_rtf.py::test_kein_fremdes_programm_beim_speichern_und_oeffnen` ab.
-
+Lunivo liest und schreibt alle unterstützten Formate selbst. Beim Öffnen und Speichern startet es kein anderes Office-Programm im Hintergrund.
 ## Formate
 
 Lunivo ist eine Textverarbeitung. **Tabellenkalkulationen (XLSX, XLS) und Präsentationen (PPTX, PPT) kann es weder öffnen noch speichern.** Welcher Leser eine Datei öffnet, entscheidet die Endung. Jeder Leser prüft dann aber selbst, ob der Inhalt passt, also ob ein ZIP-Paket oder der richtige Dateikopf vorliegt. Eine falsche oder beschädigte Datei wird als Fehler gemeldet und nicht auf gut Glück geöffnet.
@@ -77,22 +76,14 @@ Die **automatische Sicherung** für die Wiederherstellung nach einem Absturz (`<
 
 ### Was das System zusichert und was nicht
 
-- **Lokale Linux-Dateisysteme (ext4, btrfs, xfs):** Hier ist `rename` atomar. Wird das Programm mitten im Schreiben abgebrochen, liegt danach entweder die alte oder die neue Fassung vollständig vor. Das ist getestet (`test_prozessabbruch_waehrend_des_schreibens`). Bei einem Stromausfall gilt es nur, wenn Datenträger und Treiber `fsync` ehrlich umsetzen, Stichwort Schreibcache der Platte. Einen Stromausfall kann man nicht testen.
+- **Lokale Linux-Dateisysteme (ext4, btrfs, xfs):** Hier ist `rename` atomar. Wird das Programm mitten im Schreiben abgebrochen, liegt danach entweder die alte oder die neue Fassung vollständig vor. Bei einem Stromausfall gilt es nur, wenn Datenträger und Treiber `fsync` ehrlich umsetzen, Stichwort Schreibcache der Platte. Einen Stromausfall kann man nicht testen.
 - **Netz- und FUSE-Laufwerke** (SMB/CIFS, NFS, sshfs, rclone- und andere Cloud-Mounts): Atomares Ersetzen und `fsync` sind dort nicht garantiert, `fsync` auf Ordnern fehlt unter Umständen ganz. Lunivo versucht es trotzdem und macht weiter.
 - **Cloud-Ordner** (Nextcloud, Dropbox, Google Drive über ein Synchronisierungsprogramm): Lunivo schreibt nur lokal, die Synchronisierung erledigt ein anderes Programm. Hat dieses die Datei zwischendurch geändert, merkt Lunivo das und fragt nach. Konflikte innerhalb des Synchronisierungsprogramms, etwa Konfliktkopien, löst Lunivo nicht.
 - **Dateisperren** sind unter Linux nur beratend. Andere Programme erkennt Lunivo ausschließlich an ihrer Sperrdatei `.~lock.<name>#`.
 
 ## Prüfen
 
-Ein Teil der früheren Tests unter `tests/dokument/` gibt es in diesem Branch nicht mehr. Der folgende Aufruf nutzt das Prüfwerkzeug, das noch da ist. Du brauchst dafür eine eingerichtete Python-Umgebung mit den Projektabhängigkeiten:
-
-```bash
-.venv/bin/python werkzeuge/pruefungen/speicherpruefung.py
-```
-
-Das Prüfprotokoll landet in `~/.cache/lunivo-writer/speicherpruefung.sqlite3`. Es enthält Test-ID, Zeit, Format, Testfall, Ergebnisse, Größe, SHA-256 und Fehlerkategorie, aber keine Dokumentinhalte. Abfragen kannst du es zum Beispiel mit `sqlite3 <datei> "select format, testfall, fehlerkategorie from pruefung"`.
-
-Von Hand geht es so, am besten in einem eigenen Testordner und nicht mit echten Dokumenten:
+Von Hand geht es so, am besten in einem eigenen Ordner und nicht mit echten Dokumenten:
 
 1. Ein neues Dokument mit Umlauten schreiben und über `Speichern unter` nacheinander als DOCX, ODT, RTF, TXT und PDF speichern. Jede Datei wieder öffnen (das PDF in einem PDF-Betrachter) und den Text vergleichen.
 2. Eine DOCX-Datei öffnen, etwas ändern und dreimal `Strg+S` drücken. Unter `Optionen → Speichern → Sicherungskopien öffnen …` sollten die Vorfassungen auftauchen.

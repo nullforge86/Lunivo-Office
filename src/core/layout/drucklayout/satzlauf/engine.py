@@ -24,7 +24,8 @@ class LayoutEngine:
         """Das Dokument auf Seiten legen."""
         frei_an: dict = {}
         for o in dok.objekte.values():
-            frei_an.setdefault(o.anker, []).append(o)
+            if not o.versteckt:
+                frei_an.setdefault(o.anker, []).append(o)
         f = _Fluss(self.engine, dok, listenmarken(dok), frei_an, self.optionen)
         for nr, abschnitt in enumerate(dok.abschnitte):
             f.abschnitt_beginnt(nr, abschnitt)

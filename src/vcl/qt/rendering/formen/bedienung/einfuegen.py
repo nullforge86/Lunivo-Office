@@ -108,13 +108,17 @@ def datum_text(fmt: str, sprache: str = "de_DE") -> str:
 
 
 # ---- Initiale -------------------------------------------------------------------------------------------------------------------------------
-def initiale(ed, zeilen: int = 3) -> bool:
-    """Erster Buchstabe des Absatzes groß und fett (im Absatz, in der Zeile)."""
+def initiale_lesen(ed) -> dict:
+    """Die Initiale des Absatzes an der Schreibmarke (art, zeilen, schrift, abstand_mm); leer, wenn er keine hat. Ein leerer Absatz behält sie,
+    sie wirkt, sobald Text darin steht."""
     a = _bearbeiten.dok_absatz_an_marke(ed.kennung)
-    if not a.text().strip():
-        return False
-    pt = _bearbeiten.absatz_schriftgroesse(ed.kennung) * zeilen * 1.4
-    return ed.ansicht._befehl(lambda: _bearbeiten.aenderung_zeichenformat_anwenden(ed.kennung, {"groesse_pt": pt, "fett": True}, ((a.id, 0), (a.id, 1))))
+    return dict(_bearbeiten.absatzformat_von(ed.kennung, a.id).get("initiale") or {})
+
+
+def initiale_setzen(ed, wert: dict | None) -> bool:
+    """Die Initiale des Absatzes an der Schreibmarke setzen; ``None`` entfernt sie."""
+    a = _bearbeiten.dok_absatz_an_marke(ed.kennung)
+    return ed.ansicht._befehl(lambda: _bearbeiten.aenderung_absatzformat_anwenden(ed.kennung, {"initiale": wert}, [a.id]))
 
 
 def textfeld(ed, text: str = "Text hier eingeben", breite: int = 50) -> None:

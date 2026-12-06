@@ -11,6 +11,17 @@ def _gruppieren_menue() -> dict:
     return e
 
 
+def _ohne_tun(e: dict) -> dict:
+    """Ein Knopf, der nur sein Menü öffnet (der Knopf selbst löst nichts aus)."""
+    e.pop("tun", None)
+    return e
+
+
+def _ebene_menue(art: str, erster: str, zweiter: str, dritter: str, tun: str) -> dict:
+    """Eine Ebene nach vorne/hinten ▾ wie in der Vorlage: die drei Einträge; ``zeichenVorn``/``zeichenHinten`` legen das Objekt vor oder hinter den Text."""
+    return _ohne_tun(_a(art, text=True, menue=[{"name": erster, "tun": tun}, {"name": zweiter, "tun": tun}, {"name": dritter, "tun": tun}]))
+
+
 BILDTOOLS = {"name": "Bildtools", "kontext": "bild", "gruppen": [
     {"name": "Bild", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         _k("bild", "Bild einfügen", None, text=True, klappe="bildKlappe"),
@@ -44,22 +55,31 @@ BILDTOOLS = {"name": "Bildtools", "kontext": "bild", "gruppen": [
 
 # Ein einziger Reiter „Zeichentools“ für alle freien Objekte. „Formvorlagen“ und „Text in der Form …“ gelten nur für Formen (sonst grau);
 # Füllung, Kontur, Gruppieren, Textumbruch und Ebene der Form stehen in „Formen formatieren“ und „Anordnen“.
-ZEICHENTOOLS = {"name": "Zeichentools", "kontext": "zeichen", "gruppen": [
-    {"name": "Linien", "ohne_titel": True, "galerie": "zeichenLinien", "zeilen": 2, "kacheln": 10, "knoepfe": []},
-    {"name": "Formen", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
-        _k("textrahmen", "Textfeld", None, text=True, klappe="textfeldKlappe"),
-        _k("stift", "Form bearbeiten", None, text=True, klappe="formBearbeiten"),
-        _k("stift", "Formvorlagen", None, text=True, klappe="formVorlagen"),
-        _k("notiz", "Text in der Form …", "formText", text=True)]},
-    {"name": "Formstile", "ohne_titel": True, "galerie": "zeichenFormstile", "kacheln": 6, "knoepfe": []},
-    {"name": "Formen formatieren", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
-        _k("toenung", "Formfüllung", klappe="zeichenFuellung", text=True),
-        _k("linie", "Gliederung", klappe="zeichenGliederung", text=True),
-        _k("pinselchen", "Format übertragen", "zeichenFormatUebertragen", text=True),
-        _k("texteffekt", "Formeffekte", "zeichenEffekte", text=True)]},
-    _gruppe(_a("ausrichten", text=True), _gruppieren_menue(), _a("drehen", text=True), _a("umbruch", gross=True),
-            _a("vorn", text=True), _a("hinten", text=True), _a("auswahlbereich", gross=True)),
-    {"name": "Größe", "felder": "masse", "pfeil": "zeichenLayout", "knoepfe": []},
+ZEICHENTOOLS = {"name": "Zeichentools", "kontext": "zeichen", "uebersicht": True, "gruppen": [
+    # Aufgebaut wie „Einfügen“ (und Diagrammtools): zuerst je Gruppe ein Gruppen-Icon, nach dem Klick die Befehle der Gruppe; nur die Schnellwahl (Formstile) bleibt immer sichtbar
+    {"name": "Format", "symbol": "pinselchen", "reihenfolge": True, "knoepfe": [
+        _k("pinselchen", "Format übertragen", "zeichenFormatUebertragen", True, kurz="Format übertragen")]},    # „kurz“: die Beschriftung der Vorlage statt der Kurzform
+    {"name": "Formen", "symbol": "shapes", "reihenfolge": True, "knoepfe": [
+        _k("textrahmen", "Textfeld", None, True, klappe="textfeldKlappe"),
+        _k("shapes", "Form", None, True, klappe="formenKlappe"),
+        _k("stift", "Form bearbeiten", None, True, klappe="formBearbeiten", kurz="Form bearbeiten")]},     # Menü wie in der Vorlage: Form ändern ▸ (Raster) und Punkte bearbeiten
+    {"name": "Formstile", "immer": True, "ohne_titel": True, "galerie": "zeichenFormstile", "kacheln": 3, "knoepfe": []},       # drei Kacheln wie in der Vorlage, der Pfeil öffnet das ganze Raster
+    {"name": "Formen formatieren", "kachel": "Formatieren", "symbol": "toenung", "reihenfolge": True, "knoepfe": [
+        _k("toenung", "Formfüllung", None, True, klappe="zeichenFuellung"),
+        _k("linie", "Gliederung", None, True, klappe="zeichenGliederung"),
+        _k("texteffekt", "Formeffekte", None, True, klappe="zeichenEffekteKlappe")]},
+    # Anordnen wie in der Vorlage: Textumbruch Stil und Ausrichten groß, Drehen/Gruppieren und die beiden Ebenen-Knöpfe als zwei Reihen, Auswahlbereich groß
+    {**_gruppe(_ohne_tun(_a("umbruch", gross=True, klappe="zeichenUmbruchKlappe")), _a("ausrichten", gross=True), _a("drehen", text=True), _gruppieren_menue(),
+               _ebene_menue("vorn", "Eine Ebene nach vorne", "In den Vordergrund", "Vor den Text", "zeichenVorn"),
+               _ebene_menue("hinten", "Eine Ebene nach hinten", "In den Hintergrund", "Hinter den Text", "zeichenHinten"),
+               _a("auswahlbereich", gross=True)), "ohne_titel": False, "symbol": "ausrichten"},
+    {"name": "Größe", "symbol": "maximize", "felder": "masse", "verhaeltnis": False, "pfeil": "zeichenLayout", "knoepfe": []},    # wie in der Vorlage nur Höhe und Breite; die Sperre steht im Layout-Dialog (Pfeil)
+    # Letzte Gruppe der Vorlage: Stile voreinstellen, Grafik füllen, Grafikumriss, Texteffekte (die Textknöpfe sind ohne Textobjekt grau; Grafikumriss wirkt auf den Rahmen der Form)
+    {"name": "Grafikstile", "symbol": "wordart", "reihenfolge": True, "knoepfe": [
+        _k("wordart", "Stile voreinstellen", None, True, klappe="ttStile"),
+        _k("toenung", "Grafik füllen", None, text=True, klappe="ttTextfuellung"),
+        _k("linie", "Grafikumriss", None, text=True, klappe="zeichenGliederung"),
+        _k("texteffekt", "Texteffekte", None, True, klappe="ttTexteffekte")]},
 ]}
 
 

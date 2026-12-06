@@ -51,6 +51,7 @@ def schritt(name: str, bereich: str):
     def deko(fn):
         @functools.wraps(fn)
         def huelle(self, *a, **k):
+            self._vor_operation(name)
             with self.gruppe(name):
                 self._offen.bereiche.add(bereich)
                 self._offen.neu_bereiche.add(bereich)
@@ -155,6 +156,19 @@ class Verlauf:
         for ruf in list(self._beobachter):
             ruf(a)
 
+    # ---- Abnahme (überschreibt der Dokumentschutz) ---------------------------------------------------------------
+    def _vor_operation(self, name: str) -> None:
+        """Vor jeder Operation; ein ``BearbeitungsFehler`` verhindert sie."""
+
+    def _vor_uebernahme(self, offen: _Schritt) -> None:
+        """Bevor ein fertiger Schritt gilt; ein ``BearbeitungsFehler`` nimmt ihn zurück."""
+
+    def ausserhalb_des_verlaufs_geaendert(self, name: str, bereich: str) -> None:
+        """Eine Änderung ohne Rückgängig: das Dokument gilt als ungespeichert, die Beobachter hören davon."""
+        self._vor.clear()
+        self._gespeichert = -1
+        self._melde(_Schritt(name, self._auswahl, bereiche={bereich}), "bearbeitung")
+
     # ---- Schritte ------------------------------------------------------------------------------------------------
     @contextmanager
     def gruppe(self, name: str):
@@ -167,6 +181,8 @@ class Verlauf:
         vorher = self._auswahl
         try:
             yield self
+            if aussen:
+                self._vor_uebernahme(self._offen)
         except BaseException:
             for e in reversed(self._offen.eintraege[marke:]):
                 _zurueck(e)

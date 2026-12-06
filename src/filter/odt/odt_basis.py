@@ -19,6 +19,7 @@ _NS = ('xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
        'xmlns:dc="http://purl.org/dc/elements/1.1/" '
        'xmlns:meta="urn:oasis:names:tc:opendocument:xmlns:meta:1.0" '
        'xmlns:loext="urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0" '
+       'xmlns:lunivo="urn:lunivo:xmlns:odf:1.0" '
        'xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0"')
 ATTR_QUOTE = {chr(34): "&quot;"}
 BILDTYPEN = {endung: typ for endung, typ in FORMATE.values()}                      # Dateiendung → Medientyp für das Manifest

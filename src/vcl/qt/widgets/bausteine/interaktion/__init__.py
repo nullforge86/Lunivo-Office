@@ -7,6 +7,7 @@ from .feld import zeilenfeld
 from .haken import haken as haken_haken
 from .schalter import CHIP_B, CHIP_H, KippSchalter, schalter_an_stil, schalter_aus_stil
 from .option import option as option_option
+from .daten_knopf import knopf_aus_daten
 
-__all__ = ["knopf_knopf", "werkzeugknopf", "DropdownKnopf", "DropdownTaste", "zeilenfeld", "haken_haken", "CHIP_B", "CHIP_H", "KippSchalter",
+__all__ = ["knopf_aus_daten", "knopf_knopf","werkzeugknopf", "DropdownKnopf", "DropdownTaste", "zeilenfeld", "haken_haken", "CHIP_B", "CHIP_H", "KippSchalter",
            "schalter_an_stil", "schalter_aus_stil", "option_option"]

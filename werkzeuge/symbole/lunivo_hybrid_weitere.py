@@ -79,6 +79,9 @@ def weitere(s, G):
     I["textrahmen"] = rc(s, 4, 6, 24, 20, 3, "paper") + linien(s, [12, 16.500, 21], 8.500, 23.500, "ink", 1.700, {2: 17}) + pf(s, "M4 6h4v-0", sw=1)
     I["kacheln"] = rc(s, 4, 4, 10.500, 10.500, 2.500, "blue") + rc(s, 17.500, 4, 10.500, 10.500, 2.500, "purple") + rc(s, 4, 17.500, 10.500, 10.500, 2.500, "paper") + rc(s, 17.500, 17.500, 10.500, 10.500, 2.500, "blue")
     I["textmarke"] = pf(s, "M8 4.500h16a1.500 1.500 0 0 1 1.500 1.500v22L16 21.500 6.500 28V6A1.500 1.500 0 0 1 8 4.500z", "purple")
+    NADEL = "M11 4.500h10l-1.500 8.500 5 5.500v2.500h-17v-2.500l5-5.500z"
+    I["nadel"] = pf(s, NADEL, "blue") + pf(s, "M16 21v7.500", sw=2.600)
+    I["nadel_geloest"] = pf(s, NADEL, "paper") + pf(s, "M16 21v7.500", sw=2.600) + pf(s, "M5 5l22 22", stroke="red", sw=2.600)
     I["zitat"] = pf(s, "M12 9.500H7.500a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h4v1.500a3.500 3.500 0 0 1-3.500 3.500M26 9.500h-4.500a2 2 0 0 0-2 2V17a2 2 0 0 0 2 2h4v1.500a3.500 3.500 0 0 1-3.500 3.500", "blue", "ink", 2)
     I["datei"] = seite(s) + linien(s, [14, 19, 24], 10, 22, "ink", 1.600, {2: 17})
     I["datei_pfeil"] = seite(s) + pf(s, "M16 13v9M12 18.500l4 4 4-4", stroke="blue", sw=2.600)
@@ -259,7 +262,7 @@ ZUORDNUNG_WEITERE = {
     "send-right": "senden", "monitor-x": "monitor", "unter": "zelle_unten", "ecken": "rahmen", "unterart": "stift_zeile", "klappe": "nach_unten",
     "bereich": "auswahl", "automatisch": "assistent", "sortieren": "tauschen", "radius": "kreis_form", "space": "abstand", "sortiere": "tauschen",
     "log": "datei", "logs": "datei", "heart-handshake": "herz", "stern": "stern", "kleinerLupe": "zoom_minus", "grid": "gitter",
-    "kurs2": "kerzen", "markierung": "markieren", "verteilen": "ausrichten", "pin": "textmarke", "markup2": "absatzmarke", "umschlag": "briefumschlag",
+    "kurs2": "kerzen", "markierung": "markieren", "verteilen": "ausrichten", "pin": "nadel", "pin-off": "nadel_geloest","markup2": "absatzmarke", "umschlag": "briefumschlag",
     "ersetzen_alt": "ersetzen_ab", "stempel": "stern", "paint": "eimer", "dokument": "datei", "doc": "datei", "tafel": "praesentation",
     "tasten": "terminal", "aehnlich": "vergleichen", "betonung": "fett", "clipboard-paste": "einfuegen", "copy": "kopieren", "delete": "papierkorb",
     "trash-2": "papierkorb", "disc": "speichern", "einschraenken": "schloss", "fortlaufend": "nummerierung", "list-chevrons-up-down": "tauschen",

@@ -41,6 +41,8 @@ ABSATZ: dict[str, tuple] = {
     "toc": (str,), "verzeichnis_art": (str,), "toc_opt": (str,), "beschriftung": (str,), "notenziel": (str,),
     # Sonstiges
     "deckblatt": (str,), "deckblatt_umbruch": (bool,), "zeilenluft": (str,), "formular": (dict, str),
+    "frei": (bool,),                                                                                     # trotz Dokumentschutz bearbeitbar
+    "initiale": (dict,),                                                                                 # Initiale: art (text | rand), zeilen, schrift, abstand_mm
     "hilfsabsatz": (bool,), "mehrstufig": (str,), "bildanker": (str,), "autoumbruch": (int,), "abstand_vorher": ZAHL, "querbreite": ZAHL,
     "docx_roh": (list,),                                                                                 # unbekannte DOCX-Eigenschaften als XML-Texte (bleiben erhalten)
     "docx_sdt": (dict,),                                                                                 # DOCX-Inhaltssteuerelement (w:sdt) um den Absatz: gruppe, pr, ende (XML)

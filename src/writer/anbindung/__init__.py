@@ -8,7 +8,7 @@ from .bildeffekte_daten import dreht, hat_abschluss, px_pt as px_pt_aus_bildeffe
 from .bildformat import entpacken, format_erkennen, formate, max_entpackt_bytes, svg_masse
 from .datei_einstellungen import letztes_dokument_oeffnen
 from .dateiformate import ext, open_filter, pdf_filter, save_filters
-from .dateizugriff import fremd_geoeffnet, pdf_druckrechte, pdf_kennwort_fehler, pdf_schreiben, pdf_wahl, pdf_wahl_mit, sicherungs_ordner, stand
+from .dateizugriff import fremd_geoeffnet, pdf_druckrechte, pdf_kennwort_fehler, pdf_schreiben, pdf_wahl, pdf_wahl_mit, sicherung_loeschen, sicherungen, sicherungs_ordner, stand
 from .diagramm_format_daten import (effekt_von, feld_von, fuell_dict, fx_nur_hinter, fx_schluessel, linie_keine, px_pt as px_pt_aus_diagramm_format_daten)
 from .diagramm_stile_modell import stil_extra, stile as stile_aus_diagramm_stile_modell, stile_liste
 from .diagrammtypen import (alt, art, beispiel, beispiel_kategorien, beispiel_reihen, farben, hat_linien, ist_kreis, kombi_typen, kombi_vorgabe, namen,
@@ -22,6 +22,8 @@ from .formatwerte import abstaende, einzuege, richtung, schrift, standard_famili
 from .formen_daten import (fo_schluessel, form_daten, form_daten_setzen, gruppen_abstand, kette_glieder, muster_an, standard as standard_aus_formen_daten,
     verknuepfbar, vorlagen as vorlagen_aus_formen_daten)
 from .formen_stile_daten import spalten, zeilen
+from .freiform import (freiform_aus_ops, freiform_geschlossen, freiform_ops, freiform_innen, freiform_kantenabstand, freiform_loeschen, freiform_name, freiform_punkt_einfuegen, freiform_rollen,
+    freiform_typen, freiform_verschieben)
 from .freie_bilder_daten import max_bildpunkte, rechteck, schema, text_gerade
 from .frei_objekt_text_daten import (arten, form_standard, gedreht, laeufe_ab, laeufe_zusammen, ss, standard_mass, text_arten, textfeld_fuell, textfeld_rand)
 from .fund import (abstimmen, autokorrigiere, einsetzen, finde_probleme, fund as fund_aus_fund, gelernt, loesen, markieren, thema_aufnehmen,
@@ -30,10 +32,10 @@ from .geometrie import blatt_abstand_px
 from .grundformen import formen as formen_aus_grundformen
 from .inkrement import lohnt, pruefbereich, schmutz_abbilden
 from .ki_markdown import hat_struktur, markdown_bloecke, normalisieren
-from .kopffuss_menues import einstellungen, gruppe, linie as linie_aus_kopffuss_menues, zone
+from .kopffuss_menues import bild as bild_aus_kopffuss_menues, fuellzeichen as tabstopp_fuellzeichen, marken_muster, zone
 from .languagetool import Sprachpruefungsfehler, jar_finden, ordner, pruefe, verfuegbar as verfuegbar_aus_languagetool
 from .linie_daten import alle_seiten, linienbreiten, objekt_striche
-from .linien import stile as stile_aus_linien
+from .linien import kopflinie_masse, kopflinien, stile as stile_aus_linien
 from .listen import liste, marke, nummerierungen, stile as stile_aus_listen, zeichen_filtern
 from .listen_listen import platzhalter as platzhalter_aus_listen_listen, zeichen_der_aufzaehlung
 from .mehrstufig import (aufzaehlung, ebene_aus, ebenen, glyphen, ist_aufzaehlung, liste_als_text, liste_aus_text, nummer_der_ebene,
@@ -82,20 +84,22 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zu
            "schalter", "einfuegen", "entfernen", "finde_kuerzel", "hinzufuegen", "laden", "standard_aus_bausteine", "dreht", "hat_abschluss",
            "px_pt_aus_bildeffekte_daten", "tiefe_richtung", "entpacken", "format_erkennen", "formate", "max_entpackt_bytes", "svg_masse",
            "letztes_dokument_oeffnen", "ext", "open_filter", "pdf_filter", "save_filters", "fremd_geoeffnet", "pdf_druckrechte",
-           "pdf_kennwort_fehler", "pdf_schreiben", "pdf_wahl", "pdf_wahl_mit", "sicherungs_ordner", "stand", "effekt_von", "feld_von", "fuell_dict",
+           "pdf_kennwort_fehler", "pdf_schreiben", "pdf_wahl", "pdf_wahl_mit", "sicherung_loeschen", "sicherungen", "sicherungs_ordner", "stand", "effekt_von", "feld_von", "fuell_dict",
            "fx_nur_hinter", "fx_schluessel", "linie_keine", "px_pt_aus_diagramm_format_daten", "stil_extra", "stile_aus_diagramm_stile_modell",
            "stile_liste", "alt", "art", "beispiel", "beispiel_kategorien", "beispiel_reihen", "farben", "hat_linien", "ist_kreis", "kombi_typen",
            "kombi_vorgabe", "namen", "typen_aus_diagrammtypen", "vorlagen_aus_diagrammtypen", "element_menue", "element_namen", "element_schalter",
            "element_stand", "element_waehlen", "elemente", "elemente_wirksam", "legenden_lagen", "standard_elemente", "aufzaehlungen",
            "listen_ebenen", "wordart_vorlagen", "ohne_schalter", "abstaende", "einzuege", "richtung", "schrift", "standard_familie", "tabfuellung",
            "tabstopps", "zeilenabstand", "fo_schluessel", "form_daten", "form_daten_setzen", "gruppen_abstand", "kette_glieder", "muster_an",
-           "standard_aus_formen_daten", "verknuepfbar", "vorlagen_aus_formen_daten", "spalten", "zeilen", "max_bildpunkte", "rechteck", "schema",
+           "standard_aus_formen_daten", "verknuepfbar", "vorlagen_aus_formen_daten", "spalten", "zeilen", "freiform_aus_ops", "freiform_geschlossen", "freiform_ops", "freiform_innen",
+           "freiform_kantenabstand", "freiform_loeschen", "freiform_name", "freiform_punkt_einfuegen", "freiform_rollen", "freiform_typen",
+           "freiform_verschieben", "max_bildpunkte", "rechteck", "schema",
            "text_gerade", "arten", "form_standard", "gedreht", "laeufe_ab", "laeufe_zusammen", "ss", "standard_mass", "text_arten", "textfeld_fuell",
            "textfeld_rand", "abstimmen", "autokorrigiere", "einsetzen", "finde_probleme", "fund_aus_fund", "gelernt", "loesen", "markieren",
            "thema_aufnehmen", "uebernimm_schreibweise", "verschieben", "wort_bekannt", "wort_muster", "blatt_abstand_px", "formen_aus_grundformen",
-           "lohnt", "pruefbereich", "schmutz_abbilden", "hat_struktur", "markdown_bloecke", "normalisieren", "einstellungen", "gruppe",
-           "linie_aus_kopffuss_menues", "zone", "Sprachpruefungsfehler", "jar_finden", "ordner", "pruefe", "verfuegbar_aus_languagetool",
-           "alle_seiten", "linienbreiten", "objekt_striche", "stile_aus_linien", "liste", "marke", "nummerierungen", "stile_aus_listen",
+           "lohnt", "pruefbereich", "schmutz_abbilden", "hat_struktur", "markdown_bloecke", "normalisieren",
+           "bild_aus_kopffuss_menues", "tabstopp_fuellzeichen", "marken_muster","zone", "Sprachpruefungsfehler", "jar_finden", "ordner", "pruefe", "verfuegbar_aus_languagetool",
+           "alle_seiten", "linienbreiten", "objekt_striche", "stile_aus_linien", "kopflinie_masse", "kopflinien","liste", "marke", "nummerierungen", "stile_aus_listen",
            "zeichen_filtern", "platzhalter_aus_listen_listen", "zeichen_der_aufzaehlung", "aufzaehlung", "ebene_aus", "ebenen", "glyphen",
            "ist_aufzaehlung", "liste_als_text", "liste_aus_text", "nummer_der_ebene", "platzhalter_aus_mehrstufig", "vorlagen_aus_mehrstufig",
            "zaehlen_aus_mehrstufig", "dunkler", "heller", "data_dir", "pruefer_namen", "familien", "hat_familie", "inhalt_px", "paper_mm",

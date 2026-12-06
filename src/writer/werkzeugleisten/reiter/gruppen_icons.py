@@ -1,7 +1,8 @@
 """Gruppenübersicht eines Reiters: je Gruppe ein Eintrag (Name und Symbol) für das Gruppen-Icon.
 
-Der Reiter „Start“ zeigt seine Arbeitsleiste, „Datei“ die Datei-Ansicht und die Kontext-Reiter ihre Werkzeuge direkt; alle übrigen Reiter zeigen
-zuerst diese Übersicht und nach dem Klick auf ein Gruppen-Icon die Befehle der Gruppe."""
+Der Reiter „Start“ zeigt seine Arbeitsleiste, „Datei“ die Datei-Ansicht und die Kontext-Reiter ihre Werkzeuge direkt, sofern sie nicht selbst
+``uebersicht`` setzen; alle übrigen Reiter zeigen zuerst diese Übersicht und nach dem Klick auf ein Gruppen-Icon die Befehle der Gruppe. Eine Gruppe
+mit ``immer`` bekommt kein Icon: sie steht in Übersicht und Gruppendetail."""
 from __future__ import annotations
 
 OHNE_UEBERSICHT = ("Datei", "Start")
@@ -10,7 +11,19 @@ ZEILENWECHSEL = "//"                                   # kein Symbol, sondern di
 
 def hat_uebersicht(reiter: dict) -> bool:
     """Ob der Reiter zuerst seine Gruppen als Icons zeigt."""
-    return not reiter.get("kontext") and reiter["name"] not in OHNE_UEBERSICHT
+    if reiter.get("kontext"):
+        return bool(reiter.get("uebersicht"))
+    return reiter["name"] not in OHNE_UEBERSICHT
+
+
+def icon_gruppen(reiter: dict) -> list[dict]:
+    """Die Gruppen des Reiters, die hinter einem Gruppen-Icon stehen."""
+    return [g for g in reiter["gruppen"] if not g.get("immer")]
+
+
+def feste_gruppen(reiter: dict) -> list[dict]:
+    """Die Gruppen, die immer sichtbar bleiben."""
+    return [g for g in reiter["gruppen"] if g.get("immer")]
 
 
 def _symbol(gruppe: dict) -> str:
@@ -30,5 +43,5 @@ def kacheln(gruppe: dict) -> dict:
 
 
 def uebersicht(reiter: dict) -> list[dict]:
-    """Die Gruppen-Icons des Reiters in der Reihenfolge seiner Gruppen; ``kachel`` im Gruppeneintrag nennt eine eigene Beschriftung."""
-    return [{"name": g.get("kachel") or g["name"], "symbol": _symbol(g)} for g in reiter["gruppen"]]
+    """Die Gruppen-Icons des Reiters in der Reihenfolge von ``icon_gruppen``; ``kachel`` im Gruppeneintrag nennt eine eigene Beschriftung."""
+    return [{"name": g.get("kachel") or g["name"], "symbol": _symbol(g)} for g in icon_gruppen(reiter)]

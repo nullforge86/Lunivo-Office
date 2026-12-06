@@ -10,8 +10,21 @@ import writer.referenzwerkzeuge.steuerung as RW
 
 class EinfuegenBausteine:
     def menue_schnellbausteineKlappe(self):
-        """Schnellbausteine wie in der Vorlage: AutoText-Liste ▸ und Felder …"""
+        """Schnellbausteine wie in der Vorlage: Datum und Uhrzeit …, Formulare ▸, AutoText-Liste ▸ und Felder …"""
         m = MenueListe()
+        m.eintrag("Datum und Uhrzeit …", self.datumUhrzeit, symbol=self._sym("datumuhrzeit"))
+        formulare = m.untermenue("Formulare", self._sym("formfeld"))
+        formulare.eintrag("Text-Formularfeld", self.formTextfeld)
+        formulare.eintrag("Kontrollkästchen-Formularfeld", self.formKasten)
+        formulare.eintrag("Dropdown-Formularfeld", self.formAuswahl)
+        formulare.eintrag("Datumsfeld", self.formDatum)
+        formulare.eintrag("Schaltfläche", self.formKnopf)
+        formulare.eintrag("Formularfeld-Optionen …", self.formOptionen, aktiv=bool(self.ed and F.feld_bei_marke(self.ed)))
+        formulare.trenner()
+        formulare.eintrag("Formularfeld-Schattierung", self.formSchattierung, symbol=self._sym("formfeld"),
+                          haken=bool(self.ed and F.schattierung_an(self.ed)))
+        formulare.eintrag("Formularfeld zurücksetzen", self.formLeeren)
+        formulare.eintrag("Formular schützen", self.formSchuetzen)
         liste = m.untermenue("AutoText-Liste", self._sym("baustein"))
         liste.aboutToShow.connect(lambda: (liste.clear(), self._bausteine_fuellen(liste)))
         m.eintrag("Felder …", self.felder, symbol=self._sym("feld"))

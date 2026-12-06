@@ -11,6 +11,8 @@ from core.formatierung.schrift.schrift import Schrift
 
 _LADEN = freetype.FT_LOAD_NO_SCALE | freetype.FT_LOAD_NO_HINTING | freetype.FT_LOAD_NO_BITMAP
 _gemerkt: dict[tuple, list] = {}
+_TEXTE_MAX = 6000                                                   # gemerkte Textpfade (Wörter an ihrer Stelle); der älteste fällt zuerst heraus
+_texte: dict[tuple, list] = {}
 
 
 def _kontur(s: Schrift, glyphe: int) -> list:
@@ -54,6 +56,18 @@ def text_pfad(s: Schrift, text: str, x: float, grundlinie: float) -> list:
     """Pfadanweisungen des Textes ab ``x`` auf der Grundlinie ``grundlinie`` (Bildpunkte, y nach unten)."""
     if not text:
         return []
+    schluessel = (s.schluessel, text, x, grundlinie)
+    gemerkt = _texte.get(schluessel)
+    if gemerkt is not None:                                         # unveränderter Text an unveränderter Stelle: derselbe Pfad (nicht verändern)
+        return gemerkt
+    pfad = _text_pfad(s, text, x, grundlinie)
+    if len(_texte) >= _TEXTE_MAX:
+        _texte.pop(next(iter(_texte)))
+    _texte[schluessel] = pfad
+    return pfad
+
+
+def _text_pfad(s: Schrift, text: str, x: float, grundlinie: float) -> list:
     k = s.px / s.upem
     stelle = 0
     pfad: list = []

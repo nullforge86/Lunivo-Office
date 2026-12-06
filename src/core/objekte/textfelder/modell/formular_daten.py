@@ -21,6 +21,8 @@ DATUMSFORMAT = "dd.MM.yyyy"
 
 
 PLATZHALTER_FARBE = Farbe.GRAU
+SCHATTIERUNG_FARBE = "#e6e6e6"                 # Hintergrund der Formularfelder bei „Formularfeld-Schattierung“
+SCHATTIERUNG_SCHLUESSEL = "formularschattierung"   # in ``dokument.eigenschaften``: ob die Felder schattiert sind
 
 
 def meta(art: str, name: str = "", **kw) -> dict:
@@ -61,16 +63,23 @@ def einfuegen(s, m: dict, wert: str | None = None) -> None:
     """Feld an der Schreibmarke (oder anstelle der Markierung) der Sitzung ``s`` einfügen."""
     text, leer = _anzeige(m, wert)
     with s.gruppe("Formularfeld"):
-        s.text_einfuegen(text, format=_zeichenformat(m, leer))
+        s.text_einfuegen(text, format=_zeichenformat(m, leer, schattierung_an(s.dokument)))
         s.tippformat = {}                                  # was danach getippt wird, gehört nicht mehr zum Feld
 
 
-def _zeichenformat(m: dict, leer: bool = False) -> dict:
+def schattierung_an(dok) -> bool:
+    """Ob die Formularfelder des Dokuments schattiert sind."""
+    return bool(dok.eigenschaften.get(SCHATTIERUNG_SCHLUESSEL))
+
+
+def _zeichenformat(m: dict, leer: bool = False, schattiert: bool = False) -> dict:
     """Das Zeichenformat eines Feldes im Dokumentmodell (``formular``: die Daten als Text)."""
     m = {k: v for k, v in m.items() if k != "leer"}
     fmt = {"formular": meta_text(dict(m, leer=True) if leer else m)}
     if leer:
         fmt["farbe"] = PLATZHALTER_FARBE
+    if schattiert:
+        fmt["marker"] = SCHATTIERUNG_FARBE
     if m["art"] == "knopf":
         fmt.update(fett=True, marker="#dee2e6")
     if m["art"] == "kasten":
@@ -118,7 +127,7 @@ def _auswahl(s, v: int, e: int):
 
 def ersetzen(s, v: int, e: int, m: dict, text: str, leer: bool = False) -> None:
     """Den Text des Feldes (Stellen ``v`` bis ``e``) in der Sitzung ``s`` ersetzen."""
-    s.ersetzen(text, _auswahl(s, v, e), format=_zeichenformat(m, leer))
+    s.ersetzen(text, _auswahl(s, v, e), format=_zeichenformat(m, leer, schattierung_an(s.dokument)))
 
 
 def wert_von(s, v: int, e: int) -> str:
@@ -142,12 +151,27 @@ def alle_zuruecksetzen(s) -> int:
     with s.gruppe("Felder zurücksetzen"):
         for v, e, m in reversed(bereiche(s.dokument)):
             if m["art"] == "kasten":
-                s.ersetzen(KASTEN_LEER, _auswahl(s, v, e), format=_zeichenformat(m))
+                s.ersetzen(KASTEN_LEER, _auswahl(s, v, e), format=_zeichenformat(m, False, schattierung_an(s.dokument)))
             elif m["art"] in ("text", "auswahl", "datum"):
                 ph = m.get("platzhalter") or {"text": "Text eingeben", "auswahl": "Auswahl treffen", "datum": "Datum wählen"}[m["art"]]
-                s.ersetzen(ph, _auswahl(s, v, e), format=_zeichenformat(m, True))
+                s.ersetzen(ph, _auswahl(s, v, e), format=_zeichenformat(m, True, schattierung_an(s.dokument)))
             else:
                 continue
+            zaehler += 1
+    return zaehler
+
+
+def schattierung_setzen(s, an: bool) -> int:
+    """Die Felder der Sitzung ``s`` hell hinterlegen (``an``) oder die Hinterlegung entfernen; gilt auch für später eingefügte Felder.
+    Schaltflächen behalten ihre eigene Hinterlegung. → Zahl der geänderten Felder."""
+    zaehler = 0
+    with s.gruppe("Formularfeld-Schattierung"):
+        s.dokument.eigenschaften[SCHATTIERUNG_SCHLUESSEL] = bool(an)
+        for v, e, m in bereiche(s.dokument):
+            if m["art"] == "knopf":
+                continue
+            for a, von, bis in s._stuecke(offset_zu_position(s.dokument, v), offset_zu_position(s.dokument, e)):
+                s.zeichenformat_anwenden({"marker": SCHATTIERUNG_FARBE if an else None}, Auswahl(Position(a.id, von), Position(a.id, bis)))
             zaehler += 1
     return zaehler
 

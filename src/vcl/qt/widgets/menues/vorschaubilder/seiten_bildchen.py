@@ -28,11 +28,16 @@ _RAND = QColor(_f.BILDCHEN_RAND)
 _STRICH_HELL, _FLAECHE_HELL = _f.BILDCHEN_STRICH_HELL, _f.BILDCHEN_FLAECHE_HELL   # helle Linie und Fläche der Papier-Sinnbilder: bewusst fest
 
 
-def _blatt(p: QPainter, r: QRectF, verhaeltnis: float = 1.36) -> QRectF:
-    """Ein weißes Hochformat-Blatt mittig in ``r``; gibt das Blattrechteck zurück."""
+def _blattflaeche(r: QRectF, verhaeltnis: float = 1.36) -> QRectF:
+    """Das Rechteck eines Hochformat-Blatts mittig in ``r``."""
     h = r.height() - 2
     b = min(r.width() - 2, h / verhaeltnis)
-    blatt = QRectF(r.center().x() - b / 2, r.top() + 1, b, h)
+    return QRectF(r.center().x() - b / 2, r.top() + 1, b, h)
+
+
+def _blatt(p: QPainter, r: QRectF, verhaeltnis: float = 1.36) -> QRectF:
+    """Ein weißes Hochformat-Blatt mittig in ``r``; gibt das Blattrechteck zurück."""
+    blatt = _blattflaeche(r, verhaeltnis)
     p.setPen(QPen(_RAND, STIFT_BILDCHEN)); p.setBrush(QColor(Farbe.WEISS)); p.drawRect(blatt)
     return blatt
 
@@ -70,6 +75,17 @@ def seitenzahl_zeichner(ort: str, ausrichtung: str) -> Zeichner:
     return f
 
 
+def leerseite_zeichner() -> Zeichner:
+    """Blatt nur mit blassen Textzeilen (Seitenzahl ▾ ▸ „Keine Seitenzahl“)."""
+    def f(p: QPainter, r: QRectF) -> None:
+        p.save(); p.setRenderHint(QPainter.Antialiasing)
+        b = _blatt(p, r)
+        rand = b.width() * 0.14
+        _zeilen(p, b.adjusted(rand, rand * 2, -rand, -rand * 2), 7)
+        p.restore()
+    return f
+
+
 def wasserzeichen_vorschau(w: dict) -> Zeichner:
     """Blatt mit einem beliebigen Wasserzeichen (Text oder Bild, Lage, Transparenz) wie in der Ausgabe (``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``)."""
     def f(p: QPainter, r: QRectF) -> None:
@@ -100,17 +116,17 @@ def wasserzeichen_zeichner(text: str, winkel: float = -45, farbe: str = _f.WASSE
 
 
 def plus_zeichner(beschriftung: str = "") -> Zeichner:
-    """Kachel „Hinzufügen“: großes graues Plus auf hellem Feld."""
+    """Kachel „Hinzufügen“: großes graues Plus auf hellem Blatt, im selben Format wie die übrigen Blätter."""
     def f(p: QPainter, r: QRectF) -> None:
         p.save(); p.setRenderHint(QPainter.Antialiasing)
-        q = QRectF(r.center().x() - r.height() * 0.35, r.top() + r.height() * 0.08, r.height() * 0.7, r.height() * 0.6)
+        q = _blattflaeche(r)
         p.setPen(QPen(QColor(_STRICH_HELL), 1, Qt.DashLine)); p.setBrush(QColor(_FLAECHE_HELL)); p.drawRoundedRect(q, RADIUS_ZEICHNUNG_MITTEL, RADIUS_ZEICHNUNG_MITTEL)
         p.setPen(QPen(QColor(Farbe.GRAU_HELL), q.width() * ANTEIL_STIFT_PLUS_BILDCHEN, Qt.SolidLine, Qt.FlatCap))
         m = q.center(); a = q.width() * 0.3
         p.drawLine(QPointF(m.x() - a, m.y()), QPointF(m.x() + a, m.y())); p.drawLine(QPointF(m.x(), m.y() - a), QPointF(m.x(), m.y() + a))
         if beschriftung:
             schrift = p.font(); schrift.setPixelSize(max(SCHRIFT_PLUS_BILDCHEN_MIN_PX, int(r.height() * ANTEIL_SCHRIFT_PLUS_BILDCHEN))); p.setFont(schrift)
-            p.setPen(QColor(Farbe.GRAU)); p.drawText(QRectF(r.left(), q.bottom() + 2, r.width(), r.bottom() - q.bottom() - 2), Qt.AlignCenter, beschriftung)
+            p.setPen(QColor(Farbe.GRAU)); p.drawText(QRectF(q.left(), m.y() + a, q.width(), q.bottom() - m.y() - a), Qt.AlignCenter, beschriftung)
         p.restore()
     return f
 

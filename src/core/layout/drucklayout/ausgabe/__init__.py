@@ -22,11 +22,12 @@ from .diagrammzeichner_hilfen import (_SCHRIFT as DIAGRAMM_SCHRIFT, STILE as DIA
 from .auswahlrenderer import FORMATZEICHEN_FARBE, zeichne_auswahl, zeichne_cursor, zeichne_formatzeichen
 from .blasen import (ANKER_RADIUS, KOPF_HOEHE, LINIE_BREITE, SCHATTEN_DECKKRAFT, SCHATTEN_VERSATZ, SCHATTEN_WEICH, messen, schrift_von, verbindung,
                      zeichne_blase, zeilen)
-from .linien import ALLE_SEITEN, PX_JE_PT, RAHMEN_POLSTER, STILE, rahmen_aus_text, zeichne_absatzrahmen, zeichne_linie, zeichne_rahmen
+from .linien import (ALLE_SEITEN, KOPFLINIE_VORGABE, KOPFLINIEN, PX_JE_PT, RAHMEN_POLSTER, SONDERARTEN, STILE, kopflinie_breite, linien_hoehe, rahmen_aus_text,
+                     zeichne_absatzrahmen, zeichne_linie, zeichne_rahmen)
 from .objekte import STRICH, dunkler, form_pfad, fuellstil, heller, kontur_stil, zeichne_bild, zeichne_form, zeichne_platzhalter
 from .tabellenrenderer import zeichne_textrahmen, zeichne_zelle
 from .texteffekte import pfad_verformen, zeichne_text_mit_effekt
-from .textrenderer import (FUELL_LUECKE, FUELL_STRICH, PX_JE_PT as TEXT_PX_JE_PT, engine_fuer, zeichne_listenmarke, zeichne_marke, zeichne_tabfuellung,
+from .textrenderer import (FUELL_LUECKE, FUELL_STRICH, PX_JE_PT as TEXT_PX_JE_PT, engine_fuer, zeichne_initiale, zeichne_listenmarke, zeichne_marke, zeichne_tabfuellung,
                            zeichne_zeile, zeichne_zeilennummern)
 from .wordart import RAND, masse, zeichne as wordart_zeichne
 from .wordartobjekt import SS, ZEICHEN_SCHLUESSEL, anzeige_laeufe, laeufe_text, listenmarken, nummer_text, wordart_rgba, zeilen_laeufe
@@ -37,7 +38,7 @@ from .rasterflaeche import RasterFlaeche
 from .rasterpfade import RasterPfade
 from .rasterbilder import RasterBilder
 
-__all__ = ["ALLE_SEITEN", "ALT", "ANKER_RADIUS", "BEISPIEL_KATEGORIEN", "BEISPIEL_REIHEN", "DIAGRAMM_SCHRIFT", "DIAGRAMM_STILE", "FARBEN",
+__all__ = ["KOPFLINIE_VORGABE", "KOPFLINIEN", "SONDERARTEN", "kopflinie_breite", "linien_hoehe", "ALLE_SEITEN", "ALT","ANKER_RADIUS", "BEISPIEL_KATEGORIEN", "BEISPIEL_REIHEN", "DIAGRAMM_SCHRIFT", "DIAGRAMM_STILE", "FARBEN",
            "FORMATZEICHEN_FARBE", "FUELL_LUECKE", "FUELL_STRICH", "FX_SCHLUESSEL", "ImageFill", "KOMBI_TYPEN", "KOPF_HOEHE", "LINIE_BREITE", "LinearGradient",
            "MAX_BYTES", "MAX_SEITE_PX", "NAMEN", "PX", "PX_JE_PT", "PX_PT", "PatternFill", "PdfZiel", "RAHMEN_POLSTER", "RAND", "RadialGradient",
            "RasterBilder", "RasterFlaeche", "RasterPfade", "RasterZiel", "RenderBackend", "RenderTarget", "SCHATTEN_DECKKRAFT", "SCHATTEN_VERSATZ",
@@ -52,6 +53,6 @@ __all__ = ["ALLE_SEITEN", "ALT", "ANKER_RADIUS", "BEISPIEL_KATEGORIEN", "BEISPIE
            "rgba", "ruby", "schatten_bild", "schrift", "schrift_von", "skaliert", "stufenfarbe", "svg_masse", "svg_rgba", "svg_zeichnen", "teil_zeichnen",
            "text_zeichnen", "textur_kachel", "textwinkel", "tiefe_richtung", "umschlossen", "unterstrich", "verbindung", "versatz", "weiche_kanten",
            "weichgezeichnet", "wmf_kopf", "wmf_zeichnen", "wordart_rgba", "wordart_zeichne", "zeichne_absatzrahmen", "zeichne_auswahl", "zeichne_bild",
-           "zeichne_blase", "zeichne_cursor", "zeichne_form", "zeichne_formatzeichen", "zeichne_linie", "zeichne_listenmarke", "zeichne_marke",
+           "zeichne_blase", "zeichne_cursor", "zeichne_form", "zeichne_formatzeichen", "zeichne_initiale", "zeichne_linie", "zeichne_listenmarke", "zeichne_marke",
            "zeichne_platzhalter", "zeichne_rahmen", "zeichne_tabfuellung", "zeichne_text", "zeichne_text_kontur", "zeichne_text_mit_effekt",
            "zeichne_textrahmen", "zeichne_zeile", "zeichne_zeilennummern", "zeichne_zelle", "zeilen", "zeilen_laeufe"]

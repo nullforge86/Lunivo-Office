@@ -132,8 +132,10 @@ class LeserObjekte:
             umbruch = "oben_unten"
         else:
             raise _Nicht("Textumbruch des Objekts")
+        docpr = anker.find(wp + "docPr")
         self.frei.append(FreiesObjekt(self.dok.neue_id(), 0, bild.art, bild.breite, bild.hoehe, bezug_h, werte[0][1], werte[0][0], bezug_v, werte[1][1], werte[1][0],
-                                      umbruch, 0, bild.ressource, bild.daten, bild.alt_text))
+                                      umbruch, 0, bild.ressource, bild.daten, bild.alt_text,
+                                      versteckt=docpr is not None and docpr.get("hidden") in ("1", "true")))
 
     def _alternativinhalt(self, kind, aus: list) -> None:
         wahl = kind.find("{http://schemas.openxmlformats.org/markup-compatibility/2006}Choice")

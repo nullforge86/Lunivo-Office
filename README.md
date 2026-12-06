@@ -76,7 +76,7 @@ Eine ausführliche Anleitung für die einzelnen Betriebssysteme sowie Informatio
 
 ## Was Lunivo kann und wie weit es ist
 
-Lunivo erhält derzeit einen eigenen Dokumentenkern. Der Umbau ist noch nicht abgeschlossen. Einige der folgenden Funktionen sind deshalb noch nicht vollständig angebunden oder getestet. Die Übersicht enthält auch Funktionen, die für die weitere Entwicklung vorgesehen sind.
+Lunivo erhält derzeit einen eigenen Dokumentenkern. Der Umbau ist noch nicht abgeschlossen. Einige der folgenden Funktionen sind deshalb noch nicht vollständig angebunden. Die Übersicht enthält auch Funktionen, die für die weitere Entwicklung vorgesehen sind.
 
 - Acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. Der Reiter Sendungen lässt sich bei Bedarf einblenden.
 - Eine Schreibhilfe für häufige Verwechslungen, Rechtschreibung, Grammatik, Wortvorhersage, Silbentrennung und Vorlesen.

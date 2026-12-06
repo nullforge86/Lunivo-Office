@@ -26,7 +26,8 @@ class BandKnopfBaustein:
         k.setAutoRaise(True)
         tun, klappe, menue = e.get("tun"), e.get("klappe"), e.get("menue")
         akt = QAction(k)
-        self._knopf_aktion(k, akt, name, sym, gross)
+        anzeige = e.get("kurz") or _kurz(name)                 # „kurz“ am Knopf: die Beschriftung der Vorlage dieses Reiters
+        self._knopf_aktion(k, akt, name, sym, gross, anzeige)
         self._tausch_rechtsklick(k, sym)
         if not symbole.hat(sym):
             self._knopf_buchstabe(k, sym)
@@ -49,9 +50,9 @@ class BandKnopfBaustein:
         self.knoepfe.append((k, tun or ("klappe_" + klappe if klappe else None), True))
         return k
 
-    def _knopf_aktion(self, k: QToolButton, akt: QAction, name: str, sym: str, gross: bool) -> None:
+    def _knopf_aktion(self, k: QToolButton, akt: QAction, name: str, sym: str, gross: bool, anzeige: str) -> None:
         """Text, Tipp, Symbol und Größe des Symbols."""
-        akt.setText(sym if not symbole.hat(sym) else _kurz(name))
+        akt.setText(sym if not symbole.hat(sym) else anzeige)
         akt.setToolTip(_mit_kuerzel(name))
         if symbole.hat(sym):
             gi = self.GROSS_ICON[self.kompakt]
@@ -75,16 +76,17 @@ class BandKnopfBaustein:
 
     def _knopf_darstellung(self, k: QToolButton, akt: QAction, e: dict, gross: bool) -> None:
         """Textstellung und Größenrolle je nach Art des Knopfes."""
-        name, sym = e["name"], e.get("symbol", "")
+        sym = e.get("symbol", "")
+        anzeige = e.get("kurz") or _kurz(e["name"])
         if gross:
             k.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
-            k.setText(_zweizeilig(_kurz(name)))
-            akt.setText(_zweizeilig(_kurz(name)))               # der Knopf übernimmt später den Text der Aktion
-            breit = max(k.fontMetrics().horizontalAdvance(z) for z in _zweizeilig(_kurz(name)).split("\n"))
+            k.setText(_zweizeilig(anzeige))
+            akt.setText(_zweizeilig(anzeige))                   # der Knopf übernimmt später den Text der Aktion
+            breit = max(k.fontMetrics().horizontalAdvance(z) for z in _zweizeilig(anzeige).split("\n"))
             k.gross(breit, self.kompakt)
         elif symbole.hat(sym) and e.get("text"):
             k.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)
-            k.setText(_kurz(name))
+            k.setText(anzeige)
         elif symbole.hat(sym):
             k.setToolButtonStyle(Qt.ToolButtonIconOnly)
             k.groesse_rolle("symbol", "band")                           # Projektvorgabe: Knöpfe nicht schmaler als ~36 px

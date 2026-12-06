@@ -77,6 +77,7 @@ class RasterAuswahl(MenueListe):
         self._v.addLayout(self._gitter)
         self._n = 0
         self.knoepfe: dict[str, QToolButton] = {}
+        self._gitter_je: dict = {}          # Schlüssel → Raster seines Abschnitts
         self.widget(self._fuss_v.parentWidget() if self._rollen else self._wid)
 
     def _rollen_masse(self) -> None:
@@ -99,7 +100,14 @@ class RasterAuswahl(MenueListe):
         self._gitter.addWidget(b, self._n // self._spalten, self._n % self._spalten)
         self._n += 1
         self.knoepfe[schluessel] = b
+        self._gitter_je[schluessel] = self._gitter
         return b
+
+    def versetzen(self, schluessel: str, platz: int) -> None:
+        """Eine Kachel in ihrem Abschnitt auf den Rasterplatz ``platz`` rücken (z. B. „Hinzufügen“ direkt hinter die sichtbaren eigenen)."""
+        b, gitter = self.knoepfe[schluessel], self._gitter_je[schluessel]
+        gitter.removeWidget(b)
+        gitter.addWidget(b, platz // self._spalten, platz % self._spalten)
 
     def bild_setzen(self, schluessel: str, bild, beschriftung: str = "") -> None:
         """Bild und Tipp einer vorhandenen Kachel wechseln (z. B. „zuletzt verwendet“ vor dem Aufklappen)."""

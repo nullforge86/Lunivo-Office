@@ -61,6 +61,7 @@ class ObjektBedienung:
         self.objekt_doppelklick = None             # Rückruf(Id) bei Doppelklick auf ein freies Objekt
         self.freiform_hook = None                  # Rückruf(Art, Ereignis) → True: die Freiform-Punktebearbeitung hat das Ereignis genommen
         self.freiform_taste = None
+        self.freiform_aktiv = None                 # Rückruf() → True: Punktebearbeitung läuft, dann gibt es keinen Auswahlrahmen, keine Griffe und keine Schaltflächen
         self.nach_zeichnen = None                  # Rückruf(Maler): zusätzliche Zeichnung über dem Blatt (Punkte der Freiform)
         self.objekt_teil_klick = None              # Rückruf(Punkt): Klick in das gewählte Diagramm oder SmartArt
         self.objekt_teil_rahmen = None             # Rückruf(Rechteck des Objekts in der Ansicht) → (Drehwinkel, Mitte, [(Rechteck, Griffpunkte)]) des gewählten Diagrammteils bzw. SmartArt-Knotens
@@ -123,12 +124,15 @@ class ObjektBedienung:
     def griff_bei(self, pos, sel=None) -> str | None:
         """Der Griff („nw“ … „se“ oder „rot“) des gewählten Objekts unter dem Punkt der Ansicht, sonst ``None``."""
         sel = sel or self._auswahl_objekt()
-        if sel is None:
+        if sel is None or self._punktemodus():
             return None
         for name, (vx, vy) in self._griffe_ansicht(sel).items():
             if abs(pos.x() - vx) <= GRIFF_TREFFER and abs(pos.y() - vy) <= GRIFF_TREFFER:
                 return name
         return None
+
+    def _punktemodus(self) -> bool:
+        return bool(self.freiform_aktiv is not None and self.freiform_aktiv())
 
     # ---- Schaltflächen ---------------------------------------------------------------------------------------------------------------
     def knopf_liste(self, sel) -> list:
@@ -145,7 +149,7 @@ class ObjektBedienung:
 
     def knopf_bei(self, pos, sel=None):
         sel = sel or self._auswahl_objekt()
-        if sel is None or self._objekt_zug is not None:
+        if sel is None or self._objekt_zug is not None or self._punktemodus():
             return None
         for n, _z, h, rc in self.knopf_liste(sel):
             if rc.contains(pos):
@@ -174,7 +178,7 @@ class ObjektBedienung:
     def objekt_zeichnen(self, p: QPainter, seite: int) -> None:
         """Auswahlrahmen, Griffe und Drehgriff auf der Seite ``seite`` (Seitenkoordinaten, ``p`` ist auf das Blatt skaliert)."""
         sel = self._auswahl_objekt()
-        if sel is None or sel[2] != seite:
+        if sel is None or sel[2] != seite or self._punktemodus():
             return
         r = self._rahmen(sel)
         self._rahmen_malen(p, r)
@@ -229,7 +233,7 @@ class ObjektBedienung:
     def knoepfe_zeichnen(self, p: QPainter) -> None:
         """Die Schaltflächen neben dem gewählten Objekt (in den Koordinaten der Ansicht)."""
         sel = self._auswahl_objekt()
-        if sel is None or self.nur_lesen or self._objekt_zug is not None:
+        if sel is None or self.nur_lesen or self._objekt_zug is not None or self._punktemodus():
             return
         p.save()
         p.setRenderHint(QPainter.Antialiasing)

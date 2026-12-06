@@ -20,6 +20,7 @@ from vcl.qt.fenster.befehle import KIBefehle
 from vcl.qt.widgets.ribbon.ueberpruefen import UeberpruefenBandBefehle
 from vcl.qt.widgets.ribbon.kopffuss import KopfFussBandBefehle
 from vcl.qt.widgets.ribbon.tabellenstil import TabellenStilBandBefehle
+from vcl.qt.widgets.ribbon.tabellentools import TabellenToolsBandBefehle
 from vcl.qt.widgets.ribbon.diagramm import DiagrammBandBefehle
 from vcl.qt.fenster.befehle import KontextBefehle
 from vcl.qt.fenster.befehle import PruefenBefehle
@@ -41,7 +42,7 @@ from vcl.qt.fenster.befehle import FreiMenue, farbfeld  # noqa: F401  (andere Mo
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
-class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TabellenStilBandBefehle, TextBefehle,TextToolsBandBefehle, VerweiseBandBefehle):
+class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TabellenStilBandBefehle, TabellenToolsBandBefehle, TextBefehle,TextToolsBandBefehle, VerweiseBandBefehle):
     """Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/qt/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/qt/widgets/ribbon/``."""
 
     def __init__(self, win):

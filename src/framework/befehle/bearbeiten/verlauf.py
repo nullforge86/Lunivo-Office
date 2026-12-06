@@ -61,8 +61,8 @@ def vorschau_schritte(kennung: int) -> int:
 
 def vorschau_beenden(kennung: int, schritte: int) -> None:
     """Die Live-Vorschau zurücknehmen: mit Schritten der Stand davor, sonst nur das Format am Zeiger."""
+    vorher, format = _VORSCHAU.pop(kennung)       # zuerst: auch bei inzwischen geschlossenem Dokument bleibt kein Rest
     s = _sitzung(kennung)
-    vorher, format = _VORSCHAU.pop(kennung)
     if schritte:
         s.verlauf_zurueck_auf(vorher)             # der Stand vor der Vorschau; Wiederholen-Schritte der Vorschau fallen weg
     else:

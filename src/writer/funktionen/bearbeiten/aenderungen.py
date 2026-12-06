@@ -243,6 +243,10 @@ def aenderung_objekt_ebene(kennung, objekt_id, wohin):
     return _befehle.aenderung_objekt_ebene(kennung, objekt_id, wohin)
 
 
+def aenderung_objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) -> bool:
+    return _befehle.aenderung_objekte_sichtbar(kennung, objekt_ids, sichtbar)
+
+
 def aenderung_objekt_zu_inline(kennung, objekt_id):
     return _befehle.aenderung_objekt_zu_inline(kennung, objekt_id)
 

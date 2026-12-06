@@ -1,4 +1,4 @@
-"""Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/qt/rendering/formen/katalog/freiform.py``.
+"""Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen im Kern (``core/geometrie/freiform.py``) über ``writer.anbindung``.
 
 Im Bearbeitungsmodus zeigt die gewählte Form ihre Punkte als kleine Quadrate (Kurven-Steuerpunkte als Kreise): Ziehen verschiebt einen Punkt
 (das Bild zeichnet sich dabei laufend neu, gespeichert wird erst beim Loslassen — ein Rückgängig-Schritt), Rechtsklick oder Entf löscht den
@@ -8,12 +8,14 @@ Punkt), ``_fp_zug`` (Index des gezogenen Elements), ``_fp_arbeit`` (Punktliste w
 from __future__ import annotations
 
 from PySide6.QtCore import QPointF, QRectF, Qt
-from PySide6.QtGui import QColor, QPen, QTransform
+from PySide6.QtGui import QColor, QPainter, QPen, QTransform
 
 from vcl.qt.widgets.bausteine.farben import Farbe
-import vcl.qt.rendering.formen.katalog as FF
-from vcl.qt.widgets.bausteine.abstaende import STIFT_BILDCHEN
-from writer.anbindung import form_standard
+import vcl.qt.rendering.formen.katalog as K
+from vcl.qt.rendering.formen.grundlagen import pfad_zu_vektor
+from vcl.qt.widgets.bausteine.abstaende import STIFT_AUSWAHL, STIFT_BILDCHEN
+from writer.anbindung import (form_standard, freiform_aus_ops, freiform_innen, freiform_kantenabstand, freiform_loeschen, freiform_name,
+                              freiform_punkt_einfuegen, freiform_rollen, freiform_typen, freiform_verschieben)
 from vcl.qt.widgets.objektwerkzeuge.freiobjekte import ziel, aendern_aus_frei_objekt, zeichnen as FO_zeichnen
 
 TREFFER = 8.0                                                 # so nah (Bildschirmpunkte) trifft die Maus einen Punkt
@@ -33,13 +35,24 @@ def starten(ed) -> bool:
         return False
     _art, d, _key, a, _bild = z
     if not d.get("punkte"):
-        if not aendern_aus_frei_objekt(ed, "form", form=FF.NAME, punkte=FF.aus_form(d, float(a["b"]), float(a["h"])), adj=None):
+        if not aendern_aus_frei_objekt(ed, "form", form=freiform_name(), punkte=_aus_form(d, float(a["b"]), float(a["h"])), adj=None):
             return False
     ed.__dict__["_fp_key"] = ed._frei_sel
     ed.__dict__["_fp_sel"] = None
     ed.__dict__["_fp_zug"] = None
     ed.ansicht.update()
     return True
+
+
+def _aus_form(d: dict, b: float, h: float) -> list:
+    """Die Punktliste der gewählten Form: Umriss aus dem Katalog (oder Rechteck) als Anweisungen, vom Kern in Punkte umgerechnet."""
+    x, y, w, hh = freiform_innen(float(d.get("strich", 2.0) or 0.0), b, h)
+    name = d.get("form", "Rechteck")
+    if K.form_vorhanden(name):
+        ops = list(pfad_zu_vektor(K.form_pfad(name, QRectF(x, y, w, hh), d.get("adj"))).ops)
+    else:
+        ops = [("R", x, y, w, hh)]
+    return freiform_aus_ops(ops, x, y, w, hh)
 
 
 def beenden(ed) -> None:
@@ -67,9 +80,9 @@ class _Abb:
 
     def __init__(self, a: dict, r: QRectF):
         b, h = float(a["b"]), float(a["h"])
-        inn = FF.innen(a.get("daten") or {}, b, h)
+        ix, iy, iw, ih = freiform_innen(float((a.get("daten") or {}).get("strich", 2.0) or 0.0), b, h)
         sx, sy = r.width() / max(1.0, b), r.height() / max(1.0, h)
-        self.rect = QRectF(r.x() + inn.x() * sx, r.y() + inn.y() * sy, inn.width() * sx, inn.height() * sy)
+        self.rect = QRectF(r.x() + ix * sx, r.y() + iy * sy, iw * sx, ih * sy)
         dreh = float(a.get("dreh", 0.0) or 0.0)
         self.vor = QTransform().translate(r.center().x(), r.center().y()).rotate(dreh).translate(-r.center().x(), -r.center().y())
         self.rueck = self.vor.inverted()[0]
@@ -84,7 +97,7 @@ class _Abb:
 
 def _punkt_bei(punkte: list, abb: _Abb, pos: QPointF):
     """Index des Punkts (oder Steuerpunkts) unter der Maus; Punkte gehen vor Steuerpunkten."""
-    rl = FF.rollen(punkte)
+    rl = freiform_rollen(punkte)
     best = None
     for i, e in enumerate(punkte):
         if rl[i] == "zu":
@@ -101,13 +114,18 @@ def zeichnen(ed, p, r: QRectF, a: dict) -> None:
     """Punkte (Quadrate), Steuerpunkte (Kreise mit Haltelinie) und den gewählten Punkt (gefüllt) der Form."""
     punkte = _punkte(ed, a)
     abb = _Abb(a, r)
-    rl = FF.rollen(punkte)
+    rl = freiform_rollen(punkte)
+    erster_steuer = freiform_typen()[2]
     sel = ed.__dict__.get("_fp_sel")
     p.save()
+    p.setRenderHint(QPainter.Antialiasing)
+    p.setPen(QPen(QColor(Farbe.ROT), STIFT_AUSWAHL))
+    p.setBrush(Qt.NoBrush)
+    p.drawPath(abb.vor.map(K.pfad(punkte, abb.rect)))                         # roter Umriss der Form, wie in WPS
     p.setPen(QPen(QColor(Farbe.GRIFF_RAND), 1, Qt.DotLine))
     for i, e in enumerate(punkte):                                            # Haltelinien der Kurven
         if rl[i] == "steuer":
-            nachbar = i - 1 if punkte[i][0] == FF.C else i + 1                  # erster Steuerpunkt: zum Anfang, zweiter: zum Ende der Kurve
+            nachbar = i - 1 if punkte[i][0] == erster_steuer else i + 1                  # erster Steuerpunkt: zum Anfang, zweiter: zum Ende der Kurve
             if 0 <= nachbar < len(punkte) and rl[nachbar] == "knoten":
                 p.drawLine(abb.zu_schirm(e[1], e[2]), abb.zu_schirm(punkte[nachbar][1], punkte[nachbar][2]))
     for i, e in enumerate(punkte):
@@ -132,7 +150,7 @@ def _speichern(ed, punkte: list) -> None:
 
 def _vorschau(ed, key, a, punkte) -> None:
     """Das Bild der Form mit den vorläufigen Punkten neu zeichnen — ohne Dokumentschritt."""
-    d = {**form_standard(), **(a.get("daten") or {}), "form": FF.NAME, "punkte": punkte}
+    d = {**form_standard(), **(a.get("daten") or {}), "form": freiform_name(), "punkte": punkte}
     n = ed.__dict__.get("_fp_vz", 0) + 1
     ed.__dict__["_fp_vz"] = n
     ed._frei_vorlaeufig[key] = {**a, "_vorschau": FO_zeichnen("form", d, a["b"], a["h"]), "_vz": n}
@@ -144,7 +162,7 @@ def _maus_press(ed, e, punkte, abb, pos) -> bool:
     if e.button() == Qt.RightButton:
         if i is None:
             return False
-        neu = FF.loeschen(punkte, i)
+        neu = freiform_loeschen(punkte, i)
         if neu is not None:
             ed.__dict__["_fp_sel"] = None
             _speichern(ed, neu)
@@ -158,8 +176,8 @@ def _maus_press(ed, e, punkte, abb, pos) -> bool:
         ed.ansicht.update()
         return True
     x, y = abb.zu_anteil(pos)
-    k = FF.naechste_kante(punkte, x, y, abb.rect.width(), abb.rect.height())
-    if k is not None and k[0] <= KANTE:
+    k = freiform_kantenabstand(punkte, x, y, abb.rect.width(), abb.rect.height())
+    if k is not None and k <= KANTE:
         ed.__dict__["_fp_sel"] = None
         ed.ansicht.update()
         return True                                                          # auf einer Kante: nichts beenden (Doppelklick fügt ein)
@@ -173,7 +191,7 @@ def _maus_move(ed, e, key, a, abb, pos) -> bool:
         return False
     x, y = abb.zu_anteil(pos)
     x, y = min(1.0, max(0.0, x)), min(1.0, max(0.0, y))
-    arbeit = FF.verschieben(ed.__dict__["_fp_arbeit"], zug, x, y)
+    arbeit = freiform_verschieben(ed.__dict__["_fp_arbeit"], zug, x, y)
     ed.__dict__["_fp_arbeit"] = arbeit
     _vorschau(ed, key, a, arbeit)
     return True
@@ -195,7 +213,7 @@ def _maus_doppel(ed, punkte, abb, pos) -> bool:
     x, y = abb.zu_anteil(pos)
     if _punkt_bei(punkte, abb, pos) is not None:
         return True
-    neu = FF.freiform_einfuegen(punkte, x, y, abb.rect.width(), abb.rect.height(), KANTE)
+    neu = freiform_punkt_einfuegen(punkte, x, y, abb.rect.width(), abb.rect.height(), KANTE)
     if neu is None:
         return False
     ed.__dict__["_fp_sel"] = neu[1]
@@ -235,7 +253,7 @@ def taste(ed, e) -> bool:
         t = _eintrag(ed)
         sel = ed.__dict__.get("_fp_sel")
         if t is not None and sel is not None:
-            neu = FF.loeschen(_punkte(ed, t[1]), sel)
+            neu = freiform_loeschen(_punkte(ed, t[1]), sel)
             if neu is not None:
                 ed.__dict__["_fp_sel"] = None
                 _speichern(ed, neu)

@@ -5,7 +5,7 @@
 ## Geprüfte Ausgangspunkte
 
 - `pyproject.toml`: Python 3.12; PySide6/Qt Widgets; optionale Offline-Übersetzung; Ruff ist auf ausgewählte Fehlerregeln begrenzt (`E9`, `F63`, `F7`, `F82`).
-- `werkzeuge/pruefungen/architektur_grenze.py`: prüft die Schichtenregeln (`vcl/qt → writer → framework → core`, Qt nur in `vcl/qt`) über den Syntaxbaum. Die bekannte Altlast steht in `architektur_grenze_stand.json` und darf nur sinken.
+- Die Schichtenregeln (`vcl/qt → writer → framework → core`, Qt nur in `vcl/qt`) werden über den Syntaxbaum geprüft. Die bekannte Altlast darf nur sinken.
 - `vcl/qt/eingabe/korrektur_dienst.py`: Schreibhilfe führt Prüfungen in einem `QThreadPool` mit maximal einem Worker aus, prüft Dokumentrevisionen und verwirft veraltete Ergebnisse.
 - `vcl/qt/fenster/befehle/hauptreiter/datei.py`: öffnet einen Eingabedialog direkt aus dem Bandbefehl. Innerhalb von `vcl/qt` ist das erlaubt, die Trennung von Befehl und Dialog bleibt aber zu prüfen.
 - `vcl/qt/fenster/fenster/anwendung.py`: initialisiert die Anwendung und richtet Theme und Barrierefreiheit ein. Als Startpunkt der Oberfläche ist das angemessen.
@@ -18,16 +18,14 @@
 2. Veränderbare Werte und `object`/`Any` an Framework-Schnittstellen durch unveränderliche Zustandsbeschreibungen ersetzen.
 3. Die verbliebenen Richtungsfehler (`filter → framework`, `vcl → filter`) und dynamischen Importe auflösen.
 
-**Abnahmekriterium:** Jede Zahl in `architektur_grenze_stand.json` sinkt bis 0; neue Verstöße schlagen im Git-Haken fehl.
+**Abnahmekriterium:** Jede Zahl der Altlast sinkt bis 0.
 
-### P1: Test- und Qualitätsbasis erweitern
+### P1: Qualitätsbasis erweitern
 
-1. Bestehende pytest-Sammlung und CI-Läufe als Baseline erfassen.
-2. Ruff-Regeln schrittweise erweitern, zunächst ohne pauschale Formatierungsänderungen.
-3. Tests für kritische Dokumentpfade ergänzen: öffnen, bearbeiten, speichern, erneut öffnen und exportieren.
-4. Fehlerfälle für beschädigte oder nicht unterstützte Dateien abdecken.
+1. Ruff-Regeln schrittweise erweitern, zunächst ohne pauschale Formatierungsänderungen.
+2. Fehlerfälle für beschädigte oder nicht unterstützte Dateien abdecken.
 
-**Abnahmekriterium:** Jede Erweiterung der Lint-Regeln und jedes neue Testpaket läuft in CI; bestehende Funktionen bleiben unverändert.
+**Abnahmekriterium:** Bestehende Funktionen bleiben unverändert.
 
 ### P1: Schreibhilfe robust halten
 
@@ -49,17 +47,6 @@
 
 ## Empfohlene Reihenfolge
 
-1. CI- und Testbaseline dokumentieren.
-2. Altlast der Sperre weiter abbauen.
-3. Einen kleinen, isolierten Architekturverbesserungsschritt umsetzen.
-4. Dokument-Roundtrip-Tests ausbauen.
-5. Erst danach Performance- und UI-Optimierungen angehen.
-
-## Noch nicht geprüft
-
-- Testabdeckung und tatsächliche CI-Ergebnisse
-- Laufzeitprofile und Speicherprofile
-- Vollständige Import-/Export-Kompatibilität
-- Plattformverhalten unter Windows und macOS
-
-Dafür muss der gesamte Quellcode genauer angesehen werden, und für Aussagen über Laufzeit und CI braucht es echte Testläufe.
+1. Altlast der Sperre weiter abbauen.
+2. Einen kleinen, isolierten Architekturverbesserungsschritt umsetzen.
+3. Erst danach Performance- und UI-Optimierungen angehen.

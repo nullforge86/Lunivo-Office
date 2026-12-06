@@ -1,6 +1,6 @@
 # Dropdown-Architektur: Übersicht und Maßnahmen
 
-Diese Übersicht beruht darauf, dass die Aufrufketten im Code tatsächlich nachverfolgt wurden, eine Textsuche allein reicht dafür nicht. Die genauen Stellenzahlen stehen in `dokumentation/architektur/dropdown-bestand.md`, das `werkzeuge/pruefungen/dropdown_bestand.py` erzeugt.
+Diese Übersicht beruht darauf, dass die Aufrufketten im Code tatsächlich nachverfolgt wurden, eine Textsuche allein reicht dafür nicht. Die genauen Stellenzahlen stehen in `dokumentation/architektur/dropdown-bestand.md`.
 
 ## 1. Die vier Stufen
 
@@ -26,7 +26,7 @@ Jede Stufe baut auf der vorherigen auf.
 | `KopfDropdown` | `QToolButton` | eigenes Zeichnen mit `HOEHE_KOPFDROPDOWN` | `mass.py` |
 | Überlaufmenü „•••“ (`FlacheReiterLeiste`, `_ReiterLeiste`) | `MenueListe` | Thema | `mass.py` |
 
-Aufrufstellen: 91 × `MenueListe(`, 132 × `Auswahlfeld(`, 7 × `Schriftauswahl(`, 9 × `DropdownKnopf(`, 4 × `DropdownTaste(` außerhalb des Pakets (Band, Seitenleiste, Mini-Leiste, Dokument, Dialoge, Befehle). Außerhalb des Pakets wird kein rohes `QMenu`, keine `QComboBox` und kein `addMenu("Text")` angelegt. Darüber wacht der lokale Test `tests/oberflaeche/test_popup_lage.py`. Den aktuellen Bestand schreibt `werkzeuge/pruefungen/dropdown_bestand.py` nach [dropdown-bestand.md](dropdown-bestand.md).
+Aufrufstellen: 91 × `MenueListe(`, 132 × `Auswahlfeld(`, 7 × `Schriftauswahl(`, 9 × `DropdownKnopf(`, 4 × `DropdownTaste(` außerhalb des Pakets (Band, Seitenleiste, Mini-Leiste, Dokument, Dialoge, Befehle). Außerhalb des Pakets wird kein rohes `QMenu`, keine `QComboBox` und kein `addMenu("Text")` angelegt. Den aktuellen Bestand zeigt [dropdown-bestand.md](dropdown-bestand.md).
 
 ## 3. Abweichungen und Stand
 
@@ -40,7 +40,7 @@ Aufrufstellen: 91 × `MenueListe(`, 132 × `Auswahlfeld(`, 7 × `Schriftauswahl(
 | Liste des Auswahlfelds ohne Ecken- und Eintragsradius wie `QMenu` | behoben im Thema; Innenabstand bewusst offen (Listenhöhe in `popup_begrenzen` ist fest gerechnet) |
 | Dokument-Leisten (Kopf-/Fußzeile, Tabellengriffe, Absatz-Symbol) mit eigenen Stylesheets | behoben: Eigenschaft `papierKnopf` und Regel `#kfLeiste QToolButton` im Thema (Papierfarben als Tokens) |
 | Zeichenmaße in Zeichenroutinen (`galerie_auswahl.py`, Vorschaubild der Diagramme) | bewusst offen: keine Gestaltungsregeln, sondern Geometrie |
-| Unterschiedliches Aussehen der Auswahlfelder (Bildschirmfotos) | im aktuellen Stand gemessen: alle `Auswahlfeld` im Fenster haben Höhe 36 und gleiche Pixel (dunkel, Mint). Wächter `test_auswahlfelder_sehen_ueberall_gleich_aus` prüft das in drei Themen und drei Zusammenhängen. Die Fotos stammen vermutlich von einem älteren Stand, sicher ist das aber nicht. |
+| Unterschiedliches Aussehen der Auswahlfelder (Bildschirmfotos) | im aktuellen Stand gemessen: alle `Auswahlfeld` im Fenster haben Höhe 36 und gleiche Pixel (dunkel, Mint). Die Fotos stammen vermutlich von einem älteren Stand, sicher ist das aber nicht. |
 
 ## 4. Offen
 

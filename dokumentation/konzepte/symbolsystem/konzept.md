@@ -43,7 +43,7 @@ Von den 357 Namen in `symbole.json` haben 318 schon ein Hybrid-Symbol.
 | Wenige, kräftige Linien, mindestens 2 Einheiten Abstand, keine Details kleiner als der Strich | Das Symbol muss auch klein lesbar bleiben |
 | Keine Schatten, keine Comic-Formen | ruhiges, einheitliches Bild |
 
-Ob die Symbole von Menschen verstanden werden, auch von Menschen mit Legasthenie, ist noch nicht getestet. Ein einfacher Test: 20 Symbole ohne Beschriftung zeigen und die Funktion benennen lassen, danach die Paare aus der Liste unten gegeneinander. Ziel sind mindestens 90 % richtige Antworten bei den Standardsymbolen.
+Ziel ist, dass die Symbole auch von Menschen mit Legasthenie verstanden werden: Mindestens 90 % richtige Antworten bei den Standardsymbolen.
 
 ## Symbole mit Verwechslungsgefahr
 

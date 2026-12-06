@@ -112,13 +112,15 @@ class ReiterZustandMixin:
         if not f:
             return
         fertig = self.__dict__.setdefault("_felder_verbunden", set())
-        if "font" in f and "font" not in fertig:
-            fertig.add("font")
-            f["font"].activated.connect(self._schrift_gewaehlt)
-        if "groesse" in f and "groesse" not in fertig:
-            fertig.add("groesse")
-            f["groesse"].activated.connect(self._size_chosen)
-            f["groesse"].lineEdit().editingFinished.connect(self._size_chosen)
+        for name in ("font", "tab_font"):                        # Reiter „Start“ und „Tabellentools“
+            if name in f and name not in fertig:
+                fertig.add(name)
+                f[name].activated.connect(lambda index, n=name: self._schrift_gewaehlt(index, n))
+        for name in ("groesse", "tab_groesse"):
+            if name in f and name not in fertig:
+                fertig.add(name)
+                f[name].activated.connect(lambda _index, n=name: self._size_chosen(n))
+                f[name].lineEdit().editingFinished.connect(lambda n=name: self._size_chosen(n))
         if "stil" in f and "stil" not in fertig:
             fertig.add("stil")
             f["stil"].activated.connect(lambda _: self.stil_anwenden(f["stil"].currentText()))
@@ -147,9 +149,9 @@ class ReiterZustandMixin:
         self.vorschau.ende()
         self._ed(lambda e: (e.schriftgroesse_setzen(pt), e.fokus_setzen()))
 
-    def _schrift_gewaehlt(self, index: int = -1):
-        feld = self.band.felder["font"]
+    def _schrift_gewaehlt(self, index: int = -1, name: str = "font"):
+        feld = self.band.felder[name]
         self.schrift_anwenden(feld.itemText(index) if index >= 0 else feld.schrift())
 
-    def _size_chosen(self, *_):
-        self.groesse_anwenden(self.band.felder["groesse"].currentText())
+    def _size_chosen(self, name: str = "groesse"):
+        self.groesse_anwenden(self.band.felder[name].currentText())

@@ -1,26 +1,11 @@
-"""Aktionen zum Dokumentschutz (Überprüfen ▸ Bearbeitung einschränken): Seitenleistenfenster öffnen und den Schutz am Dokumentfenster setzen."""
+"""Aktion zum Dokumentschutz (Überprüfen ▸ Bearbeitung einschränken): die Seite in der rechten Seitenleiste öffnen."""
 from __future__ import annotations
 
-from vcl.qt.widgets.dialoge.ueberpruefen import SchutzDialog
+from writer.funktionen.seitenbereiche import bereichskatalog
 
 
 class SchutzAktionen:
     def bearbeitungEinschraenken(self, k=None):
-        """Seitenleiste „Bearbeitung einschränken“: Schreibgeschützt, nur nachverfolgte Änderungen oder nur Kommentare."""
-        t = self.w.current_tab()
-        if t is None:
+        if self.w.current_tab() is None:
             return
-        d = SchutzDialog(self.w, getattr(t, "schutz", None))
-        if d.exec():
-            self.schutz_setzen(t, d.ergebnis())
-
-    def schutz_setzen(self, t, art: str | None) -> None:
-        t.schutz = art
-        t.gesperrt = art in ("lesen", "kommentare")       # Kommentare gehen auch im schreibgeschützten Text
-        t.editor.nur_lesen_setzen(t.gesperrt or self.w.lesemodus)
-        if art == "aenderungen":
-            t.editor.verfolgen_setzen(True)
-        text = {None: "Dokumentschutz beendet.", "lesen": "Dokument ist schreibgeschützt.",
-                "aenderungen": "Alle Änderungen werden nachverfolgt.", "kommentare": "Nur Kommentare sind erlaubt."}[art]
-        self.w.statusBar().showMessage(text, 5000)
-        self.w.band.aktualisieren()
+        self.w.sidebar.bereich_oeffnen(bereichskatalog.SCHUTZ)

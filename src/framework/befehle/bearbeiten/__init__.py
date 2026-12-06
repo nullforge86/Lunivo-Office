@@ -11,10 +11,12 @@ from .abbilder import (Absatzabbild, Ebenenabbild, Listenabbild, Objektabbild, T
     objekte as abbild_objekte, quellen as abbild_quellen, ressource as abbild_ressource, seite_felder as abbild_seite_felder,
     sortierbare_absaetze as abbild_sortierbare_absaetze, standardformat as abbild_standardformat, tabelle as abbild_tabelle, tabelle_von as abbild_tabelle_von,
     verwendete_vorlagen as abbild_verwendete_vorlagen, vorlage_vorhanden as abbild_vorlage_vorhanden, zellen_im_bereich as abbild_zellen_im_bereich)
-from .abfragen import (Barrierebefund, aehnlich_formatiert, barrierefreiheit_befund, objekte_nach_stelle, objektliste, rohtext, seitenzahl_setzen,
+from .schemas import (SchemaDatei, absatzvorlagen_im_dokument, dokument_schemas, dokument_schemas_setzen, dokumentvorlage, schema_lesen,
+    vorlage_anfuegen)
+from .abfragen import (Barrierebefund,aehnlich_formatiert, barrierefreiheit_befund, objekte_nach_stelle, objektliste, rohtext, seitenzahl_setzen,
     seitenzahl_vorgabe_setzen, seitenzahlen_entfernen, silbentrennung_verfuegbar, tab_abstand, tabellen_ohne_rahmen, tabellenstellen, toc_optionen,
-    ueberschriften, ueberschriftsebene_an_marke, vorlesetext)
-from .aenderungen import (absaetze_umstellen as aenderung_absaetze_umstellen, absatzformat_anwenden as aenderung_absatzformat_anwenden,
+    ueberschriften, ueberschriftsebene_an_marke, versteckte_objekte, vorlesetext)
+from .aenderungen import (objekte_sichtbar as aenderung_objekte_sichtbar, absaetze_umstellen as aenderung_absaetze_umstellen, absatzformat_anwenden as aenderung_absatzformat_anwenden,
     abschnitt_beginn_setzen as aenderung_abschnitt_beginn_setzen, abschnitt_einfuegen as aenderung_abschnitt_einfuegen,
     abschnitt_entfernen as aenderung_abschnitt_entfernen, aenderungen_entscheiden as aenderung_aenderungen_entscheiden,
     beschriftungen_nummerieren as aenderung_beschriftungen_nummerieren, deckblatt_einfuegen as aenderung_deckblatt_einfuegen,
@@ -45,7 +47,8 @@ from .bausteine import baustein_einfuegen, baustein_entfernen, baustein_fuer_kue
 from .befehle import BearbeitenBefehle
 from .ergebnisse import (ergebnis_einsetzen, ergebnis_verwerfen, fassung_laden, serienbrief_erzeugen, serienbrief_gruppen, serienbriefe_speichern,
     texte_des_dokuments, vergleichen, zusammenfuehren)
-from .formatvorlagen import Katalogwert, Tabstopp, formatvorlage_abgleichen, formatvorlage_anwenden, formatvorlage_aus_auswahl, tabs_als_text, tabs_aus_text
+from .formatvorlagen import (Katalogwert, Tabstopp, formatvorlage_abgleichen, formatvorlage_anwenden, formatvorlage_aus_auswahl, tabs_als_text, tabs_aus_text,
+    vorlage_formate_entfernen, vorlage_stellen)
 from .fremdtext import fremddatei_einfuegen, fremddatei_laden, fremddatei_verwerfen
 from .gehe_zu import ELEMENTE, eingabe_titel, gehe_zu_element, hat_elemente
 from .listen import liste_setzen, liste_spec
@@ -76,7 +79,8 @@ __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELE
            "aenderung_leittext_setzen", "aenderung_link_setzen", "aenderung_liste_anlegen_anwenden", "aenderung_liste_entfernen",
            "aenderung_liste_neu_beginnen", "aenderung_listenebene_aendern", "aenderung_loeschen", "aenderung_loeschen_bis", "aenderung_loeschen_von",
            "aenderung_markdown_ersetzen", "aenderung_note_aendern", "aenderung_note_einfuegen", "aenderung_note_loeschen", "aenderung_objekt_aendern",
-           "aenderung_objekt_ebene", "aenderung_objekt_einfuegen", "aenderung_objekt_entfernen", "aenderung_objekt_frei_einfuegen", "aenderung_objekt_zu_frei",
+           "SchemaDatei", "absatzvorlagen_im_dokument", "dokument_schemas", "dokument_schemas_setzen", "dokumentvorlage", "schema_lesen",
+           "vorlage_anfuegen", "aenderung_objekt_ebene", "aenderung_objekte_sichtbar", "versteckte_objekte", "aenderung_objekt_einfuegen", "aenderung_objekt_entfernen", "aenderung_objekt_frei_einfuegen", "aenderung_objekt_zu_frei",
            "aenderung_objekt_zu_inline", "aenderung_quelle_loeschen", "aenderung_quelle_setzen", "aenderung_seite_ersetzen", "aenderung_seite_setzen",
            "aenderung_spalten_einfuegen", "aenderung_spalten_loeschen", "aenderung_spaltenbreiten_setzen", "aenderung_tabelle_an_fenster",
            "aenderung_tabelle_an_inhalt", "aenderung_tabelle_einfuegen", "aenderung_tabelle_frei_setzen", "aenderung_tabelle_loeschen",
@@ -90,7 +94,7 @@ __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELE
            "barrierefreiheit_befund", "baustein_einfuegen", "baustein_entfernen", "baustein_fuer_kuerzel", "baustein_merken", "bausteine_eigene",
            "bausteine_standard", "definition", "design", "design_namen", "dokument_geaendert", "effekte", "eigene_angaben", "eingabe_titel",
            "eingebaute_namen", "ergebnis_einsetzen", "ergebnis_verwerfen", "ersatz_text", "farbschemen", "fassung_laden", "formatvorlage_abgleichen",
-           "formatvorlage_anwenden", "formatvorlage_aus_auswahl", "fremddatei_einfuegen", "fremddatei_laden", "fremddatei_verwerfen", "gehe_zu_element",
+           "formatvorlage_anwenden", "formatvorlage_aus_auswahl", "vorlage_formate_entfernen", "vorlage_stellen","fremddatei_einfuegen", "fremddatei_laden", "fremddatei_verwerfen", "gehe_zu_element",
            "geruest_schreiben", "hat_elemente", "ist_eigen", "laden", "laden_neu", "lauf_format_bei", "liste_setzen", "liste_spec", "loeschen",
            "nachverfolgen", "nachverfolgen_setzen", "naechster_treffer", "namen", "objekt_vorhanden", "objekte_nach_stelle", "objektliste", "pruefe_name",
            "rohtext", "rueckgaengig", "schreibmarke_setzen", "schriftpaare", "schritt_abbrechen", "schritt_beenden", "schritt_beginnen", "seitenzahl_setzen",

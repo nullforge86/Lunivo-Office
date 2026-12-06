@@ -5,9 +5,11 @@ Das Framework hält die Ausgabe unter einer Nummer; die Oberfläche gibt nur die
 from __future__ import annotations
 
 import copy
+import dataclasses
 from collections.abc import Mapping, Sequence
 
-from framework.schnittstellen.datentypen import BlasenEinstellung, Sprechblase
+from core.dokument.serienbrief import UmschlagAngaben, umschlag_dokument
+from framework.schnittstellen.datentypen import BlasenEinstellung, Sprechblase, UmschlagAuftrag
 from framework.sitzungen import sitzung as _steuerung
 from framework.zeichnen import Rasterbild
 from core.layout.drucklayout.satzlauf import LayoutEngine
@@ -76,6 +78,11 @@ def ausgabe_aus_geruest(zeilen: Sequence[str], benutzer: Mapping[str, str], heut
     sitzung = Bearbeitungssitzung(neues_dokument())
     geruest_schreiben(sitzung, zeilen, benutzer, heute)
     return _anlegen(sitzung.dokument)
+
+
+def ausgabe_aus_umschlag(auftrag: UmschlagAuftrag) -> int:
+    """Die Ausgabe eines Umschlags (zum Drucken, ohne das offene Dokument zu ändern); → Nummer der Ausgabe."""
+    return _anlegen(umschlag_dokument(UmschlagAngaben(**dataclasses.asdict(auftrag))))
 
 
 def ausgabe_aus_datei(pfad: str) -> int:

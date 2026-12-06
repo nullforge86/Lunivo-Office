@@ -125,7 +125,6 @@ KURZ = {
     'Link zu vorheriger Kopfzeile': 'Wie vorher',
     'Mit vorheriger verknüpfen': 'Wie vorher',
     'Mit voriger Fußzeile verknüpfen': 'Wie vorher',
-    'Kopf-/Fußzeilengruppe': 'Kopf/Fuß-Gruppe',
     'Nächste Kopfzeile': 'Weiter',
     'Vorige Kopfzeile': 'Zurück',
     'Transparente Farbe einstellen': 'Transparenz',

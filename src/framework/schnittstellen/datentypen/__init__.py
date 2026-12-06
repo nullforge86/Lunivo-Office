@@ -29,6 +29,8 @@ from .silbenfarben import SilbenEinstellung, SilbenKatalog
 from .smartart import SmartArtKatalog, SmartArtLayout
 from .sprechblasen import BlasenEinstellung, BlasenKatalog, BlasenSchrift, Sprechblase
 from .unveraenderlich import Daten as EigeneDaten, auftauen, einfrieren
+from .schutzdaten import FreierBereich, Schutzvorlage, Schutzzustand
+from .umschlagdaten import UmschlagAuftrag, UmschlagMasse
 
 __all__ = ["Baustein", "BausteinAbsatz", "BausteinLauf", "Stimme", "Befehl", "Ergebnis", "ChatBezug", "ChatBild", "ChatFehler", "ChatGespraech",
            "ChatNachricht", "ChatVorschlag", "Schreibmarke", "Auswahlansicht", "Rechteck", "EffektDaten", "EffektVorgabe", "EffektWert", "Wert",
@@ -38,4 +40,5 @@ __all__ = ["Baustein", "BausteinAbsatz", "BausteinLauf", "Stimme", "Befehl", "Er
            "DeckblattTextfeld", "TextfeldVorgabe", "WordartVorgabe", "PruefdienstStatus", "WortFund", "Sprachpakete", "Sprachrichtung", "Fundstelle",
            "IndexBericht", "Webtreffer", "Wasserzeichenangabe", "Zeichenbefehl", "Zeichenliste", "Daten", "FesteListe", "FesteMenge", "fest",
            "Bildfehler", "Dateifehler", "KennwortNoetig", "SilbenEinstellung", "SilbenKatalog", "SmartArtKatalog", "SmartArtLayout",
-           "BlasenEinstellung", "BlasenKatalog", "BlasenSchrift", "Sprechblase", "EigeneDaten", "auftauen", "einfrieren"]
+           "BlasenEinstellung", "BlasenKatalog", "BlasenSchrift", "Sprechblase", "EigeneDaten", "auftauen", "einfrieren", "UmschlagAuftrag",
+           "UmschlagMasse", "FreierBereich", "Schutzvorlage", "Schutzzustand"]

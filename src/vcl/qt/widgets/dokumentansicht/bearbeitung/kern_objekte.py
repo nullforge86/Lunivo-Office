@@ -258,6 +258,7 @@ class KernObjekte:
         a.objekt_teil_taste = self.frei_knoten_taste
         a.objekt_wahl_endet = self._frei_teilwahl_aufheben
         a.freiform_taste = self.freiform_taste
+        a.freiform_aktiv = lambda: FB.aktiv(self)
         a.nach_zeichnen = self.freiform_zeichnen
 
         def nachfuehren(*_):

@@ -1,0 +1,25 @@
+{
+  "titel": "auswahl.titel",
+  "haken_hinweis": "auswahl.haken_hinweis",
+  "arten": {
+    "form": "auswahl.art_form", "zeichenbereich": "auswahl.art_zeichenbereich", "wordart": "auswahl.art_wordart",
+    "diagramm": "auswahl.art_diagramm", "smartart": "auswahl.art_smartart", "formel": "auswahl.art_formel",
+    "piktogramm": "auswahl.art_piktogramm", "textfeld": "auswahl.art_textfeld", "gruppe": "auswahl.art_gruppe", "bild": "auswahl.art_bild"
+  },
+  "art_sonst": "auswahl.art_objekt",
+  "art_tabelle": "auswahl.art_tabelle",
+  "beschriftungen": {"kopf": "auswahl.kopf", "leer": "auswahl.leer", "reihenfolge": "auswahl.reihenfolge"},
+  "knoepfe": {
+    "vor": {"nur_symbol": true, "form": "symbol", "symbol": "trefferHoch", "text": "auswahl.vor", "aktion": "vor"},
+    "zurueck": {"nur_symbol": true, "form": "symbol", "symbol": "trefferRunter", "text": "auswahl.zurueck", "aktion": "zurueck"},
+    "alle_ein": {"form": "standard", "symbol": "eye", "text": "auswahl.alle_ein", "aktion": "alle_ein"},
+    "alle_aus": {"form": "standard", "symbol": "eye-off", "text": "auswahl.alle_aus", "aktion": "alle_aus"}
+  },
+  "aufbau": [
+    {"teil": "kopf"},
+    {"teil": "liste", "dehnen": 1},
+    {"teil": "leer"},
+    {"abstand": "standard", "zeile": [{"teil": "reihenfolge"}, {"teil": "vor"}, {"teil": "zurueck"}, {"luecke": true}]},
+    {"abstand": "standard", "zeile": [{"teil": "alle_ein"}, {"teil": "alle_aus"}, {"luecke": true}]}
+  ]
+}

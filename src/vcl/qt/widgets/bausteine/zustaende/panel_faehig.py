@@ -3,7 +3,19 @@
 Die Seite selbst, in der das Fenster dann liegt, ist ``ZusatzPanel`` (``vcl/qt/widgets/seitenleisten/panel/zusatz_panel.py``)."""
 from __future__ import annotations
 
-from PySide6.QtWidgets import QApplication, QDialog
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QApplication, QDialog, QWidget
+
+
+def _programmfenster(el: QWidget) -> QWidget:
+    """Das Fenster, zu dem ``el`` gehört. Kommt der Aufruf aus einem Aufklappmenü (zum Beispiel „Weitere Farben …“ in einem Untermenü), zählt das
+    Fenster dahinter, nicht das Menü selbst."""
+    fenster = el.window()
+    while fenster.windowType() == Qt.Popup and fenster.parentWidget() is not None:
+        fenster = fenster.parentWidget().window()
+    if fenster.windowType() == Qt.Popup:                    # ein Menü ohne Elternfenster: das Programmfenster, aus dem es aufgeklappt wurde
+        fenster = QApplication.activeWindow() or fenster
+    return fenster
 
 
 def leiste_fuer(d: QDialog):
@@ -11,7 +23,7 @@ def leiste_fuer(d: QDialog):
     el = d.parentWidget()
     if el is None or QApplication.activeModalWidget() is not None:
         return None
-    fenster = el.window()
+    fenster = _programmfenster(el)
     arbeit = getattr(fenster, "arbeit", None)
     if not fenster.isVisible() or (arbeit is not None and arbeit.isHidden()):         # zum Beispiel bei geöffneter Datei-Ansicht: die Seitenleiste wäre verdeckt
         return None

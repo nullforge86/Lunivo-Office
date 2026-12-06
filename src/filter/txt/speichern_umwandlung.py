@@ -6,6 +6,7 @@ from __future__ import annotations
 
 from core.dokument import Dokument
 from core.dokument.austausch import DocumentIOError, IOReport
+from core.dokument.schutz import von_dokument as schutz_von_dokument
 from filter.txt.txt_modell import dokument_als_text
 from filter.odt import odt_modell_daten
 from filter.rtf import rtf_modell_daten
@@ -35,6 +36,8 @@ def dokument_daten(path: str, modell: Dokument, page, meta: dict | None = None) 
         bericht = IOReport()
         for h in hinweise:
             bericht.warn(h)
+        if schutz_von_dokument(modell).aktiv:
+            bericht.warn("Der Dokumentschutz wird in reinem Text nicht gespeichert.")
         return daten, bericht, None
     if endung == "odt":
         daten, bericht = odt_modell_daten(modell, page, angaben)

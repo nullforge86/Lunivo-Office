@@ -1,7 +1,6 @@
 # Der Aufbau des Bandes
 
-Das Band entsteht aus `src/system/ressourcen/register.json` und den Reiter-Modulen unter `src/writer/werkzeugleisten/reiter/`. Zusammengesetzt werden beide in `src/writer/werkzeugleisten/reiterplan/plan.py`, die Kontext-Reiter liegen unter `src/writer/kontextmenues/`. Mit `werkzeuge/pruefungen/funktionspruefung.py` kannst du einzelne Reiter lokal gezielt durchprüfen.
-
+Das Band entsteht aus `src/system/ressourcen/register.json` und den Reiter-Modulen unter `src/writer/werkzeugleisten/reiter/`. Zusammengesetzt werden beide in `src/writer/werkzeugleisten/reiterplan/plan.py`, die Kontext-Reiter liegen unter `src/writer/kontextmenues/`.
 Insgesamt hat das Band zehn Reiter, von denen anfangs acht sichtbar sind. *Datei* bleibt verborgen, weil seine Befehle im **☰ Menü** links vor dem Schnellzugriff stehen. *Sendungen* ist ausgeblendet und lässt sich über *Ansicht ▸ Oberfläche ▸ Register anpassen* einblenden. Dazu kommen neun Kontext-Reiter, die nur erscheinen, wenn die Auswahl passt. Das Band zeigt immer genau einen Reiter, welcher das ist, siehst du in der Reiterzeile. Dieselben Befehle gibt es auch in der Menüleiste und in den beiden Symbolleisten. Welche Oberfläche du siehst, legst du unter *Ansicht ▸ Oberfläche ▸ Benutzeroberfläche* fest.
 
 **Breite bei 1366 px.** Jeder Reiter passt ohne Blättern auf den Bildschirm, mit mindestens etwa 30 px Luft. Dafür wird keine Funktion gestrichen, und es gibt keine Knöpfe ohne Beschriftung. Stattdessen helfen vier Kniffe:

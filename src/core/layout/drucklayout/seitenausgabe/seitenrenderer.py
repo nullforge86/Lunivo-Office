@@ -11,13 +11,13 @@ from core.dokument import Dokument, InlineObjekt
 from core.geometrie import Point, Rect, mm_to_px
 from core.layout.drucklayout.grundlagen import Ergebnis
 from core.textsatz import FontSpec, TextLayoutEngine
-from core.layout.drucklayout.ausgabe import RenderTarget, Style
+from core.layout.drucklayout.ausgabe import PX_JE_PT, RenderTarget, Style, kopflinie_breite, linien_hoehe, zeichne_linie
 from core.layout.drucklayout.ausgabe import zeichne_absatzrahmen
 from core.layout.drucklayout.ausgabe import zeichne_bild
 from core.layout.drucklayout.seitenausgabe.objektrenderer import zeichne_objekt
 from core.layout.drucklayout.seitenausgabe.seitenschmuck import zeichne_seitenschmuck
 from core.layout.drucklayout.ausgabe import zeichne_textrahmen, zeichne_zelle
-from core.layout.drucklayout.ausgabe import zeichne_listenmarke, zeichne_tabfuellung, zeichne_zeile, zeichne_zeilennummern
+from core.layout.drucklayout.ausgabe import zeichne_initiale, zeichne_listenmarke, zeichne_tabfuellung, zeichne_zeile, zeichne_zeilennummern
 from core.objekte.anordnung import ImageObject
 from core.layout.drucklayout.objektlage import objekt_rechteck
 
@@ -60,8 +60,14 @@ class SeitenRenderer:
                     zeichne_tabfuellung(b, ort.satz, p.zeile, p.rect)
                 if p.zeile == 0 and ort.marke and not p.kopie:
                     zeichne_listenmarke(b, self.engine, ort.satz, ort.marke, ort.marke_x, p.rect)
+                if p.zeile == 0 and ort.satz.initiale is not None and not p.kopie:
+                    zeichne_initiale(b, ort.satz, p.rect)
             elif p.art in ("kopfzeile", "fusszeile") and p.daten is not None:
                 self._satz(b, p.daten, p.rect)
+            elif p.art == "kopflinie":
+                art, farbe = p.daten
+                mitte = p.rect.y + linien_hoehe(art, kopflinie_breite(art), PX_JE_PT) / 2            # die Linie sitzt oben in ihrem Platz
+                zeichne_linie(b, farbe or "#000000", kopflinie_breite(art), art, p.rect.x, mitte, p.rect.right, mitte, PX_JE_PT)
             elif p.art == "endnote" and p.daten is not None:
                 zeichne_zeile(b, p.daten, p.zeile, p.rect)
             elif p.art == "notenlinie":
@@ -79,7 +85,10 @@ class SeitenRenderer:
     def _satz(b: RenderTarget, satz, rect: Rect) -> None:
         """Alle Zeilen eines gesetzten Textes (Note, Kopf-/Fußzeile) ab der Oberkante von ``rect``."""
         for i, z in enumerate(satz.zeilen):
-            zeichne_zeile(b, satz, i, Rect(rect.x, rect.y + z.y, rect.width, z.hoehe))
+            zeile = Rect(rect.x, rect.y + z.y, rect.width, z.hoehe)
+            zeichne_zeile(b, satz, i, zeile)
+            if satz.tab_fuell:
+                zeichne_tabfuellung(b, satz, i, zeile)
 
     @staticmethod
     def _inline_objekte(dok: Dokument, erg: Ergebnis, seite) -> dict:

@@ -27,6 +27,7 @@ from vcl.qt.widgets.menues.backstage import BackstageBaustein, Backstage
 from vcl.qt.fenster.fenster.dokument_sync import DokumentSyncMixin
 from vcl.qt.fenster.fenster.reiter_zustand import ReiterZustandMixin
 from vcl.qt.fenster.fenster.fenster_verwaltung import FensterVerwaltungMixin
+from vcl.qt.fenster.fenster.fensterrahmen import RahmenlosBaustein
 import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.bausteine.abstaende import GROESSE_PROGRAMMFENSTER
 from vcl.qt.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
@@ -47,7 +48,7 @@ MARGIN_PRESETS = {
 
 
 
-class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, DateienBaustein, BearbeitenBaustein, OberflaecheBaustein, BackstageBaustein, QMainWindow):
+class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, DateienBaustein, BearbeitenBaustein, OberflaecheBaustein, BackstageBaustein, QMainWindow):
     lesehilfe_geaendert = Signal()                  # Lesestufe, Papier, Abstände, Zeilenfokus, Silben farbig: Seitenleiste und Optionen ziehen nach
 
 
@@ -55,6 +56,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         super().__init__()
         self.settings = settings or _dienste.einstellungen()
         self.setWindowTitle("Lunivo Writer")
+        self._rahmenlos_vorbereiten()
         scr = QApplication.primaryScreen().availableGeometry() if QApplication.primaryScreen() else None
         breite_start, hoehe_start = GROESSE_PROGRAMMFENSTER
         self.resize(min(breite_start, scr.width()) if scr else breite_start, min(hoehe_start, scr.height()) if scr else hoehe_start)
@@ -116,6 +118,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         self.noten_feld = NotenFeld(self.current_editor)
         self.noten_feld.geaendert.connect(lambda: self.navigation.aktualisieren())
         lay.addWidget(self.noten_feld)
+        self._rahmenlos_einbauen(self.docs.leiste, self.docs.bar)
         self.backstage = Backstage(self)
         self.backstage.schliessen.connect(self.backstage_schliessen)
         self.backstage.hide()
@@ -294,6 +297,7 @@ class MainWindow(ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, 
         sb.vollbild_umschalten.connect(lambda: self.befehle.vollbild())
         self.thema_anzeigen()
         self.ansicht_anzeigen()
+        self.schutz_meldungen_verbinden()
 
 
     # ---- Backstage (Reiter „Datei“) ------------------------------------------------------------------------------

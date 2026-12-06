@@ -16,7 +16,7 @@ from core.layout.drucklayout.seitenausgabe import DokumentRenderer
 from core.dokument import Position
 from core.layout.drucklayout.ausgabe import rgba
 from framework.befehle.ansicht.silbenfarben import farben, silben
-from core.layout.drucklayout.marke import cursor_rechteck as _cursor_rechteck, bewegen as _bewegen, wort_bei as _wort_bei
+from core.layout.drucklayout.marke import auswahl_rechtecke as _auswahl_rechtecke, cursor_rechteck as _cursor_rechteck, bewegen as _bewegen, wort_bei as _wort_bei
 from core.geometrie import Point
 
 Stelle = tuple[int, int]
@@ -171,6 +171,12 @@ def layout_cursor_rechteck(kennung: int, stelle: Stelle) -> tuple[int, Kasten] |
     """(Seitenindex, Rechteck der Schreibmarke) an der Stelle oder ``None``, wenn der Absatz nicht gesetzt ist."""
     c = _cursor_rechteck(_ergebnis(kennung), _position(stelle))
     return None if c is None else (c[0], _kasten(c[1]))
+
+
+def layout_flaechen(kennung: int, von: Stelle, bis: Stelle) -> tuple[tuple[int, Kasten], ...]:
+    """(Seitenindex, Rechteck) je Zeile des Bereichs von ``von`` bis ``bis``."""
+    flaechen = _auswahl_rechtecke(_ergebnis(kennung), (_position(von), _position(bis)))
+    return tuple((seite_nr, _kasten(r)) for seite_nr, rechtecke in flaechen.items() for r in rechtecke)
 
 
 def layout_treffer(kennung: int, seite_nr: int, x: float, y: float) -> Stelle | None:

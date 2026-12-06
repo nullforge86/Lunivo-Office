@@ -3,8 +3,17 @@ from __future__ import annotations
 
 from functools import cache
 
-from framework.anbindung import stile_aus_linien
+from framework.anbindung import kopflinie_masse as _fw_kopflinie_masse, kopflinien as _fw_kopflinien, stile_aus_linien
 from writer.werte import eigene_kopie
+
+
+def kopflinien() -> tuple[str, ...]:
+    return _fw_kopflinien()
+
+
+def kopflinie_masse(art: str) -> tuple[float, float]:
+    """(Stärke in pt, Höhe in Bildpunkten bei 100 %)."""
+    return _fw_kopflinie_masse(art)
 
 
 @cache

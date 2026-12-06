@@ -1,6 +1,6 @@
 # Dropdown-Bestand
 
-Erzeugt mit `werkzeuge/pruefungen/dropdown_bestand.py` (nicht von Hand ändern). Alle Dropdown-Bausteine liegen im Paket `src/vcl/qt/widgets/menues/dropdown/`; Regeln und Pyramide stehen in `dokumentation/entwicklung/baukasten.md`.
+Alle Dropdown-Bausteine liegen im Paket `src/vcl/qt/widgets/menues/dropdown/`; Regeln und Pyramide stehen in `dokumentation/entwicklung/baukasten.md`.
 
 ## Klassen (Baustein → Basis → Datei)
 

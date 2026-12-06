@@ -43,6 +43,8 @@ class SchreiberObjekte:
         docpr.set("name", f"Bild {self.bilder}")
         if o.alt_text:
             docpr.set("descr", o.alt_text)
+        if o.versteckt:
+            docpr.set("hidden", "1")
         anker = OxmlElement("wp:anchor")
         for name, wert in (("distT", "0"), ("distB", "0"), ("distL", "114300"), ("distR", "114300"), ("simplePos", "0"), ("relativeHeight", str(251658240 + self.bilder)),
                            ("behindDoc", "1" if o.umbruch == "hinter" else "0"), ("locked", "0"), ("layoutInCell", "1"), ("allowOverlap", "1")):
@@ -126,6 +128,12 @@ class SchreiberObjekte:
         from docx.oxml.ns import qn
         wp = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
         huelle = zeichnung[0]
+        docpr = huelle.find(wp + "docPr")
+        if docpr is not None:                       # ausgeblendet (Auswahlbereich); eingeblendet verschwindet auch die Angabe des Originals
+            if o.versteckt:
+                docpr.set("hidden", "1")
+            else:
+                docpr.attrib.pop("hidden", None)
 
         def lage(tag, bezug, bezuege, ausr, versatz):
             pos = OxmlElement(tag)

@@ -1,0 +1,52 @@
+{
+  "grenzen": {"zeichen_beim_markieren": 300, "verlauf": 20, "zeile": 40},
+  "einstellungen": {
+    "beim_markieren": "ki/uebersetzung_beim_markieren",
+    "schrift": "ki/uebersetzung_schrift",
+    "quelle": "ki/uebersetzung_quelle"
+  },
+  "schrift_vorgabe": "normal",
+  "titel": "uebersetzung.titel",
+  "kopf": [{"symbol": "arrow-left", "text": "uebersetzung.zurueck", "aktion": "zurueck"}],
+  "auswahlfelder": {
+    "quelle": {"name": "uebersetzung.quelle", "voran": {"text": "uebersetzung.automatisch", "wert": ""}},
+    "ziel": {"name": "uebersetzung.ziel"}
+  },
+  "textfelder": {
+    "eingabe": {"name": "uebersetzung.eingabe_name", "platzhalter": "uebersetzung.eingabe"},
+    "ergebnis": {"name": "uebersetzung.ergebnis", "platzhalter": "uebersetzung.ergebnis", "nur_lesen": true}
+  },
+  "knoepfe": {
+    "tausch": {"nur_symbol": true, "form": "symbol", "symbol": "arrow-left-right", "text": "uebersetzung.tauschen", "aktion": "tauschen"},
+    "los": {"form": "gross", "symbol": "languages", "text": "uebersetzung.uebersetzen", "aktion": "uebersetzen"},
+    "kopieren": {"form": "gross", "symbol": "copy", "text": "uebersetzung.kopieren", "aktion": "kopieren"},
+    "ersetzen": {"form": "gross", "symbol": "replace", "text": "uebersetzung.ersetzen", "aktion": "ersetzen"}
+  },
+  "hinweise": ["stand"],
+  "aufbau": [
+    {"abstand": "eng", "zeile": [{"teil": "quelle", "dehnen": 1}, {"teil": "tausch"}, {"teil": "ziel", "dehnen": 1}]},
+    {"teil": "eingabe", "dehnen": 1},
+    {"teil": "los"},
+    {"teil": "ergebnis", "dehnen": 1},
+    {"teil": "stand"},
+    {"teil": "kopieren"},
+    {"teil": "ersetzen"}
+  ],
+  "menue": [
+    {"art": "schalter", "text": "uebersetzung.beim_markieren", "hinweis": "uebersetzung.beim_markieren_hinweis", "symbol": "text-cursor-input",
+     "zustand": "beim_markieren", "aktion": "beim_markieren"},
+    {"art": "trenner"},
+    {"art": "untermenue", "text": "uebersetzung.schriftgroesse", "symbol": "type", "unter": [
+      {"art": "wahl", "text": "uebersetzung.schrift_klein", "wert": "klein", "zustand": "schrift", "aktion": "schrift"},
+      {"art": "wahl", "text": "uebersetzung.schrift_normal", "wert": "normal", "zustand": "schrift", "aktion": "schrift"},
+      {"art": "wahl", "text": "uebersetzung.schrift_gross", "wert": "gross", "zustand": "schrift", "aktion": "schrift"}
+    ]},
+    {"art": "untermenue", "text": "uebersetzung.verlauf", "symbol": "clock", "unter": [
+      {"art": "liste", "liste": "verlauf", "aktion": "eintrag", "leer": "uebersetzung.verlauf_leer"},
+      {"art": "trenner"},
+      {"art": "eintrag", "text": "uebersetzung.verlauf_loeschen", "symbol": "trash-2", "aktion": "verlauf_loeschen", "aktiv": "hat_verlauf"}
+    ]},
+    {"art": "trenner"},
+    {"art": "eintrag", "text": "uebersetzung.einstellungen", "symbol": "settings", "aktion": "einstellungen"}
+  ]
+}

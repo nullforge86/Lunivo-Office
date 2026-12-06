@@ -7,7 +7,8 @@ from vcl.qt.rendering.formen.flaechen import Linie  # noqa: F401
 from vcl.qt.widgets.menues.auswahl import FarbPalette
 from vcl.qt.widgets.menues.auswahl import RahmenMenue
 from vcl.qt.widgets.menues.auswahl import RasterAuswahl  # noqa: F401
-from writer.formatierungswerkzeuge.formatvorlagen import namen, anlegen, ist_eigen, loeschen, aendern, als_json, als_json_neu, definition
+from writer.formatierungswerkzeuge.formatvorlagen import (namen, anlegen, ist_eigen, loeschen, aendern, als_json, als_json_neu, definition, eigene_angaben,
+                                                          formatvorlage_aus_auswahl)
 from vcl.qt.widgets.seitenleisten.vorlagen import FormatvorlageDialog
 from vcl.qt.widgets.bausteine.zustaende import ausfuehren
 
@@ -68,6 +69,26 @@ class TextVorlagenBefehle:
             anlegen(name, basis=basis, folge=folge, **erg)
         else:
             aendern(name, **erg)
+        self.w.settings.set("stile/aenderungen", als_json())
+        self.w.settings.set("stile/eigene", als_json_neu())
+        for t in self.w._doc_tabs():
+            t.editor.stil_neu_anwenden(name)
+        self._stile_fertig()
+
+    def formatvorlageAusAuswahl(self, name: str):
+        """Die Vorlage ``name`` übernimmt die Formatierung des Absatzes an der Schreibmarke; alle Absätze mit ihr ziehen nach."""
+        if not self.ed:
+            return
+        werte = dict(formatvorlage_aus_auswahl(self.ed.kennung))
+        werte.pop("basis", None)
+        if ist_eigen(name):
+            alt = eigene_angaben(name)
+            basis, folge = alt.pop("basis", ""), alt.pop("folge", "")
+            alt.pop("name", None)
+            loeschen(name)
+            anlegen(name, basis=basis, folge=folge, **{**alt, **werte})
+        else:
+            aendern(name, **werte)
         self.w.settings.set("stile/aenderungen", als_json())
         self.w.settings.set("stile/eigene", als_json_neu())
         for t in self.w._doc_tabs():

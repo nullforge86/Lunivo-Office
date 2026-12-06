@@ -42,8 +42,9 @@ def anweisung_korrektur(k: KIKonfig, gelernt: JsonObjekt) -> str:
             "keine Vorrede.")
 
 
-def anweisung_uebersetzung(sprache: str) -> str:
-    return (f"Übersetze den folgenden Text nach {sprache}. Behalte Tonfall und Anrede bei: Ein Brief bleibt ein Brief, "
+def anweisung_uebersetzung(sprache: str, quelle: str = "") -> str:
+    herkunft = f"Der Text ist auf {quelle}. " if quelle else ""
+    return (herkunft + f"Übersetze den folgenden Text nach {sprache}.Behalte Tonfall und Anrede bei: Ein Brief bleibt ein Brief, "
             "eine Nachricht an einen Freund bleibt locker. Übersetze sinngemäß und natürlich, nicht Wort für Wort. "
             f"Ist der Text schon auf {sprache}, gib ihn unverändert zurück. " + NUR_ZEILEN +
             "Antworte ausschließlich mit der Übersetzung: keine Erklärung, keine Anführungszeichen, keine Vorrede.")

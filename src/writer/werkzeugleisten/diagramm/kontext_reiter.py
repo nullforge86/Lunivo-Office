@@ -1,8 +1,8 @@
 """Kontext-Reiter „Diagrammtools“ nach der Vorlage (erscheint bei markiertem Diagramm, Kontext ``diagramm``).
 
-Gruppen von links nach rechts: Diagrammelement hinzufügen ▾ · Schnelllayout ▾ · Farbe ändern ▾ · Galerie der vier Diagrammstile ·
-Diagrammtyp ändern (Fenster, aktuelle Art vorgewählt) mit zehn kleinen Typ-Knöpfen · Daten auswählen ▾ · Daten bearbeiten ·
-Auswahlfeld „Diagrammbereich“ mit „Formatieren“ und „Formatvorlage zurücksetzen“.
+Aufgebaut wie „Einfügen“: je Gruppe ein Gruppen-Icon. Diagrammelemente (Diagrammelement hinzufügen ▾, Schnelllayout ▾, Farbe ändern ▾);
+Diagrammtyp (Diagrammtyp ändern – Fenster, aktuelle Art vorgewählt – mit zehn Typ-Knöpfen); Daten (auswählen ▾, bearbeiten); Diagrammbereich
+(Auswahlfeld mit „Formatieren“ und „Formatvorlage zurücksetzen“). Die Schnellwahl der Diagrammstile bleibt immer sichtbar.
 Hier steht nur, welche Knöpfe es gibt und welchen Befehl oder welche Klappe sie tragen; was eine Klappe zeigt, beschreibt das Framework
 (``framework.befehle.diagramm``), gebaut wird sie in ``vcl/qt/widgets/ribbon/diagramm``."""
 from __future__ import annotations
@@ -21,18 +21,19 @@ TYP_KNOEPFE = (
 )
 TYP_VORSATZ = "Diagrammtyp: "
 
-DIAGRAMMTOOLS = {"name": "Diagrammtools", "kontext": "diagramm", "gruppen": [
-    {"name": "Elemente", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
+DIAGRAMMTOOLS = {"name": "Diagrammtools", "kontext": "diagramm", "uebersicht": True, "gruppen": [
+    {"name": "Elemente", "kachel": "Diagrammelemente", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         _k("diagrammteil", "Diagrammelement hinzufügen", None, True, klappe="diagrammElement"),
         _k("layout-template", "Schnelllayout", None, True, klappe="diagrammSchnelllayout"),
         _k("palette", "Farbe ändern", None, True, klappe="diagrammFarben")]},
-    {"name": "Diagrammstile", "ohne_titel": True, "galerie": "diagrammStile", "knoepfe": []},
     {"name": "Diagrammtyp", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         _k("chart-no-axes-combined", "Diagrammtyp ändern", "diagrammTypAendern", True)]
-        + [_k(symbol, TYP_VORSATZ + name, befehl, **({"klappe": klappe} if klappe else {})) for symbol, name, klappe, befehl in TYP_KNOEPFE]},
+        + [_k(symbol, TYP_VORSATZ + name, befehl, kurz=name, **({"klappe": klappe} if klappe else {}))
+           for symbol, name, klappe, befehl in TYP_KNOEPFE]},
     {"name": "Daten", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         _k("tabelleWahl", "Daten auswählen", "diagrammDatenAuswaehlen", True),          # beide öffnen wie in der Vorlage die Tabelle im Tabellenprogramm
         _k("square-pen", "Daten bearbeiten", "diagrammDatenBearbeiten", True)]},
-    {"name": "Bereich", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
+    {"name": "Bereich", "kachel": "Diagrammbereich", "symbol": "pinsel", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         {"feld": "diagrammBereich"}]},
+    {"name": "Diagrammstile", "immer": True, "ohne_titel": True, "galerie": "diagrammStile", "knoepfe": []},
 ]}

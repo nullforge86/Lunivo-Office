@@ -12,7 +12,7 @@ from PySide6.QtWidgets import QLabel, QScrollArea, QToolButton, QWidget
 from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.qt.widgets.bausteine.zustaende import reihe, spalte
 from vcl.qt.widgets.ribbon.band.band_bausteine import _GruppenTrenner
-from writer.werkzeugleisten.reiter import kacheln, uebersicht
+from writer.werkzeugleisten.reiter import feste_gruppen, icon_gruppen, kacheln, uebersicht
 
 
 @dataclass
@@ -47,7 +47,7 @@ class BandUebersichtBaustein:
         kh = reihe("leiste", kacheln)
         eintraege = uebersicht(r)
         gruppen = []
-        for n, (g, e) in enumerate(zip(r["gruppen"], eintraege)):
+        for n, (g, e) in enumerate(zip(icon_gruppen(r), eintraege)):
             icon = werkzeugknopf("band_gruppe", e["name"].replace("&", "&&"), symbol=e["symbol"] or None, symbolgroesse="knopf_gross", symbol_einpassen=True,
                                  tooltip=e["name"] + " öffnen", name=e["name"], aktion=lambda n=n: self.gruppe_zeigen(i, n))
             kh.addWidget(icon)
@@ -56,6 +56,9 @@ class BandUebersichtBaustein:
         trenner = _GruppenTrenner()
         for w in (kopf, trenner, kacheln, *gruppen):
             zeile.addWidget(w)
+        for g in feste_gruppen(r):                             # bleiben in Übersicht und Gruppendetail stehen (z. B. „Schließen“)
+            zeile.addWidget(_GruppenTrenner())
+            zeile.addWidget(self._gruppe(g), 0, Qt.AlignVCenter)
         self._ansichten[i] = _Ansicht(seite, kopf, titel, trenner, kacheln, gruppen, [e["name"] for e in eintraege])
         self.gruppe_zeigen(i, None)
 

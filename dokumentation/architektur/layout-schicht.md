@@ -17,6 +17,3 @@ Die Layout-Schicht verteilt das Qt-freie `Dokument` auf Seiten. Sie liegt komple
 
 Layout und Zeichnen bleiben getrennt. Zeichenfläche, PDF-Export und Druck verwenden dasselbe Layoutergebnis. Einen zweiten, eigenen Seitenumbruch irgendwo daneben gibt es nicht.
 
-## Messnetz
-
-`werkzeuge/pruefungen/layout_messnetz.py` merkt sich für jede Testdatei die Seitenzahl und auf welcher Seite welcher Absatz steht (`festhalten`). Einen späteren Stand vergleicht es dagegen (`vergleichen`). Eine Änderung am Layout ist erst fertig, wenn dieser Vergleich keine Verschlechterung zeigt.

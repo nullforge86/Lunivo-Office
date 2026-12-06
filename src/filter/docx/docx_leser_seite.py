@@ -7,8 +7,10 @@ import re
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
+from filter.docx.docx_rahmen import kopflinie_aus_ppr
 from filter.docx.docx_leser_hilfen import _ABSCHNITT_ART, _NS, _W, _ZAHLENART, _Nicht, _name, _ppr_dict, _val, _zahl
 from filter.docx.docx_rahmen import seitenrahmen_aus_xml
+from filter.docx.docx_tabstopp import tabstopp_lesen
 from filter.docx.docx_wasserzeichen import wasserzeichen_aus_xml, ist_wasserzeichen
 
 
@@ -32,12 +34,15 @@ class LeserSeite:
         ausr = "center"
         fmt: dict = {}
         erste = True
+        linie, linie_farbe = "", ""
         for kind in teil._element:
             n = _name(kind)
             if n != "p":
                 raise _Nicht("Kopf-/Fußzeile mit Tabelle oder Objekt")
             text, feld = "", None
             ppr = kind.find(_W + "pPr")
+            if not linie:
+                linie, linie_farbe = kopflinie_aus_ppr(ppr)
             stil_id = _val(ppr.find(_W + "pStyle")) if ppr is not None else None
             if erste:
                 j = _ppr_dict(ppr).get("ausrichtung")
@@ -56,6 +61,8 @@ class LeserSeite:
                             text += k.text or ""
                     elif kn == "tab":
                         text += "\t"
+                    elif kn == "ptab":
+                        text += tabstopp_lesen(k)
                     elif kn == "fldChar":
                         t = _val(k, "fldCharType")
                         if t == "begin":
@@ -82,7 +89,9 @@ class LeserSeite:
             zeilen.append(text)
             erste = False
         text = "\n".join(zeilen).strip("\n")
-        return HeaderFooter(text, ausr, fmt, []) if text else HeaderFooter()
+        if text:
+            return HeaderFooter(text, ausr, fmt, [], linie, linie_farbe)
+        return HeaderFooter(linie=linie, linie_farbe=linie_farbe)
 
     @staticmethod
     def _verknuepft(s, ort: str) -> bool:

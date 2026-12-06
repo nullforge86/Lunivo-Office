@@ -9,6 +9,8 @@ from core.layout.drucklayout.ausgabe.fuellmuster import kachel_von
 import math
 
 
+_FLACH: dict = {}                                                           # (Pfadliste, Matrix) → flachgemachte Umrisse; die Pfadliste bleibt darin gehalten, damit ihre Kennung gültig ist
+_FLACH_MAX = 6000
 _STRICH = {"dot": (1, 1), "dash": (4, 2), "dashdot": (4, 2, 1, 2), "dashdotdot": (4, 2, 1, 2, 1, 2)}
 
 
@@ -81,7 +83,13 @@ class RasterPfade:
 
     def draw_path(self, ops: list, style: Style, antialias: bool | None = True, union: bool = False) -> None:
         if ops:
-            self._paint(self._flach(ops), style, gerade=not union)
+            schluessel = (id(ops), self._m)
+            gemerkt = _FLACH.get(schluessel)
+            if gemerkt is None or gemerkt[0] is not ops:                    # derselbe (gemerkte) Textpfad unter derselben Matrix: nicht noch einmal flach machen
+                if len(_FLACH) >= _FLACH_MAX:
+                    _FLACH.pop(next(iter(_FLACH)))
+                gemerkt = _FLACH[schluessel] = (ops, self._flach(ops))
+            self._paint(gemerkt[1], style, gerade=not union)
 
     def draw_rect(self, rect: Rect, style: Style) -> None:
         m, x, y, w, h = self._m, rect.x, rect.y, rect.width, rect.height

@@ -66,6 +66,8 @@ class Sitzung:
         nummer = self._naechste
         self._naechste += 1
         self._sitzungen[nummer] = _Datensatz(Bearbeitungssitzung(dokument), meta, page)
+        self._sitzungen[nummer].sitzung.bei_ablehnung = lambda text, nr=nummer: melder.melden(
+            Ereignis(Art.MELDUNG, text, {"kennung": nr, "dauer_ms": 5000}))
         self._aktiv = nummer
         melder.melden(Ereignis(Art.GEAENDERT, "dokument_geoeffnet", {"nummer": nummer}))
         return nummer

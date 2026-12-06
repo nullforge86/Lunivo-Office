@@ -7,6 +7,11 @@ import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_leser_hilfen import _R, _STIL_VORLAGE, _W, _Nicht, _bereinigt, _name, _val, _zahl
 from filter.docx.docx_rahmen import absatzrahmen_aus_xml
+from filter.docx.docx_schutz import ist_freigegeben
+
+INITIALE_ZEILEN = 3                       # Höhe der Initiale in Zeilen, wenn die Datei keine nennt
+MM_JE_ZOLL = 25.4
+TWIP_JE_ZOLL = 1440
 
 
 class LeserAbsatz:
@@ -179,6 +184,28 @@ class LeserAbsatz:
         else:
             aus.append(Lauf(text, dict(f)))
 
+    def initiale_lesen(self, p) -> dict | None:
+        """Ein Absatz mit ``w:framePr w:dropCap`` ist der große Buchstabe einer Initiale: → ``{"art", "zeilen", "schrift", "abstand_mm", "text"}``;
+        sonst ``None``. Der Buchstabe gehört dem folgenden Absatz (``absatz`` setzt ihn dort wieder vorn an)."""
+        ppr = p.find(_W + "pPr")
+        rahmen = ppr.find(_W + "framePr") if ppr is not None else None
+        art = rahmen.get(_W + "dropCap") if rahmen is not None else None
+        text = "".join(t.text or "" for t in p.iter(_W + "t"))
+        if art not in ("drop", "margin") or not text:
+            return None
+        schrift = ""
+        for r in p.iter(_W + "r"):
+            fonts = r.find(f"{_W}rPr/{_W}rFonts")
+            if fonts is not None:
+                schrift = fonts.get(_W + "ascii") or ""
+                break
+        try:
+            zeilen = int(rahmen.get(_W + "lines") or INITIALE_ZEILEN)
+            abstand = float(rahmen.get(_W + "hSpace") or 0) / TWIP_JE_ZOLL * MM_JE_ZOLL
+        except ValueError:
+            zeilen, abstand = INITIALE_ZEILEN, 0.0
+        return {"art": "rand" if art == "margin" else "text", "zeilen": max(2, min(10, zeilen)), "schrift": schrift, "abstand_mm": abstand, "text": text}
+
     def absatz(self, p, ende_ok: bool = False) -> Absatz:
         ppr = p.find(_W + "pPr")
         if ppr is not None and ppr.find(_W + "sectPr") is not None and not ende_ok:
@@ -202,6 +229,12 @@ class LeserAbsatz:
             except Exception:                                        # noqa: BLE001 — ohne Zeichenformat bleibt es beim Standard
                 f = {}
             self._text("".join(t.text or "" for t in p.iter(_W + "t")), f, inhalte)
+        ini, self.initiale_wartet = self.initiale_wartet, None
+        if ini is not None:                                           # der große Buchstabe des vorigen Absatzes steht wieder am Anfang dieses Absatzes
+            vorn: list = []
+            self._text(ini["text"], self._zeichenformat(stil_id, None, None), vorn)
+            inhalte[:0] = vorn
+            format["initiale"] = {k: v for k, v in ini.items() if k != "text"}
         if neue_seite:
             format["seitenumbruch_vor"] = True
         if self.feld is not None:                                     # Feld reicht über das Ende des Absatzes: sein bisheriger Text bleibt, das Feld endet hier
@@ -231,6 +264,8 @@ class LeserAbsatz:
             self.vorlagen = True
         elif stil_id and stil_id != self.standard_stil and self._vorlage(stil_id):
             format["vorlage"] = self._vorlage(stil_id)
+        if ist_freigegeben(p):
+            format["frei"] = True
         rpr_marke = ppr.find(_W + "rPr") if ppr is not None else None
         a = Absatz(self.dok.neue_id(), normalisiere(inhalte), format, self._zeichenformat(stil_id, None, rpr_marke), liste_id, max(0, min(8, ebene)))
         for o in self.frei:

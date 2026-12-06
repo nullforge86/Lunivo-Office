@@ -1,6 +1,7 @@
 """KIAktionen: fachlich abgegrenzte KI-Dienstlogik."""
 from __future__ import annotations
 
+from vcl.qt.widgets.bausteine.skalierung import text as _t
 from writer.funktionen import ki as KD
 
 
@@ -12,24 +13,27 @@ class KIAktionenMixin:
         self.starte("Die KI liest den ganzen Text …", self.ki.korrigieren,
                     lambda r, e: self._einsetzen(r, e, "Korrigiert.", "Markierung korrigiert."))
 
-    def uebersetzen(self, sprache: str | None = None, modus: str = "auto") -> None:
-        """Übersetzen in die gewählte Sprache. ``modus``: „ersetzen“ setzt die Übersetzung an die Stelle der Markierung, „zeigen“ zeigt sie in der Schreibhilfe
-        und im Chat (der Text bleibt unberührt), „auto“ ersetzt eine Markierung und zeigt sonst die Übersetzung des ganzen Textes."""
+    def uebersetzen(self, sprache: str | None = None, quelle: str = "") -> None:
+        """Die Übersetzung an die Stelle der Markierung setzen (ohne Markierung: an die Stelle des ganzen Textes)."""
         s = sprache or self.konfig["sprache"]
-        ed = self.w.current_editor()
-        markiert = bool(ed is not None and ed.hat_auswahl())
-        if modus == "zeigen" or (modus == "auto" and not markiert):
-            titel = f"Übersetzung nach {s}"
-
-            def zeigen(r, e):
-                titel_m = titel + self._methode(r)
-                self.hinweis.emit(titel_m, r.text, r.cent)
-                self.aktionErgebnis.emit(titel_m, r.text, r.cent, self._aktion_bezug(e))
-            self.starte(f"Wird nach {s} übersetzt …", lambda t: self.ki.uebersetzen(t, s), zeigen, aufgabe="uebersetzung")
-            return
-        self.starte(f"Wird nach {s} übersetzt …", lambda t: self.ki.uebersetzen(t, s),
+        self.starte(f"Wird nach {s} übersetzt …", lambda t: self.ki.uebersetzen(t, s, quelle),
                     lambda r, e: self._einsetzen(r, e, f"Nach {s} übersetzt{self._methode(r)}.", f"Markierung nach {s} übersetzt{self._methode(r)}."),
                     aufgabe="uebersetzung")
+
+    def uebersetzung_zeigen(self, text: str, sprache: str, quelle: str, fertig) -> None:
+        """``text`` übersetzen, das Dokument bleibt unberührt: ``fertig(uebersetzung)`` im Hauptthread, dazu eine Antwort im KI-Chat."""
+        ed = self.w.current_editor()
+        if ed is None:
+            return
+        markiert = ed.hat_auswahl() and ed.auswahl_text().replace(" ", "\n") == text
+        eing = {"ed": ed, "text": text, "basis": ed.auswahl_grenzen()[0] if markiert else 0, "markiert": True,       # „markiert“: nur dieser Auszug geht hinaus
+                "rev": ed.revision}
+
+        def danach(r, e):
+            fertig(r.text)
+            self.aktionErgebnis.emit(_t("uebersetzung.chat_titel").format(sprache) + self._methode(r), r.text, r.cent,
+                                     self._aktion_bezug(e) if markiert else None)
+        self.starte(_t("uebersetzung.laeuft_nach").format(sprache), lambda t: self.ki.uebersetzen(t, sprache, quelle), danach, eing, aufgabe="uebersetzung")
 
     @staticmethod
     def _methode(r) -> str:

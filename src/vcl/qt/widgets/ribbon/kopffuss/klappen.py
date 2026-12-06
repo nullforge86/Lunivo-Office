@@ -1,28 +1,33 @@
 """Klappen (Pfeilmenüs) der Knöpfe im Reiter „Kopf- und Fußzeile“: baut die Menüs aus den Datenbeschreibungen des Frameworks."""
 from __future__ import annotations
 
-from writer.anbindung import gruppe, zone, linie_aus_kopffuss_menues, einstellungen
+from writer.anbindung import zone, bild_aus_kopffuss_menues
+from vcl.qt.widgets.ribbon.kopffuss.linien_menue import linien_menue
+from vcl.qt.widgets.bausteine.abstaende import GROESSE_BANDKNOPF_ICON_KLEIN
+import vcl.qt.widgets.bausteine.symbole as symbole
 from vcl.qt.widgets.menues.dropdown import MenueListe
 
 
 class KopfFussKlappen:
     def _kf_menue(self, eintraege: tuple) -> MenueListe:
         m = MenueListe()
-        for e in eintraege:
-            if e.ist_trenner:
-                m.trenner()
-            else:
-                m.eintrag(e.text, lambda a=e.aktion: self._kf_aktion(a), aktiv=e.aktiv)
+        self._kf_fuellen(m, eintraege)
         return m
 
-    def menue_kfGruppeKlappe(self):
-        fw = self._fw()
-        return self._kf_menue(gruppe(fw.bearbeitung_aktiv() if fw is not None else False))
+    def _kf_fuellen(self, m: MenueListe, eintraege: tuple) -> None:
+        for e in eintraege:
+            bild = symbole.symbolbild(e.symbol, GROESSE_BANDKNOPF_ICON_KLEIN[0]) if e.symbol else None
+            if e.ist_trenner:
+                m.trenner()
+            elif e.unter:
+                self._kf_fuellen(m.untermenue(e.text, bild, e.aktiv), e.unter)
+            else:
+                m.eintrag(e.text, lambda a=e.aktion: self._kf_aktion(a), symbol=bild, aktiv=e.aktiv)
 
     def menue_kopfzeileKlappe(self): return self._kf_menue(zone("kopf"))
 
     def menue_fusszeileKlappe(self): return self._kf_menue(zone("fuss"))
 
-    def menue_kopfLinieKlappe(self): return self._kf_menue(linie_aus_kopffuss_menues())
+    def menue_kfBildKlappe(self): return self._kf_menue(bild_aus_kopffuss_menues())
 
-    def menue_kfEinstellungenKlappe(self): return self._kf_menue(einstellungen())
+    def menue_kopfLinieKlappe(self): return linien_menue(self._fw, self.w)

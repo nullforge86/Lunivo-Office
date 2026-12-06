@@ -17,6 +17,7 @@ NS = {
     "dc": "http://purl.org/dc/elements/1.1/",
     "meta": "urn:oasis:names:tc:opendocument:xmlns:meta:1.0",
     "loext": "urn:org:documentfoundation:names:experimental:office:xmlns:loext:1.0",       # LibreOffice-Erweiterung (loext:decorative am Rahmenstil)
+    "lunivo": "urn:lunivo:xmlns:odf:1.0",                                                  # eigene Angaben (genaue Art der Kopfzeilenlinie)
 }
 GRENZE_BYTES = 512 * 1024 * 1024          # entpackt höchstens so viel (Schutz vor „ZIP-Bomben“ und Speicherüberlauf)
 MAX_WIEDERHOLUNG = 1000                   # table:number-rows/columns-repeated: leere Füllzeilen nicht ins Unendliche

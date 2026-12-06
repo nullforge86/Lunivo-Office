@@ -5,10 +5,13 @@ from __future__ import annotations
 
 from core.dokument.austausch import IOReport
 from core.dokument.abschnitte import HeaderFooter, PageSettings
+from core.dokument.kopf_fusszeilen import ohne_tabstopp_marken, tabstopp_marken
 
 TWIP_PRO_MM = 1440 / 25.4
 TWIP_PRO_PX = 15
 _AUSRICHTUNG = {"left": r"\ql", "center": r"\qc", "right": r"\qr", "justify": r"\qj"}
+_TABSTOPP = {"center": (r"\tqc", 0.5), "right": (r"\tqr", 1.0)}                      # Ausrichtungstabstopp: Art, Anteil der Zeilenbreite
+_FUELLUNG = {"dot": r"\tldot", "hyphen": r"\tlhyph", "underscore": r"\tlul", "middleDot": r"\tlmdot"}
 
 
 def _mm(wert: float) -> int:
@@ -83,10 +86,22 @@ class RtfBasis:
         if hf.is_empty():
             return ""
         zeilen = []
-        for zeile in hf.text.split("\n"):
+        for zeile in ohne_tabstopp_marken(hf.text).split("\n"):
             t = _text(zeile).replace("{PAGES}", r"{\field{\*\fldinst NUMPAGES}{\fldrslt 1}}").replace("{PAGE}", r"\chpgn ")
             zeilen.append(t)
-        return ("{\\" + art + r"\pard\plain" + _AUSRICHTUNG.get(ausrichtung_seite(hf.align, seite), r"\qc") + " " + r"\par ".join(zeilen) + r"\par}" + "\n")
+        stopps = self._tabstopps_rtf(hf.text)
+        ausrichtung = r"\ql" + stopps if stopps else _AUSRICHTUNG.get(ausrichtung_seite(hf.align, seite), r"\qc")
+        return ("{\\" + art + r"\pard\plain" + ausrichtung + " " + r"\par ".join(zeilen) + r"\par}" + "\n")
+
+    def _tabstopps_rtf(self, text: str) -> str:
+        """Die Tabstopps zu den Ausrichtungstabstopps einer Kopf- oder Fußzeile; leer ohne Marke."""
+        breite = self.page.width_mm - self.page.margin_left_mm - self.page.margin_right_mm
+        stopps = {}
+        for ausrichtung, _bezug, fuellung in tabstopp_marken(text):
+            if ausrichtung in _TABSTOPP:
+                art, anteil = _TABSTOPP[ausrichtung]
+                stopps[anteil] = _FUELLUNG.get(fuellung, "") + art + rf"\tx{_mm(breite * anteil)}"
+        return "".join(stopps[a] for a in sorted(stopps))
 
     def _seite_rtf(self) -> str:
         """Seitengröße, Ränder, Nummernformat und Startnummer."""

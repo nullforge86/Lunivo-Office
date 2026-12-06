@@ -29,7 +29,7 @@ from vcl.qt.widgets.bausteine.zustaende import FELDHOEHE as FELD_H, FormularGitt
 from vcl.qt.widgets.bausteine.zustaende import FlussLayout
 from vcl.qt.widgets.bausteine.abstaende import ABSTAND_EXPORT_ABSCHNITT, ABSTAND_KLEIN, ABSTAND_NORMAL, ABSTAND_ZEILE, RAND_EXPORT_ABSCHNITT, RAND_EXPORT_FENSTER, RAND_EXPORT_SCHUTZ, RAND_EXPORT_SEITENZEILE, RAND_EXPORT_WEITERE, RAND_KEIN, RAND_OBEN_SEITE, RAND_ZEILE
 from vcl.qt.widgets.menues.dropdown import Auswahlfeld
-from vcl.qt.widgets.dialoge.dokument.speichern_fenster import datei_speichern
+from vcl.qt.widgets.dialoge.dokument.speichern_aufrufe import datei_speichern
 
 RECHTE = [("aendern", _t("pdf.aendern_erlauben")), ("kopieren", _t("pdf.kopieren_erlauben")),
           ("kommentieren", _t("pdf.kommentare_hinzufuegen_erlauben"))]

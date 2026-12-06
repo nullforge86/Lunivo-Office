@@ -31,8 +31,8 @@ Bildschirm, PDF und Druck arbeiten mit denselben Layoutdaten. Gedruckt wird das 
 
 `core` importiert nur `core` und niemals Qt. Maße sind Bildpunkte bei 96 dpi, und y wächst nach unten (`core/geometrie/`). Jedes Qt außerhalb von `vcl/qt` ist ein Verstoß, auch wenn es über Umwege hereinkommt, etwa über dynamische Importe, Typannotationen oder Re-Exporte.
 
-Geprüft wird das von `werkzeuge/pruefungen/architektur_grenze.py` anhand des Syntaxbaums. Beim Programmstart wacht zusätzlich `framework/pruefung/importe.py` über die Importe.
+Geprüft wird das anhand des Syntaxbaums. Beim Programmstart wacht zusätzlich `framework/pruefung/importe.py` über die Importe.
 
 ## Offene Altlast
 
-In `werkzeuge/pruefungen/architektur_grenze_stand.json` zählt die Sperre noch, was nicht sauber ist: Importe an der Paket-Tür vorbei, veränderbare Werte an Framework-Schnittstellen, offene Schnittstellen (`object`/`Any`), einige dynamische Importe und ein paar Richtungsfehler (`filter → framework`, `vcl → filter`). Qt-Importe außerhalb von `vcl/qt` gibt es keine mehr. Jede dieser Zahlen darf nur kleiner werden.
+Die Sperre zählt noch, was nicht sauber ist: Importe an der Paket-Tür vorbei, veränderbare Werte an Framework-Schnittstellen, offene Schnittstellen (`object`/`Any`), einige dynamische Importe und ein paar Richtungsfehler (`filter → framework`, `vcl → filter`). Qt-Importe außerhalb von `vcl/qt` gibt es keine mehr. Jede dieser Zahlen darf nur kleiner werden.

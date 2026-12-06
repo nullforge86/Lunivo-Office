@@ -13,6 +13,7 @@ from core.listen import listenmarken
 from core.objekte.bilder.modell import masse
 from filter.rtf.formen_schreiben import shape_rtf
 from filter.rtf.rtf_basis import RtfBasis, _px, _text, verluste_melden
+from core.dokument.schutz import von_dokument as schutz_von_dokument
 from core.dokument.austausch import IOReport
 
 _AUSRICHTUNG = {"mitte": r"\qc", "rechts": r"\qr", "block": r"\qj"}
@@ -277,6 +278,8 @@ def rtf_modell_daten(dok: Dokument, page, meta: dict | None = None) -> tuple[byt
     w = _RtfModell(dok, page)
     daten = w.run_modell()
     verluste_melden(w.report, page, "RTF")
+    if schutz_von_dokument(dok).aktiv:
+        w.report.warn("Der Dokumentschutz wird in RTF nicht gespeichert.")
     if len(dok.abschnitte) > 1:
         w.report.warn("In RTF gilt die Seiteneinrichtung des ersten Abschnitts für das ganze Dokument.")
     return daten, w.report

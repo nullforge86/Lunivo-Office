@@ -29,8 +29,19 @@ def zeile_setzen(kennung: int, abschnitt: int, zeile: str, text: str, ausrichtun
         raise ValueError(zeile)
     s = _sitzung(kennung)
     seite = s.dokument.abschnitte[abschnitt].seite.copy()
-    setattr(seite, zeile, HeaderFooter(text, ausrichtung))
+    alt = getattr(seite, zeile)
+    setattr(seite, zeile, HeaderFooter(text, ausrichtung, linie=alt.linie, linie_farbe=alt.linie_farbe))
     return _ersetzen(s, abschnitt, seite)
+
+
+def zeilen_leeren_dokument(kennung: int, felder: tuple[str, ...]) -> None:
+    """Die genannten Zeilen in jedem Abschnitt leeren – als ein Schritt für „Rückgängig“."""
+    s = _sitzung(kennung)
+    with s.gruppe("Kopf- und Fußzeile löschen"):
+        for index, eintrag in enumerate(s.dokument.abschnitte):
+            seite = eintrag.seite.copy()
+            _k.leeren(seite, felder)
+            _ersetzen(s, index, seite)
 
 
 def blatt_zeilen(kennung: int, abschnitt: int, blatt: int) -> BlattZeilen:

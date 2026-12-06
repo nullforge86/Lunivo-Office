@@ -26,10 +26,12 @@ class HeaderFooter:
     align: str = "center"
     fmt: dict = field(default_factory=dict)      # Zeichenformat der ganzen Zeile: family, size_pt, bold, italic, underline, color
     runs: list = field(default_factory=list)     # [{"text", "fmt"}]: Textstücke mit eigenem Format (aus DOCX); gelten nur, wenn sie den Text ergeben
+    linie: str = ""                              # Linie unter der Zeile (Art aus ``core.dokument.kopf_fusszeilen``); leer = keine
+    linie_farbe: str = ""                        # „#rrggbb“; leer = automatisch (schwarz)
 
     def kopie(self, text: str | None = None, align: str | None = None) -> "HeaderFooter":
         return HeaderFooter(self.text if text is None else text, self.align if align is None else align, dict(self.fmt),
-                            [dict(r) for r in self.runs])
+                            [dict(r) for r in self.runs], self.linie, self.linie_farbe)
 
     def laeufe(self) -> list:
         """(Text, Zeichenformat)-Stücke in Reihenfolge. Ohne gültige eigene Läufe gilt ein Stück: der ganze Text mit ``fmt``."""
@@ -39,6 +41,10 @@ class HeaderFooter:
 
     def is_empty(self) -> bool:
         return not self.text.strip()
+
+    def hat_inhalt(self) -> bool:
+        """Text oder Linie: die Zeile muss gesetzt und gespeichert werden."""
+        return bool(self.text.strip() or self.linie)
 
 
 @dataclass

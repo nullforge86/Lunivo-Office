@@ -5,10 +5,11 @@ Welche Eigenschaft der Werkzeuge welcher Eigenschaft der Zeile entspricht, steht
 from __future__ import annotations
 
 from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QTextCharFormat, QTextCursor
+from PySide6.QtGui import QColor, QFont, QTextCharFormat
 
 from writer.funktionen.kopffuss import blattformat
 from vcl.qt.widgets.bausteine.abstaende import KOPFFUSS_SCHRIFT_PT
+from vcl.qt.widgets.dokumentansicht.kopffuss.kopffuss_feld import FELD_EIGENSCHAFT
 
 AUSRICHTUNG = {"left": Qt.AlignLeft, "center": Qt.AlignHCenter, "right": Qt.AlignRight}
 STELLUNG = {"sup": QTextCharFormat.AlignSuperScript, "sub": QTextCharFormat.AlignSubScript}
@@ -37,19 +38,8 @@ class ZeilenformatTeil:
     """Baustein des ``KopfFussBearbeiter``: Ausrichtung und Schrift der Zeile im Feld."""
 
     def _ausrichten(self, zone: str, ausrichtung: str) -> None:
-        feld = self.felder[zone]
-        flagge = AUSRICHTUNG.get(ausrichtung, Qt.AlignLeft)
-        wahl = feld.document().defaultTextOption()
-        wahl.setAlignment(flagge | Qt.AlignVCenter)
-        feld.document().setDefaultTextOption(wahl)
-        c = feld.textCursor()
-        c.select(QTextCursor.SelectionType.Document)
-        absatz = c.blockFormat()
-        absatz.setAlignment(flagge)
         alt, self._laedt = self._laedt, True                    # die Ausrichtung ist kein Schritt des Textes
-        c.joinPreviousEditBlock()
-        c.setBlockFormat(absatz)
-        c.endEditBlock()
+        self.felder[zone].ausrichtung_zeigen(AUSRICHTUNG.get(ausrichtung, Qt.AlignLeft), FELD_EIGENSCHAFT)
         self._laedt = alt
 
     def _basis_anwenden(self, zone: str, zeile=None) -> None:
@@ -58,6 +48,7 @@ class ZeilenformatTeil:
         alt, self._laedt = self._laedt, True
         feld.basis_setzen(basis_format(zeile.fmt, self.ed.zoom))
         feld.zoom_basis = self.ed.zoom
+        feld.linie_setzen(zeile.linie, zeile.linie_farbe)
         self._laedt = alt
 
     def _zeile_ausrichten(self) -> None:

@@ -58,5 +58,13 @@ def alle_zuruecksetzen(kennung: int) -> int:
     return befehle.alle_zuruecksetzen(kennung)
 
 
+def schattierung_an(kennung: int) -> bool:
+    return befehle.schattierung_an(kennung)
+
+
+def schattierung_setzen(kennung: int, an: bool) -> int:
+    return befehle.schattierung_setzen(kennung, an)
+
+
 def nur_formulardaten(kennung: int) -> int:
     return befehle.nur_formulardaten(kennung)

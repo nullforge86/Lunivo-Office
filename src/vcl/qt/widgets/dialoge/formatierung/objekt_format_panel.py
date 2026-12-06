@@ -241,7 +241,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         self._neu()
 
     @staticmethod
-    def _weich_symbol(radius: float) -> "QIcon":
+    def weich_symbol(radius: float) -> "QIcon":
         """Das Bildchen der Liste: ein Quadrat, dessen Rand mit der Größe weicher wird."""
         from PySide6.QtGui import QColor, QPainter, QPixmap, QRadialGradient
         pm = QPixmap(28, 28); pm.fill(Qt.transparent)
@@ -262,9 +262,9 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
                 self.w_radius.setValue(float(k))
             self._neu()
         m = MenueListe(self)
-        m.eintrag("Keine weichen Kanten", lambda: waehle(0), symbol=self._weich_symbol(0))
+        m.eintrag("Keine weichen Kanten", lambda: waehle(0), symbol=self.weich_symbol(0))
         for s in WEICH_STUFEN:
-            m.eintrag(f"{s:g} Punkt".replace(".", ","), lambda s=s: waehle(s), symbol=self._weich_symbol(s))
+            m.eintrag(f"{s:g} Punkt".replace(".", ","), lambda s=s: waehle(s), symbol=self.weich_symbol(s))
         m.exec(self.weich_knopf.mapToGlobal(self.weich_knopf.rect().bottomLeft()))
 
     def _setze_effekte(self, w: dict) -> None:

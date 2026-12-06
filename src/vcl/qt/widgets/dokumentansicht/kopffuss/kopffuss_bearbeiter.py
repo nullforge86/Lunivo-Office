@@ -222,10 +222,26 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
             self._laden()
             self._platzieren()
 
-    def tabstopp_einfuegen(self) -> None:
+    def tabstopp_einfuegen(self, marke: str) -> None:
+        """Den Ausrichtungstabstopp ``marke`` an die Schreibmarke der Zeile setzen."""
         if self.aktiv:
-            self.feld.insertPlainText(T.TABULATOR)
+            self.feld.an_marke_einfuegen(T.TABULATOR, marke.strip("{}"))
             self.feld.setFocus()
+            self.speichern()
+
+    def text_einfuegen(self, text: str) -> None:
+        """Text (z. B. das Datum) an die Schreibmarke der Zeile setzen, die gerade bearbeitet wird."""
+        if self.aktiv:
+            self.feld.an_marke_einfuegen(text)
+            self.feld.setFocus()
+            self.speichern()
+
+    def seitennummer_an_marke(self) -> None:
+        """Die Seitennummer als Feld an die Schreibmarke der Zeile setzen."""
+        if self.aktiv:
+            self.feld.an_marke_einfuegen(self._blatt_zeilen()[2], T.FELD_SEITE)
+            self.feld.setFocus()
+            self.speichern()
 
     # ---- Maus in der Ansicht ----------------------------------------------------------------------------------------------------------------
     def eventFilter(self, o, e) -> bool:

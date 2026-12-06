@@ -4,7 +4,7 @@ from __future__ import annotations
 from .bildeffekte import bildeffekte_abschluesse, vorgabe
 from .deckblatt import deckblatt_entfernen, deckblatt_gruppe, deckblatt_kennzeichen, deckblatt_namen, deckblatt_textfelder
 from .formular import (Feldbeschreibung, alle_zuruecksetzen, ersetzen, feld_an, formular_aktion_drucken, formular_aktion_pdf, formular_aktion_zuruecksetzen,
-    formular_aktionen, formular_datumsformat, formularfeld_einfuegen, ist_leer, kasten_umschalten, meta, nur_formulardaten, wert_von)
+    formular_aktionen, formular_datumsformat, formularfeld_einfuegen, ist_leer, kasten_umschalten, meta, nur_formulardaten, schattierung_an, schattierung_setzen, wert_von)
 from .freie_objekte import ist_verknuepft, ohne_hilfsangaben, textfeld_hat_nachfolger, textfeld_standard, wordart_standard
 from .muster import muster_vorlagen, name_von
 from .objektangaben import inline_an, inline_der_auswahl, inline_gewaehlt, objekt_angabe, objekt_angabe_speichern, objekt_textfelder
@@ -17,6 +17,6 @@ __all__ = ["Feldbeschreibung", "alle_zuruecksetzen", "bildeffekte_abschluesse", 
            "formular_aktion_pdf", "formular_aktion_zuruecksetzen", "formular_aktionen", "formular_datumsformat", "formularfeld_einfuegen",
            "inline_an", "inline_der_auswahl", "inline_gewaehlt", "ist_leer", "ist_metafile_emf", "ist_metafile_wmf", "ist_verknuepft",
            "kasten_umschalten", "meta", "metafile_masse_px", "metafile_rgba", "muster_vorlagen", "name_von", "nur_formulardaten", "objekt_angabe",
-           "objekt_angabe_speichern", "objekt_textfelder", "ohne_hilfsangaben", "textfeld_hat_nachfolger", "textfeld_standard", "vorgabe",
+           "objekt_angabe_speichern", "objekt_textfelder", "ohne_hilfsangaben", "schattierung_an", "schattierung_setzen", "textfeld_hat_nachfolger", "textfeld_standard", "vorgabe",
            "wasserzeichen_formate", "wasserzeichen_groessen", "wasserzeichen_horizontal", "wasserzeichen_standard_farbe", "wasserzeichen_vertikal",
            "wasserzeichen_vorgaben", "wasserzeichen_zooms", "wert_von", "wordart_standard"]

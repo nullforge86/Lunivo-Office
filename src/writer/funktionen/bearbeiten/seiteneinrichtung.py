@@ -42,19 +42,22 @@ KOPF_FUSS = ("header", "footer", "first_header", "first_footer", "even_header", 
 
 
 class Zeile:
-    """Eine Kopf- oder Fußzeile der Seiteneinrichtung der Oberfläche: Text, Ausrichtung, Zeichenformat und Textstücke."""
+    """Eine Kopf- oder Fußzeile der Seiteneinrichtung der Oberfläche: Text, Ausrichtung, Zeichenformat, Textstücke und Linie darunter."""
 
-    def __init__(self, text: str = "", align: str = "center", fmt: dict | None = None, runs: list | None = None):
+    def __init__(self, text: str = "", align: str = "center", fmt: dict | None = None, runs: list | None = None, linie: str = "",
+                 linie_farbe: str = ""):
         self.text, self.align, self.fmt, self.runs = text, align, dict(fmt or {}), [dict(r) for r in (runs or [])]
+        self.linie, self.linie_farbe = linie, linie_farbe
 
     def kopie(self, text: str | None = None, align: str | None = None) -> "Zeile":
-        return Zeile(self.text if text is None else text, self.align if align is None else align, self.fmt, self.runs)
+        return Zeile(self.text if text is None else text, self.align if align is None else align, self.fmt, self.runs, self.linie, self.linie_farbe)
 
     def is_empty(self) -> bool:
         return not self.text.strip()
 
     def als_felder(self) -> dict:
-        return {"text": self.text, "align": self.align, "fmt": dict(self.fmt), "runs": [dict(r) for r in self.runs]}
+        return {"text": self.text, "align": self.align, "fmt": dict(self.fmt), "runs": [dict(r) for r in self.runs], "linie": self.linie,
+                "linie_farbe": self.linie_farbe}
 
 
 class Seiteneinrichtung:

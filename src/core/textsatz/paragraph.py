@@ -52,6 +52,17 @@ class Lauf:
     stil: dict[str, object]
 
 
+@dataclass(frozen=True)
+class Initialensatz:
+    """Die Initiale eines Absatzes: der große erste Buchstabe ``text`` in ``schrift``; ``x`` und ``grundlinie`` vom linken Rand der Spalte und vom
+    Absatzanfang."""
+    text: str
+    schrift: FontSpec
+    stil: dict[str, object]
+    x: float
+    grundlinie: float
+
+
 @dataclass
 class Absatzsatz(TextPositionen):
     text: str
@@ -61,6 +72,7 @@ class Absatzsatz(TextPositionen):
     tab_fuell: dict[int, str] = field(default_factory=dict)  # Zeichenstelle eines Tabulators → Füllzeichen seiner Strecke (".", "-", "_", "·")
     ebenen: list[int] | None = None                          # bidirektionale Ebene je Zeichen; ``None``: nur links nach rechts
     basis: int = 0                                           # Grundrichtung des Absatzes: 0 links nach rechts, 1 rechts nach links
+    initiale: Initialensatz | None = None                    # der große erste Buchstabe; im Text hat das Zeichen die Breite 0 und wird nicht gezeichnet
     _zeilenpos: dict = field(default_factory=dict, repr=False, compare=False)
 
     @property
@@ -111,13 +123,18 @@ def _lauf_maße(engine: TextLayoutEngine, laeufe: list, richtung: str | None = N
 def absatz_setzen(engine: TextLayoutEngine, laeufe: list, breite: float, ausrichtung: str = "left", einzug_erste: float = 0.0,
                   einzug_links: float = 0.0, einzug_rechts: float = 0.0, zeilen_art: str = "single", zeilen_wert: float = 100.0,
                   leer_schrift: FontSpec | None = None, ausschluss=None, tabs: tuple = (), tab_abstand: float = 0.0,
-                  tab_fuell: dict | None = None, richtung: str | None = None, trennstellen=None) -> Absatzsatz:
+                  tab_fuell: dict | None = None, richtung: str | None = None, trennstellen=None, anfang_null: bool = False,
+                  kopf_zeilen: int = 0, kopf_einzug: float = 0.0) -> Absatzsatz:
     """Den Absatz in Zeilen setzen. ``laeufe`` = [(Text, FontSpec)] (ein Bild: (U+FFFC, Objekt)). ``einzug_erste`` gilt zusätzlich in der ersten Zeile
     (negativ: hängender Einzug). Ein leerer Absatz hat eine Zeile in ``leer_schrift``.
     ``ausschluss(y, h)`` → (Einengung links, Einengung rechts, Unterkante oder None): schwebende Rahmen, um die der Text läuft (y relativ zum Absatzanfang).
     ``tabs`` = ((Position vom linken Rand der Spalte, Art[, Trennzeichen]), …), ``tab_fuell`` = {Position: Füllzeichen} und ``tab_abstand`` (Standardabstand; 0: Tabulatoren behalten die Breite ihres Zeichens).
+    ``anfang_null``: das erste Zeichen hat die Breite 0 (Initiale). ``kopf_zeilen``/``kopf_einzug``: die ersten Zeilen sind um den Einzug schmaler und beginnen
+    weiter rechts (Text neben der Initiale; nur ohne ``ausschluss``).
     ``richtung``: „ltr“/„rtl“ erzwingt die Grundrichtung, sonst bestimmt das erste starke Zeichen sie; in einem Absatz rechts nach links gelten „links“ und „rechts“ als Anfang und Ende."""
     text, adv, hoehen, info, ebenen, basis = _lauf_maße(engine, laeufe, richtung)
+    if anfang_null and adv:                                                   # Initiale: das erste Zeichen steht im Text, hat aber keine Breite (es wird groß daneben gezeichnet)
+        adv[0] = 0.0
     if basis == 1 and ausrichtung in ("left", "right"):
         ausrichtung = "right" if ausrichtung == "left" else "left"
     if not text:
@@ -144,7 +161,20 @@ def absatz_setzen(engine: TextLayoutEngine, laeufe: list, breite: float, ausrich
     def planen() -> list[tuple[LineBox, float, float, float]]:
         """Zeilen als (Zeichenbereich, Versatz links, verfügbare Breite, Lücke davor); ohne ``ausschluss`` mit gleichbleibender Breite."""
         plan: list[tuple[LineBox, float, float, float]] = []
-        if ausschluss is None:
+        if ausschluss is None and kopf_zeilen > 0:                                # Initiale: die ersten Zeilen beginnen weiter rechts, der Rest läuft in einem Zug
+            start = 0
+            for i in range(kopf_zeilen):
+                if start >= len(text):
+                    break
+                raum = max(1.0, (erste_b if i == 0 else verf) - kopf_einzug)
+                box = zeilen_ab(start, raum)[0]
+                plan.append((box, kopf_einzug, raum, 0.0))
+                if box.length == 0:
+                    break
+                start = box.start + box.length
+            if start < len(text) and plan and plan[-1][0].length:
+                plan.extend((b, 0.0, verf, 0.0) for b in zeilen_ab(start, verf))
+        elif ausschluss is None:
             boxen = zeilen_ab(0, erste_b)
             if len(boxen) > 1 and abs(erste_b - verf) > 0.01:
                 boxen = boxen[:1] + zeilen_ab(boxen[0].length, verf)

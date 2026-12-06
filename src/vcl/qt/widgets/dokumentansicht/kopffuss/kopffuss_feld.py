@@ -10,15 +10,23 @@ from PySide6.QtCore import Qt, Signal
 from PySide6.QtGui import QColor, QPainter, QTextCharFormat, QTextCursor, QTextFormat
 from PySide6.QtWidgets import QPlainTextEdit, QWidget
 
+from writer.anbindung import kopflinie_masse, marken_muster
 from writer.funktionen.kopffuss import blatttexte as T
-from vcl.qt.widgets.bausteine.farben import KOPFFUSS_FELDGRUND, papierfeld
+from vcl.qt.rendering.formen.flaechen import Linie
+from vcl.qt.widgets.bausteine.abstaende import BILDPUNKTE_JE_PUNKT
+from vcl.qt.widgets.bausteine.farben import KOPFFUSS_FELDGRUND, Farbe, papierfeld
 from vcl.qt.widgets.dokumentansicht.kopffuss.strich import strichstift
+from vcl.qt.widgets.dokumentansicht.kopffuss.tabstopps import MARKE_BEGINN, TabstoppTeil
 
 FELD_EIGENSCHAFT = int(QTextFormat.UserProperty) + 1          # im Zeichenformat: welches Feld die Zahl zeigt
-_FELDER = re.compile(r"\{(" + T.FELD_SEITEN + "|" + T.FELD_SEITE + r")\}")
 
 
-class KopfFussFeld(QPlainTextEdit):
+def _felder_muster() -> re.Pattern:
+    """Seitennummer, Seitenanzahl und Ausrichtungstabstopp in der Schreibweise des Textes; Gruppe „art“: die Marke ohne Klammern."""
+    return re.compile(r"\{(" + T.FELD_SEITEN + "|" + T.FELD_SEITE + "|" + marken_muster() + r")\}")
+
+
+class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
     """``schliessen``: Esc gedrückt; ``fokus``: die Schreibmarke kam in dieses Feld (Zone)."""
     schliessen = Signal()
     fokus = Signal(str)
@@ -33,13 +41,30 @@ class KopfFussFeld(QPlainTextEdit):
         papierfeld(self)                                          # das Feld steht auf dem weißen Papier
         self.setCursorWidth(1)
         self.basis = QTextCharFormat()                            # das Zeichenformat der ganzen Zeile (Schrift, Größe, F/K/U, Farbe)
+        self._linie = ("", "")                                    # Linie unter dem Text: Art, Farbe
+
+    def linie_setzen(self, art: str, farbe: str) -> None:
+        """Die Linie der Kopfzeile im Feld zeigen: es liegt deckend über der des Blattes."""
+        self._linie = (art, farbe)
+        self.viewport().update()
+
+    def _linie_zeichnen(self, p: QPainter) -> None:
+        art, farbe = self._linie
+        if not art:
+            return
+        unten = self.blockBoundingGeometry(self.document().lastBlock()).translated(self.contentOffset()).bottom()
+        zoom = getattr(self, "zoom_basis", 1.0)                   # gesetzt, sobald das Zeilenformat angewandt ist
+        breite_pt, hoehe = kopflinie_masse(art)
+        mitte = unten + hoehe * zoom / 2
+        Linie(farbe or Farbe.SCHWARZ, breite_pt, art).zeichne(p, 0.0, mitte, float(self.viewport().width()), mitte, BILDPUNKTE_JE_PUNKT * zoom)
 
     # ---- Felder für Seitennummer und Seitenanzahl ----------------------------------------------------------------------------------------
     @staticmethod
     def _feld_format(art: str) -> QTextCharFormat:
         f = QTextCharFormat()
         f.setProperty(FELD_EIGENSCHAFT, art)
-        f.setBackground(QColor(KOPFFUSS_FELDGRUND))
+        if not art.startswith(MARKE_BEGINN):                  # ein Tabstopp ist Zwischenraum, keine Zahl
+            f.setBackground(QColor(KOPFFUSS_FELDGRUND))
         return f
 
     def felder_setzen(self, text: str, zahlen: dict) -> None:
@@ -50,11 +75,24 @@ class KopfFussFeld(QPlainTextEdit):
             if i:
                 c.insertBlock()
             rest = 0
-            for m in _FELDER.finditer(zeile):
+            for m in _felder_muster().finditer(zeile):
+                art = m.group(1)
                 c.insertText(zeile[rest:m.start()], QTextCharFormat())
-                c.insertText(zahlen.get(m.group(1), m.group(1)), self._feld_format(m.group(1)))
+                c.insertText(T.TABULATOR if art.startswith(MARKE_BEGINN) else zahlen.get(art, art), self._feld_format(art))
                 rest = m.end()
             c.insertText(zeile[rest:], QTextCharFormat())
+        self.stopps_anwenden(FELD_EIGENSCHAFT)
+
+    def an_marke_einfuegen(self, text: str, art: str | None = None) -> None:
+        """``text`` in der Schrift der Zeile an die Schreibmarke setzen; mit ``art`` als Feld (Seitennummer, Seitenanzahl)."""
+        format_ = QTextCharFormat(self.basis)
+        if art:
+            format_.merge(self._feld_format(art))
+        c = self.textCursor()
+        c.insertText(text, format_)
+        self.setTextCursor(c)
+        self.setCurrentCharFormat(self.basis)
+        self.stopps_anwenden(FELD_EIGENSCHAFT)
 
     def text_lesen(self) -> str:
         """Der Text, in dem jedes Feld wieder in seiner Schreibweise steht."""
@@ -66,7 +104,10 @@ class KopfFussFeld(QPlainTextEdit):
             while not it.atEnd():
                 stueck = it.fragment()
                 art = stueck.charFormat().property(FELD_EIGENSCHAFT)
-                teile.append("{" + art + "}" if art else stueck.text())
+                if art and art.startswith(MARKE_BEGINN):          # gleiche Tabstopps hintereinander sind ein Textstück: jeder bleibt einer
+                    teile.append(("{" + art + "}") * stueck.length())
+                else:
+                    teile.append("{" + art + "}" if art else stueck.text())
                 it += 1
             zeilen.append("".join(teile))
             block = block.next()
@@ -106,7 +147,10 @@ class KopfFussFeld(QPlainTextEdit):
                 continue
             c.setPosition(p)
             c.setPosition(p + 1, QTextCursor.KeepAnchor)
-            if c.charFormat().property(FELD_EIGENSCHAFT):
+            art = c.charFormat().property(FELD_EIGENSCHAFT)
+            if art and art.startswith(MARKE_BEGINN):
+                gefunden[seite] = (p, p + 1)
+            elif art:
                 it = self.document().findBlock(p).begin()
                 while not it.atEnd():
                     stueck = it.fragment()
@@ -144,5 +188,7 @@ class KopfFussFeld(QPlainTextEdit):
     def paintEvent(self, ev) -> None:
         super().paintEvent(ev)
         p = QPainter(self.viewport())
+        self._linie_zeichnen(p)
+        self.fuellzeichen_zeichnen(p, FELD_EIGENSCHAFT)
         p.setPen(strichstift())
         p.drawRect(self.viewport().rect().adjusted(0, 0, -1, -1))

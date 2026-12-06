@@ -1,0 +1,59 @@
+{
+  "einstellung": "xml/schemabibliothek",
+  "angaben": {"uri": "xml.uri", "pfad": "xml.pfad"},
+  "schema_datei": {"titel": "xml.schema_waehlen", "filter": "xml.schema_filter"},
+  "seite": {
+    "aufzaehlung": "xml.aufzaehlung",
+    "angefuegt": "xml.angefuegt",
+    "kein_schema": "xml.kein_schema",
+    "hinweise": {"hinweis": "xml.hinweis", "stand": ""},
+    "knoepfe": {"oeffnen": {"form": "gross", "symbol": "code", "text": "xml.oeffnen", "aktion": "oeffnen"}},
+    "aufbau": [{"teil": "hinweis"}, {"teil": "oeffnen"}, {"teil": "stand"}, {"luecke": true}]
+  },
+  "addins": {
+    "titel": "xml.addins_titel",
+    "vorlage_normal": "xml.vorlage_normal",
+    "voller_pfad": "xml.voller_pfad",
+    "vorlage_datei": {"titel": "xml.vorlage_waehlen", "filter": "xml.vorlage_filter"},
+    "reiter": [
+      {"text": "xml.reiter_vorlagen", "aufbau": [
+        {"teil": "dokumentvorlage"},
+        {"abstand": "standard", "zeile": [{"teil": "vorlage", "dehnen": 1}, {"teil": "anfuegen"}]},
+        {"teil": "anfuegen_hinweis"}, {"teil": "voller_pfad"}, {"luecke": true}
+      ]},
+      {"text": "xml.reiter_schema", "aufbau": [
+        {"teil": "verfuegbar"}, {"teil": "markiert"}, {"teil": "schemas", "dehnen": 1},
+        {"fluss": [{"teil": "hinzufuegen"}, {"teil": "bibliothek"}]},
+        {"teil": "informationen"}, {"teil": "angaben"}
+      ]}
+    ],
+    "hinweise": {"dokumentvorlage": "xml.dokumentvorlage", "anfuegen_hinweis": "xml.anfuegen_hinweis", "voller_pfad": "", "verfuegbar": "xml.verfuegbar",
+                 "markiert": "xml.markiert", "informationen": "xml.informationen", "angaben": ""},
+    "zeilenfelder": {"vorlage": {"name": "xml.dokumentvorlage", "nur_lesen": true}},
+    "listen": {"schemas": {"name": "xml.verfuegbar", "hoehe": "kurz"}},
+    "knoepfe": {
+      "anfuegen": {"form": "gross", "symbol": "paperclip", "text": "xml.anfuegen", "aktion": "vorlage_waehlen"},
+      "hinzufuegen": {"form": "gross", "symbol": "plus", "text": "xml.hinzufuegen", "aktion": "hinzufuegen"},
+      "bibliothek": {"form": "gross", "symbol": "library", "text": "xml.bibliothek", "aktion": "bibliothek"}
+    }
+  },
+  "bibliothek": {
+    "titel": "xml.bibliothek_titel",
+    "alias_frage": "xml.alias_frage",
+    "bestaetigen": "xml.bestaetigen",
+    "aktualisiert": "xml.aktualisiert",
+    "hinweise": {"schemas_titel": "xml.schemas", "auswaehlen": "xml.auswaehlen", "angaben": ""},
+    "listen": {"schemas": {"name": "xml.schemas", "hoehe": "kurz"}},
+    "knoepfe": {
+      "hinzufuegen": {"form": "gross", "symbol": "plus", "text": "xml.hinzufuegen", "aktion": "hinzufuegen"},
+      "einstellungen": {"form": "gross", "symbol": "settings", "text": "xml.einstellungen", "aktion": "umbenennen"},
+      "loeschen": {"form": "gross", "symbol": "trash-2", "text": "xml.loeschen", "aktion": "loeschen"},
+      "aktualisieren": {"form": "gross", "symbol": "refresh-cw", "text": "xml.aktualisieren", "aktion": "neu_lesen"}
+    },
+    "aufbau": [
+      {"teil": "schemas_titel"}, {"teil": "auswaehlen"}, {"teil": "schemas", "dehnen": 1},
+      {"fluss": [{"teil": "hinzufuegen"}, {"teil": "einstellungen"}, {"teil": "loeschen"}, {"teil": "aktualisieren"}]},
+      {"teil": "angaben"}
+    ]
+  }
+}

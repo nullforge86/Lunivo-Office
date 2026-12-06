@@ -10,12 +10,9 @@ from PySide6.QtWidgets import QWidget
 from vcl.qt.widgets.bausteine.farben.grundfarben import Farbe
 from vcl.qt.widgets.bausteine.farben.farben import (
     AUSWAHL_OBJEKTTEXT, KOPFFUSS_AUSWAHL, KOPFFUSS_AUSWAHL_TEXT, KOPFFUSS_PAPIER, KOPFFUSS_TEXT, KOPFFUSS_KNOPF_GRUND, KOPFFUSS_KNOPF_GRUND_UEBER,
-    KOPFFUSS_PILLE_RAND, KOPFFUSS_PILLE_TEXT, KOPFFUSS_KACHEL_GEWAEHLT, KOPFFUSS_KACHEL_GRUND, KOPFFUSS_KNOPF_RAND, KOPFFUSS_KNOPF_TEXT, KOPFFUSS_OPTION_RAND,
+    KOPFFUSS_PILLE_RAND, KOPFFUSS_PILLE_TEXT,
 )
-from vcl.qt.widgets.bausteine.abstaende import (
-    RADIUS_FELD, RADIUS_STUFE, PADDING_BLATTPILLE, RADIUS_BLATTPILLE, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_PANELKNOPF, PADDING_KOPFFUSS_PANELTASTE,
-    RADIUS_KLEIN,
-)
+from vcl.qt.widgets.bausteine.abstaende import RADIUS_FELD, RADIUS_STUFE, PADDING_BLATTPILLE, RADIUS_BLATTPILLE
 
 
 
@@ -51,32 +48,6 @@ def papierleiste(leiste: QWidget) -> QWidget:
                          f" border-radius: {RADIUS_BLATTPILLE}px; padding: {PADDING_BLATTPILLE}; }}"
                          f" QToolButton:hover {{ background: {KOPFFUSS_KNOPF_GRUND_UEBER}; }} QToolButton::menu-indicator {{ image: none; width: 0px; }}")
     return leiste
-
-
-def papierpanel(menue: QWidget, inhalt: QWidget, hauptknopf: QWidget) -> QWidget:
-    """Aufklappfeld, das zu den Knöpfen auf dem weißen Blatt gehört (Seitenzahl einfügen): weißer Grund, dunkle Schrift, helle Kacheln, die gewählte
-    hellblau, der Hauptknopf (OK) blau – unabhängig vom Thema, wie die Leiste, aus der es aufklappt."""
-    inhalt.setObjectName("kfPanel")
-    hauptknopf.setObjectName("kfPanelOk")
-    menue.setStyleSheet(f"QMenu {{ background: {KOPFFUSS_PAPIER}; border: 1px solid {KOPFFUSS_KNOPF_RAND}; }}")
-    inhalt.setStyleSheet(
-        f"QWidget#kfPanel {{ background: {KOPFFUSS_PAPIER}; color: {KOPFFUSS_KNOPF_TEXT}; }}"
-        f" #kfPanel QLabel, #kfPanel QRadioButton {{ color: {KOPFFUSS_KNOPF_TEXT}; background: transparent; }}"
-        f" #kfPanel QComboBox {{ background: {KOPFFUSS_PAPIER}; color: {KOPFFUSS_KNOPF_TEXT}; border: 1px solid {KOPFFUSS_KNOPF_RAND};"
-        f" border-radius: {RADIUS_KLEIN}px; padding: {PADDING_KOPFFUSS_ABSATZKNOPF}; }}"
-        f" #kfPanel QComboBox QAbstractItemView {{ background: {KOPFFUSS_PAPIER}; color: {KOPFFUSS_KNOPF_TEXT};"
-        f" selection-background-color: {KOPFFUSS_KACHEL_GEWAEHLT}; selection-color: {KOPFFUSS_KNOPF_TEXT}; }}"
-        f" #kfPanel QToolButton {{ background: {KOPFFUSS_KACHEL_GRUND}; color: {KOPFFUSS_KNOPF_TEXT}; border: 1px solid transparent;"
-        f" padding: {PADDING_KOPFFUSS_PANELKNOPF}; }}"
-        f" #kfPanel QToolButton:checked {{ background: {KOPFFUSS_KACHEL_GEWAEHLT}; }}"
-        f" #kfPanel QToolButton:hover {{ border: 1px solid {KOPFFUSS_KNOPF_RAND}; }}"
-        f" #kfPanel QRadioButton::indicator {{ width: {RADIUS_FELD + RADIUS_FELD}px; height: {RADIUS_FELD + RADIUS_FELD}px;"
-        f" border: 1px solid {KOPFFUSS_OPTION_RAND}; border-radius: {RADIUS_FELD + 1}px; background: {KOPFFUSS_PAPIER}; }}"
-        f" #kfPanel QRadioButton::indicator:checked {{ background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 {KOPFFUSS_AUSWAHL},"
-        f" stop:0.5 {KOPFFUSS_AUSWAHL}, stop:0.6 {KOPFFUSS_PAPIER}, stop:1 {KOPFFUSS_PAPIER}); border-color: {KOPFFUSS_AUSWAHL}; }}"
-        f" #kfPanel QToolButton#kfPanelOk {{ background: {KOPFFUSS_AUSWAHL}; color: {KOPFFUSS_AUSWAHL_TEXT}; border: none;"
-        f" border-radius: {RADIUS_KLEIN}px; padding: {PADDING_KOPFFUSS_PANELTASTE}; }}")
-    return menue
 
 
 def grundschrift(wurzel: QWidget) -> QWidget:

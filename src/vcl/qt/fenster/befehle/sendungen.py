@@ -26,6 +26,12 @@ class PruefenSendungen:
             sendungen.umschlag_aufbauen(t.editor.kennung, d.format.currentText(), d.absender.toPlainText(), d.empfaenger.toPlainText())
             self.w.statusBar().showMessage(f"Umschlag im Format {d.format.currentText()} angelegt.", 5000)
 
+    def umschlaege(self, k=None):
+        """„Umschläge …“: die Seite der rechten Seitenleiste."""
+        if self.w.sidebar.isHidden():
+            self.w.toggle_sidebar()
+        self.w.sidebar.zeige_umschlag()
+
     def etiketten(self, k=None):
         d = EtikettenDialog(self.w)
         if d.exec():

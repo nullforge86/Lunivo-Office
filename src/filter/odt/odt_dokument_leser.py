@@ -18,6 +18,7 @@ from filter.odt.odt_xml import GRENZE_BYTES, _kurz, _px, _pt, _q
 from core.dokument.austausch import DocumentIOError
 from filter.docx import pruefe_paket
 from filter.odt.odt_formate_lesen import _absatz, _zeichen
+from filter.odt.odt_schutz import ist_freigegeben, lesen as schutz_lesen
 
 _ZAHLENART = {"1": "dezimal", "a": "klein", "A": "gross", "i": "roem_klein", "I": "roem_gross"}
 _PUNKT = {"◦": "circle", "○": "circle", "▪": "square", "■": "square"}
@@ -82,7 +83,8 @@ class _DokLeser(_Leser):
                 "ausr_h": hpos if hpos in ("left", "center", "right", "inside", "outside") else "",
                 "ausr_v": {"top": "top", "middle": "center", "center": "center", "bottom": "bottom"}.get(vpos, ""),
                 "x": _px(frame.get(_q("svg:x")), 0.0), "y": _px(frame.get(_q("svg:y")), 0.0),
-                "umbruch": "hinter" if g.get("style:run-through") == "background" else "vor"}
+                "umbruch": "hinter" if g.get("style:run-through") == "background" else "vor",
+                "versteckt": frame.get(_q("lunivo:versteckt")) == "true"}
 
     def _rahmen(self, frame: ET.Element, aus: list) -> None:
         if frame.find(_q("draw:text-box")) is not None:
@@ -268,6 +270,8 @@ class _DokLeser(_Leser):
         if listen is not None:
             name, tiefe = listen
             liste_id, ebene = self._liste_id(name or self.stile.liste_von(stil)), max(0, min(8, tiefe - 1))
+        if ist_freigegeben(node):
+            format["frei"] = True
         a = Absatz(self.dok.neue_id(), inhalte, format, _zeichen(tp, self.stile), liste_id, ebene)
         for o in self.frei:
             o.anker = a.id
@@ -408,6 +412,9 @@ class _DokLeser(_Leser):
             autor = self.metaelement.find(f".//{_q('dc:creator')}")
         meta = {"title": (titel.text or "") if titel is not None else "", "author": (autor.text or "") if autor is not None else ""}
         dok.eigenschaften.update({k: v for k, v in meta.items() if v})
+        schutz = schutz_lesen(self.metaelement)
+        if schutz:
+            dok.eigenschaften["schutz"] = schutz
         dok.naechste_id = max([dok.naechste_id] + [n + 1 for art in dok.noten.values() for n in art])
         return dok, page, meta, self.report
 

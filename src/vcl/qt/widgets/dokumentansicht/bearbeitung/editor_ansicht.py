@@ -36,6 +36,11 @@ class AnsichtsoptionenTeil:
         self.marken = bool(an)
         self.ansicht.set_ansicht(textgrenzen=self.marken)
 
+    def freie_bereiche_hervorheben(self, an: bool) -> None:
+        """Die trotz Dokumentschutz bearbeitbaren Bereiche farbig hinterlegen."""
+        if self.ansicht.freie_bereiche != bool(an):
+            self.ansicht.set_ansicht(freie_bereiche=bool(an))
+
     def gitter_setzen(self, an: bool) -> None:
         self.gitter = bool(an)
         self.ansicht.set_ansicht(gitter=self.gitter)

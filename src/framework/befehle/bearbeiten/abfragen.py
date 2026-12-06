@@ -130,6 +130,11 @@ def objektliste(kennung: int) -> tuple[tuple[int, str, int, str], ...]:
     return tuple(gefunden)
 
 
+def versteckte_objekte(kennung: int) -> tuple[int, ...]:
+    """Die Ids der ausgeblendeten frei positionierten Objekte."""
+    return tuple(o.id for o in _sitzung(kennung).dokument.objekte.values() if o.versteckt)
+
+
 def tabellenstellen(kennung: int) -> tuple[int, ...]:
     """Die Stellen der Tabellenanfänge aller Tabellen (auch geschachtelter), aufsteigend."""
     dok = _sitzung(kennung).dokument

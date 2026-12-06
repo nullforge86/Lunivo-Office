@@ -16,9 +16,9 @@ from .kachel_feld import KachelFeld
 from .mass_feld import EINHEITEN, EinheitFeld, MassSpin, PT_MM, einheit, set_einheit, spin
 from .regler import Regler
 from .ueberlauf_leiste import UeberlaufLeiste
-from .auswahl_bereich import AuswahlBereich
 from .farben_dialog import FarbenDialog
+from .daten_teile import teile_aus_daten
 
-__all__ = ["AssistentenListe", "AuswahlListe", "ListenLeiste", "AKTIV", "farbe_vom_bildschirm", "SchiebeFeld", "SchrittFeld", "WinkelFeld",
+__all__ = ["teile_aus_daten","AssistentenListe", "AuswahlListe", "ListenLeiste", "AKTIV", "farbe_vom_bildschirm", "SchiebeFeld", "SchrittFeld", "WinkelFeld",
            "AngepassteReiter", "FlacheReiterLeiste", "HAUPT", "abstand_unter_reiter", "alle_flach", "ReiterUeberlauf", "KachelFeld", "EINHEITEN",
-           "EinheitFeld", "MassSpin", "PT_MM", "einheit", "set_einheit", "spin", "Regler", "UeberlaufLeiste", "AuswahlBereich", "FarbenDialog"]
+           "EinheitFeld", "MassSpin", "PT_MM", "einheit", "set_einheit", "spin", "Regler", "UeberlaufLeiste", "FarbenDialog"]

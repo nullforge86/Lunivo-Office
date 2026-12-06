@@ -1,0 +1,10 @@
+{
+  "einstellung_angeheftet": "ui/seitenleiste_angeheftet",
+  "griff": {"symbol": "minus", "loesen": "seitenleiste.loesen", "andocken": "seitenleiste.andocken"},
+  "nadel": {"symbol_an": "pin", "symbol_aus": "pin-off", "text": "seitenleiste.anheften"},
+  "fenster": {"titel": "seitenleiste.titel"},
+  "kopf": {
+    "menue": {"symbol": "ellipsis", "text": "seitenleiste.weitere"},
+    "schliessen": {"symbol": "x", "text": "seitenleiste.schliessen"}
+  }
+}

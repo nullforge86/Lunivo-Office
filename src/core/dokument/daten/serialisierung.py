@@ -27,7 +27,7 @@ def seite_aus_daten(daten: dict) -> PageSettings:
         wert = daten[f.name]
         if f.name in _KOPF_FUSS and isinstance(wert, dict):
             wert = HeaderFooter(wert.get("text", ""), wert.get("align", "center"), dict(wert.get("fmt") or {}),
-                                [dict(r) for r in wert.get("runs") or []])
+                                [dict(r) for r in wert.get("runs") or []], wert.get("linie", ""), wert.get("linie_farbe", ""))
         setattr(seite, f.name, wert)
     return seite
 

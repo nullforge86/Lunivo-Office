@@ -38,6 +38,7 @@ SCHRIFT_LISTE = 11
 SCHRIFT_UEBERSCHRIFT_KLEIN = 14
 SCHRIFT_VORSCHAU = 15
 SCHRIFT_UEBERSCHRIFT = 17
+SCHRIFT_UEBERSETZUNG = {"klein": SCHRIFT_HINWEIS, "normal": SCHRIFT_LISTE, "gross": SCHRIFT_VORSCHAU}   # Textfelder der Übersetzung (⋯ ▸ Schriftgröße)
 
 # Dashboard-Seiten (Datei-Ansicht, Optionen, Speichern-Fenster): großflächige Seiten, die größer gesetzt werden als die engen Seitenleisten
 SCHRIFT_DASHBOARD_TEXT = 13        # Grundschrift der ganzen Seite (Beschriftungen, Felder, Knöpfe)
@@ -298,6 +299,7 @@ GROESSE_EBENENZEILE = (30, 28)   # Zeile der Ebenenliste im Gliederungs-Dialog
 GROESSE_FENSTER_GLIEDERUNG_ANPASSEN = (718, 348)   # Fenstergröße Gliederung anpassen
 GROESSE_GRUPPEN_STARTER = (14, 14)   # Dialogstarter-Knopf der Bandgruppe
 GROESSE_SPEICHERN_KACHEL = (110, 90)   # Rasterzelle der Kachelansicht im Speichern-Fenster
+SPALTEN_FLIESSLISTE = 3   # gleich breite Spalten der fortlaufenden Dateiliste (Hyperlink-Fenster)
 GROESSE_EXPORTKARTE = (124, 120)   # Vorschaukarte im Bildexport
 GROESSE_PANELKNOPF = (30, 30)   # Knopf im Kopf von Seitenpanels
 GROESSE_SPEICHERN_WERKZEUGKNOPF = (36, 34)   # Werkzeugknopf im Speichern-Fenster
@@ -326,6 +328,7 @@ GROESSE_ELEMENT_ZEILE = (300, 50)      # Zeile einer Variante im Menü „Diagra
 BREITE_ELEMENT_SINNBILD = 46            # Breite des Sinnbilds in dieser Zeile
 ICON_ELEMENT_MENUE = 16                 # Sinnbild vor dem Namen eines Elements im Menü „Diagrammelement hinzufügen“
 GROESSE_FENSTER_SPEICHERN = (1040, 660)   # Fenstergröße Speichern
+BREITE_SPEICHERN_SPALTEN = (150, 170, 100)   # Dateiliste im Speichern-Fenster: Geändert, Typ, Größe
 GROESSE_TABELLENKNOPF_MINILEISTE = (50, 54)   # Tabellenknöpfe der Mini-Leiste
 GROESSE_FENSTER_TABSTOPP = (550, 340)   # Fenstergröße Tabstopps
 GROESSE_FENSTER_TASTENKOMBINATION = (311, 122)   # Fenstergröße Tastenkombination
@@ -480,8 +483,6 @@ PADDING_MARKE = '2px 8px'   # Beschriftungsmarke (Chip)
 PADDING_MENUEEINTRAG_KOMPAKT = '5px 14px 5px 6px'   # Eintrag der Menü-Variante „kompakt“ (Tabellenmenü)
 PADDING_VORGABEMENUE_KOPF = '3px 2px'   # Kopfzeile des Voreinstellungsmenüs
 PADDING_KOPFFUSS_ABSATZKNOPF = '2px 6px'   # Absatzknöpfe der Kopf-/Fußzeilen-Leiste
-PADDING_KOPFFUSS_PANELKNOPF = '3px'   # Knöpfe im Kopf-/Fußzeilen-Panel
-PADDING_KOPFFUSS_PANELTASTE = '3px 22px'   # Tasten im Kopf-/Fußzeilen-Panel
 PADDING_LINKS_MENUESYMBOL = '2px'   # Symbol im Menüeintrag (links)
 PADDING_LINKS_BACKSTAGE_LISTE = '18px'   # Einzug der Backstage-Listeneinträge (links)
 PADDING_LINKS_OPTIONEN_HINWEIS = '26px'   # Einzug des Optionen-Hinweises (links)
@@ -753,7 +754,6 @@ SONDERZEICHEN_ZELLEN_REIHEN, SONDERZEICHEN_SONDER_ZEILEN, SONDERZEICHEN_KOPF_ZEI
 SUCHEN_KNOPF_ZUGABE, SUCHEN_ELEMENTE_ZUGABE = 2, 8
 # Kopf- und Fußzeile direkt auf dem Blatt bearbeiten (Felder über dem Kopf- und Fußbereich)
 KOPFFUSS_FELD_HOEHE_MM = 10          # Höhe des Textfeldes
-KOPFFUSS_KOPF_OBEN_MM = 8            # Kopfzeile: Abstand von der oberen Blattkante (wie die Seite sie zeichnet)
 KOPFFUSS_FUSS_VON_UNTEN_MM = 18      # Fußzeile: Oberkante des Feldes über der unteren Blattkante
 KOPFFUSS_LINIE_ABSTAND = 6           # gestrichelte Linie unter dem Kopf- bzw. über dem Fußfeld
 KOPFFUSS_LINIE_HOEHE = 3             # Höhe der Fläche, in deren Mitte die Linie liegt
@@ -766,12 +766,17 @@ KOPFFUSS_SPEICHERN_MS = 200          # Pause nach dem Tippen, bevor der Text in 
 KOPFFUSS_LEISTE_ABSTAND = 6          # Leiste mit den Seitenzahl-Knöpfen neben dem Etikett
 KOPFFUSS_KACHEL = (92, 80)           # Kachel einer Position im Feld „Seitenzahl einfügen“ (Breite, Höhe)
 KOPFFUSS_KACHEL_BILD = (40, 50)      # Seitenbildchen auf der Kachel
-KOPFFUSS_NUMMER_MAX = 99999          # größter Startwert der Seitennummerierung
+SEITENZAHL_KACHEL = (92, 96)         # Seitenbildchen in der Galerie „Seitenzahl ▾“ (Breite, Höhe)
+SEITENZAHL_SPALTEN = 5               # Kacheln je Reihe dieser Galerie
+KOPFZEILEN_LINIE_KACHEL = (120, 14)  # Strichbild im Menü „Kopfzeilen ▾“
+KOPFZEILEN_GALERIE_HOEHE = 620       # ab dieser Höhe rollt die Linienliste, damit sie unter dem Band aufklappt
+KOPFFUSS_NUMMER_MAX = 99999        # größter Startwert der Seitennummerierung
 KOPFFUSS_HINWEIS_MS = 4000           # Dauer eines Hinweises in der Statusleiste
 DECKBLATT_HINWEIS_MS = 6000          # Dauer des Hinweises nach dem Einfügen eines Deckblatts
 DECKBLATT_SPALTEN = 4                # Seitenbilder je Zeile der Deckblatt-Galerie
 DECKBLATT_KACHEL = (130, 184)        # Seitenbild eines Deckblatts in der Galerie (Breite, Höhe)
 DECKBLATT_GALERIE_HOEHE = 640        # ab dieser Höhe rollt die Deckblatt-Galerie (einschließlich ihrer Fußzeile)
+WASSERZEICHEN_GALERIE_HOEHE = 620    # ab dieser Höhe rollt die Wasserzeichen-Galerie, damit sie unter dem Band aufklappt
 KOPFFUSS_BILD_HOEHE_MM = 12          # größte Höhe eines Bildes beim Einfügen in Kopf- oder Fußzeile (danach frei veränderbar)
 
 # Feinschliff der Oberfläche: Flächen als Karten, Reiter als Pillen, weiche Knöpfe, Blattschatten, Lineale an der Seite
@@ -832,3 +837,19 @@ HOEHE_DIAGRAMMLISTE_MAX, HOEHE_DIAGRAMMLISTE_MIN, DIAGRAMMLISTE_ZUGABE_HOCH = 30
 STIFT_FORMSTIL_MAX, ANTEIL_STIFT_FORMSTIL = 2.5, 0.6                                  # Linie im Bildchen eines Formstils: breiteste Linie, Anteil der Strichstärke
 SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT = 15.0, 9.0              # Schrift einer Formatvorlage in Kachel und Liste
 SCHRIFT_VORLAGENKACHEL_VORGABE_PT, FAKTOR_SCHRIFT_VORLAGENKACHEL = 10, 0.8            # … Größe ohne eigene Angabe, Verkleinerung gegenüber dem Dokument
+HOEHE_UMSCHLAG_EMPFAENGER = 110                       # Seitenleiste „Umschläge“: Feld der Empfängeranschrift
+HOEHE_UMSCHLAG_ABSENDER = 80                          # … Feld der Absenderanschrift
+HOEHE_UMSCHLAG_VORSCHAU, HOEHE_UMSCHLAG_VORSCHAU_KLEIN = 120, 100                      # … Vorschau und Einzug in der Leiste, Vorschau in den Umschlagoptionen
+GROESSE_ZUFUHR_BILD, GROESSE_ZUFUHR_KNOPF = (28, 40), (44, 52)                         # Zufuhrmethode: Bild und Knopf darum
+STIFT_UMSCHLAG = 1                                    # Linien der Umschlagbilder
+TEILER_UMSCHLAG_MARKE, TEILER_UMSCHLAG_MARKE_OBEN, TEILER_UMSCHLAG_MARKE_RAND = 7, 20, 5    # Briefmarke im Umschlagbild: Größe, Abstand oben, Abstand rechts (Umschlaghöhe geteilt durch)
+TEILER_EINZUG_PFEIL_BREITE, TEILER_EINZUG_PFEIL_HOEHE = 5, 10                              # Pfeil im Einzugsbild: halbe Breite, Höhe (Bildbreite bzw. -höhe geteilt durch)
+ICON_PFEIL_TITEL = 12                                 # Pfeil „▾“ am Titelmenü eines Bereichs der rechten Seitenleiste
+
+# Rahmenloses Hauptfenster (Fensterpunkte wie macOS, Kanten zum Ziehen der Größe)
+GROESSE_FENSTERPUNKT = 12                    # Durchmesser eines Fensterpunkts (schließen, minimieren, maximieren)
+ABSTAND_FENSTERPUNKTE = 8                    # Abstand zwischen den Fensterpunkten
+RAND_FENSTERPUNKTE = (12, 0, 8, 0)           # Rand der Punktgruppe in der Dokumentreiterleiste
+ZEICHEN_FENSTERPUNKT = 3                     # halbe Länge des Zeichens im Punkt beim Darüberfahren
+STIFT_FENSTERPUNKT = 1.4                     # Strichbreite dieses Zeichens
+BREITE_FENSTERKANTE = 6                      # Breite des Streifens am Fensterrand, an dem die Größe gezogen wird

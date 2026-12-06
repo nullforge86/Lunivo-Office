@@ -203,6 +203,7 @@ class FreiesObjekt:
     daten: dict = field(default_factory=dict)
     alt_text: str = ""
     wiederholen: str = ""                # "" | kopf | fuss: gehört zur Kopf- bzw. Fußzeile des Abschnitts seines Ankers und steht auf jedem seiner Blätter
+    versteckt: bool = False              # im Auswahlbereich ausgeblendet: bleibt im Dokument, wird aber nicht gesetzt und nicht gedruckt
 
 
 @dataclass

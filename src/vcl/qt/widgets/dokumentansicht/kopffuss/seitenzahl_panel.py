@@ -1,4 +1,4 @@
-"""Aufklappfeld „Seitenzahl einfügen“: Format, Position (Kacheln mit Seitenbildchen), „Übernehmen für“ und OK.
+"""Aufklappfeld von „Seitenzahlenformat“ und „Seitenzahl einfügen“: Format, Position (Kacheln mit Seitenbildchen), „Übernehmen für“ und OK.
 
 Welche Formate, Positionen und Bereiche es gibt, steht in ``writer`` (``blattklappen``, ``seitenzahl.muster``); das Feld zeigt sie nur an und
 meldet die Wahl mit ``uebernommen``."""
@@ -8,12 +8,10 @@ from PySide6.QtCore import QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QIcon, QPainter, QPixmap
 from PySide6.QtWidgets import QButtonGroup, QComboBox, QLabel, QWidget, QWidgetAction
 
-import vcl.qt.widgets.bausteine.interaktion as _option
 from writer.anbindung import muster_aus_seitenzahl
 from writer.funktionen.kopffuss import blattklappen as K, blatttexte as T
 from vcl.qt.widgets.bausteine.abstaende import KOPFFUSS_KACHEL, KOPFFUSS_KACHEL_BILD
-from vcl.qt.widgets.bausteine.farben import papierpanel
-from vcl.qt.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.qt.widgets.bausteine.interaktion import knopf_knopf as knopf, option_option as option, werkzeugknopf
 from vcl.qt.widgets.menues.vorschaubilder import seitenzahl_zeichner
 from vcl.qt.widgets.bausteine.zustaende import reihe, spalte
 from vcl.qt.widgets.menues.dropdown import MenueListe
@@ -37,10 +35,9 @@ class SeitenzahlPanel(MenueListe):
         self.bereich = self._bereiche(v)
         fuss = reihe("kein")
         fuss.addStretch(1)
-        ok = werkzeugknopf("standard", T.PANEL_OK, aktion=self._ok, flach=False)
+        ok = knopf("standard", T.PANEL_OK, aktion=self._ok, standard=True)
         fuss.addWidget(ok)
         v.addLayout(fuss)
-        papierpanel(self, inhalt, ok)                            # gehört zur Leiste auf dem weißen Papier: unabhängig vom Thema
         aktion = QWidgetAction(self)
         aktion.setDefaultWidget(inhalt)
         self.addAction(aktion)
@@ -66,7 +63,7 @@ class SeitenzahlPanel(MenueListe):
         bereich = {}
         h = reihe("inhalt")
         for schluessel, text in K.BEREICHE:
-            bereich[schluessel] = _option.option("standard", text, an=schluessel == K.BEREICH_VORGABE, gruppe=gruppe)
+            bereich[schluessel] = option("standard", text, an=schluessel == K.BEREICH_VORGABE, gruppe=gruppe)
             h.addWidget(bereich[schluessel])
         v.addLayout(h)
         return bereich
@@ -83,6 +80,12 @@ class SeitenzahlPanel(MenueListe):
             p.end()
             k.setIcon(QIcon(bild))
             k.setIconSize(QSize(breite, hoehe))
+
+    def stand_setzen(self, text: str, zahlenart: str, ausrichtung: str) -> None:
+        """Format und Position vorwählen, die die Zeile gerade trägt."""
+        formate = [tuple(self.format.itemData(i)) for i in range(self.format.count())]
+        self.format.setCurrentIndex(K.format_vorwahl(formate, text, zahlenart))
+        self.kacheln.get(ausrichtung, self.kacheln[K.POSITION_VORGABE]).setChecked(True)
 
     def _ok(self) -> None:
         position = next(s for s, k in self.kacheln.items() if k.isChecked())

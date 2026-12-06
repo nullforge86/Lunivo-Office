@@ -36,11 +36,12 @@ from core.bearbeitung.operationen import TextTeil
 from core.bearbeitung.protokoll import Verlauf, schritt
 from core.bearbeitung.operationen import ZusatzTeil
 from core.bearbeitung.operationen import ZwischenablageTeil
+from core.bearbeitung.operationen import SchutzTeil
 
 _FELDER = ("abschnitte", "vorlagen", "listen", "kommentare", "noten", "objekte", "ressourcen", "quellen", "eigenschaften", "standardformat")
 
 
-class Bearbeitungssitzung(TextTeil, SuchTeil, ZwischenablageTeil, FormatTeil, TabellenTeil, ObjektTeil, AbschnittTeil, ZusatzTeil, ErsatzTeil, AuswahlTeil, Verlauf):
+class Bearbeitungssitzung(SchutzTeil, TextTeil,SuchTeil, ZwischenablageTeil, FormatTeil, TabellenTeil, ObjektTeil, AbschnittTeil, ZusatzTeil, ErsatzTeil, AuswahlTeil, Verlauf):
     def __init__(self, dokument: Dokument | None = None):
         self.dokument = dokument or neues_dokument()
         anfang = self.dokument.anfang()

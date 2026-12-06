@@ -46,6 +46,11 @@ def objektliste(kennung: int) -> list[tuple[int, str, int, str]]:
     return list(_befehle.objektliste(kennung))
 
 
+def versteckte_objekte(kennung: int) -> tuple[int, ...]:
+    """Die Ids der ausgeblendeten frei positionierten Objekte."""
+    return _befehle.versteckte_objekte(kennung)
+
+
 def tabellenstellen(kennung: int) -> list[int]:
     """Die Stellen der Tabellenanfänge aller Tabellen (auch geschachtelter), aufsteigend."""
     return list(_befehle.tabellenstellen(kennung))

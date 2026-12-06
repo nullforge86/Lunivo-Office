@@ -35,7 +35,9 @@ def verknuepfung_setzen(seite: PageSettings, was: str, an: bool) -> None:
 
 def leeren(seite: PageSettings, felder: tuple[str, ...]) -> None:
     for f in felder:
-        setattr(seite, f, getattr(seite, f).kopie(""))
+        zeile = getattr(seite, f).kopie("")
+        zeile.linie, zeile.linie_farbe = "", ""
+        setattr(seite, f, zeile)
 
 
 def abstand_mm(seite: PageSettings, zone: str) -> float:

@@ -70,7 +70,7 @@ class FormToolsBefehle:
         return ok
 
     def formPunkteBearbeiten(self, k=None):
-        """„Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/qt/rendering/formen/katalog/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
+        """„Punkte bearbeiten“: die gewählte Form wird zur Freiform (Kern: ``core/geometrie/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
         Punkte zum Ziehen; Rechtsklick/Entf löscht einen Punkt, Doppelklick auf eine Kante fügt einen ein, Esc beendet."""
         if self._form() is None:
             return self._form_hinweis()
