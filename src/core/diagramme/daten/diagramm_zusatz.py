@@ -1,6 +1,6 @@
 """Diagramm: Elemente (Diagrammelemente-Liste) und die Daten-Schlüssel der Teilformate; gezeichnet wird im Kern. Keine Oberfläche.
 
-Die Daten des Diagramms (``a["daten"]``) kennen zusätzlich zu den Angaben aus ``vcl/qt/rendering/diagramme/diagramm.py``:
+Die Daten des Diagramms (``a["daten"]``) kennen zusätzlich zu den Angaben aus ``vcl/oberflaeche/rendering/diagramme/diagramm.py``:
 ``elemente``      {achsen, achsentitel, datentabelle, fehlerindikatoren, gitter, trendlinie: bool} — fehlt ein Schlüssel, gilt ``STANDARD_ELEMENTE``;
                   Titel, Legende (mit Lage) und Datenbeschriftungen liegen weiter in ``titel_an``, ``legende``/``legende_pos``, ``labels``;
 ``ausgeblendet``  {"reihen": [Namen], "rubriken": [Namen]} (Diagrammfilter);

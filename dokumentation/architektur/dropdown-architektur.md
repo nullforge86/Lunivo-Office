@@ -8,10 +8,10 @@ Jede Stufe baut auf der vorherigen auf.
 
 | Stufe | Quelle | Datei |
 |---|---|---|
-| 1 Öffnungsverhalten (Lage in Fenster und Bildschirm) | `PopupVerhalten`, `popup_klemmen` | `vcl/qt/widgets/menues/dropdown/popup_lage.py` |
-| 2 Maße (Zeilenhöhe, Feldhöhe, Breiten, Kacheln) | Konstanten `DROPDOWN_*`, `PADDING_MENUE*` | `vcl/qt/widgets/bausteine/abstaende/mass.py` |
-| 3 Aussehen (Farbe, Rand, Radius, Pfeil, Auswahl, Zeilen, Kacheln, Popup-Rahmen) | Themenregeln, Eigenschaften `variante`, `dropdownZeile`, `dropdownKachel`, `dropdownFenster`, `dropdownTitel`, `dropdownKopf`, `dropdownLink` | `vcl/qt/widgets/bausteine/farben/thema/thema.py` |
-| 4 Bausteine | siehe Abschnitt 2 | `vcl/qt/widgets/menues/dropdown/` |
+| 1 Öffnungsverhalten (Lage in Fenster und Bildschirm) | `PopupVerhalten`, `popup_klemmen` | `vcl/oberflaeche/widgets/menues/dropdown/popup_lage.py` |
+| 2 Maße (Zeilenhöhe, Feldhöhe, Breiten, Kacheln) | Konstanten `DROPDOWN_*`, `PADDING_MENUE*` | `vcl/oberflaeche/widgets/bausteine/abstaende/mass.py` |
+| 3 Aussehen (Farbe, Rand, Radius, Pfeil, Auswahl, Zeilen, Kacheln, Popup-Rahmen) | Themenregeln, Eigenschaften `variante`, `dropdownZeile`, `dropdownKachel`, `dropdownFenster`, `dropdownTitel`, `dropdownKopf`, `dropdownLink` | `vcl/oberflaeche/widgets/bausteine/farben/thema/thema.py` |
+| 4 Bausteine | siehe Abschnitt 2 | `vcl/oberflaeche/widgets/menues/dropdown/` |
 
 ## 2. Komponenten, Basis, Quelle von Design und Konfiguration
 

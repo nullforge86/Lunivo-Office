@@ -10,9 +10,9 @@ Unter *Ansicht ▸ Oberfläche ▸ Benutzeroberfläche* wählst du zwischen zwei
 
 Das Register zeigt von Haus aus acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. *Sendungen* gibt es auch, ist aber ausgeblendet. Du kannst den Reiter unter *Register anpassen* einblenden. Außerdem tauchen Kontext-Reiter auf, sobald du ein passendes Objekt im Dokument auswählst.
 
-![Die Oberfläche hell: Register Start, Seitenleiste links und rechts, Seite in der Mitte](../../ressourcen/bilder/qt-uebersicht.png)
+![Die Oberfläche hell: Register Start, Seitenleiste links und rechts, Seite in der Mitte](../../ressourcen/bilder/uebersicht.png)
 
-![Dieselbe Oberfläche im dunklen Thema](../../ressourcen/bilder/qt-uebersicht-dunkel.png)
+![Dieselbe Oberfläche im dunklen Thema](../../ressourcen/bilder/uebersicht-dunkel.png)
 
 ## Das Menü und der Schnellzugriff
 
@@ -42,11 +42,11 @@ Auf einem Wort schaut das Programm auch dann nach, wenn du noch gar nicht geprü
 
 Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie verschwinden wieder, wenn du die Tabelle verlässt. Genauso gibt es Bildtools, Zeichentools, Texttools, Diagrammtools, SmartArt-Design, Kopf- und Fußzeile sowie Mailings. Wie das zusammenhängt, steht in [Aufbau des Bandes](../architektur/aufbau-band.md).
 
-![Kontext-Reiter Tabellentools mit Tabellenstil, wenn der Zeiger in einer Tabelle steht](../../ressourcen/bilder/qt-tabellentools.png)
+![Kontext-Reiter Tabellentools mit Tabellenstil, wenn der Zeiger in einer Tabelle steht](../../ressourcen/bilder/tabellentools.png)
 
-![Kontext-Reiter SmartArt-Design und Zeichentools bei markiertem SmartArt, mit Rahmen, Griffen und Schnellleiste](../../ressourcen/bilder/qt-smartart.png)
+![Kontext-Reiter SmartArt-Design und Zeichentools bei markiertem SmartArt, mit Rahmen, Griffen und Schnellleiste](../../ressourcen/bilder/smartart.png)
 
-![Kontext-Reiter Zeichentools bei einer markierten Form](../../ressourcen/bilder/qt-formtools.png)
+![Kontext-Reiter Zeichentools bei einer markierten Form](../../ressourcen/bilder/formtools.png)
 
 ## Gruppen und Formatvorlagen
 

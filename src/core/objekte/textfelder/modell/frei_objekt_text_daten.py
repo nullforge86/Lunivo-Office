@@ -1,4 +1,4 @@
-"""Frei objekt text daten: aus ``vcl.qt.rendering.textfelder.frei_objekt_text`` herausgelöst."""
+"""Frei objekt text daten: aus ``vcl.oberflaeche.rendering.textfelder.frei_objekt_text`` herausgelöst."""
 from core.layout.drucklayout.ausgabe import ZEICHEN_SCHLUESSEL
 
 

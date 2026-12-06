@@ -16,7 +16,7 @@ dev = ["pytest>=8", "ruff>=0.5"]
 offline = ["argostranslate>=1.9"]
 
 [project.scripts]
-lunivo-writer = "vcl.qt.fenster.app:main"
+lunivo-writer = "vcl.oberflaeche.fenster.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

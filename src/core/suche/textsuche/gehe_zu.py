@@ -1,5 +1,5 @@
 """„Gehe zu“: Sprungziele im Dokument — Seite, Zeile (Absatz), Überschrift, Textmarke, Kommentar, Fußnote, Endnote, Tabelle, Bild,
-Beschriftung, Abschnitt. Die Oberfläche ist der Reiter „Gehe zu“ im Feld „Suchen und ersetzen“ (vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen_feld.py).
+Beschriftung, Abschnitt. Die Oberfläche ist der Reiter „Gehe zu“ im Feld „Suchen und ersetzen“ (vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen_feld.py).
 
 Alle Stellen sind Zeichenstellen im Rohtext (Absätze durch ein Zeichen getrennt). ``k`` ist der ``Kontext`` des Dokuments."""
 from __future__ import annotations

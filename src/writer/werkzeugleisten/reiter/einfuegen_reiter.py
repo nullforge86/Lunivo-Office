@@ -1,7 +1,7 @@
 """Reiter „Einfügen“ in der Anordnung der WPS-Vorlage: Jeder Abschnitt zwischen zwei Trennstrichen der Vorlage ist eine Gruppe
 (im schmalen Band ein Sammel-Symbol): Seiten | Tabelle bis WPSArt | Symbol, Gleichung | Kommentar, Umschläge | Hyperlink, Lesezeichen |
 Schnellbausteine, Datei, Initial.
-Die Klappmenüs baut ``vcl/qt/fenster/befehle/hauptreiter/einfuegen.py`` (``menue_…Klappe``). Keine Gruppe „Weitere“: was die Vorlage nicht im Band hat, steht in
+Die Klappmenüs baut ``vcl/oberflaeche/fenster/befehle/hauptreiter/einfuegen.py`` (``menue_…Klappe``). Keine Gruppe „Weitere“: was die Vorlage nicht im Band hat, steht in
 den Klappen (Bildschirmfoto und Piktogramm unter Bild, Text aus Datei unter Objekt, eigene Form unter
 Formen); die Tabellen-Eigenschaften im Kontext-Reiter Tabelle."""
 from __future__ import annotations

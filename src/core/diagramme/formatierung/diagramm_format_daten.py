@@ -1,4 +1,4 @@
-"""Diagramm format daten: aus ``vcl.qt.rendering.diagramme.diagramm_format`` herausgelöst."""
+"""Diagramm format daten: aus ``vcl.oberflaeche.rendering.diagramme.diagramm_format`` herausgelöst."""
 from __future__ import annotations
 from core.textsatz import FontSpec
 

@@ -2,9 +2,9 @@
 
 Lunivo Office ist eine Desktop-Anwendung, die mit Python 3.12 und PySide6 (Qt Widgets) entwickelt wird. Eine Weboberfläche gibt es nicht. Das frühere Paket `lunivo_writer` ist nicht mehr Bestandteil des Projekts.
 
-Aus dem Quellcode lässt sich Lunivo mit `python3 main.py` oder `./skripte/starten-qt.sh` starten. Nach der Installation steht der Befehl `lunivo-writer` zur Verfügung. Der zugehörige Einstiegspunkt `vcl.qt.fenster.app:main` ist in der `pyproject.toml` definiert.
+Aus dem Quellcode lässt sich Lunivo mit `python3 main.py` oder `./skripte/starten.sh` starten. Nach der Installation steht der Befehl `lunivo-writer` zur Verfügung. Der zugehörige Einstiegspunkt `vcl.oberflaeche.fenster.app:main` ist in der `pyproject.toml` definiert.
 
-Die Datei `main.py` fügt das Verzeichnis `src/` zum Python-Suchpfad hinzu, aktiviert den Importwächter (`framework/pruefung/importe.py`) und startet anschließend `vcl/qt/fenster/app.py`. Sie dient ausschließlich dem Programmstart und enthält keine Dokumentlogik.
+Die Datei `main.py` fügt das Verzeichnis `src/` zum Python-Suchpfad hinzu, aktiviert den Importwächter (`framework/pruefung/importe.py`) und startet anschließend `vcl/oberflaeche/fenster/app.py`. Sie dient ausschließlich dem Programmstart und enthält keine Dokumentlogik.
 
 ## Schichten unter `src/`
 
@@ -57,17 +57,17 @@ ressourcen/        Symbole (`icons/`: `lunivo-hybrid/`, `symbole.json`, `symbolk
 dokumentation/     benutzerhandbuch/, architektur/, entwicklung/, konzepte/
 werkzeuge/         erstellung/ (Inventar, Bildschirmfotos, .deb), symbole/
 installationspakete/  PyInstaller-Spezifikation und Anleitungen für Linux, Windows und macOS
-skripte/           `starten-qt.sh`, `schrift-holen.sh`, `stimme-holen.sh`
+skripte/           `starten.sh`, `schrift-holen.sh`, `stimme-holen.sh`
 ```
 
 ## Richtung der Abhängigkeiten
 
 ```text
-Benutzereingabe → vcl/qt → writer (bzw. pdf, praesentation) → framework → core
-core → framework (Zustand, Ereignis) → writer → vcl/qt (Darstellung)
+Benutzereingabe → vcl/oberflaeche → writer (bzw. pdf, praesentation) → framework → core
+core → framework (Zustand, Ereignis) → writer → vcl/oberflaeche (Darstellung)
 ```
 
-Qt wird ausschließlich innerhalb von `vcl/qt/` verwendet. Alle übrigen Schichten (`core`, `framework`, `filter`, `system`, `writer`, `pdf` und `praesentation`) arbeiten unabhängig von Qt.
+Qt wird ausschließlich innerhalb von `vcl/oberflaeche/` verwendet. Alle übrigen Schichten (`core`, `framework`, `filter`, `system`, `writer`, `pdf` und `praesentation`) arbeiten unabhängig von Qt.
 
 Für die Abhängigkeiten zwischen den Schichten gelten feste Regeln. Der Dokumentenkern (`core`) importiert ausschließlich eigene Module. Das Framework darf auf `core`, `filter` und `system` zugreifen.
 
@@ -80,17 +80,17 @@ Die Einhaltung dieser Regeln wird über den Syntaxbaum des Quellcodes geprüft, 
 ## Einstiegspunkte
 
 - **Banddefinition:** `src/system/ressourcen/register.json`. Die einzelnen Reiter befinden sich unter `src/writer/werkzeugleisten/reiter/`. Der Zusammenbau erfolgt in `src/writer/werkzeugleisten/reiterplan/plan.py`. Die Kontext-Reiter liegen unter `src/writer/kontextmenues/`.
-- **Darstellung des Bands in Qt:** `src/vcl/qt/widgets/ribbon/` enthält `band_leiste.py` und die Ordner der einzelnen Funktionsbereiche. Die zugehörigen Befehle befinden sich unter `src/vcl/qt/fenster/befehle/`.
-- **Programmfenster:** `src/vcl/qt/fenster/fenster/programmfenster.py`. Die Synchronisierung zwischen Dokument, Registerband und Statusleiste übernimmt `dokument_sync.py` im selben Verzeichnis.
-- **Dokumentfenster:** Die Zeichenfläche befindet sich in `src/vcl/qt/widgets/dokumentansicht/ansicht/dokument_ansicht.py`. Für die Bedienung ist `src/vcl/qt/widgets/dokumentansicht/bearbeitung/kern_editor.py` zuständig.
-- **Baukasten der Oberfläche:** `src/vcl/qt/widgets/bausteine/`. Die zugehörigen Regeln sind in [baukasten.md](entwicklung/baukasten.md) beschrieben.
+- **Darstellung des Bands in Qt:** `src/vcl/oberflaeche/widgets/ribbon/` enthält `band_leiste.py` und die Ordner der einzelnen Funktionsbereiche. Die zugehörigen Befehle befinden sich unter `src/vcl/oberflaeche/fenster/befehle/`.
+- **Programmfenster:** `src/vcl/oberflaeche/fenster/fenster/programmfenster.py`. Die Synchronisierung zwischen Dokument, Registerband und Statusleiste übernimmt `dokument_sync.py` im selben Verzeichnis.
+- **Dokumentfenster:** Die Zeichenfläche befindet sich in `src/vcl/oberflaeche/widgets/dokumentansicht/ansicht/dokument_ansicht.py`. Für die Bedienung ist `src/vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/kern_editor.py` zuständig.
+- **Baukasten der Oberfläche:** `src/vcl/oberflaeche/widgets/bausteine/`. Die zugehörigen Regeln sind in [baukasten.md](entwicklung/baukasten.md) beschrieben.
 - **Laden und Speichern:** `src/framework/dokumentverwaltung/dateizugriff/` mit den Dateien `modell_laden.py`, `modell_speichern.py` und `sicher_schreiben.py`. Die Verarbeitung der einzelnen Dateiformate befindet sich unter `src/filter/`.
-- **Optionen:** `src/vcl/qt/widgets/dialoge/optionen/optionen.py` und `optionen_seiten/`.
+- **Optionen:** `src/vcl/oberflaeche/widgets/dialoge/optionen/optionen.py` und `optionen_seiten/`.
 - **Integriertes Handbuch:** `src/system/ressourcen/handbuch.md`.
 
 ## Abhängigkeiten, Prüfungen, Plattformen
 
-- **Pakete:** Die benötigten Python-Pakete sind in `pyproject.toml` definiert. `requirements.txt` enthält dieselben Abhängigkeiten für `./skripte/starten-qt.sh` und pip. Mit `uv sync --frozen --extra dev` lässt sich die in `uv.lock` festgelegte Entwicklungsumgebung reproduzieren. Qt wird über die Pakete `PySide6-Essentials`, `PySide6-Addons` und `PySide6-Pdf` eingebunden.
+- **Pakete:** Die benötigten Python-Pakete sind in `pyproject.toml` definiert. `requirements.txt` enthält dieselben Abhängigkeiten für `./skripte/starten.sh` und pip. Mit `uv sync --frozen --extra dev` lässt sich die in `uv.lock` festgelegte Entwicklungsumgebung reproduzieren. Qt wird über die Pakete `PySide6-Essentials`, `PySide6-Addons` und `PySide6-Pdf` eingebunden.
 - **Python:** Das Projekt verwendet Python 3.12. Auch die Installationspakete werden mit dieser Version erstellt.
 - **Installationspakete:** Der GitHub-Actions-Workflow `.github/workflows/build-installers.yml` erstellt Debian-Pakete, Windows-Installationsprogramme, macOS-Abbilder und portable Archive. Weitere Informationen stehen unter [installationspakete/README.md](../installationspakete/README.md).
 - **Protokollierung:** Fehler beim Laden, Speichern und Prüfen werden in `logs/lunivo.log` im Zwischenspeicherverzeichnis des Benutzers festgehalten. Zuständig dafür ist `system/plattform/protokoll.py`.

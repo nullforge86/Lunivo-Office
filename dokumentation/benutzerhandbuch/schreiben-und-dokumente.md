@@ -12,9 +12,9 @@ Unter `☰ Menü → Neu` legst du ein leeres Dokument an oder suchst dir eine V
 
 DOCX, ODT, RTF und TXT kann Lunivo öffnen und speichern. DOTX, DOCM und FODT lassen sich öffnen, aber nicht im selben Format wieder speichern. PDF und PNG gibt es nur als Ausgabe, eine PDF-Datei kannst du in Lunivo nicht öffnen. Was genau unterstützt wird und wo es hakt, steht in [Speichern und Dateiformate](speichern.md).
 
-![Das Datei-Menü mit Informationen zum Dokument](../../ressourcen/bilder/qt-datei.png)
+![Das Datei-Menü mit Informationen zum Dokument](../../ressourcen/bilder/datei.png)
 
-![Das Datei-Menü im dunklen Thema](../../ressourcen/bilder/qt-datei-dunkel.png)
+![Das Datei-Menü im dunklen Thema](../../ressourcen/bilder/datei-dunkel.png)
 
 ## Drucken
 

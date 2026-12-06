@@ -1,7 +1,7 @@
 """Startwächter der Schichtensperre: ein ``sys.meta_path``-Finder, der bei jedem erstmaligen Import prüft, ob der importierende Modulname die
 Richtungstabelle (``sperre.regeln``) einhält.
 
-Qt ist nur in ``vcl.qt`` erlaubt, die übrigen Schichten dürfen nur in die erlaubten Richtungen importieren. Ein Verstoß bricht mit
+Qt ist nur in ``vcl.oberflaeche`` erlaubt, die übrigen Schichten dürfen nur in die erlaubten Richtungen importieren. Ein Verstoß bricht mit
 einer eindeutigen Fehlermeldung ab. Module auf ``sperre.uebergang.NOCH_NICHT_UMGESTELLT`` sind vorübergehend ausgenommen; die Liste wird nur kleiner
 und ist im letzten Umbau-Schritt leer."""
 from __future__ import annotations

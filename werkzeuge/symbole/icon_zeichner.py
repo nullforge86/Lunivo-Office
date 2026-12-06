@@ -20,8 +20,8 @@ from PySide6.QtWidgets import (
     QTabWidget, QToolBar, QWidget,
 )
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, os.pardir, "src"))   # das Raster der Anwendung (Layouts)
-from vcl.qt.widgets.bausteine.zustaende.formular_gitter import FormularGitter as _Formular
-from vcl.qt.widgets.bausteine.abstaende.raster import RasterSpalte, RasterZeile
+from vcl.oberflaeche.widgets.bausteine.zustaende.formular_gitter import FormularGitter as _Formular
+from vcl.oberflaeche.widgets.bausteine.abstaende.raster import RasterSpalte, RasterZeile
 
 
 class Formular(_Formular):

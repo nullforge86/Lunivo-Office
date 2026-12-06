@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Nimmt die Bilder der Qt-Oberfläche für das README auf (ohne Bildschirm, QT_QPA_PLATFORM=offscreen).
 
-    python3 werkzeuge/erstellung/bildschirmfotos.py            schreibt ressourcen/bilder/qt-*.png und rechtsklick.png
+    python3 werkzeuge/erstellung/bildschirmfotos.py            schreibt ressourcen/bilder/*.png und rechtsklick.png
     python3 werkzeuge/erstellung/bildschirmfotos.py --zusatz   nur Abschnitte, SmartArt, Formen, Tabellen, Überprüfen, Rechtsklick
 """
 import os
@@ -25,10 +25,10 @@ import framework  # noqa: F401,E402  (meldet dem Kern seine Orte an)
 from PySide6.QtCore import QEventLoop, QTimer  # noqa: E402
 from PySide6.QtWidgets import QApplication  # noqa: E402
 
-from vcl.qt.widgets.dialoge.optionen import OptionenDialog  # noqa: E402
-from vcl.qt.fenster.fenster.programmfenster import MainWindow  # noqa: E402
-from vcl.qt.widgets.bausteine.farben.thema.thema.thema import apply_theme  # noqa: E402
-from vcl.qt.widgets.bausteine.symbole import symbole  # noqa: E402
+from vcl.oberflaeche.widgets.dialoge.optionen import OptionenDialog  # noqa: E402
+from vcl.oberflaeche.fenster.fenster.programmfenster import MainWindow  # noqa: E402
+from vcl.oberflaeche.widgets.bausteine.farben.thema.thema.thema import apply_theme  # noqa: E402
+from vcl.oberflaeche.widgets.bausteine.symbole import symbole  # noqa: E402
 
 BRIEF = """Anna Meyer
 Bahnhofstraße 12
@@ -110,22 +110,22 @@ def main():
         reiter(w, "Start")
         w.sidebar.setVisible(True)
         warte(1500)
-        foto(w, f"qt-uebersicht{suffix}.png")
+        foto(w, f"uebersicht{suffix}.png")
         reiter(w, "Schreibhilfe")
         warte(200)
-        foto(w, f"qt-schreibhilfe{suffix}.png")
+        foto(w, f"schreibhilfe{suffix}.png")
         w.backstage_oeffnen("info")
         warte(200)
-        foto(w, f"qt-datei{suffix}.png")
+        foto(w, f"datei{suffix}.png")
         w.backstage_zu()
         schliessen(w)
     w = fenster(app, "light", LANG)
     w.befehle.tun("spaltenSetzen:[2]") if w.befehle.hat("spaltenSetzen") else None
     reiter(w, "Seitenlayout")
     warte(600)
-    foto(w, "qt-spalten.png")
+    foto(w, "spalten.png")
     schliessen(w)
-    for seite, name in (("lesehilfe", "qt-optionen-lesehilfe.png"), ("schriften", "qt-optionen-schriften.png")):
+    for seite, name in (("lesehilfe", "optionen-lesehilfe.png"), ("schriften", "optionen-schriften.png")):
         w = fenster(app, "light")
         d = OptionenDialog(w, seite)
         d.resize(1100, 760)
@@ -141,8 +141,8 @@ def zusatzbilder(app):
     """Abschnitte, SmartArt, Form- und Tabellenwerkzeuge, Überprüfen (Vergleichen)."""
     from PySide6.QtCore import QEvent, Qt
     from PySide6.QtGui import QKeyEvent
-    from vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt import aendern as frei_objekt_aendern
-    from vcl.qt.widgets.objektwerkzeuge.freiobjekte import smartart_bedienung as SA
+    from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte.frei_objekt import aendern as frei_objekt_aendern
+    from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import smartart_bedienung as SA
 
     w = fenster(app, "light")
     w.sidebar.setVisible(False)                                                   # Platz für das Querformat des zweiten Abschnitts
@@ -152,7 +152,7 @@ def zusatzbilder(app):
     ps = ed.abschnitt_seite(); ps.set_orientation(True); ed.seiteneinrichtung_geaendert(ps)
     reiter(w, "Abschnitt")
     warte(400)
-    foto(w, "qt-abschnitte.png")
+    foto(w, "abschnitte.png")
     schliessen(w)
 
     w = fenster(app, "light", "Unser Vorgehen in vier Schritten:\n")
@@ -161,7 +161,7 @@ def zusatzbilder(app):
     w._sync_format()
     reiter(w, "SmartArt-Design")
     warte(400)
-    foto(w, "qt-smartart.png")
+    foto(w, "smartart.png")
     schliessen(w)
 
     w = fenster(app, "light", "Formen im Text:\n")
@@ -171,7 +171,7 @@ def zusatzbilder(app):
     w._sync_format()
     reiter(w, "Zeichentools")
     warte(400)
-    foto(w, "qt-formtools.png")
+    foto(w, "formtools.png")
     schliessen(w)
 
     w = fenster(app, "light", "Quartalszahlen:\n")
@@ -186,13 +186,13 @@ def zusatzbilder(app):
     w._sync_format()
     reiter(w, "Tabellentools")
     warte(400)
-    foto(w, "qt-tabellentools.png")
+    foto(w, "tabellentools.png")
     schliessen(w)
 
     w = fenster(app, "light")
     reiter(w, "Überprüfen")
     warte(300)
-    foto(w, "qt-ueberpruefen.png")
+    foto(w, "ueberpruefen.png")
     schliessen(w)
 
 

@@ -1,4 +1,4 @@
-"""Linie daten: aus ``vcl.qt.rendering.formen.flaechen.linie`` herausgelöst."""
+"""Linie daten: aus ``vcl.oberflaeche.rendering.formen.flaechen.linie`` herausgelöst."""
 from __future__ import annotations
 
 

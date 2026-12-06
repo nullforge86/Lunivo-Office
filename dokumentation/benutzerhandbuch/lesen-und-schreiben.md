@@ -6,7 +6,7 @@ Lesehilfen und Schreibhilfe sitzen bei Lunivo direkt neben dem Dokument. Hinweis
 
 Unter **Optionen → Lesen** stellst du Lesestufe, Papierton, Buchstaben- und Wortabstand, Zeilenluft und Zeilenfokus ein. Die Ansicht ändert sich sofort mit. Beim Drucken bleiben Papierfarbe und die übrigen Bildschirmhilfen außen vor.
 
-![Optionen, Seite Lesen: Lesestufe mit Vorschau, darunter Papierton, Buchstaben- und Wortabstand, Zeilenluft](../../ressourcen/bilder/qt-optionen-lesehilfe.png)
+![Optionen, Seite Lesen: Lesestufe mit Vorschau, darunter Papierton, Buchstaben- und Wortabstand, Zeilenluft](../../ressourcen/bilder/optionen-lesehilfe.png)
 
 Für leichteres Lesen kannst du die Schriften **OpenDyslexic**, **Lexend** und **Atkinson Hyperlegible** installieren. Fehlen sie, nimmt Lunivo die Schriften, die auf deinem System vorhanden sind. Wie du sie installierst, steht in [Erweiterungen](../entwicklung/erweiterungen.md).
 
@@ -16,9 +16,9 @@ Im Reiter **Schreibhilfe** stecken Prüfung, Wortvorhersage, AutoKorrektur, Silb
 
 Die eingebaute Prüfung erkennt unter anderem häufige Wortverwechslungen, doppelte Wörter und bestimmte Fehler in Grammatik und Zeichensetzung. Zu jedem Fund bekommst du eine Begründung, und eingesetzt wird ein Vorschlag erst, wenn du ihn auswählst. Wer es gründlicher will, kann zusätzlich LanguageTool lokal einbinden.
 
-![Reiter Schreibhilfe: Wellenlinie im Text, rechts die Karte mit dem Fund „wiedersprechen“ und den Knöpfen Zeigen und Ändern](../../ressourcen/bilder/qt-schreibhilfe.png)
+![Reiter Schreibhilfe: Wellenlinie im Text, rechts die Karte mit dem Fund „wiedersprechen“ und den Knöpfen Zeigen und Ändern](../../ressourcen/bilder/schreibhilfe.png)
 
-![Dieselbe Ansicht im dunklen Thema](../../ressourcen/bilder/qt-schreibhilfe-dunkel.png)
+![Dieselbe Ansicht im dunklen Thema](../../ressourcen/bilder/schreibhilfe-dunkel.png)
 
 ## Vorlesen
 

@@ -1,4 +1,4 @@
-"""Textfx vorgaben modell: aus ``vcl.qt.rendering.wordart.textfx_vorgaben`` herausgelöst."""
+"""Textfx vorgaben modell: aus ``vcl.oberflaeche.rendering.wordart.textfx_vorgaben`` herausgelöst."""
 from __future__ import annotations
 from core.formatierung.farben import Farbe
 

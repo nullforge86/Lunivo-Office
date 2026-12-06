@@ -1,4 +1,4 @@
-"""Formular daten: aus ``vcl.qt.rendering.textfelder.formular`` herausgelöst."""
+"""Formular daten: aus ``vcl.oberflaeche.rendering.textfelder.formular`` herausgelöst."""
 from __future__ import annotations
 import json
 from core.dokument import Position, Auswahl

@@ -1,4 +1,4 @@
-"""Smartart daten: aus ``vcl.qt.widgets.objektwerkzeuge.freiobjekte.smartart_bedienung`` herausgelöst."""
+"""Smartart daten: aus ``vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte.smartart_bedienung`` herausgelöst."""
 from __future__ import annotations
 import copy
 import re

@@ -1,4 +1,4 @@
-"""Formen daten: aus ``vcl.qt.rendering.formen.bedienung.formen`` herausgelöst."""
+"""Formen daten: aus ``vcl.oberflaeche.rendering.formen.bedienung.formen`` herausgelöst."""
 from __future__ import annotations
 from core.formatierung.farben import Farbe
 

@@ -1,7 +1,7 @@
 """Vektorbilder aus Textprogrammen (EMF und WMF, Windows-Metafiles): erkennen, Größe bestimmen und vom Kern rastern lassen – ohne Qt.
 
 Ausgewertet und gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.metafile``); die Oberfläche legt das fertige Rasterbild nur
-auf ihre Zeichenfläche (``vcl.qt.rendering.formen.bilddateien.vektor_bilder``)."""
+auf ihre Zeichenfläche (``vcl.oberflaeche.rendering.formen.bilddateien.vektor_bilder``)."""
 from __future__ import annotations
 
 import core.layout.drucklayout.ausgabe as _mf

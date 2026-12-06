@@ -1,8 +1,8 @@
 """Richtungsregeln der Architektur – eine einzige Quelle für den Importwächter und die Architekturtests.
 
-    vcl/qt  →  writer  →  framework  →  core, filter, system
+    vcl/oberflaeche  →  writer  →  framework  →  core, filter, system
 
-    vcl.qt       darf Qt, sich selbst, ``vcl``, ``writer`` und ``framework`` importieren, nie ``core``, ``filter`` oder ``system``
+    vcl.oberflaeche       darf Qt, sich selbst, ``vcl``, ``writer`` und ``framework`` importieren, nie ``core``, ``filter`` oder ``system``
     vcl          (Qt-freie Darstellungsverträge und Zeichnen) darf nur sich selbst importieren, kein Qt
     writer       Steuerung der Oberfläche: darf sich selbst, ``framework`` und ``system`` importieren, kein Qt, nie ``core``
     pdf          Steuerung des PDF-Editors: wie ``writer``; importiert weder ``writer`` noch ``praesentation``
@@ -21,7 +21,7 @@ from __future__ import annotations
 
 from framework.pruefung.uebergang import ALT_MODULE_KERN
 
-OBERFLAECHE = "vcl.qt"
+OBERFLAECHE = "vcl.oberflaeche"
 VCL = "vcl"
 WRITER = "writer"
 PDF = "pdf"
@@ -58,7 +58,7 @@ def _beginnt(modul: str, vorsatz: str) -> bool:
 
 
 def schicht_von(modul: str) -> str | None:
-    """Schicht eines Moduls (``vcl.qt``, ``vcl``, ``writer``, ``framework``, ``core``, ``system`` oder ``uebergang``); ``None`` für Fremdmodule."""
+    """Schicht eines Moduls (``vcl.oberflaeche``, ``vcl``, ``writer``, ``framework``, ``core``, ``system`` oder ``uebergang``); ``None`` für Fremdmodule."""
     if modul.split(".")[0] not in WURZELN:
         return None
     if any(_beginnt(modul, o) for o in (*UEBERGANGSORDNER, *ALT_MODULE_KERN)):          # auch Namen in einem Modul (Modul.Name) zählen zum Modul
@@ -74,7 +74,7 @@ def ist_qt(modul: str) -> bool:
 
 
 def qt_erlaubt(importeur: str) -> bool:
-    """Qt gibt es ausschließlich unter ``vcl/qt``."""
+    """Qt gibt es ausschließlich unter ``vcl/oberflaeche``."""
     return schicht_von(importeur) == OBERFLAECHE
 
 
@@ -84,7 +84,7 @@ def verstoss(importeur: str, ziel: str) -> str | None:
     if von not in ERLAUBTE_ZIELE:
         return None
     if ist_qt(ziel):
-        return None if qt_erlaubt(importeur) else f"Qt ({ziel}) ist nur in vcl.qt erlaubt, nicht in {von}"
+        return None if qt_erlaubt(importeur) else f"Qt ({ziel}) ist nur in vcl.oberflaeche erlaubt, nicht in {von}"
     nach = schicht_von(ziel)
     if nach is None:
         return None

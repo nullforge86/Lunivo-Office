@@ -1,4 +1,4 @@
-"""Textfx zeichen daten: aus ``vcl.qt.rendering.wordart.textfx_zeichen`` herausgelöst."""
+"""Textfx zeichen daten: aus ``vcl.oberflaeche.rendering.wordart.textfx_zeichen`` herausgelöst."""
 from __future__ import annotations
 
 

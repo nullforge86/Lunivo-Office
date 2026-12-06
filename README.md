@@ -4,6 +4,8 @@
 
 Lunivo Writer ist eine Textverarbeitung für Linux, Windows und macOS, entwickelt mit Python 3.12 und PySide6 (Qt Widgets).
 
+Qt ist eine freie Programmbibliothek für Benutzeroberflächen. Sie zeichnet Fenster, Menüs und Knöpfe. PySide6 ist ihre Anbindung an Python. Qt kommt in Lunivo nur für die Oberfläche zum Einsatz. Das Dokument selbst, seine Formatierung und das Speichern kommen ohne Qt aus. Deshalb taucht „Qt“ nur im Oberflächen-Ordner `src/vcl/oberflaeche/` und in der Entwicklerdokumentation auf.
+
 Die Schreibhilfe befindet sich direkt neben dem Dokument. Sie weist dich auf mögliche Fehler hin, erklärt sie und bietet passende Korrekturvorschläge an. Du entscheidest selbst, welche Vorschläge du übernimmst. Nur Korrekturbefehle, die du ausdrücklich ausführst, verändern den Text direkt.
 
 Zum Schreiben, Prüfen und Speichern brauchst du weder ein Benutzerkonto noch eine Internetverbindung. Online-KI und externe Schreibhilfen kommen nur zum Einsatz, wenn du sie selbst einrichtest.
@@ -22,7 +24,7 @@ Wer Schwierigkeiten mit der Rechtschreibung hat, hat deshalb nicht weniger Ideen
 |---|---|---|---|
 | Installieren | `sudo apt install ./Lunivo-Office_0.1.0_amd64.deb` | `Lunivo-Office_0.1.0_Setup.exe` ausführen | `.dmg` öffnen, App nach „Programme“ ziehen |
 | Ohne Installation ausprobieren | `…_linux-portable.tar.gz` entpacken, `lunivo-office/lunivo-office` starten | `…_windows-portable.zip` entpacken, `lunivo-office\lunivo-office.exe` starten | `…-portable.zip` entpacken, App per Rechtsklick → „Öffnen“ starten |
-| Aus dem Quellcode | `./skripte/starten-qt.sh` | `python main.py` | `python3 main.py` |
+| Aus dem Quellcode | `./skripte/starten.sh` | `python main.py` | `python3 main.py` |
 
 Die Installationspakete und portablen Archive enthalten Python und alle benötigten Python-Bibliotheken. Für jedes Betriebssystem gibt es eigene Pakete. Während der Installation müssen deshalb keine weiteren Python-Bibliotheken heruntergeladen werden.
 
@@ -30,7 +32,7 @@ Unter Linux können zusätzliche Systembibliotheken erforderlich sein. Lunivo er
 
 ### Aus dem Quellcode (Linux)
 
-Du benötigst Python 3.12 oder neuer, `python3-venv` und die Qt-Systembibliotheken.
+Du benötigst Python 3.12 oder neuer, `python3-venv` und die Systembibliotheken für die Oberfläche (Qt).
 
 Unter Debian, Ubuntu und Linux Mint kannst du die benötigten Systembibliotheken mit folgendem Befehl installieren:
 
@@ -41,7 +43,7 @@ sudo apt install libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-
 ```bash
 git clone --branch umbau/baum-einsortiert https://github.com/nullforge86/Lunivo-Office.git
 cd Lunivo-Office
-./skripte/starten-qt.sh
+./skripte/starten.sh
 ```
 
 Beim ersten Start erstellt das Skript eine eigene Python-Umgebung (`.venv`) und installiert die Abhängigkeiten aus `requirements.txt`. Dafür ist einmalig eine Internetverbindung erforderlich. Die Python-Installation deines Systems bleibt unverändert.
@@ -49,10 +51,10 @@ Beim ersten Start erstellt das Skript eine eigene Python-Umgebung (`.venv`) und 
 Wenn du direkt ein Dokument öffnen möchtest, kannst du den Dateinamen beim Start angeben:
 
 ```bash
-./skripte/starten-qt.sh brief.docx
+./skripte/starten.sh brief.docx
 ```
 
-Mit `./skripte/starten-qt.sh --eintrag` erstellst du einen Eintrag im Anwendungsmenü. Mit `./skripte/starten-qt.sh --weg` entfernst du ihn wieder. Die Python-Umgebung und deine Dokumente bleiben dabei erhalten.
+Mit `./skripte/starten.sh --eintrag` erstellst du einen Eintrag im Anwendungsmenü. Mit `./skripte/starten.sh --weg` entfernst du ihn wieder. Die Python-Umgebung und deine Dokumente bleiben dabei erhalten.
 
 ### Aus dem Quellcode (Windows, macOS)
 
@@ -81,7 +83,7 @@ Lunivo erhält derzeit einen eigenen Dokumentenkern. Der Umbau ist noch nicht ab
 - Acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. Der Reiter Sendungen lässt sich bei Bedarf einblenden.
 - Eine Schreibhilfe für häufige Verwechslungen, Rechtschreibung, Grammatik, Wortvorhersage, Silbentrennung und Vorlesen.
 - Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen sowie Seriendruck.
-- Eine Qt-Oberfläche mit Seitenleiste, einem eigenen Reiter für jedes geöffnete Dokument und der Wahl zwischen Registerband und Symbolleisten.
+- Eine Oberfläche mit Seitenleiste, einem eigenen Reiter für jedes geöffnete Dokument und der Wahl zwischen Registerband und Symbolleisten.
 
 ## Dateiformate
 

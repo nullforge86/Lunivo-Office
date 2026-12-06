@@ -2,7 +2,7 @@
 
 Was Lunivo in deinem Text findet und was es dabei bewusst nicht tut.
 
-![Reiter Überprüfen](../../ressourcen/bilder/qt-ueberpruefen.png)
+![Reiter Überprüfen](../../ressourcen/bilder/ueberpruefen.png)
 
 ## Welche Hilfe wann?
 

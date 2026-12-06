@@ -144,7 +144,7 @@ class RenderBackend:
     def draw_text_effects(self, text: str, font, origin: Point, color: RGBA, effects: dict | None, contour: dict | None, highlight: RGBA | None,
                           width: float, line_height: float, ascent: float, underline: bool = False) -> None:
         """Eine Textzeile mit Texteffekten (Schatten, Spiegelung, Leuchten, 3D, Kontur, Füllarten …): ``origin`` = Anfang der Grundlinie, ``width`` = Breite der Zeile,
-        ``effects`` = Effekte (``vcl/qt/rendering/wordart/textfx.py``), ``contour`` = {"farbe", "breite", "stil"}, ``highlight`` = Farbe hinter der Zeile."""
+        ``effects`` = Effekte (``vcl/oberflaeche/rendering/wordart/textfx.py``), ``contour`` = {"farbe", "breite", "stil"}, ``highlight`` = Farbe hinter der Zeile."""
         raise NotImplementedError
 
     def draw_text_path(self, text: str, font, origin: Point, style: Style) -> None:

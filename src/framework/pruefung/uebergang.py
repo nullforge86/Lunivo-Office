@@ -5,18 +5,16 @@ sobald das Modul keinen Verstoß mehr hat. Ist sie leer, ist der Importwächter 
 from __future__ import annotations
 
 _NAMEN = """
-vcl.qt.rendering.diagramme.diagramm_format 
-vcl.qt.rendering.textfelder.felder vcl.qt.rendering.formen.bilddateien.bilddaten
+vcl.oberflaeche.rendering.diagramme.diagramm_format 
+vcl.oberflaeche.rendering.textfelder.felder vcl.oberflaeche.rendering.formen.bilddateien.bilddaten
 
-vcl.qt.rendering.formen.bildbearbeitung.bildeffekte 
+vcl.oberflaeche.rendering.formen.bildbearbeitung.bildeffekte 
 
-vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt 
+vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte.frei_objekt 
 
-vcl.qt.rendering.formen.flaechen.muster vcl.qt.rendering.wordart.texteffekt
+vcl.oberflaeche.rendering.formen.flaechen.muster vcl.oberflaeche.rendering.wordart.texteffekt
 
-vcl.qt.eingabe.pruefung.korrektur_dienst
-
-
+vcl.oberflaeche.eingabe.pruefung.korrektur_dienst
 
 
 
@@ -25,15 +23,15 @@ vcl.qt.eingabe.pruefung.korrektur_dienst
 
 
 
-vcl.qt.eingabe.ki.ki_dienst 
 
 
-vcl.qt.fenster.fenster.anwendung 
+vcl.oberflaeche.eingabe.ki.ki_dienst 
 
 
-vcl.qt.widgets.bausteine.symbole.symbole 
+vcl.oberflaeche.fenster.fenster.anwendung 
 
 
+vcl.oberflaeche.widgets.bausteine.symbole.symbole 
 
 
 
@@ -61,22 +59,24 @@ vcl.qt.widgets.bausteine.symbole.symbole
 
 
 
-vcl.qt.widgets.bausteine.symbole.datei_symbole
-vcl.qt.widgets.bausteine.symbole.piktogramme
+
+
+vcl.oberflaeche.widgets.bausteine.symbole.datei_symbole
+vcl.oberflaeche.widgets.bausteine.symbole.piktogramme
 
 
 
 
-vcl.qt.widgets.dialoge.lesen_hilfe.hilfe_dialoge
-vcl.qt.widgets.dialoge.optionen_seiten.lunivo
+vcl.oberflaeche.widgets.dialoge.lesen_hilfe.hilfe_dialoge
+vcl.oberflaeche.widgets.dialoge.optionen_seiten.lunivo
 
 
 
 
 
 
-vcl.qt.widgets.ribbon.band.band_leiste 
-vcl.qt.widgets.bausteine.skalierung.daten vcl.qt.widgets.bausteine.symbole.symbole_hybrid
+vcl.oberflaeche.widgets.ribbon.band.band_leiste 
+vcl.oberflaeche.widgets.bausteine.skalierung.daten vcl.oberflaeche.widgets.bausteine.symbole.symbole_hybrid
 """.split()
 
 NOCH_NICHT_UMGESTELLT: frozenset[str] = frozenset(_NAMEN)
@@ -86,16 +86,16 @@ NOCH_NICHT_UMGESTELLT: frozenset[str] = frozenset(_NAMEN)
 ALT_MODULE_KERN: frozenset[str] = frozenset("""
 core.aenderungsverfolgung.vergleich.vergleich core.aenderungsverfolgung.vergleich.vergleich_datum_kern 
 core.diagramme.daten.diagramm_zusatz 
-vcl.qt.rendering.diagramme.diagramm_format core.diagramme.typen.diagramm_typen
-vcl.qt.rendering.textfelder.felder core.text.feldanweisung 
+vcl.oberflaeche.rendering.diagramme.diagramm_format core.diagramme.typen.diagramm_typen
+vcl.oberflaeche.rendering.textfelder.felder core.text.feldanweisung 
 core.suche.textsuche.gehe_zu core.dokument.umgebung.je_stand core.formatvorlagen.seiten.geruest_vorlagen core.dokument.modell.zusatz
-core.formatierung.absatz.absatzopt vcl.qt.rendering.wordart.texteffekt vcl.qt.rendering.formen.flaechen.muster 
+core.formatierung.absatz.absatzopt vcl.oberflaeche.rendering.wordart.texteffekt vcl.oberflaeche.rendering.formen.flaechen.muster 
 
 core.formatierung.schrift.zeichenzusatz core.formatvorlagen.zeichen.designs core.formatvorlagen.zeichen.stile core.korrektur.funde.fund
-core.korrektur.funde.inkrement vcl.qt.eingabe.pruefung.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
+core.korrektur.funde.inkrement vcl.oberflaeche.eingabe.pruefung.korrektur_dienst core.korrektur.rechtschreibung.autokorrektur core.korrektur.rechtschreibung.pruefung
 core.korrektur.silbentrennung.silben_de core.korrektur.sprache.klang core.korrektur.sprache.phonetik core.korrektur.woerterbuecher.haeufig
-core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.qt.widgets.objektwerkzeuge.freiobjekte.frei_objekt
-vcl.qt.rendering.formen.bilddateien.bilddaten vcl.qt.rendering.formen.bildbearbeitung.bildeffekte 
+core.korrektur.woerterbuecher.vorhersage core.layout.seitenumbruch.seitenplan core.layout.seitenumbruch.seitenplatz vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte.frei_objekt
+vcl.oberflaeche.rendering.formen.bilddateien.bilddaten vcl.oberflaeche.rendering.formen.bildbearbeitung.bildeffekte 
 
 
 
@@ -109,7 +109,7 @@ framework.serienbriefe.datenquellen.serienquelle
 """.split())
 
 # Die Übergangsliste der Darstellung (Bausteine, Farben, Maße, Schriften, Stile) steht beim Wächter selbst:
-# ``vcl/qt/widgets/bausteine/zustaende/darstellung_waechter.py`` (``DARSTELLUNG_NOCH_NICHT_UMGESTELLT``, Datei → Anzahl; darf nur kleiner werden).
+# ``vcl/oberflaeche/widgets/bausteine/zustaende/darstellung_waechter.py`` (``DARSTELLUNG_NOCH_NICHT_UMGESTELLT``, Datei → Anzahl; darf nur kleiner werden).
 
 # Schnittstellen, die noch ``object`` oder fehlende Typangaben enthalten (die Editor-Fassade gibt dort noch Objekte des Kerns weiter). Auch diese Liste darf nur
 # kleiner werden; sie ist leer, wenn das Farmwork die Dokumente selbst hält und nur eigene ``frozen``-Datentypen herausgibt.

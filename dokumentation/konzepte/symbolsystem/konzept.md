@@ -4,7 +4,7 @@ Lunivo setzt auf farbige Symbole. Die Grundlage ist **Lunivo Hybrid**, eine eige
 
 ## So wird ein Symbol gezeichnet
 
-Alle Symbole laufen über `icon()` in `src/vcl/qt/widgets/bausteine/symbole/bauteile/symbole.py`.
+Alle Symbole laufen über `icon()` in `src/vcl/oberflaeche/widgets/bausteine/symbole/bauteile/symbole.py`.
 
 1. **Lunivo Hybrid zuerst.** Gibt es zu einem Namen ein Hybrid-Symbol, wird es genommen. Die Familie umfasst 243 Zeichnungen, jeweils in einer Fassung für hellen und für dunklen Grund (`ressourcen/icons/lunivo-hybrid/hell/` und `dunkel/`). Welcher Oberflächenname auf welches Hybrid-Symbol zeigt, legen `ZUORDNUNG` in `symbole_hybrid.py` und `ressourcen/icons/lunivo-hybrid/zuordnung.json` fest. Erzeugt werden die Dateien mit `werkzeuge/symbole/lunivo_hybrid_erzeugen.py` und `lunivo_hybrid_weitere.py`.
 2. **Sonst ein Strichsymbol.** Ohne Hybrid-Entsprechung, bei einem vom Nutzer getauschten Symbol und bei fest vorgegebener Farbe zeichnet Lunivo ein Strichsymbol. Die Pfade kommen aus `ressourcen/icons/symbole.json` (357 Namen, eigene Zeichnungen und Lucide-Pfade) oder aus dem Lucide-Katalog `ressourcen/icons/symbolkatalog.json` (1801 Symbole, ISC-Lizenz). Gezeichnet wird im Konturton der Hybrid-Familie (`SYMBOL_STRICH_DUNKEL` und `SYMBOL_STRICH_HELL` in `farben.py`), im Thema Mint in der Farbe der Palette.

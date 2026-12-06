@@ -1,4 +1,4 @@
-"""Tabelle einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst."""
+"""Tabelle einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst."""
 from __future__ import annotations
 
 

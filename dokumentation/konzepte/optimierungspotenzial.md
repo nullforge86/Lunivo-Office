@@ -5,10 +5,10 @@
 ## Geprüfte Ausgangspunkte
 
 - `pyproject.toml`: Python 3.12; PySide6/Qt Widgets; optionale Offline-Übersetzung; Ruff ist auf ausgewählte Fehlerregeln begrenzt (`E9`, `F63`, `F7`, `F82`).
-- Die Schichtenregeln (`vcl/qt → writer → framework → core`, Qt nur in `vcl/qt`) werden über den Syntaxbaum geprüft. Die bekannte Altlast darf nur sinken.
-- `vcl/qt/eingabe/korrektur_dienst.py`: Schreibhilfe führt Prüfungen in einem `QThreadPool` mit maximal einem Worker aus, prüft Dokumentrevisionen und verwirft veraltete Ergebnisse.
-- `vcl/qt/fenster/befehle/hauptreiter/datei.py`: öffnet einen Eingabedialog direkt aus dem Bandbefehl. Innerhalb von `vcl/qt` ist das erlaubt, die Trennung von Befehl und Dialog bleibt aber zu prüfen.
-- `vcl/qt/fenster/fenster/anwendung.py`: initialisiert die Anwendung und richtet Theme und Barrierefreiheit ein. Als Startpunkt der Oberfläche ist das angemessen.
+- Die Schichtenregeln (`vcl/oberflaeche → writer → framework → core`, Qt nur in `vcl/oberflaeche`) werden über den Syntaxbaum geprüft. Die bekannte Altlast darf nur sinken.
+- `vcl/oberflaeche/eingabe/korrektur_dienst.py`: Schreibhilfe führt Prüfungen in einem `QThreadPool` mit maximal einem Worker aus, prüft Dokumentrevisionen und verwirft veraltete Ergebnisse.
+- `vcl/oberflaeche/fenster/befehle/hauptreiter/datei.py`: öffnet einen Eingabedialog direkt aus dem Bandbefehl. Innerhalb von `vcl/oberflaeche` ist das erlaubt, die Trennung von Befehl und Dialog bleibt aber zu prüfen.
+- `vcl/oberflaeche/fenster/fenster/anwendung.py`: initialisiert die Anwendung und richtet Theme und Barrierefreiheit ein. Als Startpunkt der Oberfläche ist das angemessen.
 
 ## Priorisierte Maßnahmen
 

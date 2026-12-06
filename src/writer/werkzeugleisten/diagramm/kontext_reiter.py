@@ -4,7 +4,7 @@ Aufgebaut wie „Einfügen“: je Gruppe ein Gruppen-Icon. Diagrammelemente (Dia
 Diagrammtyp (Diagrammtyp ändern – Fenster, aktuelle Art vorgewählt – mit zehn Typ-Knöpfen); Daten (auswählen ▾, bearbeiten); Diagrammbereich
 (Auswahlfeld mit „Formatieren“ und „Formatvorlage zurücksetzen“). Die Schnellwahl der Diagrammstile bleibt immer sichtbar.
 Hier steht nur, welche Knöpfe es gibt und welchen Befehl oder welche Klappe sie tragen; was eine Klappe zeigt, beschreibt das Framework
-(``framework.befehle.diagramm``), gebaut wird sie in ``vcl/qt/widgets/ribbon/diagramm``."""
+(``framework.befehle.diagramm``), gebaut wird sie in ``vcl/oberflaeche/widgets/ribbon/diagramm``."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.reiter import k as _k

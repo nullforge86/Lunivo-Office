@@ -1,4 +1,4 @@
-"""Deckblatt vorlagen: aus ``vcl.qt.rendering.textfelder.deckblatt`` herausgelöst."""
+"""Deckblatt vorlagen: aus ``vcl.oberflaeche.rendering.textfelder.deckblatt`` herausgelöst."""
 from __future__ import annotations
 import math
 from dataclasses import dataclass, field

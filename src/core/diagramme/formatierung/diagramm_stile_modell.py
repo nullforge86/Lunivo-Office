@@ -1,4 +1,4 @@
-"""Diagramm stile modell: aus ``vcl.qt.rendering.diagramme.diagramm_stile`` herausgelöst."""
+"""Diagramm stile modell: aus ``vcl.oberflaeche.rendering.diagramme.diagramm_stile`` herausgelöst."""
 from __future__ import annotations
 
 

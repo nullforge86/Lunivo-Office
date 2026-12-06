@@ -1,4 +1,4 @@
-"""Wasserzeichen daten: aus ``vcl.qt.rendering.textfelder.wasserzeichen`` herausgelöst."""
+"""Wasserzeichen daten: aus ``vcl.oberflaeche.rendering.textfelder.wasserzeichen`` herausgelöst."""
 from __future__ import annotations
 
 

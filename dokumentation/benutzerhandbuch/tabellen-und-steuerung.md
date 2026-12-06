@@ -8,7 +8,7 @@ Namen und Orte in den Tabellen stammen direkt aus dem Programm, genauer aus der 
 
 ## Tabellen
 
-![Tabellentools und Tabellenstil bei einer Tabelle mit Kopfzeile und gebänderten Zeilen](../../ressourcen/bilder/qt-tabellentools.png)
+![Tabellentools und Tabellenstil bei einer Tabelle mit Kopfzeile und gebänderten Zeilen](../../ressourcen/bilder/tabellentools.png)
 
 | Funktion | Wo / Name in Lunivo |
 |---|---|

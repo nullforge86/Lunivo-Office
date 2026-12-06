@@ -1,5 +1,5 @@
 """Beschreibung der Bedienelemente rechts in der Statusleiste: die Dokumentansichten (Drucklayout, Gliederung, Lesemodus, Weblayout) und die Zeilen der
-Zoom-Klappe. Nur Daten – die Knöpfe baut ``vcl/qt/widgets/statusleiste``, die Zuordnung zu den Befehlen steht in
+Zoom-Klappe. Nur Daten – die Knöpfe baut ``vcl/oberflaeche/widgets/statusleiste``, die Zuordnung zu den Befehlen steht in
 ``writer/werkzeugleisten/ansicht/ansichtswahl_aktionen.py``."""
 from __future__ import annotations
 

@@ -184,122 +184,122 @@ Stand: 1589 Module, 907 Klassen, 9060 Funktionen und Methoden.
 - `system/konfiguration` — 2 Module
 - `system/pfade` — 5 Module
 - `system/plattform` — 5 Module
-- `vcl/qt/drucken` — 3 Module
-- `vcl/qt/eingabe` — 4 Module
-- `vcl/qt/eingabe/ki` — 6 Module
-- `vcl/qt/fenster` — 2 Module
-- `vcl/qt/fenster/befehle` — 2 Module
-- `vcl/qt/fenster/befehle/hauptreiter` — 10 Module
-- `vcl/qt/fenster/befehle/hauptreiter/textzeichen` — 5 Module
-- `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen` — 6 Module
-- `vcl/qt/fenster/befehle/kontextreiter` — 10 Module
-- `vcl/qt/fenster/dateien` — 8 Module
-- `vcl/qt/fenster/fenster` — 10 Module
-- `vcl/qt/rendering/diagramme` — 4 Module
-- `vcl/qt/rendering/diagramme/bedienung` — 2 Module
-- `vcl/qt/rendering/formen` — 25 Module
-- `vcl/qt/rendering/formen/bedienung` — 4 Module
-- `vcl/qt/rendering/formen/freiobjekt` — 2 Module
-- `vcl/qt/rendering/smartart` — 3 Module
-- `vcl/qt/rendering/smartart/bedienung` — 2 Module
-- `vcl/qt/rendering/textfelder` — 6 Module
-- `vcl/qt/rendering/textfelder/deckblatt` — 2 Module
-- `vcl/qt/rendering/wordart` — 8 Module
-- `vcl/qt/schrift` — 2 Module
-- `vcl/qt/widgets/bausteine/abstaende` — 6 Module
-- `vcl/qt/widgets/bausteine/drag_drop` — 2 Module
-- `vcl/qt/widgets/bausteine/farben` — 8 Module
-- `vcl/qt/widgets/bausteine/farben/thema` — 2 Module
-- `vcl/qt/widgets/bausteine/interaktion/feld` — 5 Module
-- `vcl/qt/widgets/bausteine/interaktion/felder` — 16 Module
-- `vcl/qt/widgets/bausteine/interaktion/felder/dialoge` — 3 Module
-- `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder` — 8 Module
-- `vcl/qt/widgets/bausteine/interaktion/haken` — 5 Module
-- `vcl/qt/widgets/bausteine/interaktion/knopf` — 5 Module
-- `vcl/qt/widgets/bausteine/interaktion/option` — 5 Module
-- `vcl/qt/widgets/bausteine/rahmen` — 2 Module
-- `vcl/qt/widgets/bausteine/rahmen/dialog` — 2 Module
-- `vcl/qt/widgets/bausteine/rahmen/linien` — 2 Module
-- `vcl/qt/widgets/bausteine/rahmen/rahmen` — 5 Module
-- `vcl/qt/widgets/bausteine/schrift` — 4 Module
-- `vcl/qt/widgets/bausteine/skalierung` — 2 Module
-- `vcl/qt/widgets/bausteine/symbole/bauteile` — 6 Module
-- `vcl/qt/widgets/bausteine/symbole/bauteile/leisten` — 2 Module
-- `vcl/qt/widgets/bausteine/symbole/medien` — 7 Module
-- `vcl/qt/widgets/bausteine/symbole/piktogramme` — 2 Module
-- `vcl/qt/widgets/bausteine/tastaturnavigation` — 2 Module
-- `vcl/qt/widgets/bausteine/zustaende/geruest` — 6 Module
-- `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau` — 9 Module
-- `vcl/qt/widgets/bausteine/zustaende/pruefung` — 2 Module
-- `vcl/qt/widgets/dialoge/bild` — 4 Module
-- `vcl/qt/widgets/dialoge/dokument` — 15 Module
-- `vcl/qt/widgets/dialoge/dokument/aenderungen` — 2 Module
-- `vcl/qt/widgets/dialoge/dokument/erstellen` — 2 Module
-- `vcl/qt/widgets/dialoge/einfuegen` — 26 Module
-- `vcl/qt/widgets/dialoge/formatierung` — 25 Module
-- `vcl/qt/widgets/dialoge/formatvorlagen` — 2 Module
-- `vcl/qt/widgets/dialoge/ki` — 15 Module
-- `vcl/qt/widgets/dialoge/kopffuss` — 2 Module
-- `vcl/qt/widgets/dialoge/lesen_hilfe` — 5 Module
-- `vcl/qt/widgets/dialoge/listen` — 6 Module
-- `vcl/qt/widgets/dialoge/optionen` — 3 Module
-- `vcl/qt/widgets/dialoge/optionen_hilfen` — 2 Module
-- `vcl/qt/widgets/dialoge/optionen_seiten` — 9 Module
-- `vcl/qt/widgets/dialoge/seite` — 3 Module
-- `vcl/qt/widgets/dialoge/sendungen` — 9 Module
-- `vcl/qt/widgets/dialoge/tabellen` — 3 Module
-- `vcl/qt/widgets/dialoge/ueberpruefen` — 3 Module
-- `vcl/qt/widgets/dialoge/verweise` — 10 Module
-- `vcl/qt/widgets/dokumentansicht/ansicht` — 13 Module
-- `vcl/qt/widgets/dokumentansicht/bearbeitung` — 27 Module
-- `vcl/qt/widgets/dokumentansicht/dokumentfenster` — 7 Module
-- `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation` — 6 Module
-- `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen` — 6 Module
-- `vcl/qt/widgets/dokumentansicht/kopffuss` — 17 Module
-- `vcl/qt/widgets/menues/backstage` — 8 Module
-- `vcl/qt/widgets/menues/befehle` — 2 Module
-- `vcl/qt/widgets/menues/dropdown` — 15 Module
-- `vcl/qt/widgets/menues/dropdown/auswahl` — 5 Module
-- `vcl/qt/widgets/menues/dropdown/auswahl/farben` — 6 Module
-- `vcl/qt/widgets/menues/dropdown/auswahl/rahmen` — 2 Module
-- `vcl/qt/widgets/menues/dropdown/objektmenues` — 16 Module
-- `vcl/qt/widgets/menues/kontext` — 3 Module
-- `vcl/qt/widgets/menues/tabellen` — 2 Module
-- `vcl/qt/widgets/objektwerkzeuge/bild` — 5 Module
-- `vcl/qt/widgets/objektwerkzeuge/diagramme` — 6 Module
-- `vcl/qt/widgets/ribbon` — 14 Module
-- `vcl/qt/widgets/ribbon/abschnitte/aktionen` — 2 Module
-- `vcl/qt/widgets/ribbon/abschnitte/band` — 2 Module
-- `vcl/qt/widgets/ribbon/ansicht/aktionen` — 4 Module
-- `vcl/qt/widgets/ribbon/ansicht/band` — 2 Module
-- `vcl/qt/widgets/ribbon/bearbeiten/aktionen` — 4 Module
-- `vcl/qt/widgets/ribbon/bearbeiten/band` — 2 Module
-- `vcl/qt/widgets/ribbon/design/aktionen` — 3 Module
-- `vcl/qt/widgets/ribbon/design/band` — 2 Module
-- `vcl/qt/widgets/ribbon/diagramm` — 1 Module
-- `vcl/qt/widgets/ribbon/diagramm/aktionen` — 6 Module
-- `vcl/qt/widgets/ribbon/diagramm/band` — 2 Module
-- `vcl/qt/widgets/ribbon/einfuegen/aktionen` — 11 Module
-- `vcl/qt/widgets/ribbon/einfuegen/band` — 2 Module
-- `vcl/qt/widgets/ribbon/kopffuss/aktionen` — 3 Module
-- `vcl/qt/widgets/ribbon/kopffuss/band` — 2 Module
-- `vcl/qt/widgets/ribbon/kopffuss/felder` — 3 Module
-- `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen` — 3 Module
-- `vcl/qt/widgets/ribbon/seitenhintergrund/band` — 2 Module
-- `vcl/qt/widgets/ribbon/seitenlayout/aktionen` — 3 Module
-- `vcl/qt/widgets/ribbon/seitenlayout/band` — 2 Module
-- `vcl/qt/widgets/ribbon/texttools/aktionen` — 8 Module
-- `vcl/qt/widgets/ribbon/texttools/band` — 2 Module
-- `vcl/qt/widgets/ribbon/ueberpruefen/aktionen` — 5 Module
-- `vcl/qt/widgets/ribbon/ueberpruefen/band` — 4 Module
-- `vcl/qt/widgets/ribbon/ueberpruefen/felder` — 2 Module
-- `vcl/qt/widgets/ribbon/verweise/aktionen` — 3 Module
-- `vcl/qt/widgets/ribbon/verweise/band` — 2 Module
-- `vcl/qt/widgets/seitenleisten/chat` — 5 Module
-- `vcl/qt/widgets/seitenleisten/panel` — 5 Module
-- `vcl/qt/widgets/seitenleisten/panel/schreibhilfe` — 5 Module
-- `vcl/qt/widgets/seitenleisten/vorlagen` — 4 Module
-- `vcl/qt/widgets/statusleiste` — 4 Module
+- `vcl/oberflaeche/drucken` — 3 Module
+- `vcl/oberflaeche/eingabe` — 4 Module
+- `vcl/oberflaeche/eingabe/ki` — 6 Module
+- `vcl/oberflaeche/fenster` — 2 Module
+- `vcl/oberflaeche/fenster/befehle` — 2 Module
+- `vcl/oberflaeche/fenster/befehle/hauptreiter` — 10 Module
+- `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen` — 5 Module
+- `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen` — 6 Module
+- `vcl/oberflaeche/fenster/befehle/kontextreiter` — 10 Module
+- `vcl/oberflaeche/fenster/dateien` — 8 Module
+- `vcl/oberflaeche/fenster/fenster` — 10 Module
+- `vcl/oberflaeche/rendering/diagramme` — 4 Module
+- `vcl/oberflaeche/rendering/diagramme/bedienung` — 2 Module
+- `vcl/oberflaeche/rendering/formen` — 25 Module
+- `vcl/oberflaeche/rendering/formen/bedienung` — 4 Module
+- `vcl/oberflaeche/rendering/formen/freiobjekt` — 2 Module
+- `vcl/oberflaeche/rendering/smartart` — 3 Module
+- `vcl/oberflaeche/rendering/smartart/bedienung` — 2 Module
+- `vcl/oberflaeche/rendering/textfelder` — 6 Module
+- `vcl/oberflaeche/rendering/textfelder/deckblatt` — 2 Module
+- `vcl/oberflaeche/rendering/wordart` — 8 Module
+- `vcl/oberflaeche/schrift` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/abstaende` — 6 Module
+- `vcl/oberflaeche/widgets/bausteine/drag_drop` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/farben` — 8 Module
+- `vcl/oberflaeche/widgets/bausteine/farben/thema` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/feld` — 5 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/felder` — 16 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/felder/dialoge` — 3 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder` — 8 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/haken` — 5 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/knopf` — 5 Module
+- `vcl/oberflaeche/widgets/bausteine/interaktion/option` — 5 Module
+- `vcl/oberflaeche/widgets/bausteine/rahmen` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/rahmen/dialog` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/rahmen/linien` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen` — 5 Module
+- `vcl/oberflaeche/widgets/bausteine/schrift` — 4 Module
+- `vcl/oberflaeche/widgets/bausteine/skalierung` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/symbole/bauteile` — 6 Module
+- `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/leisten` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/symbole/medien` — 7 Module
+- `vcl/oberflaeche/widgets/bausteine/symbole/piktogramme` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/tastaturnavigation` — 2 Module
+- `vcl/oberflaeche/widgets/bausteine/zustaende/geruest` — 6 Module
+- `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau` — 9 Module
+- `vcl/oberflaeche/widgets/bausteine/zustaende/pruefung` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/bild` — 4 Module
+- `vcl/oberflaeche/widgets/dialoge/dokument` — 15 Module
+- `vcl/oberflaeche/widgets/dialoge/dokument/aenderungen` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/dokument/erstellen` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/einfuegen` — 26 Module
+- `vcl/oberflaeche/widgets/dialoge/formatierung` — 25 Module
+- `vcl/oberflaeche/widgets/dialoge/formatvorlagen` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/ki` — 15 Module
+- `vcl/oberflaeche/widgets/dialoge/kopffuss` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/lesen_hilfe` — 5 Module
+- `vcl/oberflaeche/widgets/dialoge/listen` — 6 Module
+- `vcl/oberflaeche/widgets/dialoge/optionen` — 3 Module
+- `vcl/oberflaeche/widgets/dialoge/optionen_hilfen` — 2 Module
+- `vcl/oberflaeche/widgets/dialoge/optionen_seiten` — 9 Module
+- `vcl/oberflaeche/widgets/dialoge/seite` — 3 Module
+- `vcl/oberflaeche/widgets/dialoge/sendungen` — 9 Module
+- `vcl/oberflaeche/widgets/dialoge/tabellen` — 3 Module
+- `vcl/oberflaeche/widgets/dialoge/ueberpruefen` — 3 Module
+- `vcl/oberflaeche/widgets/dialoge/verweise` — 10 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/ansicht` — 13 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung` — 27 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster` — 7 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation` — 6 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen` — 6 Module
+- `vcl/oberflaeche/widgets/dokumentansicht/kopffuss` — 17 Module
+- `vcl/oberflaeche/widgets/menues/backstage` — 8 Module
+- `vcl/oberflaeche/widgets/menues/befehle` — 2 Module
+- `vcl/oberflaeche/widgets/menues/dropdown` — 15 Module
+- `vcl/oberflaeche/widgets/menues/dropdown/auswahl` — 5 Module
+- `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben` — 6 Module
+- `vcl/oberflaeche/widgets/menues/dropdown/auswahl/rahmen` — 2 Module
+- `vcl/oberflaeche/widgets/menues/dropdown/objektmenues` — 16 Module
+- `vcl/oberflaeche/widgets/menues/kontext` — 3 Module
+- `vcl/oberflaeche/widgets/menues/tabellen` — 2 Module
+- `vcl/oberflaeche/widgets/objektwerkzeuge/bild` — 5 Module
+- `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme` — 6 Module
+- `vcl/oberflaeche/widgets/ribbon` — 14 Module
+- `vcl/oberflaeche/widgets/ribbon/abschnitte/aktionen` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/abschnitte/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen` — 4 Module
+- `vcl/oberflaeche/widgets/ribbon/ansicht/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen` — 4 Module
+- `vcl/oberflaeche/widgets/ribbon/bearbeiten/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/design/aktionen` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/design/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/diagramm` — 1 Module
+- `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen` — 6 Module
+- `vcl/oberflaeche/widgets/ribbon/diagramm/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen` — 11 Module
+- `vcl/oberflaeche/widgets/ribbon/einfuegen/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/kopffuss/aktionen` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/kopffuss/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/kopffuss/felder` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/seitenlayout/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/texttools/aktionen` — 8 Module
+- `vcl/oberflaeche/widgets/ribbon/texttools/band` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen` — 5 Module
+- `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band` — 4 Module
+- `vcl/oberflaeche/widgets/ribbon/ueberpruefen/felder` — 2 Module
+- `vcl/oberflaeche/widgets/ribbon/verweise/aktionen` — 3 Module
+- `vcl/oberflaeche/widgets/ribbon/verweise/band` — 2 Module
+- `vcl/oberflaeche/widgets/seitenleisten/chat` — 5 Module
+- `vcl/oberflaeche/widgets/seitenleisten/panel` — 5 Module
+- `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe` — 5 Module
+- `vcl/oberflaeche/widgets/seitenleisten/vorlagen` — 4 Module
+- `vcl/oberflaeche/widgets/statusleiste` — 4 Module
 - `writer/anbindung` — 1 Module
 - `writer/anbindung/absatzoptionen` — 2 Module
 - `writer/anbindung/ansicht_einstellungen` — 2 Module
@@ -502,7 +502,7 @@ Ereignis-Anmeldung im Kern: Der Kern meldet Ereignisse an Empfänger, die nur da
 
 ### `core/bearbeitung/einfuegen_hilfen.py`
 
-Einfuegen hilfen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Einfuegen hilfen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 
 ### `core/bearbeitung/texteingabe.py`
@@ -728,7 +728,7 @@ Tür des Pakets ``core.diagramme.formatierung``: alle öffentlichen Namen seiner
 
 ### `core/diagramme/formatierung/diagramm_format_daten.py`
 
-Diagramm format daten: aus ``vcl.qt.rendering.diagramme.diagramm_format`` herausgelöst.
+Diagramm format daten: aus ``vcl.oberflaeche.rendering.diagramme.diagramm_format`` herausgelöst.
 
 - `fuell_dict(f)` — Die Füllung als Wörterbuch; None bei Automatisch (nicht gesetzt) und bei „Keine Füllung“ (``""``).
 - `ist_keine(f)`
@@ -747,7 +747,7 @@ Diagramm format daten: aus ``vcl.qt.rendering.diagramme.diagramm_format`` heraus
 
 ### `core/diagramme/formatierung/diagramm_stile_modell.py`
 
-Diagramm stile modell: aus ``vcl.qt.rendering.diagramme.diagramm_stile`` herausgelöst.
+Diagramm stile modell: aus ``vcl.oberflaeche.rendering.diagramme.diagramm_stile`` herausgelöst.
 
 - `stile_liste()` — Alle Formatvorlagen (Diagrammstile) für die Galerie: {nr, name, grund, schrift, raster, **Zusätze}.
 
@@ -1094,7 +1094,7 @@ Tür des Pakets ``core.dokument.abschnitte.deckblatt``: Vorlagen für Deckblätt
 
 ### `core/dokument/abschnitte/deckblatt/deckblatt_vorlagen.py`
 
-Deckblatt vorlagen: aus ``vcl.qt.rendering.textfelder.deckblatt`` herausgelöst.
+Deckblatt vorlagen: aus ``vcl.oberflaeche.rendering.textfelder.deckblatt`` herausgelöst.
 
 - **class `Feld`** — Ein Platzhalter-Absatz: ``y`` = Oberkante als Anteil der Blatthöhe, ``x`` = linker Rand als Anteil der Blattbreite (bei links).
 - **class `Gestaltung`**
@@ -1471,7 +1471,7 @@ Formatvorlagen des Katalogs (Start ▸ Stile) — Vorgaben und eigene Änderunge
 
 ### `core/geometrie/__init__.py`
 
-Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``vcl/qt/rendering/formen/geometrie.py``.
+Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``vcl/oberflaeche/rendering/formen/geometrie.py``.
 
 
 ### `core/geometrie/grundformen.py`
@@ -2922,7 +2922,7 @@ Tür des Pakets ``core.objekte.formen``: alle öffentlichen Namen seiner Dateien
 
 ### `core/objekte/formen/bildeffekte_daten.py`
 
-Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildeffekte`` herausgelöst.
+Bildeffekte daten: aus ``vcl.oberflaeche.rendering.formen.bildeffekte`` herausgelöst.
 
 - `tiefe_richtung(dreh)` — Einheitsvektor, in dem die Tiefe nach hinten läuft: schräg nach rechts unten, bei gedrehtem Objekt (3D-Drehung X/Y) entsprechend verschoben.
 - `dreht(dreh)`
@@ -2932,18 +2932,18 @@ Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildeffekte`` herausgelöst.
 
 ### `core/objekte/formen/formen_daten.py`
 
-Formen daten: aus ``vcl.qt.rendering.formen.bedienung.formen`` herausgelöst.
+Formen daten: aus ``vcl.oberflaeche.rendering.formen.bedienung.formen`` herausgelöst.
 
 - `form_daten(o, breite, hoehe)`
 
 ### `core/objekte/formen/formen_stile_daten.py`
 
-Formen stile daten: aus ``vcl.qt.rendering.formen.bedienung.formen_stile`` herausgelöst.
+Formen stile daten: aus ``vcl.oberflaeche.rendering.formen.bedienung.formen_stile`` herausgelöst.
 
 
 ### `core/objekte/formen/frei_objekt_daten.py`
 
-Frei objekt daten: aus ``vcl.qt.rendering.formen.freiobjekt.frei_objekt`` herausgelöst.
+Frei objekt daten: aus ``vcl.oberflaeche.rendering.formen.freiobjekt.frei_objekt`` herausgelöst.
 
 - `form_daten_setzen(d, k, v)` — Bei einer Form: Farben der Form selbst, kein Kasten ums Bild.
 - `nach_groesse(neu)` — Nach dem Ziehen der Griffe: Textfeld, Form und Diagramm werden in der neuen Größe frisch gezeichnet; SmartArt skaliert nur.
@@ -2956,7 +2956,7 @@ Frei objekt daten: aus ``vcl.qt.rendering.formen.freiobjekt.frei_objekt`` heraus
 
 ### `core/objekte/formen/freie_bilder_daten.py`
 
-Freie bilder daten: aus ``vcl.qt.rendering.formen.freie_bilder`` herausgelöst.
+Freie bilder daten: aus ``vcl.oberflaeche.rendering.formen.freie_bilder`` herausgelöst.
 
 - `emu_zu_px(emu)`
 - `text_gerade(dreh, fx)` — „Text nicht drehen“: Form und Füllung gedreht, der Text bleibt aufrecht.
@@ -2965,12 +2965,12 @@ Freie bilder daten: aus ``vcl.qt.rendering.formen.freie_bilder`` herausgelöst.
 
 ### `core/objekte/formen/linie_daten.py`
 
-Linie daten: aus ``vcl.qt.rendering.formen.linie`` herausgelöst.
+Linie daten: aus ``vcl.oberflaeche.rendering.formen.linie`` herausgelöst.
 
 
 ### `core/objekte/formen/muster_daten.py`
 
-Muster daten: aus ``vcl.qt.rendering.formen.muster`` herausgelöst.
+Muster daten: aus ``vcl.oberflaeche.rendering.formen.muster`` herausgelöst.
 
 - `name_von(schluessel)`
 - `ooxml_von(schluessel)`
@@ -2981,7 +2981,7 @@ Muster daten: aus ``vcl.qt.rendering.formen.muster`` herausgelöst.
 
 ### `core/objekte/formen/sprechblasen_modell.py`
 
-Sprechblasen modell: aus ``vcl.qt.rendering.formen.sprechblasen`` herausgelöst.
+Sprechblasen modell: aus ``vcl.oberflaeche.rendering.formen.sprechblasen`` herausgelöst.
 
 - `konfig_lesen(settings)`
 - `breite_mm(k)`
@@ -3007,7 +3007,7 @@ Tür des Pakets ``core.objekte.smartart``: öffentliche Namen seiner Dateien. Au
 
 ### `core/objekte/smartart/smartart_daten.py`
 
-Smartart daten: aus ``vcl.qt.rendering.smartart.bedienung.smartart`` herausgelöst.
+Smartart daten: aus ``vcl.oberflaeche.rendering.smartart.bedienung.smartart`` herausgelöst.
 
 - `punkte(text)` — [(Ebene, Text)] — die Ebene ergibt sich aus der Einrückung (je zwei Leerzeichen oder ein Tabulator).
 - `knoten_aus_text(text)` — Der Knotenbaum (flach, in Reihenfolge) aus dem eingerückten Text; Zeilen mit „• “ werden Aufzählungspunkte des Knotens davor.
@@ -3038,7 +3038,7 @@ Smartart daten: aus ``vcl.qt.rendering.smartart.bedienung.smartart`` herausgelö
 
 ### `core/objekte/smartart/smartart_zeichnen_daten.py`
 
-Smartart zeichnen daten: aus ``vcl.qt.rendering.smartart.smartart_zeichnen`` herausgelöst.
+Smartart zeichnen daten: aus ``vcl.oberflaeche.rendering.smartart.smartart_zeichnen`` herausgelöst.
 
 - `beginnen(knoten, fmt, fmt_alle)` — Ein neues SmartArt wird gezeichnet: Knoten, ihre Formate und das Format aller Knoten merken, die Schrift zurücksetzen.
 - `grundschrift_setzen(pt)` — Die Schrift des nächsten Textes: die Grundschrift in der Größe ``pt``.
@@ -3058,7 +3058,7 @@ Tür des Pakets ``core.objekte.textfelder.modell``: alle öffentlichen Namen sei
 
 ### `core/objekte/textfelder/modell/formular_daten.py`
 
-Formular daten: aus ``vcl.qt.rendering.textfelder.formular`` herausgelöst.
+Formular daten: aus ``vcl.oberflaeche.rendering.textfelder.formular`` herausgelöst.
 
 - `meta(art, name, **kw)`
 - `meta_text(m)`
@@ -3088,7 +3088,7 @@ Formularfelder im Text: Textfeld, Kontrollkästchen, Schaltfläche. Arbeitet auf
 
 ### `core/objekte/textfelder/modell/frei_objekt_text_daten.py`
 
-Frei objekt text daten: aus ``vcl.qt.rendering.textfelder.frei_objekt_text`` herausgelöst.
+Frei objekt text daten: aus ``vcl.oberflaeche.rendering.textfelder.frei_objekt_text`` herausgelöst.
 
 - `gedreht(richtung)`
 - `laeufe_ab(laeufe, von, bis)` — Der Ausschnitt ``[von, bis)`` des Gesamttextes mit seinen Formaten.
@@ -3098,7 +3098,7 @@ Frei objekt text daten: aus ``vcl.qt.rendering.textfelder.frei_objekt_text`` her
 
 ### `core/objekte/textfelder/modell/wasserzeichen_daten.py`
 
-Wasserzeichen daten: aus ``vcl.qt.rendering.textfelder.wasserzeichen`` herausgelöst.
+Wasserzeichen daten: aus ``vcl.oberflaeche.rendering.textfelder.wasserzeichen`` herausgelöst.
 
 - `da(w)` — Ob das Wasserzeichen etwas zeigt (Text oder Bild).
 
@@ -3111,7 +3111,7 @@ Tür des Pakets ``core.objekte.wordart``: alle öffentlichen Namen seiner Dateie
 
 ### `core/objekte/wordart/textfx_daten.py`
 
-Textfx daten: aus ``vcl.qt.rendering.wordart.textfx`` herausgelöst.
+Textfx daten: aus ``vcl.oberflaeche.rendering.wordart.textfx`` herausgelöst.
 
 - `hat_effekt(fx)`
 - `als_text(fx)` — Nur die Teile, die Lunivo selbst zeichnet, als JSON für das Zeichenformat (leer = keiner).
@@ -3120,7 +3120,7 @@ Textfx daten: aus ``vcl.qt.rendering.wordart.textfx`` herausgelöst.
 
 ### `core/objekte/wordart/textfx_vorgaben_modell.py`
 
-Textfx vorgaben modell: aus ``vcl.qt.rendering.wordart.textfx_vorgaben`` herausgelöst.
+Textfx vorgaben modell: aus ``vcl.oberflaeche.rendering.wordart.textfx_vorgaben`` herausgelöst.
 
 - `schatten_vorgaben()` — [(Abschnitt, Name, Schatten)] — Außen, Innen (je 9) und Perspektive (5).
 - `reflektion_vorgaben()` — 9 Spiegelungen: drei Größen (eng, halb, voll) mal drei Abstände.
@@ -3129,7 +3129,7 @@ Textfx vorgaben modell: aus ``vcl.qt.rendering.wordart.textfx_vorgaben`` herausg
 
 ### `core/objekte/wordart/textfx_zeichen_daten.py`
 
-Textfx zeichen daten: aus ``vcl.qt.rendering.wordart.textfx_zeichen`` herausgelöst.
+Textfx zeichen daten: aus ``vcl.oberflaeche.rendering.wordart.textfx_zeichen`` herausgelöst.
 
 - `_woerter(text)` — Die Wörter eines Textes als (Anfang, Ende); Leerzeichen bleiben frei („Nur Wörter“).
 
@@ -3325,7 +3325,7 @@ Tür des Pakets ``core.tabellen.modell``: alle öffentlichen Namen seiner Dateie
 
 ### `core/tabellen/modell/tabelle_einfuegen.py`
 
-Tabelle einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Tabelle einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `_tabelle(aendern, zeilen, kopf, breit)` — Fügt eine Tabelle mit Rahmen und dem Text je Zelle ein (erste Zeile als Kopfzeile, wenn ``kopf``).
 - `schnelltabelle(aendern, name)`
@@ -7019,9 +7019,9 @@ Schichtensperre: Richtungsregeln, Übergangsliste und Startwächter.
 Richtungsregeln der Architektur – eine einzige Quelle für den Importwächter und die Architekturtests.
 
 - `_beginnt(modul, vorsatz)`
-- `schicht_von(modul)` — Schicht eines Moduls (``vcl.qt``, ``vcl``, ``writer``, ``framework``, ``core``, ``system`` oder ``uebergang``); ``None`` für Fremdmodule.
+- `schicht_von(modul)` — Schicht eines Moduls (``vcl.oberflaeche``, ``vcl``, ``writer``, ``framework``, ``core``, ``system`` oder ``uebergang``); ``None`` für Fremdmodule.
 - `ist_qt(modul)`
-- `qt_erlaubt(importeur)` — Qt gibt es ausschließlich unter ``vcl/qt``.
+- `qt_erlaubt(importeur)` — Qt gibt es ausschließlich unter ``vcl/oberflaeche``.
 - `verstoss(importeur, ziel)` — Beschreibung des Verstoßes, wenn ``importeur`` ``ziel`` nicht importieren darf, sonst ``None``.
 
 ### `framework/pruefung/ausgangspruefung.py`
@@ -7757,14 +7757,14 @@ Plattformanbindung der Sprachausgabe: Audio-Abspieler für Piper und der Sprachd
 - `system_sprechen(text, stimme, tempo)`
 - `hinweis_fehlt()` — Verständliche Meldung, wenn keine Sprachausgabe eingerichtet ist.
 
-## `vcl/qt/drucken`
+## `vcl/oberflaeche/drucken`
 
-### `vcl/qt/drucken/__init__.py`
+### `vcl/oberflaeche/drucken/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/drucken/bild_export.py`
+### `vcl/oberflaeche/drucken/bild_export.py`
 
 Das Dokument als Bild schreiben: jede Seite als eigene Datei oder alle Seiten untereinander als ein langes Bild.
 
@@ -7775,7 +7775,7 @@ Das Dokument als Bild schreiben: jede Seite als eigene Datei oder alle Seiten un
 - `_seitenbilder_schreiben(ausgabe, stamm, endung, faktor, wahl)` — Jede Seite eine Datei, Seite für Seite gerastert (nie alle Seitenbilder gleichzeitig im Speicher).
 - `_langes_bild_schreiben(ausgabe, stamm, endung, faktor, wahl)` — Alle Seiten untereinander in einem Bild; zuerst die Höhe abschätzen, damit es nicht zu groß für das Bildformat wird.
 
-### `vcl/qt/drucken/drucken.py`
+### `vcl/oberflaeche/drucken/drucken.py`
 
 Drucken und Druckvorschau des Dokuments: dieselbe Layoutberechnung und derselbe Renderer wie die Zeichenfläche und das PDF.
 
@@ -7799,14 +7799,14 @@ Drucken und Druckvorschau des Dokuments: dieselbe Layoutberechnung und derselbe 
 - `_vektor_drucken(printer, a, seiten, ein)` — Druck als Vektor-PDF des Kerns (``PdfZiel``): bei einem Drucker mit Zieldatei (PDF) direkt in die Datei, sonst über CUPS (``lp``) mit Kopien, Sortierung und beidseitigem
 - `dokument_drucken(printer, kennung, ein)` — Druckt das Dokument ``kennung`` nach der Wahl ``ein`` (Ergebnis des Druckfensters). → Zahl der gedruckten Blätter.
 
-## `vcl/qt/eingabe`
+## `vcl/oberflaeche/eingabe`
 
-### `vcl/qt/eingabe/__init__.py`
+### `vcl/oberflaeche/eingabe/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/eingabe/barrierefreiheit.py`
+### `vcl/oberflaeche/eingabe/barrierefreiheit.py`
 
 Barrierefreiheit prüfen — was Menschen mit Sehbehinderung den Text unlesbar macht.
 
@@ -7816,14 +7816,14 @@ Barrierefreiheit prüfen — was Menschen mit Sehbehinderung den Text unlesbar m
 - `_link_fund(n)`
 - `pruefe(editor)`
 
-### `vcl/qt/eingabe/ki_dienst.py`
+### `vcl/oberflaeche/eingabe/ki_dienst.py`
 
 Öffentliche Fassade des KI-Dienstes; Fachlogik liegt in eigenen Mixins.
 
 - **class `KIDienst`**(KIAnfragenMixin, KIAktionenMixin, KIDauerbetriebMixin, KIChatMixin, QObject)
   - `__init__(assistant, fenster, parent)`
 
-### `vcl/qt/eingabe/korrektur_dienst.py`
+### `vcl/oberflaeche/eingabe/korrektur_dienst.py`
 
 Die Schreibhilfe: prüft im Hintergrund, hält den Stand, setzt Korrekturen ein.
 
@@ -7870,14 +7870,14 @@ Die Schreibhilfe: prüft im Hintergrund, hält den Stand, setzt Korrekturen ein.
   - `vorschlaege(anfang)`
   - `autokorr(text_vor_cursor)`
 
-## `vcl/qt/eingabe/ki`
+## `vcl/oberflaeche/eingabe/ki`
 
-### `vcl/qt/eingabe/ki/__init__.py`
+### `vcl/oberflaeche/eingabe/ki/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/eingabe/ki/arbeitslauf.py`
+### `vcl/oberflaeche/eingabe/ki/arbeitslauf.py`
 
 Kleine Worker-Hüllen für asynchrone KI-Aufträge.
 
@@ -7886,7 +7886,7 @@ Kleine Worker-Hüllen für asynchrone KI-Aufträge.
   - `__init__(auftrag, arbeit, sig)`
   - `run()`
 
-### `vcl/qt/eingabe/ki/ki_aktionen.py`
+### `vcl/oberflaeche/eingabe/ki/ki_aktionen.py`
 
 KIAktionen: fachlich abgegrenzte KI-Dienstlogik.
 
@@ -7904,7 +7904,7 @@ KIAktionen: fachlich abgegrenzte KI-Dienstlogik.
   - `vorschlag_aktuell(v)` — Prüft den Herkunftsbezug, auch wenn ein Vorschlag nur verworfen werden soll.
   - `vorschlag_einsetzen(v)`
 
-### `vcl/qt/eingabe/ki/ki_anfragen.py`
+### `vcl/oberflaeche/eingabe/ki/ki_anfragen.py`
 
 KIAnfragen: fachlich abgegrenzte KI-Dienstlogik.
 
@@ -7936,7 +7936,7 @@ KIAnfragen: fachlich abgegrenzte KI-Dienstlogik.
   - `_einsetzen(r, eing, ganz_text, markiert_text)`
   - `_anhaengen(r, eing, name)` — Das Ergebnis hinter die Markierung (ohne Markierung: ans Ende des Textes) setzen — als ein Schritt für Rückgängig.
 
-### `vcl/qt/eingabe/ki/ki_chat.py`
+### `vcl/oberflaeche/eingabe/ki/ki_chat.py`
 
 KIChat: fachlich abgegrenzte KI-Dienstlogik.
 
@@ -7974,7 +7974,7 @@ KIChat: fachlich abgegrenzte KI-Dienstlogik.
   - `_chat_los(verlauf, kennung)` — Kontext des Chats: die Markierung, wenn es eine gibt (weniger Text verlässt den Rechner), sonst das Dokument.
   - `_chat_teil(kennung, text)`
 
-### `vcl/qt/eingabe/ki/ki_dauerbetrieb.py`
+### `vcl/oberflaeche/eingabe/ki/ki_dauerbetrieb.py`
 
 KIDauerbetrieb: fachlich abgegrenzte KI-Dienstlogik.
 
@@ -7984,7 +7984,7 @@ KIDauerbetrieb: fachlich abgegrenzte KI-Dienstlogik.
   - `dauerbetrieb_setzen(an)` — Hauptschalter ein-/ausschalten; False, wenn das Einschalten abgelehnt wurde oder nicht möglich ist.
   - `assistent_an_setzen(id_, an)` — Einen fortlaufenden Assistenten an-/ausschalten (läuft erst, wenn auch ``dauerbetrieb()`` an ist); False bei Ablehnung.
   - `_dauer_aus(a, grund)` — Fehler oder fehlende Erlaubnis: den Assistenten ausschalten und es sagen — nie stumm wiederholen.
-  - `dauer_geaendert(art)` — Von Dokument-/Markierungssignalen gerufen (vcl/qt/fenster/fenster/programmfenster.py): startet die Ruhezeit des Assistenten neu.
+  - `dauer_geaendert(art)` — Von Dokument-/Markierungssignalen gerufen (vcl/oberflaeche/fenster/fenster/programmfenster.py): startet die Ruhezeit des Assistenten neu.
   - `_dauer_eingabe(a)`
   - `_dauer_editor_passt()` — Der Timer gehört zu dem Editor, dessen Änderung ihn ausgelöst hat; ein Tabwechsel darf keinen Assistenten im neuen Tab starten.
   - `_dauer_drossel_frei()` — False, wenn die Drossel noch wartet (Timer neu gestellt) oder die Stundengrenze erreicht ist (Pause gemeldet).
@@ -7997,27 +7997,27 @@ KIDauerbetrieb: fachlich abgegrenzte KI-Dienstlogik.
   - `_dauer_kommentar(ed, eing, text, autor)`
   - `_dauer_ersetzen(a, eing, text, begruendung, r)` — Ersetzen nur nach Bestätigung; ein Undo-Schritt (``_einsetzen``).
 
-## `vcl/qt/fenster`
+## `vcl/oberflaeche/fenster`
 
-### `vcl/qt/fenster/__init__.py`
+### `vcl/oberflaeche/fenster/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/fenster/app.py`
+### `vcl/oberflaeche/fenster/app.py`
 
 Einstieg der Qt-Oberfläche, gestartet über ``main.py [Datei …]`` bzw. ``lunivo-writer``.
 
 - `main(argv)`
 
-## `vcl/qt/fenster/befehle`
+## `vcl/oberflaeche/fenster/befehle`
 
-### `vcl/qt/fenster/befehle/__init__.py`
+### `vcl/oberflaeche/fenster/befehle/__init__.py`
 
 Befehle des Bandes, die am Hauptfenster hängen.
 
 
-### `vcl/qt/fenster/befehle/hilfen.py`
+### `vcl/oberflaeche/fenster/befehle/hilfen.py`
 
 Gemeinsame Kleinigkeiten der Befehls-Bausteine.
 
@@ -8026,14 +8026,14 @@ Gemeinsame Kleinigkeiten der Befehls-Bausteine.
   - `fuell(cmd)`
   - `kontur(cmd)`
 
-## `vcl/qt/fenster/befehle/hauptreiter`
+## `vcl/oberflaeche/fenster/befehle/hauptreiter`
 
-### `vcl/qt/fenster/befehle/hauptreiter/__init__.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/__init__.py`
 
 Befehle der Hauptreiter des Bandes.
 
 
-### `vcl/qt/fenster/befehle/hauptreiter/datei.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/datei.py`
 
 Befehle: Datei, Vorlagen, Schutz.
 
@@ -8068,7 +8068,7 @@ Befehle: Datei, Vorlagen, Schutz.
   - `druckerWaehlen(k)`
   - `menue_zuletzt()`
 
-### `vcl/qt/fenster/befehle/hauptreiter/einfuegen_objekte.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/einfuegen_objekte.py`
 
 Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
 
@@ -8077,7 +8077,7 @@ Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
   - `formenGalerie(k)`
   - `menue_formenKlappe()` — Formen wie in der Vorlage: Gruppen (Linie, Rechteck, Standardformen, Blockpfeile, …) mit kleinen Umrissbildern.
   - `formEinfuegen(k, name)` — Die Form ``name`` (Katalog ``formen_katalog``, auch Linien und Pfeile) einfügen: im Zeichenbereich dort, sonst als freies Objekt.
-  - `zeichenbereich(k)` — Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/qt/rendering/formen/bedienung/formen.py``).
+  - `zeichenbereich(k)` — Einfügen ▸ Formen ▸ Neuer Zeichenbereich (siehe ``vcl/oberflaeche/rendering/formen/bedienung/formen.py``).
   - `zeichnen(k)`
   - `smartart(k)`
   - `smartartText(k)`
@@ -8110,13 +8110,13 @@ Einfügen-Befehle für Illustrationen, Text, Symbole und Seiten.
   - `textbausteine(k)`
   - `schnellbaustein(k)` — F3: steht vor der Schreibmarke ein Kürzel, kommt der Baustein sofort; sonst die Liste aller Bausteine zum Auswählen.
 
-### `vcl/qt/fenster/befehle/hauptreiter/ki.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ki.py`
 
 Befehle: KI, Vorlesen.
 
 - **class `KIBefehle`** — Befehle des Bandes: KI, Vorlesen. Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``).
   - `w_schnelleAktionErstellen(k)` — „Schnelle KI-Aktion erstellen“: ein Eintrag (art „aktion“) in der Liste der Assistenten.
-  - `w_kiAssistentErstellen(k)` — „Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (vcl/qt/widgets/dialoge/ki/ki_aktions_dialoge.py); ``werte()`` liefert die Felder für
+  - `w_kiAssistentErstellen(k)` — „Neuen Assistenten erstellen“: das Fenster ``KIAssistentDialog`` (vcl/oberflaeche/widgets/dialoge/ki/ki_aktions_dialoge.py); ``werte()`` liefert die Felder für
   - `menue_assistenten()` — Das Menü „KI-Aktionen“: Schnelle KI-Aktionen und fortlaufende Assistenten (mit Haken an/aus) getrennt, neu anlegen, entfernen, Ergebnisse.
   - `menue_silbenTrennungMenue()` — Zur Silbentrennung: wo man die Trennstriche sieht (die Bearbeitungsansicht zeigt sie nicht) und die Einstellungen.
   - `silbentrennungVorschau(k)`
@@ -8143,13 +8143,13 @@ Befehle: KI, Vorlesen.
   - `kiTextInBild(k)`
   - `kiTextAktion(k, aktion)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/pruefen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/pruefen.py`
 
 Befehle: Überprüfen, Schreibhilfe, Vergleichen.
 
 - **class `PruefenBefehle`**(PruefenAktionen, PruefenZustaende, PruefenVergleich, PruefenSendungen, PruefenFormular) — Befehle des Bandes: Überprüfen, Schreibhilfe, Vergleichen. Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``).
 
-### `vcl/qt/fenster/befehle/hauptreiter/serien.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/serien.py`
 
 Befehle: Seriendruck (Reiter „Mailings“ nach der Vorlage).
 
@@ -8184,13 +8184,13 @@ Befehle: Seriendruck (Reiter „Mailings“ nach der Vorlage).
   - `serienEinzeln(k)` — In anderem neuen Dokument zusammenführen: jeder Brief als eigene DOCX-Datei in einem Ordner.
   - `serienDrucker(k)` — An Drucker zusammenführen: die Briefe in ein neues Dokument und gleich das Druckfenster.
 
-### `vcl/qt/fenster/befehle/hauptreiter/text.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/text.py`
 
 Kompatible Fassade für Zeichen-, Absatz- und Formatvorlagenbefehle.
 
 - **class `TextBefehle`**(TextZeichenBefehle, TextAbsatzBefehle, TextVorlagenBefehle) — Befehle des Bandes: Zeichen und Absatz; öffentliche Fassade.
 
-### `vcl/qt/fenster/befehle/hauptreiter/text_absatz.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/text_absatz.py`
 
 TextAbsatzBefehle: fachlich abgegrenzte Bandbefehle.
 
@@ -8229,7 +8229,7 @@ TextAbsatzBefehle: fachlich abgegrenzte Bandbefehle.
   - `_rahmen_seite(schluessel)` — Eintrag des Rahmen-Menüs: einzelne Seiten ein-/ausschalten, alle, außen oder keine.
   - `absatzRahmen(k, seite)` — Fenster „Rahmen und Schattierung“ (Reiter Rahmen · Seitenrand · Schattierung); ``seite`` wählt den Reiter.
 
-### `vcl/qt/fenster/befehle/hauptreiter/text_vorlagen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/text_vorlagen.py`
 
 TextVorlagenBefehle: fachlich abgegrenzte Bandbefehle.
 
@@ -8240,20 +8240,20 @@ TextVorlagenBefehle: fachlich abgegrenzte Bandbefehle.
   - `formatvorlageAendern(name)` — Rechtsklick auf eine Vorlage in der Galerie ▸ Ändern …: dasselbe Fenster, der Name steht fest.
   - `formatvorlageLoeschen(name)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/text_zeichen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/text_zeichen.py`
 
 TextZeichenBefehle: fachlich abgegrenzte Bandbefehle.
 
 - **class `TextZeichenBefehle`**(TextZeichenAktionen, TextZeichenZustaende, TextZeichenKlappen, TextZeichenDialoge) — Teilbereich der Textbefehle; wird von TextBefehle zusammengesetzt.
 
-## `vcl/qt/fenster/befehle/hauptreiter/textzeichen`
+## `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen`
 
-### `vcl/qt/fenster/befehle/hauptreiter/textzeichen/__init__.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen/__init__.py`
 
-Tür des Pakets ``vcl.qt.fenster.befehle.hauptreiter.textzeichen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.fenster.befehle.hauptreiter.textzeichen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/fenster/befehle/hauptreiter/textzeichen/aktionen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen/aktionen.py`
 
 Zeichenformat im Band „Start“: die Aktionen der Knöpfe (Formatvorlage, Schriftgröße, fett, kursiv, unterstrichen, durchgestrichen, hoch/tief, Farben).
 
@@ -8282,7 +8282,7 @@ Zeichenformat im Band „Start“: die Aktionen der Knöpfe (Formatvorlage, Schr
   - `schriftfarbeJetzt(k)`
   - `hervorhebenJetzt(k)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/textzeichen/dialoge.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen/dialoge.py`
 
 Zeichenformat im Band „Start“: die Befehle, die ein Fenster oder die Seitenleiste öffnen (Texteffekte, Schreibweise, Zeichenskalierung, umschlossene Zeichen, Leitzeichen, Schriftart).
 
@@ -8297,7 +8297,7 @@ Zeichenformat im Band „Start“: die Befehle, die ein Fenster oder die Seitenl
   - `phonetischesLeitzeichen(k)` — Das Fenster „Phonetisches Leitzeichen“: Leittext über dem gewählten Text.
   - `schriftartMehr(k)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/textzeichen/klappen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen/klappen.py`
 
 Zeichenformat im Band „Start“: die Klappmenüs (Unterstreichung, Durchstreichung, Einstellungen, Texteffekte, Schreibweise, Farben).
 
@@ -8314,7 +8314,7 @@ Zeichenformat im Band „Start“: die Klappmenüs (Unterstreichung, Durchstreic
   - `menue_schriftfarbeKlappe()`
   - `menue_hervorhebenKlappe()`
 
-### `vcl/qt/fenster/befehle/hauptreiter/textzeichen/zustaende.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/textzeichen/zustaende.py`
 
 Zeichenformat im Band „Start“: die Zustände der Knöpfe (eingerastet, Symbol).
 
@@ -8332,14 +8332,14 @@ Zeichenformat im Band „Start“: die Zustände der Knöpfe (eingerastet, Symbo
   - `an_tief()`
   - `symbolname_schreibweise()`
 
-## `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen`
+## `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen`
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/__init__.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/__init__.py`
 
-Tür des Pakets ``vcl.qt.fenster.befehle.hauptreiter.ueberpruefen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.fenster.befehle.hauptreiter.ueberpruefen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/aktionen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/aktionen.py`
 
 Band „Überprüfen“: Aktionen der Schreibhilfe und der Ansicht (Wörter zählen, Rechtschreibung, Wellen, Vorhersage, Autokorrektur, Zeilenfokus, Lesemodus, Thesaurus, Prüfsprache).
 
@@ -8368,7 +8368,7 @@ Band „Überprüfen“: Aktionen der Schreibhilfe und der Ansicht (Wörter zäh
   - `pruefsprache_aktuell()`
   - `pruefsprache_setzen(kennung)` — Die Sprache des Dokuments für die Korrekturhilfen (wird in der Datei vermerkt) — vom Band und vom Fenster „KI-Einstellungen“ benutzt.
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/formular.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/formular.py`
 
 Formularfelder einfügen und leeren (Textfeld, Auswahl, Datum, Kästchen, Knopf).
 
@@ -8381,7 +8381,7 @@ Formularfelder einfügen und leeren (Textfeld, Auswahl, Datum, Kästchen, Knopf)
   - `formKnopf(k)`
   - `formLeeren(k)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/sendungen.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/sendungen.py`
 
 Band „Sendungen“: Umschlag, Etiketten und Seriendruck.
 
@@ -8394,7 +8394,7 @@ Band „Sendungen“: Umschlag, Etiketten und Seriendruck.
   - `seriendruckregel(k)`
   - `seriendruck(k)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/vergleich.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/vergleich.py`
 
 Band „Überprüfen“: Dokumente vergleichen und zusammenführen.
 
@@ -8404,7 +8404,7 @@ Band „Überprüfen“: Dokumente vergleichen und zusammenführen.
   - `dokumenteVergleichen(k)`
   - `dokumenteZusammenfuehren(k)`
 
-### `vcl/qt/fenster/befehle/hauptreiter/ueberpruefen/zustaende.py`
+### `vcl/oberflaeche/fenster/befehle/hauptreiter/ueberpruefen/zustaende.py`
 
 Band „Überprüfen“: die Zustände der Knöpfe (eingerastet).
 
@@ -8417,14 +8417,14 @@ Band „Überprüfen“: die Zustände der Knöpfe (eingerastet).
   - `an_lesemodus()`
   - `an_vollbild()`
 
-## `vcl/qt/fenster/befehle/kontextreiter`
+## `vcl/oberflaeche/fenster/befehle/kontextreiter`
 
-### `vcl/qt/fenster/befehle/kontextreiter/__init__.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/__init__.py`
 
 Unterpaket ``kontextreiter`` von ``framework.befehle``.
 
 
-### `vcl/qt/fenster/befehle/kontextreiter/bildtools.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/bildtools.py`
 
 Befehle: Kontext-Reiter „Bildtools“ für frei positionierte Bilder (Datei, Bildschirmfoto, Piktogramm): Zuschneiden, Größe, Farbe.
 
@@ -8459,9 +8459,9 @@ Befehle: Kontext-Reiter „Bildtools“ für frei positionierte Bilder (Datei, B
   - `bildAltText(k)` — Alternativtext und „Als dekorativ markieren“ in der Seitenleiste (``BildAlternativtextPanel``); Änderungen gelten sofort.
   - `bildEntfernen(k)`
 
-### `vcl/qt/fenster/befehle/kontextreiter/diagrammtools.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/diagrammtools.py`
 
-Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``diagramm``).
+Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt (``vcl/oberflaeche/rendering/formen/freiobjekt/frei_objekt.py``, Art ``diagramm``).
 
 - `_nummer(k, nr)` — Bandbefehle mit Angabe (``diagrammStil:[2]``) bekommen (Knopf, Nummer); direkte Aufrufe dürfen die Nummer als erstes Argument geben.
 - **class `DiagrammToolsBefehle`**
@@ -8498,20 +8498,20 @@ Befehle: Kontext-Reiter „Diagrammtools“ für das Diagramm als freies Objekt 
 - `_filter_umbenennen(aus, rn, kn)` — Die ausgeblendeten Reihen und Rubriken unter ihren neuen Namen; leere Gruppen fallen weg.
 - `_element_befehle()` — Je Element ``an_diagrammElement_<name>`` (Haken) und ``diagrammElement_<name>`` (Umschalten) — für Knöpfe, die keine Angabe mitgeben.
 
-### `vcl/qt/fenster/befehle/kontextreiter/formtools.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/formtools.py`
 
 Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-Palette, Anpassungsgriff, Form tauschen, Punkte bearbeiten.
 
 - **class `FormToolsBefehle`**
   - `_form()`
   - `_form_hinweis()`
-  - `formstileRaster(k)` — Daten der Galerie „Formstile“: 6 Zeilen × 7 Spalten (``vcl/qt/rendering/formen/formen_stile.formstile_raster``).
+  - `formstileRaster(k)` — Daten der Galerie „Formstile“: 6 Zeilen × 7 Spalten (``vcl/oberflaeche/rendering/formen/formen_stile.formstile_raster``).
   - `formStilRaster(k, zeile, spalte)` — Stil (Zeile, Spalte) des Rasters auf die gewählte Form: Füllung, Verlaufsart, Linie, Strichbreite und Effekt.
-  - `zeichenFuellungDaten(k)` — Daten des Füllungs-Popups aus dem Baustein ``vcl/qt/widgets/bausteine/farben/farben.py``: {"thema": Zeilen × 10 Spalten, "standard": [Farben],
+  - `zeichenFuellungDaten(k)` — Daten des Füllungs-Popups aus dem Baustein ``vcl/oberflaeche/widgets/bausteine/farben/farben.py``: {"thema": Zeilen × 10 Spalten, "standard": [Farben],
   - `formAnpassen(k, wert, index)` — Parameter ``index`` des Anpassungsgriffs der gewählten Form auf ``wert`` setzen (``formen.anpass_setzen``).
   - `kann_formAnpassen()`
   - `formAendern(k, name)` — „Form bearbeiten ▸ Form ändern“: die gewählte Form durch ``name`` (Katalogname) ersetzen; Größe, Füllung und Kontur bleiben.
-  - `formPunkteBearbeiten(k)` — „Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/qt/rendering/formen/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
+  - `formPunkteBearbeiten(k)` — „Punkte bearbeiten“: die gewählte Form wird zur Freiform (``vcl/oberflaeche/rendering/formen/freiform.py``, Punktliste in ``daten["punkte"]``) und zeigt ihre
   - `kann_formPunkteBearbeiten()`
   - `kann_formText()`
   - `kann_klappe_formVorlagen()`
@@ -8525,7 +8525,7 @@ Befehle zu Formen als freie Objekte (Zeichentools): Formstil-Raster, Füllungs-P
   - `gruppieren(k)`
   - `gruppeAufheben(k)`
 
-### `vcl/qt/fenster/befehle/kontextreiter/kontext.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/kontext.py`
 
 Befehle: Kontext-Reiter: Tabelle, Bild, Formen, Zeichnen.
 
@@ -8536,7 +8536,7 @@ Befehle: Kontext-Reiter: Tabelle, Bild, Formen, Zeichnen.
   - `_wort_extra(text, befehl)`
   - `exportierenRtf(k)`
 
-### `vcl/qt/fenster/befehle/kontextreiter/smartart_knoten_zustand.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/smartart_knoten_zustand.py`
 
 Befehle: Zustand des gewählten SmartArt-Knotens – seine Maße fürs Band und ob „Aufzählungszeichen einfügen“ geht.
 
@@ -8545,9 +8545,9 @@ Befehle: Zustand des gewählten SmartArt-Knotens – seine Maße fürs Band und 
   - `kann_smartartAufzaehlung()` — Ein Knoten ist gewählt und das Layout erlaubt Aufzählungspunkte (im Organigramm sind Unterpunkte eigene Knoten: im Foto grau).
   - `smartartAufzaehlung(k)` — Ohne Wirkung, solange der Knopf grau ist.
 
-### `vcl/qt/fenster/befehle/kontextreiter/smartarttools.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/smartarttools.py`
 
-Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``, Art ``smartart``).
+Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objekt (``vcl/oberflaeche/rendering/formen/freiobjekt/frei_objekt.py``, Art ``smartart``).
 
 - **class `SmartArtToolsBefehle`**
   - `_sa()`
@@ -8580,7 +8580,7 @@ Befehle: Kontext-Reiter „SmartArt-Design“ für das SmartArt als freies Objek
   - `kann_smartartRechtsLinks()`
   - `kann_smartartStil()`
 
-### `vcl/qt/fenster/befehle/kontextreiter/tabellen.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/tabellen.py`
 
 Befehle: Kontext-Reiter „Tabellentools“, Aufbau: Zeilen/Spalten einfügen und löschen, Zellen verbinden/teilen, Tabelle teilen, Eigenschaften.
 
@@ -8604,7 +8604,7 @@ Befehle: Kontext-Reiter „Tabellentools“, Aufbau: Zeilen/Spalten einfügen un
   - `menue_tabelleLoeschenAktionen()`
   - `tabelleSortieren(k)`
 
-### `vcl/qt/fenster/befehle/kontextreiter/tabellen_format.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/tabellen_format.py`
 
 Befehle: Kontext-Reiter „Tabellentools“, Gestaltung: Rahmen, Schattierung, Vorlagen, Optionen, Zellausrichtung, Maße, Gitternetz, Textrichtung.
 
@@ -8644,7 +8644,7 @@ Befehle: Kontext-Reiter „Tabellentools“, Gestaltung: Rahmen, Schattierung, V
   - `tabelleTextrichtung(k)` — Auswahl der Textrichtung der Zelle (waagrecht / rechts nach links).
   - `_tabelle_richtung(richtung)` — Textrichtung der Zelle der Schreibmarke bzw. aller markierten Zellen setzen.
 
-### `vcl/qt/fenster/befehle/kontextreiter/zeichentools.py`
+### `vcl/oberflaeche/fenster/befehle/kontextreiter/zeichentools.py`
 
 Befehle: Kontext-Reiter „Zeichentools“ für frei positionierte Bilder und Formen: Ausrichten, Drehen, Ebene, Umbruch, Layout, Maße.
 
@@ -8669,20 +8669,20 @@ Befehle: Kontext-Reiter „Zeichentools“ für frei positionierte Bilder und Fo
   - `zeichenLayout(k)`
   - `zeichenMasse(breite_mm, hoehe_mm)`
 
-## `vcl/qt/fenster/dateien`
+## `vcl/oberflaeche/fenster/dateien`
 
-### `vcl/qt/fenster/dateien/__init__.py`
+### `vcl/oberflaeche/fenster/dateien/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/fenster/dateien/dateien.py`
+### `vcl/oberflaeche/fenster/dateien/dateien.py`
 
 Dateien, Vorlagen, Wiederherstellung.
 
-- **class `DateienBaustein`**(DateienOeffnenBaustein, DateienVorlagenBaustein, DateienSpeichernBaustein, DateienExportBaustein, DateienDruckenBaustein, DateienReiterBaustein) — Dateien, Vorlagen, Wiederherstellung. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
+- **class `DateienBaustein`**(DateienOeffnenBaustein, DateienVorlagenBaustein, DateienSpeichernBaustein, DateienExportBaustein, DateienDruckenBaustein, DateienReiterBaustein) — Dateien, Vorlagen, Wiederherstellung. Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``).
 
-### `vcl/qt/fenster/dateien/dateien_drucken.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_drucken.py`
 
 Druckfunktionen des Hauptfensters.
 
@@ -8705,7 +8705,7 @@ Druckfunktionen des Hauptfensters.
   - `_neuer_drucker()`
   - `_vor_dem_drucken(tab)` — „Felder vor dem Drucken aktualisieren“: Verzeichnisse neu rechnen.
 
-### `vcl/qt/fenster/dateien/dateien_export.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_export.py`
 
 PDF- und Bildexport für das Hauptfenster.
 
@@ -8716,7 +8716,7 @@ PDF- und Bildexport für das Hauptfenster.
   - `bild_export_widget()` — Baut die Bildexportseite des Datei-Menüs; schreibt Bilder ohne ein separates Exportfenster.
   - `_pdf_schreiben(t, path, wahl)` — Schreibt die PDF. Ohne ``wahl`` (Weg über „Speichern unter“) gelten die gemerkten Exportoptionen, ganzes Dokument, ohne Kennwort.
 
-### `vcl/qt/fenster/dateien/dateien_oeffnen.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_oeffnen.py`
 
 Öffnen und Anlegen von Dokumenten im Hauptfenster.
 
@@ -8728,7 +8728,7 @@ PDF- und Bildexport für das Hauptfenster.
   - `_show_report(rep, title, when)`
   - `_zeige_hinweise(hinweise, title, when)`
 
-### `vcl/qt/fenster/dateien/dateien_reiter.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_reiter.py`
 
 Reiterverwaltung und zusätzliche Tastenkürzel für das Hauptfenster.
 
@@ -8739,7 +8739,7 @@ Reiterverwaltung und zusätzliche Tastenkürzel für das Hauptfenster.
   - `_zusatz_kuerzel()` — Kürzel ohne eigene Aktion (Tabelle in windows/kuerzel.py zeigt sie in der Hilfe).
   - `_tab_weiter(d)`
 
-### `vcl/qt/fenster/dateien/dateien_speichern.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_speichern.py`
 
 Speicherfunktionen für das Hauptfenster.
 
@@ -8755,7 +8755,7 @@ Speicherfunktionen für das Hauptfenster.
   - `save_copy()`
   - `export_as(ext, title)`
 
-### `vcl/qt/fenster/dateien/dateien_vorlagen.py`
+### `vcl/oberflaeche/fenster/dateien/dateien_vorlagen.py`
 
 Vorlagen und Wiederherstellung des Hauptfensters.
 
@@ -8767,14 +8767,14 @@ Vorlagen und Wiederherstellung des Hauptfensters.
   - `autosave_now()`
   - `offer_recovery()`
 
-## `vcl/qt/fenster/fenster`
+## `vcl/oberflaeche/fenster/fenster`
 
-### `vcl/qt/fenster/fenster/__init__.py`
+### `vcl/oberflaeche/fenster/fenster/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/fenster/fenster/anwendung.py`
+### `vcl/oberflaeche/fenster/fenster/anwendung.py`
 
 Anwendungsstart: QApplication einrichten, Einstellungen und Theme laden, Hauptfenster zeigen, sauber beenden.
 
@@ -8784,11 +8784,11 @@ Anwendungsstart: QApplication einrichten, Einstellungen und Theme laden, Hauptfe
   - `start()`
   - `_abbauen()` — Fenster vor dem Interpreter-Ende abbauen: PySide räumt sonst in falscher Reihenfolge ab (Heap-Fehler beim Beenden).
 
-### `vcl/qt/fenster/fenster/bearbeiten.py`
+### `vcl/oberflaeche/fenster/fenster/bearbeiten.py`
 
 Bearbeiten, Einfügen, Seite.
 
-- **class `BearbeitenBaustein`** — Bearbeiten, Einfügen, Seite. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
+- **class `BearbeitenBaustein`** — Bearbeiten, Einfügen, Seite. Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``).
   - `paste_plain()`
   - `choose_color()`
   - `choose_highlight()`
@@ -8826,7 +8826,7 @@ Bearbeiten, Einfügen, Seite.
   - `set_paper(name)`
   - `page_setup()`
 
-### `vcl/qt/fenster/fenster/dokument_sync.py`
+### `vcl/oberflaeche/fenster/fenster/dokument_sync.py`
 
 Synchronisierung zwischen aktivem Dokument, Ribbon und Statusleiste.
 
@@ -8842,25 +8842,25 @@ Synchronisierung zwischen aktivem Dokument, Ribbon und Statusleiste.
   - `_sync_seitenmasse(f)` — Maßfelder im Reiter Seitenlayout.
   - `_sync_status()`
 
-### `vcl/qt/fenster/fenster/einstellungen_uebernahme.py`
+### `vcl/oberflaeche/fenster/fenster/einstellungen_uebernahme.py`
 
 Einmalige Übernahme der früheren QSettings-Werte in die JSON-Einstellungen.
 
 - `_umwandeln(wert)`
 - `einmalig_uebernehmen(einstellungen)` — Übernimmt alle QSettings-Werte beim ersten Start; gibt die Zahl der übernommenen Werte zurück (0, wenn schon geschehen).
 
-### `vcl/qt/fenster/fenster/fenster_verwaltung.py`
+### `vcl/oberflaeche/fenster/fenster/fenster_verwaltung.py`
 
 Mehrere Hauptfenster: Liste, Neues Fenster, Anordnen, Fensterliste, Schließen.
 
-- **class `FensterVerwaltungMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
+- **class `FensterVerwaltungMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``).
   - `alle_fenster()` — Alle sichtbaren Programmfenster (``MainWindow`` ist das einzige Fenster mit diesem Baustein).
   - `neues_fenster()` — Das aktuelle Dokument in einem zweiten Fenster öffnen (eigene Kopie, keine Synchronisation).
   - `fenster_anordnen(art)`
   - `fensterliste_menue()`
   - `closeEvent(ev)`
 
-### `vcl/qt/fenster/fenster/gemeinsam.py`
+### `vcl/oberflaeche/fenster/fenster/gemeinsam.py`
 
 Gemeinsame Werte der Bausteine.
 
@@ -8868,18 +8868,18 @@ Gemeinsame Werte der Bausteine.
   - `__init__()`
   - `eventFilter(obj, ev)`
 
-### `vcl/qt/fenster/fenster/oberflaeche.py`
+### `vcl/oberflaeche/fenster/fenster/oberflaeche.py`
 
 Oberfläche: Register oder Symbolleisten.
 
-- **class `OberflaecheBaustein`** — Oberfläche: Register oder Symbolleisten. Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
+- **class `OberflaecheBaustein`** — Oberfläche: Register oder Symbolleisten. Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``).
   - `_symbole_anwenden()`
   - `_band_erzeugen()`
   - `oberflaeche_aendern(art, menueleiste)`
   - `neu_bauen_band()`
   - `_band_neu_bauen()`
 
-### `vcl/qt/fenster/fenster/programmfenster.py`
+### `vcl/oberflaeche/fenster/fenster/programmfenster.py`
 
 Hauptfenster: Menüleiste, Schnellzugriff, Ribbon, Dokumentreiter, Statusleiste.
 
@@ -8897,11 +8897,11 @@ Hauptfenster: Menüleiste, Schnellzugriff, Ribbon, Dokumentreiter, Statusleiste.
   - `toggle_fullscreen(on)`
   - `about()`
 
-### `vcl/qt/fenster/fenster/reiter_zustand.py`
+### `vcl/oberflaeche/fenster/fenster/reiter_zustand.py`
 
 Aktives Dokument und Reiter des Hauptfensters: Zugriff, Titel, Umschalten, Verdrahtung neuer Reiter.
 
-- **class `ReiterZustandMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/qt/fenster/fenster/programmfenster.py``).
+- **class `ReiterZustandMixin`** — Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``).
   - `current_tab()`
   - `current_editor()`
   - `_ed(fn)`
@@ -8919,14 +8919,14 @@ Aktives Dokument und Reiter des Hauptfensters: Zugriff, Titel, Umschalten, Verdr
   - `_schrift_gewaehlt(index)`
   - `_size_chosen(*_)`
 
-## `vcl/qt/rendering/diagramme`
+## `vcl/oberflaeche/rendering/diagramme`
 
-### `vcl/qt/rendering/diagramme/__init__.py`
+### `vcl/oberflaeche/rendering/diagramme/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.diagramme``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.diagramme``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/diagramme/diagramm.py`
+### `vcl/oberflaeche/rendering/diagramme/diagramm.py`
 
 Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``core.layout.drucklayout.ausgabe.diagramm.zeichner.diagrammzeichner``). Keine Oberfläche.
 
@@ -8943,7 +8943,7 @@ Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``c
 - `teil_geo(daten, b, h)` — Wie ``teil_rechtecke``, aber mit allen Angaben der Geometrie (auch ``balken_<n>`` = Liste der einzelnen Balken einer Reihe).
 - `teil_rechtecke(daten, b, h)` — Schlüssel (siehe ``teile``) → QRectF in Bildpunkten des gezeichneten Bildes (b × h, logische Maße) — zum Anklicken. Die Lage kommt
 
-### `vcl/qt/rendering/diagramme/diagramm_format.py`
+### `vcl/oberflaeche/rendering/diagramme/diagramm_format.py`
 
 - `pinsel(fuell, r)` — (Pinsel, Deckkraft 0…1) der Füllung; ``r`` ist das Rechteck, das gefüllt wird (ohne: der Pinsel gilt für das jeweils gezeichnete Objekt,
 - `flaeche_zeichnen(p, r, fuell)`
@@ -8959,20 +8959,20 @@ Diagramme als Bild (Einfügen ▸ Diagramm), gezeichnet von der Kern-Engine (``c
 - `text_feld(box, t)` — Der Platz für den Text im Feld des Teils (``box_rect`` ohne die Ränder).
 - `pfeil_zeichnen(p, spitze, von, art, breite_pt, groesse, farbe)` — Ein Linienende an ``spitze``; ``von`` ist der benachbarte Punkt der Linie (gibt die Richtung).
 
-### `vcl/qt/rendering/diagramme/diagramm_stile.py`
+### `vcl/oberflaeche/rendering/diagramme/diagramm_stile.py`
 
 - `_monochrom(basis)` — Sechs Töne einer Farbe, vom dunklen zum hellen.
 - `farbschemen_gruppen()` — Die Gruppen „Farbig“ und „Monochrom“ mit ihren Farbzeilen (Kopie von ``FARBSCHEMEN``).
 - `farbschemen_flach()` — Alle Farbzeilen hintereinander (Nummer = Argument von ``diagrammFarben``).
 
-## `vcl/qt/rendering/diagramme/bedienung`
+## `vcl/oberflaeche/rendering/diagramme/bedienung`
 
-### `vcl/qt/rendering/diagramme/bedienung/__init__.py`
+### `vcl/oberflaeche/rendering/diagramme/bedienung/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.diagramme.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.diagramme.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/diagramme/bedienung/diagramm_teile.py`
+### `vcl/oberflaeche/rendering/diagramme/bedienung/diagramm_teile.py`
 
 Diagrammteile am gewählten Diagramm (freies Objekt): Auswahl, Treffer beim Mausklick und Formate je Teil. Keine Oberfläche.
 
@@ -8992,14 +8992,14 @@ Diagrammteile am gewählten Diagramm (freies Objekt): Auswahl, Treffer beim Maus
 - `_text_drehung(ed, kw)` — „Text nicht drehen“: die Drehung des Objekts merkt sich das Diagramm für das Zeichnen.
 - `diagramm_teil_format_setzen(ed, teil, **kw)` — Format des gewählten Teils (``teil`` nennt einen anderen) ändern und das Diagramm neu zeichnen. ``fuell`` (Farbe, Wörterbuch, ``""`` = keine
 
-## `vcl/qt/rendering/formen`
+## `vcl/oberflaeche/rendering/formen`
 
-### `vcl/qt/rendering/formen/__init__.py`
+### `vcl/oberflaeche/rendering/formen/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.formen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.formen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/formen/anzeige.py`
+### `vcl/oberflaeche/rendering/formen/anzeige.py`
 
 Anzeige fertig gerenderter Bilder des Kerns: Der Kern rendert (ohne Qt, erreichbar über ``writer.anbindung.zeichnen``), die Oberfläche legt das Rasterbild nur auf ihren Zeichner.
 
@@ -9009,9 +9009,9 @@ Anzeige fertig gerenderter Bilder des Kerns: Der Kern rendert (ohne Qt, erreichb
 - `raster_bild(breite_px, hoehe_px, erzeuge, grund, faktor)` — Das Bild, das der Kern über ``writer.anbindung.zeichnen`` zeichnet (Fläche der Größe ``breite_px`` × ``hoehe_px``, Ursprung links oben), als ``QImage``:
 - `_leer(w, h)`
 
-### `vcl/qt/rendering/formen/bild_einfuegen.py`
+### `vcl/oberflaeche/rendering/formen/bild_einfuegen.py`
 
-Bild einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Bild einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `qimage_einfuegen(ed, img, alt, art, daten)` — Bild an der Schreibmarke einfügen. art/daten (Form, WordArt, Diagramm, …) bleiben am Bild, damit es sich wieder bearbeiten
 - `piktogramm_bild(name, px, farbe)`
@@ -9022,14 +9022,14 @@ Bild einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelös
 - `zuschneiden(img, links, oben, rechts, unten)`
 - `bild_drehen(img, art)`
 
-### `vcl/qt/rendering/formen/bild_kodierung.py`
+### `vcl/oberflaeche/rendering/formen/bild_kodierung.py`
 
 Füllbilder als Text in den Objektdaten: ein Bild verkleinert als PNG kodieren und wieder lesen.
 
 - `bild_kodieren(img, laengste_seite)` — Ein Füllbild für die Daten des Diagramms: höchstens ``laengste_seite`` Bildpunkte, PNG, als Text (steckt im „lunivo:“-Titel der DOCX-Datei).
 - `bild_dekodieren(text)`
 
-### `vcl/qt/rendering/formen/bilddaten.py`
+### `vcl/oberflaeche/rendering/formen/bilddaten.py`
 
 Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
 
@@ -9054,7 +9054,7 @@ Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
 - `zeichnen(p, r, img)` — Das Bild in ``r`` zeichnen; ein unverändertes SVG als Vektor (scharf in jeder Zoomstufe, auch im PDF), sonst die Bildpunkte.
 - `platzhalter(breite, hoehe)` — Ersatz für ein Bild, dessen Daten fehlen oder nicht lesbar sind: graue Fläche mit Rahmen und Kreuz in der Größe des Bildes (gezeichnet über das Rendering-Backend).
 
-### `vcl/qt/rendering/formen/bildeffekte.py`
+### `vcl/oberflaeche/rendering/formen/bildeffekte.py`
 
 - `_merken(schluessel, bauen)`
 - `gespiegelt(img, waagrecht, senkrecht)` — Das Bild gespiegelt (links ↔ rechts und/oder oben ↔ unten). Die eine Stelle dafür: ``QImage.flipped`` gibt es ab Qt 6.9,
@@ -9075,9 +9075,9 @@ Originaldaten von Bildern: Bytes und Format der Datei, aus der ein Bild stammt.
 - `abschluss_oben(bild, r, ellipse, ab)` — Oberer Abschluss: ein Rand der Breite ``breite`` pt rundum, von links oben beleuchtet; ``hoehe`` pt bestimmt die Stärke von Licht und Schatten.
 - `abschluss_symbol(art, groesse)` — Bildchen für die Auswahl der Abschlussart: eine graue Fläche mit dem Abschluss.
 
-### `vcl/qt/rendering/formen/bildlayout.py`
+### `vcl/oberflaeche/rendering/formen/bildlayout.py`
 
-Das Fenster „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) mit einem Bild verbinden: Werte vom Bild lesen, die Wahl auf das Bild anwenden.
+Das Fenster „Layout“ (vcl/oberflaeche/widgets/dialoge/dokument/layout_dialog.py) mit einem Bild verbinden: Werte vom Bild lesen, die Wahl auf das Bild anwenden.
 
 - `bildlayout_ziel(ed)` — („frei“, Schlüssel, Angabe, Bild) oder („text“, Objekt) für das markierte Bild; sonst None.
 - `_achse_lesen(a, waagerecht)`
@@ -9107,7 +9107,7 @@ Das Fenster „Layout“ (vcl/qt/widgets/dialoge/dokument/layout_dialog.py) mit 
 - `frei_original_groesse(ed, z)` — Das Bild in seiner Pixelgröße.
 - `frei_entfernen(ed)` — Das gewählte Bild löschen (wie die Entf-Taste).
 
-### `vcl/qt/rendering/formen/bildleser.py`
+### `vcl/oberflaeche/rendering/formen/bildleser.py`
 
 Bilder lesen: aus einer Datei oder aus eingebetteten Daten; Pixelformate direkt, EMF/WMF über den Interpreter des Kerns.
 
@@ -9115,7 +9115,7 @@ Bilder lesen: aus einer Datei oder aus eingebetteten Daten; Pixelformate direkt,
 - `_aus_datei(pfad)`
 - `bild_lesen(blob)` — Ein eingebettetes Bild lesen: Pixelformate direkt, EMF/WMF über den Interpreter des Kerns (auch gepackt als EMZ/WMZ). Leeres QImage, wenn es sich nicht lesen lässt.
 
-### `vcl/qt/rendering/formen/bildwerkzeuge.py`
+### `vcl/oberflaeche/rendering/formen/bildwerkzeuge.py`
 
 Weitere Bildtools für frei positionierte Bilder (Datei, Bildschirmfoto, Piktogramm): Seitenverhältnis sperren, transparente Farbe,
 
@@ -9133,7 +9133,7 @@ Weitere Bildtools für frei positionierte Bilder (Datei, Bildschirmfoto, Piktogr
 - `korrektur_schritt(ed, z, hell, kontrast)` — Helligkeit/Kontrast um die Schritte ``hell``/``kontrast`` (Prozent) ändern.
 - `bild_zuruecksetzen(ed, z)` — Bild zurücksetzen: ursprüngliches Bild (vor Farbänderungen), kein Zuschnitt, keine Maske, Rahmen, Füllung, Effekte und Drehung weg;
 
-### `vcl/qt/rendering/formen/bildzuschnitt.py`
+### `vcl/oberflaeche/rendering/formen/bildzuschnitt.py`
 
 Zuschneiden frei positionierter Bilder — nicht zerstörend (die Bilddaten bleiben unverändert).
 
@@ -9149,9 +9149,9 @@ Zuschneiden frei positionierter Bilder — nicht zerstörend (die Bilddaten blei
 - `zuschnitt_zuruecksetzen(ed, z)` — Form und Größe zurücksetzen: Maske und Zuschnitt weg, das ganze Bild in der bisherigen Breite im ursprünglichen Seitenverhältnis.
 - `aus_ziehen(a0, neu, griff)` — Zuschneiden durch Ziehen an einem Griff: ``a0`` die Angabe vor dem Ziehen, ``neu`` die mit der gezogenen Größe (``b``, ``h``).
 
-### `vcl/qt/rendering/formen/form_einfuegen.py`
+### `vcl/oberflaeche/rendering/formen/form_einfuegen.py`
 
-Form einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Form einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `_abgerundet(x, y, w, h, rad)`
 - `_polygon(punkte)`
@@ -9159,7 +9159,7 @@ Form einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelös
 - `_grundform_ops(art, x, y, w, h)` — (Umriss, offen?) einer eingebauten Grundform im Rechteck (x, y, w, h).
 - `form_bild(art, breite, hoehe, fuell, linie, strich, text, skala, adj, fuell_art, punkte)` — ``skala``: Bild in dieser Auflösung (Maße und Strich bleiben logisch, das Bild ist ``skala``-mal so groß) — für scharfe freie Formen.
 
-### `vcl/qt/rendering/formen/formen_anpassen.py`
+### `vcl/oberflaeche/rendering/formen/formen_anpassen.py`
 
 Anpassungsgriffe der Formen (die gelbe Raute): welche Form welche Parameter hat, wie der Pfad daraus entsteht und wo der Griff liegt.
 
@@ -9184,7 +9184,7 @@ Anpassungsgriffe der Formen (die gelbe Raute): welche Form welche Parameter hat,
 - `setzen(name, wert, adj, index)` — Neue Parameterliste: Parameter ``index`` = ``wert`` (auf die Grenzen begrenzt), die anderen bleiben.
 - `wert_aus_punkt(name, r, punkt, index)` — Der Parameter ``index``, wenn der Griff an ``punkt`` gezogen wird (auf die Grenzen begrenzt).
 
-### `vcl/qt/rendering/formen/formen_katalog.py`
+### `vcl/oberflaeche/rendering/formen/formen_katalog.py`
 
 Die Formen der Galerie Einfügen ▸ Formen, nach Gruppen wie in der Vorlage: Linie, Rechteck, Standardformen, Blockpfeile, Formelformen,
 
@@ -9214,7 +9214,7 @@ Die Formen der Galerie Einfügen ▸ Formen, nach Gruppen wie in der Vorlage: Li
 - `anpassbar(name)` — Hat die Form Anpassungsgriffe (siehe ``formen_anpassen``)?
 - `form_pfad(name, r, adj)` — Der Pfad der Form in ``r``; ``adj`` = Parameter der Anpassungsgriffe (fehlt er oder hat die Form keine, gilt die Standardform).
 
-### `vcl/qt/rendering/formen/freie_bilder.py`
+### `vcl/oberflaeche/rendering/formen/freie_bilder.py`
 
 - `_zu_gross(blob)` — Liest nur die Maße aus dem Bildkopf; Bilder über ``MAX_BILDPUNKTE`` werden abgelehnt, bevor Qt sie anlegt.
 - `bild_aus_daten(blob)` — Ein Bild aus Dateidaten. Qt kennt kein EMF; viele DOCX-Bilder (eingescannte Unterschriften) sind aber EMF-Hüllen um ein Bitmap
@@ -9228,7 +9228,7 @@ Die Formen der Galerie Einfügen ▸ Formen, nach Gruppen wie in der Vorlage: Li
 - `bild_zeichnen(p, bild, r, ellipse, rand, dreh, fuell, fuellbild, fx)` — Bild in ``r``; ``ellipse``: in einer Ellipse beschnitten; ``rand``: {"b": px, "farbe": "#rrggbb", "art": Linienart} eine Linie um die Form;
 - `versatz_fuer(a, r, page, n)` — Die Angaben ``xh``/``yv`` (ohne Ausrichtung), mit denen das Bild im Rechteck ``r`` steht — zum Verschieben und Verändern der Größe.
 
-### `vcl/qt/rendering/formen/freiform.py`
+### `vcl/oberflaeche/rendering/formen/freiform.py`
 
 Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten). Keine Oberfläche.
 
@@ -9247,7 +9247,7 @@ Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bea
 - `naechste_kante(punkte, x, y, b, h)` — Die Kante, die (x, y) (Anteile) am nächsten liegt: (Abstand in Bildpunkten b × h, Index, Art, Stützpunkte, t) oder None.
 - `freiform_einfuegen(punkte, x, y, b, h, toleranz)` — Einen Punkt auf der nächsten Kante einfügen (bei einer Kurve wird sie dort geteilt, ihre Form bleibt). → (neue Liste, Index des
 
-### `vcl/qt/rendering/formen/geometrie.py`
+### `vcl/oberflaeche/rendering/formen/geometrie.py`
 
 Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße in Bildpunkten, y nach unten — wie bei Qt, also ohne Umrechnung der Einheit).
 
@@ -9260,7 +9260,7 @@ Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße
 - `margins_from_qt(m)` — ``QMarginsF`` oder ``QMargins`` → ``Raender``.
 - `margins_to_qt(m)`
 
-### `vcl/qt/rendering/formen/linie.py`
+### `vcl/oberflaeche/rendering/formen/linie.py`
 
 - `_bauen()` — Die Linienarten der Auswahl „Formatvorlage“: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Die Tabelle steht Qt-frei in ``core/layout/drucklayout/ausgabe/objekte/linien.py``;
 - `docx_wert(art)` — Wert von ``w:val`` für eine Linienart (unbekannt: einfach).
@@ -9275,12 +9275,12 @@ Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße
   - `zeichne(p, x1, y1, x2, y2, massstab)` — Eine einzelne Linie in ihrer Art: einfach, gestrichelt, mehrfach (Bahnen nebeneinander) oder wellig (gezeichnet über ``core/layout/drucklayout/ausgabe/objekte/linien.py``).
   - `rahmen_zeichnen(p, r, massstab, innen_y)` — Zeichnet die gemeinten Seiten eines Rechtecks in der Linienart. ``innen_y``: Höhen der Linien zwischen Absätzen (nur wenn ``h`` gesetzt ist).
 
-### `vcl/qt/rendering/formen/muster.py`
+### `vcl/oberflaeche/rendering/formen/muster.py`
 
 - `kachel(schluessel, muster, fuell)` — Eine 8 × 8-Kachel des Musters; ohne Füllfarbe bleibt der Grund durchsichtig.
 - `pinsel(schluessel, muster, fuell)` — Der Pinsel für den Hintergrund eines Absatzes (Muster über Füllfarbe).
 
-### `vcl/qt/rendering/formen/pfad.py`
+### `vcl/oberflaeche/rendering/formen/pfad.py`
 
 Pfade zwischen Qt und der Oberfläche ohne Qt: ``QPainterPath`` → ``Vektorpfad`` (Pfadanweisungen, ``writer.werte``) und zurück. Der Formenkatalog baut
 
@@ -9288,7 +9288,7 @@ Pfade zwischen Qt und der Oberfläche ohne Qt: ``QPainterPath`` → ``Vektorpfad
 - `_pfade(ops)` — Teilpfade der Anweisungen: ein neues ``M``, ``E`` oder ``R`` beginnt einen eigenen Pfad.
 - `vektor_zu_pfad(v)` — Die Pfadanweisungen ``v.ops`` als ein ``QPainterPath`` (alle Teilpfade zusammen, ohne sie zu vereinigen).
 
-### `vcl/qt/rendering/formen/seitenrahmen.py`
+### `vcl/oberflaeche/rendering/formen/seitenrahmen.py`
 
 Der Rahmen um die Seite („Rahmen und Schattierung“ ▸ Seitenrand): Lage, Abstände, Kunstrahmen.
 
@@ -9296,19 +9296,19 @@ Der Rahmen um die Seite („Rahmen und Schattierung“ ▸ Seitenrand): Lage, Ab
 - `rechteck(b, page, seite)` — Das Rechteck des Rahmens in Bildpunkten, auf einer Seite mit dem Rechteck ``seite`` (gerechnet im Kern).
 - `zeichnen(p, b, page, seite)` — Den Seitenrahmen auf eine Seite zeichnen (Linie in ihrer Art oder Kunstrahmen), über das Rendering-Backend.
 
-### `vcl/qt/rendering/formen/sprechblasen.py`
+### `vcl/oberflaeche/rendering/formen/sprechblasen.py`
 
 - `menue_rect(r)` — Die Fläche des Menüzeichens „☰“ oben rechts in der Blase (für den Klick).
 - `sprechblase_zeichnen(p, bl, r, font, druck)` — Eine Blase zeichnen wie eine Karte: Kreis mit Initial, Name fett, Datum, Menüzeichen, darunter der Text — Farben des Designs, Kreis in der Farbe des Kommentars. Gezeichnet vom Kern.
 - `verbindung(p, bl, x_text, y_text, r, rechts)` — Linie vom Text zur Blase: waagerecht aus dem Seitenrand, dann zur Mitte der Kopfzeile.
 
-### `vcl/qt/rendering/formen/textur.py`
+### `vcl/oberflaeche/rendering/formen/textur.py`
 
 Kleine, selbst gezeichnete Texturen für Vorschau und Füllung. Ohne Oberfläche.
 
 - `textur_bild(name, groesse)` — Eine kleine, selbst gezeichnete Textur (Vorschau und Füllung): ``papier``, ``granit``, ``holz``, ``stoff``, ``marmor``, ``sand``.
 
-### `vcl/qt/rendering/formen/vektor_bilder.py`
+### `vcl/oberflaeche/rendering/formen/vektor_bilder.py`
 
 Vektorbilder aus Textprogrammen auf Qt legen: EMF und WMF (Windows-Metafiles). Ausgewertet und gerastert wird vom Kern über
 
@@ -9320,7 +9320,7 @@ Vektorbilder aus Textprogrammen auf Qt legen: EMF und WMF (Windows-Metafiles). A
 - `emf_zeichnen(blob, p, ziel)` — Das EMF in ``ziel`` legen (der Kern zeichnet in der Auflösung des Zeichners). ``False``, wenn es kein lesbares EMF ist.
 - `wmf_zeichnen(blob, p, ziel)`
 
-### `vcl/qt/rendering/formen/zeichenbereich.py`
+### `vcl/oberflaeche/rendering/formen/zeichenbereich.py`
 
 Zeichenbereich und Formgruppen als Bild zeichnen.
 
@@ -9328,20 +9328,20 @@ Zeichenbereich und Formgruppen als Bild zeichnen.
 - `_gruppe_zeichnen(kinder)`
 - `zeichenbereich_bild(d, skala)` — Der Bereich ``d`` (``breite``, ``hoehe``, ``kinder``) als Bild, ``skala``-fach aufgelöst (Maße bleiben logisch).
 
-### `vcl/qt/rendering/formen/zuschnitt_werte.py`
+### `vcl/oberflaeche/rendering/formen/zuschnitt_werte.py`
 
 Zuschnitt eines Bildes als Werte: die Anteile (links, oben, rechts, unten) aus den Angaben lesen.
 
 - `zuschnitt_lesen(a)` — (links, oben, rechts, unten) als Anteile; ohne Zuschnitt (0, 0, 0, 0).
 
-## `vcl/qt/rendering/formen/bedienung`
+## `vcl/oberflaeche/rendering/formen/bedienung`
 
-### `vcl/qt/rendering/formen/bedienung/__init__.py`
+### `vcl/oberflaeche/rendering/formen/bedienung/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.formen.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.formen.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/formen/bedienung/einfuegen.py`
+### `vcl/oberflaeche/rendering/formen/bedienung/einfuegen.py`
 
 - `diagramm_bild(art, titel, kategorien, reihen, b, h)` — ``art``: Untertyp aus ``editor.diagramme.diagramm.TYPEN`` oder einer der früheren Namen (Säulen, Balken, Linie, Kreis).
 - `deckblatt_einfuegen(ed, vorlage, titel, untertitel, autor, datum)` — Setzt ein Deckblatt an den Anfang des Dokuments; danach beginnt der Text auf einer neuen Seite.
@@ -9351,7 +9351,7 @@ Tür des Pakets ``vcl.qt.rendering.formen.bedienung``: alle öffentlichen Namen 
 - `initiale(ed, zeilen)` — Erster Buchstabe des Absatzes groß und fett (im Absatz, in der Zeile).
 - `textfeld(ed, text, breite)` — Ein Textfeld als einzellige Tabelle mit Rahmen.
 
-### `vcl/qt/rendering/formen/bedienung/formen.py`
+### `vcl/oberflaeche/rendering/formen/bedienung/formen.py`
 
 - `form_aendern(ed, **felder)` — Parameter der markierten Form ändern (fuell, linie, strich, text, form, breite, hoehe) und neu zeichnen. Eine als freies Objekt
 - `vorlage(ed, name)`
@@ -9366,26 +9366,26 @@ Tür des Pakets ``vcl.qt.rendering.formen.bedienung``: alle öffentlichen Namen 
 - `zeichenbereich_einfuegen(ed)` — Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id.
 - `in_zeichenbereich(ed, form)` — Form in den gewählten Zeichenbereich setzen; False, wenn keiner gewählt ist (dann kommt die Form als eigenes Objekt aufs Blatt).
 
-### `vcl/qt/rendering/formen/bedienung/formen_stile.py`
+### `vcl/oberflaeche/rendering/formen/bedienung/formen_stile.py`
 
 - `formstil(zeile, spalte)` — Die Werte des Stils: {"fuell": Farbe oder "" (keine), "fuell_art": "" \| verlauf \| abgestuft \| glanz, "linie": Farbe, "strich": pt,
 - `formstile_raster()` — Das Raster für die Galerie: [Zeile][Spalte] = {"zeile", "spalte", "name" (z. B. „Voll – Blau“), **Werte von ``formstil``}.
 
-## `vcl/qt/rendering/formen/freiobjekt`
+## `vcl/oberflaeche/rendering/formen/freiobjekt`
 
-### `vcl/qt/rendering/formen/freiobjekt/__init__.py`
+### `vcl/oberflaeche/rendering/formen/freiobjekt/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.formen.freiobjekt``: das freie Objekt, das Formen, Bilder, Diagramme, SmartArt und Text in Objekten zusammenführt.
+Tür des Pakets ``vcl.oberflaeche.rendering.formen.freiobjekt``: das freie Objekt, das Formen, Bilder, Diagramme, SmartArt und Text in Objekten zusammenführt.
 
 
-### `vcl/qt/rendering/formen/freiobjekt/frei_objekt.py`
+### `vcl/oberflaeche/rendering/formen/freiobjekt/frei_objekt.py`
 
 - `_pfad_festhalten(d, k)` — Eine Katalogform behält ihren Umriss als Vektorpfad (0…1) in den Parametern des Modells; der Kern zeichnet sie damit selbst (scharf in jeder Größe, im Editor und im PDF
-- `_form_zeichnen(d, b, h)` — Eine Form (``vcl/qt/rendering/formen/bedienung/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung.
-- `_diagramm_zeichnen(d, b, h)` — Ein Diagramm (``vcl/qt/rendering/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung.
+- `_form_zeichnen(d, b, h)` — Eine Form (``vcl/oberflaeche/rendering/formen/bedienung/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung.
+- `_diagramm_zeichnen(d, b, h)` — Ein Diagramm (``vcl/oberflaeche/rendering/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung.
 - `_smartart_zeichnen(d, _b, _h)`
 - `_piktogramm_zeichnen(d, _b, _h)`
-- `_zeichenbereich_zeichnen(d, b, h)` — Zeichenbereich (``vcl/qt/rendering/formen/bedienung/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung.
+- `_zeichenbereich_zeichnen(d, b, h)` — Zeichenbereich (``vcl/oberflaeche/rendering/formen/bedienung/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung.
 - `zeichnen(art, d, b, h)`
 - `_anzeige_mass(art, img, b, h)` — Größe auf dem Blatt in Bildpunkten: WordArt aus dem Bild (ohne Überbreite), SmartArt wie das Bild (sofern keine Größe vorgegeben),
 - `einfuegen(ed, art, daten, b, h)` — Fügt das Objekt als freies Objekt am Absatz der Schreibmarke ein und wählt es aus. → Id des Objekts.
@@ -9410,14 +9410,14 @@ Tür des Pakets ``vcl.qt.rendering.formen.freiobjekt``: das freie Objekt, das Fo
 - `_kette_verteilen(ed, kette, voll, hat_laeufe, gesehen)` — Den vollen Text auf die Felder der Kette verteilen; nur Felder mit geändertem Anteil neu setzen.
 - `kette_aktualisieren(ed)` — Jede Kette neu verteilen: der Text des ersten Feldes (mit seinen Zeichenformaten) füllt ein Feld nach dem anderen; geändert werden nur
 
-## `vcl/qt/rendering/smartart`
+## `vcl/oberflaeche/rendering/smartart`
 
-### `vcl/qt/rendering/smartart/__init__.py`
+### `vcl/oberflaeche/rendering/smartart/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.smartart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.smartart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/smartart/smartart_bild.py`
+### `vcl/oberflaeche/rendering/smartart/smartart_bild.py`
 
 SmartArt als Bild: zeichnen und die Rechtecke der Knoten, Bildfelder und Punkte bestimmen.
 
@@ -9427,7 +9427,7 @@ SmartArt als Bild: zeichnen und die Rechtecke der Knoten, Bildfelder und Punkte 
 - `bild_rechtecke(daten, b, h)` — id → QRectF des Bildfelds der Knoten (nur Layouts mit Bildfeld, sonst leer), umgerechnet wie ``knoten_rechtecke``.
 - `punkt_rechtecke(daten, b, h)` — id → (QRectF des Felds mit den Aufzählungspunkten des Knotens, Überschrift steht mit im Feld), umgerechnet wie ``knoten_rechtecke``.
 
-### `vcl/qt/rendering/smartart/smartart_zeichnen.py`
+### `vcl/oberflaeche/rendering/smartart/smartart_zeichnen.py`
 
 - `_alle(n)`
 - `_spiegel(r)`
@@ -9479,14 +9479,14 @@ SmartArt als Bild: zeichnen und die Rechtecke der Knoten, Bildfelder und Punkte 
 - `_kreisbeziehung(daten, pts, b)`
 - `_segmentzyklus(daten, pts, b)`
 
-## `vcl/qt/rendering/smartart/bedienung`
+## `vcl/oberflaeche/rendering/smartart/bedienung`
 
-### `vcl/qt/rendering/smartart/bedienung/__init__.py`
+### `vcl/oberflaeche/rendering/smartart/bedienung/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.smartart.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.smartart.bedienung``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/smartart/bedienung/smartart.py`
+### `vcl/oberflaeche/rendering/smartart/bedienung/smartart.py`
 
 - `_inline_daten(ed)` — Daten eines SmartArt, das als Bild im Text sitzt.
 - `daten_der_auswahl(ed)` — Daten des gewählten SmartArt: zuerst das freie Objekt, sonst ein älteres Bild im Text.
@@ -9515,14 +9515,14 @@ Tür des Pakets ``vcl.qt.rendering.smartart.bedienung``: alle öffentlichen Name
 - `befehl_verschieben(ed, richtung)`
 - `befehl_aufzaehlung(ed)`
 
-## `vcl/qt/rendering/textfelder`
+## `vcl/oberflaeche/rendering/textfelder`
 
-### `vcl/qt/rendering/textfelder/__init__.py`
+### `vcl/oberflaeche/rendering/textfelder/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.textfelder``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.textfelder``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/textfelder/felder.py`
+### `vcl/oberflaeche/rendering/textfelder/felder.py`
 
 Felder einfügen (Einfügen ▸ Schnellbausteine ▸ Felder …) wie in Kays Vorlage: Feldnamen, Feldfunktionen und Assistent.
 
@@ -9542,15 +9542,15 @@ Felder einfügen (Einfügen ▸ Schnellbausteine ▸ Felder …) wie in Kays Vor
 - `kontext_sammeln(ed, autor, pfad)`
 - `feld_einfuegen(ed, anweisung, text, versteckt)` — ``versteckt``: ausgeblendeter Text (TC-Einträge stehen wie in Textprogrammen unsichtbar im Text).
 
-### `vcl/qt/rendering/textfelder/formel_einfuegen.py`
+### `vcl/oberflaeche/rendering/textfelder/formel_einfuegen.py`
 
-Formel einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Formel einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `formel_teile(text)` — Einfache Schreibweise → [(Text, "normal"\|"hoch"\|"tief")]:  a^2  x_{12}  sqrt(x)  frac(a,b)  \alpha
 - `formel_bild(text, pt, farbe)` — Die Formel als Bild (Vorschau im Fenster „Formel“ und in der Gleichungsgalerie): kursive Stücke, Hoch- und Tiefgestelltes verkleinert und versetzt; gezeichnet vom Kern.
 - `formel_als_text_einfuegen(ed, text)` — Fügt die Formel als Text mit hoch- und tiefgestellten Teilen an der Schreibmarke ein.
 
-### `vcl/qt/rendering/textfelder/formular.py`
+### `vcl/oberflaeche/rendering/textfelder/formular.py`
 
 - `formularfeld_einfuegen(ed, m, wert)` — Feld an der Schreibmarke (oder anstelle der Markierung) einfügen.
 - `alle_zuruecksetzen(ed)` — Alle Felder auf ihren Anfangswert (Platzhalter, leeres Kästchen) zurücksetzen. → Zahl der zurückgesetzten Felder.
@@ -9569,7 +9569,7 @@ Formel einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgel�
 - `_klick_text(ed, v, e, m, fenster)`
 - `klick(ed, pos, fenster)` — Klick in ein Feld: Kontrollkästchen wechselt, Auswahl zeigt die Liste, Text und Datum fragen nach dem Wert, die Schaltfläche löst
 
-### `vcl/qt/rendering/textfelder/frei_objekt_text.py`
+### `vcl/oberflaeche/rendering/textfelder/frei_objekt_text.py`
 
 - `richtung_anwenden(img, richtung, zeilenbaender)` — Die Textrichtung am fertigen (waagerecht gesetzten) Bild: senkrecht_rl und dreh90 laufen von oben nach unten (Zeilen von rechts nach links),
 - `effekte_auf_text(img, ef, text_hoehe, farbe)` — Leuchten und Spiegelung am fertig gezeichneten Text (durchsichtiges Bild in doppelter Auflösung).
@@ -9584,20 +9584,20 @@ Formel einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgel�
 - `_zeilenbaender(satz, hoehe)` — (oben, Höhe) jeder Textzeile in Bildpunkten des Bildes; dazu der Rand darüber und darunter als eigene Bänder, damit nichts verloren geht.
 - `textfeld_zeichnen(d, b, h)` — Nur der Text (durchsichtig); Füllung und Rand legt die Angabe des Bildes darum (so wirken Füllung und Kontur der Schnellleiste).
 
-### `vcl/qt/rendering/textfelder/wasserzeichen.py`
+### `vcl/oberflaeche/rendering/textfelder/wasserzeichen.py`
 
 - `bild_zu_text(img)`
 - `bild_aus_text(text)`
 - `wasserzeichen_zeichnen(p, w, r)` — Das Wasserzeichen ``w`` auf die Seite ``r`` (96-dpi-Bildpunkte) zeichnen: Lage, Größe und Deckkraft rechnet ``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``, gezeichnet wird über das Backend.
 
-## `vcl/qt/rendering/textfelder/deckblatt`
+## `vcl/oberflaeche/rendering/textfelder/deckblatt`
 
-### `vcl/qt/rendering/textfelder/deckblatt/__init__.py`
+### `vcl/oberflaeche/rendering/textfelder/deckblatt/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.textfelder.deckblatt``: das Deckblatt, gebaut aus freien Objekten. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.textfelder.deckblatt``: das Deckblatt, gebaut aus freien Objekten. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/textfelder/deckblatt/deckblatt.py`
+### `vcl/oberflaeche/rendering/textfelder/deckblatt/deckblatt.py`
 
 - `zeichnen(p, name, r, mit_text)` — Gestaltung ``name`` auf das Blatt ``r`` (QPainter, QRectF): für die Galerie.
 - `grafik_bild(name, breite_px, hoehe_px)`
@@ -9607,14 +9607,14 @@ Tür des Pakets ``vcl.qt.rendering.textfelder.deckblatt``: das Deckblatt, gebaut
 - `_setzen(ed, quer, bild_name, bild, kennzeichen, textfelder_fuer)` — Ein Deckblatt als ersten Abschnitt an den Anfang setzen: ``bild(breite_px, hoehe_px)`` liefert die Grafik des Blattes, ``kennzeichen``
 - `_bild_text(img)`
 
-## `vcl/qt/rendering/wordart`
+## `vcl/oberflaeche/rendering/wordart`
 
-### `vcl/qt/rendering/wordart/__init__.py`
+### `vcl/oberflaeche/rendering/wordart/__init__.py`
 
-Tür des Pakets ``vcl.qt.rendering.wordart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.rendering.wordart``: alle öffentlichen Namen des Pakets. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/rendering/wordart/effekt_umwandlung.py`
+### `vcl/oberflaeche/rendering/wordart/effekt_umwandlung.py`
 
 Umwandlung zwischen den unveränderlichen Effektbeschreibungen des Frameworks und den Wörterbüchern, mit denen die Darstellung der Effekte arbeitet.
 
@@ -9623,12 +9623,12 @@ Umwandlung zwischen den unveränderlichen Effektbeschreibungen des Frameworks un
 - `_wert_zu_daten(w)`
 - `zu_daten(d)` — Die unveränderliche Beschreibung zu einem Effekt-Wörterbuch (``None`` bleibt ``None``).
 
-### `vcl/qt/rendering/wordart/kontur_arten.py`
+### `vcl/oberflaeche/rendering/wordart/kontur_arten.py`
 
 Konturarten der Texteffekte: Strichmuster je Art.
 
 
-### `vcl/qt/rendering/wordart/texteffekt.py`
+### `vcl/oberflaeche/rendering/wordart/texteffekt.py`
 
 Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und Kontur (Farbe, Breite, Linienart).
 
@@ -9640,7 +9640,7 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 - `texteffekt_als_text(w)` — Nur Transparenz und Kontur; ``""`` wenn weder noch.
 - `texteffekt_aus_text(text, farbe)`
 
-### `vcl/qt/rendering/wordart/textfx.py`
+### `vcl/oberflaeche/rendering/wordart/textfx.py`
 
 - `schatten_vorgaben()` — [(Abschnitt, Name, Schatten)].
 - `reflektion_vorgaben()` — [(Name, Spiegelung)].
@@ -9673,14 +9673,14 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 - `_fx_ueber(p, pfad, fx, rect, kontur)` — Die Effekte über dem Text: Füllung, Schatten innen, Kontur.
 - `vorschau_zeichnen(p, rect, text, font, fx, farbe, kontur)` — Text mit Effekt zentriert in ein Rechteck zeichnen (Kacheln und Vorschau der Fenster); der Text selbst wird hier mitgezeichnet.
 
-### `vcl/qt/rendering/wordart/textfx_vorgaben.py`
+### `vcl/oberflaeche/rendering/wordart/textfx_vorgaben.py`
 
 - `voreinstellung_icon(fx, groesse, text, farbe, kontur)` — Kachelbild einer Voreinstellung: ein „A“ mit dem Effekt auf weißem Grund (``kontur``: (Farbe, Breite, Form) wie bei ``vorschau_zeichnen``).
 - `text_kachel_icon(fx, groesse)` — Kachelbild der Effektmenüs im Text (Schatten, Spiegelung, Leuchten): ein hellblaues „A“ mit blauem Rand, plastisch, wie in der Vorlage.
 - `form_kachel_icon(fx, groesse)` — Kachelbild des Schattenmenüs eines Objekts: ein abgerundetes Rechteck mit weichem Verlauf (hellblau, blauer Rand) und dem Effekt auf weißem Grund.
 - `wordart_icon(w, groesse)` — Kachelbild einer WordArt-Formatvorlage.
 
-### `vcl/qt/rendering/wordart/textfx_zeichen.py`
+### `vcl/oberflaeche/rendering/wordart/textfx_zeichen.py`
 
 - `_rgba(farbe)`
 - `_unterstrich(p, strecken, art, grundlinie, groesse, farbe)` — Unterstreichungen (doppelt, dick, lang gestrichelt, Wellen in zwei Stärken, nur Wörter) vom Kern gezeichnet.
@@ -9691,21 +9691,21 @@ Texteffekte, die Lunivo zeichnet: Füllung des Textes (Farbe, Transparenz) und K
 - `_umschlossen(p, kasten, wie, farbe, groesse)` — Die Form um die Zeichen: „reduzieren“ legt sie eng an, „erweitern“ lässt dem Symbol Raum.
 - `_ruby(p, x0, x1, grundlinie, groesse, ruby, farbe)` — Der Leittext über dem Basistext, in kleinerer Schrift, nach der gewählten Ausrichtung.
 
-### `vcl/qt/rendering/wordart/wordart_einfuegen.py`
+### `vcl/oberflaeche/rendering/wordart/wordart_einfuegen.py`
 
-Wordart einfuegen: aus ``vcl.qt.rendering.formen.bedienung.einfuegen`` herausgelöst.
+Wordart einfuegen: aus ``vcl.oberflaeche.rendering.formen.bedienung.einfuegen`` herausgelöst.
 
 - `wordart_vorlage_bild(text, nr, schrift, pt)` — WordArt nach einem der 15 Stile der Galerie: Füllverlauf, Kontur und Schatten (gezeichnet über ``core/layout/drucklayout/ausgabe/text/wordart.py``).
 - `wordart_bild(text, stil, schrift, pt, farbe, vorlage)` — WordArt in einem der älteren Stile (Verlauf, Schatten, Umriss, Regenbogen, Welle) oder nach einer Vorlage der Galerie; gezeichnet vom Kern.
 
-## `vcl/qt/schrift`
+## `vcl/oberflaeche/schrift`
 
-### `vcl/qt/schrift/__init__.py`
+### `vcl/oberflaeche/schrift/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/schrift/schreibweise.py`
+### `vcl/oberflaeche/schrift/schreibweise.py`
 
 Groß-/Kleinschreibung und Sortierreihenfolge als reine Textfunktionen (ohne Oberfläche, einzeln testbar).
 
@@ -9717,21 +9717,21 @@ Groß-/Kleinschreibung und Sortierreihenfolge als reine Textfunktionen (ohne Obe
 - `feldzahl(texte, trenner)`
 - `reihenfolge(texte, schluessel, *, trenner, gross_klein, sprache, kopfzeile)` — Neue Reihenfolge der Absätze (Indizes). ``schluessel``: bis zu drei (Feld oder None für den ganzen Absatz, Typ, absteigend) — der erste
 
-## `vcl/qt/widgets/bausteine/abstaende`
+## `vcl/oberflaeche/widgets/bausteine/abstaende`
 
-### `vcl/qt/widgets/bausteine/abstaende/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/__init__.py`
 
 Abstände, Maße und Raster der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/abstaende/mass.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/mass.py`
 
 Zentrale Maße der gemeinsamen Bausteine und Fenster — benannte Konstanten nach Rolle, damit gleiche Werte nur einmal stehen.
 
 
-### `vcl/qt/widgets/bausteine/abstaende/plan_raster.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/plan_raster.py`
 
-Plan raster: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
+Plan raster: aus ``vcl.oberflaeche.widgets.bausteine.abstaende.raster`` herausgelöst.
 
 - **class `PlanRaster`**(RasterLayout) — ``QGridLayout``, dessen Zellen der Breite folgen. Unterklassen liefern ``_anordnung(breite)``; ``setGeometry`` legt die Elemente in die Zellen
   - `__init__(eltern)`
@@ -9756,7 +9756,7 @@ Plan raster: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
   - `maximumSize()`
   - `expandingDirections()`
 
-### `vcl/qt/widgets/bausteine/abstaende/raster.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/raster.py`
 
 - **class `RasterSpalte`**(RasterLinie) — Elemente untereinander.
   - `__init__(eltern)`
@@ -9764,9 +9764,9 @@ Plan raster: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
   - `__init__(eltern)`
 - `kanten_anordnung(plaetze, breite, hoehe)` — Gitter aus Rechtecken (Element, x, y, b, h): jede Kante eines Elements wird eine Gitterlinie, jedes Element belegt die Zellen zwischen
 
-### `vcl/qt/widgets/bausteine/abstaende/raster_hilfen.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/raster_hilfen.py`
 
-Raster hilfen: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
+Raster hilfen: aus ``vcl.oberflaeche.widgets.bausteine.abstaende.raster`` herausgelöst.
 
 - **class `RasterLayout`**(QGridLayout) — Gemeinsame Basis aller Layouts der Oberfläche (für ``isinstance``-Prüfungen und gemeinsame Hilfen).
   - `leeren()` — Alle Elemente aus den Zellen nehmen (nicht löschen) → [(Element, Zeile, Spalte, Zeilen, Spalten)] in der bisherigen Reihenfolge.
@@ -9774,9 +9774,9 @@ Raster hilfen: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
   - `_rastermass(spalten, zeilen, sdehn, zdehn)` — Spaltenbreiten, Zeilenhöhen und Dehnungen übernehmen; nur, was sich ändert (jedes Setzen löst sonst einen neuen Layoutlauf aus).
 - **class `Anordnung`** — Was ein ``PlanRaster`` bei einer Breite ins Gitter legt. ``zellen``: (Element, Zeile, Spalte, Zeilen, Spalten, Ausrichtung oder None).
 
-### `vcl/qt/widgets/bausteine/abstaende/raster_linie.py`
+### `vcl/oberflaeche/widgets/bausteine/abstaende/raster_linie.py`
 
-Raster linie: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
+Raster linie: aus ``vcl.oberflaeche.widgets.bausteine.abstaende.raster`` herausgelöst.
 
 - `_ausrichtung(a)` — Ausrichtung als ``Qt.AlignmentFlag`` (auch aus ``0`` oder einer Zahl).
 - **class `RasterLinie`**(RasterLayout) — Elemente der Reihe nach in einer Gitterspalte (``senkrecht``) oder Gitterzeile. Reihenfolge = Zellenfolge; Dehnung je Element = Dehnung
@@ -9816,27 +9816,27 @@ Raster linie: aus ``vcl.qt.widgets.bausteine.abstaende.raster`` herausgelöst.
   - `waagerecht_stellen()`
   - `setDirection(richtung)`
 
-## `vcl/qt/widgets/bausteine/drag_drop`
+## `vcl/oberflaeche/widgets/bausteine/drag_drop`
 
-### `vcl/qt/widgets/bausteine/drag_drop/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/drag_drop/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/bausteine/drag_drop/zwischenablage.py`
+### `vcl/oberflaeche/widgets/bausteine/drag_drop/zwischenablage.py`
 
 Zwischenablage: Text in die Zwischenablage legen — die eine Stelle dafür im Baukasten (Chat-Blasen u. a.).
 
 - `in_zwischenablage(text)`
 
-## `vcl/qt/widgets/bausteine/farben`
+## `vcl/oberflaeche/widgets/bausteine/farben`
 
-### `vcl/qt/widgets/bausteine/farben/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/__init__.py`
 
 Farben der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/farben/darstellung.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/darstellung.py`
 
 Darstellung — wie eine Seite ihre Widgets für das Designsystem kennzeichnet, ohne selbst zu gestalten.
 
@@ -9855,14 +9855,14 @@ Darstellung — wie eine Seite ihre Widgets für das Designsystem kennzeichnet, 
 - `knoten_zeilen_eingabe(feld)` — Mehrzeiliges Eingabefeld über den Aufzählungspunkten eines SmartArt-Knotens: wie ``knoten_eingabe``.
 - `objekttext_eingabe(feld, grund, farbe)` — Schreibfeld direkt im Objekt (WordArt, Textfeld): Grund und Schrift aus dem Objekt, ohne Rand, Auswahl in der Objekttext-Farbe.
 
-### `vcl/qt/widgets/bausteine/farben/dashboard_regeln.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/dashboard_regeln.py`
 
 Dashboard-Regeln — die EINE Quelle für das Aussehen der Dashboard-Seiten (Datei-Ansicht, Optionen, Speichern-Fenster).
 
 - `_unter_wurzel(text)` — Rollenregeln gelten nur unter einer Dashboard-Wurzel und sind dort spezifischer als die Grundschrift.
 - `dashboard_regeln(f)` — QSS-Text der Dashboard-Seiten; ``f`` sind die Themenfarben aus ``thema.py``.
 
-### `vcl/qt/widgets/bausteine/farben/farben.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/farben.py`
 
 Farbdaten für jede Palette im Programm: Themenfarben mit Abstufungen, Standardfarben, zuletzt benutzte.
 
@@ -9872,40 +9872,40 @@ Farbdaten für jede Palette im Programm: Themenfarben mit Abstufungen, Standardf
 - `zuletzt_laden()`
 - `zuletzt_merken(farbe)`
 
-### `vcl/qt/widgets/bausteine/farben/grundfarben.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/grundfarben.py`
 
 Die Grundfarben der Oberfläche (``Farbe.AKZENT`` statt ``"#2f6fb5"``): eine eigene Farbtafel der Oberfläche mit den Werten aus ``writer``.
 
 - **class `Farbe`** — Grundfarben der Oberfläche; die Namen sind dieselben wie im Kern, die Werte eine Kopie.
 
-### `vcl/qt/widgets/bausteine/farben/karte.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/karte.py`
 
 Karte/Zeile: die eine Quelle für abgesetzte Flächen in den Seitenleisten (Kommentar, Fund, Funktionszeile, KI-Blase).
 
 - `als_karte(widget, art)` — Kennzeichnet das Widget als Karte der Art ``art``: zeile (anklickbar, durchsichtig), karte (Fund), kompakt (Kommentar), ki/markiert (Blase mit Streifen links),
 - `karte_regeln(fokus, ki, grau, fehler)` — QSS-Text aller Kartenarten; Farben ``fokus`` (Fokusrahmen, KI-Streifen), ``ki`` (Streifen KI-Blase), ``grau`` (Streifen sonst), ``fehler`` (Fehlerkarte) kommen vom Thema.
 
-### `vcl/qt/widgets/bausteine/farben/oberflaeche_regeln.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/oberflaeche_regeln.py`
 
 Oberflächen-Regeln — die EINE Quelle für das Aussehen aller Rollen außerhalb des Dashboards (Ribbon, Seitenleisten, Dialoge, Formulare).
 
 - `oberflaeche_regeln(f, fehler)` — QSS-Text der Rollen; ``f`` sind die Themenfarben aus ``thema.py``, ``fehler`` die Fehlerfarbe des Themas.
 
-### `vcl/qt/widgets/bausteine/farben/thema_zustand.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/thema_zustand.py`
 
 Zustand des Themas, den auch Bausteine unterhalb des Themas lesen (zum Beispiel die Symbole): ob das Thema „Mint“ aktiv ist.
 
 - `mint_aktiv()`
 - `mint_setzen(wert)`
 
-## `vcl/qt/widgets/bausteine/farben/thema`
+## `vcl/oberflaeche/widgets/bausteine/farben/thema`
 
-### `vcl/qt/widgets/bausteine/farben/thema/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/thema/__init__.py`
 
 Thema und Stil der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/farben/thema/thema.py`
+### `vcl/oberflaeche/widgets/bausteine/farben/thema/thema.py`
 
 Hell/Dunkel über Qt-Paletten (Stil „Fusion“) — keine Stylesheets für das Grundlayout.
 
@@ -9932,45 +9932,45 @@ Hell/Dunkel über Qt-Paletten (Stil „Fusion“) — keine Stylesheets für das
 - `_hell_feinschliff(app)` — Helle Palette: Fläche um das Blatt; mit „Weichem Kontrast“ warme Töne.
 - `Qt_white()`
 
-## `vcl/qt/widgets/bausteine/interaktion/feld`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/feld`
 
-### `vcl/qt/widgets/bausteine/interaktion/feld/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/feld/__init__.py`
 
 Eingabefeld als Baustein aus Form, Inhalt und Verhalten.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/feld/feld.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/feld/feld.py`
 
 Zeilenfeld als Baustein aus Form, Inhalt und Verhalten.
 
 - `zeilenfeld(form, text, *, platzhalter, name, nur_lesen, bei_aenderung, bei_eingabe, passwort, aktiv, eltern)`
 
-### `vcl/qt/widgets/bausteine/interaktion/feld/form.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/feld/form.py`
 
 Form des Eingabefeldes: Mindesthöhe und Breite je Rolle – die eine Stelle dafür.
 
 - `formen(feld, form)`
 
-### `vcl/qt/widgets/bausteine/interaktion/feld/inhalt.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/feld/inhalt.py`
 
 Inhalt des Eingabefeldes: Text, Platzhalter und Name für Bedienungshilfen.
 
 - `beschriften(feld, text, platzhalter, name)`
 
-### `vcl/qt/widgets/bausteine/interaktion/feld/verhalten.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/feld/verhalten.py`
 
 Verhalten des Eingabefeldes: nur lesen, Rückruf bei Änderung und bei Eingabetaste.
 
 - `verbinden(feld, nur_lesen, bei_aenderung, bei_eingabe, passwort, aktiv)`
 
-## `vcl/qt/widgets/bausteine/interaktion/felder`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/felder`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/__init__.py`
 
 Wiederverwendbare Bedienelemente.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/assistenten_liste.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/assistenten_liste.py`
 
 Die Liste der Assistenten (Schnelle KI-Aktionen und fortlaufende Assistenten) mit Hauptschalter — EIN Baustein für KI-Einstellungen und Optionen.
 
@@ -9979,7 +9979,7 @@ Die Liste der Assistenten (Schnelle KI-Aktionen und fortlaufende Assistenten) mi
   - `_haupt_geklickt(an)`
   - `neu_lesen()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/auswahl_liste.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/auswahl_liste.py`
 
 Auswahlliste mit Rahmen und hohen Zeilen — der eine Baustein für „Eintrag aus einer Liste wählen“ (Sprachen, Stimmen).
 
@@ -9991,7 +9991,7 @@ Auswahlliste mit Rahmen und hohen Zeilen — der eine Baustein für „Eintrag a
   - `setCurrentIndex(i)`
   - `setCurrentText(text)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/farbwaehler_hilfen.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/farbwaehler_hilfen.py`
 
 Farbwaehler hilfen: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10016,7 +10016,7 @@ Farbwaehler hilfen: aus dem früheren Modul „farbwaehler“ herausgelöst.
 - **class `_ProbeBlock`**(QWidget) — Die Probe mit „Neu“ oben und „Aktuell“ unten daneben.
   - `__init__(probe)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/flaeche.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/flaeche.py`
 
 Flaeche: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10028,9 +10028,9 @@ Flaeche: aus dem früheren Modul „farbwaehler“ herausgelöst.
   - `mousePressEvent(e)`
   - `mouseMoveEvent(e)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/fluss_layout.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/fluss_layout.py`
 
-Fluss layout: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
+Fluss layout: aus ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
 
 - **class `FlussLayout`**(PlanRaster) — Elemente in gleich breiten Gitterspalten, die umbrechen: so viele Spalten, wie in die Breite passen, der Rest in den nächsten
   - `__init__(abstand, zentriert)`
@@ -10043,7 +10043,7 @@ Fluss layout: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`
   - `sizeHint()`
   - `minimumSize()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/formular_gitter.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/formular_gitter.py`
 
 - `tabellen_gitter(eltern, *, rand, abstand, waagerecht, senkrecht, oben_links)` — DIE eine Stelle im Projekt, an der ein ``QGridLayout`` erzeugt wird. Für Zellen, deren Spalten feste Aufgaben haben (Kachelraster, Zwei-Listen-Gerüst,
 - **class `UmbruchSchalter`**(QCheckBox) — Ankreuzfeld, dessen Text bei Platzmangel umbricht (``QCheckBox`` selbst kann das nicht).
@@ -10089,13 +10089,13 @@ Fluss layout: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`
   - `_paar_daneben(u, x0, sp, bw)` — Beschriftung links, Feld rechts. → ([Plätze], Zeilenhöhe).
 - `gruppe(titel, *, karte)` — Eine Gruppe von Feldern mit Titel: flach wie die Abschnittstitel (Großbuchstaben, Linie darüber); ``karte=True`` = Gruppenkasten des Stils
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/formular_gitter_hilfen.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/formular_gitter_hilfen.py`
 
-Formular gitter hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
+Formular gitter hilfen: aus ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
 
 - `_natuerlich(item)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/kacheln.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/kacheln.py`
 
 Kacheln: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10108,7 +10108,7 @@ Kacheln: aus dem früheren Modul „farbwaehler“ herausgelöst.
   - `mousePressEvent(e)`
   - `mouseDoubleClickEvent(e)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/karten_raster.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/karten_raster.py`
 
 KartenRaster: ein Raster mit gemeinsamem Maßsystem für Karten, Schalter und Knöpfe.
 
@@ -10136,7 +10136,7 @@ KartenRaster: ein Raster mit gemeinsamem Maßsystem für Karten, Schalter und Kn
 - `_gruppen_buendeln(l, max_breite)` — Jede Folge von mindestens zwei kurzen Elementen im Layout bündeln. → Zahl der Gruppen.
 - `kurze_gruppen_ins_raster(fenster, max_breite)` — Zentrale Automatik für jedes Fenster der Seitenleiste: aufeinanderfolgende kurze Ankreuzfelder, Optionsfelder und Knöpfe in einer senkrechten Rasterlinie
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/listen_leiste.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/listen_leiste.py`
 
 Liste mit Knopfleiste: der EINE Baustein für jede Liste, die man hinzufügen, bearbeiten und entfernen kann (KI-Modelle, KI-Werkzeuge …).
 
@@ -10145,7 +10145,7 @@ Liste mit Knopfleiste: der EINE Baustein für jede Liste, die man hinzufügen, b
   - `_knopf(symbol, tip)`
   - `knoepfe_pruefen(*_)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/pipette.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/pipette.py`
 
 Die Pipette: eine Farbe vom Bildschirm aufnehmen.
 
@@ -10163,7 +10163,7 @@ Die Pipette: eine Farbe vom Bildschirm aufnehmen.
   - `keyPressEvent(e)`
 - `farbe_vom_bildschirm(parent)` — Die Farbe unter dem nächsten Linksklick (blockiert höchstens ``ZEIT_S`` Sekunden); None bei Abbruch, Zeitablauf oder wenn der Bildschirm nicht aufnehmbar ist.
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/ring.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/ring.py`
 
 Ring: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10178,7 +10178,7 @@ Ring: aus dem früheren Modul „farbwaehler“ herausgelöst.
   - `mouseMoveEvent(e)`
   - `mouseReleaseEvent(_e)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/schalter.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/schalter.py`
 
 Chips und an/aus-Schalter der Oberfläche — ein Baustein statt einzelner Stylesheets.
 
@@ -10191,7 +10191,7 @@ Chips und an/aus-Schalter der Oberfläche — ein Baustein statt einzelner Style
   - `sizeHint()`
   - `paintEvent(_e)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/schiebe_feld.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/schiebe_feld.py`
 
 Regler und Schrittfeld für Dialoge.
 
@@ -10206,7 +10206,7 @@ Regler und Schrittfeld für Dialoge.
   - `value()`
   - `setValue(v, melden)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/winkel_feld.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/winkel_feld.py`
 
 Winkelfeld: Drehknopf (QDial) und Zähler „0,0°“ mit „−“ und „+“ (wie der Schattenwinkel der Vorlage).
 
@@ -10217,14 +10217,14 @@ Winkelfeld: Drehknopf (QDial) und Zähler „0,0°“ mit „−“ und „+“ 
   - `value()`
   - `setValue(v)`
 
-## `vcl/qt/widgets/bausteine/interaktion/felder/dialoge`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/felder/dialoge`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/dialoge/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.interaktion.felder.dialoge``: Felder mit eigenem Dialoggerüst (Farbwähler, Auswahlbereich). Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.dialoge``: Felder mit eigenem Dialoggerüst (Farbwähler, Auswahlbereich). Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/auswahl_bereich.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/dialoge/auswahl_bereich.py`
 
 Der Bereich „Auswahl“ (Start ▸ Auswählen ▸ Auswahlbereich) als Baustein: alle Bilder, Formen, Diagramme und Tabellen des Dokuments in einer
 
@@ -10234,7 +10234,7 @@ Der Bereich „Auswahl“ (Start ▸ Auswählen ▸ Auswahlbereich) als Baustein
   - `fuellen()`
   - `_markieren(it)`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/dialoge/farben_dialog.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/dialoge/farben_dialog.py`
 
 Farben dialog: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10246,16 +10246,16 @@ Farben dialog: aus dem früheren Modul „farbwaehler“ herausgelöst.
   - `farbe()` — Die gewählte Farbe samt Transparenz (Alpha); ohne Änderung am Schieber ist sie deckend.
   - `deckkraft()`
 
-## `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder``: Felder, die ein Auswahlfeld oder Menü enthalten (Maßfeld, Regler, Reiterleisten, Kachelfeld). Die Grundfelder liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.menuefelder``: Felder, die ein Auswahlfeld oder Menü enthalten (Maßfeld, Regler, Reiterleisten, Kachelfeld). Die Grundfelder liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/angepasste_reiter.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/angepasste_reiter.py`
 
-Angepasste reiter: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
+Angepasste reiter: aus ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.formular_gitter`` herausgelöst.
 
 - **class `AngepassteReiter`**(QTabWidget) — Reiter, deren Höhe dem gewählten Reiter folgt (ein ``QTabWidget`` richtet sich sonst nach dem höchsten und lässt kürzeren Reitern leeren Platz).
   - `__init__(parent)`
@@ -10267,7 +10267,7 @@ Angepasste reiter: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gi
   - `sizeHint()`
   - `minimumSizeHint()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste.py`
 
 - `_gross(text)`
 - `_mische(a, b, anteil)` — Farbe a zum Anteil (0…1) mit b gemischt.
@@ -10302,15 +10302,15 @@ Angepasste reiter: aus ``vcl.qt.widgets.bausteine.interaktion.felder.formular_gi
 - `flach_machen(reiter, art)` — Setzt eine ``FlacheReiterLeiste`` in das ``QTabWidget`` (``setTabBar`` gilt nur vor dem ersten Reiter, darum werden die Seiten neu eingesetzt).
 - `alle_flach(wurzel, art)` — Alle Reiter unter ``wurzel`` (``QTabWidget``) bekommen dieselbe flache Leiste: EIN Aussehen für alle Reiter in den Seitenleisten-Fenstern.
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste_hilfen.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/flache_reiter_leiste_hilfen.py`
 
-Flache reiter leiste hilfen: aus ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
+Flache reiter leiste hilfen: aus ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
 
 - **class `ReiterUeberlauf`** — Basis der Reiterleisten mit Knopf „•••“ (Band, Dokumente, Register: ``UeberlaufLeiste``) und Menü der Reiter, die nicht mehr in die Leiste passen.
   - `_mehr_einrichten()`
   - `_mehr_menue()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/kachel_feld.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/kachel_feld.py`
 
 Beschriftete Kacheln zum Anklicken, immer genau eine gewählt (zum Beispiel die Umbruchart eines Bildes).
 
@@ -10326,7 +10326,7 @@ Beschriftete Kacheln zum Anklicken, immer genau eine gewählt (zum Beispiel die 
   - `setze(schluessel, melden)`
   - `aktuell()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/mass_feld.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/mass_feld.py`
 
 Zahlenfeld mit Maßeinheit: intern immer Millimeter, angezeigt in der gewählten Einheit (Optionen ▸ Speichern).
 
@@ -10346,7 +10346,7 @@ Zahlenfeld mit Maßeinheit: intern immer Millimeter, angezeigt in der gewählten
   - `setValue(mm)`
 - `einheit_name()` — Kürzel der Maßeinheit der Oberfläche (Optionen ▸ Speichern) als Schlüssel von ``FELD_EINHEITEN``.
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/regler.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/regler.py`
 
 Regler: aus dem früheren Modul „farbwaehler“ herausgelöst.
 
@@ -10359,9 +10359,9 @@ Regler: aus dem früheren Modul „farbwaehler“ herausgelöst.
   - `_tippen()`
   - `_hex()`
 
-### `vcl/qt/widgets/bausteine/interaktion/felder/menuefelder/ueberlauf_leiste.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/felder/menuefelder/ueberlauf_leiste.py`
 
-Ueberlauf leiste: aus ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
+Ueberlauf leiste: aus ``vcl.oberflaeche.widgets.bausteine.interaktion.felder.menuefelder.flache_reiter_leiste`` herausgelöst.
 
 - **class `UeberlaufLeiste`**(ReiterUeberlauf, QTabBar) — Gewöhnliche Reiterleiste (Band, Dokumente, Register) nach derselben Regel wie ``FlacheReiterLeiste``: keine Rollpfeile, kein angeschnittener Reiter.
   - `__init__(parent)`
@@ -10382,121 +10382,121 @@ Ueberlauf leiste: aus ``vcl.qt.widgets.bausteine.interaktion.felder.menuefelder.
   - `resizeEvent(e)`
   - `tabLayoutChange()`
 
-## `vcl/qt/widgets/bausteine/interaktion/haken`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/haken`
 
-### `vcl/qt/widgets/bausteine/interaktion/haken/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/haken/__init__.py`
 
 Haken und Auswahlknopf als Bausteine aus Form, Inhalt und Verhalten.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/haken/form.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/haken/form.py`
 
 Form von Haken und Auswahlknopf (Kontrollkästchen, Optionsfeld): Mindesthöhe je Rolle – die eine Stelle dafür.
 
 - `formen(haken, form)`
 
-### `vcl/qt/widgets/bausteine/interaktion/haken/haken.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/haken/haken.py`
 
 Haken (Kontrollkästchen) als Baustein aus Form, Inhalt und Verhalten (das Optionsfeld steht im Baustein ``option``).
 
 - `haken(form, text, *, an, aktion, tooltip, name, aktiv, eltern)`
 
-### `vcl/qt/widgets/bausteine/interaktion/haken/inhalt.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/haken/inhalt.py`
 
 Inhalt von Haken und Auswahlknopf: Beschriftung, Quickinfo und Name für Bedienungshilfen.
 
 - `beschriften(haken, text, tooltip, name)`
 
-### `vcl/qt/widgets/bausteine/interaktion/haken/verhalten.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/haken/verhalten.py`
 
 Verhalten von Haken und Auswahlknopf: Zustand, Aktivierung und Rückruf beim Umschalten.
 
 - `verbinden(haken, an, aktion, aktiv)`
 
-## `vcl/qt/widgets/bausteine/interaktion/knopf`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/knopf`
 
-### `vcl/qt/widgets/bausteine/interaktion/knopf/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/knopf/__init__.py`
 
 Der Knopf als Baustein aus Form, Inhalt und Verhalten (je eine Datei); ``knopf.py`` setzt sie zusammen.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/knopf/form.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/knopf/form.py`
 
 Form des Knopfes: Größe und Gewicht je Rolle – die EINE Stelle dafür. Ändert sich eine Form hier (aus den Maßen in ``basis/mass``), ändern sich alle Knöpfe dieser Form
 
 - `formen(knopf, form, groesse, ohne_rand)` — Wendet die Form auf den Knopf an; ``groesse`` (Breite, Höhe) legt eine feste Größe fest, die der Aufrufer aus dem Inhalt ableitet; ``ohne_rand``: flacher Druckknopf.
 
-### `vcl/qt/widgets/bausteine/interaktion/knopf/inhalt.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/knopf/inhalt.py`
 
 Inhalt des Knopfes: Beschriftung, Symbol, Quickinfo und Name für die Bedienungshilfen – unabhängig von seiner Form und seinem Verhalten.
 
 - `beschriften(knopf, text, symbol, tooltip, name, symbolgroesse, symbolfarbe, symbol_einpassen, symbolbild, bildgroesse, symbol_merken, objektname, rolle)` — Setzt Text (mit ``&`` für das Tastenkürzel), Symbol (Name aus dem Symbolsatz, Größe nach ``SYMBOLGROESSEN``, auf Wunsch in fester Farbe), Quickinfo und den Namen
 
-### `vcl/qt/widgets/bausteine/interaktion/knopf/knopf.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/knopf/knopf.py`
 
 Der Knopf als Baustein: setzt Form (``form.py``), Inhalt (``inhalt.py``) und Verhalten (``verhalten.py``) zusammen. Jede Funktion baut ihre Knöpfe so – ein Knopf wird
 
 - `knopf(form, text, *, symbol, symbolgroesse, aktion, tooltip, name, aktiv, kuerzel, standard, umschaltbar, an, hand, ohne_rand, symbol_einpassen, symbol_merken, objektname, rolle, eltern)` — Druckknopf aus Form, Inhalt und Verhalten.
 - `werkzeugknopf(form, text, *, symbol, symbolgroesse, symbolfarbe, symbol_einpassen, symbolbild, bildgroesse, groesse, aktion, tooltip, name, aktiv, kuerzel, umschaltbar, an, hand, flach, symbol_merken, objektname, rolle, eltern)` — Werkzeugknopf (flach, meist nur Symbol) aus Form, Inhalt und Verhalten. ``flach=False``: ohne Hervorhebung beim Überfahren (``autoRaise`` aus).
 
-### `vcl/qt/widgets/bausteine/interaktion/knopf/verhalten.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/knopf/verhalten.py`
 
 Verhalten des Knopfes: Aktion beim Klick, ob er aktiv ist, Tastenkürzel und ob er der Standardknopf ist – getrennt von Form und Inhalt.
 
 - `verbinden(knopf, aktion, aktiv, kuerzel, standard, umschaltbar, an, hand)` — Verbindet die Aktion mit dem Klick (ohne den ``checked``-Wert des Signals), setzt Aktivierung, Kürzel, Umschalten und den Handzeiger.
 
-## `vcl/qt/widgets/bausteine/interaktion/option`
+## `vcl/oberflaeche/widgets/bausteine/interaktion/option`
 
-### `vcl/qt/widgets/bausteine/interaktion/option/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/option/__init__.py`
 
 Baustein Optionsfeld: ``option(form, text, …)`` – Form, Inhalt und Verhalten liegen in getrennten Dateien.
 
 
-### `vcl/qt/widgets/bausteine/interaktion/option/form.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/option/form.py`
 
 Form des Optionsfeldes (Auswahlknopf): Mindesthöhe je benannter Form – die eine Stelle dafür.
 
 - `formen(option, form)`
 
-### `vcl/qt/widgets/bausteine/interaktion/option/inhalt.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/option/inhalt.py`
 
 Inhalt des Optionsfeldes: Beschriftung, Quickinfo und Name für Bedienungshilfen.
 
 - `beschriften(option, text, tooltip, name)`
 
-### `vcl/qt/widgets/bausteine/interaktion/option/option.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/option/option.py`
 
 Optionsfeld als Baustein aus Form, Inhalt und Verhalten.
 
 - `option(form, text, *, an, aktion, tooltip, name, aktiv, gruppe, nummer, eltern)`
 
-### `vcl/qt/widgets/bausteine/interaktion/option/verhalten.py`
+### `vcl/oberflaeche/widgets/bausteine/interaktion/option/verhalten.py`
 
 Verhalten des Optionsfeldes: Zustand, Aktivierung, Rückruf beim Umschalten und Gruppe (nur eine Option je Gruppe gewählt).
 
 - `verbinden(option, an, aktion, aktiv, gruppe, nummer)`
 
-## `vcl/qt/widgets/bausteine/rahmen`
+## `vcl/oberflaeche/widgets/bausteine/rahmen`
 
-### `vcl/qt/widgets/bausteine/rahmen/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/__init__.py`
 
 Rahmen, Linien und Schatten der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/rahmen/schatten.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/schatten.py`
 
 Der weiche Schatten um das Blatt auf der Arbeitsfläche.
 
 - `blattschatten(p, blatt, dunkel)` — Zeichnet den Schatten um ``blatt`` (vor dem Blatt aufrufen: das Blatt deckt den inneren Teil zu). ``dunkel``: dunkle Arbeitsfläche.
 
-## `vcl/qt/widgets/bausteine/rahmen/dialog`
+## `vcl/oberflaeche/widgets/bausteine/rahmen/dialog`
 
-### `vcl/qt/widgets/bausteine/rahmen/dialog/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/dialog/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.rahmen.dialog``: der Dialograhmen aus Raster, Knöpfen und Symbolen. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.rahmen.dialog``: der Dialograhmen aus Raster, Knöpfen und Symbolen. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/rahmen/dialog/dialog_rahmen.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/dialog/dialog_rahmen.py`
 
 Grundgerüst für kleine Dialoge: Formular, optionale Vorschau, OK/Abbrechen und Zusatzknöpfe wie „Entfernen“.
 
@@ -10528,14 +10528,14 @@ Grundgerüst für kleine Dialoge: Formular, optionale Vorschau, OK/Abbrechen und
   - `ergebnis()`
   - `showEvent(e)` — Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``.
 
-## `vcl/qt/widgets/bausteine/rahmen/linien`
+## `vcl/oberflaeche/widgets/bausteine/rahmen/linien`
 
-### `vcl/qt/widgets/bausteine/rahmen/linien/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/linien/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.rahmen.linien``: Linienwahl und Rahmenseiten mit Farbfeld und Auswahlfeld. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.rahmen.linien``: Linienwahl und Rahmenseiten mit Farbfeld und Auswahlfeld. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/rahmen/linien/linien.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/linien/linien.py`
 
 Linien: Stärke, Art, Farbe — als Wert, als Auswahlzeile für Dialoge und als Rahmen-Menü (unten, oben, links, rechts …).
 
@@ -10555,45 +10555,45 @@ Linien: Stärke, Art, Farbe — als Wert, als Auswahlzeile für Dialoge und als 
 - **class `RahmenSeiten`**(Flag)
 - `rahmen_symbol(seiten, groesse)` — Kleines Quadrat, in dem nur die gemeinten Linien kräftig sind.
 
-## `vcl/qt/widgets/bausteine/rahmen/rahmen`
+## `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen`
 
-### `vcl/qt/widgets/bausteine/rahmen/rahmen/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen/__init__.py`
 
 Baustein Rahmen: ``rahmen(form, …)`` – Form, Inhalt und Verhalten liegen in getrennten Dateien.
 
 
-### `vcl/qt/widgets/bausteine/rahmen/rahmen/form.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen/form.py`
 
 Form des Rahmens: Rahmenart und Schatten je benannter Form – die eine Stelle dafür. Linienbreite, Radius und Farbe stehen im Thema bzw. in ``basis/karte.py``.
 
 - `formen(rahmen, form)`
 
-### `vcl/qt/widgets/bausteine/rahmen/rahmen/inhalt.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen/inhalt.py`
 
 Inhalt des Rahmens: Objektname (für das Thema) und die Kartenart aus ``basis/karte.py``.
 
 - `beschriften(rahmen, name, karte)`
 
-### `vcl/qt/widgets/bausteine/rahmen/rahmen/rahmen.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen/rahmen.py`
 
 Rahmen als Baustein aus Form, Inhalt und Verhalten.
 
 - `rahmen(form, *, karte, name, sichtbar, eigenschaften, eltern)`
 
-### `vcl/qt/widgets/bausteine/rahmen/rahmen/verhalten.py`
+### `vcl/oberflaeche/widgets/bausteine/rahmen/rahmen/verhalten.py`
 
 Verhalten des Rahmens: sichtbar und eine Eigenschaft für das Thema (zum Beispiel ``fokus`` beim Eingabekasten).
 
 - `verbinden(rahmen, sichtbar, eigenschaften)`
 
-## `vcl/qt/widgets/bausteine/schrift`
+## `vcl/oberflaeche/widgets/bausteine/schrift`
 
-### `vcl/qt/widgets/bausteine/schrift/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/schrift/__init__.py`
 
 Schriften und Texte der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/schrift/beschriftung.py`
+### `vcl/oberflaeche/widgets/bausteine/schrift/beschriftung.py`
 
 Beschriftungen ohne Auszeichnungssprache: Text mit Schrifteigenschaften oder Markdown (`Qt.MarkdownText`).
 
@@ -10601,12 +10601,12 @@ Beschriftungen ohne Auszeichnungssprache: Text mit Schrifteigenschaften oder Mar
 - `text_label(text, *, fett, pt, durchgestrichen, umbruch, auswaehlbar)` — Beschriftung aus reinem Text; Zeilenumbrüche des Textes bleiben erhalten.
 - `md_label(markdown, *, umbruch)` — Beschriftung aus Markdown (fett, durchgestrichen, Absätze) — Qt zeigt es selbst an.
 
-### `vcl/qt/widgets/bausteine/schrift/schriftarten.py`
+### `vcl/oberflaeche/widgets/bausteine/schrift/schriftarten.py`
 
 Schriftarten der Oberfläche an EINER Stelle: Vorschauen und Textproben nennen nur den Namen der Rolle, nie den Schriftnamen.
 
 
-### `vcl/qt/widgets/bausteine/schrift/texte.py`
+### `vcl/oberflaeche/widgets/bausteine/schrift/texte.py`
 
 Gedämpfte Texte und Trennlinien der Oberfläche — ein Baustein statt einzelner Stylesheets.
 
@@ -10618,28 +10618,28 @@ Gedämpfte Texte und Trennlinien der Oberfläche — ein Baustein statt einzelne
 - `auffrischen(widget)` — Setzt den Stil eines Hinweistexts nach einem Themenwechsel mit der neuen ``Farbe.HINWEIS`` neu.
 - `marke_faerben(w, grund, schrift, rest)` — Farbige Marke (Chip-Label): ``grund``/``schrift`` sind Farben; ist ``grund`` die Akzentfarbe, kommen Fläche und Schrift aus dem Thema
 
-## `vcl/qt/widgets/bausteine/skalierung`
+## `vcl/oberflaeche/widgets/bausteine/skalierung`
 
-### `vcl/qt/widgets/bausteine/skalierung/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/skalierung/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/bausteine/skalierung/daten.py`
+### `vcl/oberflaeche/widgets/bausteine/skalierung/daten.py`
 
 Datenschicht der Oberfläche — die unterste Stufe: Inhalte stehen in ``ressourcen/daten/*.json``, nicht im Code.
 
 - `lade(name)`
 - `text(stichwort)` — Der Text zu einem Stichwort aus ``ressourcen/daten/texte.json``. Fehlt das Stichwort, erscheint es selbst — so fällt eine Lücke sofort auf.
 
-## `vcl/qt/widgets/bausteine/symbole/bauteile`
+## `vcl/oberflaeche/widgets/bausteine/symbole/bauteile`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/__init__.py`
 
 Wiederverwendbare Widgets (Symbole, Fließlayout, Live-Vorschau, Minisymbolleiste).
 
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/lese_ende_knopf.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/lese_ende_knopf.py`
 
 Großer Knopf „Lesemodus beenden“, der im Lesemodus oben mittig über dem Fenster schwebt (Band und Seitenleiste sind dann ausgeblendet).
 
@@ -10649,7 +10649,7 @@ Großer Knopf „Lesemodus beenden“, der im Lesemodus oben mittig über dem Fe
   - `platzieren()`
   - `eventFilter(obj, e)`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/schweb_knopf.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/schweb_knopf.py`
 
 Ein runder Knopf, der unten rechts über dem Blatt schwebt.
 
@@ -10658,7 +10658,7 @@ Ein runder Knopf, der unten rechts über dem Blatt schwebt.
   - `platzieren()`
   - `eventFilter(obj, e)`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/symbole.py`
 
 Einheitliche Symbole, mit Qt gerendert: zuerst Lunivo Hybrid (symbole_hybrid), sonst 24×24-Strichzeichnungen aus symbole.json oder dem Lucide-Katalog.
 
@@ -10684,27 +10684,27 @@ Einheitliche Symbole, mit Qt gerendert: zuerst Lunivo Hybrid (symbole_hybrid), s
 - `setze(knopf, name, px)` — Symbol auf einen Knopf setzen und den Namen merken: beim Wechsel zwischen hell und dunkel bekommt er sein Symbol in der neuen Farbe zurück.
 - `alle_neu()` — Nach einem Farbwechsel: alle Knöpfe mit gemerktem Symbol neu beziehen (der Zwischenspeicher ist dann schon geleert).
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/symbole_hybrid.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/symbole_hybrid.py`
 
 Lunivo Hybrid: die eigene, farbige Iconfamilie (ressourcen/icons/lunivo-hybrid/hell\|dunkel/*.svg).
 
 - `_weitere()` — Die vom Erzeugungsskript geschriebene Zuordnung (zuordnung.json) ergänzt die Liste oben; Einträge oben haben Vorrang.
 - `datei(name, dunkel)` — Pfad der Hybrid-SVG zu einem Oberflächen-Symbolnamen, sonst ``None``.
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/textfeld_fragmente.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/textfeld_fragmente.py`
 
 Die Textstücke eines Absatzes (``QTextBlock.begin()``) in einem eigenständigen Qt-Textfeld (``QTextEdit``, ``QTextBrowser``) der Reihe nach — Hilfsmittel der
 
 - `absatz_fragmente(block)`
 
-## `vcl/qt/widgets/bausteine/symbole/bauteile/leisten`
+## `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/leisten`
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/leisten/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/leisten/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.symbole.bauteile.leisten``: Minileiste, Kontextmenü und Live-Vorschau – Bauteile, die Menüs und Auswahlfelder enthalten. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.symbole.bauteile.leisten``: Minileiste, Kontextmenü und Live-Vorschau – Bauteile, die Menüs und Auswahlfelder enthalten. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/symbole/bauteile/leisten/live_vorschau.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/bauteile/leisten/live_vorschau.py`
 
 Live-Vorschau: Beim Überfahren einer Formatvorlage, Schrift, Größe oder Farbe zeigt das Dokument das Ergebnis schon — ohne dass etwas
 
@@ -10723,19 +10723,19 @@ Live-Vorschau: Beim Überfahren einer Formatvorlage, Schrift, Größe oder Farbe
   - `__init__(vorschau_fn, ende_fn, parent)`
   - `hidePopup()`
 
-## `vcl/qt/widgets/bausteine/symbole/medien`
+## `vcl/oberflaeche/widgets/bausteine/symbole/medien`
 
-### `vcl/qt/widgets/bausteine/symbole/medien/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/__init__.py`
 
 Medien- und Bildbausteine. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/symbole/medien/bildformate.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/bildformate.py`
 
 Die gemeinsame Dateiliste aller Bild-Fenster (Einfügen, Bild ändern, Füllung, Wasserzeichen). Der Chat hat seine eigene (PNG, JPEG, WebP).
 
 
-### `vcl/qt/widgets/bausteine/symbole/medien/datei_symbole.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/datei_symbole.py`
 
 Lokale, vollständige Dateityp-Symbole aus der zentralen Iconsammlung.
 
@@ -10743,7 +10743,7 @@ Lokale, vollständige Dateityp-Symbole aus der zentralen Iconsammlung.
 - `datei_symbol(name)` — Je Dateityp einmal gerendert und wiederverwendet.
 - `_datei_symbol_rendern(name)` — Rendert ein vollständiges farbiges Dateiblatt aus einem gebündelten SVG.
 
-### `vcl/qt/widgets/bausteine/symbole/medien/design_bildchen.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/design_bildchen.py`
 
 Bildchen für die Galerien Designs, Farben, Schriftarten und Effekte (Reiter Seitenlayout). Jede Funktion gibt einen Zeichner
 
@@ -10753,13 +10753,13 @@ Bildchen für die Galerien Designs, Farben, Schriftarten und Effekte (Reiter Sei
 - `schriftpaar_zeichner(name, kopf, text)` — Eine Zeile der Liste „Schriftarten“: Kästchen „Aa“, darüber der Name, dann die Überschrift- und die Textschrift in sich selbst.
 - `effekt_zeichner(fx)` — Blauer Blockpfeil auf hellem Feld, mit dem Effekt gezeichnet (wie er an Formen erscheint).
 
-### `vcl/qt/widgets/bausteine/symbole/medien/listen_symbole.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/listen_symbole.py`
 
 Kleine Vorschaubilder für Aufzählungs- und Nummerierungsarten (drei Zeilen mit Zeichen davor).
 
 - `liste_zeichner(marke)` — ``marke``: 'disc', 'circle', 'square' oder die Zeichenfolge der ersten drei Nummern (z. B. '1.\|2.\|3.'); None = Keine.
 
-### `vcl/qt/widgets/bausteine/symbole/medien/seiten_bildchen.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/seiten_bildchen.py`
 
 Kleine Seitenbilder für Galerien (Einfügen ▸ Seitenzahl, Wasserzeichen, Deckblatt). Jede Funktion gibt einen Zeichner
 
@@ -10775,47 +10775,47 @@ Kleine Seitenbilder für Galerien (Einfügen ▸ Seitenzahl, Wasserzeichen, Deck
 - `papier_zeichner()` — Blatt mit Eselsohr (Seitenlayout ▸ Größe).
 - `textrichtung_zeichner(art)` — Kästchen mit „ABC“ in der jeweiligen Richtung: "waagerecht", "senkrecht_rl", "senkrecht_lr", "dreh90", "dreh270", "asiatisch270".
 
-### `vcl/qt/widgets/bausteine/symbole/medien/umbruch_symbole.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/medien/umbruch_symbole.py`
 
 Die Bildchen für den Textumbruch um ein Bild (wie in der Vorlage): Textzeilen in Grau, das Bild als blaues Feld.
 
 - `umbruch_zeichner(art)`
 
-## `vcl/qt/widgets/bausteine/symbole/piktogramme`
+## `vcl/oberflaeche/widgets/bausteine/symbole/piktogramme`
 
-### `vcl/qt/widgets/bausteine/symbole/piktogramme/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/piktogramme/__init__.py`
 
 Piktogramme (Symbole) der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/symbole/piktogramme/piktogramme.py`
+### `vcl/oberflaeche/widgets/bausteine/symbole/piktogramme/piktogramme.py`
 
 Der Piktogramm-Katalog (Name → 24×24-Pfad) und das Bild eines Piktogramms — neutral, ohne Oberfläche.
 
 - `katalog()` — Alle 1800 Lucide-Symbole (Name → 24×24-Pfad) — für Piktogramm einfügen und Symbol austauschen.
 - `katalog_bild(name, px, farbe, strich)`
 
-## `vcl/qt/widgets/bausteine/tastaturnavigation`
+## `vcl/oberflaeche/widgets/bausteine/tastaturnavigation`
 
-### `vcl/qt/widgets/bausteine/tastaturnavigation/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/tastaturnavigation/__init__.py`
 
 Tastenkürzel der Oberfläche.
 
 
-### `vcl/qt/widgets/bausteine/tastaturnavigation/kuerzel.py`
+### `vcl/oberflaeche/widgets/bausteine/tastaturnavigation/kuerzel.py`
 
 Tastenkürzel — eine Tabelle für die Hilfe und für die Kürzel, die nicht an einer Aktion des Fensters hängen.
 
 - `als_markdown()` — Die Tabelle als Markdown — das zeigt der Hilfe-Dialog über ``QTextBrowser.setMarkdown``.
 
-## `vcl/qt/widgets/bausteine/zustaende/geruest`
+## `vcl/oberflaeche/widgets/bausteine/zustaende/geruest`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/__init__.py`
 
 Gerüst der Oberfläche: Raster, Reihen und Spalten, Fensterstapel.
 
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/abschnitt_gruppe.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/abschnitt_gruppe.py`
 
 Aufklappbare Abschnitte als Gruppe: höchstens einer ist offen.
 
@@ -10824,7 +10824,7 @@ Aufklappbare Abschnitte als Gruppe: höchstens einer ist offen.
   - `_geoeffnet(offen)`
   - `schliesse_alle()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/module.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/module.py`
 
 Modulregister — jedes Modul meldet sich selbst an; Rahmen (Dashboards, Fenster) fragen das Register, statt Listen zu führen.
 
@@ -10832,7 +10832,7 @@ Modulregister — jedes Modul meldet sich selbst an; Rahmen (Dashboards, Fenster
 - `anmelden(bereich, schluessel, titel, bauer, rang)`
 - `liste(bereich)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/rollen.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/rollen.py`
 
 Layout-Rollen — die EINE Stelle, an der Ränder und Abstände festgelegt werden.
 
@@ -10842,7 +10842,7 @@ Layout-Rollen — die EINE Stelle, an der Ränder und Abstände festgelegt werde
 - `raender(layout, rolle)` — Nur die Ränder der Rolle auf ein vorhandenes Layout (z. B. ``widget.layout()``) anwenden.
 - `rand(rolle)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/spalten.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/spalten.py`
 
 Zweispalter: links Navigation/Blatt/Liste, rechts Inhalt — der eine Baustein für alle zweispaltigen Seiten.
 
@@ -10851,7 +10851,7 @@ Zweispalter: links Navigation/Blatt/Liste, rechts Inhalt — der eine Baustein f
   - `anordnen(breit)` — Setzt Richtung, Reihenfolge, Ränder und Breite neu; bei gleichem Zustand geschieht nichts.
   - `resizeEvent(e)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/zugaenglichkeit.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/zugaenglichkeit.py`
 
 Zugängliche Namen für Knöpfe ohne eigenen Namen (Screenreader, Sprachsteuerung).
 
@@ -10860,14 +10860,14 @@ Zugängliche Namen für Knöpfe ohne eigenen Namen (Screenreader, Sprachsteuerun
   - `eventFilter(obj, ev)`
   - `einhaengen(app)`
 
-## `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau`
+## `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.bausteine.zustaende.geruest.aufbau``: die aus Grundbausteinen zusammengesetzten Gerüste (Zusatzpanel, Panelrahmen, Fensterstapel, Befehlsseite, Werkbank, Einklappgruppe, Kachelraster, schmale Anordnung). Die Rollen und die übrigen Grundlagen des Gerüsts liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.bausteine.zustaende.geruest.aufbau``: die aus Grundbausteinen zusammengesetzten Gerüste (Zusatzpanel, Panelrahmen, Fensterstapel, Befehlsseite, Werkbank, Einklappgruppe, Kachelraster, schmale Anordnung). Die Rollen und die übrigen Grundlagen des Gerüsts liegen im Paket darüber. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/befehlsseite.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/befehlsseite.py`
 
 Befehlsseite — eine Seite aus Titel, Gruppen und Befehlsknöpfen, vollständig aus einer Beschreibung gebaut.
 
@@ -10879,7 +10879,7 @@ Befehlsseite — eine Seite aus Titel, Gruppen und Befehlsknöpfen, vollständig
 - `befehlsseite_bauen(beschreibung, ausloeser, aktiv, zurueck)`
 - `inhaltsseite(titel, inhalt, scrollen, zurueck)` — Seite mit Titel, deren Inhalt ein fertiges Widget aus einem Fachmodul ist (z. B. die Tastenkürzel). ``scrollen=False``: der Inhalt scrollt selbst.
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/einklappgruppe.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/einklappgruppe.py`
 
 Eingeklappte Gruppe („Weitere Einstellungen“): ein Knopf mit Pfeil, darunter der Inhalt, der erst auf Wunsch aufgeht.
 
@@ -10889,7 +10889,7 @@ Eingeklappte Gruppe („Weitere Einstellungen“): ein Knopf mit Pfeil, darunter
   - `ausklappen(offen)`
   - `ist_offen()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/fenster_stapel.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/fenster_stapel.py`
 
 Fenster in einem Fenster: Unterfenster öffnen sich als Seite im selben Fenster statt als neues Fenster darüber.
 
@@ -10903,7 +10903,7 @@ Fenster in einem Fenster: Unterfenster öffnen sich als Seite im selben Fenster 
 - `stapel_von(w)`
 - `zeige_unter(elter, d, fertig)` — ``d`` als Unterfenster von ``elter`` zeigen; ``fertig()`` läuft nach „OK“. Im ``FensterStapel`` als Seite, sonst als Fenster mit ``exec``.
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/kachelraster.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/kachelraster.py`
 
 Responsives Dashboard-Kachelraster auf der zentralen Grid-Fabrik.
 
@@ -10914,7 +10914,7 @@ Responsives Dashboard-Kachelraster auf der zentralen Grid-Fabrik.
   - `_ordnen(force)`
   - `resizeEvent(e)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/panel_rahmen.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/panel_rahmen.py`
 
 Rahmen eines Feldes in einer Seitenleiste: Titel, davor/dahinter Knöpfe, ein Menü (⋯ oder ⚙) und ✕ zum Schließen; darunter der Inhalt.
 
@@ -10925,7 +10925,7 @@ Rahmen eines Feldes in einer Seitenleiste: Titel, davor/dahinter Knöpfe, ein Me
   - `showEvent(e)` — Beim ersten Anzeigen: aufeinanderfolgende kurze Ankreuzfelder, Optionen und Knöpfe einer Gitterspalte kommen ins ``KartenRaster``.
 - `rollflaeche(inhalt, *, immer)` — Der Rollbereich in Seitenleisten-Panels: ohne Rahmen, nie seitlich rollend, Rollbalken nach Bedarf — mit ``immer=True`` steht er immer
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/schmal.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/schmal.py`
 
 Ein Fenster auf eine schmale Breite bringen (Seitenleiste), ohne dass etwas abgeschnitten wird oder seitlich gerollt werden muss.
 
@@ -10949,7 +10949,7 @@ Ein Fenster auf eine schmale Breite bringen (Seitenleiste), ohne dass etwas abge
 - `schmal_machen(d, breite)` — Alles in ``d``, was breiter als ``breite`` Pixel ist, umbrechen.
 - `_breite_gitter(g)`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/werkbank.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/werkbank.py`
 
 Werkbank: die Funktionen eines Reiters der Schreibhilfe als große, selbsterklärende Zeilen (Symbol, Name, Hinweis, Tastenkürzel, bei Schaltern „an/aus“).
 
@@ -10965,7 +10965,7 @@ Werkbank: die Funktionen eines Reiters der Schreibhilfe als große, selbsterklä
   - `__init__(fenster, reiter, oben, nur, ohne)`
   - `aktualisieren()`
 
-### `vcl/qt/widgets/bausteine/zustaende/geruest/aufbau/zusatz_panel.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/geruest/aufbau/zusatz_panel.py`
 
 Zusatzfenster in der Seitenleiste: ein Fenster (zum Beispiel „Nummerierung und Aufzählungszeichen“) öffnet sich nicht über dem Text, sondern als Seite
 
@@ -10991,14 +10991,14 @@ Zusatzfenster in der Seitenleiste: ein Fenster (zum Beispiel „Nummerierung und
 - **class `PanelFaehig`** — Zusatzfenster (Einstellungen, die man selten braucht): ``exec()`` zeigt sie in der Seitenleiste statt über dem Text.
   - `exec()`
 
-## `vcl/qt/widgets/bausteine/zustaende/pruefung`
+## `vcl/oberflaeche/widgets/bausteine/zustaende/pruefung`
 
-### `vcl/qt/widgets/bausteine/zustaende/pruefung/__init__.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/pruefung/__init__.py`
 
 Prüfungen der Darstellung (Wächter); sie lesen nur Quelltext und importieren nichts aus Qt.
 
 
-### `vcl/qt/widgets/bausteine/zustaende/pruefung/darstellung_waechter.py`
+### `vcl/oberflaeche/widgets/bausteine/zustaende/pruefung/darstellung_waechter.py`
 
 Wächter der Darstellung: findet in den Dateien der Oberfläche alles, was sein Aussehen selbst festlegt, statt es aus dem Baukasten zu beziehen.
 
@@ -11010,16 +11010,16 @@ Wächter der Darstellung: findet in den Dateien der Oberfläche alles, was sein 
 - `stellen(baum)` — Alle Stellen einer Datei, die ihre Darstellung selbst festlegen: (Zeile, Art).
 - `pruefe_alles()` — Datei (relativ zu ``src/``) → ihre Stellen; nur Dateien mit mindestens einer Stelle.
 
-## `vcl/qt/widgets/dialoge/bild`
+## `vcl/oberflaeche/widgets/dialoge/bild`
 
-### `vcl/qt/widgets/dialoge/bild/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/bild/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.bild``: Bildgröße, eigene Zeichnung und Symbol tauschen. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.bild``: Bildgröße, eigene Zeichnung und Symbol tauschen. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/bild/bild_groesse_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/bild/bild_groesse_dialog.py`
 
-Bild groesse dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+Bild groesse dialog: aus ``vcl.oberflaeche.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
 
 - **class `BildGroesseDialog`**(PanelFaehig, QDialog)
   - `__init__(breite_px, hoehe_px, parent)`
@@ -11028,18 +11028,18 @@ Bild groesse dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herau
   - `breite_px()`
   - `hoehe_px()`
 
-### `vcl/qt/widgets/dialoge/bild/eigene_zeichnung_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/bild/eigene_zeichnung_dialog.py`
 
-Eigene zeichnung dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
+Eigene zeichnung dialog: aus ``vcl.oberflaeche.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
 
 - **class `EigeneZeichnungDialog`**(PanelFaehig, QDialog) — „Eigene Zeichnung …“: eine SVG-Datei oder nur Pfaddaten hineinkopieren; die Vorschau zeichnet beim Tippen mit.
   - `__init__(parent)`
   - `_schau()`
   - `_ok()`
 
-### `vcl/qt/widgets/dialoge/bild/symbol_tauschen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/bild/symbol_tauschen_dialog.py`
 
-Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
+Symbol tauschen dialog: aus ``vcl.oberflaeche.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
 
 - **class `SymbolTauschenDialog`**(PanelFaehig, QDialog) — Ein Symbol austauschen — wie in der ersten Fassung: Getauscht wird die Zeichnung, nicht der Knopf; sie ändert sich überall,
   - `__init__(parent, settings, name)`
@@ -11053,14 +11053,14 @@ Symbol tauschen dialog: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialog
   - `_alle_zurueck()`
   - `reject()` — Abbrechen (auch Esc und ✕) nimmt zurück, was in diesem Fenster getauscht wurde.
 
-## `vcl/qt/widgets/dialoge/dokument`
+## `vcl/oberflaeche/widgets/dialoge/dokument`
 
-### `vcl/qt/widgets/dialoge/dokument/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/__init__.py`
 
 Dokument-, Druck- und Exportbausteine. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/dokument/aenderungs_vorschau.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/aenderungs_vorschau.py`
 
 Änderungsvorschau: schreibgeschütztes Feld, das Stücke ``(art, text)`` zeigt — „entfernt“ durchgestrichen, „neu“ unterstrichen, „gleich“ normal.
 
@@ -11075,7 +11075,7 @@ Dokument-, Druck- und Exportbausteine. Tür des Pakets: Aufrufer außerhalb des 
   - `resizeEvent(e)`
   - `changeEvent(e)`
 
-### `vcl/qt/widgets/dialoge/dokument/druck_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/druck_dialog.py`
 
 Das Druckfenster: oben die Reiter „Standard“, „Lunivo-Office“ und „Drucker“, darunter die Vorschau des Blattes (eine Spalte).
 
@@ -11109,7 +11109,7 @@ Das Druckfenster: oben die Reiter „Standard“, „Lunivo-Office“ und „Dru
   - `_pruefen()`
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/dokument/druckvorschau.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/druckvorschau.py`
 
 Die Druckvorschau als ganzes Fenster: oben Drucken…, Blattwechsel, Ansicht (Eine/Zwei/Alle Seiten), Zoom, Einpassen, Vorschau schließen.
 
@@ -11123,7 +11123,7 @@ Die Druckvorschau als ganzes Fenster: oben Drucken…, Blattwechsel, Ansicht (Ei
   - `_gehe(n)`
   - `_aufbauen()`
 
-### `vcl/qt/widgets/dialoge/dokument/eingabe_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/eingabe_fenster.py`
 
 Kleine Abfrage in der Seitenleiste: eine Frage, darunter eine Auswahl oder ein Textfeld, unten „Abbrechen“ und „OK“.
 
@@ -11137,16 +11137,16 @@ Kleine Abfrage in der Seitenleiste: eine Frage, darunter eine Auswahl oder ein T
   - `zeigeAuswahl(parent, optionen, global_pos, gewaehlt)` — Auswahlfeld im Text: Liste der Möglichkeiten an ``global_pos``; ein Eintrag ruft ``gewaehlt(eintrag)``.
 - `_beim_editor_anmelden()` — Der Editor fragt über ``formular.eingabe_anbieter``; er kennt die Oberfläche nicht, hier wird ihm dieses Fenster mitgegeben.
 
-### `vcl/qt/widgets/dialoge/dokument/kachel_fueller.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/kachel_fueller.py`
 
-Kachel fueller: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Kachel fueller: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `_KachelFueller`**(QObject) — Ein Kachelraster füllt seine Breite mit drei Kacheln je Zeile (Größe folgt der Breite) und ist genau so hoch wie seine Zeilen.
   - `__init__(raster, spalten)`
   - `eventFilter(obj, ev)`
   - `_anpassen()`
 
-### `vcl/qt/widgets/dialoge/dokument/layout_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/layout_dialog.py`
 
 Das Fenster „Layout“ für Bilder und Formen: Position, Textumbruch, Größe — nach der Vorlage.
 
@@ -11171,7 +11171,7 @@ Das Fenster „Layout“ für Bilder und Formen: Position, Textumbruch, Größe 
   - `_mass_lesen(f)`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/dokument/layout_dialog_objekt.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/layout_dialog_objekt.py`
 
 Das Fenster „Layout“ eines Bildes oder freien Objekts nach der Vorlage (Fotos „Im Textfluss“ und „SmartArt“).
 
@@ -11184,7 +11184,7 @@ Das Fenster „Layout“ eines Bildes oder freien Objekts nach der Vorlage (Foto
   - `_orig_anzeigen()`
 - `layout_dialog_fuer(art)` — Der Fensterbau für die Objektart: ``layout_dialog_fuer(art)(parent, werte)``.
 
-### `vcl/qt/widgets/dialoge/dokument/pdf_export.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/pdf_export.py`
 
 Eingebettete, schrittweise PDF-Exportansicht für Lunivos Datei-Menü.
 
@@ -11200,16 +11200,16 @@ Eingebettete, schrittweise PDF-Exportansicht für Lunivos Datei-Menü.
   - `_ok()`
   - `wahl()`
 
-### `vcl/qt/widgets/dialoge/dokument/positionen.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/positionen.py`
 
-Positionen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Positionen: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `_Positionen`**(QWidget) — Nummernposition (Ausrichtung der Nummer, Abstand) und Textposition (Tabstopp-Leerstelle nach, Einzug bei) — gemeinsam für
   - `__init__()`
   - `setze(ausr, art, tab, einzug)`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/dokument/sortieren_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/sortieren_dialog.py`
 
 Das Fenster „Text sortieren“ als Baustein (Start ▸ Absatz ▸ Sortieren): ein Hauptschlüssel und bis zu zwei weitere („Anschließend nach“),
 
@@ -11228,7 +11228,7 @@ Das Fenster „Text sortieren“ als Baustein (Start ▸ Absatz ▸ Sortieren): 
   - `_optionen()`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/dokument/speichern_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/speichern_fenster.py`
 
 Das eine Speichern-Fenster: Orte links, Ordnerinhalt rechts, unten Dateiname und Dateityp.
 
@@ -11282,7 +11282,7 @@ Das eine Speichern-Fenster: Orte links, Ordnerinhalt rechts, unten Dateiname und
   - `getExistingDirectory(parent, titel, start, *_a, **_k)`
 - `_ordner_name_fragen(parent)` — Kleines Fenster „Neuer Ordner“ in der Größe der übrigen Felder (statt des winzigen Eingabefensters von Qt).
 
-### `vcl/qt/widgets/dialoge/dokument/stimme_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/stimme_dialog.py`
 
 Das Fenster „Stimme und Tempo“ als Baustein: Stimme aus einer ``AuswahlListe``, die den freien Platz füllt, Tempo mit Regler.
 
@@ -11292,7 +11292,7 @@ Das Fenster „Stimme und Tempo“ als Baustein: Stimme aus einer ``AuswahlListe
   - `stimme()`
   - `tempo()`
 
-### `vcl/qt/widgets/dialoge/dokument/tabstopp_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/tabstopp_dialog.py`
 
 Das Fenster „Tabstopps“ als Baustein: Position, Ausrichtung und Füllzeichen festlegen, löschen, alle löschen.
 
@@ -11311,7 +11311,7 @@ Das Fenster „Tabstopps“ als Baustein: Position, Ausrichtung und Füllzeichen
   - `stopps()`
   - `standard_abstand()` — Der Standardabstand in Millimetern (``None``, wenn das Fenster ohne dieses Feld aufgerufen wurde).
 
-### `vcl/qt/widgets/dialoge/dokument/tasten_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/tasten_dialog.py`
 
 Das Fenster „Tastenkombination“ als Baustein: eine Tastenkombination aufnehmen und zuweisen.
 
@@ -11320,14 +11320,14 @@ Das Fenster „Tastenkombination“ als Baustein: eine Tastenkombination aufnehm
   - `taste()`
   - `_pruefen(*_)`
 
-## `vcl/qt/widgets/dialoge/dokument/aenderungen`
+## `vcl/oberflaeche/widgets/dialoge/dokument/aenderungen`
 
-### `vcl/qt/widgets/dialoge/dokument/aenderungen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/aenderungen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.dokument.aenderungen``: das Fenster der vorgeschlagenen Änderungen mit der Chat-Blase. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.dokument.aenderungen``: das Fenster der vorgeschlagenen Änderungen mit der Chat-Blase. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/dokument/aenderungen/aenderungs_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/aenderungen/aenderungs_fenster.py`
 
 Vorher/Nachher-Fenster einer KI-Antwort in der Seitenleiste (Einfügen, Ersetzen, Kopieren).
 
@@ -11345,14 +11345,14 @@ Vorher/Nachher-Fenster einer KI-Antwort in der Seitenleiste (Einfügen, Ersetzen
   - `_rezension()`
   - `_anwenden(aktion)`
 
-## `vcl/qt/widgets/dialoge/dokument/erstellen`
+## `vcl/oberflaeche/widgets/dialoge/dokument/erstellen`
 
-### `vcl/qt/widgets/dialoge/dokument/erstellen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/erstellen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.dokument.erstellen``: das Fenster „Dokument erstellen“ mit den Vorlagen-Chips. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.dokument.erstellen``: das Fenster „Dokument erstellen“ mit den Vorlagen-Chips. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/dokument/erstellen/erstellen_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/dokument/erstellen/erstellen_fenster.py`
 
 Basis der Erstellen-Fenster „Schnelle KI-Aktion“ und „Neuen Assistenten erstellen“: Hinweis, Vorlagen-Chips, Name, Prompt, Knopfzeile.
 
@@ -11364,16 +11364,16 @@ Basis der Erstellen-Fenster „Schnelle KI-Aktion“ und „Neuen Assistenten er
   - `vorlage_gewaehlt(i)` — Hier füllt die Unterklasse die Felder aus der Vorlage Nr. ``i``.
   - `_ok()`
 
-## `vcl/qt/widgets/dialoge/einfuegen`
+## `vcl/oberflaeche/widgets/dialoge/einfuegen`
 
-### `vcl/qt/widgets/dialoge/einfuegen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/__init__.py`
 
 Fenster des Reiters „Einfügen“. Tür des Pakets: Aufrufer außerhalb des Pakets importieren die hier genannten Namen von hier.
 
 
-### `vcl/qt/widgets/dialoge/einfuegen/baustein_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/baustein_dialog.py`
 
-Baustein dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Baustein dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `BausteinDialog`**(PanelFaehig, QDialog) — Textbausteine: links die Liste (mitgelieferte und eigene), rechts die Vorschau; Name und Kürzel oben. „Aus Markierung …“ merkt den markierten Text
   - `__init__(parent, ed)`
@@ -11392,7 +11392,7 @@ Baustein dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` hera
   - `_weg()`
   - `_einfuegen()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/bildschirmfoto.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/bildschirmfoto.py`
 
 Bildschirmfoto: ganzer Bildschirm oder aufgezogener Bereich.
 
@@ -11405,9 +11405,9 @@ Bildschirmfoto: ganzer Bildschirm oder aufgezogener Bereich.
   - `mouseReleaseEvent(e)`
   - `keyPressEvent(e)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/datum_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/datum_dialog.py`
 
-Datum dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Datum dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `DatumDialog`**(PanelFaehig, QDialog) — Wie die Vorlage: links „Verfügbare Formate“, rechts „Sprache“, darunter „Automatisch aktualisieren“ (dann als Datumsfeld).
   - `__init__(parent, sprache)`
@@ -11422,9 +11422,9 @@ Datum dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausg
   - `ergebnis()`
   - `feldanweisung()` — Bei „Automatisch aktualisieren“ die Feldanweisung (DATE/TIME), sonst None.
 
-### `vcl/qt/widgets/dialoge/einfuegen/diagramm_daten_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/diagramm_daten_dialog.py`
 
-Diagramm daten dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Diagramm daten dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `DiagrammDatenDialog`**(PanelFaehig, QDialog) — Titel und Daten des Diagramms (Unterfenster von „Diagramm einfügen“): erste Spalte Rubriken, weitere Spalten Datenreihen.
   - `__init__(parent, titel, kategorien, reihen)`
@@ -11435,7 +11435,7 @@ Diagramm daten dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`
   - `_reihe_dazu()`
   - `daten()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/diagramm_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/diagramm_fenster.py`
 
 „Diagramm einfügen“ nach Kays Vorlage (einfuegen/07 und Prüfkatalog): links die Diagrammarten mit eigenen Bildchen, oben die
 
@@ -11457,7 +11457,7 @@ Diagramm daten dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`
   - `daten()`
   - `aktualisieren(*_)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/einfuegen_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/einfuegen_dialoge.py`
 
 - **class `FormelDialog`**(PanelFaehig, QDialog)
   - `__init__(parent)`
@@ -11470,9 +11470,9 @@ Diagramm daten dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`
 - **class `DeckblattDialog`**(PanelFaehig, QDialog)
   - `__init__(parent, autor)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/einfuegen_dialoge_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/einfuegen_dialoge_hilfen.py`
 
-Einfuegen dialoge hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Einfuegen dialoge hilfen: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - `_ok(dlg)`
 - **class `_Vorschau`**(QLabel) — Vorschaubild, das sich der Breite anpasst (in der Seitenleiste kleiner, nie breiter als 460 px).
@@ -11483,12 +11483,12 @@ Einfuegen dialoge hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialo
 - **class `VorschauMixin`**
   - `_vorschau_bauen(layout)`
   - `_zeige(img)`
-- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
+- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/oberflaeche/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
 - **class `VorschauMixin`**
   - `_vorschau_bauen(layout)`
   - `_zeige(img)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/einfuegen_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/einfuegen_fenster.py`
 
 - **class `ZahlDialog`**(PanelFaehig, QDialog) — Feld „Zahl“, darunter die Liste „Zahlentyp“ (wie die Vorlage „Zahl“).
   - `__init__(parent)`
@@ -11498,15 +11498,15 @@ Einfuegen dialoge hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialo
   - `__init__(parent, markierung)`
   - `name()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/einfuegen_fenster_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/einfuegen_fenster_hilfen.py`
 
-Einfuegen fenster hilfen: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Einfuegen fenster hilfen: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - `_titel(text, feld)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/felder_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/felder_dialog.py`
 
-Felder dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Felder dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `FelderDialog`**(PanelFaehig, QDialog) — „Felder“ wie in der Vorlage: links „Feld auswählen“ mit den Feldnamen, rechts „Feldeigenschaften“ mit Feldfunktionen,
   - `__init__(parent, kontext)`
@@ -11533,9 +11533,9 @@ Felder dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` heraus
   - `_pruefen(*_)`
   - `feld()` — (Feldanweisung, Ergebnis); mit „Formatierung beibehalten“ trägt die Anweisung ``\* MERGEFORMAT``.
 
-### `vcl/qt/widgets/dialoge/einfuegen/form_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/form_dialog.py`
 
-Form dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Form dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `FormDialog`**(PanelFaehig, QDialog, VorschauMixin)
   - `__init__(parent, form)`
@@ -11548,7 +11548,7 @@ Form dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausge
   - `daten()`
   - `aktualisieren(*_)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/formular_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/formular_dialog.py`
 
 Dialog zum Anlegen eines Formularfelds (Textfeld, Auswahlliste, Datum, Kontrollkästchen, Schaltfläche).
 
@@ -11557,9 +11557,9 @@ Dialog zum Anlegen eines Formularfelds (Textfeld, Auswahlliste, Datum, Kontrollk
   - `_ok()`
   - `meta()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/hyperlink_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/hyperlink_dialog.py`
 
-Hyperlink dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Hyperlink dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `HyperlinkDialog`**(PanelFaehig, QDialog) — „Hyperlink“ wie in der Vorlage: links „Link zu“ (Datei oder Webseite, Aktuelles Dokument, E-Mail-Adresse), oben „Anzuzeigender Text“
   - `__init__(parent, *, text, ziele, anfang, ordner, adressen)`
@@ -11572,9 +11572,9 @@ Hyperlink dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` her
   - `adresse_zu_href(adresse)` — Eingabe → Linkziel: Dateipfad → file://…, „www.…“ → https://…, sonst unverändert.
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/layout_galerie.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/layout_galerie.py`
 
-Layout galerie: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Layout galerie: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `_LayoutGalerie`**(QWidget) — Galerie der SmartArt-Layouts: Bildchen (selbst gezeichnet) in einem KachelFeld, die Spaltenzahl folgt der Breite.
   - `__init__(namen, zeichner, aktuell)`
@@ -11591,9 +11591,9 @@ Layout galerie: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herau
   - `aktuell()`
   - `resizeEvent(ev)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/objekt_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/objekt_dialog.py`
 
-Objekt dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Objekt dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `ObjektDialog`**(PanelFaehig, QDialog) — „Objekt einfügen“ wie in der Vorlage. „Neu“ (ein eingebettetes Objekt eines anderen Programms anlegen) kann Lunivo nicht und bleibt grau;
   - `__init__(parent, *, als_symbol, ordner)`
@@ -11601,9 +11601,9 @@ Objekt dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` heraus
   - `art()` — "symbol" \| "bild" \| "text" \| "" (keine Datei).
   - `_beschreiben()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/piktogramm_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/piktogramm_dialog.py`
 
-Piktogramm dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Piktogramm dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `PiktogrammDialog`**(PanelFaehig, QDialog)
   - `__init__(parent)`
@@ -11614,18 +11614,18 @@ Piktogramm dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` he
   - `_fuellen(q)`
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/seitenzahl_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/seitenzahl_dialog.py`
 
-Seitenzahl dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Seitenzahl dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `SeitenzahlDialog`**(PanelFaehig, QDialog) — „Seitenzahl einfügen“ wie in der Vorlage: Format und Position, Kapitelnummer einbeziehen (Formatvorlage, Trennzeichen, Beispiele),
   - `__init__(parent, page)`
   - `_zustand(*_a)`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/smart_art_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/smart_art_dialog.py`
 
-Smart art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Smart art dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `SmartArtDialog`**(PanelFaehig, QDialog, VorschauMixin) — SmartArt auswählen (wie in der Vorlage „Grafik auswählen“): Galerie der Layouts, darunter Name, Beschreibung und Vorschau, OK.
   - `__init__(parent, daten)`
@@ -11633,7 +11633,7 @@ Smart art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` her
   - `_layout(name)`
   - `daten()`
   - `aktualisieren(*_)`
-- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
+- `_layout_bildchen(p, r, name)` — Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/oberflaeche/widgets/menues/dropdown/objektmenues/smartart_menues.py``).
 - **class `SmartArtDialog`**(PanelFaehig, QDialog, VorschauMixin) — SmartArt auswählen (wie in der Vorlage „Grafik auswählen“): Galerie der Layouts, darunter Name, Beschreibung und Vorschau, OK.
   - `__init__(parent, daten)`
   - `layout_()`
@@ -11641,7 +11641,7 @@ Smart art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` her
   - `daten()`
   - `aktualisieren(*_)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/smartart_dialog_foto.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/smartart_dialog_foto.py`
 
 SmartArt-Auswahl nach der Vorlage (Foto „Grafik auswählen“): Reiter „Alle“, große Kacheln, darunter Vorschau mit Name und Beschreibung, ein blauer OK-Knopf.
 
@@ -11653,7 +11653,7 @@ SmartArt-Auswahl nach der Vorlage (Foto „Grafik auswählen“): Reiter „Alle
 - **class `SmartArtDialogFoto`**(SmartArtDialog)
   - `__init__(parent, daten)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/sonderzeichen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/sonderzeichen_dialog.py`
 
 Sonderzeichen dialog: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
@@ -11684,7 +11684,7 @@ Sonderzeichen dialog: aus dem früheren Modul „sonderzeichen“ herausgelöst.
   - `_einfuegen()`
   - `_zu_benutzer()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/sonderzeichen_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/sonderzeichen_hilfen.py`
 
 Sonderzeichen hilfen: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
@@ -11705,9 +11705,9 @@ Sonderzeichen hilfen: aus dem früheren Modul „sonderzeichen“ herausgelöst.
   - `set(key, wert)`
 - **class `_TastenFenster`**(PanelFaehig, TastenDialog) — „Tastenkombination“ als Seite über dem Fenster „Symbol“.
 
-### `vcl/qt/widgets/dialoge/einfuegen/trenner_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/trenner_dialog.py`
 
-Trenner dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
+Trenner dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_fenster`` herausgelöst.
 
 - **class `TrennerDialog`**(PanelFaehig, QDialog) — „Text in Tabelle umwandeln“ (mit Spaltenzahl) oder „Tabelle in Text konvertieren“: woran getrennt wird.
   - `__init__(parent, *, zu_tabelle, texte)`
@@ -11715,7 +11715,7 @@ Trenner dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_fenster`` herau
   - `spalten()`
   - `_zaehlen()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/wasserzeichen_fenster.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/wasserzeichen_fenster.py`
 
 Fenster „Wasserzeichen“ nach der Vorlage: oben Bildwasserzeichen, darunter Textwasserzeichen, Transparenz, rechts die Vorschau
 
@@ -11734,9 +11734,9 @@ Fenster „Wasserzeichen“ nach der Vorlage: oben Bildwasserzeichen, darunter T
   - `ergebnis()` — Das eingestellte Wasserzeichen; None, wenn keine Art angekreuzt ist (oder kein Bild bzw. kein Text da ist).
   - `bereich()`
 
-### `vcl/qt/widgets/dialoge/einfuegen/word_art_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/word_art_dialog.py`
 
-Word art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
+Word art dialog: aus ``vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge`` herausgelöst.
 
 - **class `WordArtDialog`**(PanelFaehig, QDialog, VorschauMixin)
   - `__init__(parent, text, stil, farbe, vorlage)` — ``vorlage``: Nummer eines Galerie-Stils (``E.WORDART_VORLAGEN``); ohne sie gelten ``stil`` und ``farbe``.
@@ -11749,7 +11749,7 @@ Word art dialog: aus ``vcl.qt.widgets.dialoge.einfuegen.einfuegen_dialoge`` hera
   - `bild()`
   - `aktualisieren(*_)`
 
-### `vcl/qt/widgets/dialoge/einfuegen/zeichenraster.py`
+### `vcl/oberflaeche/widgets/dialoge/einfuegen/zeichenraster.py`
 
 Zeichenraster: aus dem früheren Modul „sonderzeichen“ herausgelöst.
 
@@ -11773,14 +11773,14 @@ Zeichenraster: aus dem früheren Modul „sonderzeichen“ herausgelöst.
   - `focusInEvent(ev)`
   - `focusOutEvent(ev)`
 
-## `vcl/qt/widgets/dialoge/formatierung`
+## `vcl/oberflaeche/widgets/dialoge/formatierung`
 
-### `vcl/qt/widgets/dialoge/formatierung/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/__init__.py`
 
 Text- und Objektformatierung.
 
 
-### `vcl/qt/widgets/dialoge/formatierung/absatz_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/absatz_dialog.py`
 
 Das Fenster „Absatz“ (Einzüge und Abstände, Zeilen- und Seitenumbruch) als Baustein.
 
@@ -11797,7 +11797,7 @@ Das Fenster „Absatz“ (Einzüge und Abstände, Zeilen- und Seitenumbruch) als
   - `_tabstopps()`
   - `_male(p, rect)` — Vorhergehender Absatz (grau), der eigene mit Einzügen und Abständen, folgender Absatz (grau).
 
-### `vcl/qt/widgets/dialoge/formatierung/auto_felder_mixin.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/auto_felder_mixin.py`
 
 Bei „Automatische Füllung“ / „Automatische Linie“ die Felder zeigen, aber grau (nicht bedienbar), wie in der Vorlage.
 
@@ -11805,7 +11805,7 @@ Bei „Automatische Füllung“ / „Automatische Linie“ die Felder zeigen, ab
   - `_felder_zeigen()`
   - `_auto_gruppe(gruppen, auto)`
 
-### `vcl/qt/widgets/dialoge/formatierung/effekte_drei_mixin.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/effekte_drei_mixin.py`
 
 Effekte-Seite mit nur drei Abschnitten (Schatten, Leuchten, Weiche Kanten) — wie die Vorlage des Diagramms.
 
@@ -11816,9 +11816,9 @@ Effekte-Seite mit nur drei Abschnitten (Schatten, Leuchten, Weiche Kanten) — w
   - `_fx_null_schatten()`
   - `_setze_effekte(w)`
 
-### `vcl/qt/widgets/dialoge/formatierung/kanten_flaeche.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/kanten_flaeche.py`
 
-Kanten flaeche: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Kanten flaeche: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - **class `_KantenFlaeche`**(QWidget) — Die Vorschau mit den Kantenknöpfen um sich (oben, Mitte, unten links daneben; links und rechts darunter). Die Vorschau wächst mit
   - `__init__(vorschau, links, unten_l, unten_r)`
@@ -11833,9 +11833,9 @@ Kanten flaeche: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` 
   - `resizeEvent(ev)`
   - `_lege()`
 
-### `vcl/qt/widgets/dialoge/formatierung/objekt_format_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/objekt_format_panel.py`
 
-Objekt format panel: aus ``vcl.qt.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst.
+Objekt format panel: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst.
 
 - **class `ObjektFormatPanel`**(_DreiDUntereinander, TexteffektPanel)
   - `__init__(parent, werte)`
@@ -11862,12 +11862,12 @@ Objekt format panel: aus ``vcl.qt.widgets.dialoge.formatierung.objektformat_pane
   - `_setze_effekte(w)`
   - `_werte_effekte()`
 
-### `vcl/qt/widgets/dialoge/formatierung/objektformat_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/objektformat_panel.py`
 
 
-### `vcl/qt/widgets/dialoge/formatierung/objektformat_panel_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/objektformat_panel_hilfen.py`
 
-Objektformat panel hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst.
+Objektformat panel hilfen: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.objektformat_panel`` herausgelöst.
 
 - **class `_Felder`**(QWidget) — Eine Gruppe von Feldern im ``FormularGitter`` (Beschriftung über dem Feld), die nur bei passender Füllungs- oder Linienart zu sehen ist.
   - `__init__()`
@@ -11883,25 +11883,25 @@ Objektformat panel hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.objektforma
   - `_werte_effekte()`
 - **class `TextPanel`**(_DreiDUntereinander, TexteffektPanel) — Die Textoptionen: das Panel der Texteffekte mit dem schmalen 3D-Format.
 
-### `vcl/qt/widgets/dialoge/formatierung/polster_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/polster_dialog.py`
 
-Polster dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Polster dialog: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - **class `_PolsterDialog`**(QDialog) — „Optionen …“ am Absatzrahmen: Abstand des Rahmens vom Text, oben, unten, links und rechts (mit Einheit), dazu eine Vorschau.
   - `__init__(parent, werte, linie)`
   - `werte()`
   - `_male(p, rect)` — Ein Blatt mit Textzeilen; der Rahmen um den Absatz hat die eingestellten Abstände zum Text.
 
-### `vcl/qt/widgets/dialoge/formatierung/rahmen_schattierung.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/rahmen_schattierung.py`
 
 - `_kopf(text)` — Kleine Überschrift über einem Feld — der Baustein ``abschnittstitel``.
 - **class `_AbstandDialog`**(QDialog) — „Optionen …“ am Seitenrand: Abstand des Rahmens vom Seitenrand.
   - `__init__(parent, mm)`
   - `wert()`
 
-### `vcl/qt/widgets/dialoge/formatierung/rahmen_schattierung_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/rahmen_schattierung_dialog.py`
 
-Rahmen schattierung dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Rahmen schattierung dialog: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - **class `RahmenSchattierungDialog`**(PanelFaehig, QDialog) — Das Fenster „Rahmen und Schattierung“. Die Reiter und ihre Werte stehen oben in der Beschreibung des Bausteins.
   - `__init__(parent, *, rahmen, fuell, muster, seitenrand, mit_seitenrand, fuer, innen_h, seite)`
@@ -11910,9 +11910,9 @@ Rahmen schattierung dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_sch
   - `schattierung()` — (Füllfarbe oder None, (Musterschlüssel, Musterfarbe) oder None).
   - `seitenrand()`
 
-### `vcl/qt/widgets/dialoge/formatierung/rahmen_schattierung_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/rahmen_schattierung_hilfen.py`
 
-Rahmen schattierung hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Rahmen schattierung hilfen: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - **class `_Vorschau`**(QWidget) — Blatt mit zwei Absätzen aus grauen Zeilen; zeigt Rahmen und Füllung und schaltet Kanten per Klick.
   - `__init__(kanten_klick)`
@@ -11924,9 +11924,9 @@ Rahmen schattierung hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_sch
   - `mousePressEvent(e)`
 - `_blatt_vorschau(p, rect)` — Das Blatt der Optionen-Fenster: oben weiß, nach unten vom Feld abgeschnitten, darauf ein Textblock (die erste Zeile eingerückt).
 
-### `vcl/qt/widgets/dialoge/formatierung/rahmen_seite.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/rahmen_seite.py`
 
-Rahmen seite: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Rahmen seite: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - `_einstellung_symbol(art, px)` — Kleines Blatt mit Textzeilen und dem Rahmen, den die Einstellung setzt.
 - `_stil_symbol(art, groesse)` — Probe einer Linienart für die Liste „Formatvorlage“.
@@ -11947,7 +11947,7 @@ Rahmen seite: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` he
   - `_abstand_vorschau()` — Der Abstand, den die Vorschau des Seitenrahmens zeigt (in mm).
   - `_optionen()`
 
-### `vcl/qt/widgets/dialoge/formatierung/ruby_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/ruby_dialog.py`
 
 Das Fenster „Phonetisches Leitzeichen“ als Baustein: der Text in Teilen (je eine Zeile), zu jedem Teil sein Leittext, dazu Ausrichtung, Abstand, Schrift und Größe.
 
@@ -11965,9 +11965,9 @@ Das Fenster „Phonetisches Leitzeichen“ als Baustein: der Text in Teilen (je 
   - `_malen(p, rect)`
   - `zeilen()`
 
-### `vcl/qt/widgets/dialoge/formatierung/schattierung_seite.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/schattierung_seite.py`
 
-Schattierung seite: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Schattierung seite: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - `_muster_symbol(schluessel, px)`
 - **class `_SchattierungSeite`**(QWidget) — Ausfüllen (Farbe) · Muster (Art, Farbe) · Vorschau · Übernehmen für.
@@ -11975,7 +11975,7 @@ Schattierung seite: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierun
   - `werte()`
   - `_neu()`
 
-### `vcl/qt/widgets/dialoge/formatierung/schreibweise_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/schreibweise_dialog.py`
 
 Das Fenster „Groß-/Kleinschreibung“ als Baustein: eine der fünf Arten wählen.
 
@@ -11983,7 +11983,7 @@ Das Fenster „Groß-/Kleinschreibung“ als Baustein: eine der fünf Arten wäh
   - `__init__(parent, art)`
   - `art()`
 
-### `vcl/qt/widgets/dialoge/formatierung/schriftart_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/schriftart_dialog.py`
 
 Das Fenster „Schriftart“ (Karteireiter Schriftart und Zeichenabstand) als Baustein.
 
@@ -12004,9 +12004,9 @@ Das Fenster „Schriftart“ (Karteireiter Schriftart und Zeichenabstand) als Ba
   - `_neu()`
   - `_male(p, rect)`
 
-### `vcl/qt/widgets/dialoge/formatierung/seiten_optionen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/seiten_optionen_dialog.py`
 
-Seiten optionen dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
+Seiten optionen dialog: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung`` herausgelöst.
 
 - **class `_SeitenOptionenDialog`**(QDialog) — „Optionen …“ am Seitenrand: Abstand (vom Text oder vom Seitenrand), „Gemessen von“, die vier Optionen und eine Vorschau der Seite.
   - `__init__(parent, w, linie)`
@@ -12014,7 +12014,7 @@ Seiten optionen dialog: aus ``vcl.qt.widgets.dialoge.formatierung.rahmen_schatti
   - `werte()`
   - `_male(p, rect)` — Ein Blatt mit Text; der Rahmen liegt je nach „Gemessen von“ um den Text oder am Blattrand.
 
-### `vcl/qt/widgets/dialoge/formatierung/text_format.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/text_format.py`
 
 Textformat-Bausteine: Schriftname, Größe, Fett, Kursiv, Ausrichtung, Zeilenabstand — so wie im Band (Start ▸ Schriftart, Absatz).
 
@@ -12040,7 +12040,7 @@ Textformat-Bausteine: Schriftname, Größe, Fett, Kursiv, Ausrichtung, Zeilenabs
 - `aus_zeichen(z, standard_schrift, standard_groesse)` — Die Werte eines Zeichenformats des Dokumentenmodells (zum Vorbelegen eines Zeichenfensters).
 - `zeichne_absaetze(p, rect, absaetze, mittig)` — Absätze (Absatzformat, Zeichenformat — beides Wörterbücher des Dokumentenmodells —, Text) in ein Rechteck zeichnen: die Vorschau der
 
-### `vcl/qt/widgets/dialoge/formatierung/text_fuellarten_mixin.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/text_fuellarten_mixin.py`
 
 Textfüllung der Diagramm-Textoptionen mit fünf Arten wie in der Vorlage: Keine Füllung · Einfarbige Füllung · Farbverlauf · Bild- oder Texturfüllung · Musterfüllung.
 
@@ -12052,16 +12052,16 @@ Textfüllung der Diagramm-Textoptionen mit fünf Arten wie in der Vorlage: Keine
   - `_setze_fuellung(w)`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/formatierung/texteffekt_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/texteffekt_dialog.py`
 
 - **class `TexteffektDialog`**(PanelFaehig, QDialog) — Das Fenster „Texteffekte formatieren“: das Panel mit „OK“ (wie in der Vorlage; das Schließen-Kreuz bricht ab). Felder des Panels sind hier erreichbar.
   - `__init__(parent, werte)`
   - `passe_an(breite, hoehe)` — Die Seite nimmt die ganze Höhe der Seitenleiste: die Abschnitte rollen sonst in einem winzigen Streifen.
   - `__getattr__(name)`
 
-### `vcl/qt/widgets/dialoge/formatierung/texteffekt_dialog_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/texteffekt_dialog_hilfen.py`
 
-Texteffekt dialog hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst.
+Texteffekt dialog hilfen: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst.
 
 - `seitengitter(widget)` — Das ``FormularGitter`` der Seitenleiste „Formatierung“: Beschriftungen links, alle Felder in einer gleich breiten Spalte rechts.
 - **class `_Pfeil`**(QToolButton) — Der Pfeil vor einer Abschnittsüberschrift: schaltet um wie ein Umschaltknopf (``setChecked``, ``toggled``), zeigt aber keinen Knopfrahmen.
@@ -12077,9 +12077,9 @@ Texteffekt dialog hilfen: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_d
   - `auswahl(*radios)` — Auswahlpunkte (Füllungsart, Linienart) ordentlich untereinander, eine je Zeile.
   - `breit(widget)`
 
-### `vcl/qt/widgets/dialoge/formatierung/texteffekt_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/texteffekt_panel.py`
 
-Texteffekt panel: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst.
+Texteffekt panel: aus ``vcl.oberflaeche.widgets.dialoge.formatierung.texteffekt_dialog`` herausgelöst.
 
 - `_linien_icon(art, form, groesse)` — Kachel der Linienauswahl: eine Linie in Strichart und Form.
 - **class `TexteffektPanel`**(QWidget)
@@ -12118,7 +12118,7 @@ Texteffekt panel: aus ``vcl.qt.widgets.dialoge.formatierung.texteffekt_dialog`` 
   - `_melden()`
   - `_male(p, rect)`
 
-### `vcl/qt/widgets/dialoge/formatierung/textfeld_abschnitt.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/textfeld_abschnitt.py`
 
 Abschnitt „AUSRICHTUNG“ der Seite „Textfeld“ (Textoptionen eines Diagrammteils) — nach der Vorlage.
 
@@ -12129,7 +12129,7 @@ Abschnitt „AUSRICHTUNG“ der Seite „Textfeld“ (Textoptionen eines Diagram
   - `setze(feld)` — Ohne Meldung.
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/formatierung/umschlossen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatierung/umschlossen_dialog.py`
 
 Das Fenster „Eingeschlossene Zeichen“ als Baustein: Vorlage (Ohne, Text reduzieren, Symbol erweitern), Text und Form (Kreis, Quadrat, Dreieck, Raute).
 
@@ -12139,14 +12139,14 @@ Das Fenster „Eingeschlossene Zeichen“ als Baustein: Vorlage (Ohne, Text redu
   - `__init__(parent, text, form, vorlage)`
   - `werte()`
 
-## `vcl/qt/widgets/dialoge/formatvorlagen`
+## `vcl/oberflaeche/widgets/dialoge/formatvorlagen`
 
-### `vcl/qt/widgets/dialoge/formatvorlagen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/formatvorlagen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.formatvorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.formatvorlagen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/formatvorlagen/formatvorlage_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/formatvorlagen/formatvorlage_dialog.py`
 
 „Neue Formatvorlage“ als Baustein: Eigenschaften (Name, Typ, basiert auf, folgender Absatz), die Formatierungsleiste aus dem Band
 
@@ -12172,14 +12172,14 @@ Tür des Pakets ``vcl.qt.widgets.dialoge.formatvorlagen``: alle öffentlichen Na
   - `_ok()`
   - `ergebnis()` — Name, Basis, folgender Absatz und alle Felder der Vorlage.
 
-## `vcl/qt/widgets/dialoge/ki`
+## `vcl/oberflaeche/widgets/dialoge/ki`
 
-### `vcl/qt/widgets/dialoge/ki/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dialoge/ki/chat_regler.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/chat_regler.py`
 
 Reglerblock für den KI-Chat: Länge, Temperatur, Top P, Stoppfolgen, „Antwort direkt einfügen“ — als zugeklappter Abschnitt in den KI-Einstellungen.
 
@@ -12187,7 +12187,7 @@ Reglerblock für den KI-Chat: Länge, Temperatur, Top P, Stoppfolgen, „Antwort
   - `__init__(konfig)`
   - `umschalten(an)`
 
-### `vcl/qt/widgets/dialoge/ki/dokumente_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/dokumente_panel.py`
 
 Dokumente panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12202,7 +12202,7 @@ Dokumente panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgel
   - `_werkzeug_eintragen()`
   - `uebernehmen()`
 
-### `vcl/qt/widgets/dialoge/ki/einwilligungen_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/einwilligungen_panel.py`
 
 Einwilligungen panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12213,7 +12213,7 @@ Einwilligungen panel: aus dem früheren Modul „ki_einstellungen_panels“ hera
   - `_widerrufen()`
   - `_alle()`
 
-### `vcl/qt/widgets/dialoge/ki/ki_aktions_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/ki_aktions_dialoge.py`
 
 KI-Aktionsfenster: Schnelle KI-Aktion, Neuer Assistent, Alle Ergebnisse (Erstellen-Fenster nach dem Baukasten).
 
@@ -12230,7 +12230,7 @@ KI-Aktionsfenster: Schnelle KI-Aktion, Neuer Assistent, Alle Ergebnisse (Erstell
   - `_zeigen(i)`
   - `_einfuegen()`
 
-### `vcl/qt/widgets/dialoge/ki/ki_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/ki_dialoge.py`
 
 KI-Konfiguration: Aufgaben-Modellzuweisung, Liste der KI-Modelle, „Eigenen Anbieter hinzufügen“.
 
@@ -12241,7 +12241,7 @@ KI-Konfiguration: Aufgaben-Modellzuweisung, Liste der KI-Modelle, „Eigenen Anb
   - `neues_modell()`
   - `_ok()`
 
-### `vcl/qt/widgets/dialoge/ki/ki_einstellungen_panels_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/ki_einstellungen_panels_hilfen.py`
 
 Ki einstellungen panels hilfen: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12257,7 +12257,7 @@ Ki einstellungen panels hilfen: aus dem früheren Modul „ki_einstellungen_pane
   - `_herunterladen(von, nach, name, mb)`
   - `_ergebnis(erg)` — ``erg``: die Sprachpakete des Dienstes; scheitert der Hintergrundlauf selbst, das Wörterbuch ``{"fehler": …}`` von ``_NetzLauf``.
 
-### `vcl/qt/widgets/dialoge/ki/ki_modelle_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/ki_modelle_dialoge.py`
 
 - **class `ModellListeDialog`**(QDialog) — „Liste der KI-Modelle“ als eigenes Fenster (Optionen).
   - `__init__(fenster, konfig)`
@@ -12265,9 +12265,9 @@ Ki einstellungen panels hilfen: aus dem früheren Modul „ki_einstellungen_pane
   - `__init__(fenster)`
   - `_ok()`
 
-### `vcl/qt/widgets/dialoge/ki/ki_modelle_dialoge_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/ki_modelle_dialoge_hilfen.py`
 
-Ki modelle dialoge hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
+Ki modelle dialoge hilfen: aus ``vcl.oberflaeche.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
 
 - **class `_Antwort`**(QObject)
 - **class `AnbieterDialog`**(QDialog) — Neuer oder zu bearbeitender Anbieter: Name, Vorlage, URL, Schlüssel, Modell (Liste vom Anbieter), Fähigkeiten.
@@ -12279,7 +12279,7 @@ Ki modelle dialoge hilfen: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` 
   - `_geholt(r)`
   - `_ok()`
 
-### `vcl/qt/widgets/dialoge/ki/mcp_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/mcp_dialog.py`
 
 Mcp dialog: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12289,7 +12289,7 @@ Mcp dialog: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
   - `_ok()`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/ki/mcp_liste.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/mcp_liste.py`
 
 Mcp liste: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12301,9 +12301,9 @@ Mcp liste: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
   - `_bearbeiten()`
   - `_entfernen()`
 
-### `vcl/qt/widgets/dialoge/ki/modell_liste.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/modell_liste.py`
 
-Modell liste: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
+Modell liste: aus ``vcl.oberflaeche.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
 
 - `_tags_text(a)`
 - **class `ModellListe`**(QWidget) — Die Liste der verbundenen KI-Modelle: hinzufügen, bearbeiten, entfernen (im Fenster „KI-Einstellungen“ und als eigenes Fenster).
@@ -12314,9 +12314,9 @@ Modell liste: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst
   - `_bearbeiten()`
   - `_entfernen()`
 
-### `vcl/qt/widgets/dialoge/ki/modell_zuweisung.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/modell_zuweisung.py`
 
-Modell zuweisung: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
+Modell zuweisung: aus ``vcl.oberflaeche.widgets.dialoge.ki.ki_modelle_dialoge`` herausgelöst.
 
 - `modell_passt(m, aufgabe)` — Lokale Übersetzung („argos:“) und „Automatisch“ („auto:“) gelten nur für ihre Aufgabe (``verwendungFuer``); Bildgenerierung hat ihre eigene Regel.
 - `modell_felder_fuellen(combo, konfig, aufgabe, gewaehlt, standard)` — Die eine Stelle, die ein Modell-Auswahlfeld füllt (Modellzuweisung, Optionen, Chat): Eintrag „Standard“, dann alle passenden Modelle; Signale ruhen dabei.
@@ -12326,7 +12326,7 @@ Modell zuweisung: aus ``vcl.qt.widgets.dialoge.ki.ki_modelle_dialoge`` herausgel
   - `aufbauen()`
   - `uebernehmen()`
 
-### `vcl/qt/widgets/dialoge/ki/sprache_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/sprache_panel.py`
 
 Sprache panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12335,7 +12335,7 @@ Sprache panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelö
   - `kompakt_machen()` — Die zwei Listen stehen schon untereinander (je sechs sichtbare Zeilen, der Rest rollt); nichts mehr umzubauen.
   - `uebernehmen()`
 
-### `vcl/qt/widgets/dialoge/ki/websuche_panel.py`
+### `vcl/oberflaeche/widgets/dialoge/ki/websuche_panel.py`
 
 Websuche panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgelöst.
 
@@ -12345,28 +12345,28 @@ Websuche panel: aus dem früheren Modul „ki_einstellungen_panels“ herausgel�
   - `_testen()`
   - `uebernehmen()`
 
-## `vcl/qt/widgets/dialoge/kopffuss`
+## `vcl/oberflaeche/widgets/dialoge/kopffuss`
 
-### `vcl/qt/widgets/dialoge/kopffuss/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/kopffuss/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dialoge/kopffuss/optionen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/kopffuss/optionen_dialog.py`
 
 Fenster „Optionen für Kopf- und Fußzeile“ (Seitenleistenfenster): Erste Seite anders; Gerade und ungerade Seiten unterschiedlich. Nur Darstellung.
 
 - **class `_Fenster`**(PanelFaehig, QDialog)
 - `optionen_fragen(eltern, optionen)` — Zeigt das Fenster; gibt (erste Seite anders, gerade/ungerade) zurück oder ``None``, wenn es abgebrochen wurde.
 
-## `vcl/qt/widgets/dialoge/lesen_hilfe`
+## `vcl/oberflaeche/widgets/dialoge/lesen_hilfe`
 
-### `vcl/qt/widgets/dialoge/lesen_hilfe/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/lesen_hilfe/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.lesen_hilfe``: Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.lesen_hilfe``: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/lesen_hilfe/hilfe_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/lesen_hilfe/hilfe_dialoge.py`
 
 Hilfe: Handbuch, Tastenkürzel, Erweiterungen.
 
@@ -12408,7 +12408,7 @@ Hilfe: Handbuch, Tastenkürzel, Erweiterungen.
 - `ueber_inhalt(version)` — Inhalt „Über Lunivo Writer“.
 - `ueber(parent, version)`
 
-### `vcl/qt/widgets/dialoge/lesen_hilfe/lesehilfe_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/lesen_hilfe/lesehilfe_dialog.py`
 
 Lesehilfe: Papierton, Abstände, Zeilenfokus und Absatzfokus — wirkt nur auf die Anzeige, nicht auf das gespeicherte Dokument.
 
@@ -12419,7 +12419,7 @@ Lesehilfe: Papierton, Abstände, Zeilenfokus und Absatzfokus — wirkt nur auf d
   - `anwenden()`
   - `reject()` — „Abbrechen“ stellt den Stand von vorher wieder her.
 
-### `vcl/qt/widgets/dialoge/lesen_hilfe/silben_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/lesen_hilfe/silben_dialog.py`
 
 Einstellungen für „Silben farbig“: alles, was jemand mit Legasthenie braucht, um es für sich passend zu machen.
 
@@ -12438,7 +12438,7 @@ Einstellungen für „Silben farbig“: alles, was jemand mit Legasthenie brauch
   - `highlightBlock(text)`
   - `neu_konfigurieren(konfig)`
 
-### `vcl/qt/widgets/dialoge/lesen_hilfe/welche_hilfe.py`
+### `vcl/oberflaeche/widgets/dialoge/lesen_hilfe/welche_hilfe.py`
 
 „Welche Hilfe wann“: die Stufen der Schreibhilfe von der Wellenlinie bis zur KI, die Etiketten der Funde und ein Weg durch einen Brief.
 
@@ -12452,16 +12452,16 @@ Einstellungen für „Silben farbig“: alles, was jemand mit Legasthenie brauch
   - `_zeile(stufe, titel, kuerzel, frage, rechts, aktion, trenner)` — Stufenzeile in drei festen Spalten: Nummer \| Text (Titel, Frage, Hinweis) \| Schalter rechts, immer oben bündig.
   - `_nachziehen(name, an)`
 
-## `vcl/qt/widgets/dialoge/listen`
+## `vcl/oberflaeche/widgets/dialoge/listen`
 
-### `vcl/qt/widgets/dialoge/listen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.listen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/listen/gliederung_anpassen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/gliederung_anpassen_dialog.py`
 
-Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Gliederung anpassen dialog: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `GliederungAnpassenDialog`**(PanelFaehig, QDialog) — „Gliederung anpassen“ (auch „Aufzählungszeichen anpassen“): je Ebene Zahlenformat, Zahlenart, Startzahl, Schriftart, Position und Text,
   - `__init__(parent, defn, *, titel)`
@@ -12473,15 +12473,15 @@ Gliederung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` h
   - `defn()`
   - `_male(p, rect)` — Die neun Ebenen mit ihren Nummern; die gewählte Ebene hat schwarze Linien, die anderen graue (wie in der Vorlage).
 
-### `vcl/qt/widgets/dialoge/listen/liste_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/liste_dialog.py`
 
 - `kachel_bild(spec, groesse)` — Dieselbe Kachel wie im Fenster „Nummerierung und Aufzählungszeichen“, verkleinert für die Auswahl im Band.
 - `aufzaehlungen()` — Die Aufzählungsarten der Auswahl: Punkt, Quadrat und die Zeichen ◆ ✤ ➤ ✓ ✧ (wie im Fenster).
 - `nummerierungen()`
 
-### `vcl/qt/widgets/dialoge/listen/liste_dialog_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/liste_dialog_hilfen.py`
 
-Liste dialog hilfen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Liste dialog hilfen: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - `_rahmen(p, groesse)`
 - `_bild(spec, groesse)`
@@ -12491,9 +12491,9 @@ Liste dialog hilfen: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausge
   - `_schriftart()`
 - `_gl_bild(defn, groesse)` — Kachel einer Gliederung: die Ebenen 1 bis 3 mit ihren Nummern.
 
-### `vcl/qt/widgets/dialoge/listen/listen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/listen_dialog.py`
 
-Listen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Listen dialog: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - `benutzerlisten()`
 - `_merke(listen)`
@@ -12515,9 +12515,9 @@ Listen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
   - `_loeschen()`
   - `ergebnis()` — Die gewählte Liste, oder None bei „Kein“.
 
-### `vcl/qt/widgets/dialoge/listen/nummerierung_anpassen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/listen/nummerierung_anpassen_dialog.py`
 
-Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog`` herausgelöst.
+Nummerierung anpassen dialog: aus ``vcl.oberflaeche.widgets.dialoge.listen.liste_dialog`` herausgelöst.
 
 - **class `NummerierungAnpassenDialog`**(PanelFaehig, QDialog)
   - `__init__(parent, spec)`
@@ -12529,14 +12529,14 @@ Nummerierung anpassen dialog: aus ``vcl.qt.widgets.dialoge.listen.liste_dialog``
   - `_neu()`
   - `_male(p, rect)` — Vorschau wie in der Vorlage: oben und unten graue Balken, dazwischen drei Nummern mit je zwei schwarzen Zeilen.
 
-## `vcl/qt/widgets/dialoge/optionen`
+## `vcl/oberflaeche/widgets/dialoge/optionen`
 
-### `vcl/qt/widgets/dialoge/optionen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.optionen``: Optionen des Programms und Anpassen der Oberfläche (Register, Schnellzugriff). Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.optionen``: Optionen des Programms und Anpassen der Oberfläche (Register, Schnellzugriff). Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/optionen/oberflaeche_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen/oberflaeche_dialoge.py`
 
 - **class `RegisterAnpassenDialog`**(PanelFaehig, QDialog) — Reiter ein-/ausblenden und umordnen — wie „Menüband anpassen“.
   - `__init__(parent, settings, daten)`
@@ -12549,7 +12549,7 @@ Tür des Pakets ``vcl.qt.widgets.dialoge.optionen``: Optionen des Programms und 
   - `__init__(parent, settings)`
   - `wahl()`
 
-### `vcl/qt/widgets/dialoge/optionen/optionen.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen/optionen.py`
 
 Optionen — das Fenster hinter „☰ Menü ▸ Optionen“ (F9): sechs Seiten in einer flachen Liste, oben eine Suche.
 
@@ -12567,42 +12567,42 @@ Optionen — das Fenster hinter „☰ Menü ▸ Optionen“ (F9): sechs Seiten 
 - **class `OptionenDialog`**(QDialog) — Die Optionen als eigenes Fenster (für Aufrufe außerhalb der Datei-Ansicht); gleicher Inhalt wie `OptionenAnsicht`.
   - `__init__(fenster, seite)`
 
-## `vcl/qt/widgets/dialoge/optionen_hilfen`
+## `vcl/oberflaeche/widgets/dialoge/optionen_hilfen`
 
-### `vcl/qt/widgets/dialoge/optionen_hilfen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_hilfen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.optionen_hilfen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.optionen_hilfen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/optionen_hilfen/oberflaeche_dialoge_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_hilfen/oberflaeche_dialoge_hilfen.py`
 
-Oberflaeche dialoge hilfen: aus ``vcl.qt.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
+Oberflaeche dialoge hilfen: aus ``vcl.oberflaeche.widgets.dialoge.optionen.oberflaeche_dialoge`` herausgelöst.
 
 - `lade_json(settings, key, standard)`
 - `erklaer_satz(text, gedaempft)` — Erklärung über den Feldern: bricht um.
 
-## `vcl/qt/widgets/dialoge/optionen_seiten`
+## `vcl/oberflaeche/widgets/dialoge/optionen_seiten`
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/ansicht.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/ansicht.py`
 
 Optionen: Ansicht und Darstellung.
 
-- **class `AnsichtSeiten`** — Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `AnsichtSeiten`** — Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_ansicht(titel)`
   - `_aussehen(p)` — Hell, Dunkel, Mint oder wie das System: vier große Schaltflächen, genau eine ist gewählt (kein ausgegrauter Zusatzschalter).
   - `_oberflaeche_wahl(p, f)`
   - `_darstellung(p, f)` — Schrift größer/kleiner, Weicher Kontrast, Größe der Symbole, Schrift der Bedienung.
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/befehle.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/befehle.py`
 
 Optionen: Menüband, Schnellzugriff, Sicherheit.
 
-- **class `BefehleSeiten`** — Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `BefehleSeiten`** — Optionen: Menüband, Schnellzugriff, Sicherheit. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_zwei_listen(p, links_kopf, rechts_kopf, hinzu, weg, kategorie)` — Gerüst der Vorlage: links „Befehle auswählen“ (Auswahl, Suche, Liste), in der Mitte Hinzufügen/Entfernen, rechts die Liste
   - `_schieben(liste, d)`
   - `_menueband(titel)`
@@ -12610,11 +12610,11 @@ Optionen: Menüband, Schnellzugriff, Sicherheit.
   - `_sicherheit(titel)`
   - `_verfolgen(titel)`
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/datei.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/datei.py`
 
 Optionen: Schreiben, Speichern, Drucken und PDF.
 
-- **class `DateiSeiten`** — Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `DateiSeiten`** — Optionen: Schreiben, Speichern, Drucken und PDF. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_schreiben(titel)` — Schrift für neuen Text, Prüfung, AutoKorrektur; im Einzelnen eingeklappt (alle AutoKorrektur-Fälle bleiben erhalten).
   - `_speichern(titel)`
   - `_zwischenstaende_loeschen()`
@@ -12623,7 +12623,7 @@ Optionen: Schreiben, Speichern, Drucken und PDF.
   - `_daten_zurueckholen()`
   - `_drucken(titel)` — Drucken und PDF auf einer Seite: das Häufige sichtbar, der Rest eingeklappt.
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/gemeinsam.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/gemeinsam.py`
 
 Gemeinsame Werte der Bausteine.
 
@@ -12655,7 +12655,7 @@ Gemeinsame Werte der Bausteine.
   - `aktion(text, knopf, aktion, name)` — Zeile aus Text und darunter einem Knopf („Den Text hören“ / „Stimme und Tempo …“).
   - `ende()` — Unterste Linie der letzten Haken-Zeile weg (die Karte hat selbst einen Rand). Ein einzelner Haken in der letzten Zeile nimmt die ganze Breite,
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/ki_seite.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/ki_seite.py`
 
 Optionen ▸ KI: die Seite mit Modellen je Aufgabe, API-Schlüssel, Standardmodell, eigenen Anbietern, Assistenten und Verbrauch.
 
@@ -12677,41 +12677,41 @@ Optionen ▸ KI: die Seite mit Modellen je Aufgabe, API-Schlüssel, Standardmode
   - `assistenten_bauen()`
   - `verbrauch_bauen()`
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/lesen.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/lesen.py`
 
 Optionen: Leichter lesen, Sprache.
 
-- **class `LesenSeiten`** — Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `LesenSeiten`** — Optionen: Leichter lesen, Sprache. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_lesehilfe(titel)`
   - `_silbentrennung_haken(p, f)` — Haken „Silbentrennung“: gilt für das Dokument, das gerade offen ist (derselbe Schalter wie im Reiter Schreibhilfe).
   - `_lese_schriften(p, e)` — Die drei Schriften zum leichteren Lesen mit Probe; sagt, ob sie da sind.
   - `_uebersetzung_oeffnen()`
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/lunivo.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/lunivo.py`
 
 Optionen: KI, Gedächtnis, Erweitert.
 
-- **class `LunivoSeiten`** — Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `LunivoSeiten`** — Optionen: KI, Gedächtnis, Erweitert. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_ki(titel)`
   - `_gedaechtnis(titel)`
   - `_erweitert(titel)`
 
-### `vcl/qt/widgets/dialoge/optionen_seiten/name_ki.py`
+### `vcl/oberflaeche/widgets/dialoge/optionen_seiten/name_ki.py`
 
 Optionen: Name und KI, dazu die Werkzeug-Fenster (Menüband, Schnellzugriff, Kennwort, Änderungen verfolgen).
 
-- **class `NameKiSeiten`** — Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/qt/widgets/dialoge/optionen/optionen.py``).
+- **class `NameKiSeiten`** — Optionen: Name und KI. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``).
   - `_name_ki(titel)`
   - `_anpassen(key)` — Eines der Werkzeuge als Fenster zeigen; das Band wird danach neu gebaut, wenn es sich geändert hat.
 
-## `vcl/qt/widgets/dialoge/seite`
+## `vcl/oberflaeche/widgets/dialoge/seite`
 
-### `vcl/qt/widgets/dialoge/seite/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/seite/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.seite``: Seite einrichten, Kopf- und Fußzeile, Bild zuschneiden und Zoom. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.seite``: Seite einrichten, Kopf- und Fußzeile, Bild zuschneiden und Zoom. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/seite/dokument_dialoge.py`
+### `vcl/oberflaeche/widgets/dialoge/seite/dokument_dialoge.py`
 
 - **class `PageSetupDialog`**(PanelFaehig, QDialog)
   - `__init__(page, parent)`
@@ -12724,29 +12724,29 @@ Tür des Pakets ``vcl.qt.widgets.dialoge.seite``: Seite einrichten, Kopf- und Fu
   - `__init__(parent)`
   - `werte()` — (links, oben, rechts, unten) in Bildpunkten.
 
-### `vcl/qt/widgets/dialoge/seite/zoom_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/seite/zoom_dialog.py`
 
-Zoom dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+Zoom dialog: aus ``vcl.oberflaeche.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
 
 - **class `ZoomDialog`**(PanelFaehig, QDialog) — Ansicht ▸ Zoom: feste Stufen, Seitenbreite, ganze Seite oder eigener Wert.
   - `__init__(parent, aktuell)`
   - `ergebnis()`
 
-## `vcl/qt/widgets/dialoge/sendungen`
+## `vcl/oberflaeche/widgets/dialoge/sendungen`
 
-### `vcl/qt/widgets/dialoge/sendungen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dialoge/sendungen/dialog_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/dialog_hilfen.py`
 
 Gemeinsame Bausteine der Sendungen-Dialoge: Hinweiszeile und Knopfzeile.
 
 - `hinweis(text)`
 - `ok_zeile(dlg, text_ok)`
 
-### `vcl/qt/widgets/dialoge/sendungen/empfaenger_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/empfaenger_dialog.py`
 
 Dialog „Seriendruckempfänger“: alle Sätze der Datenquelle als Tabelle, je Zeile ein Haken; „Alle“ und „Keine“.
 
@@ -12755,14 +12755,14 @@ Dialog „Seriendruckempfänger“: alle Sätze der Datenquelle als Tabelle, je 
   - `_alle(an)`
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/sendungen/etiketten_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/etiketten_dialog.py`
 
 Dialog „Etiketten“: Bogen, Aufschrift und ob überall dasselbe steht.
 
 - **class `EtikettenDialog`**(PanelFaehig, QDialog)
   - `__init__(parent)`
 
-### `vcl/qt/widgets/dialoge/sendungen/feld_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/feld_dialog.py`
 
 Dialog „Seriendruckfeld einfügen“: die Spalten der Datenquelle; ohne Datenquelle ein Name zum Eintippen.
 
@@ -12770,14 +12770,14 @@ Dialog „Seriendruckfeld einfügen“: die Spalten der Datenquelle; ohne Datenq
   - `__init__(parent, spalten)`
   - `_melden()`
 
-### `vcl/qt/widgets/dialoge/sendungen/regel_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/regel_dialog.py`
 
 Dialog „Regel“: Wenn das Feld den Wert hat, steht der erste Text da, sonst der zweite.
 
 - **class `RegelDialog`**(PanelFaehig, QDialog)
   - `__init__(parent)`
 
-### `vcl/qt/widgets/dialoge/sendungen/seriendruck_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/seriendruck_dialog.py`
 
 Dialog „Seriendruck“: Empfängerliste eingeben oder aus einer Datei laden.
 
@@ -12785,14 +12785,14 @@ Dialog „Seriendruck“: Empfängerliste eingeben oder aus einer Datei laden.
   - `__init__(parent, felder, gespeichert)`
   - `_laden()`
 
-### `vcl/qt/widgets/dialoge/sendungen/umschlag_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/umschlag_dialog.py`
 
 Dialog „Umschlag“: Format, Absender und Empfänger.
 
 - **class `UmschlagDialog`**(PanelFaehig, QDialog)
   - `__init__(parent, absender)`
 
-### `vcl/qt/widgets/dialoge/sendungen/zuordnen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/sendungen/zuordnen_dialog.py`
 
 Dialog „Übereinstimmende Felder festlegen“: zu jedem Feld im Text die Spalte der Datenquelle, aus der es seinen Wert bekommt.
 
@@ -12800,16 +12800,16 @@ Dialog „Übereinstimmende Felder festlegen“: zu jedem Feld im Text die Spalt
   - `__init__(parent, felder, spalten, zuordnung)`
   - `ergebnis()`
 
-## `vcl/qt/widgets/dialoge/tabellen`
+## `vcl/oberflaeche/widgets/dialoge/tabellen`
 
-### `vcl/qt/widgets/dialoge/tabellen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/tabellen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dialoge.tabellen``: Tabelle einfügen und Tabelleneigenschaften. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dialoge.tabellen``: Tabelle einfügen und Tabelleneigenschaften. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dialoge/tabellen/tabellen_eigenschaften_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/tabellen/tabellen_eigenschaften_dialog.py`
 
-Tabellen eigenschaften dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+Tabellen eigenschaften dialog: aus ``vcl.oberflaeche.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
 
 - **class `TabellenEigenschaftenDialog`**(PanelFaehig, QDialog) — „Tabelleneigenschaften“ (Reiter „Tabelle“ und „Spalte und Zelle“). Ändert die Tabelle nicht selbst; der Aufrufer liest ``werte()``
   - `__init__(parent, breite_prozent, ausrichtung, rand, abstand, kopfzeile, *, werte)`
@@ -12817,23 +12817,23 @@ Tabellen eigenschaften dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialo
   - `_sichtbar(*_)`
   - `werte()`
 
-### `vcl/qt/widgets/dialoge/tabellen/table_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/tabellen/table_dialog.py`
 
-Table dialog: aus ``vcl.qt.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
+Table dialog: aus ``vcl.oberflaeche.widgets.dialoge.seite.dokument_dialoge`` herausgelöst.
 
 - `_titel(text, feld)`
 - **class `TableDialog`**(PanelFaehig, QDialog) — „Tabelle einfügen“ wie in der Vorlage: Tabellengröße, Einstellung für optimale Breite, Abmessungen für neue Tabellen speichern.
   - `__init__(parent, vorgabe)`
   - `spaltenbreite_px()` — Feste Breite jeder Spalte in Bildpunkten; None: automatisch (Seitenbreite).
 
-## `vcl/qt/widgets/dialoge/ueberpruefen`
+## `vcl/oberflaeche/widgets/dialoge/ueberpruefen`
 
-### `vcl/qt/widgets/dialoge/ueberpruefen/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/ueberpruefen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dialoge/ueberpruefen/schutz_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/ueberpruefen/schutz_dialog.py`
 
 Dialog „Bearbeitung einschränken“ (Seitenleiste): Dokumentschutz einstellen und „Schutz starten …“; steht ein Schutz, heißt der Knopf „Schutz beenden“.
 
@@ -12842,7 +12842,7 @@ Dialog „Bearbeitung einschränken“ (Seitenleiste): Dokumentschutz einstellen
   - `_zustand(*_)`
   - `ergebnis()` — Die gewählte Art des Schutzes; None: kein Schutz (auch nach „Schutz beenden“).
 
-### `vcl/qt/widgets/dialoge/ueberpruefen/woerter_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/ueberpruefen/woerter_dialog.py`
 
 Dialog „Wörter zählen“: die Statistiken untereinander, Werte rechtsbündig; der Haken nimmt Fuß- und Endnoten dazu.
 
@@ -12850,14 +12850,14 @@ Dialog „Wörter zählen“: die Statistiken untereinander, Werte rechtsbündig
   - `__init__(parent, ohne, mit)`
   - `_zeigen(*_)`
 
-## `vcl/qt/widgets/dialoge/verweise`
+## `vcl/oberflaeche/widgets/dialoge/verweise`
 
-### `vcl/qt/widgets/dialoge/verweise/__init__.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/__init__.py`
 
 Fenster der Funktion „Verweise“. Tür des Pakets: Aufrufer außerhalb des Pakets importieren die hier genannten Namen von hier.
 
 
-### `vcl/qt/widgets/dialoge/verweise/beschriftung_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/beschriftung_dialog.py`
 
 Dialog „Beschriftung“ wie die Vorlage: Feld mit „Tabelle 1“ zum Weiterschreiben, Bezeichnung, Position (nur bei markiertem Objekt), „Bezeichnung nicht in der
 
@@ -12869,13 +12869,13 @@ Dialog „Beschriftung“ wie die Vorlage: Feld mit „Tabelle 1“ zum Weitersc
   - `_nummerierung()`
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/verweise/dialog_hilfen.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/dialog_hilfen.py`
 
 Gemeinsame Bausteine der Verweise-Dialoge.
 
 - `titel(text, feld)` — Beschriftung mit Tastenkürzel, die zum Feld springt.
 
-### `vcl/qt/widgets/dialoge/verweise/indexeintrag_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/indexeintrag_dialog.py`
 
 Dialog „Indexeintrag festlegen“: Haupt- und Untereintrag mit Sortierung, Optionen (Querverweis „Siehe“, aktuelle Seite, Seitenbereich über eine
 
@@ -12885,7 +12885,7 @@ Dialog „Indexeintrag festlegen“: Haupt- und Untereintrag mit Sortierung, Opt
   - `_melden(alle)`
   - `_auffrischen()`
 
-### `vcl/qt/widgets/dialoge/verweise/inhaltsverzeichnis_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/inhaltsverzeichnis_dialog.py`
 
 Dialog „Inhaltsverzeichnis“: links Füllzeichen, Ebenen anzeigen, Seitenzahlen anzeigen/rechtsbündig, Hyperlinks verwenden; rechts die Seitenansicht.
 
@@ -12896,7 +12896,7 @@ Dialog „Inhaltsverzeichnis“: links Füllzeichen, Ebenen anzeigen, Seitenzahl
   - `_auffrischen(*_)`
   - `_male(p, r)`
 
-### `vcl/qt/widgets/dialoge/verweise/nummerierung_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/nummerierung_dialog.py`
 
 Dialog „Beschriftungsnummerierung“: Schreibweise der Nummer. Kapitelnummern kennt Lunivo noch nicht (grau).
 
@@ -12904,7 +12904,7 @@ Dialog „Beschriftungsnummerierung“: Schreibweise der Nummer. Kapitelnummern 
   - `__init__(parent, zahl)`
   - `zahl()`
 
-### `vcl/qt/widgets/dialoge/verweise/quelle_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/quelle_dialog.py`
 
 Dialog „Quelle“: Typ und Angaben einer Literaturquelle eingeben oder ändern.
 
@@ -12912,7 +12912,7 @@ Dialog „Quelle“: Typ und Angaben einer Literaturquelle eingeben oder ändern
   - `__init__(parent, q)` — ``q``: die zu ändernde Quelle (aus ``quellen()``); ohne sie ein leeres Fenster für eine neue.
   - `ergebnis()`
 
-### `vcl/qt/widgets/dialoge/verweise/quellen_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/quellen_dialog.py`
 
 Dialog „Quellen verwalten“: Liste der Quellen mit Neu, Bearbeiten, Löschen und Zitat einfügen. Nur Darstellung; die Daten kommen vom Farmwork.
 
@@ -12925,7 +12925,7 @@ Dialog „Quellen verwalten“: Liste der Quellen mit Neu, Bearbeiten, Löschen 
   - `_weg()`
   - `_zitat()`
 
-### `vcl/qt/widgets/dialoge/verweise/querverweis_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/querverweis_dialog.py`
 
 Dialog „Querverweis“ wie die Vorlage: Verweistyp, Verweisen auf, „Als Hyperlink einfügen“, „Oben/unten einschließen“, die Liste „Für welche …“;
 
@@ -12936,7 +12936,7 @@ Dialog „Querverweis“ wie die Vorlage: Verweistyp, Verweisen auf, „Als Hype
   - `ergebnis()`
   - `_melden()`
 
-### `vcl/qt/widgets/dialoge/verweise/textmarke_dialog.py`
+### `vcl/oberflaeche/widgets/dialoge/verweise/textmarke_dialog.py`
 
 Dialog „Textmarke“: Namen eintragen, hinzufügen, löschen, hingehen. Nur Darstellung; alles Fachliche fragt der Dialog beim Farmwork.
 
@@ -12947,14 +12947,14 @@ Dialog „Textmarke“: Namen eintragen, hinzufügen, löschen, hingehen. Nur Da
   - `_del()`
   - `_gehe()`
 
-## `vcl/qt/widgets/dokumentansicht/ansicht`
+## `vcl/oberflaeche/widgets/dokumentansicht/ansicht`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/absatz_symbol.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/absatz_symbol.py`
 
 Absatz-Layout-Symbol: ein kleiner Knopf links neben dem Absatz der Schreibmarke (Absatzzeichen mit Pfeil). Sein Menü bietet
 
@@ -12966,7 +12966,7 @@ Absatz-Layout-Symbol: ein kleiner Knopf links neben dem Absatz der Schreibmarke 
   - `_zuruecksetzen()`
   - `_ausblenden()`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/blasen_bedienung.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/blasen_bedienung.py`
 
 Sprechblasen im Seitenrand (Kommentare, verfolgte Änderungen) auf der Zeichenfläche: Lage, Zeichnen und Bedienung.
 
@@ -12983,7 +12983,7 @@ Sprechblasen im Seitenrand (Kommentare, verfolgte Änderungen) auf der Zeichenfl
   - `blasen_maus_druecken(ev)`
   - `blasen_doppelklick(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/dokument_ansicht.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/dokument_ansicht.py`
 
 Die Dokument-Zeichenfläche: zeigt ein Dokument anhand seiner Kennung, mit Schreibmarke, Auswahl, Maus, Tastatur, Zoom und Scrollen.
 
@@ -13023,7 +13023,7 @@ Die Dokument-Zeichenfläche: zeigt ein Dokument anhand seiner Kennung, mit Schre
   - `focusInEvent(ev)`
   - `focusOutEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/eingabe.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/eingabe.py`
 
 Eingabe der Dokument-Ansicht: Tastatur, Maus, Eingabemethoden und Zwischenablage. Jede Änderung geht über die Bearbeitungssitzung;
 
@@ -13053,7 +13053,7 @@ Eingabe der Dokument-Ansicht: Tastatur, Maus, Eingabemethoden und Zwischenablage
   - `mouseDoubleClickEvent(ev)`
   - `wheelEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_h.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/lineal_h.py`
 
 Lineal h: aus dem früheren Modul „lineal“ herausgelöst.
 
@@ -13068,7 +13068,7 @@ Lineal h: aus dem früheren Modul „lineal“ herausgelöst.
   - `mousePressEvent(ev)`
   - `mouseReleaseEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_hilfen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/lineal_hilfen.py`
 
 Lineal hilfen: aus dem früheren Modul „lineal“ herausgelöst.
 
@@ -13081,7 +13081,7 @@ Lineal hilfen: aus dem früheren Modul „lineal“ herausgelöst.
   - `stifte(c)` — Farben für Zahlen und Teilstriche: die Schrift des Themas, deutlich zurückgenommen.
   - `_schrift(p)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_hilfslinie.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/lineal_hilfslinie.py`
 
 Hilfslinie der Lineale: solange eine Marke am Lineal gezogen wird, zeigt eine gestrichelte Linie ihre Stelle quer über das Dokument.
 
@@ -13091,7 +13091,7 @@ Hilfslinie der Lineale: solange eine Marke am Lineal gezogen wird, zeigt eine ge
   - `weg()`
   - `paintEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_tabs.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/lineal_tabs.py`
 
 Tabstopps im waagerechten Lineal: anzeigen, per Klick setzen, mit der Maus verschieben, nach unten herausziehen (löschen), Art wählen.
 
@@ -13108,7 +13108,7 @@ Tabstopps im waagerechten Lineal: anzeigen, per Klick setzen, mit der Maus versc
   - `tab_ziehen(x, y, m)` — Der gegriffene Stopp folgt der Maus innerhalb des Textbereichs; weit unter das Lineal gezogen ist er zum Löschen vorgemerkt.
   - `tab_loslassen()` — Das Ziehen beenden. → die neue Liste der Stopps, aufsteigend (ohne den herausgezogenen).
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/lineal_v.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/lineal_v.py`
 
 Lineal v: aus dem früheren Modul „lineal“ herausgelöst.
 
@@ -13122,7 +13122,7 @@ Lineal v: aus dem früheren Modul „lineal“ herausgelöst.
   - `mousePressEvent(ev)`
   - `mouseReleaseEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/objekt_bedienung.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/objekt_bedienung.py`
 
 Objekte auf dem Blatt bedienen: auswählen, verschieben, in der Größe ändern, drehen und die Schaltflächen neben dem Objekt.
 
@@ -13148,7 +13148,7 @@ Objekte auf dem Blatt bedienen: auswählen, verschieben, in der Größe ändern,
   - `objekt_maus_bewegen(ev)`
   - `objekt_maus_loslassen(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/tabellen_bedienung.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/tabellen_bedienung.py`
 
 Tabellen auf dem Blatt bedienen: Griffe an der Tabelle, Spalten- und Zeilenränder ziehen, Tabelle zeichnen (Stift) und Linien löschen (Radiergummi).
 
@@ -13169,7 +13169,7 @@ Tabellen auf dem Blatt bedienen: Griffe an der Tabelle, Spalten- und Zeilenränd
   - `tabellen_modus_setzen(modus)` — ``"stift"``, ``"radierer"`` oder ``None`` (aus).
   - `_radieren(pos)` — Eine Zellenlinie unter dem Punkt löschen: die beiden Zellen daneben werden zu einer.
 
-### `vcl/qt/widgets/dokumentansicht/ansicht/vorschau_ansicht.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/ansicht/vorschau_ansicht.py`
 
 Vorschau im Dokumentfenster: statt des Dokuments steht eine schreibgeschützte Zeichenfläche mit einer abgeleiteten Fassung da — der Brief eines
 
@@ -13177,14 +13177,14 @@ Vorschau im Dokumentfenster: statt des Dokuments steht eine schreibgeschützte Z
 - `zeigen(tab, kennung, art)` — ``kennung``: ein Nebendokument des Frameworks; die Vorschau gibt es beim Beenden wieder frei.
 - `beenden(tab)`
 
-## `vcl/qt/widgets/dokumentansicht/bearbeitung`
+## `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_absatzformat.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_absatzformat.py`
 
 Absatzformat des Editors: Ausrichtung, Einzug, Zeilen- und Absatzabstand, Formatvorlage und Listen.
 
@@ -13223,7 +13223,7 @@ Absatzformat des Editors: Ausrichtung, Einzug, Zeilen- und Absatzabstand, Format
   - `absatzschatten_setzen(fuell, muster, musterfarbe)`
   - `gliederung_ebene(delta)` — Gliederungsansicht: Überschrift des Absatzes um ``delta`` Ebenen herauf- (−1) oder herabstufen (+1); Ebene 0 ist Fließtext.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_abschnitte.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_abschnitte.py`
 
 Abschnitte am Editor: einfügen, entfernen, anspringen, Beginn und Seiteneinrichtung je Abschnitt, leere Seite.
 
@@ -13238,7 +13238,7 @@ Abschnitte am Editor: einfügen, entfernen, anspringen, Beginn und Seiteneinrich
   - `seite_letzter_block()` — Der letzte Absatz des Haupttextes, der auf der Seite der Schreibmarke beginnt.
   - `leere_seite(quer)` — Ein neues, leeres Blatt hinter der Seite der Schreibmarke; der Text wird nicht geteilt. Hat das Blatt eine andere Ausrichtung als der
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_anmerkungen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_anmerkungen.py`
 
 Kommentare und Änderungsverfolgung im Editor: Markup, Verfolgen, Bearbeiter, Kommentare anlegen, ändern und löschen, Änderungen annehmen und ablehnen.
 
@@ -13274,7 +13274,7 @@ Kommentare und Änderungsverfolgung im Editor: Markup, Verfolgen, Bearbeiter, Ko
   - `_blase_aktion(art, kid, pos)`
   - `kommentar_bearbeiten(kid)` — Fragt den neuen Text des Kommentars und setzt ihn.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_ansicht.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_ansicht.py`
 
 Ansichtsoptionen des Editors: Zoom, Weblayout, Gliederung, Textgrenzen, Gitter, Zeilenfokus, Lesehilfe, Silbenfarben, Formatzeichen.
 
@@ -13294,7 +13294,7 @@ Ansichtsoptionen des Editors: Zoom, Weblayout, Gliederung, Textgrenzen, Gitter, 
   - `silbenfarben_setzen(k)` — Lesehilfe „Silbenfarben“ (``k``: ``SilbenEinstellung`` vom Framework): reine Anzeige, das Dokument bleibt unverändert.
   - `lesefokus_setzen(groesser, zurueck)` — Lesehilfe: Alles außer dem Absatz der Schreibmarke tritt zurück (``zurueck`` kleiner als 1 = blasser).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_auswahl.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_auswahl.py`
 
 Auswahl und Schreibmarke des Editors: Stellen im Rohtext (Absätze durch ein Zeichen getrennt) lesen, Text an der Auswahl einfügen
 
@@ -13312,7 +13312,7 @@ Auswahl und Schreibmarke des Editors: Stellen im Rohtext (Absätze durch ein Zei
   - `aehnlich_formatiert()` — Alle Strecken (Stellen im Rohtext) mit derselben Zeichenformatierung wie das Zeichen an der Schreibmarke.
   - `naechstes_objekt_waehlen()` — Springt zum nächsten Objekt (im Text oder frei positioniert) hinter der Schreibmarke und wählt es (am Ende geht es vorn weiter).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_bildobjekte.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_bildobjekte.py`
 
 Objekte und Bilder im Editor: Bild und freies Objekt einfügen, das gewählte Objekt lesen, ändern, verschieben, in der Ebene ordnen und löschen.
 
@@ -13330,7 +13330,7 @@ Objekte und Bilder im Editor: Bild und freies Objekt einfügen, das gewählte Ob
   - `objekt_ebene(wohin)` — Stapelreihenfolge des gewählten Objekts: ``vorn``, ``hinten``, ``vor``, ``zurueck``.
   - `objekt_loeschen()`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_dokumentstand.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_dokumentstand.py`
 
 Dokumentstand des Editors, wie Fenster und Statusleiste ihn abfragen: Änderungsstatus, Text, Längen, Grundschrift.
 
@@ -13343,7 +13343,7 @@ Dokumentstand des Editors, wie Fenster und Statusleiste ihn abfragen: Änderungs
   - `textlaenge()` — Die Zahl der Zeichen des Dokumenttextes.
   - `wortzahl()`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_formatvorlagen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_formatvorlagen.py`
 
 Formatvorlagen und Dokumentdesign am Editor: Vorgabe aus der Auswahl, Abgleich mit dem Katalog, Tastenkombinationen, Design.
 
@@ -13354,7 +13354,7 @@ Formatvorlagen und Dokumentdesign am Editor: Vorgabe aus der Auswahl, Abgleich m
   - `stil_tasten()` — Tastenkombinationen der Formatvorlagen (``taste`` im Katalog) auf der Zeichenfläche setzen.
   - `design_anwenden(text_schrift, kopf_schrift, farbe)` — Dokumentdesign (Entwurf ▸ Design): Schrift des Fließtextes, Schrift und Farbe der Überschriften — über die Formatvorlagen des Dokuments.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_kopffuss.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_kopffuss.py`
 
 Kopf- und Fußzeilen im Editor: der Bearbeiter direkt auf der Seite, Zeilen setzen, Seitenzahl einfügen, Felder neu rechnen.
 
@@ -13367,7 +13367,7 @@ Kopf- und Fußzeilen im Editor: der Bearbeiter direkt auf der Seite, Zeilen setz
   - `seitenzahl_anwenden(w)` — Seitenzahl nach den Werten des Fensters: für das ganze Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
   - `seitenzahl_zone(bereich, zone, ausr, muster, zahl)` — Seitenzahl in Kopf- oder Fußzeile (``zone``) für das Dokument, ab der aktuellen Seite (neuer Abschnitt) oder den aktuellen Abschnitt.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_menues.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_menues.py`
 
 Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste über der Auswahl, Kontextmenü an der Stelle.
 
@@ -13376,7 +13376,7 @@ Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste
   - `mini_zeigen(pos)` — Minileiste über der Auswahl (nach dem Auswählen mit der Maus).
   - `kontextmenue_zeigen(pos)` — Das Rechtsklickmenü an der Stelle zeigen (Text, Tabelle oder gewähltes Objekt); die Schreibhilfe ergänzt Vorschläge, die Minileiste steht daneben.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_noten.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_noten.py`
 
 Fuß- und Endnoten im Editor: die Noten des Dokuments, ihre Stellen im Text, anlegen und anspringen.
 
@@ -13388,7 +13388,7 @@ Fuß- und Endnoten im Editor: die Noten des Dokuments, ihre Stellen im Text, anl
   - `note_loeschen(art, note_id)`
   - `note_text_setzen(art, note_id, text)` — Ändert den Text einer Fuß- oder Endnote (tippt das Feld „Noten“, ein Rückgängig-Schritt je Pause).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_quellen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_quellen.py`
 
 Literaturquellen und Zitierweise des Dokuments am Editor.
 
@@ -13399,7 +13399,7 @@ Literaturquellen und Zitierweise des Dokuments am Editor.
   - `quelle_hinzufuegen(q)`
   - `quelle_entfernen(tag)`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_seite.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_seite.py`
 
 Seite und Abschnitte im Editor: aktuelle Seite und Seitenzahl, Seiteneinrichtung des Abschnitts lesen und ersetzen, Umbrüche, Zeilennummern.
 
@@ -13423,7 +13423,7 @@ Seite und Abschnitte im Editor: aktuelle Seite und Seitenzahl, Seiteneinrichtung
   - `_blatt_bei_y(y)`
   - `marken_rechteck()`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_suche.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_suche.py`
 
 Suchen und Ersetzen im Editor: Stellen im Rohtext auswählen, Fundstellen und Wellenlinien zeigen, eine oder alle Fundstellen ersetzen.
 
@@ -13439,7 +13439,7 @@ Suchen und Ersetzen im Editor: Stellen im Rohtext auswählen, Fundstellen und We
   - `_markdown_ersetzen(von, bis, neu)`
   - `ersetze_verfolgt(von, bis, neu, autor)` — Wie ``bereich_ersetzen``, aber als nachverfolgte Änderung des Bearbeiters ``autor``.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_tabellen.py`
 
 Tabellen im Editor: die Tabelle an der Schreibmarke, einfügen, sortieren, Zeilen und Spalten, Zellen verbinden und teilen, Zell- und Tabellenformat.
 
@@ -13459,7 +13459,7 @@ Tabellen im Editor: die Tabelle an der Schreibmarke, einfügen, sortieren, Zeile
   - `zellformat(aenderung)` — Wendet ein Zellformat auf die überstrichenen Zellen (sonst die der Schreibmarke) an.
   - `tabellenformat(aenderung)`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellenformat.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_tabellenformat.py`
 
 Gestaltung der Tabelle an der Schreibmarke: Rahmen, Gitternetz, Vorlage und Optionen, Ausrichtung in der Zelle, Spaltenbreite und
 
@@ -13487,7 +13487,7 @@ Gestaltung der Tabelle an der Schreibmarke: Rahmen, Gitternetz, Vorlage und Opti
   - `_spaltenbreiten_gemessen(t)` — Breiten aller Spalten: die gesetzten, sonst die vom Layout gemessenen.
   - `tabelle_anpassen(art)` — ``inhalt``, ``fenster``, ``spalten_gleich``, ``zeilen_gleich``, ``fest``.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_tabellenmaus.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_tabellenmaus.py`
 
 Tabellenbedienung mit der Maus: Griffe, Ränder, Stift und Radiergummi der Zeichenfläche wirken über diese Rückrufe auf die Tabelle.
 
@@ -13501,7 +13501,7 @@ Tabellenbedienung mit der Maus: Griffe, Ränder, Stift und Radiergummi der Zeich
 - **class `_TabellenRef`** — Wie ``KernTabelle``, wenn die Tabelle nicht an der Schreibmarke steht (nur Id und Tabelle).
   - `__init__(tabelle)`
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_verknuepfungen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_verknuepfungen.py`
 
 Verknüpfungen und Formularfelder am Editor: Verknüpfung setzen, einer Verknüpfung folgen, Klick auf ein Formularfeld.
 
@@ -13510,7 +13510,7 @@ Verknüpfungen und Formularfelder am Editor: Verknüpfung setzen, einer Verknüp
   - `verknuepfung_folgen(ziel)` — Strg+Klick auf eine Verknüpfung: ``#Name`` springt zur Textmarke, sonst öffnet das System die Adresse.
   - `_formular_klick(pos)` — Klick auf ein Formularfeld (Kontrollkästchen, Auswahl, Datum, Text, Schaltfläche).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/editor_zeichenformat.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/editor_zeichenformat.py`
 
 Zeichenformat des Editors: das wirksame Format an der Schreibmarke lesen und Schrift, Auszeichnung, Farbe und Schreibweise setzen.
 
@@ -13540,7 +13540,7 @@ Zeichenformat des Editors: das wirksame Format an der Schreibmarke lesen und Sch
   - `format_aufnehmen()` — Zeichen- und Absatzformat an der Schreibmarke für „Format übertragen“.
   - `format_uebertragen(probe)` — Das aufgenommene Format auf die Auswahl legen (Zeichen) — bei leerer Auswahl auf den Absatz.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/freie_bilder_geometrie.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/freie_bilder_geometrie.py`
 
 Maße und reine Geometrie der frei positionierten Bilder im Editor (Griffe, Rahmen, Anpassungsgriffe) — kein Zeichnen, keine Maus, kein Zustand.
 
@@ -13552,7 +13552,7 @@ Maße und reine Geometrie der frei positionierten Bilder im Editor (Griffe, Rahm
 - `_kanten_verschieben(r, griff, dx, dy)`
 - `groesse_rechteck(r, griff, dx, dy, frei)` — Das Rechteck ``r`` nach dem Ziehen am Griff ``griff`` um (``dx``, ``dy``); ohne ``frei`` bleibt das Seitenverhältnis erhalten.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/freie_bilder_knoepfe.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/freie_bilder_knoepfe.py`
 
 Frei positionierte Bilder im Editor: die Schaltflächen neben dem gewählten Objekt und ihre Menüs — Layoutoptionen, Formstile, Füllung, Kontur,
 
@@ -13577,7 +13577,7 @@ Frei positionierte Bilder im Editor: die Schaltflächen neben dem gewählten Obj
   - `_frei_layout_popup(global_pos)`
   - `bild_layout_dialog()` — Das Fenster „Layout“ für das markierte Bild (frei oder im Text).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/freie_bilder_knoten.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/freie_bilder_knoten.py`
 
 Frei positionierte Bilder im Editor: Teile eines Diagramms und Knoten eines SmartArt — Lage der Knoten, Teil bzw. Knoten per Klick wählen,
 
@@ -13606,9 +13606,9 @@ Frei positionierte Bilder im Editor: Teile eines Diagramms und Knoten eines Smar
   - `frei_knoten_edit_starten(text)` — Ein Eingabefeld über dem gewählten SmartArt-Knoten (Doppelklick, Enter oder Tippen). ``text``: bereits getippte Zeichen werden hinter den
   - `_frei_knoten_edit_ende(verwerfen)` — Das Eingabefeld schließen und den Text in den Knoten übernehmen (``verwerfen``: nicht übernehmen).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/freiform_bedienung.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/freiform_bedienung.py`
 
-Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/qt/rendering/formen/freiform.py``.
+Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten); Rechnen in ``vcl/oberflaeche/rendering/formen/freiform.py``.
 
 - `aktiv(ed)`
 - `starten(ed)` — Die gewählte Form in eine Freiform umwandeln (falls nötig; ein Schritt für Rückgängig) und den Modus einschalten.
@@ -13630,7 +13630,7 @@ Punkte einer Form bearbeiten mit der Maus (Zeichentools ▸ Form bearbeiten ▸ 
 - `maus(ed, e, art)` — True, wenn das Ereignis zum Bearbeiten der Punkte gehört (art: press, move, release, doppel).
 - `taste(ed, e)` — Esc beendet den Modus, Entf/Rücktaste löscht den gewählten Punkt (nie die ganze Form).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_editor.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/kern_editor.py`
 
 Der Editor eines Dokuments: verbindet die Zeichenfläche (``DokumentAnsicht``) mit den Befehlen des Frameworks (über ``writer``).
 
@@ -13655,7 +13655,7 @@ Der Editor eines Dokuments: verbindet die Zeichenfläche (``DokumentAnsicht``) m
   - `alles_waehlen()`
   - `geruest_aufbauen(zeilen, benutzer, heute)` — Schreibt das Gerüst einer Dokumentvorlage in das (leere) Dokument: Absätze, Auszeichnungen und die Lücken « … » zum Ausfüllen.
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/kern_objekte.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/kern_objekte.py`
 
 Objekte im Editor: Auswahl, Angaben und Ändern von Bildern, Formen, Textfeldern, Diagrammen und SmartArt — frei positioniert oder im Text.
 
@@ -13703,7 +13703,7 @@ Objekte im Editor: Auswahl, Angaben und Ändern von Bildern, Formen, Textfeldern
   - `zuschnitt_lesen(objekt_id)` — Der Zuschnitt (links, oben, rechts, unten) als Anteile des freien Objekts.
   - `objekt_zuschneiden(objekt_id, seite, rect, zu)` — Zuschneiden-Modus: die Kanten sind gezogen; das Objekt bekommt den neuen sichtbaren Ausschnitt und seine Lage (ein Schritt).
 
-### `vcl/qt/widgets/dokumentansicht/bearbeitung/objekt_texteingabe.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/bearbeitung/objekt_texteingabe.py`
 
 Schreiben direkt im gewählten Objekt (WordArt oder Textfeld): ein Qt-Eingabefeld (``QTextEdit``) über dem Objekt.
 
@@ -13726,14 +13726,14 @@ Schreiben direkt im gewählten Objekt (WordArt oder Textfeld): ein Qt-Eingabefel
 - `edit_uebernehmen(ed)` — Der eingegebene Text mit seinen Formaten kommt ins Objekt (ohne das Feld zu schließen).
 - `bearbeiten_beenden(ed)`
 
-## `vcl/qt/widgets/dokumentansicht/dokumentfenster`
+## `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/dokument_bereich.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/dokument_bereich.py`
 
 Ein geöffnetes Dokument: Zeichenfläche auf grauem Arbeitsgrund, Pfad, Meta, Wiederherstellungs-Kennung.
 
@@ -13753,7 +13753,7 @@ Ein geöffnetes Dokument: Zeichenfläche auf grauem Arbeitsgrund, Pfad, Meta, Wi
   - `is_modified()`
   - `set_path(path)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/dokument_reiter.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/dokument_reiter.py`
 
 Dokumentreiter ganz oben (mit „+“) und der Stapel der Dokumente darunter.
 
@@ -13775,20 +13775,20 @@ Dokumentreiter ganz oben (mit „+“) und der Stapel der Dokumente darunter.
   - `setTabToolTip(i, t)`
   - `removeTab(i)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation.py`
 
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation_hilfen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation_hilfen.py`
 
-Navigation hilfen: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst.
+Navigation hilfen: aus ``vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst.
 
 - `_datum(iso)`
 - **class `KommentarKarte`**(QFrame) — Ein Kommentar: Verfasser, Datum, Text und Zeigen / Bearbeiten / Gelöst / Löschen; beim Bearbeiten steht der Text in einem Eingabefeld.
   - `__init__(b, k, ed, aktualisieren, pt, bearbeiten, speichern, abbrechen, bearbeite_los)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation_panel.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation_panel.py`
 
-Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst.
+Navigation panel: aus ``vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation`` herausgelöst.
 
 - **class `NavigationPanel`**(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen, QWidget)
   - `__init__(get_editor, fenster)`
@@ -13802,7 +13802,7 @@ Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigatio
   - `_kartenfeld(r, leer_text)` — Ein Feld mit Karten in einer Rolle (ohne seitliches Rollen) und einem Hinweis für den leeren Zustand. → (Layout, Hinweis)
   - `_bau_vorlesen()`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen_feld.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen_feld.py`
 
 „Suchen und Ersetzen“ in der linken Seitenleiste — aufgebaut wie das Fenster der Vorlage, aber als Feld neben dem Text:
 
@@ -13822,14 +13822,14 @@ Navigation panel: aus ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigatio
   - `_format_zeilen_neu()`
   - `_geaendert()`
 
-## `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation`
+## `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dokumentansicht.dokumentfenster.navigation``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/aenderungen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/aenderungen.py`
 
 Navigationsleiste, Felder Änderungen und Fuß-/Endnoten: Karten je Änderung und Note mit ihren Befehlen.
 
@@ -13842,7 +13842,7 @@ Navigationsleiste, Felder Änderungen und Fuß-/Endnoten: Karten je Änderung un
   - `_aenderungen_und_noten()`
   - `_aend_aktion(name, daten)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/kommentare.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/kommentare.py`
 
 Navigationsleiste, Feld Kommentare: Liste, Sortierung und Anzeige, Kommentar bearbeiten und neu anlegen.
 
@@ -13859,7 +13859,7 @@ Navigationsleiste, Feld Kommentare: Liste, Sortierung und Anzeige, Kommentar bea
   - `_neu_speichern()`
   - `_kommentare()`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/suche.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/suche.py`
 
 Navigationsleiste, Feld Suchen und Ersetzen: Aufbau, Unterfenster und die Weitergabe an das Suchfeld.
 
@@ -13873,7 +13873,7 @@ Navigationsleiste, Feld Suchen und Ersetzen: Aufbau, Unterfenster und die Weiter
   - `_ersetzen_eins()`
   - `_ersetzen_alle()`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/ueberschriften.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/ueberschriften.py`
 
 Navigationsleiste, Feld Überschriften: Gliederung des Dokuments mit Schrift, Umbruch und Ebenen; Klick springt zur Stelle.
 
@@ -13887,19 +13887,19 @@ Navigationsleiste, Feld Überschriften: Gliederung des Dokuments mit Schrift, Um
   - `_ueberschriften()`
   - `_klick(item, _col)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/navigation/werte.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/navigation/werte.py`
 
 Navigationsleiste: Titel der Felder und die Auswahllisten für Sortierung, Anzeige und Schrift.
 
 
-## `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen`
+## `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.dokumentansicht.dokumentfenster.suchen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.suchen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/ablauf.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/ablauf.py`
 
 Suchen und Ersetzen: zählen, weitersuchen, ersetzen, Treffer hervorheben und der Suchbereich.
 
@@ -13914,7 +13914,7 @@ Suchen und Ersetzen: zählen, weitersuchen, ersetzen, Treffer hervorheben und de
   - `_suchen_in_fuellen()`
   - `_suchen_in(auswahl)` — Wie in der Vorlage: alle Treffer im gewählten Teil finden und zeigen; „Aktuelle Auswahl“ begrenzt auch die weitere Suche.
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/auftrag.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/auftrag.py`
 
 Suchen und Ersetzen: aus den Feldern den Suchauftrag bilden (Text, Optionen, Formatbedingungen, Ersatzformate, Bereich).
 
@@ -13926,7 +13926,7 @@ Suchen und Ersetzen: aus den Feldern den Suchauftrag bilden (Text, Optionen, For
   - `_ersatz_formate()` — Zeichenformat und Absatzformat (Wörterbücher des Dokumentenmodells) für „Ersetzen durch“ (aus „Format“ am Ersetzen-Feld).
   - `_bereich()`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/format.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/format.py`
 
 Suchen und Ersetzen: das Menü „Format“ und „Sonderformat“ mit den Fenstern für Schrift, Absatz, Tabstopps, Formatvorlage und Hervorhebung.
 
@@ -13944,7 +13944,7 @@ Suchen und Ersetzen: das Menü „Format“ und „Sonderformat“ mit den Fenst
   - `_format_hervor()` — Wie in der Vorlage: erster Klick „Hervorgehoben“, zweiter „Nicht hervorgehoben“, dritter ohne Bedingung.
   - `_format_loeschen()`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/gehe_zu.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/gehe_zu.py`
 
 Suchen und Ersetzen, Reiter „Gehe zu“: Aufbau, Wahl des Elements und der Sprung.
 
@@ -13953,7 +13953,7 @@ Suchen und Ersetzen, Reiter „Gehe zu“: Aufbau, Wahl des Elements und der Spr
   - `_element_gewaehlt(t)`
   - `gehe(richtung)`
 
-### `vcl/qt/widgets/dokumentansicht/dokumentfenster/suchen/werte.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/dokumentfenster/suchen/werte.py`
 
 Suchen und Ersetzen: Namen der Formatmerkmale, Knopfhöhe und die Helfer zum Vergleichen und Beschreiben von Formaten.
 
@@ -13961,14 +13961,14 @@ Suchen und Ersetzen: Namen der Formatmerkmale, Knopfhöhe und die Helfer zum Ver
 - `_format_text(f)` — „Format: Fett, Schriftart: Arial, Hervorgehoben“ — was als Bedingung an einem Feld hängt.
 - `_absatz_format(w)` — Die geänderten Absatzwerte als Absatzformat des Dokumentenmodells (für „Ersetzen durch“): nur, was im Fenster geändert wurde.
 
-## `vcl/qt/widgets/dokumentansicht/kopffuss`
+## `vcl/oberflaeche/widgets/dokumentansicht/kopffuss`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/__init__.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/__init__.py`
 
 Kopf- und Fußzeile auf dem Blatt bearbeiten; Notenfeld.
 
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/absatz_knopf.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/absatz_knopf.py`
 
 Das Absatz-Symbol links vom aktiven Feld (Kopf- oder Fußzeile auf dem Blatt): Absatzformat zurücksetzen, Symbol ausblenden.
 
@@ -13976,7 +13976,7 @@ Das Absatz-Symbol links vom aktiven Feld (Kopf- oder Fußzeile auf dem Blatt): A
   - `__init__(eltern, bearbeiter)`
   - `_ausblenden()`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/bild_aktionen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/bild_aktionen.py`
 
 Bilder in Kopf- und Fußzeile: ein Bild aus einer Datei frei platziert in die Zeile legen, die gerade bearbeitet wird.
 
@@ -13986,13 +13986,13 @@ Bilder in Kopf- und Fußzeile: ein Bild aus einer Datei frei platziert in die Ze
   - `_bilder_verbergen()`
   - `bilder(zone)` — Die Ids der Bilder in der Kopf- bzw. Fußzeile des Abschnitts an der Schreibmarke.
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/blattknopf.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/blattknopf.py`
 
 Ein Knopf, der auf dem Blatt liegt und eine Klappe öffnet – gebaut aus seiner Beschreibung (``writer.funktionen.kopffuss``) und dem Knopf-Baustein.
 
 - `blattknopf(beschreibung)` — ``beschreibung``: ein ``BlattKnopf`` (Text, Symbol, Hinweis). Ein Klick öffnet sofort die Klappe, die der Aufrufer anhängt.
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/etikett.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/etikett.py`
 
 Das Etikett „Kopfzeile“ / „Fußzeile“ am Rand des Bereichs: eine dezente Pille in der Akzentfarbe des Blatts. Der Text kommt vom Bearbeiter.
 
@@ -14003,7 +14003,7 @@ Das Etikett „Kopfzeile“ / „Fußzeile“ am Rand des Bereichs: eine dezente
   - `sizeHint()`
   - `paintEvent(_ev)`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/klappen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/klappen.py`
 
 Die Klappen an den Knöpfen auf dem Blatt (Kopf- und Fußzeile): füllt ein Menü aus den Einträgen von ``writer`` (``blattklappen``) und
 
@@ -14012,7 +14012,7 @@ Die Klappen an den Knöpfen auf dem Blatt (Kopf- und Fußzeile): füllt ein Men�
 - `loeschen(m, bearbeiter)` — „Seitenzahl löschen“: wo die Seitenzahl entfernt wird.
 - `absatz(m, aktionen)` — Die Klappe des Absatz-Symbols; ``aktionen``: Schlüssel des Eintrags → Aufruf.
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/kopffuss_bearbeiter.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/kopffuss_bearbeiter.py`
 
 Kopf- und Fußzeile direkt auf der Seite bearbeiten (Einfügen ▸ Kopf- und Fußzeile, Doppelklick in den Seitenrand).
 
@@ -14038,7 +14038,7 @@ Kopf- und Fußzeile direkt auf der Seite bearbeiten (Einfügen ▸ Kopf- und Fu�
   - `tabstopp_einfuegen()`
   - `eventFilter(o, e)`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/kopffuss_feld.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/kopffuss_feld.py`
 
 Das Textfeld über dem Kopf- bzw. Fußbereich des Blattes: randlos, gestrichelter Rahmen, Papierfarben unabhängig vom Thema.
 
@@ -14053,7 +14053,7 @@ Das Textfeld über dem Kopf- bzw. Fußbereich des Blattes: randlos, gestrichelte
   - `keyPressEvent(ev)`
   - `paintEvent(ev)`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/kopffuss_leiste.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/kopffuss_leiste.py`
 
 Die Leiste neben dem Etikett des aktiven Bereichs (Kopf- oder Fußzeile auf dem Blatt).
 
@@ -14061,7 +14061,7 @@ Die Leiste neben dem Etikett des aktiven Bereichs (Kopf- oder Fußzeile auf dem 
   - `__init__(eltern, bearbeiter)`
   - `zahl_zeigen(mit)` — Die Knöpfe zeigen, die zur Zeile passen: mit oder ohne Seitenzahl.
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/lage.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/lage.py`
 
 Lage der Teile auf dem Blatt beim Bearbeiten von Kopf- und Fußzeile: Felder über Kopf- und Fußbereich, Linien, Etiketten, die Leiste neben
 
@@ -14074,7 +14074,7 @@ Lage der Teile auf dem Blatt beim Bearbeiten von Kopf- und Fußzeile: Felder üb
   - `_ins_bild_holen()` — Den aktiven Bereich in den sichtbaren Ausschnitt rollen (die Fußzeile liegt meist unterhalb des Fensters).
   - `_zone_bei(pos)` — Der Kopf- oder Fußbereich unter einem Punkt der Ansicht: (Zone, Blatt) – der Streifen des Blattes über bzw. unter dem Text.
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/linie.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/linie.py`
 
 Die gestrichelte Linie über die ganze Blattbreite, an der der Kopf- bzw. Fußbereich endet.
 
@@ -14082,7 +14082,7 @@ Die gestrichelte Linie über die ganze Blattbreite, an der der Kopf- bzw. Fußbe
   - `__init__(eltern)`
   - `paintEvent(_ev)`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/noten_feld.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/noten_feld.py`
 
 Notenfeld unten im Fenster: hier schreibt man den Text einer Fuß- oder Endnote, direkt nach dem Einfügen oder nach einem Klick auf das Zeichen im Text.
 
@@ -14094,7 +14094,7 @@ Notenfeld unten im Fenster: hier schreibt man den Text einer Fuß- oder Endnote,
   - `_getippt()`
   - `zumachen()`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/seitenzahl_aktionen.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/seitenzahl_aktionen.py`
 
 Aktionen der Knöpfe auf dem Blatt (Kopf- und Fußzeile): Seitenzahl einfügen, neu aufbauen, Zahlenart, löschen. Jede Aktion ruft einen Befehl
 
@@ -14109,7 +14109,7 @@ Aktionen der Knöpfe auf dem Blatt (Kopf- und Fußzeile): Seitenzahl einfügen, 
   - `seitenzahl_loeschen(art)` — Seitenzahl entfernen (Schlüssel aus ``blattklappen.LOESCHEN``). ``True``/``False``: geändert / gab keine; ``None``: so nicht darstellbar.
   - `_hinweis(text)`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/seitenzahl_panel.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/seitenzahl_panel.py`
 
 Aufklappfeld „Seitenzahl einfügen“: Format, Position (Kacheln mit Seitenbildchen), „Übernehmen für“ und OK.
 
@@ -14120,13 +14120,13 @@ Aufklappfeld „Seitenzahl einfügen“: Format, Position (Kacheln mit Seitenbil
   - `ort_setzen(ort)` — Die Seitenbildchen der Kacheln für Kopf- oder Fußzeile zeichnen.
   - `_ok()`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/strich.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/strich.py`
 
 Der gestrichelte graue Strich, mit dem Feldrahmen, Linie und Etikett der Kopf- und Fußzeile auf dem Blatt gezeichnet werden.
 
 - `strichstift()`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/verlauf.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/verlauf.py`
 
 Rückgängig und Wiederholen beim Bearbeiten von Kopf- und Fußzeile auf dem Blatt (Schnellzugriff oben, Start-Leiste): getippter Text im Feld und
 
@@ -14141,7 +14141,7 @@ Rückgängig und Wiederholen beim Bearbeiten von Kopf- und Fußzeile auf dem Bla
   - `rueckgaengig()`
   - `wiederholen()`
 
-### `vcl/qt/widgets/dokumentansicht/kopffuss/zeilenformat.py`
+### `vcl/oberflaeche/widgets/dokumentansicht/kopffuss/zeilenformat.py`
 
 Ausrichtung und Zeichenformat der Zeile im Feld (Kopf- oder Fußzeile auf dem Blatt): setzt im Eingabefeld um, was die Seiteneinrichtung vorgibt,
 
@@ -14156,14 +14156,14 @@ Ausrichtung und Zeichenformat der Zeile im Feld (Kopf- oder Fußzeile auf dem Bl
   - `format_loeschen()` — „Formatierung löschen“: Schrift, Größe, F/K/U, Farbe der aktiven Zeile zurück auf die Vorgabe (die Seitenzahl-Felder bleiben).
   - `format_lesen()` — Das Zeichenformat der aktiven Zeile mit den Namen der Start-Werkzeuge (für deren Schalterstellung).
 
-## `vcl/qt/widgets/menues/backstage`
+## `vcl/oberflaeche/widgets/menues/backstage`
 
-### `vcl/qt/widgets/menues/backstage/__init__.py`
+### `vcl/oberflaeche/widgets/menues/backstage/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/menues/backstage/backstage.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage.py`
 
 Backstage-Ansicht des Reiters „Datei“: links die Befehlsliste, rechts die Seite zum gewählten Befehl.
 
@@ -14207,7 +14207,7 @@ Backstage-Ansicht des Reiters „Datei“: links die Befehlsliste, rechts die Se
   - `_meta_setzen(t, schl, wert)`
   - `_zeile(v, name, feld)`
 
-### `vcl/qt/widgets/menues/backstage/backstage_dokument.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_dokument.py`
 
 Dokumentaktionen aus der Backstage-Ansicht.
 
@@ -14224,7 +14224,7 @@ Dokumentaktionen aus der Backstage-Ansicht.
   - `_kopffuss_aus()`
   - `insert_page_number()`
 
-### `vcl/qt/widgets/menues/backstage/backstage_fenster.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_fenster.py`
 
 Weitere Fenster- und Seitenleistenaktionen der Backstage-Ansicht.
 
@@ -14236,7 +14236,7 @@ Weitere Fenster- und Seitenleistenaktionen der Backstage-Ansicht.
   - `toggle_menubar()`
   - `find_dialog_show(reiter, element)` — Strg+F, Strg+H, Strg+G: „Suchen und ersetzen“ als Feld in der linken Seitenleiste (Reiter Suchen, Ersetzen oder Gehe zu).
 
-### `vcl/qt/widgets/menues/backstage/backstage_navigation.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_navigation.py`
 
 Navigation und Öffnen/Schließen der Backstage-Dateiansicht.
 
@@ -14251,7 +14251,7 @@ Navigation und Öffnen/Schließen der Backstage-Dateiansicht.
   - `backstage_schliessen()`
   - `show_main_menu()`
 
-### `vcl/qt/widgets/menues/backstage/backstage_objektformat.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_objektformat.py`
 
 Objektformatierung in der Backstage-Seitenleiste.
 
@@ -14266,12 +14266,12 @@ Objektformatierung in der Backstage-Seitenleiste.
   - `diagrammformat_seitenleiste()` — „Formatieren“ in den Diagrammtools: die Seitenleiste „Formatierung“ für den gewählten Diagrammteil öffnen; Änderungen gelten sofort.
   - `_format_folgen(schluessel, lesen)` — Gemeinsam für alle Bereiche „Formatierung“: ist er offen, zeigt er die Werte des neu gewählten Objekts (``lesen(editor)`` -> Werte oder None).
   - `diagrammformat_folgen()` — Wählt der Benutzer einen anderen Diagrammteil, zeigt der offene Bereich dessen Format.
-  - `_objekt_text_verbinden()` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/qt/rendering/formen/freiobjekt/frei_objekt.py``).
+  - `_objekt_text_verbinden()` — Die Textoptionen der Seitenleiste wirken auf den Text im gewählten WordArt oder Textfeld (``vcl/oberflaeche/rendering/formen/freiobjekt/frei_objekt.py``).
   - `_zeichen_masse(e)` — Höhe und Breite im Reiter Zeichentools (``bild_…``) und Bildtools (``bt_…``) mit dem markierten Bild abgleichen.
   - `_tabelle_masse(e)` — Zahlenfelder Höhe/Breite im Reiter Tabellentools (``tab_…``) mit der Zeile und Spalte der Schreibmarke abgleichen.
   - `objektformat_folgen()` — Wechsler der Seitenleiste „Formatierung“ bei neuer Auswahl: Ist ein Format-Bereich (Objekt, SmartArt, Diagramm) offen, zeigt der zur
 
-### `vcl/qt/widgets/menues/backstage/backstage_seitenleisten.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_seitenleisten.py`
 
 Steuerung der linken und rechten Backstage-Seitenleisten.
 
@@ -14284,24 +14284,24 @@ Steuerung der linken und rechten Backstage-Seitenleisten.
   - `_rechts_klick(name)` — Ein Knopf der Leiste: öffnet die Seitenleiste auf dem Reiter; ein zweiter Klick auf denselben Reiter schließt sie wieder.
   - `_rechts_sync()`
 
-### `vcl/qt/widgets/menues/backstage/backstage_steuerung.py`
+### `vcl/oberflaeche/widgets/menues/backstage/backstage_steuerung.py`
 
 Zusammensetzung der Backstage-Bausteine.
 
 - **class `BackstageBaustein`**(BackstageObjektformatBaustein, BackstageDokumentBaustein, BackstageSeitenleistenBaustein, BackstageNavigationBaustein, BackstageFensterBaustein) — Datei-Ansicht (Backstage). Baustein von MainWindow.
 
-## `vcl/qt/widgets/menues/befehle`
+## `vcl/oberflaeche/widgets/menues/befehle`
 
-### `vcl/qt/widgets/menues/befehle/__init__.py`
+### `vcl/oberflaeche/widgets/menues/befehle/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.menues.befehle``: die Befehlsliste, die die Befehle aller Reiter zusammenführt. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.menues.befehle``: die Befehlsliste, die die Befehle aller Reiter zusammenführt. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/befehle/befehlsliste.py`
+### `vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py`
 
 Befehle des Bandes: Aktionsname aus register.json → Funktion.
 
-- **class `Befehle`**(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TextBefehle, TextToolsBandBefehle, VerweiseBandBefehle) — Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/qt/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/qt/widgets/ribbon/``.
+- **class `Befehle`**(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TextBefehle, TextToolsBandBefehle, VerweiseBandBefehle) — Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/oberflaeche/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/oberflaeche/widgets/ribbon/``.
   - `__init__(win)`
   - `ed()`
   - `_teile(name)` — 'w.setzePapier:["a4"]' → ('w_setzePapier', ['a4'])
@@ -14317,14 +14317,14 @@ Befehle des Bandes: Aktionsname aus register.json → Funktion.
   - `_popup(menue)` — Menü an der Mausposition zeigen (eigene Stelle, damit Tests es abfangen können).
   - `fehlende(namen)`
 
-## `vcl/qt/widgets/menues/dropdown`
+## `vcl/oberflaeche/widgets/menues/dropdown`
 
-### `vcl/qt/widgets/menues/dropdown/__init__.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/__init__.py`
 
 Dropdown- und Menübausteine.
 
 
-### `vcl/qt/widgets/menues/dropdown/auswahlfeld.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahlfeld.py`
 
 - **class `_KuerzDelegate`**(QStyledItemDelegate) — Zeilenhöhe wie in den Menüs (Schrifthöhe + 2 × Abstand), Text mittig gekürzt.
   - `sizeHint(option, index)`
@@ -14337,13 +14337,13 @@ Dropdown- und Menübausteine.
   - `hidePopup()`
   - `paintEvent(event)`
 
-### `vcl/qt/widgets/menues/dropdown/auswahlfeld_hilfen.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahlfeld_hilfen.py`
 
-Auswahlfeld hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
+Auswahlfeld hilfen: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
 
 - `popup_begrenzen(combo, popup_min)` — Verbreitert das Popup-Fenster und hält es danach nach den gemeinsamen Öffnungsregeln (``popup_klemmen``) ganz im Bildschirm.
 
-### `vcl/qt/widgets/menues/dropdown/dropdown_knopf.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/dropdown_knopf.py`
 
 Dropdown-Knopf: der Knopf mit Pfeil, der ein Menü öffnet (Stufe 4 der Dropdown-Pyramide).
 
@@ -14356,16 +14356,16 @@ Dropdown-Knopf: der Knopf mit Pfeil, der ein Menü öffnet (Stufe 4 der Dropdown
 - **class `DropdownTaste`**(_DropdownBasis, QPushButton) — Taste mit Text, die ein Menü öffnet.
   - `__init__(*args, **kw)`
 
-### `vcl/qt/widgets/menues/dropdown/feldlaenge.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/feldlaenge.py`
 
-Feldlaenge: aus ``vcl.qt.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
+Feldlaenge: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
 
 - **class `_Feldlaenge`** — Gemeinsam für ``Auswahlfeld`` und ``Schriftauswahl``.
   - `zeichen(n)`
   - `rolle(rolle, variante, *, mindest)` — Breite aus ``DROPDOWN_BREITE`` (Rolle × Layoutvariante).
   - `an_inhalt()` — Das Feld ist so breit wie sein längster Eintrag.
 
-### `vcl/qt/widgets/menues/dropdown/galerie_auswahl.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/galerie_auswahl.py`
 
 Galerie-Popup: Kacheln mit einer Textprobe in der jeweiligen Schrift und dem Namen darunter (Formatvorlagen, später Tabellen-
 
@@ -14382,7 +14382,7 @@ Galerie-Popup: Kacheln mit einer Textprobe in der jeweiligen Schrift und dem Nam
   - `aktion(text, fn, symbol, *, haken, aktiv)` — Zeile unter der Galerie (z. B. „Neue Formatvorlage …“); schließt das Popup und ruft ``fn``.
   - `_haken_symbol()`
 
-### `vcl/qt/widgets/menues/dropdown/kopf_dropdown.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/kopf_dropdown.py`
 
 Dropdown im Kopf eines Abschnitts („FÜLLUNG ▾ [Feld ▾]“, „LINIE ▾ [Strich ▾]“ der Vorlage): ein weißes Feld mit dem aktuellen Ergebnis und kleinem
 
@@ -14396,7 +14396,7 @@ Dropdown im Kopf eines Abschnitts („FÜLLUNG ▾ [Feld ▾]“, „LINIE ▾ [
   - `_popup()`
   - `paintEvent(_e)` — Ein Feld wie die übrigen der Seitenleiste (Farbfeld „Automatisch“): Rahmen, Hintergrund und Rundung vom Thema, darin nur das Ergebnis und der Pfeil.
 
-### `vcl/qt/widgets/menues/dropdown/menue_liste.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/menue_liste.py`
 
 Menü-Liste: Zeilen mit Symbol, Text, Tastenkürzel, Haken und Untermenü — überall dieselbe Gestalt.
 
@@ -14415,7 +14415,7 @@ Menü-Liste: Zeilen mit Symbol, Text, Tastenkürzel, Haken und Untermenü — ü
   - `aus_liste(zeilen, parent)` — Baut ein Menü aus einer Beschreibung: ``"-"`` = Trennlinie, sonst ein Wörterbuch mit text, aktion, symbol,
   - `_fuellen(zeilen)`
 
-### `vcl/qt/widgets/menues/dropdown/menue_tafel.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/menue_tafel.py`
 
 Das ☰ Menü: links die Datei-Befehle, rechts der Inhalt (zuletzt verwendete Dateien oder die Punkte eines Untermenüs).
 
@@ -14430,7 +14430,7 @@ Das ☰ Menü: links die Datei-Befehle, rechts der Inhalt (zuletzt verwendete Da
   - `_klick(p)`
   - `zeigen_unter(widget)`
 
-### `vcl/qt/widgets/menues/dropdown/popup_lage.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/popup_lage.py`
 
 Popup-Lage: das eine Öffnungsverhalten für alle aufklappenden Fenster (Menüs, Klapplisten, Popup-Fenster).
 
@@ -14441,7 +14441,7 @@ Popup-Lage: das eine Öffnungsverhalten für alle aufklappenden Fenster (Menüs,
   - `_an_anker()`
   - `showEvent(ev)`
 
-### `vcl/qt/widgets/menues/dropdown/schalter_zeile.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/schalter_zeile.py`
 
 Schalter-Zeile für Menüs: Symbol, Text und kleiner Kippschalter (``KippSchalter``). Ein Klick auf die ganze Zeile schaltet um; das Menü bleibt offen.
 
@@ -14451,15 +14451,15 @@ Schalter-Zeile für Menüs: Symbol, Text und kleiner Kippschalter (``KippSchalte
   - `an_setzen(an)` — Zustand von außen nachziehen, ohne ``umgeschaltet`` zu senden.
   - `mousePressEvent(e)`
 
-### `vcl/qt/widgets/menues/dropdown/schriftauswahl.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/schriftauswahl.py`
 
-Schriftauswahl: aus ``vcl.qt.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
+Schriftauswahl: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahlfeld`` herausgelöst.
 
 - **class `Schriftauswahl`**(_Feldlaenge, QFontComboBox) — Schriftart-Auswahl; behält die Schriftvorschau der Einträge.
   - `__init__(parent, *, min_zeichen, popup_min)`
   - `showPopup()`
 
-### `vcl/qt/widgets/menues/dropdown/teil_menue.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/teil_menue.py`
 
 Der Pfeil am Hauptreiter („DIAGRAMM OPTIONEN ▾“): öffnet die Liste der Teile des Diagramms, der aktuelle Teil trägt einen Haken.
 
@@ -14471,7 +14471,7 @@ Der Pfeil am Hauptreiter („DIAGRAMM OPTIONEN ▾“): öffnet die Liste der Te
   - `_waehlen(schluessel)`
   - `_oeffnen()`
 
-### `vcl/qt/widgets/menues/dropdown/voreinstellung_menue.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/voreinstellung_menue.py`
 
 Auswahl von Voreinstellungen als Popup mit Bildchen in Abschnitten (Schatten: Kein, Außen, Innen, Perspektive; Leuchten; Spiegelung;
 
@@ -14482,20 +14482,20 @@ Auswahl von Voreinstellungen als Popup mit Bildchen in Abschnitten (Schatten: Ke
   - `abschnitt(titel, eintraege, spalten)`
   - `_waehle(schluessel)`
 
-### `vcl/qt/widgets/menues/dropdown/zeile.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/zeile.py`
 
 Dropdown-Zeile: die eine Gestalt jeder Zeilentaste in aufklappenden Fenstern (Menütafel, Raster, Galerie, Bildmenüs).
 
 - `dropdown_zeile(taste, *, hinweis)` — Macht ``taste`` zur Dropdown-Zeile; ``hinweis``: kleinere Schrift (Hinweis-Zeilen wie „Zuletzt geöffnet“).
 
-## `vcl/qt/widgets/menues/dropdown/auswahl`
+## `vcl/oberflaeche/widgets/menues/dropdown/auswahl`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/__init__.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/__init__.py`
 
-Unterpaket ``auswahl`` von ``vcl.qt.widgets.menues.dropdown``.
+Unterpaket ``auswahl`` von ``vcl.oberflaeche.widgets.menues.dropdown``.
 
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/raster_auswahl.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/raster_auswahl.py`
 
 Kachel-Auswahl: ein Popup mit Bildchen im Raster und einem „Mehr …“-Fuß (Aufzählung, Vorlagen, Ränder, Deckblätter …).
 
@@ -14516,7 +14516,7 @@ Kachel-Auswahl: ein Popup mit Bildchen im Raster und einem „Mehr …“-Fuß (
   - `neu_messen()` — Nach ``leeren`` und neuem Füllen bei offenem Menü: Größe an die neuen Kacheln anpassen.
   - `_klick(schluessel)`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/strich_auswahl.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/strich_auswahl.py`
 
 Auswahlfeld, das einen Strich zeigt (Kombinierter Typ, Strichtyp): im Feld die schwarze Strichvorschau, im Popup eine Zeile je Eintrag.
 
@@ -14531,7 +14531,7 @@ Auswahlfeld, das einen Strich zeigt (Kombinierter Typ, Strichtyp): im Feld die s
   - `_popup()`
   - `_waehle(schluessel)`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/symbol_auswahl.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/symbol_auswahl.py`
 
 Symbolwahl: ein Knopf mit dem gewählten Symbol und Pfeil, der ein kleines Raster aus dem vorhandenen Symbolsystem aufklappt.
 
@@ -14542,7 +14542,7 @@ Symbolwahl: ein Knopf mit dem gewählten Symbol und Pfeil, der ein kleines Raste
   - `wert()`
   - `setzen(schluessel, melden)`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/zellen_raster.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/zellen_raster.py`
 
 Zellenraster: wie in der Vorlage die Tabelle einfügen — mit der Maus über Zellen fahren, „3 × 4“ lesen, klicken.
 
@@ -14560,16 +14560,16 @@ Zellenraster: wie in der Vorlage die Tabelle einfügen — mit der Maus über Ze
   - `waehle(zeilen, spalten)`
   - `fuss(text, aktion)`
 
-## `vcl/qt/widgets/menues/dropdown/auswahl/farben`
+## `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/__init__.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.menues.dropdown.auswahl.farben``: Farbpalette, Farbfeld und Farbknopf mit dem Farbwähler. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.farben``: Farbpalette, Farbfeld und Farbknopf mit dem Farbwähler. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_feld.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/farb_feld.py`
 
-Farb feld: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+Farb feld: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
 
 - **class `FarbFeld`**(QPushButton) — Knopf für Dialoge, der seine Farbe zeigt; ein Klick öffnet die Palette. ``farbe`` ist ein Hex-Text ('' = keine).
   - `__init__(farbe, titel, keine_text, parent, verlauf)`
@@ -14579,9 +14579,9 @@ Farb feld: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` her
   - `_uebernehmen(c)`
   - `_zeige()` — Ruhig und sachlich: ein kleines Farbfeld mit Rand und der Name daneben — kein Knopf, der selbst bunt wird.
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_knopf.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/farb_knopf.py`
 
-Farb knopf: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+Farb knopf: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
 
 - **class `FarbKnopf`**(QToolButton) — Geteilter Knopf fürs Band: Klick auf das Symbol wendet die letzte Farbe an, der Pfeil klappt die Palette auf.
   - `__init__(symbol, text, farbe, *, keine_text, titel, parent)`
@@ -14589,9 +14589,9 @@ Farb knopf: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` he
   - `_gewaehlt(c)`
   - `_balken()`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farb_palette.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/farb_palette.py`
 
-Farb palette: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+Farb palette: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
 
 - `weitere_farben_unter(parent, fertig, start, titel)` — Wie ``weitere_farben``, aber als Unterfenster: Liegt ``parent`` in einem ``FensterStapel``, öffnet sich „Farben“ als Seite im selben Fenster;
 - **class `FarbPalette`**(MenueListe) — Popup mit „Keine Farbe“, Themenfarben (Grundfarben + Abstufungen), Standardfarben, zuletzt Benutzten, „Weitere Farben …“.
@@ -14604,14 +14604,14 @@ Farb palette: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` 
   - `_pipette()` — „Pipette“: eine Farbe vom Bildschirm aufnehmen.
   - `_weitere()`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farbpalette.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/farbpalette.py`
 
 - `weitere_farben(parent, start, titel)` — „Weitere Farben …“: das Fenster „Farben“ (Standard · Benutzerdefiniert · Erweitert). Gibt die Farbe zurück oder ``None`` bei Abbruch.
 - `farb_symbol(farbe, groesse)`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/farben/farbpalette_hilfen.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/farben/farbpalette_hilfen.py`
 
-Farbpalette hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
+Farbpalette hilfen: aus ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.farben.farbpalette`` herausgelöst.
 
 - **class `_Kachel`**(QWidget) — Ein Farbfeld der Palette; meldet Überfahren und Klick an die Palette.
   - `__init__(palette, farbe, seite)`
@@ -14629,33 +14629,33 @@ Farbpalette hilfen: aus ``vcl.qt.widgets.menues.dropdown.auswahl.farben.farbpale
   - `mouseReleaseEvent(e)`
   - `paintEvent(e)`
 
-## `vcl/qt/widgets/menues/dropdown/auswahl/rahmen`
+## `vcl/oberflaeche/widgets/menues/dropdown/auswahl/rahmen`
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/rahmen/__init__.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/rahmen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.menues.dropdown.auswahl.rahmen``: das Rahmenmenü über der Linienwahl. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.menues.dropdown.auswahl.rahmen``: das Rahmenmenü über der Linienwahl. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/dropdown/auswahl/rahmen/rahmen_menue.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/auswahl/rahmen/rahmen_menue.py`
 
 Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen): ein Dropdown-Baustein, erbt alles von ``MenueListe``.
 
 - **class `RahmenMenue`**(MenueListe) — Das Rahmen-Menü (Unten, Oben, Links, Rechts, Kein, Alle, Außen, Innen). Meldet die gewählten Seiten.
   - `__init__(parent, *, innen, mehr_text, mehr)` — ``innen``: True = beide inneren Linien (Tabelle), ``"h"`` = nur die waagerechte (Absätze), False = keine.
 
-## `vcl/qt/widgets/menues/dropdown/objektmenues`
+## `vcl/oberflaeche/widgets/menues/dropdown/objektmenues`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/__init__.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/__init__.py`
 
-Unterpaket ``objektmenues`` von ``vcl.qt.widgets.menues.dropdown``. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
+Unterpaket ``objektmenues`` von ``vcl.oberflaeche.widgets.menues.dropdown``. Tür des Pakets: Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/band_register.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/band_register.py`
 
 Dem Band bekannt: Name im Plan → Baustein. Die Menüs, Galerien und Felder der Objektmenüs gehen vor die gleichnamigen ``menue_…``/``galerie_…``
 
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/bild_diagramm_menues.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/bild_diagramm_menues.py`
 
 Menüs und Galerien der Reiter „Bildtools“ und „Diagrammtools“ (nur Aussehen; jede Wahl ruft einen Befehl des Bandes).
 
@@ -14666,7 +14666,7 @@ Menüs und Galerien der Reiter „Bildtools“ und „Diagrammtools“ (nur Auss
 - `_stilname(nr)`
 - `diagramm_stile_menue(b)` — Alle Diagrammstile als Kacheln (Name im Tipp); die Wahl ist ``diagrammStil``.
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/diagramm_popups.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/diagramm_popups.py`
 
 Popups der Schnellleiste am Diagramm und die Klappen der Diagrammtools — ein Baustein, damit Band und Schnellleiste dasselbe zeigen.
 
@@ -14698,7 +14698,7 @@ Popups der Schnellleiste am Diagramm und die Klappen der Diagrammtools — ein B
 - `diagramm_bereich_feld(b)` — Auswahlfeld „Diagrammbereich“ der Diagrammtools: oben die Liste der Teile (zeigt den gewählten), darunter „Formatieren“ und
 - `diagramm_stile_galerie(b)` — Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``).
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/diagramm_sinnbild.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/diagramm_sinnbild.py`
 
 Sinnbild eines Diagramms aus seinen Angaben: grau gezeichnetes Strichbild wie die Kacheln der Vorlage.
 
@@ -14711,7 +14711,7 @@ Sinnbild eines Diagramms aus seinen Angaben: grau gezeichnetes Strichbild wie di
 - `_trendlinie(p, fl, art, saeulen, dunkel)` — Die Trendlinie in ihrer Art: Gerade, bis zum Rand verlängerte Gerade (Prognose), Kurve (exponentiell), Zug durch die Mittel (gleitend).
 - `diagramm_strichbild(angaben, groesse)` — Strichbild des Diagramms mit den Angaben ``angaben`` in der Größe ``groesse``: Titelbalken, Legende (Lage), Datenbeschriftungen,
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/form_menues.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/form_menues.py`
 
 Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeiten“ und die Stilgalerie „Abc“ (nur Aussehen; jede Wahl ruft einen Befehl).
 
@@ -14719,7 +14719,7 @@ Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeite
 - `formstile_galerie(b)`
 - `linien_galerie(b)` — Linien und Pfeile als Kacheln im Band (zwei Reihen, ``zeilen`` der Gruppe); Klick fügt die Linie ein (``formEinfuegen``).
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/fuell_voreinstellungen.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/fuell_voreinstellungen.py`
 
 Popup der Füllung im Kopf (Vorlage): „Keine Füllung“, Designfarben (10 × 6), Graduelle Füllung (10), Musterfüllung (5), Strukturfüllung (5).
 
@@ -14732,7 +14732,7 @@ Popup der Füllung im Kopf (Vorlage): „Keine Füllung“, Designfarben (10 × 
   - `__init__(parent, aktuell, **kw)`
 - `fuell_menue(parent, aktuell)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/kopf_menue_mixin.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/kopf_menue_mixin.py`
 
 Dropdowns in den Köpfen von „FÜLLUNG“ und „LINIE“ des Diagramm-Panels (Vorlage): Mixin vor ``ObjektFormatPanel``.
 
@@ -14748,7 +14748,7 @@ Dropdowns in den Köpfen von „FÜLLUNG“ und „LINIE“ des Diagramm-Panels 
   - `_kopf_aktualisieren()`
   - `_felder_zeigen()`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/layout_optionen.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/layout_optionen.py`
 
 Das kleine Popup „Layoutoptionen“ neben einem markierten Bild: Umbruchart per Klick, „Mit Text verschieben“ oder „Fester Text“, „Mehr anzeigen“.
 
@@ -14759,7 +14759,7 @@ Das kleine Popup „Layoutoptionen“ neben einem markierten Bild: Umbruchart pe
   - `setze(art)`
   - `zeigen_bei(pos)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/layout_optionen_objekt.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/layout_optionen_objekt.py`
 
 Das Popup „Layoutoptionen“ eines freien Objekts nach der Vorlage: ✕ im Kopf, größere Kacheln, beide Radios leer bei SmartArt.
 
@@ -14770,7 +14770,7 @@ Das Popup „Layoutoptionen“ eines freien Objekts nach der Vorlage: ✕ im Kop
   - `verschieben_wahl()`
   - `verschieben_wahl(wahl)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/linien_voreinstellungen.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/linien_voreinstellungen.py`
 
 Popup der Linie im Kopf (Vorlage): „Keine Linie“ und „Voreingestellte Linie“ — 8 Strichtypen (Zeilen) × 4 Formen (Spalten).
 
@@ -14778,7 +14778,7 @@ Popup der Linie im Kopf (Vorlage): „Keine Linie“ und „Voreingestellte Lini
 - `linien_bild(spec, groesse)` — Eine Linie der Strichart/Form/Breite (pt) in Farbe über die Breite, mittig; ``art`` "keine" gibt ein leeres Bild.
 - `linien_menue(parent, aktuell, arten)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/objekt_menues.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/objekt_menues.py`
 
 Die Popups für ein markiertes Bild oder eine Form: Formstile, Füllung, Kontur (wie in der Vorlage).
 
@@ -14796,12 +14796,12 @@ Die Popups für ein markiertes Bild oder eine Form: Formstile, Füllung, Kontur 
 - `formstile(parent)` — Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“.
 - `formstile_menue(parent, editor_holen)` — Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit).
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/schnelllayouts.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/schnelllayouts.py`
 
 Schnelllayouts der Diagramme: die Vorgaben und ihre Reihenfolge in der Anzeige.
 
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/smartart_menues.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/smartart_menues.py`
 
 Menüs, Galerie und Miniaturen für SmartArt (Reiter „SmartArt-Design“, Schnellleiste am Knoten, Dialog „SmartArt-Grafik auswählen“).
 
@@ -14848,7 +14848,7 @@ Menüs, Galerie und Miniaturen für SmartArt (Reiter „SmartArt-Design“, Schn
 - `zeichne_miniatur(p, r, schluessel, grau)` — Zeichnet die Miniatur des Layouts in ``r``.
 - `miniatur(schluessel, grau, groesse)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/smartart_stil_kacheln.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/smartart_stil_kacheln.py`
 
 Stilkacheln im Band „SmartArt-Design“ nach der Vorlage: Organigramm-Motiv (ein Kasten oben, zwei unten, Linien) in den fünf Stilen.
 
@@ -14856,7 +14856,7 @@ Stilkacheln im Band „SmartArt-Design“ nach der Vorlage: Organigramm-Motiv (e
 - `stile_menue_org(b)`
 - `stile_galerie_org(b)`
 
-### `vcl/qt/widgets/menues/dropdown/objektmenues/text_kopf_menue_mixin.py`
+### `vcl/oberflaeche/widgets/menues/dropdown/objektmenues/text_kopf_menue_mixin.py`
 
 Dropdowns in den Köpfen von „TEXTFÜLLUNG“ und „TEXTKONTUR“ der Textoptionen des Diagramms (Vorlage): Mixin vor ``TexteffektPanel``/``_TextPanel``.
 
@@ -14871,14 +14871,14 @@ Dropdowns in den Köpfen von „TEXTFÜLLUNG“ und „TEXTKONTUR“ der Textopt
   - `_neu(*a)`
   - `_setze_fuellung(w)`
 
-## `vcl/qt/widgets/menues/kontext`
+## `vcl/oberflaeche/widgets/menues/kontext`
 
-### `vcl/qt/widgets/menues/kontext/__init__.py`
+### `vcl/oberflaeche/widgets/menues/kontext/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.menues.kontext``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.menues.kontext``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/kontext/kontextmenue.py`
+### `vcl/oberflaeche/widgets/menues/kontext/kontextmenue.py`
 
 Das Rechtsklick-Menü des Textes, deutsch und in der Reihenfolge der Vorlage: Zwischenablage, Format übertragen, Schriftart, Absatz,
 
@@ -14890,14 +14890,14 @@ Das Rechtsklick-Menü des Textes, deutsch und in der Reihenfolge der Vorlage: Zw
 - `_smartartmenue(m, punkt, b, editor, lesen)` — Arbeitsmodus SmartArt: Text und Bildfeld des gewählten Knotens, Formen, Ebenen, Aufzählung und Layout — die Befehle und Klappen des Bandes
 - `_diagrammmenue(m, punkt, editor, lesen)` — Arbeitsmodus Diagramm: Zurücksetzen, Diagrammtyp und Daten — die Befehle des Bandes (``diagrammtools.py``). → Text der Zeile „Formatieren“
 
-### `vcl/qt/widgets/menues/kontext/mini_leiste.py`
+### `vcl/oberflaeche/widgets/menues/kontext/mini_leiste.py`
 
 Minisymbolleiste: schwebende Leiste mit den häufigsten Formaten über der Auswahl oder am Rechtsklick.
 
 - `_symbole()`
 - **class `MiniLeiste`**(QFrame)
   - `__init__(fenster)`
-  - `_stil_setzen()` — Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``vcl/qt/widgets/bausteine/farben/thema/thema.py``).
+  - `_stil_setzen()` — Bei Themenwechsel Symbole und Menüs in der neuen Schriftfarbe neu zeichnen (Aussehen der Leiste: ``vcl/oberflaeche/widgets/bausteine/farben/thema/thema.py``).
   - `_anordnen(tabelle)` — Die beiden Zeilen für den Text- oder den Tabellenmodus füllen (die Knöpfe sind dieselben, nur Auswahl und Reihenfolge wechseln).
   - `_tabellenzeile()` — „Einfügen ▾“ und „Löschen ▾“ als große Symbolknöpfe mit Beschriftung darunter (wie in der Vorlage); Menüs aus ``kern/tabellenaktionen.py``.
   - `_aktionsmenue(b, aktionen)`
@@ -14919,27 +14919,27 @@ Minisymbolleiste: schwebende Leiste mit den häufigsten Formaten über der Auswa
   - `__init__(leiste, editor)`
   - `eventFilter(o, e)`
 
-## `vcl/qt/widgets/menues/tabellen`
+## `vcl/oberflaeche/widgets/menues/tabellen`
 
-### `vcl/qt/widgets/menues/tabellen/__init__.py`
+### `vcl/oberflaeche/widgets/menues/tabellen/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.menues.tabellen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.menues.tabellen``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/menues/tabellen/tabellenaktionen.py`
+### `vcl/oberflaeche/widgets/menues/tabellen/tabellenaktionen.py`
 
 Die Tabellenaktionen „Einfügen“ und „Löschen“ - eine gemeinsame Definition für Tabellentools, Mini-Leiste und Kontextmenü.
 
 - **class `Tabellenaktion`**(NamedTuple)
 
-## `vcl/qt/widgets/objektwerkzeuge/bild`
+## `vcl/oberflaeche/widgets/objektwerkzeuge/bild`
 
-### `vcl/qt/widgets/objektwerkzeuge/bild/__init__.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/bild/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.objektwerkzeuge.bild``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.objektwerkzeuge.bild``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/objektwerkzeuge/bild/alternativtext_abschnitt.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/bild/alternativtext_abschnitt.py`
 
 Abschnitt „ALTERNATIVTEXT“ (Titel und Beschreibung) für die Seite „Größe und Eigenschaften“ — nach der Vorlage.
 
@@ -14951,7 +14951,7 @@ Abschnitt „ALTERNATIVTEXT“ (Titel und Beschreibung) für die Seite „Größ
   - `_felder_sperren(an)`
   - `setze_dekorativ(an)` — Ohne Meldung.
 
-### `vcl/qt/widgets/objektwerkzeuge/bild/bild_alternativtext_panel.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/bild/bild_alternativtext_panel.py`
 
 Seitenleiste „Alternativtext“ für ein Bild: Beschreibung und „Als dekorativ markieren“ (der Abschnitt ``AlternativtextAbschnitt``).
 
@@ -14961,7 +14961,7 @@ Seitenleiste „Alternativtext“ für ein Bild: Beschreibung und „Als dekorat
   - `_melde()`
   - `setze(werte)`
 
-### `vcl/qt/widgets/objektwerkzeuge/bild/bild_export.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/bild/bild_export.py`
 
 „Als Bild exportieren“: die Bildlayoutkarten und Einstellungen in der rechten Spalte des Datei-Menüs.
 
@@ -14979,7 +14979,7 @@ Seitenleiste „Alternativtext“ für ein Bild: Beschreibung und „Als dekorat
 - `_abschnitt(titel, hilfe, layout)`
 - `_bilder_ordner()`
 
-### `vcl/qt/widgets/objektwerkzeuge/bild/bild_zoom.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/bild/bild_zoom.py`
 
 Das Fenster „Vergrößern“ (Lupe in der Schnellleiste am Bild): das Bild in seiner Auflösung ansehen, mit Regler und Mausrad zoomen.
 
@@ -14990,14 +14990,14 @@ Das Fenster „Vergrößern“ (Lupe in der Schnellleiste am Bild): das Bild in 
   - `__init__(parent, bild, titel)`
   - `aktualisieren(_w)` — Das Bild im gewählten Maßstab zeigen.
 
-## `vcl/qt/widgets/objektwerkzeuge/diagramme`
+## `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/__init__.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/__init__.py`
 
 Diagramm- und SmartArt-Bausteine.
 
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_format_bausteine.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/diagramm_format_bausteine.py`
 
 Gemeinsame Kleinbausteine der Diagramm-Formatierung (Seitenleiste): Auswahllisten, Zeichner für Strichart und Kombinierten Typ, ``_AutoWert``.
 
@@ -15012,7 +15012,7 @@ Gemeinsame Kleinbausteine der Diagramm-Formatierung (Seitenleiste): Auswahlliste
   - `wert()`
   - `setze(w)`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_format_panel.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/diagramm_format_panel.py`
 
 „Formatierung“ für einen Teil des Diagramms in der rechten Seitenleiste (nach der Vorlage).
 
@@ -15036,7 +15036,7 @@ Gemeinsame Kleinbausteine der Diagramm-Formatierung (Seitenleiste): Auswahlliste
   - `_melde(**kw)`
   - `_melden()`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_format_werte.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/diagramm_format_werte.py`
 
 Werte von ``DiagrammFormatPanel`` (Seitenleiste „Diagramm formatieren“): ``werte()`` lesen, ``setze()`` füllen, Teil einrichten.
 
@@ -15057,7 +15057,7 @@ Werte von ``DiagrammFormatPanel`` (Seitenleiste „Diagramm formatieren“): ``w
   - `_teil_einrichten(werte)`
   - `_setze_optionen(werte, f)`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/diagramm_text_panel.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/diagramm_text_panel.py`
 
 Textoptionen eines Diagramm-Teils in der Seitenleiste: Textfüllung und -kontur, Schrift, Effekte, „Textfeld“ (``DiagrammTextPanel``).
 
@@ -15078,7 +15078,7 @@ Textoptionen eines Diagramm-Teils in der Seitenleiste: Textfüllung und -kontur,
   - `_effekt_oder_standard(eff)` — Die Effekte oder None, wenn sie der Standard sind (einfarbige Füllung ohne alles).
   - `_feld_alt_werte()`
 
-### `vcl/qt/widgets/objektwerkzeuge/diagramme/smartart_format_panel.py`
+### `vcl/oberflaeche/widgets/objektwerkzeuge/diagramme/smartart_format_panel.py`
 
 „Formatierung“ für SmartArt in der rechten Seitenleiste: Füllung und Linie, Effekte, Textoptionen — für den gewählten Knoten, ohne Auswahl für alle.
 
@@ -15088,14 +15088,14 @@ Textoptionen eines Diagramm-Teils in der Seitenleiste: Textfüllung und -kontur,
   - `_nur_format()`
   - `_teil_einrichten(werte)`
 
-## `vcl/qt/widgets/ribbon`
+## `vcl/oberflaeche/widgets/ribbon`
 
-### `vcl/qt/widgets/ribbon/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/band_bausteine.py`
+### `vcl/oberflaeche/widgets/ribbon/band_bausteine.py`
 
 Hilfswidgets und Kurztexte des Menübandes.
 
@@ -15110,7 +15110,7 @@ Hilfswidgets und Kurztexte des Menübandes.
   - `resizeEvent(ev)`
   - `wheelEvent(ev)`
 - `_kurz(name)`
-- `_mit_kuerzel(name)` — Hinweistext eines Knopfes; steht der Name in der Kürzel-Tabelle (``vcl/qt/widgets/bausteine/tastaturnavigation/kuerzel.py``), kommt das Tastenkürzel dahinter.
+- `_mit_kuerzel(name)` — Hinweistext eines Knopfes; steht der Name in der Kürzel-Tabelle (``vcl/oberflaeche/widgets/bausteine/tastaturnavigation/kuerzel.py``), kommt das Tastenkürzel dahinter.
 - `_zweizeilig(text)`
 - **class `_ReiterLeiste`**(UeberlaufLeiste)
   - `mouseDoubleClickEvent(ev)`
@@ -15128,7 +15128,7 @@ Hilfswidgets und Kurztexte des Menübandes.
   - `get(key, default)`
   - `__contains__(key)`
 
-### `vcl/qt/widgets/ribbon/band_gruppen.py`
+### `vcl/oberflaeche/widgets/ribbon/band_gruppen.py`
 
 Aufbau von Gruppen und Schaltflächen im Menüband.
 
@@ -15147,7 +15147,7 @@ Aufbau von Gruppen und Schaltflächen im Menüband.
   - `_gitter_fuellen(gitter, explizit, zeilen, kleine)` — Die kleinen Knöpfe ins Gitter: explizit zeilenweise, sonst spaltenweise in zwei Zeilen.
   - `_knoepfe_gitter(eintraege, inhalt)` — Große Knöpfe nebeneinander, kleine im Gitter (zwei Zeilen oder explizite Zeilen).
 
-### `vcl/qt/widgets/ribbon/band_knoepfe.py`
+### `vcl/oberflaeche/widgets/ribbon/band_knoepfe.py`
 
 Erzeugung der Menüband-Knöpfe und ihrer Menüs.
 
@@ -15161,7 +15161,7 @@ Erzeugung der Menüband-Knöpfe und ihrer Menüs.
   - `_klappe(name)` — Das Menü einer Klappe: erst die Bausteine der Oberfläche (``KLAPPEN``), sonst ``menue_<name>`` des Befehlsbausteins.
   - `_menue_fuellen(menu, items)`
 
-### `vcl/qt/widgets/ribbon/band_leiste.py`
+### `vcl/oberflaeche/widgets/ribbon/band_leiste.py`
 
 Das Band (Register): Reiter → Gruppen → Knöpfe, gebaut aus ressourcen/register.json.
 
@@ -15171,14 +15171,14 @@ Das Band (Register): Reiter → Gruppen → Knöpfe, gebaut aus ressourcen/regis
   - `_trenner()`
   - `gruppe_widget(g)` — Eine Gruppe als eigenständiges Widget (für die Seitenleiste).
 
-### `vcl/qt/widgets/ribbon/band_raender.py`
+### `vcl/oberflaeche/widgets/ribbon/band_raender.py`
 
 Randvorgaben-Steuerung für das Menüband.
 
 - **class `BandRaenderBaustein`** — Erzeugt die Auswahl der vordefinierten Seitenränder.
   - `_raender()`
 
-### `vcl/qt/widgets/ribbon/band_reiter.py`
+### `vcl/oberflaeche/widgets/ribbon/band_reiter.py`
 
 Reiter-, Seiten- und Kontextnavigation des Menübands.
 
@@ -15194,7 +15194,7 @@ Reiter-, Seiten- und Kontextnavigation des Menübands.
   - `kontext(name, sichtbar, aktivieren)` — Kontext-Register (Tabellentools, Bildtools …) ein- oder ausblenden; ``aktivieren``: gleich öffnen.
   - `_start_index()`
 
-### `vcl/qt/widgets/ribbon/band_schnellzugriff.py`
+### `vcl/oberflaeche/widgets/ribbon/band_schnellzugriff.py`
 
 Schnellzugriffsleiste und schnelle KI-Aktionen des Menübands.
 
@@ -15203,7 +15203,7 @@ Schnellzugriffsleiste und schnelle KI-Aktionen des Menübands.
   - `_schnellzugriff()`
   - `ki_schnell(aktionen, ausfuehren)` — „Schnelle KI-Aktionen“ mit Zugriff „Schnellzugriff“: je ein Knopf hinter den übrigen der Schnellzugriffsleiste.
 
-### `vcl/qt/widgets/ribbon/band_start.py`
+### `vcl/oberflaeche/widgets/ribbon/band_start.py`
 
 Kompakte Arbeitsleiste des Reiters „Start“: eine Zeile aus den vorhandenen Knöpfen und Feldern.
 
@@ -15219,7 +15219,7 @@ Kompakte Arbeitsleiste des Reiters „Start“: eine Zeile aus den vorhandenen K
   - `_start_bauen(zeile, r)`
   - `_mehr_abgleichen(aktionen, im_menue)` — Vor dem Öffnen von „Mehr“: die Zeilen eines Knopfes sind genau dann zu sehen, wenn der Knopf selbst ausgeblendet ist.
 
-### `vcl/qt/widgets/ribbon/band_stile.py`
+### `vcl/oberflaeche/widgets/ribbon/band_stile.py`
 
 Galerie und Vorschau der Formatvorlagen im Menüband.
 
@@ -15230,7 +15230,7 @@ Galerie und Vorschau der Formatvorlagen im Menüband.
   - `stile_aktualisieren()` — Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (core/formatvorlagen/zeichen/stile.py).
   - `eventFilter(obj, ev)`
 
-### `vcl/qt/widgets/ribbon/band_uebersicht.py`
+### `vcl/oberflaeche/widgets/ribbon/band_uebersicht.py`
 
 Gruppenübersicht und Gruppendetail eines Reiters im Menüband.
 
@@ -15241,7 +15241,7 @@ Gruppenübersicht und Gruppendetail eines Reiters im Menüband.
   - `gruppe_zeigen(i, nummer)` — Im Reiter ``i`` die Gruppe ``nummer`` zeigen; ``None`` stellt die Gruppenübersicht wieder her. Am Dokument ändert sich nichts.
   - `offene_gruppe(i)` — Die im Reiter ``i`` gezeigte Gruppe (``None``: Gruppenübersicht oder Reiter ohne Übersicht).
 
-### `vcl/qt/widgets/ribbon/band_zustand.py`
+### `vcl/oberflaeche/widgets/ribbon/band_zustand.py`
 
 Zustandsaktualisierung für das Menüband.
 
@@ -15252,7 +15252,7 @@ Zustandsaktualisierung für das Menüband.
   - `_knoepfe_auffrischen(hat_dokument)` — Knöpfe, die ein Dokument brauchen, und Knöpfe, deren Befehl im Augenblick nicht frei ist.
   - `_felder_auffrischen()`
 
-### `vcl/qt/widgets/ribbon/menueleiste.py`
+### `vcl/oberflaeche/widgets/ribbon/menueleiste.py`
 
 Menüleiste, gebaut aus register.json („menues“).
 
@@ -15260,7 +15260,7 @@ Menüleiste, gebaut aus register.json („menues“).
 - `baue_menueleiste(mb, menues, befehle)` — Füllt die Menüleiste. → Anzahl der Menüpunkte ohne nativen Befehl.
 - `_fenster_menue(m, befehle)`
 
-### `vcl/qt/widgets/ribbon/werkzeugleisten.py`
+### `vcl/oberflaeche/widgets/ribbon/werkzeugleisten.py`
 
 Oberfläche „Symbolleisten“: ☰ Menü + obere Leiste (Datei/Dokument) + untere Leiste (Text) + Zusammenhangsleiste.
 
@@ -15276,14 +15276,14 @@ Oberfläche „Symbolleisten“: ☰ Menü + obere Leiste (Datei/Dokument) + unt
   - `_kontext_knopf(e)` — Der Knopf zu einem Eintrag des Plans: Befehlsknopf (``tun``) oder Aufklappknopf (``klappe`` mit Menü des Bands); sonst None.
   - `aktualisieren(hat_dokument)`
 
-## `vcl/qt/widgets/ribbon/abschnitte/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/abschnitte/aktionen`
 
-### `vcl/qt/widgets/ribbon/abschnitte/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/abschnitte/aktionen/__init__.py`
 
 Aktionen für Abschnitte.
 
 
-### `vcl/qt/widgets/ribbon/abschnitte/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/abschnitte/aktionen/aktionen.py`
 
 Aktionen für Abschnitte: Abschnittsumbruch einfügen und entfernen, zum vorigen oder nächsten Abschnitt springen, Abschnitt einrichten.
 
@@ -15295,27 +15295,27 @@ Aktionen für Abschnitte: Abschnittsumbruch einfügen und entfernen, zum vorigen
   - `abschnittNavigation(k)`
   - `abschnittEinstellungen(k)`
 
-## `vcl/qt/widgets/ribbon/abschnitte/band`
+## `vcl/oberflaeche/widgets/ribbon/abschnitte/band`
 
-### `vcl/qt/widgets/ribbon/abschnitte/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/abschnitte/band/__init__.py`
 
 Zusammensetzung der Abschnittsbefehle für das Band.
 
 
-### `vcl/qt/widgets/ribbon/abschnitte/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/abschnitte/band/band_befehle.py`
 
-Baustein „Abschnitte“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die Aktionen zusammen.
+Baustein „Abschnitte“ für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die Aktionen zusammen.
 
 - **class `AbschnitteBandBefehle`**(AbschnitteAktionen)
 
-## `vcl/qt/widgets/ribbon/ansicht/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen`
 
-### `vcl/qt/widgets/ribbon/ansicht/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/ansicht/aktionen/hilfe_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen/hilfe_aktionen.py`
 
 Aktionen der Hilfe-Knöpfe in der Ansicht: Handbuch, Tastenkürzel, Erweiterungen, Lesehilfe, Silbeneinstellungen. Nur Fenster öffnen.
 
@@ -15326,7 +15326,7 @@ Aktionen der Hilfe-Knöpfe in der Ansicht: Handbuch, Tastenkürzel, Erweiterunge
   - `lesehilfe(k)`
   - `silbenEinstellen(k)`
 
-### `vcl/qt/widgets/ribbon/ansicht/aktionen/oberflaeche_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen/oberflaeche_aktionen.py`
 
 Aktionen zur Benutzeroberfläche in der Ansicht: Vorlagen, Menüleiste, Register und Schnellzugriff anpassen, Symbole tauschen, Leisten umschalten, zurücksetzen.
 
@@ -15343,7 +15343,7 @@ Aktionen zur Benutzeroberfläche in der Ansicht: Vorlagen, Menüleiste, Register
   - `an_leistenZeigen()`
   - `vorlagenZurueck(k)`
 
-### `vcl/qt/widgets/ribbon/ansicht/aktionen/zoom_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/aktionen/zoom_aktionen.py`
 
 Aktionen des Zooms: größer, kleiner, normal, Seitenbreite, ganze Seite, Zoomstufe wählen. Der Zoomwert liegt im Editor, die Befehle im Farmwork.
 
@@ -15356,27 +15356,27 @@ Aktionen des Zooms: größer, kleiner, normal, Seitenbreite, ganze Seite, Zoomst
   - `zoomSeite(k)`
   - `zoomStufe(k)`
 
-## `vcl/qt/widgets/ribbon/ansicht/band`
+## `vcl/oberflaeche/widgets/ribbon/ansicht/band`
 
-### `vcl/qt/widgets/ribbon/ansicht/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/band/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/ansicht/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/ansicht/band/band_befehle.py`
 
-Baustein „Ansicht, Fenster, Zoom“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Ansicht, Fenster, Zoom“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `AnsichtBandBefehle`**(HilfeAktionen, OberflaecheAktionen, FensterAktionen, LayoutAktionen, AnsichtswahlAktionen, ZoomAktionen, LesenAktionen, AnsichtAnschluss)
 
-## `vcl/qt/widgets/ribbon/bearbeiten/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen`
 
-### `vcl/qt/widgets/ribbon/bearbeiten/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/bearbeiten/aktionen/auswahl_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen/auswahl_aktionen.py`
 
 Aktionen der Auswahl: alles markieren, Tabelle ohne Rahmen, ähnliche Formatierung, Auswahlbereich. Die Befehle liegen im Farmwork.
 
@@ -15386,7 +15386,7 @@ Aktionen der Auswahl: alles markieren, Tabelle ohne Rahmen, ähnliche Formatieru
   - `aehnlicheFormatierung(k)`
   - `auswahlbereich(k)` — Der Bereich „Auswahl“: alle Bilder, Formen und Tabellen des Dokuments in einer Liste; ein Klick markiert das Objekt.
 
-### `vcl/qt/widgets/ribbon/bearbeiten/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen/klappen.py`
 
 Klappen (Pfeilmenüs) im Bereich „Bearbeiten“: Einfügen, Suchen oder Ersetzen, Auswählen.
 
@@ -15395,7 +15395,7 @@ Klappen (Pfeilmenüs) im Bereich „Bearbeiten“: Einfügen, Suchen oder Ersetz
   - `menue_suchenKlappe()` — „Suchen oder ersetzen“: Suchen, Ersetzen, Gehe zu — alle im Feld der linken Seitenleiste.
   - `menue_auswaehlenKlappe()` — „Auswählen“ wie in der Vorlage.
 
-### `vcl/qt/widgets/ribbon/bearbeiten/aktionen/zwischenablage_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/aktionen/zwischenablage_aktionen.py`
 
 Aktionen der Zwischenablage: Einfügen (mit Formatierung, passend, unformatiert, Inhalte wählen), Ausschneiden, Kopieren. Die Zwischenablage liest die Oberfläche;
 
@@ -15407,27 +15407,27 @@ Aktionen der Zwischenablage: Einfügen (mit Formatierung, passend, unformatiert,
   - `ausschneiden(k)`
   - `kopieren(k)`
 
-## `vcl/qt/widgets/ribbon/bearbeiten/band`
+## `vcl/oberflaeche/widgets/ribbon/bearbeiten/band`
 
-### `vcl/qt/widgets/ribbon/bearbeiten/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/band/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/bearbeiten/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/bearbeiten/band/band_befehle.py`
 
-Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Zwischenablage und Bearbeiten“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `BearbeitenBandBefehle`**(ZwischenablageAktionen, AuswahlAktionen, SuchAktionen, BearbeitenKlappen, BearbeitenAnschluss)
 
-## `vcl/qt/widgets/ribbon/design/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/design/aktionen`
 
-### `vcl/qt/widgets/ribbon/design/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/design/aktionen/__init__.py`
 
 Aktionen und Klappen des Reiters „Entwurf“ (Designs).
 
 
-### `vcl/qt/widgets/ribbon/design/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/design/aktionen/aktionen.py`
 
 Aktionen des Reiters „Entwurf“: Design, Farbschema, Schriftpaar und Effekt setzen. Die Werte stehen im Vorlagenkatalog (``writer.vorlagenkatalog``).
 
@@ -15442,7 +15442,7 @@ Aktionen des Reiters „Entwurf“: Design, Farbschema, Schriftpaar und Effekt s
   - `designSchriften(k)`
   - `designEffekte(k)`
 
-### `vcl/qt/widgets/ribbon/design/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/design/aktionen/klappen.py`
 
 Klappen (Galerien) des Reiters „Entwurf“ wie in der Vorlage: Designs, Farben, Schriftarten, Effekte.
 
@@ -15452,34 +15452,34 @@ Klappen (Galerien) des Reiters „Entwurf“ wie in der Vorlage: Designs, Farben
   - `menue_schriftartenKlappe()`
   - `menue_effekteKlappe()`
 
-## `vcl/qt/widgets/ribbon/design/band`
+## `vcl/oberflaeche/widgets/ribbon/design/band`
 
-### `vcl/qt/widgets/ribbon/design/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/design/band/__init__.py`
 
 Zusammensetzung des Reiters „Entwurf“ (Designs) für das Band.
 
 
-### `vcl/qt/widgets/ribbon/design/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/design/band/band_befehle.py`
 
-Baustein „Entwurf“ (Designs) für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt Aktionen und Klappen zusammen.
+Baustein „Entwurf“ (Designs) für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt Aktionen und Klappen zusammen.
 
 - **class `DesignBandBefehle`**(DesignAktionen, DesignKlappen)
 
-## `vcl/qt/widgets/ribbon/diagramm`
+## `vcl/oberflaeche/widgets/ribbon/diagramm`
 
-### `vcl/qt/widgets/ribbon/diagramm/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/__init__.py`
 
 Bedienelemente der Funktion „Diagramm“ (nur Qt): Aktionen, Klappen und Anzeige-Port der Diagrammtools, zusammengesetzt für das Band.
 
 
-## `vcl/qt/widgets/ribbon/diagramm/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen`
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/__init__.py`
 
 Aktionen, Klappen und Anzeige-Port der Diagrammtools.
 
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/aktionen.py`
 
 Aktionen der Knöpfe im Reiter „Diagrammtools“: ruft die Befehle des Frameworks auf und stellt ihm das gewählte Diagramm bereit.
 
@@ -15490,7 +15490,7 @@ Aktionen der Knöpfe im Reiter „Diagrammtools“: ruft die Befehle des Framewo
   - `_dg_daten_eingebaut()` — Die eingebaute Datentabelle (Rückfall ohne Tabellenprogramm und ohne gewähltes Diagramm: dort erscheint der Hinweis).
   - `diagrammTypSetzen(k, untertyp)` — Die Diagrammart direkt setzen (``diagrammTypSetzen:["ring"]``), für Typ-Knöpfe ohne Untertypen.
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/anzeige.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/anzeige.py`
 
 Der ``DiagrammPort`` der Oberfläche: gibt dem Framework die Daten des gewählten Diagramms und übernimmt dessen Änderungen.
 
@@ -15499,7 +15499,7 @@ Der ``DiagrammPort`` der Oberfläche: gibt dem Framework die Daten des gewählte
   - `diagramm_daten()`
   - `diagramm_aendern(aenderung)`
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/klappen.py`
 
 Klappen der Knöpfe im Reiter „Diagrammtools“: baut Menüs und Galerien aus den Datenbeschreibungen des Frameworks und den Dropdown-Bausteinen.
 
@@ -15511,7 +15511,7 @@ Klappen der Knöpfe im Reiter „Diagrammtools“: baut Menüs und Galerien aus 
   - `_dg_typ_galerie(symbol)` — Die Galerie des Typ-Knopfes ``symbol``: Abschnitte mit Überschrift, darunter die Untertypen als Bildkacheln. Die Bilder entstehen
 - `_typ_klappen()` — Je Typ-Knopf des Reiters mit Klappe (``TYP_KNOEPFE``) eine Methode ``menue_<Klappe>``, die seine Galerie baut.
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/tabelle.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/tabelle.py`
 
 Diagrammdaten im Tabellenprogramm des Rechners bearbeiten: die vom Framework abgelegte Tabelle dort öffnen und jedes Speichern übernehmen.
 
@@ -15525,7 +15525,7 @@ Diagrammdaten im Tabellenprogramm des Rechners bearbeiten: die vom Framework abg
   - `_dg_verbindung_beenden(verbindung)`
   - `_dg_tabellen_schliessen()` — Beim Beenden des Programms: alle Verbindungen lösen und ihre Arbeitsdateien entfernen.
 
-### `vcl/qt/widgets/ribbon/diagramm/aktionen/tabellenverbindung.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/aktionen/tabellenverbindung.py`
 
 Die Verbindung eines Diagramms zu seiner Tabelle im Tabellenprogramm des Rechners: beobachtet die Arbeitsdatei und meldet jedes Speichern.
 
@@ -15536,27 +15536,27 @@ Die Verbindung eines Diagramms zu seiner Tabelle im Tabellenprogramm des Rechner
   - `_pruefen()`
   - `beenden()` — Die Beobachtung einstellen (das Diagramm oder sein Dokument gibt es nicht mehr, oder das Programm endet).
 
-## `vcl/qt/widgets/ribbon/diagramm/band`
+## `vcl/oberflaeche/widgets/ribbon/diagramm/band`
 
-### `vcl/qt/widgets/ribbon/diagramm/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/band/__init__.py`
 
 Zusammensetzung der Diagrammtools für das Band.
 
 
-### `vcl/qt/widgets/ribbon/diagramm/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/diagramm/band/band_befehle.py`
 
-Baustein „Diagrammtools“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Diagrammtools“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `DiagrammBandBefehle`**(DiagrammAktionen, DiagrammKlappen, DiagrammTabelle, DiagrammEreignisse, DiagrammAnschluss)
 
-## `vcl/qt/widgets/ribbon/einfuegen/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/__init__.py`
 
 Aktionen und Klappen des Reiters „Einfügen“, je Funktionsgruppe eine Datei.
 
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/bausteine.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/bausteine.py`
 
 Einfügen ▸ Schnellbausteine: AutoText-Liste, AutoText hinzufügen und das Fenster „Felder“.
 
@@ -15568,7 +15568,7 @@ Einfügen ▸ Schnellbausteine: AutoText-Liste, AutoText hinzufügen und das Fen
   - `schnellbausteine(k)`
   - `felder(k)` — Fenster „Felder“ (Schnellbausteine ▸ Felder …). TOC fügt ein echtes Inhaltsverzeichnis ein, TC einen ausgeblendeten
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/dateien.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/dateien.py`
 
 Einfügen ▸ Bild, Hyperlink, Objekt und Datei-Objekt und die Klappen „Objekt“ und „Bild“.
 
@@ -15581,7 +15581,7 @@ Einfügen ▸ Bild, Hyperlink, Objekt und Datei-Objekt und die Klappen „Objekt
   - `menue_objektKlappe()`
   - `menue_bildKlappe()`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/seiten.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/seiten.py`
 
 Einfügen ▸ Seiten: Seitenumbruch, leere Seite, Kopf- und Fußzeile zeigen und die Klappen „Umbrüche“ und „Leere Seite“.
 
@@ -15592,7 +15592,7 @@ Einfügen ▸ Seiten: Seitenumbruch, leere Seite, Kopf- und Fußzeile zeigen und
   - `menue_umbruecheKlappe()` — Umbrüche wie in der Vorlage: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche.
   - `menue_leereSeiteKlappe()`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/seitenzahlen.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/seitenzahlen.py`
 
 Einfügen ▸ Seitenzahl: Vorgaben-Galerie, Fenster „Seitenzahl einfügen“, Seitenzahlen entfernen.
 
@@ -15603,14 +15603,14 @@ Einfügen ▸ Seitenzahl: Vorgaben-Galerie, Fenster „Seitenzahl einfügen“, 
   - `seitenzahlenEntfernen(k)`
   - `seitenzahlKlappe(k)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/symbolbild.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/symbolbild.py`
 
 Das Symbol eines Menüeintrags im Reiter „Einfügen“ (eine Größe für alle Klappen).
 
 - **class `EinfuegenSymbolbild`**
   - `_sym(name)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/symbole.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/symbole.py`
 
 Einfügen ▸ Symbol und Zahl: Fenster „Symbol“, Klappe mit zuletzt verwendeten und benutzerdefinierten Symbolen, Tastenkombinationen.
 
@@ -15625,7 +15625,7 @@ Einfügen ▸ Symbol und Zahl: Fenster „Symbol“, Klappe mit zuletzt verwende
   - `symbol(k)`
   - `zahl(k)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/tabellen.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/tabellen.py`
 
 Einfügen ▸ Tabelle: Raster, Zeichnen, Radierer, Text ↔ Tabelle und die Klappe „Tabelle“.
 
@@ -15637,7 +15637,7 @@ Einfügen ▸ Tabelle: Raster, Zeichnen, Radierer, Text ↔ Tabelle und die Klap
   - `textInTabelle(k)`
   - `tabelleInText(k)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/textfelder.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/textfelder.py`
 
 Einfügen ▸ Textfeld: Klappe und die Varianten „Vertikal“ und „Mehrzeiliger Text“.
 
@@ -15646,7 +15646,7 @@ Einfügen ▸ Textfeld: Klappe und die Varianten „Vertikal“ und „Mehrzeili
   - `textfeldVertikal(k)` — Textfeld mit senkrecht laufendem Text: dasselbe freie Objekt wie das waagerechte (Rahmen, Griffe, Schnellleiste), Richtung vertikal.
   - `textfeldMehrzeilig(k)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/verzeichnisse.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/verzeichnisse.py`
 
 Einfügen ▸ Inhaltsverzeichnis: Fenster „Inhaltsverzeichnis“ und „Verzeichnisse aktualisieren“.
 
@@ -15654,7 +15654,7 @@ Einfügen ▸ Inhaltsverzeichnis: Fenster „Inhaltsverzeichnis“ und „Verzei
   - `inhaltsverzeichnis(k)` — Fenster „Inhaltsverzeichnis“ (Füllzeichen, Ebenen, Seitenzahlen, Verknüpfungen); OK fügt es ein oder schreibt das
   - `verzeichnisseAktualisieren(k)`
 
-### `vcl/qt/widgets/ribbon/einfuegen/aktionen/wasserzeichen.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen/wasserzeichen.py`
 
 Einfügen ▸ Wasserzeichen: die Galerie (eigene und voreingestellte Wasserzeichen), auch als Untermenü der Seitenfarbe.
 
@@ -15662,27 +15662,27 @@ Einfügen ▸ Wasserzeichen: die Galerie (eigene und voreingestellte Wasserzeich
   - `_eigene_wasserzeichen()` — Eigene Wasserzeichen (Text oder Bild) aus den Einstellungen.
   - `menue_wasserzeichenKlappe()` — Wasserzeichen wie in der Vorlage: „Benutzerdefiniert“ (eigene + Hinzufügen), „Voreinstellung“, darunter Einfügen … und Entfernen.
 
-## `vcl/qt/widgets/ribbon/einfuegen/band`
+## `vcl/oberflaeche/widgets/ribbon/einfuegen/band`
 
-### `vcl/qt/widgets/ribbon/einfuegen/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/band/__init__.py`
 
 Zusammensetzung des Reiters „Einfügen“ für das Band.
 
 
-### `vcl/qt/widgets/ribbon/einfuegen/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/einfuegen/band/band_befehle.py`
 
-Baustein „Einfügen“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Einfügen“ für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `EinfuegenBandBefehle`**(EinfuegenSeiten, EinfuegenTabellen, EinfuegenDateien, EinfuegenSeitenzahlen, EinfuegenWasserzeichen, EinfuegenSymbole, EinfuegenTextfelder, EinfuegenBausteine, EinfuegenVerzeichnisse, EinfuegenSymbolbild, EinfuegenWerte, EinfuegenObjektBefehle)
 
-## `vcl/qt/widgets/ribbon/kopffuss/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/kopffuss/aktionen`
 
-### `vcl/qt/widgets/ribbon/kopffuss/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/aktionen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/kopffuss/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/aktionen/aktionen.py`
 
 Aktionen der Knöpfe im Reiter „Kopf- und Fußzeile“: ruft die Befehle des Frameworks auf.
 
@@ -15700,7 +15700,7 @@ Aktionen der Knöpfe im Reiter „Kopf- und Fußzeile“: ruft die Befehle des F
   - `ersteSeiteAnders(k)`
   - `geradeUngerade(k)` — „Gerade und ungerade Seiten sind unterschiedlich“: gerade Seiten bekommen eine eigene Kopf-/Fußzeile (zuerst eine Kopie der gewöhnlichen).
 
-### `vcl/qt/widgets/ribbon/kopffuss/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/aktionen/klappen.py`
 
 Klappen (Pfeilmenüs) der Knöpfe im Reiter „Kopf- und Fußzeile“: baut die Menüs aus den Datenbeschreibungen des Frameworks.
 
@@ -15712,27 +15712,27 @@ Klappen (Pfeilmenüs) der Knöpfe im Reiter „Kopf- und Fußzeile“: baut die 
   - `menue_kopfLinieKlappe()`
   - `menue_kfEinstellungenKlappe()`
 
-## `vcl/qt/widgets/ribbon/kopffuss/band`
+## `vcl/oberflaeche/widgets/ribbon/kopffuss/band`
 
-### `vcl/qt/widgets/ribbon/kopffuss/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/band/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/kopffuss/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/band/band_befehle.py`
 
-Baustein „Kopf- und Fußzeile“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Kopf- und Fußzeile“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `KopfFussBandBefehle`**(KopfFussAktionen, KopfFussZustaende, KopfFussKlappen, KopfFussFelder, KopfFussEreignisse, KopfFussAnschluss)
 
-## `vcl/qt/widgets/ribbon/kopffuss/felder`
+## `vcl/oberflaeche/widgets/ribbon/kopffuss/felder`
 
-### `vcl/qt/widgets/ribbon/kopffuss/felder/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/felder/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/kopffuss/felder/abstandsfeld.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/felder/abstandsfeld.py`
 
 Höhenfeld „Kopfzeilenhöhe“ / „Fußzeilenhöhe“ im Band: Abstand des Kopf- oder Fußbereichs zum Blattrand. Nur Darstellung; Werte kommen vom Framework.
 
@@ -15740,7 +15740,7 @@ Höhenfeld „Kopfzeilenhöhe“ / „Fußzeilenhöhe“ im Band: Abstand des Ko
   - `showEvent(ev)`
 - `abstandsfeld(name, symbol, lesen, schreiben)` — ``lesen`` liefert den Wert in mm (``None``: kein Dokument), ``schreiben`` übergibt eine Änderung an das Framework.
 
-### `vcl/qt/widgets/ribbon/kopffuss/felder/felder.py`
+### `vcl/oberflaeche/widgets/ribbon/kopffuss/felder/felder.py`
 
 Felder im Reiter „Kopf- und Fußzeile“: Kopfzeilenhöhe und Fußzeilenhöhe; Werte kommen vom Framework, gebaut wird mit ``abstandsfeld``.
 
@@ -15749,14 +15749,14 @@ Felder im Reiter „Kopf- und Fußzeile“: Kopfzeilenhöhe und Fußzeilenhöhe;
   - `feld_kopfHoehe()`
   - `feld_fussHoehe()`
 
-## `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen`
 
-### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen/__init__.py`
 
 Aktionen und Klappen für den Seitenhintergrund.
 
 
-### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen/aktionen.py`
 
 Aktionen für den Seitenhintergrund: Seitenfarbe, Wasserzeichen, Seitenrahmen, Gitternetzlinien.
 
@@ -15768,7 +15768,7 @@ Aktionen für den Seitenhintergrund: Seitenfarbe, Wasserzeichen, Seitenrahmen, G
   - `seitenrahmen(k)`
   - `netzlinien(k)`
 
-### `vcl/qt/widgets/ribbon/seitenhintergrund/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen/klappen.py`
 
 Klappen (Pfeilmenüs) für den Seitenhintergrund: Seitenfarbe mit Palette und dem Untermenü Wasserzeichen.
 
@@ -15776,27 +15776,27 @@ Klappen (Pfeilmenüs) für den Seitenhintergrund: Seitenfarbe mit Palette und de
   - `menue_seitenfarbe()`
   - `menue_seitenfarbeKlappe()` — Seitenfarbe wie in der Vorlage: Palette, darunter Hintergrundbild und anderer Hintergrund (in Lunivo noch grau) und das
 
-## `vcl/qt/widgets/ribbon/seitenhintergrund/band`
+## `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/band`
 
-### `vcl/qt/widgets/ribbon/seitenhintergrund/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/band/__init__.py`
 
 Zusammensetzung des Seitenhintergrunds für das Band.
 
 
-### `vcl/qt/widgets/ribbon/seitenhintergrund/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenhintergrund/band/band_befehle.py`
 
-Baustein „Seitenhintergrund“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Seitenhintergrund“ für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `SeitenhintergrundBandBefehle`**(SeitenhintergrundAktionen, SeitenhintergrundZustaende, SeitenhintergrundKlappen)
 
-## `vcl/qt/widgets/ribbon/seitenlayout/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen`
 
-### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen/__init__.py`
 
 Aktionen und Klappen des Reiters „Seitenlayout“.
 
 
-### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen/aktionen.py`
 
 Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Ausrichtung, Thema, Zeilennummern, Silbentrennung, Textrichtung,
 
@@ -15824,7 +15824,7 @@ Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Aus
   - `textrichtungRechts(k)`
   - `zeilenumbruch(k)` — Zeilenumbruch ohne neuen Absatz (Umschalt+Enter).
 
-### `vcl/qt/widgets/ribbon/seitenlayout/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen/klappen.py`
 
 Klappen (Pfeilmenüs) im Reiter „Seitenlayout“ wie in der Vorlage: Ränder, Ausrichtung, Größe, Spalten, Textrichtung, Zeilennummern, Ausrichten.
 
@@ -15838,27 +15838,27 @@ Klappen (Pfeilmenüs) im Reiter „Seitenlayout“ wie in der Vorlage: Ränder, 
   - `menue_zeilennummernKlappe()`
   - `menue_ausrichtenKlappe()` — Ausrichten wie in der Vorlage: die Form oder das freie Bild am Blatt ausrichten; was eine Mehrfachauswahl braucht, bleibt grau.
 
-## `vcl/qt/widgets/ribbon/seitenlayout/band`
+## `vcl/oberflaeche/widgets/ribbon/seitenlayout/band`
 
-### `vcl/qt/widgets/ribbon/seitenlayout/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenlayout/band/__init__.py`
 
 Zusammensetzung des Reiters „Seitenlayout“ für das Band.
 
 
-### `vcl/qt/widgets/ribbon/seitenlayout/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/seitenlayout/band/band_befehle.py`
 
-Baustein „Seitenlayout“ für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Seitenlayout“ für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `SeitenlayoutBandBefehle`**(SeitenlayoutAktionen, SeitenlayoutZustaende, SeitenlayoutKlappen, SeitenlayoutWerte)
 
-## `vcl/qt/widgets/ribbon/texttools/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/texttools/aktionen`
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/__init__.py`
 
 Aktionen und Klappen des Kontext-Reiters „Texttools“, je Funktionsgruppe eine Datei.
 
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/absatz.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/absatz.py`
 
 Texttools ▸ Absatz: Aufzählung und Nummerierung, Einzug, Sortieren, Textrichtung, Ausrichtung und Zeilenabstand des markierten Textobjekts.
 
@@ -15883,7 +15883,7 @@ Texttools ▸ Absatz: Aufzählung und Nummerierung, Einzug, Sortieren, Textricht
   - `ttVerteilt(k)`
   - `menue_ttZeilenabstand()`
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/anschluss.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/anschluss.py`
 
 Anschluss der Texttools an das markierte freie Textobjekt (WordArt oder Textfeld): Art erkennen, Angaben lesen und ändern.
 
@@ -15892,7 +15892,7 @@ Anschluss der Texttools an das markierte freie Textobjekt (WordArt oder Textfeld
   - `_wa()`
   - `_wa_set(**kw)` — Angaben des markierten WordArt/Textfelds ändern; ohne Auswahl ein Hinweis in der Statuszeile.
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/form.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/form.py`
 
 Texttools ▸ Form (Kasten hinter dem Text): Formstile, Füllung, Kontur und Effekte — dieselben Menüs und Wege wie im Reiter
 
@@ -15904,7 +15904,7 @@ Texttools ▸ Form (Kasten hinter dem Text): Formstile, Füllung, Kontur und Eff
   - `ttFormEffekte(k)` — Weitere Formeffekte: die Seitenleiste „Formatierung“ auf dem Reiter Effekte (Schatten, Reflektion, Leuchten, Weiche Kanten).
   - `menue_ttFormEffekte()` — Schatten, Spiegelung und Leuchteffekt der Form (wie die Voreinstellungen der Seitenleiste), darunter „Weitere Effekte …“.
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/navigation.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/navigation.py`
 
 Texttools ▸ Navigation zwischen den Textobjekten des Dokuments (WordArt und Textfelder).
 
@@ -15913,7 +15913,7 @@ Texttools ▸ Navigation zwischen den Textobjekten des Dokuments (WordArt und Te
   - `ttVoriges(k)`
   - `ttNaechstes(k)`
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/schrift.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/schrift.py`
 
 Texttools ▸ Schrift: Schriftart, Größe, Auszeichnungen, Unterstreichung, Hervorhebung und Schriftfarbe des markierten Textobjekts.
 
@@ -15939,7 +15939,7 @@ Texttools ▸ Schrift: Schriftart, Größe, Auszeichnungen, Unterstreichung, Her
   - `ttSchriftfarbeJetzt(k)`
   - `menue_ttSchriftfarbe()`
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/stile.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/stile.py`
 
 Texttools ▸ WordArt-Stile, Textfüllung, Textkontur und Texteffekte des markierten Textobjekts.
 
@@ -15954,7 +15954,7 @@ Texttools ▸ WordArt-Stile, Textfüllung, Textkontur und Texteffekte des markie
   - `_wa_effekt(**teile)`
   - `_effekt_menue(setzen, _schl)` — Schatten, Spiegelung und Leuchteffekt mit Bildchen (wie bei Start ▸ Texteffekte); ``setzen(**teil)`` schreibt den Teil.
 
-### `vcl/qt/widgets/ribbon/texttools/aktionen/verknuepfung.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/aktionen/verknuepfung.py`
 
 Texttools ▸ Format übertragen, Textfelder verknüpfen (der Text läuft von A nach B), Einstellungen und „Text bearbeiten“.
 
@@ -15967,27 +15967,27 @@ Texttools ▸ Format übertragen, Textfelder verknüpfen (der Text läuft von A 
   - `menue_ttEinstellungen()` — Einstellungen wie in der Vorlage: die Fenster zum markierten Objekt (Seitenleiste „Formatierung“, Layout, Text).
   - `ttTextBearbeiten(k)`
 
-## `vcl/qt/widgets/ribbon/texttools/band`
+## `vcl/oberflaeche/widgets/ribbon/texttools/band`
 
-### `vcl/qt/widgets/ribbon/texttools/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/band/__init__.py`
 
 Zusammensetzung des Kontext-Reiters „Texttools“ für das Band.
 
 
-### `vcl/qt/widgets/ribbon/texttools/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/texttools/band/band_befehle.py`
 
-Baustein „Texttools“ (Kontext-Reiter für WordArt und Textfeld) für ``Befehle`` (``vcl/qt/widgets/menues/befehle/befehlsliste.py``).
+Baustein „Texttools“ (Kontext-Reiter für WordArt und Textfeld) für ``Befehle`` (``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``).
 
 - **class `TextToolsBandBefehle`**(TextToolsSchrift, TextToolsAbsatz, TextToolsStile, TextToolsForm, TextToolsVerknuepfung, TextToolsNavigation, TextToolsZustaende, TextToolsAnschluss)
 
-## `vcl/qt/widgets/ribbon/ueberpruefen/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/aktionen/klappen_markup.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen/klappen_markup.py`
 
 Klappen (Pfeilmenüs) des Markups im Reiter „Überprüfen“: Markup anzeigen, Überprüfen (Bearbeiter, Zeiten, Fenster), Annehmen und Ablehnen.
 
@@ -16002,7 +16002,7 @@ Klappen (Pfeilmenüs) des Markups im Reiter „Überprüfen“: Markup anzeigen,
   - `menue_annehmenKlappe()`
   - `menue_ablehnenKlappe()`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/aktionen/klappen_pruefen.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen/klappen_pruefen.py`
 
 Klappen (Pfeilmenüs) im Reiter „Überprüfen“: Rechtschreibprüfung, Kommentar löschen, Änderungen nachverfolgen, Vergleichen.
 
@@ -16012,7 +16012,7 @@ Klappen (Pfeilmenüs) im Reiter „Überprüfen“: Rechtschreibprüfung, Kommen
   - `menue_verfolgenKlappe()`
   - `menue_vergleichenKlappe()`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/aktionen/kommentar_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen/kommentar_aktionen.py`
 
 Aktionen der Kommentar-Knöpfe im Reiter „Überprüfen“: Eingabefeld öffnen, durchgehen, löschen. Die Befehle liegen im Farmwork.
 
@@ -16024,7 +16024,7 @@ Aktionen der Kommentar-Knöpfe im Reiter „Überprüfen“: Eingabefeld öffnen
   - `kommentarWeg(k)`
   - `kommentareAlleWeg(k)`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/aktionen/schutz_aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/aktionen/schutz_aktionen.py`
 
 Aktionen zum Dokumentschutz (Überprüfen ▸ Bearbeitung einschränken): Seitenleistenfenster öffnen und den Schutz am Dokumentfenster setzen.
 
@@ -16032,14 +16032,14 @@ Aktionen zum Dokumentschutz (Überprüfen ▸ Bearbeitung einschränken): Seiten
   - `bearbeitungEinschraenken(k)` — Seitenleiste „Bearbeitung einschränken“: Schreibgeschützt, nur nachverfolgte Änderungen oder nur Kommentare.
   - `schutz_setzen(t, art)`
 
-## `vcl/qt/widgets/ribbon/ueberpruefen/band`
+## `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/band/anschluss.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band/anschluss.py`
 
 Anschluss der Bedienelemente „Überprüfen“ an das Farmwork: liefert die Befehle des Farmworks für den aktuellen Editor, verbindet deren Meldungen mit der
 
@@ -16056,13 +16056,13 @@ Anschluss der Bedienelemente „Überprüfen“ an das Farmwork: liefert die Bef
   - `_schutz_wert()` — Der Dokumentschutz des aktuellen Dokumentfensters (``None``, ``lesen``, ``aenderungen``, ``kommentare``).
   - `_geschuetzt(*arten)` — Steht ein Dokumentschutz dieser Art (Überprüfen ▸ Bearbeitung einschränken), Hinweis in der Statusleiste und True.
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band/band_befehle.py`
 
-Baustein „Überprüfen“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): Kommentare, Noten, Änderungen, Markup, Anzeige und Schutz.
+Baustein „Überprüfen“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): Kommentare, Noten, Änderungen, Markup, Anzeige und Schutz.
 
 - **class `UeberpruefenBandBefehle`**(KommentarAktionen, AenderungsAktionen, NotenAktionen, AnzeigeAktionen, SchutzAktionen, UeberpruefenZustaende, PruefenKlappen, MarkupKlappen, UeberpruefenFelder, UeberpruefenAnschluss)
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/band/vorschau_adapter.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/band/vorschau_adapter.py`
 
 Setzt den ``VorschauPort`` des Farmworks mit der Vorschau-Ansicht des Dokumentfensters um (Original ohne Markup, Seriendruck-Vorschau).
 
@@ -16072,28 +16072,28 @@ Setzt den ``VorschauPort`` des Farmworks mit der Vorschau-Ansicht des Dokumentfe
   - `aktiv(art)`
   - `beenden()`
 
-## `vcl/qt/widgets/ribbon/ueberpruefen/felder`
+## `vcl/oberflaeche/widgets/ribbon/ueberpruefen/felder`
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/felder/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/felder/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/ueberpruefen/felder/felder.py`
+### `vcl/oberflaeche/widgets/ribbon/ueberpruefen/felder/felder.py`
 
 Feld „Anzeige zur Überprüfung“ im Reiter: die Auswahl der Fassung und darunter das Markup-Menü.
 
 - **class `UeberpruefenFelder`**
   - `feld_anzeige()` — Die Auswahl über „Markup anzeigen“ wie in der Vorlage: die Fassung, darunter das Markup-Menü.
 
-## `vcl/qt/widgets/ribbon/verweise/aktionen`
+## `vcl/oberflaeche/widgets/ribbon/verweise/aktionen`
 
-### `vcl/qt/widgets/ribbon/verweise/aktionen/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/verweise/aktionen/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/verweise/aktionen/aktionen.py`
+### `vcl/oberflaeche/widgets/ribbon/verweise/aktionen/aktionen.py`
 
 Aktionen der Knöpfe im Reiter „Verweise“: öffnet die Dialoge und ruft die Befehle des Farmworks auf (Beschriftung, Verzeichnisse, Textmarke, Querverweis,
 
@@ -16119,34 +16119,34 @@ Aktionen der Knöpfe im Reiter „Verweise“: öffnet die Dialoge und ruft die 
   - `zitat(k)`
   - `zitierweise(k)`
 
-### `vcl/qt/widgets/ribbon/verweise/aktionen/klappen.py`
+### `vcl/oberflaeche/widgets/ribbon/verweise/aktionen/klappen.py`
 
 Klappen (Pfeilmenüs) der Knöpfe im Reiter „Verweise“: Klappe „Inhaltsverzeichnis“ mit der Gliederungsebene des Absatzes.
 
 - **class `VerweiseKlappen`**
   - `menue_inhaltsverzeichnisKlappe()` — Ebene 1–9 und Textkörper wie in der Vorlage. In Lunivo trägt die Ebene die Formatvorlage „Überschrift N“
 
-## `vcl/qt/widgets/ribbon/verweise/band`
+## `vcl/oberflaeche/widgets/ribbon/verweise/band`
 
-### `vcl/qt/widgets/ribbon/verweise/band/__init__.py`
+### `vcl/oberflaeche/widgets/ribbon/verweise/band/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/ribbon/verweise/band/band_befehle.py`
+### `vcl/oberflaeche/widgets/ribbon/verweise/band/band_befehle.py`
 
-Baustein „Verweise“ für ``Befehle`` (siehe ``vcl/qt/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
+Baustein „Verweise“ für ``Befehle`` (siehe ``vcl/oberflaeche/widgets/menues/befehle/befehlsliste.py``): setzt die feinen Teile zusammen.
 
 - **class `VerweiseBandBefehle`**(VerweiseAktionen, VerweiseKlappen, VerweiseAnschluss)
 
-## `vcl/qt/widgets/seitenleisten/chat`
+## `vcl/oberflaeche/widgets/seitenleisten/chat`
 
-### `vcl/qt/widgets/seitenleisten/chat/__init__.py`
+### `vcl/oberflaeche/widgets/seitenleisten/chat/__init__.py`
 
 Chat-Oberflächenbausteine.
 
 
-### `vcl/qt/widgets/seitenleisten/chat/chat_anhang.py`
+### `vcl/oberflaeche/widgets/seitenleisten/chat/chat_anhang.py`
 
 Bild-Anhang im KI-Chat: ``AnhangChip`` (über dem Textfeld) und (Vorschau ``miniatur`` steht in ``chat_blase``).
 
@@ -16155,7 +16155,7 @@ Bild-Anhang im KI-Chat: ``AnhangChip`` (über dem Textfeld) und (Vorschau ``mini
 - **class `AnhangChip`**(QFrame) — Zeile „Vorschau, Dateiname (gekürzt), Größe, ×“. ``entfernt`` kommt beim Klick auf ×.
   - `__init__(pfad, groesse)`
 
-### `vcl/qt/widgets/seitenleisten/chat/chat_blase.py`
+### `vcl/oberflaeche/widgets/seitenleisten/chat/chat_blase.py`
 
 Nachrichten des KI-Chats: Nutzerblase, KI-Antwort und Fehlerkarte — nur Darstellung, jede Aktion ruft den Dienst (``dienst``).
 
@@ -16177,7 +16177,7 @@ Nachrichten des KI-Chats: Nutzerblase, KI-Antwort und Fehlerkarte — nur Darste
 - **class `FehlerKarte`**(QWidget) — Fehler der KI: Titel, Text, Knopf „Wiederholen“; bei ``art`` „konfiguration“ der Weg zu den KI-Einstellungen, bei „zustimmung“ ein Hinweis.
   - `__init__(dienst, fehler)`
 
-### `vcl/qt/widgets/seitenleisten/chat/chat_eingabe.py`
+### `vcl/oberflaeche/widgets/seitenleisten/chat/chat_eingabe.py`
 
 Eingabekasten des KI-Chats: Textfeld, darunter + (Bild), Befehle (Meine Aktionen), Modellwahl und der runde Senden-/Stopp-Knopf; Fußzeile mit Hinweis.
 
@@ -16213,7 +16213,7 @@ Eingabekasten des KI-Chats: Textfeld, darunter + (Bild), Befehle (Meine Aktionen
   - `_abschicken()`
   - `_knopf()`
 
-### `vcl/qt/widgets/seitenleisten/chat/chat_leerzustand.py`
+### `vcl/oberflaeche/widgets/seitenleisten/chat/chat_leerzustand.py`
 
 Leerzustand des KI-Chats: Symbol, Text „Ihr KI-Assistent für Dokumente“ und darunter die Vorschläge (Chips) passend zu Markierung und Dokument.
 
@@ -16223,16 +16223,16 @@ Leerzustand des KI-Chats: Symbol, Text „Ihr KI-Assistent für Dokumente“ und
   - `changeEvent(e)`
   - `neu_aufbauen()` — Chips aus Markierung, Dokumentstand und Konfiguration neu bilden.
 
-## `vcl/qt/widgets/seitenleisten/panel`
+## `vcl/oberflaeche/widgets/seitenleisten/panel`
 
-### `vcl/qt/widgets/seitenleisten/panel/__init__.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.seitenleisten.panel``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.seitenleisten.panel``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/seitenleisten/panel/ki_panel.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/ki_panel.py`
 
-KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und Logik liegen im Dienst (``dienst.chat_modell``), die Bausteine in ``vcl/qt/widgets/seitenleisten/chat/``.
+KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und Logik liegen im Dienst (``dienst.chat_modell``), die Bausteine in ``vcl/oberflaeche/widgets/seitenleisten/chat/``.
 
 - **class `ChatPanel`**(QWidget) — KI-Chat: Kopf (Neues Gespräch, Verlauf, KI-Einstellungen, Schließen), darunter je nach Phase Leerzustand mit Chips oder Nachrichten, Eingabekasten (mit Befehlen, Modell, Fußzeile). Ohne verbundenes Modell steht der Hinweis „KI-Modell verbinden“ mit dem Weg zu den KI-Einstellungen, die Eingabe ist gesperrt.
   - `__init__(dienst, fenster)`
@@ -16252,7 +16252,7 @@ KI-Chat in der Seitenleiste (Bereich „KI“): nur Verdrahtung — Zustand und 
   - `_senden(text)`
   - `_bild(text)`
 
-### `vcl/qt/widgets/seitenleisten/panel/schreib_leerzustand.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreib_leerzustand.py`
 
 Leerzustand der Schreibhilfe: ein dezentes Symbol, die Meldung („Noch nicht geprüft.“) und ein kurzer Hinweis – mittig im Ergebnisbereich statt
 
@@ -16261,7 +16261,7 @@ Leerzustand der Schreibhilfe: ein dezentes Symbol, die Meldung („Noch nicht ge
   - `_bild_setzen()`
   - `changeEvent(e)`
 
-### `vcl/qt/widgets/seitenleisten/panel/schreib_panel.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreib_panel.py`
 
 Bereich „Schreibhilfe“ der Seitenleiste: die Karten für Funde, Vorschläge und Hinweise.
 
@@ -16289,7 +16289,7 @@ Bereich „Schreibhilfe“ der Seitenleiste: die Karten für Funde, Vorschläge 
   - `_ende()`
   - `_weg()`
 
-### `vcl/qt/widgets/seitenleisten/panel/seitenleiste.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/seitenleiste.py`
 
 Die Schreibhilfe-Seitenleiste: Prüfen, Wellen/Vorhersage/AutoKorr, Funde, „Für wen?“, KI-Knöpfe.
 
@@ -16309,14 +16309,14 @@ Die Schreibhilfe-Seitenleiste: Prüfen, Wellen/Vorhersage/AutoKorr, Funde, „F�
   - `_alle()`
   - `welche_hilfe()`
 
-## `vcl/qt/widgets/seitenleisten/panel/schreibhilfe`
+## `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe`
 
-### `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/__init__.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe/__init__.py`
 
-Tür des Pakets ``vcl.qt.widgets.seitenleisten.panel.schreibhilfe``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
+Tür des Pakets ``vcl.oberflaeche.widgets.seitenleisten.panel.schreibhilfe``: alle öffentlichen Namen seiner Dateien. Aufrufer außerhalb des Pakets importieren nur von hier.
 
 
-### `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/format.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe/format.py`
 
 Seitenleiste, Teil Formatierung: die Formatflächen für Text, Texteffekte, Objekt, Bild, Diagramm und SmartArt zeigen und auffrischen.
 
@@ -16340,7 +16340,7 @@ Seitenleiste, Teil Formatierung: die Formatflächen für Text, Texteffekte, Obje
   - `zeige_smartartformat(werte, anwenden, bild_wunsch)`
   - `_format_schliessen()` — Den Bereich „Formatierung“ schließen: zurück zur Schreibhilfe, der Knopf der Unterfunktion verschwindet.
 
-### `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/funde.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe/funde.py`
 
 Seitenleiste, Teil Schreibhilfe: Vorschläge und Funde als Karten zeigen, Hinweise und der leere Zustand.
 
@@ -16352,7 +16352,7 @@ Seitenleiste, Teil Schreibhilfe: Vorschläge und Funde als Karten zeigen, Hinwei
   - `_leerzustand(titel, hinweis)` — Der Leerzustand des Ergebnisbereichs: Symbol, Meldung und kurzer Hinweis, mittig (``self.meldung`` ist die Beschriftung mit der Meldung).
   - `_leer(text)`
 
-### `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/ki.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe/ki.py`
 
 Seitenleiste, Teil KI: Verbindung zum KI-Dienst, Schalter und Thema nachziehen, lokale Modelle (Ollama) erkennen.
 
@@ -16364,7 +16364,7 @@ Seitenleiste, Teil KI: Verbindung zum KI-Dienst, Schalter und Thema nachziehen, 
   - `_ollama_pruefen()`
   - `_ollama_da(modelle)`
 
-### `vcl/qt/widgets/seitenleisten/panel/schreibhilfe/unterfunktionen.py`
+### `vcl/oberflaeche/widgets/seitenleisten/panel/schreibhilfe/unterfunktionen.py`
 
 Seitenleiste, Teil Unterfunktionen: Zusatzbefehle ausführen und Unterfenster als Seiten zeigen und schließen.
 
@@ -16376,14 +16376,14 @@ Seitenleiste, Teil Unterfunktionen: Zusatzbefehle ausführen und Unterfenster al
   - `unterfunktion_zeigen()` — Zur offenen Unterfunktion zurückkehren (nach einem Abstecher in einen anderen Bereich).
   - `unterfunktion_schliessen()` — Die offene Unterfunktion schließen, wie ihr Knopf „Schließen“ in der Titelzeile.
 
-## `vcl/qt/widgets/seitenleisten/vorlagen`
+## `vcl/oberflaeche/widgets/seitenleisten/vorlagen`
 
-### `vcl/qt/widgets/seitenleisten/vorlagen/__init__.py`
+### `vcl/oberflaeche/widgets/seitenleisten/vorlagen/__init__.py`
 
 Vorlagenbausteine.
 
 
-### `vcl/qt/widgets/seitenleisten/vorlagen/formatvorlagen_bereich.py`
+### `vcl/oberflaeche/widgets/seitenleisten/vorlagen/formatvorlagen_bereich.py`
 
 Der Bereich „Formatvorlagen und Formatierung“ (Start ▸ Einstellungen) als Baustein — wie der Bereich der Vorlage in der rechten Seitenleiste:
 
@@ -16400,7 +16400,7 @@ Der Bereich „Formatvorlagen und Formatierung“ (Start ▸ Einstellungen) als 
   - `_neu_vorlage()`
   - `_formatierung_loeschen()`
 
-### `vcl/qt/widgets/seitenleisten/vorlagen/vorlagen_chips.py`
+### `vcl/oberflaeche/widgets/seitenleisten/vorlagen/vorlagen_chips.py`
 
 Zwei kleine Bausteine für Erstellen-Fenster (Schnelle KI-Aktion, KI-Assistent): Vorlagen-Chips und ein aufklappbarer Bereich.
 
@@ -16412,7 +16412,7 @@ Zwei kleine Bausteine für Erstellen-Fenster (Schnelle KI-Aktion, KI-Assistent):
   - `__init__(titel, parent)`
   - `umschalten(an)`
 
-### `vcl/qt/widgets/seitenleisten/vorlagen/vorlagen_galerie.py`
+### `vcl/oberflaeche/widgets/seitenleisten/vorlagen/vorlagen_galerie.py`
 
 Die Seite „Neu“: leeres Dokument direkt starten oder Standard- und eigene Vorlagen getrennt durchsuchen.
 
@@ -16444,14 +16444,14 @@ Die Seite „Neu“: leeres Dokument direkt starten oder Standard- und eigene Vo
   - `_ordner_oeffnen()`
   - `neu_lesen()` — Der Ordner wird bei jedem Öffnen der Seite neu gelesen.
 
-## `vcl/qt/widgets/statusleiste`
+## `vcl/oberflaeche/widgets/statusleiste`
 
-### `vcl/qt/widgets/statusleiste/__init__.py`
+### `vcl/oberflaeche/widgets/statusleiste/__init__.py`
 
 Paket.
 
 
-### `vcl/qt/widgets/statusleiste/ansichtswahl.py`
+### `vcl/oberflaeche/widgets/statusleiste/ansichtswahl.py`
 
 Ansichtswahl der Statusleiste: je Dokumentansicht ein Symbolknopf (Drucklayout, Gliederung, Lesemodus, Weblayout); genau einer ist gedrückt.
 
@@ -16459,7 +16459,7 @@ Ansichtswahl der Statusleiste: je Dokumentansicht ein Symbolknopf (Drucklayout, 
   - `__init__(eltern)`
   - `zeigen(kennung)` — Drückt den Knopf der geltenden Ansicht, ohne eine Aktion auszulösen.
 
-### `vcl/qt/widgets/statusleiste/statusleiste.py`
+### `vcl/oberflaeche/widgets/statusleiste/statusleiste.py`
 
 Statusleiste: Meldung, Wörter/Zeichen, Seite; rechts Ansichtswahl, Einpassen, Zoom (Anzeige mit Klappe, − Regler +) und Vollbild.
 
@@ -16472,7 +16472,7 @@ Statusleiste: Meldung, Wörter/Zeichen, Seite; rechts Ansichtswahl, Einpassen, Z
   - `zoom_zeigen(faktor)`
   - `ansicht_zeigen(kennung, vollbild, augenschutz)` — Zeigt die geltende Dokumentansicht, den Vollbild-Zustand und den Augenschutz an den Knöpfen, ohne eine Aktion auszulösen.
 
-### `vcl/qt/widgets/statusleiste/zoomklappe.py`
+### `vcl/oberflaeche/widgets/statusleiste/zoomklappe.py`
 
 Zoom-Klappe der Statusleiste („Zoomfaktor“): feste Stufen, Seitenbreite, ganze Seite und ein Prozentfeld. Die Zeilen stehen Qt-frei in
 

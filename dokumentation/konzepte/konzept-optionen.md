@@ -62,7 +62,7 @@ Heute (siehe Bildschirmfoto): „Thema der Benutzeroberfläche“ als Klappliste
 - **Ohne Optionen erreichbar:** ein Eintrag im Hauptmenü (*Ansicht ▸ Hell/Dunkel wechseln*), ein Knopf in der Statusleiste und ein Tastenkürzel (Vorschlag: Strg+Umschalt+D). Alle drei zeigen denselben Zustand (ein Schalter, mehrere Stellen, wie heute).
 - **Sofort sichtbar**, kein Neustart, und der Zustand wird gemerkt.
 - **Stil der Registerkarte** und **Farbe der Symbolleiste als Hintergrund** wandern nach „Weitere Einstellungen“ der Seite Anzeige; sie ändern nur Feinheiten.
-- Die Farbe selbst kommt aus der Palette des Baukastens (`vcl/qt/widgets/bausteine/farben/`, kein Fremdbestand), Kontrast in beiden Modi mindestens 4,5:1.
+- Die Farbe selbst kommt aus der Palette des Baukastens (`vcl/oberflaeche/widgets/bausteine/farben/`, kein Fremdbestand), Kontrast in beiden Modi mindestens 4,5:1.
 
 ## Barrierefreiheit (verbindlich für den Umbau)
 
@@ -76,8 +76,8 @@ Heute (siehe Bildschirmfoto): „Thema der Benutzeroberfläche“ als Klappliste
 
 ## Umsetzung (modular, bestehende Bausteine)
 
-- Rahmen und Seiten bleiben in `vcl/qt/widgets/dialoge/optionen/optionen.py` und `vcl/qt/widgets/dialoge/optionen_seiten/`; die Seiten werden zusammengelegt, Schalter behalten ihre Schlüssel im Speicher (Einstellungsdatei bleibt kompatibel, nichts geht verloren, auch Gestrichenes behält seinen Standardwert).
-- Eingeklappte Gruppe, Erklärzeile und Suchfeld als neue Bausteine im Baukasten (`vcl/qt/widgets/bausteine/`), damit auch andere Dialoge sie nutzen.
+- Rahmen und Seiten bleiben in `vcl/oberflaeche/widgets/dialoge/optionen/optionen.py` und `vcl/oberflaeche/widgets/dialoge/optionen_seiten/`; die Seiten werden zusammengelegt, Schalter behalten ihre Schlüssel im Speicher (Einstellungsdatei bleibt kompatibel, nichts geht verloren, auch Gestrichenes behält seinen Standardwert).
+- Eingeklappte Gruppe, Erklärzeile und Suchfeld als neue Bausteine im Baukasten (`vcl/oberflaeche/widgets/bausteine/`), damit auch andere Dialoge sie nutzen.
 - Reihenfolge: (1) Schalter-Inventur mit Entscheidung behalten/streichen/verschieben, (2) Rahmen mit 6 Seiten und Suche, (3) Seiten nacheinander umziehen, (4) Barrierefreiheits-Prüfung per Tastatur und mit großer Schrift, (5) `dokumentation/architektur/aufbau-optionen.md` und `dokumentation/benutzerhandbuch/einstellungen.md` nachziehen.
 - Tests nur gezielt: Optionen-Dialog, Suche, Speicher-Schlüssel unverändert; Volltest erst am Schluss wegen der Änderung an einer zentralen Oberfläche.
 

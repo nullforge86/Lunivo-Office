@@ -10,7 +10,7 @@ Insgesamt hat das Band zehn Reiter, von denen anfangs acht sichtbar sind. *Datei
 3. Galerien zeigen im Band weniger Kacheln (`"kacheln": N` in der Gruppe), alle Einträge bleiben im ▾-Menü erreichbar. Die Formatvorlagen stehen in zwei Spalten (`"spalten": 2`).
 4. Einige Gruppen sind zusammengelegt (Start ▸ Bearbeiten, Texttools ▸ Effekte).
 
-Außerdem sind das Feld *Diagrammbereich* und die Liste *Anzeige zur Überprüfung* schmaler, ihre Aufklappliste bleibt aber breit. Neue Kurztexte für Knöpfe stehen in `KURZ` (`vcl/qt/widgets/ribbon/band_leiste.py`).
+Außerdem sind das Feld *Diagrammbereich* und die Liste *Anzeige zur Überprüfung* schmaler, ihre Aufklappliste bleibt aber breit. Neue Kurztexte für Knöpfe stehen in `KURZ` (`vcl/oberflaeche/widgets/ribbon/band_leiste.py`).
 
 Die Bäume weiter unten zeigen die Gruppen jedes Reiters und ihre Knöpfe. Was unter einem Knopf eingerückt steht, sind feste Menüpunkte. Viele Knöpfe mit ▾ öffnen zusätzlich ein Klappmenü, dessen Einträge das Programm erst zur Laufzeit erzeugt. Die stehen hier nicht einzeln.
 
@@ -177,7 +177,7 @@ EINFÜGEN
 
 ## Seitenlayout
 
-![Reiter Seitenlayout mit zwei Textspalten](../../ressourcen/bilder/qt-spalten.png)
+![Reiter Seitenlayout mit zwei Textspalten](../../ressourcen/bilder/spalten.png)
 
 ```
 SEITENLAYOUT
@@ -384,7 +384,7 @@ ANSICHT
 
 ## Abschnitt
 
-![Reiter Abschnitt: Abschnitt 2 beginnt vor „Sehr geehrte Damen und Herren“, die Seite des Abschnitts steht im Querformat](../../ressourcen/bilder/qt-abschnitte.png)
+![Reiter Abschnitt: Abschnitt 2 beginnt vor „Sehr geehrte Damen und Herren“, die Seite des Abschnitts steht im Querformat](../../ressourcen/bilder/abschnitte.png)
 
 ```
 ABSCHNITT

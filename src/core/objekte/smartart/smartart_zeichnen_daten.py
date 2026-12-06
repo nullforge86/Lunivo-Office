@@ -1,4 +1,4 @@
-"""Smartart zeichnen daten: aus ``vcl.qt.rendering.smartart.smartart_zeichnen`` herausgelöst."""
+"""Smartart zeichnen daten: aus ``vcl.oberflaeche.rendering.smartart.smartart_zeichnen`` herausgelöst."""
 from __future__ import annotations
 
 from core.diagramme.formatierung import schrift_aus

@@ -1,4 +1,4 @@
-"""Textfx daten: aus ``vcl.qt.rendering.wordart.textfx`` herausgelöst."""
+"""Textfx daten: aus ``vcl.oberflaeche.rendering.wordart.textfx`` herausgelöst."""
 from __future__ import annotations
 import json
 import math

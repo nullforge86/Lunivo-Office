@@ -2,7 +2,7 @@
 
 Gezeichnet wird die PDF von ``filter/pdf/pdf_ausgabe.py`` (dieselbe Layoutberechnung und derselbe Renderer wie Zeichenfläche, Druck und Vorschau). Dieser
 Dienst übersetzt die Wahl in Seitenbereich und Dokument, schneidet für „Markierung“ das Dokument zu und verschlüsselt die fertige Datei mit pypdf (AES-256).
-Das Fenster dazu liegt in ``vcl/qt/widgets/dialoge/dokument/pdf_export.py``; es kennt nur ``PdfWahl``.
+Das Fenster dazu liegt in ``vcl/oberflaeche/widgets/dialoge/dokument/pdf_export.py``; es kennt nur ``PdfWahl``.
 """
 from __future__ import annotations
 

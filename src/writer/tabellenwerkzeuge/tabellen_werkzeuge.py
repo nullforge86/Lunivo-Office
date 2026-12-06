@@ -5,7 +5,7 @@ from writer.werkzeugleisten.reiter import k as _k
 
 
 # Aufgebaut wie „Einfügen“: zuerst je Gruppe ein Gruppen-Icon, nach dem Klick die Befehle der Gruppe. Die Menüs „Einfügen“ und „Löschen“ kommen aus
-# ``vcl/qt/widgets/tabellenwerkzeuge/tabellenaktionen.py`` (dieselbe Definition wie Mini-Leiste und Kontextmenü)
+# ``vcl/oberflaeche/widgets/tabellenwerkzeuge/tabellenaktionen.py`` (dieselbe Definition wie Mini-Leiste und Kontextmenü)
 TABELLENTOOLS = {"name": "Tabellentools", "kontext": "tabelle", "uebersicht": True, "gruppen": [
     {"name": "Tabelle", "symbol": "tabelle", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
         _k("tabelleEigenschaften", "Tabelleneigenschaften", "tabelleEigenschaften", text=True),

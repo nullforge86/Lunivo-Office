@@ -1,4 +1,4 @@
-"""Bildeffekte daten: aus ``vcl.qt.rendering.formen.bildbearbeitung.bildeffekte`` herausgelöst."""
+"""Bildeffekte daten: aus ``vcl.oberflaeche.rendering.formen.bildbearbeitung.bildeffekte`` herausgelöst."""
 from __future__ import annotations
 import math
 from core.formatierung.farben import Farbe
@@ -7,7 +7,7 @@ from core.formatierung.farben import Farbe
 PX_PT = 96.0 / 72.0
 
 
-# Dieselben Schlüssel wie bei den Texteffekten (vcl/qt/rendering/wordart/textfx.py), damit Voreinstellungen und Regler gemeinsam genutzt werden
+# Dieselben Schlüssel wie bei den Texteffekten (vcl/oberflaeche/rendering/wordart/textfx.py), damit Voreinstellungen und Regler gemeinsam genutzt werden
 VORGABE = {"schatten": {"farbe": Farbe.SCHWARZ, "transparenz": 60, "groesse": 100, "weich": 4.0, "abstand": 4.0, "winkel": 45},
            "reflektion": {"groesse": 50, "transparenz": 50, "weich": 0.5, "abstand": 0.0},
            "leuchten": {"farbe": Farbe.BLAU, "groesse": 8.0, "transparenz": 60},

@@ -1,4 +1,4 @@
-"""Sprechblasen modell: aus ``vcl.qt.rendering.formen.seite.sprechblasen`` herausgelöst."""
+"""Sprechblasen modell: aus ``vcl.oberflaeche.rendering.formen.seite.sprechblasen`` herausgelöst."""
 from __future__ import annotations
 from dataclasses import dataclass
 from core.dokument.modell import AUTOR_FARBEN

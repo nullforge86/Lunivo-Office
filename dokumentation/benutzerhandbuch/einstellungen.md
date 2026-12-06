@@ -13,7 +13,7 @@ Die **Optionen** öffnest du über `☰ Menü → Optionen` oder mit **F9**. Lin
 
 Die Suche findet auch Einstellungen in Gruppen, die gerade eingeklappt sind. Wie die Seiten aufgebaut sind, steht in [Aufbau der Optionen](../architektur/aufbau-optionen.md).
 
-![Optionen, Seite Schreiben: Standardschrift und -größe, Prüfung, AutoKorrektur](../../ressourcen/bilder/qt-optionen-schriften.png)
+![Optionen, Seite Schreiben: Standardschrift und -größe, Prüfung, AutoKorrektur](../../ressourcen/bilder/optionen-schriften.png)
 
 ## Dokumentkennwort
 

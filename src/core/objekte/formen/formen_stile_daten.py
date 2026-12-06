@@ -1,4 +1,4 @@
-"""Formen stile daten: aus ``vcl.qt.rendering.formen.bedienung.formen_stile`` herausgelöst."""
+"""Formen stile daten: aus ``vcl.oberflaeche.rendering.formen.bedienung.formen_stile`` herausgelöst."""
 from __future__ import annotations
 
 

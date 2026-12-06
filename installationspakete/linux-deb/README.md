@@ -15,7 +15,7 @@ sudo apt remove lunivo-office                        # saubere Deinstallation; B
 Desktop-Verknüpfung: Unter Debian/Ubuntu liegt der Menüeintrag im Anwendungsmenü; eine Verknüpfung auf dem Desktop legt man per Rechtsklick „Zum Desktop hinzufügen“ an (Pakete dürfen keine Dateien in Benutzerordner schreiben).
 
 Ohne Installation: `Lunivo-Office_VERSION_linux-portable.tar.gz` entpacken und `lunivo-office/lunivo-office` starten.
-Aus dem Quellcode: `./skripte/starten-qt.sh`.
+Aus dem Quellcode: `./skripte/starten.sh`.
 Benutzerdaten: `~/.config/lunivo`, `~/.local/share/Lunivo/Lunivo Writer`, `~/.cache/Lunivo/Lunivo Writer`.
 Alle Wege für alle Systeme: `dokumentation/benutzerhandbuch/installation.md`.
 

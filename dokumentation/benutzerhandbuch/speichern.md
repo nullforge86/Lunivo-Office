@@ -1,6 +1,6 @@
 # Speichern, Dateiformate und Datensicherheit
 
-Hier steht alles zu den Dateiformaten, zum Speichern und zu den bekannten Grenzen an einer Stelle. Der zugehörige Code liegt in `src/framework/dokumentverwaltung/dateizugriff/` (Formate, Laden, Speichern und der sichere Schreibweg), in `src/filter/` (die Formate selbst) und in `src/vcl/qt/fenster/dateien/` (Oberfläche).
+Hier steht alles zu den Dateiformaten, zum Speichern und zu den bekannten Grenzen an einer Stelle. Der zugehörige Code liegt in `src/framework/dokumentverwaltung/dateizugriff/` (Formate, Laden, Speichern und der sichere Schreibweg), in `src/filter/` (die Formate selbst) und in `src/vcl/oberflaeche/fenster/dateien/` (Oberfläche).
 
 Lunivo liest und schreibt alle unterstützten Formate selbst. Beim Öffnen und Speichern startet es kein anderes Office-Programm im Hintergrund.
 ## Formate

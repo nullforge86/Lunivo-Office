@@ -1,4 +1,4 @@
-"""Muster daten: aus ``vcl.qt.rendering.formen.flaechen.muster`` herausgelöst."""
+"""Muster daten: aus ``vcl.oberflaeche.rendering.formen.flaechen.muster`` herausgelöst."""
 from __future__ import annotations
 from core.formatierung.farben import Farbe
 from core.formatierung.fuellung.musterschluessel import MUSTER

@@ -1,4 +1,4 @@
-"""Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``vcl/qt/rendering/formen/grundlagen/geometrie.py``."""
+"""Eigene Geometrie ohne Qt: Maße in Bildpunkten (96 dpi), y wächst nach unten. Umrechnung zu und von Qt: ``vcl/oberflaeche/rendering/formen/grundlagen/geometrie.py``."""
 from core.geometrie.margins import Margins
 from core.geometrie.point import Point
 from core.geometrie.rect import Rect

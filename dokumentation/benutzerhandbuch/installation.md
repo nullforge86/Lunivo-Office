@@ -6,9 +6,9 @@ Lunivo Writer gibt es für Linux, Windows und macOS. Ob wirklich jede Funktion a
 |---|---|---|---|
 | Installieren | `.deb`-Paket | `Setup.exe` | `.dmg` |
 | Ohne Installation ausprobieren | portables `tar.gz` | portables `zip` | portables `zip` mit der App |
-| Aus dem Quellcode starten | `./skripte/starten-qt.sh` | `python main.py` | `python3 main.py` |
+| Aus dem Quellcode starten | `./skripte/starten.sh` | `python main.py` | `python3 main.py` |
 
-Installationspakete und portable Archive bringen Python und alle nötigen Python-Bibliotheken mit. Unter Linux brauchst du eventuell noch ein paar Systembibliotheken für Qt, die stehen weiter unten. Gebaut werden die Pakete in GitHub Actions. Du findest sie als Artefakte des Laufs „Installationspakete bauen“ und bei einem Release als Release-Dateien. Wie der Bau funktioniert, steht in `installationspakete/README.md`.
+Installationspakete und portable Archive bringen Python und alle nötigen Python-Bibliotheken mit. Unter Linux brauchst du eventuell noch ein paar Systembibliotheken für die Oberfläche, die stehen weiter unten. Gebaut werden die Pakete in GitHub Actions. Du findest sie als Artefakte des Laufs „Installationspakete bauen“ und bei einem Release als Release-Dateien. Wie der Bau funktioniert, steht in `installationspakete/README.md`.
 
 ## Linux (Debian, Ubuntu, Mint)
 
@@ -33,7 +33,7 @@ tar -xzf Lunivo-Office_0.1.0_linux-portable.tar.gz
 ./lunivo-office/lunivo-office
 ```
 
-Den entpackten Ordner kannst du hinlegen, wo du willst. Zum Entfernen löschst du ihn einfach. Die Qt-Bibliotheken müssen auf dem System vorhanden sein:
+Den entpackten Ordner kannst du hinlegen, wo du willst. Zum Entfernen löschst du ihn einfach. Die Bibliotheken für die Oberfläche müssen auf dem System vorhanden sein:
 
 ```bash
 sudo apt install libxcb-cursor0 libegl1 libgl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-image0 libxcb-keysyms1 libxcb-render-util0 libxcb-shape0
@@ -45,16 +45,16 @@ Dafür brauchst du Python 3.12 oder neuer. Das Startskript legt im Projektordner
 
 ```bash
 sudo apt install python3 python3-venv libxcb-cursor0 libegl1 libxkbcommon-x11-0 libxcb-icccm4 libxcb-keysyms1 libxcb-shape0
-./skripte/starten-qt.sh
+./skripte/starten.sh
 ```
 
 Beim ersten Start lädt das Skript die Abhängigkeiten aus `requirements.txt` herunter. Nur dieses eine Mal ist eine Internetverbindung nötig. Du kannst auch gleich eine Datei mitgeben:
 
 ```bash
-./skripte/starten-qt.sh brief.docx
+./skripte/starten.sh brief.docx
 ```
 
-`./skripte/starten-qt.sh --eintrag` trägt Lunivo ins Anwendungsmenü ein. `./skripte/starten-qt.sh --weg` nimmt den Eintrag wieder heraus. Die virtuelle Umgebung und deine Dokumente bleiben dabei, wo sie sind.
+`./skripte/starten.sh --eintrag` trägt Lunivo ins Anwendungsmenü ein. `./skripte/starten.sh --weg` nimmt den Eintrag wieder heraus. Die virtuelle Umgebung und deine Dokumente bleiben dabei, wo sie sind.
 
 ## Windows
 
@@ -106,7 +106,7 @@ Auch hier brauchst du die ersten beiden Zeilen nur beim ersten Mal.
 
 ## Was sich je nach System unterscheidet
 
-Jedes Paket wird auf dem System gebaut, für das es gedacht ist. Die Python-Paketverwaltung holt dabei für jede Bibliothek (Qt, Schriftsatz, Übersetzung) genau die passende Fassung, und der Bau packt sie fest ins Paket. Beim Installieren wird also nichts mehr erkannt oder nachgeladen. Im Windows-Paket stecken die Windows-Bibliotheken schon drin.
+Jedes Paket wird auf dem System gebaut, für das es gedacht ist. Die Python-Paketverwaltung holt dabei für jede Bibliothek (Oberfläche, Schriftsatz, Übersetzung) genau die passende Fassung, und der Bau packt sie fest ins Paket. Beim Installieren wird also nichts mehr erkannt oder nachgeladen. Im Windows-Paket stecken die Windows-Bibliotheken schon drin.
 
 Wo es gerade läuft, erkennt das Programm erst beim Start selbst (Modul `system.pfade`) und wählt danach seine Ordner:
 
