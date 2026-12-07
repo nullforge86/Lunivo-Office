@@ -1,4 +1,4 @@
-"""RTF-Formen schreiben (Gegenstück zu ``rtf/formen``): ``{\\shp{\\*\\shpinst … {\\sp{\\sn Name}{\\sv Wert}} {\\shptxt …}}}``, Qt-frei.
+"""RTF-Formen schreiben (Gegenstück zu ``rtf/formen``): ``{\\shp{\\*\\shpinst … {\\sp{\\sn Name}{\\sv Wert}} {\\shptxt …}}}``.
 
 Formen, Textfelder, WordArt-Text und Bildrahmen werden als eigenständige Formen am Absatz geschrieben; eine Gruppe wird in ihre Teile zerlegt (RTF kennt Gruppen nur mit
 eigener Gruppenstruktur, die Word nicht verlangt). Was RTF nicht ausdrückt, steht im Bericht: Mustervorlagen werden zum Raster, Bildfüllungen entfallen."""

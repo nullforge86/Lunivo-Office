@@ -27,4 +27,11 @@ __pycache__/
 /werkzeuge/erstellung/arbeitsplan_bauen.py
 /dokumentation/entwicklung/pruefung-illustrationen.md
 /tests.zip
-/tests.zip
+
+# Interne Arbeitsunterlagen: nur lokal
+/dokumentation/architektur/qt-entkopplung.md
+/dokumentation/architektur/dropdown-architektur.md
+/dokumentation/architektur/dropdown-bestand.md
+/dokumentation/entwicklung/interne-funktionen.md
+/dokumentation/konzepte/optimierungspotenzial.md
+/dokumentation/konzepte/konzept-optionen.md

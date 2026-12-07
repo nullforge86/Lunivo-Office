@@ -1,4 +1,4 @@
-"""Die Schlüssel der Füllmuster (Prozentraster und Linienmuster) und ihre Namen in DOCX/OOXML — Qt-frei, für Oberfläche, DOCX und ODT gemeinsam.
+"""Die Schlüssel der Füllmuster (Prozentraster und Linienmuster) und ihre Namen in DOCX/OOXML, für Oberfläche, DOCX und ODT gemeinsam.
 
 Ein Muster ist ein Schlüssel (``pct25``, ``dunkel_h`` …); ``rein`` ist die volle Farbe. In einer Absatzschattierung (``w:shd``) heißen die Werte ``pct25``,
 ``horzStripe`` …; in einer Mustervorgabe einer Form (``a:pattFill``) ``pct25``, ``dkHorz`` …: ``OOXML_SHD`` und ``OOXML_PATT`` halten beide.

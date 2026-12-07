@@ -1,4 +1,4 @@
-"""Kopf- und Fußzeile einer Seite zeichnen, ohne Qt: Textstücke mit eigener Schrift, Farbe, Unterstreichen, Durchstreichen und Hervorheben, Zeile für Zeile ausgerichtet, vertikal in der
+"""Kopf- und Fußzeile einer Seite zeichnen: Textstücke mit eigener Schrift, Farbe, Unterstreichen, Durchstreichen und Hervorheben, Zeile für Zeile ausgerichtet, vertikal in der
 Zeilenhöhe zentriert. Kopf-/Fußzeilen mit Texteffekten (Schatten, Kontur …) zeichnet weiter der Editor (``False`` als Ergebnis).
 
 ``kopf_fuss`` liefert die Seitenräume: ``einr.kopf_fuss(n, angezeigt)`` → (Kopf, Fuß) mit ``is_empty()``, ``text``, ``laeufe()``, ``fmt`` und ``align``."""

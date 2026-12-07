@@ -1,5 +1,5 @@
 """Lokale Dokumentensuche: Dateien aus vom Benutzer freigegebenen Ordnern in Abschnitte zerlegen, mit SQLite FTS5 durchsuchbar machen
-und die besten Abschnitte der KI als Quellen mitgeben. Kein Qt, keine Cloud, kein Hintergrundprozess — der Index wird nur beim Suchen
+und die besten Abschnitte der KI als Quellen mitgeben. Keine Cloud, kein Hintergrundprozess — der Index wird nur beim Suchen
 (mit Zeitgrenze) oder auf Knopfdruck aktualisiert.
 
 Sicherheit: gelesen wird ausschließlich unterhalb der freigegebenen Ordner; symbolische Links werden nicht verfolgt, versteckte Ordner

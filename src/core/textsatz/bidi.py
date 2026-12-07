@@ -1,4 +1,4 @@
-"""Bidirektionaler Text (Unicode-Algorithmus UAX #9, ohne Qt und ohne fremde Bibliothek): Ebenen der Zeichen eines Absatzes und die Anzeigereihenfolge
+"""Bidirektionaler Text (Unicode-Algorithmus UAX #9, ohne fremde Bibliothek): Ebenen der Zeichen eines Absatzes und die Anzeigereihenfolge
 einer Zeile.
 
 Umgesetzt sind die schwachen Regeln W1–W7, die neutralen Regeln N1–N2 und die impliziten Ebenen I1–I2 sowie die Zeilenregeln L1 und L2. Ausdrückliche

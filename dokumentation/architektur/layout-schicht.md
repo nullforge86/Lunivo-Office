@@ -1,6 +1,6 @@
 # Layout-Schicht
 
-Die Layout-Schicht verteilt das Qt-freie `Dokument` auf Seiten. Sie liegt komplett in `src/core/layout/` und liest das Modell nur, verändert es also nie.
+Die Layout-Schicht verteilt das `Dokument` auf Seiten. Sie liegt komplett in `src/core/layout/` und liest das Modell nur, verändert es also nie.
 
 ## Bestandteile
 

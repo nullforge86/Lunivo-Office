@@ -120,7 +120,7 @@ class Ausgabe:
         return AN.ausgabe_als_pdf(self._nummer, ziel, seiten)
 
     def _seite_malen(self, p: QPainter, n: int, wasserzeichen: str = "") -> None:
-        """Die Seite ``n`` ist vom Kern gerendert (ohne Qt) und wird hier nur auf den Zeichner gelegt; Auflösung nach dem Maßstab des Zeichners (höchstens 300 dpi).
+        """Die Seite ``n`` ist vom Kern gerendert und wird hier nur auf den Zeichner gelegt; Auflösung nach dem Maßstab des Zeichners (höchstens 300 dpi).
         ``wasserzeichen`` (Bildexport): schräg und blass über die Seite, vom Kern mitgezeichnet."""
         t = p.worldTransform()
         faktor = max(0.1, min(300.0 / 96.0, math.hypot(t.m11(), t.m12())))

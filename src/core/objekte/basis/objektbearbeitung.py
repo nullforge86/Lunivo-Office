@@ -1,5 +1,5 @@
 """Objektoperationen der Sitzung: Bilder, Formen, Textfelder und andere grafische Objekte — im Text oder frei positioniert —
-sowie Textrahmen im Fluss. Ohne Qt."""
+sowie Textrahmen im Fluss."""
 from __future__ import annotations
 
 import dataclasses

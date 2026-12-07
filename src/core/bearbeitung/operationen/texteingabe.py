@@ -1,4 +1,4 @@
-"""Textoperationen der Sitzung: einfügen, löschen, ersetzen, Absätze teilen, suchen. Ohne Qt."""
+"""Textoperationen der Sitzung: einfügen, löschen, ersetzen, Absätze teilen, suchen."""
 from __future__ import annotations
 
 import dataclasses

@@ -6,7 +6,7 @@ Aufruf (trägt Lunivo selbst ein, Reiter „Dokumente“ ▸ „Als KI-Werkzeug 
 
 Der Server liest nur den fertigen Suchindex und nur Treffer aus den mit ``--ordner`` freigegebenen Ordnern; er öffnet keine Dokumente, hat
 keinen Netzzugriff und schreibt nichts. Der Index wird in Lunivo aufgebaut (Reiter „Dokumente“ ▸ „Jetzt indexieren“). Der Start benötigt
-kein Qt und wenig Speicher; Lunivo startet den Server nur für die Dauer einer Frage (siehe ``mcp.py``), jeder Aufruf wird dort erst nach
+wenig Speicher; Lunivo startet den Server nur für die Dauer einer Frage (siehe ``mcp.py``), jeder Aufruf wird dort erst nach
 Rückfrage ausgeführt."""
 from __future__ import annotations
 

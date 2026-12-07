@@ -1,4 +1,4 @@
-"""Wasserzeichen je Abschnitt (Qt-frei): welches Wasserzeichen ein Abschnitt nach „Übernehmen für“ bekommt."""
+"""Wasserzeichen je Abschnitt: welches Wasserzeichen ein Abschnitt nach „Übernehmen für“ bekommt."""
 from __future__ import annotations
 
 UNVERAENDERT = object()          # der Abschnitt behält sein Wasserzeichen

@@ -1,5 +1,5 @@
 """Ansichtswahl der Statusleiste: je Dokumentansicht ein Symbolknopf (Drucklayout, Gliederung, Lesemodus, Weblayout); genau einer ist gedrückt.
-Welche Ansichten es gibt, steht Qt-frei in ``writer.funktionen.ansicht``; die Knöpfe melden nur die gewählte Kennung."""
+Welche Ansichten es gibt, steht in ``writer.funktionen.ansicht``; die Knöpfe melden nur die gewählte Kennung."""
 from __future__ import annotations
 
 from PySide6.QtCore import QObject, Signal

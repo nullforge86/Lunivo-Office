@@ -1,4 +1,4 @@
-"""Die Schemabibliothek (in den Einstellungen gemerkt): lesen, hinzufügen, umbenennen, entfernen. Qt-frei."""
+"""Die Schemabibliothek (in den Einstellungen gemerkt): lesen, hinzufügen, umbenennen, entfernen."""
 from __future__ import annotations
 
 import dataclasses

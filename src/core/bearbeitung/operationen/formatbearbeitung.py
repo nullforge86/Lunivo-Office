@@ -1,4 +1,4 @@
-"""Formatoperationen der Sitzung: Zeichen- und Absatzformat, Formatvorlagen, Listen und Nummerierung. Ohne Qt."""
+"""Formatoperationen der Sitzung: Zeichen- und Absatzformat, Formatvorlagen, Listen und Nummerierung."""
 from __future__ import annotations
 
 import dataclasses

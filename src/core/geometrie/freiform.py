@@ -1,4 +1,4 @@
-"""Freiform ohne Qt: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten) und alles, was mit ihnen gerechnet wird.
+"""Freiform: die Punkte einer Form (Zeichentools ▸ Form bearbeiten ▸ Punkte bearbeiten) und alles, was mit ihnen gerechnet wird.
 
 Eine Freiform trägt ihren Pfad als Liste von Elementen ``[typ, x, y]`` (x, y als Anteil 0..1 des Zeichenrechtecks der Form, also unabhängig von der Größe):
 

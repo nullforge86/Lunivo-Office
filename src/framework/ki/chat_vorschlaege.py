@@ -1,4 +1,4 @@
-"""Welche Aufgaben der Chat vorschlägt — je Zustand (Markierung / Dokument / leeres Dokument). Schicht 1: nur Daten aus ``ki``, kein Qt."""
+"""Welche Aufgaben der Chat vorschlägt — je Zustand (Markierung / Dokument / leeres Dokument). Schicht 1: nur Daten aus ``ki``."""
 from __future__ import annotations
 
 import framework.ki.ki_konfiguration as K_ki_konfiguration

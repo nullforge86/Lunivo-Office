@@ -1,4 +1,4 @@
-"""Formen, Linien, Textrahmen und Gruppen nach ODT schreiben (Gegenstück zu ``odt_formen``), Qt-frei.
+"""Formen, Linien, Textrahmen und Gruppen nach ODT schreiben (Gegenstück zu ``odt_formen``).
 
 Eine Form wird zu ``draw:rect``, ``draw:ellipse``, ``draw:line`` oder ``draw:custom-shape`` (Art ``ooxml-<Name>``, die LibreOffice und Word-Importe kennen), ein Textfeld zu einem
 ``draw:frame`` mit ``draw:text-box``, eine Gruppe zu ``draw:g`` mit allen Teilen. Füllungen: einfarbig, Verlauf (``draw:gradient``), Muster als Schraffur (``draw:hatch``; Prozentmuster als

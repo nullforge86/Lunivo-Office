@@ -1,6 +1,6 @@
 """Orte des Benutzers für Programmdaten, Zwischenspeicher, Einstellungen, nachgeladene Schriften und Vorlagen – je Betriebssystem erkannt.
 
-Direkt über Umgebungsvariablen, ohne Qt:
+Direkt über Umgebungsvariablen:
 
 * Linux: XDG Base Directory – ``$XDG_DATA_HOME`` (Standard ``~/.local/share``), ``$XDG_CACHE_HOME`` (Standard ``~/.cache``),
   ``$XDG_CONFIG_HOME`` (Standard ``~/.config``). Dieselben Orte wie bisher; nichts wird verschoben oder gelöscht.

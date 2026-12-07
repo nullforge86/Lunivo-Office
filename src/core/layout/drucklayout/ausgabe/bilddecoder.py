@@ -1,4 +1,4 @@
-"""Bilder lesen ohne Qt: zuerst über Pillow (alle gängigen Formate, schnell, mit Verkleinerung und EXIF-Drehung); ohne Pillow oder bei einem Fehler über die eigenen Decoder
+"""Bilder lesen: zuerst über Pillow (alle gängigen Formate, schnell, mit Verkleinerung und EXIF-Drehung); ohne Pillow oder bei einem Fehler über die eigenen Decoder
 für PNG (alle Farbtypen und Tiefen, ohne Adam7-Zeilensprung) und sequenzielles JPEG (für die Bildschirmgröße auf 1/2, 1/4 oder 1/8 verkleinert dekodiert).
 Ergebnis: ``(breite, hoehe, bytearray RGBA)`` oder ``None``, wenn das Format nicht gelesen wird."""
 from __future__ import annotations
@@ -16,7 +16,7 @@ _MAX_PIXEL = 24_000_000                                                       # 
 
 
 def _pillow(daten: bytes, ziel_breite: float | None):
-    """Alle gängigen Formate (JPEG auch progressiv, GIF, BMP, WebP, TIFF, PNG mit Zeilensprung …) über Pillow, ohne Qt; ``None``, wenn Pillow fehlt oder das Bild unlesbar ist."""
+    """Alle gängigen Formate (JPEG auch progressiv, GIF, BMP, WebP, TIFF, PNG mit Zeilensprung …) über Pillow; ``None``, wenn Pillow fehlt oder das Bild unlesbar ist."""
     try:
         import io
         from PIL import Image, ImageOps
@@ -41,7 +41,7 @@ def _pillow(daten: bytes, ziel_breite: float | None):
 
 
 def rechteck_abgetastet(bw: int, bh: int, daten, breite: int, hoehe: int, ax: float, cx: float, ay: float, cy: float) -> bytes | None:
-    """Ein deckendes RGBA-Bild bilinear auf ``breite`` × ``hoehe`` Pixel abgetastet (über Pillow, ohne Qt): der Mittelpunkt des Zielpixels (x, y) liegt im
+    """Ein deckendes RGBA-Bild bilinear auf ``breite`` × ``hoehe`` Pixel abgetastet (über Pillow): der Mittelpunkt des Zielpixels (x, y) liegt im
     Bild bei (``ax`` · (x + ½) + ``cx``, ``ay`` · (y + ½) + ``cy``), gezählt in Bildpixeln ab der Bildecke. → RGBA-Bytes; ``None``, wenn Pillow fehlt."""
     try:
         from PIL import Image

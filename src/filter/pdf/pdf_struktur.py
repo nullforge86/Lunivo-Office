@@ -1,4 +1,4 @@
-"""Struktur der PDF-Ausgabe, Qt-frei: Lesezeichen (Gliederung), Kommentar-Notizen, Hyperlinks und Sprungverweise zu Fuß- und Endnoten.
+"""Struktur der PDF-Ausgabe: Lesezeichen (Gliederung), Kommentar-Notizen, Hyperlinks und Sprungverweise zu Fuß- und Endnoten.
 
 ``struktur_sammeln`` liest die Stellen aus dem maßgeblichen ``Dokument`` und dem Ergebnis der Layoutberechnung (``core.layout.Ergebnis``);
 ``struktur_schreiben`` trägt sie mit pypdf in die fertige Datei ein (``QPdfWriter`` kann das nicht selbst). Es gibt keine zweite Dokumentkopie:

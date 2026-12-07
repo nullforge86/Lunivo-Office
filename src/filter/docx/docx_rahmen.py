@@ -1,4 +1,4 @@
-"""DOCX: Absatzrahmen und Seitenrahmen zwischen XML und Dokumentmodell (ohne Qt)."""
+"""DOCX: Absatzrahmen und Seitenrahmen zwischen XML und Dokumentmodell."""
 from __future__ import annotations
 
 from filter.docx.docx_erhalt import Beziehung, W, W_NS, als_text, einsetzen, hat_beziehung

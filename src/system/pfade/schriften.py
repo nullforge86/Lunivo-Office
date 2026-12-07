@@ -1,4 +1,4 @@
-"""Schriftordner des Betriebssystems (Qt-frei). Die Textsatz-Schicht fragt hier, statt selbst nach dem System zu unterscheiden."""
+"""Schriftordner des Betriebssystems. Die Textsatz-Schicht fragt hier, statt selbst nach dem System zu unterscheiden."""
 from __future__ import annotations
 
 import os

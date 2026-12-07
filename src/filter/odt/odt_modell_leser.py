@@ -1,4 +1,4 @@
-"""Gemeinsame Hilfen der ODT-Leser, ohne Qt: Stile (``_Stile``), Seiteneinrichtung samt Kopf-/Fußzeile (``_Leser._seite``), Farbwerte und sicheres XML.
+"""Gemeinsame Hilfen der ODT-Leser: Stile (``_Stile``), Seiteneinrichtung samt Kopf-/Fußzeile (``_Leser._seite``), Farbwerte und sicheres XML.
 
 Gelesen wird ODT in das Dokumentenmodell von ``odt_dokument_leser``; dieses Modul hält nur, was dieser Leser von hier nimmt."""
 from __future__ import annotations
@@ -16,7 +16,7 @@ from core.geometrie import px_to_mm
 from filter.docx import sicheres_xml
 
 class NichtImModell(Exception):
-    """ODT-Inhalt, der noch nicht ohne Qt vollständig übernommen wird."""
+    """ODT-Inhalt, der noch nicht vollständig übernommen wird."""
 
 
 class _Stile:

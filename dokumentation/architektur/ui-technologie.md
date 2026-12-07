@@ -1,13 +1,13 @@
 # UI-Technologie
 
-Lunivo Office ist ein Desktop-Programm aus **Python 3.12 und PySide6 (Qt Widgets)**. HTML, JavaScript, CSS oder WebEngine kommen nicht vor. Qt steht nur in `src/vcl/oberflaeche/`.
+Lunivo Office ist ein Desktop-Programm aus **Python 3.12 und PySide6 (Qt Widgets)**. HTML, JavaScript, CSS oder WebEngine kommen nicht vor.
 
 ## Bausteine
 
 | Bereich | Technik | Ort |
 |---|---|---|
 | Fenster, Dialoge, Seitenleisten | Qt Widgets (`QMainWindow`, `QDialog`, `QWidget`) im Raster (`RasterLayout` auf `QGridLayout`) | `vcl/oberflaeche/fenster/`, `vcl/oberflaeche/widgets/dialoge/`, `vcl/oberflaeche/widgets/seitenleisten/` |
-| Dokumenttext | Qt-freies `Dokument` mit `Bearbeitungssitzung`; Schreibmarke, Auswahl und Eingabe über die eigene Zeichenfläche | `core/dokument`, `core/bearbeitung`, `vcl/oberflaeche/widgets/dokumentansicht/` |
+| Dokumenttext | `Dokument` mit `Bearbeitungssitzung`; Schreibmarke, Auswahl und Eingabe über die eigene Zeichenfläche | `core/dokument`, `core/bearbeitung`, `vcl/oberflaeche/widgets/dokumentansicht/` |
 | Seitenansicht | `LayoutEngine` setzt die Seiten, `DokumentRenderer` zeichnet sie über `RasterZiel`; Qt zeigt nur das fertige Bild | `core/layout/drucklayout/`, `vcl/oberflaeche/widgets/dokumentansicht/ansicht/dokument_ansicht.py` |
 | Registerband | Aufbau aus `system/ressourcen/register.json` und `writer/werkzeugleisten/reiter/`; Befehle gehen über `writer` an das `framework` | `vcl/oberflaeche/widgets/ribbon/`, `writer/werkzeugleisten/` |
 | Gemeinsame Bausteine | Knöpfe, Haken, Optionen, Felder, Rahmen, Menüs, Maße, Farben | `vcl/oberflaeche/widgets/bausteine/`, [baukasten.md](../entwicklung/baukasten.md) |
@@ -28,4 +28,4 @@ DOCX, ODT, RTF und TXT liest und schreibt Lunivo selbst (`src/filter/`), ohne fr
 
 ## Schichten
 
-Aufrufe gehen `vcl/oberflaeche → writer → framework → core`, zurück kommt alles nur über das `framework`. Die Ordnerübersicht steht in [README.md](../README.md), alle Module, Klassen und Funktionen in [interne-funktionen.md](../entwicklung/interne-funktionen.md).
+Aufrufe gehen `vcl/oberflaeche → writer → framework → core`, zurück kommt alles nur über das `framework`. Die Ordnerübersicht steht in [README.md](../README.md).

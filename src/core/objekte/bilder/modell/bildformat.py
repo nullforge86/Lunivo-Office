@@ -1,4 +1,4 @@
-"""Bilddateien erkennen und vermessen, ohne Qt und ohne Bildbibliothek: Format am Dateikopf, Pixelgröße, Seitenverhältnis, gepackte Bilder (SVGZ, EMZ, WMZ).
+"""Bilddateien erkennen und vermessen, ohne Bildbibliothek: Format am Dateikopf, Pixelgröße, Seitenverhältnis, gepackte Bilder (SVGZ, EMZ, WMZ).
 
 Erkannt werden PNG, JPEG, GIF, BMP, TIFF, WebP, SVG, EMF und WMF. Die Größe kommt aus dem Dateikopf (PNG IHDR, JPEG SOF, GIF, BMP, TIFF IFD, WebP VP8/VP8L/VP8X,
 SVG ``width``/``height``/``viewBox``, EMF-Kopf); ``None``, wenn der Kopf sie nicht hergibt. Die Pixel selbst decodiert das Rendering-Backend."""

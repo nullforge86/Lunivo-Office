@@ -1,5 +1,5 @@
 """Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Ausrichtung, Thema, Zeilennummern, Silbentrennung, Textrichtung,
-Absatzabstand. Die festen Werte und die Zustände stehen Qt-frei in ``writer/werkzeugleisten/seitenlayout``."""
+Absatzabstand. Die festen Werte und die Zustände stehen in ``writer/werkzeugleisten/seitenlayout``."""
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten

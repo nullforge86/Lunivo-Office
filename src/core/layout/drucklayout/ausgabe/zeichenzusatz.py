@@ -1,4 +1,4 @@
-"""Zeichenzusätze am Text ohne Qt: Unterstreichungsarten, doppelt Durchgestrichenes, Betonungszeichen, umschlossene Zeichen und Leittext (Ruby), gezeichnet auf eine ``RenderTarget``.
+"""Zeichenzusätze am Text: Unterstreichungsarten, doppelt Durchgestrichenes, Betonungszeichen, umschlossene Zeichen und Leittext (Ruby), gezeichnet auf eine ``RenderTarget``.
 
 Maße in Bildpunkten; ``grundlinie`` ist die y-Koordinate der Schriftlinie, ``groesse`` die Schriftgröße in Bildpunkten."""
 from __future__ import annotations

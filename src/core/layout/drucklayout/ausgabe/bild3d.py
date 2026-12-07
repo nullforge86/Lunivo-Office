@@ -1,4 +1,4 @@
-"""3D-Format und 3D-Drehung von Bildern ohne Qt, als reine Pufferoperationen auf RGBA-Bytes (nicht vormultipliziert).
+"""3D-Format und 3D-Drehung von Bildern, als reine Pufferoperationen auf RGBA-Bytes (nicht vormultipliziert).
 
 * ``extrusion``: die Tiefe des 3D-Formats (die Form nach hinten gestapelt, Material, Beleuchtung, Kontur an Vorder- und Rückseite, unterer Abschluss);
 * ``nachbearbeitet``: oberer Abschluss (Fase, von links oben beleuchtet) und danach die Drehung im Raum mit Perspektive;

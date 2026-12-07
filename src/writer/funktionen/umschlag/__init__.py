@@ -1,4 +1,4 @@
-"""Umschläge: Qt-freie Werte, Eingabezustand und Aktionen der Seitenleiste.
+"""Umschläge: Werte, Eingabezustand und Aktionen der Seitenleiste.
 
 Tür des Pakets: Aufrufer außerhalb importieren ``umschlagwerte``, ``umschlagaktionen`` und ``UmschlagEingaben`` von hier."""
 from writer.funktionen.umschlag import werte as umschlagwerte

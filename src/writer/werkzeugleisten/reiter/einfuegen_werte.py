@@ -1,4 +1,4 @@
-"""Feste Werte des Reiters „Einfügen“ (Qt-frei): Dateitypen, Wasserzeichen-Vorgaben, Symbole, Seitenzahl-AutoTexte und die Schlüssel
+"""Feste Werte des Reiters „Einfügen“: Dateitypen, Wasserzeichen-Vorgaben, Symbole, Seitenzahl-AutoTexte und die Schlüssel
 der zugehörigen Einstellungen."""
 from __future__ import annotations
 

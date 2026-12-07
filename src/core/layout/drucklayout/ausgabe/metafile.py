@@ -1,4 +1,4 @@
-"""Windows-Metafiles (EMF und WMF) ohne Qt: die Datensätze für Linien, Rechtecke, Ellipsen, Pfade, Schrift und Bitmaps werden auf eine ``RenderTarget`` des Kerns gezeichnet.
+"""Windows-Metafiles (EMF und WMF): die Datensätze für Linien, Rechtecke, Ellipsen, Pfade, Schrift und Bitmaps werden auf eine ``RenderTarget`` des Kerns gezeichnet.
 
 Der Interpreter rechnet die Koordinaten selbst durch die Matrix des Metafiles (Weltumwandlung, Fenster → Ansicht, Zielrechteck) und zeichnet Pfade, Text und Bilder.
 Unbekannte Datensätze werden übersprungen; ein Datensatz, der sich nicht lesen lässt, bricht das Bild nicht ab."""

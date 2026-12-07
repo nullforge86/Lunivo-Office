@@ -1,4 +1,4 @@
-"""Aus den Werten des Fensters „Tabelleneigenschaften“ die Änderung bestimmen (Qt-frei): nur was sich unterscheidet."""
+"""Aus den Werten des Fensters „Tabelleneigenschaften“ die Änderung bestimmen: nur was sich unterscheidet."""
 from __future__ import annotations
 
 _RAENDER = ("polster_oben", "polster_unten", "polster_links", "polster_rechts")

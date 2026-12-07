@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Korrektur“ (nur Qt)."""
+"""Bedienelemente der Funktion „Korrektur“."""
 from __future__ import annotations
 
 from .vorschlaege import vorschlaege_fuer

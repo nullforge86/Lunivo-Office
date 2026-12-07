@@ -1,4 +1,4 @@
-"""Tür des Pakets ``writer.funktionen.tabellenstil`` (Qt-frei): Rahmenstift und Rahmenwahl."""
+"""Tür des Pakets ``writer.funktionen.tabellenstil``: Rahmenstift und Rahmenwahl."""
 from __future__ import annotations
 
 from .rahmenwahl import alle_seiten, seiten

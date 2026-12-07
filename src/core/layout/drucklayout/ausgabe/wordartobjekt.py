@@ -1,4 +1,4 @@
-"""WordArt-Objekte mit Text ohne Qt: mehrere Zeilen und Läufe mit eigenem Format (Fett, Kursiv, hoch/tief, Unterstreichung, Hervorhebung, Füllung, Kontur, Schrift, Größe), Listen,
+"""WordArt-Objekte mit Text: mehrere Zeilen und Läufe mit eigenem Format (Fett, Kursiv, hoch/tief, Unterstreichung, Hervorhebung, Füllung, Kontur, Schrift, Größe), Listen,
 Ausrichtung (auch Block und verteilt), Zeilenabstand, Einzug, Leuchten, Schatten und Spiegelung; gesetzt mit der Textsatz-Engine, gezeichnet über Glyphenpfade.
 
 ``wordart_rgba`` liefert das fertige Bild (RGBA); die Textrichtung (senkrecht, gedreht) wendet der Aufrufer am Bild an."""

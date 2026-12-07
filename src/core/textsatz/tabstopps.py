@@ -1,4 +1,4 @@
-"""Tabstopps: Breite jedes Tabulators (links, rechts, zentriert, Dezimalstopp, Standardabstand, hängender Einzug). Ohne Qt."""
+"""Tabstopps: Breite jedes Tabulators (links, rechts, zentriert, Dezimalstopp, Standardabstand, hängender Einzug)."""
 from __future__ import annotations
 
 import math

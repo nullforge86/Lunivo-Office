@@ -1,4 +1,4 @@
-"""Fortlaufende KI-Assistenten: reine Regeln ohne Qt — wann ein Absatz neu geschickt wird, wie gedrosselt wird, was ein Ergebnis wert ist.
+"""Fortlaufende KI-Assistenten: reine Regeln — wann ein Absatz neu geschickt wird, wie gedrosselt wird, was ein Ergebnis wert ist.
 
 Der Dienst (``ki_dienst.KIDienst``) ruft diese Funktionen; hier steht keine Oberfläche und kein Netz.
 """

@@ -1,7 +1,7 @@
-"""Dateien als ``core.dokument.Dokument`` laden — ausschließlich über die Qt-freien Leser (DOCX, ODT, RTF, TXT).
+"""Dateien als ``core.dokument.Dokument`` laden — ausschließlich über die Leser (DOCX, ODT, RTF, TXT).
 
 Es gibt keinen Rückfallweg: Enthält eine Datei etwas, das der Leser noch nicht abbildet, wird das mit einer klaren Meldung gesagt und die Datei nicht
-geöffnet (``DocumentIOError``). Fehlende Fähigkeiten gehören in den jeweiligen Qt-freien Leser, nicht in einen zweiten Weg."""
+geöffnet (``DocumentIOError``). Fehlende Fähigkeiten gehören in den jeweiligen Leser, nicht in einen zweiten Weg."""
 from __future__ import annotations
 
 import os
@@ -53,7 +53,7 @@ def lade_modell(path: str, kennwort: str | None = None) -> ModellGeladen:
 
 
 def _docx(path: str, endung: str, kennwort: str | None) -> ModellGeladen:
-    """DOCX (auch DOTX, DOCM und kennwortgeschützt) mit dem Qt-freien Leser; ohne Rückfall."""
+    """DOCX (auch DOTX, DOCM und kennwortgeschützt) mit dem Leser; ohne Rückfall."""
     import tempfile
     with tempfile.TemporaryDirectory(prefix="lunivo-") as tmp:
         quelle = path

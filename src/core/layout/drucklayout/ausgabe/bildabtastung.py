@@ -1,6 +1,6 @@
 """Abtastung eines Bildes beim Füllen: liefert zu einem Bild und seiner Abbildung die Farbfunktion je Gerätepixel (``shader(x, y) -> RGBA``).
 
-Drei Wege, je nach Verkleinerung und Glättung: nächster Nachbar, bilinear mit einer Abtastung, mehrere Abtastungen je Pixel. Ohne Qt."""
+Drei Wege, je nach Verkleinerung und Glättung: nächster Nachbar, bilinear mit einer Abtastung, mehrere Abtastungen je Pixel."""
 from __future__ import annotations
 
 import math

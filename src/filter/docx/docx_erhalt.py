@@ -1,4 +1,4 @@
-"""Unbekannte DOCX-Eigenschaften im Modell erhalten (ohne Qt).
+"""Unbekannte DOCX-Eigenschaften im Modell erhalten.
 
 Was der Leser nicht in ein Feld des Modells übersetzt, geht nicht verloren: Das Element wird als XML-Text in die Eigenschaft ``docx_roh`` des Formats gelegt
 (Zeichen-, Absatz-, Tabellen-, Zellformat, ``PageSettings.docx_roh``, ``Formatvorlage.zusatz``) und vom Schreiber an der schemagerechten Stelle wieder eingesetzt.

@@ -1,7 +1,7 @@
 """Sitzung: offene Dokumente und das aktive Dokument. Nach außen gibt es nur Nummern (``int``) der Dokumente, nie Kern-Objekte.
 
 Das Framework erzeugt und besitzt die Bearbeitungssitzungen (je Kennung ein privater Datensatz aus Bearbeitungssitzung, Meta und Seite).
-Die Qt-freien Teile von ``anwendung.py`` und ``dokument_verwaltung.py`` kommen schrittweise hierher (Übergang: ``NOCH_NICHT_UMGESTELLT``)."""
+"""
 from __future__ import annotations
 
 from collections.abc import Mapping

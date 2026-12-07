@@ -1,4 +1,4 @@
-"""Vektorbilder aus Textprogrammen (EMF und WMF, Windows-Metafiles): erkennen, Größe bestimmen und vom Kern rastern lassen – ohne Qt.
+"""Vektorbilder aus Textprogrammen (EMF und WMF, Windows-Metafiles): erkennen, Größe bestimmen und vom Kern rastern lassen.
 
 Ausgewertet und gezeichnet wird vom Kern (``core.layout.drucklayout.ausgabe.metafile``); die Oberfläche legt das fertige Rasterbild nur
 auf ihre Zeichenfläche (``vcl.oberflaeche.rendering.formen.bilddateien.vektor_bilder``)."""

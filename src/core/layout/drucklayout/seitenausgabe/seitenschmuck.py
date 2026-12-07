@@ -1,4 +1,4 @@
-"""Seitenschmuck ohne Qt: Seitenfarbe, Seitenrahmen und Wasserzeichen einer Seite in der richtigen Reihenfolge und Schicht (hinter oder vor dem Text)."""
+"""Seitenschmuck: Seitenfarbe, Seitenrahmen und Wasserzeichen einer Seite in der richtigen Reihenfolge und Schicht (hinter oder vor dem Text)."""
 from __future__ import annotations
 
 from core.geometrie import Rect

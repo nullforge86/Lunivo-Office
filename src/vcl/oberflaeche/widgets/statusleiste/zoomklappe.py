@@ -1,4 +1,4 @@
-"""Zoom-Klappe der Statusleiste („Zoomfaktor“): feste Stufen, Seitenbreite, ganze Seite und ein Prozentfeld. Die Zeilen stehen Qt-frei in
+"""Zoom-Klappe der Statusleiste („Zoomfaktor“): feste Stufen, Seitenbreite, ganze Seite und ein Prozentfeld. Die Zeilen stehen in
 ``writer.funktionen.ansicht``; die Klappe meldet nur die Wahl."""
 from __future__ import annotations
 

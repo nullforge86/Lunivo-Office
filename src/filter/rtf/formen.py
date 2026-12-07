@@ -1,4 +1,4 @@
-"""RTF-Formen (``\\shp`` mit ``\\shpinst`` und den Eigenschaften ``\\sp{\\sn Name}{\\sv Wert}``): in das Wörterbuch des Modells übersetzen, Qt-frei.
+"""RTF-Formen (``\\shp`` mit ``\\shpinst`` und den Eigenschaften ``\\sp{\\sn Name}{\\sv Wert}``): in das Wörterbuch des Modells übersetzen.
 
 Geometrie in Twips (``\\shpleft`` …), Farben als BGR-Ganzzahl (``fillColor``), Strichstärke in EMU (``lineWidth``), Winkel als 16.16-Festkomma (``rotation``, ``fillAngle``).
 Ergebnis wie bei DOCX und ODT: ``{"art", "breite", "hoehe", "daten", "ressource"?, "lage"}``; ``lage`` beschreibt die Verankerung (Bezug, Versatz, Umbruch)."""

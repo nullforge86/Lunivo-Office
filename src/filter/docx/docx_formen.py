@@ -1,4 +1,4 @@
-"""DOCX: Formen und Textfelder aus dem XML ins Dokumentmodell lesen (ohne Qt). Schreiben: ``docx_formen_schreiben``; Gruppen: ``docx_gruppen``;
+"""DOCX: Formen und Textfelder aus dem XML ins Dokumentmodell lesen. Schreiben: ``docx_formen_schreiben``; Gruppen: ``docx_gruppen``;
 Rahmen: ``docx_rahmen``; Wasserzeichen: ``docx_wasserzeichen``; Namensräume und Geometrien: ``docx_namensraeume``.
 
 Der native Leser und Schreiber (``docx_dokument_leser``, ``docx_modell_schreiber``) benutzen die Umwandlungen hier. Die Daten haben die Form, die der Renderer

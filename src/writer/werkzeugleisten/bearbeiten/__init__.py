@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Bearbeiten“ (Qt-frei): Anschluss ans Framework und Suchaktionen.
+"""Bedienelemente der Funktion „Bearbeiten“: Anschluss ans Framework und Suchaktionen.
 
 Tür des Pakets: Aufrufer außerhalb importieren nur von hier."""
 from __future__ import annotations

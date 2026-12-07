@@ -1,4 +1,4 @@
-"""Qt-freie Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core.dokument.Dokument``)."""
+"""Ein- und Ausgabe einfacher Textdateien über das Dokumentmodell (``core.dokument.Dokument``)."""
 from __future__ import annotations
 
 from filter.docx import pruefe_dateigroesse

@@ -1,4 +1,4 @@
-"""Mehrstufige Nummerierung („Gliederung nummeriert“: 1. / 1.1. / 1.1.1.): Definitionen, Zählung und Nummerntexte. Qt-frei.
+"""Mehrstufige Nummerierung („Gliederung nummeriert“: 1. / 1.1. / 1.1.1.): Definitionen, Zählung und Nummerntexte.
 
 Die Nummern setzt und zeichnet die Layoutberechnung des Kerns (``core/listen/listen.py``, ``core/layout``); hier stehen die Vorlagen und der Zähler für die
 Fenster. Der Text steht mit Einzug „Einzug bei“ ab dieser Ebene, die Nummer beginnt bei „Ausrichtung“.

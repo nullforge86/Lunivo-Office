@@ -1,4 +1,4 @@
-"""DOCX: Wasserzeichen (VML im Kopfbereich) zwischen XML und ``PageSettings.watermark`` (ohne Qt)."""
+"""DOCX: Wasserzeichen (VML im Kopfbereich) zwischen XML und ``PageSettings.watermark``."""
 from __future__ import annotations
 
 from filter.docx.docx_namensraeume import NS, _x

@@ -1,4 +1,4 @@
-"""Neutrale Werte für Formateigenschaften (ohne Qt): was eine Eigenschaft eines Zeichen-, Absatz-, Tabellen- oder Rahmenformats annehmen kann."""
+"""Neutrale Werte für Formateigenschaften: was eine Eigenschaft eines Zeichen-, Absatz-, Tabellen- oder Rahmenformats annehmen kann."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -78,5 +78,5 @@ class TabStop:
     delimiter: str = ""
 
 
-# Werte des Dokumentenmodells bleiben auf native, Qt-freie Datentypen begrenzt.
+# Werte des Dokumentenmodells bleiben auf native Datentypen begrenzt.
 PropertyValue: TypeAlias = str | int | float | bool | None | bytes | Color | Brush | GradientBrush | TextureBrush | Pen | Length | LineSpacing | RowHeight | TabStop | tuple["PropertyValue", ...]

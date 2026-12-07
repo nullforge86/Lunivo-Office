@@ -1,4 +1,4 @@
-"""Bilder und Formen über das Rendering-Backend zeichnen (ohne Qt): Füllung, Bild, Ausschnitt (Ellipse), Kontur und Drehung eines Bildobjekts; Formen aus Grundformen und Pfaden.
+"""Bilder und Formen über das Rendering-Backend zeichnen: Füllung, Bild, Ausschnitt (Ellipse), Kontur und Drehung eines Bildobjekts; Formen aus Grundformen und Pfaden.
 
 Die Lage kommt vom Layoutkern (``core/layout/objekte.py``); hier wird nur gezeichnet. Das Backend decodiert die Bilddaten (``draw_image``)."""
 from __future__ import annotations

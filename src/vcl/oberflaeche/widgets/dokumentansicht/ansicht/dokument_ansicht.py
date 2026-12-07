@@ -302,7 +302,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
 
     # ---- Zeichnen ----------------------------------------------------------------------------------------------------------------
     def _seitenbild(self, erg, i: int) -> QImage:
-        """Das Blatt ``i`` als fertiges Bild, gerendert vom Framework (ohne Qt); gemerkt, bis sich Layout, Zoom oder Papierfarbe ändern."""
+        """Das Blatt ``i`` als fertiges Bild, gerendert vom Framework; gemerkt, bis sich Layout, Zoom oder Papierfarbe ändern."""
         c = self._bildcache
         dpr = self.devicePixelRatioF()                                             # Hochauflösend: in Geräte-Pixeln rendern, sonst streckt Qt das Bild und die Schrift wird weich
         if c is None or c[0] is not erg or c[1] != (self.zoom, dpr) or c[2] != self.papier:

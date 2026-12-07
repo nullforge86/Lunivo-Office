@@ -1,6 +1,6 @@
 """RTF direkt in das Dokumentmodell (``core.dokument.Dokument``) lesen — ohne das bisherige Modell als Zwischenschritt.
 
-Der Zerleger (``rtf/zerleger.py``) sammelt Text, Formate, Tabellen und Bildbytes ohne Qt; hier entsteht daraus das ``Dokument``: Absätze mit Ausrichtung, Einzügen,
+Der Zerleger (``rtf/zerleger.py``) sammelt Text, Formate, Tabellen und Bildbytes; hier entsteht daraus das ``Dokument``: Absätze mit Ausrichtung, Einzügen,
 Abständen, Seitenumbruch und Überschriftenebene, Läufe mit Schrift, Größe, fett, kursiv, unterstrichen, durchgestrichen, hoch/tief, Farbe und Hintergrund, Listen,
 Tabellen (Spaltenbreiten aus den Zellgrenzen), Bilder im Text sowie Seiteneinrichtung samt Kopf- und Fußzeile. Bilder in Kopf-/Fußzeilen löst der Zerleger nicht
 auf; dann gibt ``lese_rtf_dokument`` ``None`` zurück und der Aufrufer nimmt den bisherigen Weg."""
@@ -330,7 +330,7 @@ def _kopf_fuss(ziel: Ziel) -> HeaderFooter:
 
 
 def lese_rtf_dokument(path: str):
-    """RTF → ``(Dokument, PageSettings, meta, IOReport)``; ``None``, wenn der Zerleger etwas nicht ohne Qt auflösen kann."""
+    """RTF → ``(Dokument, PageSettings, meta, IOReport)``; ``None``, wenn der Zerleger etwas nicht auflösen kann."""
     z = Zerleger(_daten_lesen(path), modell=True)
     try:
         z.run()

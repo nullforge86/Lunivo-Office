@@ -1,4 +1,4 @@
-"""Gemeinsame Bausteine zum Schreiben von RTF aus dem Dokumentmodell — ohne Qt: Maße, Textmaskierung, Schrift- und Farbtabelle, Seite, Kopf- und Fußzeile.
+"""Gemeinsame Bausteine zum Schreiben von RTF aus dem Dokumentmodell: Maße, Textmaskierung, Schrift- und Farbtabelle, Seite, Kopf- und Fußzeile.
 
 Die Umrechnung der Bildpunkte (96 dpi) in Twip steht hier einmal; ``rtf_modell_schreiber`` baut darauf auf."""
 from __future__ import annotations

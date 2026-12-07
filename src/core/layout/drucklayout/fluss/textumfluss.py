@@ -1,4 +1,4 @@
-"""Rahmen im Fluss und Flächen, um die der Text läuft (schwebende Objekte). Ohne Qt. Teil des Flusses in ``seitenlayout.py``."""
+"""Rahmen im Fluss und Flächen, um die der Text läuft (schwebende Objekte). Teil des Flusses in ``seitenlayout.py``."""
 from __future__ import annotations
 
 from core.dokument import Rahmen

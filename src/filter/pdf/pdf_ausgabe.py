@@ -1,4 +1,4 @@
-"""PDF-Ausgabe des Dokuments ohne Qt: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.pdfziel``."""
+"""PDF-Ausgabe des Dokuments: dieselbe Layoutberechnung und derselbe Renderer des Kerns wie die Zeichenfläche, geschrieben von ``core.layout.drucklayout.ausgabe.pdfziel``."""
 from __future__ import annotations
 
 from core.dokument import Dokument

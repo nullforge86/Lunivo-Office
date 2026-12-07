@@ -1,4 +1,4 @@
-"""Das ``core.dokument.Dokument`` in die Bytes einer Datei umwandeln (DOCX, ODT, RTF, TXT) über die Qt-freien Schreiber. Es gibt keinen Rückfallweg.
+"""Das ``core.dokument.Dokument`` in die Bytes einer Datei umwandeln (DOCX, ODT, RTF, TXT) über die Schreiber. Es gibt keinen Rückfallweg.
 
 Hier entsteht nur der Inhalt der Datei. Geschrieben (sicherer Austausch, Sicherungskopie, Kennwort) wird im Framework
 (``framework.dokumentverwaltung.dateizugriff``). PDF entsteht nicht hier, sondern über ``filter/pdf/pdf_ausgabe.py``."""

@@ -1,4 +1,4 @@
-"""Fußnoten am Seitenende und Endnoten am Dokumentende. Ohne Qt. Teil des Flusses in ``seitenlayout.py``."""
+"""Fußnoten am Seitenende und Endnoten am Dokumentende. Teil des Flusses in ``seitenlayout.py``."""
 from __future__ import annotations
 
 from core.listen import nummer_text

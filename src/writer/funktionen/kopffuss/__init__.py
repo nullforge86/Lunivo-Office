@@ -1,4 +1,4 @@
-"""Kopf- und Fußzeile auf dem Blatt bearbeiten: Qt-freie Beschreibung der Knöpfe, Klappen und Texte und die Übersetzung des Zeilenformats.
+"""Kopf- und Fußzeile auf dem Blatt bearbeiten: Beschreibung der Knöpfe, Klappen und Texte und die Übersetzung des Zeilenformats.
 
 Tür des Pakets: Aufrufer außerhalb importieren ``bandhaken``, ``blattknoepfe``, ``blattklappen``, ``blatttexte`` und ``blattformat`` von hier."""
 from writer.funktionen.kopffuss import haken as bandhaken

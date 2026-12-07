@@ -1,4 +1,4 @@
-"""Lage von Bildern und Formen auf dem Blatt, ohne Qt: aus Verankerung und Größe das Rechteck in Blattkoordinaten (Ursprung links oben, Bildpunkte)."""
+"""Lage von Bildern und Formen auf dem Blatt: aus Verankerung und Größe das Rechteck in Blattkoordinaten (Ursprung links oben, Bildpunkte)."""
 from __future__ import annotations
 
 from core.objekte.anordnung import Anchor

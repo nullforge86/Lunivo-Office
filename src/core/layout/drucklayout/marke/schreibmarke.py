@@ -1,4 +1,4 @@
-"""Schreibmarke und Auswahl auf dem gesetzten Dokument, ohne Qt: wo die Schreibmarke steht, welche Flächen eine Auswahl bedeckt und wohin eine
+"""Schreibmarke und Auswahl auf dem gesetzten Dokument: wo die Schreibmarke steht, welche Flächen eine Auswahl bedeckt und wohin eine
 Bewegung (Zeichen, Wort, Zeile, Zeilenanfang/-ende, Seite, Dokumentanfang/-ende) führt. Arbeitet nur auf dem ``Ergebnis`` der Layoutberechnung
 und auf ``Position`` des Dokumentmodells; verändert weder das eine noch das andere."""
 from __future__ import annotations

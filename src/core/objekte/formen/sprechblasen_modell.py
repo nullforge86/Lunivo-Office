@@ -141,7 +141,7 @@ KOPF_HOEHE = 24.0                                  # die Kopfzeile: Kreis mit In
 
 
 def blasen_schrift(px: float):
-    """Die Schrift der Blasen als Beschreibung des Kerns: Grundschrift des Dokuments, Größe aus Bildpunkten (96 dpi) in Punkt. Keine Qt-Schrift."""
+    """Die Schrift der Blasen als Beschreibung des Kerns: Grundschrift des Dokuments, Größe aus Bildpunkten (96 dpi) in Punkt."""
     return FontSpec(STANDARD_FAMILIE, max(1.0, px) * 72.0 / 96.0, 400, False)
 
 

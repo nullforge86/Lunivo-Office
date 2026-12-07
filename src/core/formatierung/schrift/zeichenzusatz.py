@@ -1,7 +1,7 @@
 """Zeichenzusätze der Gruppe „Schriftart“ ▸ Groß-/Kleinschreibung: Eingeschlossene Zeichen und Phonetisches Leitzeichen.
 
 Beide hängen als Eigenschaft am Zeichenformat (``P_UMSCHLOSSEN``, ``P_RUBY``) und werden von Lunivo selbst gezeichnet
-(``vcl/oberflaeche/rendering/wordart/textfx.py``). Hier steht nur das Reine: wie so eine Eigenschaft als Text aussieht und wie man sie liest. Kein Qt-Fenster.
+(``vcl/oberflaeche/rendering/wordart/textfx.py``). Hier steht nur das Reine: wie so eine Eigenschaft als Text aussieht und wie man sie liest.
 
     P_UMSCHLOSSEN  "kreis|reduzieren"                     Form und Vorlage (reduzieren | erweitern)
     P_RUBY         "Ruby-Text|zentriert|0|7"              Text über dem Basistext, Ausrichtung, Abstand (pt), Größe (pt)

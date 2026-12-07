@@ -1,4 +1,4 @@
-"""KI-Antworten als Markdown: die eine Stelle, die Chat-Anzeige, Vorschau und Übernahme ins Dokument gemeinsam nutzen. Qt-frei.
+"""KI-Antworten als Markdown: die eine Stelle, die Chat-Anzeige, Vorschau und Übernahme ins Dokument gemeinsam nutzen.
 
 Einfaches Markdown (Überschriften, Aufzählungen, Nummerierungen, Fett, Kursiv, Code) wird in Absätze des Dokumentenmodells zerlegt (``markdown_bloecke``);
 eine eigene Syntax darüber hinaus gibt es nicht. Davor sorgt ``normalisieren`` für die Regeln, die für alle gelten: einzelne Zeilenumbrüche bleiben
@@ -58,7 +58,7 @@ def _inline(zeile: str) -> tuple:
 
 def markdown_bloecke(text: str) -> list:
     """Einfaches Markdown (Überschriften, Aufzählungen, Nummerierungen, Fett, Kursiv, Code) als Absatzliste:
-    ``{"text", "vorlage", "liste", "laeufe"}`` je Absatz. Qt-frei."""
+    ``{"text", "vorlage", "liste", "laeufe"}`` je Absatz."""
     aus = []
     for zeile in text.replace("\r\n", "\n").split("\n"):
         vorlage, liste = "", ""

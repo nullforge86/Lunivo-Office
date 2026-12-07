@@ -1,4 +1,4 @@
-"""Suchen und Ersetzen im Dokumentmodell, ohne Qt.
+"""Suchen und Ersetzen im Dokumentmodell.
 
 Der Suchtext (mit Sonderzeichen ^p ^t …, Platzhaltern, Präfix/Suffix, ohne Satzzeichen/Leerzeichen) wird zu einem regulären Ausdruck über dem
 „Rohtext“ des Dokuments: jede Textstelle ein Zeichen, Absätze durch eine Marke getrennt, Noten, Felder, Grafiken und Umbrüche mit eigenem

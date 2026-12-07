@@ -4,7 +4,7 @@
 Service, Seitenleiste und Editor-Wellenlinien arbeiten mit Attributen; ein Fund ist unveränderlich (``ersetzt``, ``verschoben`` liefern Kopien).
 ``von_dict`` / ``als_dict`` sind nur noch die Brücke zu Daten von außen (LanguageTool, gespeicherte Daten); unbekannte Schlüssel bleiben
 in ``weitere`` erhalten.
-Ohne Qt, ohne Logik der Prüfung.
+Ohne Logik der Prüfung.
 
 **Verbindlicher Datenvertrag:** Jeder Fund, der in die Schreibhilfe (Seitenleiste, Editor) gelangt, läuft durch ``bereinigen`` (aufgerufen von
 ``korrektur.fund.markieren``): Pflichtfelder, Typen, Wertebereiche und Textbereich werden geprüft, ungültige Funde werden verworfen und gezählt

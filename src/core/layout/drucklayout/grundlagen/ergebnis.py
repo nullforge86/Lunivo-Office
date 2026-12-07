@@ -1,4 +1,4 @@
-"""Das Ergebnis der Layoutberechnung: Seiten mit ihren Plätzen (Zeilen, Zellen, Rahmen, Objekte, Noten) und die gesetzten Absätze. Ohne Qt.
+"""Das Ergebnis der Layoutberechnung: Seiten mit ihren Plätzen (Zeilen, Zellen, Rahmen, Objekte, Noten) und die gesetzten Absätze.
 
 Das Ergebnis verweist auf Blöcke des Dokumentmodells über deren Ids und enthält selbst keine Dokumentdaten. Koordinaten sind Bildpunkte
 in Seitenkoordinaten (Ursprung links oben auf dem Blatt).

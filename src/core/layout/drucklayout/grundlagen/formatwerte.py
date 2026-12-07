@@ -1,4 +1,4 @@
-"""Fachliche Zugriffe auf die Formate des Dokumentmodells (``core/dokument/modell/formate.py``) für Textsatz und Layout. Ohne Qt.
+"""Fachliche Zugriffe auf die Formate des Dokumentmodells (``core/dokument/modell/formate.py``) für Textsatz und Layout.
 
 Alle Zahlen sind Bildpunkte (96 dpi), Schriftgrößen Punkt. Was ein Format nicht setzt, kommt aus der Formatvorlage (``formatvorlagen.py``),
 dann aus der Grundschrift des Dokuments (``Dokument.standardformat``), dann aus den Standards hier.

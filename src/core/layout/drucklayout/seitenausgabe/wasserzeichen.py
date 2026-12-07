@@ -1,4 +1,4 @@
-"""Wasserzeichen einer Seite ohne Qt: Text oder Bild mit Lage, Größe, Drehung und Deckkraft als Zeichenanweisungen für ein ``RenderTarget``.
+"""Wasserzeichen einer Seite: Text oder Bild mit Lage, Größe, Drehung und Deckkraft als Zeichenanweisungen für ein ``RenderTarget``.
 
 Das Wasserzeichen ist ein Wörterbuch (``PageSettings.watermark``): ``text``, ``schrift``, ``groesse_pt`` (0 = automatisch), ``farbe``, ``winkel``, ``bild`` (Bilddatei als Base64), ``zoom`` (0 = automatisch),
 ``auswaschen``, ``h``/``h_mm``, ``v``/``v_mm``, ``transparenz`` (0…100), ``ganzseitig`` (das Bild füllt das ganze Blatt)."""

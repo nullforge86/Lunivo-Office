@@ -1,4 +1,4 @@
-"""Dokumentenmodell ohne Qt.
+"""Dokumentenmodell.
 
 Maßgeblich ist das Modell aus ``dokument.py`` (``Dokument``, ``Absatz``, ``Lauf`` …); ein zweites Modell gibt es nicht. ``values.py`` hält Wertetypen (Farben,
 Längen, Pinsel), die Leser beim Umrechnen von Stilangaben benutzen."""

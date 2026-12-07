@@ -1,4 +1,4 @@
-"""Qt-freie Fachlogik für den Text eines Querverweises (Seitenzahl, Nummer, Text, oben/unten)."""
+"""Fachlogik für den Text eines Querverweises (Seitenzahl, Nummer, Text, oben/unten)."""
 from __future__ import annotations
 
 

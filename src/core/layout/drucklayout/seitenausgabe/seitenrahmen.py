@@ -1,4 +1,4 @@
-"""Der Rahmen um die Seite („Rahmen und Schattierung“ ▸ Seitenrand) ohne Qt: Lage, Abstände, Kunstrahmen und Linienrahmen als Zeichenanweisungen für ein ``RenderTarget``.
+"""Der Rahmen um die Seite („Rahmen und Schattierung“ ▸ Seitenrand): Lage, Abstände, Kunstrahmen und Linienrahmen als Zeichenanweisungen für ein ``RenderTarget``.
 
 Ein Seitenrahmen ist ein Wörterbuch (``PageSettings.border``): ``farbe``, ``breite_pt``, ``art`` (Linienart), ``seiten`` („tblr“), ``abstand`` („oben,unten,links,rechts“ in pt, sonst ``abstand_mm``),
 ``messen`` („text“ oder „seitenrand“), ``kopf``/``fuss`` (Kopf-/Fußzeile umgeben), ``kunst`` (Art des Rahmens, leer = Linie). ``page`` liefert die Ränder in mm (``margin_*_mm``)."""

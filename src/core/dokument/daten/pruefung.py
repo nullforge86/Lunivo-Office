@@ -1,4 +1,4 @@
-"""Prüfung des Dokumentaufbaus. Ohne Qt.
+"""Prüfung des Dokumentaufbaus.
 
 ``pruefe_dokument`` findet Verstöße gegen die Regeln des Modells — die Bearbeitungssitzung hält sie ein; Dateileser prüfen damit,
 was sie gebaut haben.

@@ -1,5 +1,5 @@
 """Ersetzen ganzer Absatzfolgen und der Zusatzdaten als je ein Schritt (Übernahme von Ergebnissen, die außerhalb der Sitzung entstehen: Lesen einer
-Datei, Ersetzen durch ein Programm, Assistent). ``dokument_ersetzen`` steht in ``bearbeitungssitzung.py``. Ohne Qt."""
+Datei, Ersetzen durch ein Programm, Assistent). ``dokument_ersetzen`` steht in ``bearbeitungssitzung.py``."""
 from __future__ import annotations
 
 import dataclasses

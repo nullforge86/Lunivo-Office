@@ -1,4 +1,4 @@
-"""Objekte des Dokumentmodells (``InlineObjekt``, ``FreiesObjekt``) über das Rendering-Backend zeichnen, ohne Qt.
+"""Objekte des Dokumentmodells (``InlineObjekt``, ``FreiesObjekt``) über das Rendering-Backend zeichnen.
 
 ``daten`` eines Objekts hat je Art das Wörterbuch-Format, das schon die Bild- und Formwerkzeuge schreiben: die Angabe eines frei
 positionierten Bildes (Kasten, Lage: ``zu`` Zuschnitt, ``ellipse``, ``maske``, ``fuell``, ``rand``, ``fx``, ``dreh``, ``flipH``, ``flipV``), ``form`` wie die
@@ -27,7 +27,7 @@ from core.diagramme.typen import zeichne_diagramm
 
 def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, rect: Rect, engine=None) -> None:
     """Ein Objekt in ``rect`` zeichnen. ``engine``: die Textsatz-Engine für den Text in Formen, Textfeldern und WordArt (ohne sie setzt das Backend den Text)."""
-    if art == "diagramm" and isinstance(daten.get("diagramm"), dict):            # gelesenes Word-Diagramm: im Kern gezeichnet, ohne Qt
+    if art == "diagramm" and isinstance(daten.get("diagramm"), dict):            # gelesenes Word-Diagramm: im Kern gezeichnet
         zeichne_diagramm(b, rect, daten["diagramm"])
         return
     if art == "gruppe" and daten.get("elemente"):                                  # Gruppe: ihre Teile an ihren Stellen zeichnen (Maßstab der Gruppe auf ``rect``)

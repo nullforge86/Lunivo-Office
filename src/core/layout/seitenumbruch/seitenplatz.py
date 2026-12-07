@@ -1,4 +1,4 @@
-"""Platz im Seitenfluss ohne Qt: Blätter, gesetzte Zellen, Stand und Ergebnis des Laufs sowie die Platzvergabe für Absätze, Tabellenzeilen und Zellen.
+"""Platz im Seitenfluss: Blätter, gesetzte Zellen, Stand und Ergebnis des Laufs sowie die Platzvergabe für Absätze, Tabellenzeilen und Zellen.
 
 Der Seitenlauf (``seitenlauf.py``, die Qt-Hülle um ``QAbstractTextDocumentLayout``) ruft diese Klassen; sie rechnen nur mit ``core.geometry.Rect``,
 ``PageSettings`` und Zahlen. Der Wächtertest ``tests/architektur/test_seitenplatz_ohne_qt.py`` hält das Modul frei von Qt.
@@ -85,7 +85,7 @@ class _Stand:
 @dataclass
 class _Ergebnis:
     """Ergebnis des Setzens: Rechtecke der Blöcke, ihre Blätter, Anfangsstellen und gesetzte Tabellenzellen."""
-    rechtecke: dict = field(default_factory=dict)         # Blocknummer → Rect (Blattraum, Maße ohne Qt)
+    rechtecke: dict = field(default_factory=dict)         # Blocknummer → Rect (Blattraum)
     block_blatt: dict = field(default_factory=dict)       # Blocknummer → Blattindex, auf dem der Block beginnt
     anfang: dict = field(default_factory=dict)            # Blocknummer → (Blattindex, Spalte, y vom oberen Textrand der Spalte) der ersten Zeile
     zellen: list = field(default_factory=list)            # gesetzte Tabellenzellen (``Zelle``), zum Zeichnen von Füllung und Rahmen

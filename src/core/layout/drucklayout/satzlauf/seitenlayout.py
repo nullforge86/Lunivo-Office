@@ -1,4 +1,4 @@
-"""Die Layout-Engine: berechnet aus dem Dokumentmodell Seiten, Zeilen, Tabellen, Rahmen, Objekte und Noten. Ohne Qt.
+"""Die Layout-Engine: berechnet aus dem Dokumentmodell Seiten, Zeilen, Tabellen, Rahmen, Objekte und Noten.
 
 Das Layout liest das Modell und verändert es nie. Abschnitte (neue Seite, fortlaufend mit neuer Spalteneinteilung, gerade/ungerade Seite), Spalten,
 Absätze (Läufe in verschiedenen Schriften, Objekte in der Zeile, Ausrichtung, Einzüge, Listenmarken, Abstände mit Zusammenfall, Zeilenabstand,

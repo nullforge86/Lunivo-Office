@@ -1,4 +1,4 @@
-"""Bedienelemente des Reiters „Tabellenstil“ (Qt-frei): Reiter und Anschluss ans Framework.
+"""Bedienelemente des Reiters „Tabellenstil“: Reiter und Anschluss ans Framework.
 
 Tür des Pakets: Aufrufer außerhalb importieren nur von hier."""
 from __future__ import annotations

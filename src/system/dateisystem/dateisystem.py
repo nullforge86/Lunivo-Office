@@ -16,7 +16,7 @@ def ordner_oeffnen(ordner: str) -> int:
 
 
 def datenordner() -> str:
-    """Datenordner des Programms für Benutzerdaten wie Sicherungen, ohne Qt: dieselbe Stelle wie ``QStandardPaths.AppDataLocation`` für die Organisation
+    """Datenordner des Programms für Benutzerdaten wie Sicherungen: dieselbe Stelle wie ``QStandardPaths.AppDataLocation`` für die Organisation
     „Lunivo“ und das Programm „Lunivo Writer“ (Linux: ``~/.local/share``, Windows: ``%APPDATA%``, macOS: ``~/Library/Application Support``). Wird bei Bedarf angelegt."""
     heim = os.path.expanduser("~")
     if sys.platform == "win32":

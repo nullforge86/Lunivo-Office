@@ -1,4 +1,4 @@
-"""Qt-Geometrie ↔ Geometrie der Oberfläche ohne Qt (``writer.werte``; alle Maße in Bildpunkten, y nach unten — wie bei Qt, also ohne Umrechnung der Einheit)."""
+"""Qt-Geometrie ↔ neutrale Geometrie der Oberfläche (``writer.werte``; alle Maße in Bildpunkten, y nach unten — wie bei Qt, also ohne Umrechnung der Einheit)."""
 from __future__ import annotations
 
 from PySide6.QtCore import QMarginsF, QPointF, QRectF, QSizeF

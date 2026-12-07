@@ -1,6 +1,6 @@
 """Das Dokument als Bild schreiben: jede Seite als eigene Datei oder alle Seiten untereinander als ein langes Bild.
 
-Die Seiten setzt und zeichnet der Qt-freie Kern (dieselbe Darstellung wie Druck und PDF); Qt rastert sie nur. Seite für Seite: Bei hoher
+Die Seiten setzt und zeichnet der Kern (dieselbe Darstellung wie Druck und PDF); Qt rastert sie nur. Seite für Seite: Bei hoher
 Auflösung belegt ein Seitenbild Dutzende MB, alle auf einmal im Speicher zu halten, kann den Arbeitsspeicher füllen.
 """
 from __future__ import annotations

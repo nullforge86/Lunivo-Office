@@ -1,4 +1,4 @@
-"""Qt-freie Teile des Seitenhintergrunds: Zustände und die Wasserzeichen-Regel je Abschnitt.
+"""Teile des Seitenhintergrunds: Zustände und die Wasserzeichen-Regel je Abschnitt.
 
 Tür des Pakets: Aufrufer außerhalb importieren die hier genannten Namen von hier."""
 from __future__ import annotations

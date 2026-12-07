@@ -1,4 +1,4 @@
-"""Dokumente vergleichen und zusammenführen — das Ergebnis sind verfolgte Änderungen (einfügen/löschen, mit Autor und Datum). Ohne Qt.
+"""Dokumente vergleichen und zusammenführen — das Ergebnis sind verfolgte Änderungen (einfügen/löschen, mit Autor und Datum).
 
 Vergleichen: Das Ausgangsdokument bleibt als Text und Formatierung erhalten; was das andere Dokument anders hat, steht als verfolgte
 Änderung darin. Es wird nach Absätzen ausgerichtet und in ähnlichen Absätzen wortweise verglichen.

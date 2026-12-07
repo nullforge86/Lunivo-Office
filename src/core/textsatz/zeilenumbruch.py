@@ -1,4 +1,4 @@
-"""Zeilenumbruch aus den Vorschüben der Zeichen: Wortumbruch, zu lange Wörter brechen an der Zeichengrenze. Ohne Qt."""
+"""Zeilenumbruch aus den Vorschüben der Zeichen: Wortumbruch, zu lange Wörter brechen an der Zeichengrenze."""
 from __future__ import annotations
 
 from core.textsatz.engine import LineBox

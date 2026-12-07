@@ -1,6 +1,6 @@
 """Baustein „Seitenlayout“ für ``Befehle`` (``vcl/oberflaeche/fenster/fenster/befehlsliste.py``): setzt die feinen Teile zusammen.
 
-Aktionen und Klappen stehen in ``vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen``, feste Werte und Zustände Qt-frei in
+Aktionen und Klappen stehen in ``vcl/oberflaeche/widgets/ribbon/seitenlayout/aktionen``, feste Werte und Zustände in
 ``writer/werkzeugleisten/seitenlayout``."""
 from __future__ import annotations
 

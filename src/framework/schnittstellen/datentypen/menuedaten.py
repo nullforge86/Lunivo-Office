@@ -1,4 +1,4 @@
-"""Menüs als Daten: Das Framework beschreibt, was ein Menü anbietet; die Oberfläche baut daraus ihr Menü. Unveränderlich und Qt-frei."""
+"""Menüs als Daten: Das Framework beschreibt, was ein Menü anbietet; die Oberfläche baut daraus ihr Menü. Unveränderlich."""
 from __future__ import annotations
 
 from dataclasses import dataclass

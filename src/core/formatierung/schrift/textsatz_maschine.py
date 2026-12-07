@@ -10,7 +10,7 @@ _engine: TextLayoutEngine | None = None
 
 
 def standard_engine() -> TextLayoutEngine:
-    """Die Qt-freie HarfBuzz/FreeType-Engine für Kernlayout und Modellrendering."""
+    """Die HarfBuzz/FreeType-Engine für Kernlayout und Modellrendering."""
     global _engine
     if _engine is None:
         _engine = HarfBuzzEngine()

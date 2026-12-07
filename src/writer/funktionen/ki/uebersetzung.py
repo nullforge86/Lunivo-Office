@@ -1,4 +1,4 @@
-"""Die Qt-freie Steuerung der Übersetzungsansicht: Verlauf der Sitzung, Sprachen tauschen, wann beim Markieren übersetzt wird.
+"""Die Steuerung der Übersetzungsansicht: Verlauf der Sitzung, Sprachen tauschen, wann beim Markieren übersetzt wird.
 Grenzwerte, Texte und Einstellungsnamen stehen in ``ressourcen/daten/uebersetzung.json`` und kommen als Werte herein."""
 from __future__ import annotations
 

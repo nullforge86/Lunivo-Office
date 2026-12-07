@@ -1,4 +1,4 @@
-"""RTF-Bilder: Steuerwörter einer ``\\pict``-Gruppe sammeln; die Bildbytes bleiben im Original (Qt-frei)."""
+"""RTF-Bilder: Steuerwörter einer ``\\pict``-Gruppe sammeln; die Bildbytes bleiben im Original."""
 from __future__ import annotations
 
 import re
@@ -88,7 +88,7 @@ def dib_zu_png(daten: bytes) -> bytes | None:
 
 
 def bild_lauf_modell(b: dict) -> tuple | None:
-    """Qt-freier Bildlauf: Originalbytes und Zielgröße; die Rasterung gehört zum Renderadapter. ``\\dibitmap`` wird verlustfrei nach PNG umgesetzt."""
+    """Bildlauf: Originalbytes und Zielgröße; die Rasterung gehört zum Renderadapter. ``\\dibitmap`` wird verlustfrei nach PNG umgesetzt."""
     daten = bilddaten(b)
     if b.get("art") == "dibitmap" and daten:
         daten = dib_zu_png(daten) or daten

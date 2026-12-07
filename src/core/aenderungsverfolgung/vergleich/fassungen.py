@@ -1,5 +1,5 @@
 """Fassungen eines Dokuments mit verfolgten Änderungen, für die Anzeige „Original“: eine Kopie, in der jede Einfügung fehlt und jede
-Löschung wieder normaler Text ist. Das Dokument selbst bleibt unverändert. Keine Oberfläche, kein Qt.
+Löschung wieder normaler Text ist. Das Dokument selbst bleibt unverändert. Keine Oberfläche.
 
     original(dok)      → Kopie wie vor den Änderungen
     bearbeiter(dok)    → Namen aller Bearbeiter mit Änderungen (sortiert)

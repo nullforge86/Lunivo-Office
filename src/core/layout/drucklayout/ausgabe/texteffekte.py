@@ -1,4 +1,4 @@
-"""Texteffekte im Kern, ohne Qt: Farbverlauf, Muster-/Textur-/Bildfüllung, Kontur, Schatten, Leuchten, Spiegelung und 3D-Tiefe über den Glyphenpfaden des Textes.
+"""Texteffekte im Kern: Farbverlauf, Muster-/Textur-/Bildfüllung, Kontur, Schatten, Leuchten, Spiegelung und 3D-Tiefe über den Glyphenpfaden des Textes.
 
 Ein Effekt (``fx``) ist ein Wörterbuch (Schlüssel wie im Zeichenformat ``effekt``): ``verlauf``, ``kontur_verlauf``, ``kontur_form``, ``schatten``, ``reflektion``, ``leuchten``,
 ``fuell_pinsel``, ``d3``; Längen in Punkt, Prozentwerte 0…100. Gezeichnet wird mit den Pfadmitteln jeder Zeichenfläche (``draw_path``, ``draw_shadow``)."""

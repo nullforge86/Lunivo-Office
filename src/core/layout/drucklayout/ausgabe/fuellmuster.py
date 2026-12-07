@@ -1,4 +1,4 @@
-"""Kacheln für Muster- und Texturfüllungen, ohne Qt: dieselben Bilder wie bisher (8 × 8-Muster aus Bayer-Matrix und Linienrichtungen; Texturen aus festem Zufallssamen),
+"""Kacheln für Muster- und Texturfüllungen: dieselben Bilder wie bisher (8 × 8-Muster aus Bayer-Matrix und Linienrichtungen; Texturen aus festem Zufallssamen),
 als RGBA-Bytes. Die Zeichenflächen des Kerns füllen damit (Raster: abgetastet nach Benutzerkoordinaten, PDF: Kachelmuster)."""
 from __future__ import annotations
 

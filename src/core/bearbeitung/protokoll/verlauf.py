@@ -1,4 +1,4 @@
-"""Änderungsprotokoll der Bearbeitungssitzung: Schritte, Rückgängig/Wiederholen, Ereignisse, Änderungsstatus. Ohne Qt.
+"""Änderungsprotokoll der Bearbeitungssitzung: Schritte, Rückgängig/Wiederholen, Ereignisse, Änderungsstatus.
 
 Jede fachliche Operation läuft in einem *Schritt*. Alle Änderungen am Modell gehen durch drei Grundbausteine (``_attr``, ``_liste``,
 ``_dict``); jeder trägt ein, was vorher galt. Rückgängig spielt die Einträge rückwärts ab, Wiederholen vorwärts. Schlägt eine

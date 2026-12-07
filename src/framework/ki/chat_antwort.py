@@ -1,4 +1,4 @@
-"""Chat-Antwort der KI in Einleitung, Kern (der eigentliche Text) und Erklärung teilen. Reine Logik, ohne Qt.
+"""Chat-Antwort der KI in Einleitung, Kern (der eigentliche Text) und Erklärung teilen. Reine Logik.
 
 Primär mit festen Textmarkern (``MARKE_ANFANG``/``MARKE_ENDE``, vom Systemtext verlangt); ohne Marker eine vorsichtige
 Heuristik. Im Zweifel wird nichts abgetrennt (Kern = ganzer Text)."""

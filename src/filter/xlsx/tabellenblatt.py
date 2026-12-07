@@ -2,7 +2,7 @@
 
 Gedacht für den Austausch kleiner Datentabellen mit einem Tabellenprogramm (Diagrammdaten). Geschrieben wird ein Blatt mit Texten und Zahlen;
 gelesen wird das erste Blatt einer Arbeitsmappe, wie Tabellenprogramme sie speichern (gemeinsame Zeichenketten, Formeln mit ihrem letzten
-Ergebnis, Lücken zwischen den Zellen). Formate, Formeln und weitere Blätter bleiben unbeachtet. Nur die Standardbibliothek; Qt-frei."""
+Ergebnis, Lücken zwischen den Zellen). Formate, Formeln und weitere Blätter bleiben unbeachtet. Nur die Standardbibliothek."""
 from __future__ import annotations
 
 import posixpath

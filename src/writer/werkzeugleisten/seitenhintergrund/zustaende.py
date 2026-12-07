@@ -1,4 +1,4 @@
-"""Zustände der Knöpfe für den Seitenhintergrund (Qt-frei): gedrückt (``an_…``)."""
+"""Zustände der Knöpfe für den Seitenhintergrund: gedrückt (``an_…``)."""
 from __future__ import annotations
 
 

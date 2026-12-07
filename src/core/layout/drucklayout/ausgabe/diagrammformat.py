@@ -1,4 +1,4 @@
-"""Formate der Diagrammteile ohne Qt (``daten["teil_format"][teil]``): Füllung, Linie, Effekte, Text, Pfeile. Gezeichnet über das Rendering-Backend.
+"""Formate der Diagrammteile (``daten["teil_format"][teil]``): Füllung, Linie, Effekte, Text, Pfeile. Gezeichnet über das Rendering-Backend.
 
 ``fuell``   ``""`` keine · ``"#rrggbb"`` einfarbig · ``{"art": farbe|graduell|verlauf|textur|muster|bild|keine, "farbe", "dunkel", "hell", "winkel", "key", "grund", "bild_b64", "transparenz"}``
 ``linie``   ``{"keine": True}`` oder ``{"farbe", "breite" (pt), "art", "transparenz", "kombiniert" (einfach|doppelt|dick_duenn|duenn_dick|dreifach), "abschluss", "rund", "pfeil_anfang",

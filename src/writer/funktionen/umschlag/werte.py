@@ -1,4 +1,4 @@
-"""Feste Texte und Werte der Funktion „Umschläge“ (Qt-frei)."""
+"""Feste Texte und Werte der Funktion „Umschläge“."""
 from __future__ import annotations
 
 TITEL = "Umschläge"

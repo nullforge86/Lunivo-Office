@@ -1,6 +1,6 @@
 """Baustein „Einfügen“ für ``Befehle`` (``vcl/oberflaeche/fenster/fenster/befehlsliste.py``): setzt die feinen Teile zusammen.
 
-Aktionen und Klappen stehen je Funktionsgruppe in ``vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen``, die festen Werte Qt-frei in
+Aktionen und Klappen stehen je Funktionsgruppe in ``vcl/oberflaeche/widgets/ribbon/einfuegen/aktionen``, die festen Werte in
 ``writer/werkzeugleisten/reiter/einfuegen_werte.py``; die Objektbefehle (Formen, Diagramme, Bildschirmfoto …) in ``EinfuegenObjektBefehle``."""
 from __future__ import annotations
 

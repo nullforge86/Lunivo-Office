@@ -1,4 +1,4 @@
-"""Bildeffekte (Schatten, Leuchten, Spiegelung, weiche Kanten) als DrawingML ``a:effectLst`` — lesen und schreiben, ohne Qt.
+"""Bildeffekte (Schatten, Leuchten, Spiegelung, weiche Kanten) als DrawingML ``a:effectLst`` — lesen und schreiben.
 
 Die Effekte eines Bildes stehen im Modell als ``daten["fx"]``: ``schatten`` (farbe, transparenz %, groesse %, weich pt, abstand pt, winkel Grad), ``leuchten`` (farbe, groesse pt,
 transparenz %), ``reflektion`` (groesse %, transparenz %, weich pt, abstand pt) und ``weich`` (radius pt)."""

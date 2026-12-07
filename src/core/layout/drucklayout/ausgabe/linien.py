@@ -1,4 +1,4 @@
-"""Linienarten ohne Qt: einfach, gepunktet, gestrichelt, Strich-Punkt, doppelt, dreifach, Dünn-Dick-Folgen und Wellenlinien, als Zeichenanweisungen für ein ``RenderTarget``.
+"""Linienarten: einfach, gepunktet, gestrichelt, Strich-Punkt, doppelt, dreifach, Dünn-Dick-Folgen und Wellenlinien, als Zeichenanweisungen für ein ``RenderTarget``.
 
 ``STILE``: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Eine Bahn ist (Abstand von der Mitte, Dicke), beides in Linienbreiten; Mehrfachlinien sind mehrere Bahnen nebeneinander.
 Die Strichart ist ``None`` (durchgezogen), ``"dot"``, ``"dash"``, ``"dashdot"``, ``"dashdotdot"`` oder ein Muster (Strich, Lücke, …) in Linienbreiten."""

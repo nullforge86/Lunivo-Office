@@ -1,4 +1,4 @@
-"""Bedienelemente des Reiters „Tabellentools“ (Qt-frei): Anschluss ans Framework und Auswertung der Fensterwerte.
+"""Bedienelemente des Reiters „Tabellentools“: Anschluss ans Framework und Auswertung der Fensterwerte.
 
 Tür des Pakets: Aufrufer außerhalb importieren nur von hier."""
 from __future__ import annotations

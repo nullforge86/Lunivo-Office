@@ -1,4 +1,4 @@
-"""Ausschnitte der Sitzung: Bereiche als Blockliste kopieren und einfügen (Zwischenablage, Textbausteine). Ohne Qt."""
+"""Ausschnitte der Sitzung: Bereiche als Blockliste kopieren und einfügen (Zwischenablage, Textbausteine)."""
 from __future__ import annotations
 
 import copy

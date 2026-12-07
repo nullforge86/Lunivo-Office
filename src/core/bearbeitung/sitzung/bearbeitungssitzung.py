@@ -1,4 +1,4 @@
-"""Die zentrale Bearbeitungssitzung — der eine Weg, auf dem ein ``Dokument`` fachlich geändert wird. Ohne Qt.
+"""Die zentrale Bearbeitungssitzung — der eine Weg, auf dem ein ``Dokument`` fachlich geändert wird.
 
 Sie hält das Dokument, Schreibmarke und Auswahl, führt jede Operation als Schritt mit Rückgängig/Wiederholen aus (``verlauf.py``),
 meldet Änderungen an Beobachter und prüft die Angaben. Die Operationen stehen nach Gebiet getrennt:

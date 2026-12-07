@@ -1,4 +1,4 @@
-"""Bearbeiten des Dokumentmodells ohne Qt.
+"""Bearbeiten des Dokumentmodells.
 
 Maßgeblich ist die ``Bearbeitungssitzung`` (kurz ``Sitzung``) über ``core.dokument.Dokument``: Text, Formate, Listen, Tabellen, Objekte, Abschnitte, Zusatzdaten,
 Schreibmarke und Auswahl, Schritte mit Rückgängig/Wiederholen und Beobachter. ``SitzungsAenderung`` ist die Änderungsmeldung an die Beobachter.

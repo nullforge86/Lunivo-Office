@@ -1,4 +1,4 @@
-"""Füllungen und Linien von DrawingML-Formen (``a:spPr``): Farbe, Verlauf, Muster und Bild — Qt-frei, für Lesen und Schreiben von DOCX.
+"""Füllungen und Linien von DrawingML-Formen (``a:spPr``): Farbe, Verlauf, Muster und Bild, für Lesen und Schreiben von DOCX.
 
 Das Modell kennt eine Füllung als Wörterbuch ``{"art": "farbe" | "graduell" | "muster" | "textur" | "bild", "farbe": "#rrggbb", …}``:
 * ``graduell``: ``stops`` = [[Stelle 0…1, "#rrggbb"], …] und ``winkel`` (Grad, 0 = von links nach rechts, 90 = von oben nach unten); ``hell``/``dunkel`` sind erster und letzter Farbwert;

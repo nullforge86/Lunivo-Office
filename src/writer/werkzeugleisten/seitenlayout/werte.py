@@ -1,4 +1,4 @@
-"""Feste Werte des Reiters „Seitenlayout“ (Qt-frei): Randvorgaben, Papierformate, Textrichtungen, Absatzabstände und ihre Beschriftungen."""
+"""Feste Werte des Reiters „Seitenlayout“: Randvorgaben, Papierformate, Textrichtungen, Absatzabstände und ihre Beschriftungen."""
 from __future__ import annotations
 
 

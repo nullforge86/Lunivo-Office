@@ -3,7 +3,7 @@
 Absätze (Ausrichtung, Einzüge, Abstände, Seitenumbruch, Überschriftenebene), Zeichenformat (Schrift, Größe, fett, kursiv, unterstrichen, durchgestrichen,
 hoch/tief, Farbe, Hintergrund), Listen (Aufzählungszeichen und Nummern), Tabellen mit verbundenen Zellen, Bilder im Text (JPEG, EMF, WMF und PNG bleiben
 Original; anderes wird PNG), Seitengröße, Seitenränder, Kopf- und Fußzeile. Seiteneinrichtung, Kopf-/Fußzeile und Tabellen der Datei baut die gemeinsame Basis in
-``rtf_basis`` (nur ``PageSettings``, ohne Qt). Maße im Modell sind Bildpunkte (96 dpi): 1 px = 15 Twip."""
+``rtf_basis`` (nur ``PageSettings``). Maße im Modell sind Bildpunkte (96 dpi): 1 px = 15 Twip."""
 from __future__ import annotations
 
 from core.objekte.bilder.modell import format_erkennen
@@ -90,7 +90,7 @@ class _RtfModell(RtfBasis):
             return ""
         art = format_erkennen(roh)
         pb = ph = 0
-        if art not in ("png", "jpeg", "emf", "wmf"):                                    # andere Bildformate lassen sich ohne Qt nicht umwandeln
+        if art not in ("png", "jpeg", "emf", "wmf"):                                    # andere Bildformate lassen sich nicht umwandeln
             self._warn(f"Ein Bild im Format {(art or 'unbekannt').upper()} wird in RTF nicht gespeichert (RTF kennt nur PNG, JPEG, EMF und WMF).")
             return ""
         if art in ("png", "jpeg"):

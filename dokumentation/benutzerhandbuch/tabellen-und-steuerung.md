@@ -1,6 +1,6 @@
 # Tabellen, Dokumentensteuerung und Bilder
 
-> **Zum Entwicklungsstand:** Diese Übersicht zeigt die vorhandenen Bedienelemente und die vorgesehenen Befehle. Solange der Kernumbau läuft, sind einzelne Befehle noch nicht angeschlossen. Mehr dazu in [Lies mich](liesmich.md).
+> **Zum Entwicklungsstand:** Diese Übersicht zeigt die vorhandenen Bedienelemente und die vorgesehenen Befehle. Einzelne Befehle sind noch nicht angeschlossen. Mehr dazu in [Lies mich](liesmich.md).
 
 Namen und Orte in den Tabellen stammen direkt aus dem Programm, genauer aus der Banddefinition (`src/system/ressourcen/register.json`, `src/writer/werkzeugleisten/reiter/`, `src/writer/kontextmenues/`) und aus den Befehlen unter `src/writer/funktionen/`, die `src/framework/befehle/` ausführt. Welcher Knopf in welchem Reiter steht, zeigt [Aufbau des Bandes](../architektur/aufbau-band.md).
 

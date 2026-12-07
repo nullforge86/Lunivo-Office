@@ -1,4 +1,4 @@
-"""Text auf dem Blatt zeichnen, ohne Qt: Zeilen eines gesetzten Absatzes mit Läufen (Schrift, Farbe, Unterstreichen, Hervorheben, hoch-/tiefgestellt,
+"""Text auf dem Blatt zeichnen: Zeilen eines gesetzten Absatzes mit Läufen (Schrift, Farbe, Unterstreichen, Hervorheben, hoch-/tiefgestellt,
 Tabulatoren mit Füllung, Objekte in der Zeile), Aufzählungszeichen, Auswahlflächen, Schreibmarke und Zeilennummern. Alle Maße kommen aus dem Layout;
 hier wird nur gezeichnet."""
 from __future__ import annotations

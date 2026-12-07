@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Diagramm“ (Qt-frei): Reiter „Diagrammtools“, Anschluss ans Framework, Ereignisse.
+"""Bedienelemente der Funktion „Diagramm“: Reiter „Diagrammtools“, Anschluss ans Framework, Ereignisse.
 
 Tür des Pakets: Aufrufer außerhalb importieren die hier genannten Namen von hier."""
 from __future__ import annotations

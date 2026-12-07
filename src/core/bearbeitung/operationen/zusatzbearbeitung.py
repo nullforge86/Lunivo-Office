@@ -1,5 +1,5 @@
 """Zusatzdaten der Sitzung: Kommentare, Fuß-/Endnoten, Textmarken, Felder, Verweise, Stichwörter, Zitate und Quellen,
-Beschriftungen, Verzeichnisse, nachverfolgte Änderungen. Ohne Qt.
+Beschriftungen, Verzeichnisse, nachverfolgte Änderungen.
 
 Markierungen hängen als Eigenschaften am Zeichenformat (``kommentar``, ``note``, ``anker``, ``feld`` …) und wandern so mit dem
 Text; die zugehörigen Texte (Kommentartext, Notentext, Quellen) liegen im Dokument.

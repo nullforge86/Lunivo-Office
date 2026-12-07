@@ -1,4 +1,4 @@
-"""Bildeffekte ohne Qt: Schatten, Leuchten, Spiegelung (Reflektion) und weiche Kanten als reine Pufferoperationen auf RGBA-Bytes (``bytearray``, Zeile für Zeile).
+"""Bildeffekte: Schatten, Leuchten, Spiegelung (Reflektion) und weiche Kanten als reine Pufferoperationen auf RGBA-Bytes (``bytearray``, Zeile für Zeile).
 
 Alle Maße in Ausgabepixeln der Zeichenfläche, die den Effekt braucht. Die Ergebnisse sind fertige RGBA-Puffer, die Rasterer und PDF-Ziel wie jedes andere Bild zeichnen."""
 from __future__ import annotations

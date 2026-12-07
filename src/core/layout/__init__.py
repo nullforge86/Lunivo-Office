@@ -1,4 +1,4 @@
-"""Layout ohne Qt: Absatzzeilen, Objektpositionen und Seitenumbruch des Dokumentenmodells.
+"""Layout: Absatzzeilen, Objektpositionen und Seitenumbruch des Dokumentenmodells.
 
 Maßgeblich ist ``LayoutEngine`` (``seitenlayout.py``) über dem Modell aus ``core.dokument.Dokument``; ``LayoutErgebnis`` ist deren Ergebnis (``AbsatzOrt``,
 ``Platz`` und ``Seite`` stehen in ``ergebnis.py``), die Schreibmarken- und Auswahlgeometrie in ``schreibmarke.py``. Es gibt keinen zweiten Seitenumbruch.

@@ -131,7 +131,7 @@ class _InhaltModell(_Inhalt):
             roh = self.dok.ressourcen.get(o.ressource)
             rahmen = _frei_rahmen(ang, roh, nr, stil, self.bilder) if roh else ""
             if not rahmen:
-                self.rep.warn("Ein Bild war nicht lesbar oder hat ein Format, das ohne Qt nicht nach ODT geschrieben werden kann, und fehlt in der ODT-Datei.")
+                self.rep.warn("Ein Bild war nicht lesbar oder hat ein Format, das nicht nach ODT geschrieben werden kann, und fehlt in der ODT-Datei.")
                 continue
             self.rahmen_stile.append(_frei_stil(stil, ang))
             out.append(self._versteckt_merken(rahmen, o.versteckt))

@@ -1,4 +1,4 @@
-"""Lage frei positionierter Objekte auf dem Blatt, ohne Qt: aus Verankerung und Größe das Rechteck in Blattkoordinaten (Ursprung links oben, Bildpunkte)."""
+"""Lage frei positionierter Objekte auf dem Blatt: aus Verankerung und Größe das Rechteck in Blattkoordinaten (Ursprung links oben, Bildpunkte)."""
 from __future__ import annotations
 
 from core.dokument import FreiesObjekt

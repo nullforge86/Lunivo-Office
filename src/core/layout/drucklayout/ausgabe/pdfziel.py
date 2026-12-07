@@ -1,4 +1,4 @@
-"""PDF-Zeichenfläche des Kerns: ein ``RenderBackend``, das Seiten direkt als PDF schreibt, ohne Qt und ohne weitere Bibliothek.
+"""PDF-Zeichenfläche des Kerns: ein ``RenderBackend``, das Seiten direkt als PDF schreibt, ohne weitere Bibliothek.
 
 * Text steht als echter Text mit eingebetteter Schrift (Glyphen-IDs und Vorschübe aus HarfBuzz, Bruchgrößen der Engine); Schriften, die sich so nicht einbetten lassen
   (CFF, Sammlungen), werden als Glyphenpfade gezeichnet.

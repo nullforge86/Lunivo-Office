@@ -1,4 +1,4 @@
-"""DOCX: Formen und Textfelder schreiben – das Zeichnungselement neu bauen und Größe und Lage in ein erhaltenes Element setzen (ohne Qt)."""
+"""DOCX: Formen und Textfelder schreiben – das Zeichnungselement neu bauen und Größe und Lage in ein erhaltenes Element setzen."""
 from __future__ import annotations
 
 from filter.docx.docx_namensraeume import EMU_JE_PX, FORM_URI, GEOMETRIE_UMGEKEHRT, NS, _A, _WP

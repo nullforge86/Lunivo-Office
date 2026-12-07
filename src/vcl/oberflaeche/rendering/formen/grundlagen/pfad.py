@@ -1,4 +1,4 @@
-"""Pfade zwischen Qt und der Oberfläche ohne Qt: ``QPainterPath`` → ``Vektorpfad`` (Pfadanweisungen, ``writer.werte``) und zurück. Der Formenkatalog baut
+"""Pfade zwischen Qt und neutralen Pfadanweisungen: ``QPainterPath`` → ``Vektorpfad`` (Pfadanweisungen, ``writer.werte``) und zurück. Der Formenkatalog baut
 seine Umrisse mit Qt-Geometrie; ins Dokument gehen nur die Pfadanweisungen, gezeichnet werden sie vom Kern."""
 from __future__ import annotations
 

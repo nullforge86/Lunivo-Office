@@ -1,4 +1,4 @@
-"""WordArt ohne Qt: Text mit Farbverlauf, Kontur und Schatten als Zeichenanweisungen für ein ``RenderTarget`` (die Galerie „Formatvorlage“ von WordArt)."""
+"""WordArt: Text mit Farbverlauf, Kontur und Schatten als Zeichenanweisungen für ein ``RenderTarget`` (die Galerie „Formatvorlage“ von WordArt)."""
 from __future__ import annotations
 
 from core.geometrie import Point

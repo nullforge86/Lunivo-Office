@@ -26,7 +26,7 @@ from PySide6.QtSvg import QSvgRenderer
 
 from writer.werte import Bildfehler as BildFehler
 from writer.anbindung import formate, svg_masse
-from writer.anbindung import format_erkennen  # noqa: F401  (Qt-freie Erkennung im Kern)
+from writer.anbindung import format_erkennen  # noqa: F401  (Erkennung im Kern)
 from writer.anbindung import max_entpackt_bytes
 from writer.anbindung import entpacken as _entpacken
 from writer.funktionen.objekte import metafile_masse_px

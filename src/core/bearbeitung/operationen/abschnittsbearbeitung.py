@@ -1,4 +1,4 @@
-"""Abschnittsoperationen der Sitzung: Abschnittswechsel, Seiteneinrichtung, Kopf- und Fußzeilen, Dokumenteigenschaften. Ohne Qt."""
+"""Abschnittsoperationen der Sitzung: Abschnittswechsel, Seiteneinrichtung, Kopf- und Fußzeilen, Dokumenteigenschaften."""
 from __future__ import annotations
 
 import dataclasses

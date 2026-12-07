@@ -1,4 +1,4 @@
-"""Qt-freie Indexverarbeitung."""
+"""Indexverarbeitung."""
 
 def index_zeilen_bilden(eintraege, seiten, marken) -> list:
     """Zeilen des Stichwortverzeichnisses aus Einträgen und Seitenzahlen bilden."""

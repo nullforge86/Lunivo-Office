@@ -65,7 +65,7 @@ def _bilder_rahmen(page: PageSettings, bilder: dict[str, bytes]) -> tuple[dict[s
     rahmen_stile: list[str] = []
     for a in page.bilder or []:
         if not isinstance(a.get("bild"), (bytes, bytearray)) or a.get("ort") not in _BILD_ORTE:
-            continue                                                            # nur Bilder als Bytes (Qt-freies Modell)
+            continue                                                            # nur Bilder als Bytes
         nr = len(rahmen_stile) + 1
         xml = _frei_rahmen(a, bytes(a["bild"]), 100 + nr, f"KF{nr}", bilder)
         if not xml:

@@ -71,7 +71,7 @@ def rgba(text: str, alpha: int = 255) -> RGBA:
 
 @runtime_checkable
 class RenderTarget(Protocol):
-    """Struktureller Zeichenvertrag: ein Backend implementiert diese Operationen ohne Qt-Basisklasse."""
+    """Struktureller Zeichenvertrag: ein Backend implementiert diese Operationen ohne Basisklasse."""
 
     def state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
               antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> ContextManager["RenderTarget"]:

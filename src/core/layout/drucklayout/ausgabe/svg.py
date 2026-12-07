@@ -1,4 +1,4 @@
-"""SVG ohne Qt: ein häufig gebrauchter Teil des Formats wird auf eine ``RenderTarget`` des Kerns gezeichnet.
+"""SVG: ein häufig gebrauchter Teil des Formats wird auf eine ``RenderTarget`` des Kerns gezeichnet.
 
 Unterstützt: ``svg`` mit ``viewBox``/Größe, ``g``, ``defs``, ``use``, ``rect`` (auch ``rx``/``ry``), ``circle``, ``ellipse``, ``line``, ``polyline``, ``polygon``, ``path`` (alle Befehle
 M L H V C S Q T A Z, absolut und relativ), ``text`` (einfache Zeilen), Transformationen (``matrix``, ``translate``, ``scale``, ``rotate``, ``skewX``, ``skewY``), Füllung und Strich

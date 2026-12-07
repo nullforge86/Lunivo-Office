@@ -2,7 +2,7 @@
 
 Alle ``tt…``-Befehle ändern die Angaben des markierten freien Objekts über ``vcl/oberflaeche/rendering/formen``; die Form (Füllung, Kontur,
 Effekte, Formstile) nutzt dieselben Wege und Menüs wie der Reiter Zeichentools. Aktionen und Klappen stehen je Funktionsgruppe in
-``vcl/oberflaeche/widgets/ribbon/texttools/aktionen``, die Zustände und festen Werte Qt-frei in ``writer/werkzeugleisten/texttools``."""
+``vcl/oberflaeche/widgets/ribbon/texttools/aktionen``, die Zustände und festen Werte in ``writer/werkzeugleisten/texttools``."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.ribbon.texttools.absatz import TextToolsAbsatz

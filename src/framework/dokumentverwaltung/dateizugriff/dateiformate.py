@@ -1,4 +1,4 @@
-"""Dateiformat-Hilfen ohne Qt: Filtertexte, Kopfprüfung, Kennwort (Ent-/Verschlüsselung), DOTX/DOCM als DOCX, sicheres Schreiben fertiger DOCX-Bytes.
+"""Dateiformat-Hilfen: Filtertexte, Kopfprüfung, Kennwort (Ent-/Verschlüsselung), DOTX/DOCM als DOCX, sicheres Schreiben fertiger DOCX-Bytes.
 
 Laden und Speichern des Dokuments (``modell_laden``, ``dokumentdaten_schreiben``) nutzen diese Hilfen und haben keinerlei Qt-Abhängigkeit."""
 from __future__ import annotations

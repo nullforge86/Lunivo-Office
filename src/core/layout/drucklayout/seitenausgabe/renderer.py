@@ -1,5 +1,5 @@
 """Der Dokument-Renderer: zeichnet Seiten des Layout-Ergebnisses über das Dokumentmodell auf ein ``RenderTarget``. Seitenaufbau in ``seitenrenderer.py``, Text in
-``textrenderer.py``, Tabellen in ``tabellenrenderer.py``, Objekte in ``objektrenderer.py``, Auswahl und Schreibmarke in ``auswahlrenderer.py``. Ohne Qt."""
+``textrenderer.py``, Tabellen in ``tabellenrenderer.py``, Objekte in ``objektrenderer.py``, Auswahl und Schreibmarke in ``auswahlrenderer.py``."""
 from __future__ import annotations
 
 from core.dokument import Dokument

@@ -1,4 +1,4 @@
-"""Befehl und Ergebnis: der Hinweg von der Oberfläche zum Framework. Beides sind unveränderliche, Qt-freie Datentypen."""
+"""Befehl und Ergebnis: der Hinweg von der Oberfläche zum Framework. Beides sind unveränderliche Datentypen."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

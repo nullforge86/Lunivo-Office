@@ -1,4 +1,4 @@
-"""Das Dokumentmodell als einfache Daten (JSON-tauglich, ohne Markup) und zurück. Ohne Qt.
+"""Das Dokumentmodell als einfache Daten (JSON-tauglich, ohne Markup) und zurück.
 
 Für Zwischenablage, Wiederherstellung und Textbausteine. Bilddaten stehen als Base64-Text.
 """

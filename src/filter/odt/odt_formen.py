@@ -1,5 +1,5 @@
 """Formen, Linien, Textrahmen und Gruppen aus ODT/FODT (``draw:custom-shape``, ``draw:rect``, ``draw:ellipse``, ``draw:line``, ``draw:frame`` mit Textfeld, ``draw:g``) in
-das Dokumentmodell — Qt-frei, mit denselben Wörterbüchern wie der DOCX-Weg (``docx_formen``): ``{"art", "breite", "hoehe", "alt", "daten"}``.
+das Dokumentmodell, mit denselben Wörterbüchern wie der DOCX-Weg (``docx_formen``): ``{"art", "breite", "hoehe", "alt", "daten"}``.
 
 Füllungen: einfarbig, Verlauf (``draw:gradient``, auch mit Stützstellen ``loext:gradient-stop``), Schraffur (``draw:hatch``) als Muster und Bild (``draw:fill-image``);
 Konturen mit Farbe, Stärke und Strichart. Ein Verlauf mit ``draw:angle`` θ entspricht dem OOXML-Winkel 90° − θ; Schraffuren werden den Mustern des Modells zugeordnet

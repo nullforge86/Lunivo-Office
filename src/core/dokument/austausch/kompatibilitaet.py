@@ -1,4 +1,4 @@
-"""Kompatibilitätsregeln für Dateiformate (zuerst DOCX): Welche Eigenschaft einer Datei das Modell abbildet, erhält oder nicht kennt. Ohne Qt.
+"""Kompatibilitätsregeln für Dateiformate (zuerst DOCX): Welche Eigenschaft einer Datei das Modell abbildet, erhält oder nicht kennt.
 
 Jede Regel nennt das Element, den Umgang damit (``Umgang``), ob es sichtbar wirkt und die Formatvorgabe, aus der die Regel stammt. Eine Regel entsteht nur aus einer
 benannten Vorgabe, nie aus einer Vermutung über das Verhalten eines Programms:

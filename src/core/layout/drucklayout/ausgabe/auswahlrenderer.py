@@ -1,4 +1,4 @@
-"""Auswahl, Schreibmarke und Formatierungszeichen auf dem Blatt zeichnen, ohne Qt. Alle Maße kommen aus dem Layout (``core.layout.drucklayout.marke.schreibmarke``)."""
+"""Auswahl, Schreibmarke und Formatierungszeichen auf dem Blatt zeichnen. Alle Maße kommen aus dem Layout (``core.layout.drucklayout.marke.schreibmarke``)."""
 from __future__ import annotations
 
 from core.geometrie import Point, Rect

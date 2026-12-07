@@ -1,6 +1,6 @@
 """Die Tabellenaktionen „Einfügen“ und „Löschen“ - eine gemeinsame Definition für Tabellentools, Mini-Leiste und Kontextmenü.
 
-Reine Daten (keine Qt-Widgets): ``name`` ist der angezeigte Text (wie in der Vorlage), ``befehl`` der Befehlsname in ``kern/befehlsliste.py``
+Reine Daten: ``name`` ist der angezeigte Text (wie in der Vorlage), ``befehl`` der Befehlsname in ``kern/befehlsliste.py``
 (``Befehle.<befehl>``), ``symbol`` der Name in ``ressourcen/icons/symbole.json``.
 
     for a in EINFUEGEN: ...        # a.name, a.befehl, a.symbol

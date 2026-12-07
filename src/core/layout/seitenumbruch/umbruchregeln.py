@@ -1,4 +1,4 @@
-"""Umbruchregeln eines Absatzes (Witwen/Waisen, Absatz zusammenhalten, mit dem nächsten Absatz zusammen), ohne Qt: die eine Stelle, die das Seitenlayout
+"""Umbruchregeln eines Absatzes (Witwen/Waisen, Absatz zusammenhalten, mit dem nächsten Absatz zusammen): die eine Stelle, die das Seitenlayout
 (``absatzlayout.py``) nutzt."""
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 """Baustein „Seitenhintergrund“ für ``Befehle`` (``vcl/oberflaeche/fenster/fenster/befehlsliste.py``): setzt die feinen Teile zusammen.
 
-Aktionen und Klappen stehen in ``vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen``, Zustände und die Wasserzeichen-Regel Qt-frei in
+Aktionen und Klappen stehen in ``vcl/oberflaeche/widgets/ribbon/seitenhintergrund/aktionen``, Zustände und die Wasserzeichen-Regel in
 ``writer/werkzeugleisten/seitenhintergrund``."""
 from __future__ import annotations
 

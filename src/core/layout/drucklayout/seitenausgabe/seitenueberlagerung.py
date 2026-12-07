@@ -1,5 +1,5 @@
 """Alles, was über dem Seitenbild eines Blattes liegt und zum Dokument gehört — Auswahl, Suchtreffer, Rechtschreibwellen, Kommentar- und Änderungsmarken,
-Formatzeichen, Gitter, Textgrenzen, Lese- und Zeilenfokus, Schreibmarke —, wird vom Kern gezeichnet (``RasterZiel``, ohne Qt). Die Oberfläche zeigt die fertigen
+Formatzeichen, Gitter, Textgrenzen, Lese- und Zeilenfokus, Schreibmarke —, wird vom Kern gezeichnet (``RasterZiel``). Die Oberfläche zeigt die fertigen
 Bilder nur an: Das Überlagerungsbild liegt als durchsichtige Ebene über dem Blatt, die Schreibmarke ist ein eigenes kleines Bild."""
 from __future__ import annotations
 

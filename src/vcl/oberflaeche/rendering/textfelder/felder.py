@@ -120,7 +120,7 @@ _FELD_ERGEBNIS = {
 
 
 def ergebnis(anweisung: str, kontext: dict) -> str:
-    """Feldanweisung über den Qt-freien Kern auswerten."""
+    """Feldanweisung über den Kern auswerten."""
     return feld_ergebnis(anweisung, kontext, _FELD_ERGEBNIS=_FELD_ERGEBNIS, _ohne_schalter=_ohne_schalter, _schalter=_schalter, formel=formel, zahl_formatieren=zahl_formatieren)
 
 

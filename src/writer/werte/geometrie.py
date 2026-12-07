@@ -70,6 +70,6 @@ class Raender(NamedTuple):
 
 
 class Vektorpfad(NamedTuple):
-    """Ein Umriss als Pfadanweisungen ohne Qt: ``("M", x, y)``, ``("L", x, y)``, ``("C", x1, y1, x2, y2, x, y)``, ``("Q", …)``, ``("Z",)``,
+    """Ein Umriss als Pfadanweisungen: ``("M", x, y)``, ``("L", x, y)``, ``("C", x1, y1, x2, y2, x, y)``, ``("Q", …)``, ``("Z",)``,
     ``("E", mx, my, rx, ry)`` (Ellipse) und ``("R", x, y, b, h)`` (Rechteck)."""
     ops: tuple = ()

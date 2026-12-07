@@ -1,4 +1,4 @@
-"""Stellen im gesetzten Absatz: Zeile eines Zeichens, Zeichenpositionen, Auswahlstreifen, Schreibmarkenstelle und Treffertest (Punkt → Zeichen). Ohne Qt.
+"""Stellen im gesetzten Absatz: Zeile eines Zeichens, Zeichenpositionen, Auswahlstreifen, Schreibmarkenstelle und Treffertest (Punkt → Zeichen).
 Für ``Absatzsatz`` (``paragraph.py``)."""
 from __future__ import annotations
 

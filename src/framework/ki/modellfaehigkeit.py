@@ -1,4 +1,4 @@
-"""Was ein KI-Modell kann und was erlaubt ist — reine Logik ohne Qt. Schicht 1: kennt weder Dienst noch Oberfläche.
+"""Was ein KI-Modell kann und was erlaubt ist — reine Logik. Schicht 1: kennt weder Dienst noch Oberfläche.
 
 Denkstufen, Fähigkeitentabelle der Claude-Modelle, Prüfung eines Bildanhangs und die Frage, welche Werkzeugarten im Modus „automatisch“
 ohne Rückfrage laufen dürfen."""

@@ -1,4 +1,4 @@
-"""Absatzsatz im Fluss: Läufe, Listenmarken, Objekte in der Zeile, Absatzregeln. Ohne Qt. Teil des Flusses in ``seitenlayout.py``."""
+"""Absatzsatz im Fluss: Läufe, Listenmarken, Objekte in der Zeile, Absatzregeln. Teil des Flusses in ``seitenlayout.py``."""
 from __future__ import annotations
 
 import dataclasses

@@ -1,4 +1,4 @@
-"""Texteffekte in DOCX (Erweiterung ``w14``: ``textOutline``, ``textFill``, ``glow``, ``shadow``, ``reflection``, ``props3d``), Qt-frei.
+"""Texteffekte in DOCX (Erweiterung ``w14``: ``textOutline``, ``textFill``, ``glow``, ``shadow``, ``reflection``, ``props3d``).
 
 Ein Effekt ist ein Wörterbuch wie ``texteffekt.EFFEKT`` (Füllung, Kontur) mit den Teilen aus ``textfx`` (Schatten, Spiegelung, Leuchten, 3D). ``in_rpr`` schreibt ihn an ein
 ``w:rPr``, ``aus_rpr`` liest ihn von dort."""

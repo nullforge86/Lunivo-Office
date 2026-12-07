@@ -1,6 +1,6 @@
 """Dateien für die Dokumentensuche in Abschnitte zerlegen: ``lesen(pfad) → [(ort, titel, text)]``.
 
-DOCX, ODT, RTF und TXT laufen über die vorhandenen Leser von Lunivo (``framework.dokumentverwaltung.dateizugriff.modell_laden``, Qt-frei); Überschriften des Dokuments bestimmen die
+DOCX, ODT, RTF und TXT laufen über die vorhandenen Leser von Lunivo (``framework.dokumentverwaltung.dateizugriff.modell_laden``); Überschriften des Dokuments bestimmen die
 Abschnitte. PDF liest ``pypdf`` seitenweise (der Ort ist „Seite n“). Gescannte PDFs ohne Text und PDF-Tabellen bleiben außen vor — dafür
 wäre Docling als optionales Extra nötig. Kennwortgeschützte Dateien werden übersprungen."""
 from __future__ import annotations
@@ -13,7 +13,7 @@ from framework.ki.abschnitte import abschnitte_bilden
 
 
 def _aus_modell(dokument) -> list[tuple[str, str, str]]:
-    """Abschnitte aus dem Dokumentmodell (Qt-frei): Überschriftenebene und Text je Absatz."""
+    """Abschnitte aus dem Dokumentmodell: Überschriftenebene und Text je Absatz."""
     zeilen = [(ueberschriftsebene(dokument, a), a.text()) for a in dokument.absaetze()]
     return [(titel, titel, text) for titel, text in abschnitte_bilden(zeilen)]
 

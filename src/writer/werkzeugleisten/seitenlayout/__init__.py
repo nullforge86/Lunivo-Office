@@ -1,4 +1,4 @@
-"""Qt-freie Teile des Reiters „Seitenlayout“: feste Werte und Zustände.
+"""Teile des Reiters „Seitenlayout“: feste Werte und Zustände.
 
 Tür des Pakets: Aufrufer außerhalb importieren die hier genannten Namen von hier."""
 from __future__ import annotations

@@ -1,4 +1,4 @@
-"""Anzeige fertig gerenderter Bilder des Kerns: Der Kern rendert (ohne Qt, erreichbar über ``writer.anbindung.zeichnen``), die Oberfläche legt das Rasterbild nur auf ihren Zeichner."""
+"""Anzeige fertig gerenderter Bilder des Kerns: Der Kern rendert (erreichbar über ``writer.anbindung.zeichnen``), die Oberfläche legt das Rasterbild nur auf ihren Zeichner."""
 from __future__ import annotations
 
 import math

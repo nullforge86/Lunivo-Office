@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Kopf- und Fußzeile“ (Qt-frei): Reiter, Anschluss ans Framework, Ereignisse, Zustände.
+"""Bedienelemente der Funktion „Kopf- und Fußzeile“: Reiter, Anschluss ans Framework, Ereignisse, Zustände.
 
 Tür des Pakets: Aufrufer außerhalb importieren nur von hier."""
 from __future__ import annotations

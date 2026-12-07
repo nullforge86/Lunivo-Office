@@ -1,4 +1,4 @@
-"""Das maßgebliche Dokumentmodell — reine Python-Daten, ohne Qt.
+"""Das maßgebliche Dokumentmodell — reine Python-Daten.
 
 Aufbau::
 

@@ -1,4 +1,4 @@
-"""Rasterzeichenfläche des Kerns: ein ``RenderBackend``, das Seiten ohne Qt und ohne weitere Bibliothek in ein RGBA-Bild zeichnet (Editor-Ansicht, Druck, Bildexport).
+"""Rasterzeichenfläche des Kerns: ein ``RenderBackend``, das Seiten ohne weitere Bibliothek in ein RGBA-Bild zeichnet (Editor-Ansicht, Druck, Bildexport).
 
 Alles Gezeichnete besteht aus Pfaden: Glyphen (Konturen aus dem Textsatz-Kern), Formen, Linien (Strichgeometrie mit Enden, Ecken und Strichmustern) und Bildern
 (abgetastet nach der Abbildung). Abdeckung: Scanline mit vier Teilzeilen je Pixelzeile und exakter Abdeckung in x. Ausschnitte sind Rechtecke oder Masken, Deckkraft multipliziert,

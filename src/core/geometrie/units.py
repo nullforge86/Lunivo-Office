@@ -1,4 +1,4 @@
-"""Einheiten der Qt-freien Geometrie: Seiteneinstellungen in Millimetern, Layoutkoordinaten in Bildpunkten bei 96 dpi."""
+"""Einheiten der Geometrie: Seiteneinstellungen in Millimetern, Layoutkoordinaten in Bildpunkten bei 96 dpi."""
 from __future__ import annotations
 
 PX_PER_MM = 96.0 / 25.4

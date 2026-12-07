@@ -1,4 +1,4 @@
-"""Sprechblasen (Kommentarkarten im Seitenrand) ohne Qt: Messen und Zeichnen mit der Textsatz-Engine; Anzeige und Druck benutzen dieselben Funktionen.
+"""Sprechblasen (Kommentarkarten im Seitenrand): Messen und Zeichnen mit der Textsatz-Engine; Anzeige und Druck benutzen dieselben Funktionen.
 
 Maße in Bildpunkten. Farben als ``(r, g, b, a)``; ``farben`` = (Karte, Rand, Text) — die Oberfläche liefert die Farben ihres Designs, der Druck immer helle."""
 from __future__ import annotations

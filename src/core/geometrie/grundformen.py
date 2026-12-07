@@ -1,4 +1,4 @@
-"""Grundformen als Vektorpfade ohne Qt: Dreieck, Raute, Vieleck, Stern, Herz, Parallelogramm, Trapez, Blockpfeile, Kreuz, Wolke und Zylinder.
+"""Grundformen als Vektorpfade: Dreieck, Raute, Vieleck, Stern, Herz, Parallelogramm, Trapez, Blockpfeile, Kreuz, Wolke und Zylinder.
 
 Das sind die Formen, die Word und LibreOffice als Standardformen anbieten und die in Dokumenten am häufigsten vorkommen. ``grundform_pfad(art, r)`` liefert den Umriss
 im Rechteck ``r`` (Bildpunkte) oder ``None`` für eine unbekannte Art; ``adj`` verändert, wo es üblich ist, die Proportionen (Anteile 0…1).

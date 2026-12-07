@@ -1,4 +1,4 @@
-"""Tabellen im Fluss: Spaltenbreiten, verbundene Zellen, wiederholte Kopfzeilen, Teilung hoher Zeilen. Ohne Qt. Teil des Flusses in ``seitenlayout.py``."""
+"""Tabellen im Fluss: Spaltenbreiten, verbundene Zellen, wiederholte Kopfzeilen, Teilung hoher Zeilen. Teil des Flusses in ``seitenlayout.py``."""
 from __future__ import annotations
 
 from core.dokument import Tabelle

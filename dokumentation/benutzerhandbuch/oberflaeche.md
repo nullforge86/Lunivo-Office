@@ -2,7 +2,7 @@
 
 Hier geht es um Registerband und Symbolleisten, die Lineale, die Formatvorlagen und darum, wie du die Oberfläche an dich anpasst.
 
-> Befehle, die noch nicht an den neuen Dokumentenkern angeschlossen sind, tun im Moment nichts. Mehr dazu in [Lies mich](liesmich.md).
+> Befehle, die noch nicht angeschlossen sind, tun im Moment nichts. Mehr dazu in [Lies mich](liesmich.md).
 
 ## Register oder Symbolleisten
 

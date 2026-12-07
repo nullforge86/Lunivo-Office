@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Ansicht“ (Qt-frei): Reiter, Anschluss ans Framework, Aktionen, Lesestufen.
+"""Bedienelemente der Funktion „Ansicht“: Reiter, Anschluss ans Framework, Aktionen, Lesestufen.
 
 Tür des Pakets: Aufrufer außerhalb importieren nur von hier."""
 from __future__ import annotations

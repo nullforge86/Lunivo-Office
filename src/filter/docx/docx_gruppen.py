@@ -1,4 +1,4 @@
-"""DOCX: Gruppen (``wpg:wgp``) in ihre Einzelteile zerlegen (ohne Qt)."""
+"""DOCX: Gruppen (``wpg:wgp``) in ihre Einzelteile zerlegen."""
 from __future__ import annotations
 
 from filter.docx.docx_erhalt import Beziehung, W_NS

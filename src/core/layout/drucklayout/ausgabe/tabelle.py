@@ -1,4 +1,4 @@
-"""Füllung und Rahmen einer Tabellenzelle (und eines Rahmens im Text) als Zeichenanweisungen, ohne Qt: aus den Eigenschaften des Zellformats und des Tabellenformats (Namen wie im Modell, siehe ``core/document``)
+"""Füllung und Rahmen einer Tabellenzelle (und eines Rahmens im Text) als Zeichenanweisungen: aus den Eigenschaften des Zellformats und des Tabellenformats (Namen wie im Modell, siehe ``core/document``)
 entstehen ``("rect", Rect, Style)`` und ``("line", Point, Point, Style)``; ``ausfuehren`` gibt sie an ein ``RenderTarget``. Die Rechnung hängt nicht vom Backend ab."""
 from __future__ import annotations
 

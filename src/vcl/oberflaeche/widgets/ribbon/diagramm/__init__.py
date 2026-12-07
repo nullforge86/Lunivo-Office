@@ -1,4 +1,4 @@
-"""Bedienelemente der Funktion „Diagramm“ (nur Qt): Aktionen, Klappen und Anzeige-Port der Diagrammtools, zusammengesetzt für das Band."""
+"""Bedienelemente der Funktion „Diagramm“: Aktionen, Klappen und Anzeige-Port der Diagrammtools, zusammengesetzt für das Band."""
 from __future__ import annotations
 
 from .aktionen import DiagrammAktionen

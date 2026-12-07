@@ -17,7 +17,7 @@ _STRICH = {None: Qt.SolidLine, "dot": Qt.DotLine, "dash": Qt.DashLine, "dashdot"
 
 
 def _bauen() -> dict:
-    """Die Linienarten der Auswahl „Formatvorlage“: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Die Tabelle steht Qt-frei in ``core/layout/drucklayout/ausgabe/objekte/linien.py``;
+    """Die Linienarten der Auswahl „Formatvorlage“: Schlüssel → (Name, Strichart, DOCX-Wert, Bahnen, wellig). Die Tabelle steht in ``core/layout/drucklayout/ausgabe/objekte/linien.py``;
     hier wird nur die Strichart zu Qt-Werten."""
     return {k: (n, s if isinstance(s, tuple) else _STRICH[s], d, bahnen, wellig) for k, (n, s, d, bahnen, wellig) in stile().items()}
 

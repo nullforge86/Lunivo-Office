@@ -1,4 +1,4 @@
-"""Gemeinsame Bausteine zum Schreiben von ODT aus dem Dokumentmodell — ohne Qt: Namensräume, Maße, Textmaskierung, Vorlagen, Manifest, Metadaten, Bilder und
+"""Gemeinsame Bausteine zum Schreiben von ODT aus dem Dokumentmodell: Namensräume, Maße, Textmaskierung, Vorlagen, Manifest, Metadaten, Bilder und
 frei positionierte Rahmen. Bilder kommen als Bytes; ihr Format und ihre Größe werden am Dateikopf erkannt (``core.objekte.bilder.modell.bildformat``)."""
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ _NS = ('xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
 ATTR_QUOTE = {chr(34): "&quot;"}
 BILDTYPEN = {endung: typ for endung, typ in FORMATE.values()}                      # Dateiendung → Medientyp für das Manifest
 BILDTYPEN["jpeg"] = "image/jpeg"
-ODT_BILDFORMATE = frozenset({"png", "jpeg", "gif", "bmp", "tiff", "svg", "emf", "wmf"})       # bleiben im Original; anderes (WebP) lässt sich ohne Qt nicht umwandeln
+ODT_BILDFORMATE = frozenset({"png", "jpeg", "gif", "bmp", "tiff", "svg", "emf", "wmf"})       # bleiben im Original; anderes (WebP) lässt sich nicht umwandeln
 STAND_TAB_STIL = ('<style:style style:name="Tab" style:family="table"><style:table-properties style:width="100%" '
                   'table:align="margins"/></style:style>')
 STAND_ZELLE_STIL = ('<style:style style:name="Zelle" style:family="table-cell"><style:table-cell-properties '
@@ -158,7 +158,7 @@ def frei_stil(name: str, a: dict) -> str:
 
 def bild_elemente(roh: bytes, stamm: str, bilder: dict[str, bytes]) -> str | None:
     """Das ``draw:image``-Element eines Bildes im Original; die Bilddaten kommen nach ``bilder`` (Pictures/…). ``None``, wenn das Format nicht
-    unverändert in ODT gehört (und ohne Qt nicht umzuwandeln ist)."""
+    unverändert in ODT gehört (und nicht umzuwandeln ist)."""
     art = format_erkennen(roh)
     if art not in ODT_BILDFORMATE:
         return None

@@ -1,4 +1,4 @@
-"""Wortgrenzen: wo eine Zeile enden darf (Leerzeichen, Bindestriche, weiche Trennstellen). Ohne Qt, ohne Schrift."""
+"""Wortgrenzen: wo eine Zeile enden darf (Leerzeichen, Bindestriche, weiche Trennstellen). Ohne Schrift."""
 from __future__ import annotations
 
 # Zeichen, nach denen eine Zeile enden darf (zusätzlich zum Leerzeichen): Bindestrich, Gedankenstrich, Schrägstrich, weicher Trennstrich, Nullbreitenleerzeichen

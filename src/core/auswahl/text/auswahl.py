@@ -1,4 +1,4 @@
-"""Schreibmarke und Auswahl der Bearbeitungssitzung. Ohne Qt."""
+"""Schreibmarke und Auswahl der Bearbeitungssitzung."""
 from __future__ import annotations
 
 from core.dokument import Absatz, Auswahl, Position

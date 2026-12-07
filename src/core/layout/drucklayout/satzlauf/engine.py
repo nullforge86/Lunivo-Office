@@ -1,4 +1,4 @@
-"""Die Layout-Engine: legt ein ``Dokument`` auf Seiten. Ohne Qt."""
+"""Die Layout-Engine: legt ein ``Dokument`` auf Seiten."""
 from __future__ import annotations
 
 from core.dokument import Dokument, absaetze_in

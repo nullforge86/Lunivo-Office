@@ -1,4 +1,4 @@
-"""Zustände der Knöpfe im Kontext-Reiter „Texttools“ (Qt-frei): gedrückt (``an_tt…``), gelesen aus den Angaben des markierten Textobjekts.
+"""Zustände der Knöpfe im Kontext-Reiter „Texttools“: gedrückt (``an_tt…``), gelesen aus den Angaben des markierten Textobjekts.
 
 ``self._wa()`` liefert die Angaben des markierten WordArt oder Textfelds, ``self.tt_art()`` seine Art."""
 from __future__ import annotations

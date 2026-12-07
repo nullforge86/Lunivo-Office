@@ -1,4 +1,4 @@
-"""Zeilenmaße: Zeilenhöhe nach Zeilenabstand, Oberlänge und Unterlänge einer Schrift. Ohne Qt."""
+"""Zeilenmaße: Zeilenhöhe nach Zeilenabstand, Oberlänge und Unterlänge einer Schrift."""
 from __future__ import annotations
 
 import math

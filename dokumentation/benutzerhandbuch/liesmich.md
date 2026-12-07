@@ -2,7 +2,7 @@
 
 Lunivo Writer ist eine Textverarbeitung für Linux, Windows und macOS. Gebaut ist sie mit Python 3.12 und PySide6 (Qt Widgets). Qt ist eine Programmbibliothek, die die Oberfläche zeichnet, also Fenster, Menüs und Knöpfe. Lunivo läuft also als richtiges Desktop-Programm und nicht im Browser. Deine Dokumente bleiben auf deinem Rechner, und wo sie liegen, entscheidest du selbst. Build-Konfigurationen gibt es für alle drei Systeme. Ob jede einzelne Funktion überall zuverlässig arbeitet, muss aber pro System getestet werden.
 
-> **Zum Entwicklungsstand:** Lunivo setzt und zeichnet Dokumente inzwischen mit einem eigenen Dokumentenkern, der von der Oberflächenbibliothek Qt unabhängig ist. Dieser Umbau ist noch nicht fertig. Ein paar Bandbefehle sind noch nicht angeschlossen und tun im Moment nichts, und sie können sich bis zum Abschluss noch ändern. Das Handbuch beschreibt deshalb an manchen Stellen, was vorgesehen ist. Dass ein Befehl hier steht, heißt nicht, dass er schon funktioniert.
+> **Zum Entwicklungsstand:** Lunivo ist noch in Entwicklung. Ein paar Bandbefehle sind noch nicht angeschlossen und tun im Moment nichts, und sie können sich noch ändern. Das Handbuch beschreibt deshalb an manchen Stellen, was vorgesehen ist. Dass ein Befehl hier steht, heißt nicht, dass er schon funktioniert.
 
 ## Schreiben und Prüfen
 
@@ -16,7 +16,7 @@ KI-Korrektur und Textvorschläge kannst du nutzen, musst du aber nicht. Sie lauf
 
 Lunivo öffnet DOCX, DOTX, DOCM, ODT, FODT, RTF und TXT und speichert DOCX, ODT, RTF und TXT. PDF und PNG gibt es als Export. Alte DOC- und DOT-Dateien, Tabellenkalkulationen und Präsentationen kann Lunivo nicht öffnen. Die Einzelheiten und Grenzen stehen unter [Speichern und Dateiformate](speichern.md).
 
-Es gibt Werkzeuge für Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Notizen, Verzeichnisse und Seriendruck. Solange die Umstellung auf den eigenen Dokumentenkern läuft, sind einzelne davon noch eingeschränkt. Wenn ein Format beim Öffnen oder Speichern etwas nicht vollständig übernehmen kann, sagt Lunivo dir Bescheid.
+Es gibt Werkzeuge für Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Notizen, Verzeichnisse und Seriendruck. Einzelne davon sind noch eingeschränkt. Wenn ein Format beim Öffnen oder Speichern etwas nicht vollständig übernehmen kann, sagt Lunivo dir Bescheid.
 
 ## Oberfläche und Einstellungen
 

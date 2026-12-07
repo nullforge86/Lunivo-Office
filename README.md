@@ -4,8 +4,6 @@
 
 Lunivo Writer ist eine Textverarbeitung für Linux, Windows und macOS, entwickelt mit Python 3.12 und PySide6 (Qt Widgets).
 
-Qt ist eine freie Programmbibliothek für Benutzeroberflächen. Sie zeichnet Fenster, Menüs und Knöpfe. PySide6 ist ihre Anbindung an Python. Qt kommt in Lunivo nur für die Oberfläche zum Einsatz. Das Dokument selbst, seine Formatierung und das Speichern kommen ohne Qt aus. Deshalb taucht „Qt“ nur im Oberflächen-Ordner `src/vcl/oberflaeche/` und in der Entwicklerdokumentation auf.
-
 Die Schreibhilfe befindet sich direkt neben dem Dokument. Sie weist dich auf mögliche Fehler hin, erklärt sie und bietet passende Korrekturvorschläge an. Du entscheidest selbst, welche Vorschläge du übernimmst. Nur Korrekturbefehle, die du ausdrücklich ausführst, verändern den Text direkt.
 
 Zum Schreiben, Prüfen und Speichern brauchst du weder ein Benutzerkonto noch eine Internetverbindung. Online-KI und externe Schreibhilfen kommen nur zum Einsatz, wenn du sie selbst einrichtest.
@@ -78,7 +76,7 @@ Eine ausführliche Anleitung für die einzelnen Betriebssysteme sowie Informatio
 
 ## Was Lunivo kann und wie weit es ist
 
-Lunivo erhält derzeit einen eigenen Dokumentenkern. Der Umbau ist noch nicht abgeschlossen. Einige der folgenden Funktionen sind deshalb noch nicht vollständig angebunden. Die Übersicht enthält auch Funktionen, die für die weitere Entwicklung vorgesehen sind.
+Lunivo ist noch in Entwicklung. Einige der folgenden Funktionen sind noch nicht vollständig angebunden. Die Übersicht enthält auch Funktionen, die für die weitere Entwicklung vorgesehen sind.
 
 - Acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. Der Reiter Sendungen lässt sich bei Bedarf einblenden.
 - Eine Schreibhilfe für häufige Verwechslungen, Rechtschreibung, Grammatik, Wortvorhersage, Silbentrennung und Vorlesen.
@@ -125,7 +123,6 @@ Das Handbuch findest du auch direkt im Programm unter **☰ Menü → Hilfe → 
 
 - [Entstehung](dokumentation/entwicklung/entstehung.md)
 - [Wohin Lunivo gehen soll](dokumentation/konzepte/richtung.md)
-- [Konzept: Optionen](dokumentation/konzepte/konzept-optionen.md)
 - [Konzept: Symbolsystem](dokumentation/konzepte/symbolsystem/konzept.md)
 
 **Benutzerhandbuch**
@@ -146,14 +143,11 @@ Das Handbuch findest du auch direkt im Programm unter **☰ Menü → Hilfe → 
 - [Projektaufbau](dokumentation/README.md)
 - [Aufbau: Registerband](dokumentation/architektur/aufbau-band.md)
 - [Aufbau: Optionen](dokumentation/architektur/aufbau-optionen.md)
-- [Aufbau: Dropdown-Menüs](dokumentation/architektur/dropdown-architektur.md)
-- [Qt-Entkopplung](dokumentation/architektur/qt-entkopplung.md)
 - [Layout-Schicht](dokumentation/architektur/layout-schicht.md)
 - [UI-Technologie](dokumentation/architektur/ui-technologie.md)
 - [Baukasten](dokumentation/entwicklung/baukasten.md)
 - [Plattformen](dokumentation/entwicklung/plattformen.md)
 - [Erweiterungen](dokumentation/entwicklung/erweiterungen.md)
-- [Interne Funktionen (Inventar)](dokumentation/entwicklung/interne-funktionen.md)
 - [Installationspakete](installationspakete/README.md)
 
 ## Mitmachen

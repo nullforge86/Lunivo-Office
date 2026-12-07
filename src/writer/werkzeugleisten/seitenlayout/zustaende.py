@@ -1,4 +1,4 @@
-"""Zustände des Reiters „Seitenlayout“ (Qt-frei): was gerade gilt (``w_…Jetzt``) und welche Schalter gedrückt sind (``an_…``).
+"""Zustände des Reiters „Seitenlayout“: was gerade gilt (``w_…Jetzt``) und welche Schalter gedrückt sind (``an_…``).
 
 ``self.w`` ist das Hauptfenster, ``self.ed`` der Editor; die festen Werte kommen aus ``SeitenlayoutWerte``."""
 from __future__ import annotations

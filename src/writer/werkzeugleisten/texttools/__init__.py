@@ -1,4 +1,4 @@
-"""Qt-freie Teile des Kontext-Reiters „Texttools“: Zustände und feste Werte.
+"""Teile des Kontext-Reiters „Texttools“: Zustände und feste Werte.
 
 Tür des Pakets: Aufrufer außerhalb importieren die hier genannten Namen von hier."""
 from __future__ import annotations

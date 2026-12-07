@@ -1,4 +1,4 @@
-"""Bewegung der Schreibmarke auf dem gesetzten Dokument: Zeichen, Wort, Zeile, Zeilenanfang/-ende, Seite, Dokumentanfang/-ende; Wortgrenzen. Ohne Qt,
+"""Bewegung der Schreibmarke auf dem gesetzten Dokument: Zeichen, Wort, Zeile, Zeilenanfang/-ende, Seite, Dokumentanfang/-ende; Wortgrenzen.
 verändert weder das Ergebnis der Layoutberechnung noch das Dokument."""
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Silbentrennung für den Zeilenumbruch, ohne Qt: Trennstellen langer Wörter aus den pyphen-Mustern. Die Stellen sind Zeichenstellen im Text des Absatzes;
+"""Silbentrennung für den Zeilenumbruch: Trennstellen langer Wörter aus den pyphen-Mustern. Die Stellen sind Zeichenstellen im Text des Absatzes;
 der Text selbst bleibt unverändert (der Umbruch zeichnet den Trennstrich am Zeilenende, siehe ``zeilenumbruch``)."""
 from __future__ import annotations
 

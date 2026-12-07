@@ -1,4 +1,4 @@
-"""Kopf- und Fußzeilen der Seiten, ohne Qt: aus der Seiteneinrichtung des Abschnitts den gesetzten Text je Seite, mit Seitenzahl in der gewählten
+"""Kopf- und Fußzeilen der Seiten: aus der Seiteneinrichtung des Abschnitts den gesetzten Text je Seite, mit Seitenzahl in der gewählten
 Zahlenart (auch mit Kapitelnummer), Seitenzahl-Gesamt und der Wahl zwischen erster, gerader und gewöhnlicher Zeile.
 
 Ergebnis sind ``Platz``-Einträge der Art ``kopfzeile`` und ``fusszeile`` auf jeder Seite; ``block_id`` ist der Index des Abschnitts, ``daten`` der
