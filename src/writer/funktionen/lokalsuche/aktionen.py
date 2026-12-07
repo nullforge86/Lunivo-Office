@@ -19,6 +19,7 @@ class Suchfilter:
     bis: date | None = None
 
     def siebt(self) -> bool:
+        """Wahr, wenn der Filter Treffer ausschließt."""
         return len(self.typen) < len(DATEITYPEN) or self.von is not None or self.bis is not None
 
 
@@ -38,6 +39,7 @@ def einwand(frage: str, ordner: tuple[str, ...], filter_: Suchfilter) -> str:
 
 
 def passt(pfad: str, filter_: Suchfilter) -> bool:
+    """Wahr, wenn die Datei zum Filter passt."""
     endungen = tuple(e for name, liste in DATEITYPEN if name in filter_.typen for e in liste)
     if len(filter_.typen) < len(DATEITYPEN) and not pfad.lower().endswith(endungen):
         return False
@@ -61,5 +63,6 @@ def suchen(index_pfad: str, frage: str, freigegeben: tuple[str, ...], gesucht: t
 
 
 def zeile(treffer: Fundstelle) -> str:
+    """Treffer als Anzeigezeile mit Auszug."""
     auszug = " ".join(treffer.text.split())[:AUSZUG_ZEICHEN]
     return f"{treffer.datei} — {treffer.ort}\n{auszug}"

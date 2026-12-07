@@ -49,9 +49,11 @@ class UmschlagLage:
 
 
 def umschlag_lage(a: UmschlagAngaben) -> UmschlagLage:
+    """Lage von Absender- und Empfängerfeld auf dem Umschlag berechnen."""
     b, h = UMSCHLAG_GROESSEN[a.format_name]
 
     def lage(wunsch: float | None, automatisch: float, grenze: float) -> float:
+        """Lage aus Wunsch oder automatischem Wert, auf die Grenze beschränkt."""
         return min(max(0.0, automatisch if wunsch is None else wunsch), grenze)
     quer, hoch = b - PLATZ_RECHTS_MM, h - PLATZ_UNTEN_MM
     return UmschlagLage(b, h, lage(a.absender_links_mm, ABSENDER_LINKS_MM, quer), lage(a.absender_oben_mm, ABSENDER_OBEN_MM, hoch),
@@ -59,6 +61,7 @@ def umschlag_lage(a: UmschlagAngaben) -> UmschlagLage:
 
 
 def _zeilen(text: str) -> list[str]:
+    """Nichtleere Zeilen des Textes."""
     return [z.strip() for z in text.splitlines() if z.strip()]
 
 

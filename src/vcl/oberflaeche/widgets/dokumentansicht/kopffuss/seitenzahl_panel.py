@@ -18,9 +18,11 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class SeitenzahlPanel(MenueListe):
+    """Auswahlfeld zum Einfügen der Seitenzahl."""
     uebernommen = Signal(str, str, str, str)          # Ausrichtung, Muster, Zahlenart, Bereich
 
     def __init__(self, eltern: QWidget):
+        """Baut SeitenzahlPanel auf."""
         super().__init__(eltern)
         inhalt = QWidget()
         v = spalte("panel", inhalt)
@@ -59,6 +61,7 @@ class SeitenzahlPanel(MenueListe):
         return kacheln
 
     def _bereiche(self, v) -> dict:
+        """Optionen für den Geltungsbereich."""
         gruppe = QButtonGroup(self)
         bereich = {}
         h = reihe("inhalt")
@@ -88,6 +91,7 @@ class SeitenzahlPanel(MenueListe):
         self.kacheln.get(ausrichtung, self.kacheln[K.POSITION_VORGABE]).setChecked(True)
 
     def _ok(self) -> None:
+        """Wahl übernehmen."""
         position = next(s for s, k in self.kacheln.items() if k.isChecked())
         bereich = next(s for s, o in self.bereich.items() if o.isChecked())
         muster, zahl = self.format.currentData()

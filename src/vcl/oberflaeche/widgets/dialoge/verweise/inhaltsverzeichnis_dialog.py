@@ -28,6 +28,7 @@ class InhaltsverzeichnisDialog(PanelFaehig, QDialog):
     """Links Füllzeichen, Ebenen anzeigen, Seitenzahlen anzeigen/rechtsbündig, Hyperlinks verwenden; rechts die Seitenansicht."""
 
     def __init__(self, parent=None, opt: dict | None = None):
+        """Baut InhaltsverzeichnisDialog auf."""
         super().__init__(parent)
         o = {**inhaltsverzeichnis_vorgabe(), **(opt or {})}
         self.setWindowTitle("Inhaltsverzeichnis")
@@ -73,15 +74,18 @@ class InhaltsverzeichnisDialog(PanelFaehig, QDialog):
         self.vorschau.setMinimumWidth(0)
 
     def ergebnis(self) -> dict:
+        """Einstellungen des Verzeichnisses."""
         return {"fuell": self.fuell.currentData() or "", "ebenen": self.ebenen.value(), "seitenzahlen": self.seitenzahlen.isChecked(),
                 "rechts": self.rechts.isChecked(), "links": self.links.isChecked()}
 
     def _auffrischen(self, *_):
+        """Felder freigeben und Vorschau erneuern."""
         self.rechts.setEnabled(self.seitenzahlen.isChecked())
         self.fuell.setEnabled(self.seitenzahlen.isChecked() and self.rechts.isChecked())
         self.vorschau.update()
 
     def _male(self, p: QPainter, r) -> None:
+        """Vorschau zeichnen."""
         o = self.ergebnis()
         f = p.font(); f.setPixelSize(SCHRIFT_VORSCHAU_VERZEICHNIS); p.setFont(f)
         fm = QFontMetricsF(f)

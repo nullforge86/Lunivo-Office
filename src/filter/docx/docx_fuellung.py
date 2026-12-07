@@ -150,6 +150,7 @@ def linie_lesen(sp, thema: dict | None = None) -> dict | None:
 
 
 def _hex(farbe: str) -> str | None:
+    """Farbwert ohne ``#`` in Großbuchstaben; ``None``, wenn ungültig."""
     return farbe[1:7].upper() if isinstance(farbe, str) and len(farbe) in (7, 9) and farbe.startswith("#") else None
 
 
@@ -197,6 +198,7 @@ def fuellung_xml(fuell, bild_rid=None) -> str:
 
 
 def linie_xml(linie: str, strich: float, art: str = "einfach", pfeil: str = "") -> str:
+    """Linie als DrawingML."""
     if not _clr(linie):
         return "<a:ln><a:noFill/></a:ln>"
     dash = f'<a:prstDash val="{_LINIENART_AUS[art]}"/>' if art in _LINIENART_AUS else ""
@@ -232,6 +234,7 @@ def schatten_lesen(sp, thema: dict | None = None) -> dict | None:
 
 
 def schatten_xml(s: dict) -> str:
+    """Schatten als DrawingML."""
     import math
     farbe = _hex(s.get("farbe", "#000000")) or "000000"
     abstand = math.hypot(float(s.get("dx", 0)), float(s.get("dy", 0))) * EMU_JE_PX
@@ -256,6 +259,7 @@ def custgeom_lesen(sp) -> dict | None:
             h = max((y for _x, y in punkte), default=1.0) or 1.0
 
         def pt(e):
+            """Punkt relativ zur Breite und Höhe."""
             return float(e.get("x")) / w, float(e.get("y")) / h
         for k in pfad:
             n = k.tag.rsplit("}", 1)[-1]
@@ -277,6 +281,7 @@ def custgeom_lesen(sp) -> dict | None:
 def custgeom_xml(ops: list) -> str:
     """Normalisierte Pfadanweisungen als ``a:custGeom`` (Pfad im 100000er-Raster)."""
     def z(v):
+        """Wert in DrawingML-Einheiten."""
         return str(int(round(float(v) * 100000)))
     teile = []
     for o in ops:

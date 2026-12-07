@@ -43,11 +43,13 @@ def _pruefen_menue(e: dict) -> dict:
 
 
 def ki_reiter_bauen(register: dict) -> dict:
+    """Reiter der KI-Funktionen aus dem Register aufbauen."""
     sh = dict(next(t for t in register["register"] if t["name"] == "Schreibhilfe"))
     reg = {k["name"]: dict(k) for g in sh["gruppen"] for k in g["knoepfe"]}
     pfeile = {g["name"]: g.get("pfeil") for g in sh["gruppen"]}
 
     def gruppe(name: str, knoepfe: list, **kw) -> dict:
+        """Gruppe aus Knöpfen mit den angegebenen Eigenschaften."""
         g = {"name": name, "knoepfe": knoepfe}
         g.update({k: v for k, v in kw.items() if v})
         return g

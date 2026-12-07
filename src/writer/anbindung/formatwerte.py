@@ -12,10 +12,12 @@ from writer.werte import eigene_kopie
 
 @cache
 def standard_familie():
+    """Liefert standard familie als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_standard_familie())
 
 
 def abstaende(a: Mapping) -> tuple[float, float]:
+    """Liefert abstaende als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_abstaende(a))
 
 
@@ -35,6 +37,7 @@ def tabfuellung(a: Mapping) -> Mapping[float, str]:
 
 
 def zeilenabstand(a: Mapping) -> tuple[str, float]:
+    """Liefert zeilenabstand als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_zeilenabstand(a))
 
 

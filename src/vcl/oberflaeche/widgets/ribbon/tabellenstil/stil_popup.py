@@ -18,15 +18,18 @@ class StilPopup(MenueListe):
     """Das Menü wird bei jedem Öffnen neu gefüllt; Farbe und Haken wirken sofort und lassen es offen."""
 
     def __init__(self, befehle, parent=None):
+        """Baut StilPopup auf."""
         super().__init__(parent)
         self._b = befehle
         self.aboutToShow.connect(self.fuellen)
 
     def fuellen(self) -> None:
+        """Popup neu aufbauen."""
         self.clear()
         self.widget(self._tafel())
 
     def _tafel(self) -> QWidget:
+        """Inhalt des Popups."""
         tafel = QWidget()
         v = spalte("popup", tafel)
         v.addWidget(text_label("Voreingestellter Stil", fett=True))
@@ -44,6 +47,7 @@ class StilPopup(MenueListe):
         return tafel
 
     def _stilkacheln(self) -> list:
+        """Kacheln der Stile."""
         farbe, optionen = self._b.ts_farbe(), self._b.ts_optionen()
         w, h = GROESSE_TABELLENSTIL_VORSCHAU
         return [werkzeugknopf("fest", symbolbild=stil_symbol(stilangabe(s, farbe), optionen, GROESSE_TABELLENSTIL_VORSCHAU), bildgroesse=QSize(w, h),
@@ -51,23 +55,28 @@ class StilPopup(MenueListe):
                               aktion=lambda n=s: self._stil(n)) for s in stile()]
 
     def _farbknopf(self, f):
+        """Knopf einer Themenfarbe."""
         gewaehlt = f.wert == self._b.ts_farbe()
         return werkzeugknopf("fest", symbolbild=farbkreis(f.wert, gewaehlt, GROESSE_THEMENFARBE), bildgroesse=QSize(*GROESSE_THEMENFARBE),
                              groesse=GROESSE_THEMENFARBE, tooltip=f.name, name=f.name, hand=True, aktion=lambda w=f.wert: self._farbe(w))
 
     def _haken(self) -> list:
+        """Häkchen der Stiloptionen."""
         optionen = self._b.ts_optionen()
         return [haken("standard", o.text, an=bool(optionen & o.bit), aktion=lambda _an, bit=o.bit: self._option(bit)) for o in stiloptionen()]
 
     def _stil(self, schluessel: str) -> None:
+        """Stil anwenden."""
         self.close()
         self._b.ts_stil(stilangabe(schluessel, self._b.ts_farbe()))
 
     def _farbe(self, farbe: str) -> None:
+        """Themenfarbe wählen."""
         self._b.ts_themenfarbe(farbe)
         self._neu()
 
     def _option(self, bit: int) -> None:
+        """Stiloption umschalten."""
         self._b.ts_option(bit)
         self._neu()
 

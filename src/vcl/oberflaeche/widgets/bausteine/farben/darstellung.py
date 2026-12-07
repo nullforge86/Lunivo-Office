@@ -17,6 +17,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import RADIUS_FELD, RADIUS_STUF
 
 
 def eigenschaft(widget: QWidget, **werte) -> QWidget:
+    """Eigenschaften setzen und den Stil neu anwenden."""
     for name, wert in werte.items():
         widget.setProperty(name, wert)
     stil = widget.style()
@@ -25,6 +26,7 @@ def eigenschaft(widget: QWidget, **werte) -> QWidget:
 
 
 def rolle(widget: QWidget, name: str, **werte) -> QWidget:
+    """Darstellungsrolle eines Widgets setzen."""
     return eigenschaft(widget, rolle=name, **werte)
 
 

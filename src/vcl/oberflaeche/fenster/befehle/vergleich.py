@@ -10,6 +10,7 @@ import os
 class PruefenVergleich:
     # ---- Sendungen --------------------------------------------------------------------------------------------
     # ---- Vergleichen und Zusammenführen ---------------------------------------------------------------------------------------
+    """Befehle zum Vergleichen von Dokumenten."""
     def _fassung_laden(self, pfad: str):
         """Die Datei als Fassung beim Framework laden; → ihre Nummer (``None``, wenn sie sich nicht lesen lässt)."""
         try:
@@ -29,6 +30,7 @@ class PruefenVergleich:
         return t
 
     def dokumenteVergleichen(self, k=None):
+        """Bedienaktion »dokumente Vergleichen«."""
         t = self.w.current_tab()
         if not t:
             return
@@ -47,6 +49,7 @@ class PruefenVergleich:
              if st["operationen"] else "Die beiden Dokumente haben denselben Text."), 9000)
 
     def dokumenteZusammenfuehren(self, k=None):
+        """Bedienaktion »dokumente Zusammenfuehren«."""
         t = self.w.current_tab()
         if not t:
             return

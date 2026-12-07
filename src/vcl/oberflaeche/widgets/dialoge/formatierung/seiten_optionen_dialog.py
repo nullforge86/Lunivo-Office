@@ -17,6 +17,7 @@ from vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung_hilfen imp
 class _SeitenOptionenDialog(QDialog):
     """„Optionen …“ am Seitenrand: Abstand (vom Text oder vom Seitenrand), „Gemessen von“, die vier Optionen und eine Vorschau der Seite."""
     def __init__(self, parent, w: dict, linie: Linie | None = None):
+        """Baut _SeitenOptionenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Rahmen- und Schattierungsoptionen"); self.resize(*GROESSE_FENSTER_SEITENRAND); self.setMinimumSize(0, 0)
         v = _spalte("standard", self)
@@ -55,12 +56,14 @@ class _SeitenOptionenDialog(QDialog):
         self._messen()
 
     def _messen(self, *_) -> None:
+        """Beschriftung zur Messart anpassen."""
         text = self.messen.currentData() == "text"
         self.abstand_gruppe.setText("VOM TEXT" if text else "VOM SEITENRAND")
         self.kopf.setEnabled(text); self.fuss.setEnabled(text)             # Kopf- und Fußzeile gehören zum Text-Bezug
         self.vorschau.update()
 
     def werte(self) -> dict:
+        """Abstände des Seitenrahmens."""
         f = self.felder
         return {"messen": self.messen.currentData(), "abstand": tuple(round(f[k].value() / PT_MM, 2) for k in ("o", "u", "l", "r")),
                 "ausrichten": self.ausrichten.isChecked(), "vordergrund": self.vordergrund.isChecked(), "kopf": self.kopf.isChecked(), "fuss": self.fuss.isChecked()}

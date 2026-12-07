@@ -6,8 +6,10 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Point:
+    """Punkt aus x und y."""
     x: float = 0.0
     y: float = 0.0
 
     def translated(self, dx: float, dy: float) -> "Point":
+        """Um ``dx`` und ``dy`` verschobener Punkt."""
         return Point(self.x + dx, self.y + dy)

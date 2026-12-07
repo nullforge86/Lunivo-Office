@@ -54,6 +54,7 @@ def _markup_flaechen(kennung: int, markup: bool, autor_farben: Sequence[str]):
     if markup:
 
         def format_bei(pos):
+            """Format an der Stelle im Absatz."""
             rest = teile(s.dokument.absatz(pos.absatz_id).inhalte, pos.versatz)[1]
             return rest[0].format if rest else {}
         farben = autor_farben
@@ -95,6 +96,7 @@ def ueberlagerung_setzen(kennung: int, anzeige: Anzeige, wellen: Sequence[tuple[
 
 
 def _ueberlagerung(kennung: int, index: int):
+    """Überlagerung (Markierungen, Wellen, Treffer, Flächen) der Seite."""
     l = _layout(kennung)
     u, (markup, wellen, treffer, flaechen) = l.ueber
     u.markup, u.wellen, u.treffer, u.flaechen = markup.get(index, []), wellen.get(index, []), treffer.get(index, []), flaechen.get(index, [])

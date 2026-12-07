@@ -34,6 +34,7 @@ WERKZEUG_AUTOMATISCH = ("lesen", "schreiben")          # alles andere fragt weit
 
 
 def denkstufe(schluessel) -> str:
+    """Gültige Denkstufe; unbekannte Werte ergeben die Vorgabe."""
     return schluessel if schluessel in DENKSTUFEN else DENK_VORGABE
 
 

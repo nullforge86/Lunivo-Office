@@ -23,6 +23,7 @@ _SPIEL = 0.05                                        # der rechte Stopp liegt kn
 
 
 def marke(ausrichtung: str, bezug: str = "margin", fuellung: str = "none") -> str:
+    """Marke für einen Tabstopp aus Ausrichtung, Bezug und Füllung."""
     ausrichtung = ausrichtung if ausrichtung in AUSRICHTUNGEN else "left"
     bezug = bezug if bezug in BEZUEGE else "margin"
     return "{PTAB:%s:%s:%s}" % (ausrichtung, bezug, fuellung if fuellung in FUELLZEICHEN else "none")

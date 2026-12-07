@@ -19,6 +19,7 @@ SCHALTER = {
 
 
 def _ordnung(m):
+    """Ordnungszahl mit hochgestelltem Ende ersetzen."""
     ende = "".join(HOCH.get(c, c) for c in m.group(2))
     return m.group(1) + ende
 
@@ -35,6 +36,7 @@ _REGELN = [
 
 
 def korrigiere(text: str, an=lambda name: SCHALTER[name][0]) -> str:
+    """Text mit den eingeschalteten Autokorrekturregeln verbessern."""
     neu = text
     for name, regeln in _REGELN:
         if an(name):

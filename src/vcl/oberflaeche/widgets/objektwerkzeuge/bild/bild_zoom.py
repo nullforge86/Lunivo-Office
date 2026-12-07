@@ -25,6 +25,7 @@ class _Ansicht(QScrollArea):
     """Rollbereich, dessen Mausrad (mit oder ohne Strg) den Zoom ändert."""
 
     def __init__(self, bei_zoom):
+        """Baut _Ansicht auf."""
         super().__init__()
         self._bei_zoom = bei_zoom
         self.setWidgetResizable(False); self.setAlignment(Qt.AlignCenter); self.setFrameShape(QFrame.StyledPanel)
@@ -32,6 +33,7 @@ class _Ansicht(QScrollArea):
         self.bild = QLabel(); self.bild.setAlignment(Qt.AlignCenter); self.setWidget(self.bild)
 
     def wheelEvent(self, e) -> None:
+        """Reagiert auf das Mausrad."""
         if e.angleDelta().y():
             self._bei_zoom(10 if e.angleDelta().y() > 0 else -10)
             e.accept()
@@ -40,7 +42,9 @@ class _Ansicht(QScrollArea):
 
 
 class BildZoomFenster(PanelFaehig, QDialog):
+    """Fenster zur vergrößerten Bildansicht."""
     def __init__(self, parent=None, bild: QImage | None = None, titel: str = "Vergrößern"):
+        """Baut BildZoomFenster auf."""
         super().__init__(parent)
         self.setWindowTitle(titel)
         self._bild = bild if bild is not None and not bild.isNull() else QImage(1, 1, QImage.Format_ARGB32)

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 
 def k(symbol, name, tun=None, gross=False, **kw):
+    """Knopfdefinition aus Symbol, Name und Aktion."""
     e = {"symbol": symbol, "name": name, "gross": gross}
     if tun:
         e["tun"] = tun

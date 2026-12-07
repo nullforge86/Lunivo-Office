@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QLineEdit
 
 
 def beschriften(feld: QLineEdit, text: str = "", platzhalter: str = "", name: str = "") -> QLineEdit:
+    """Text, Platzhalter und Name der Eingabezeile setzen."""
     if text:
         feld.setText(text)
     if platzhalter:

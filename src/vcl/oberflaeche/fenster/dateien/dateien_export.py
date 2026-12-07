@@ -45,6 +45,7 @@ class DateienExportBaustein:
             return QWidget()
 
         def exportieren(wahl) -> bool:
+            """PDF nach Rückfrage schreiben."""
             if not self._darf_ueberschreiben(t, wahl.pfad) or not self._pdf_schreiben(t, wahl.pfad, wahl):
                 return False
             for feld, (schl, _v) in self.PDF_SCHLUESSEL.items():
@@ -64,6 +65,7 @@ class DateienExportBaustein:
             return QWidget()
 
         def exportieren(wahl):
+            """Seiten als Bilder schreiben."""
             bilder = bilder_schreiben(t.editor.kennung, t.title, wahl)
             self.settings.set("export/bild_ordner", wahl.ordner)
             if bilder:

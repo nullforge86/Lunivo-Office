@@ -18,6 +18,7 @@ class UeberlaufLeiste(ReiterUeberlauf, QTabBar):
     """
 
     def __init__(self, parent=None):
+        """Baut UeberlaufLeiste auf."""
         super().__init__(parent)
         self._will: list[bool] = []
         self._im_verteilen = False
@@ -29,35 +30,43 @@ class UeberlaufLeiste(ReiterUeberlauf, QTabBar):
 
     # ---- gewollte Sichtbarkeit -------------------------------------------------------------------------------------------------
     def setTabVisible(self, index: int, sichtbar: bool) -> None:
+        """Gewünschte Sichtbarkeit eines Reiters setzen."""
         if 0 <= index < len(self._will):
             self._will[index] = sichtbar
         self.neu_verteilen()
 
     def isTabVisible(self, index: int) -> bool:
+        """Gewünschte Sichtbarkeit eines Reiters."""
         return self._will[index] if 0 <= index < len(self._will) else QTabBar.isTabVisible(self, index)
 
     def gezeigt(self, index: int) -> bool:
+        """Wahr, wenn der Reiter tatsächlich angezeigt wird."""
         return QTabBar.isTabVisible(self, index)
 
     def tabInserted(self, index: int) -> None:
+        """Neuen Reiter merken."""
         self._will.insert(index, True)
         super().tabInserted(index)
 
     def tabRemoved(self, index: int) -> None:
+        """Entfernten Reiter vergessen."""
         if 0 <= index < len(self._will):
             self._will.pop(index)
         super().tabRemoved(index)
         self.neu_verteilen()
 
     def _verschoben(self, von: int, nach: int) -> None:
+        """Merkliste beim Verschieben anpassen."""
         if 0 <= von < len(self._will) and 0 <= nach < len(self._will):
             self._will.insert(nach, self._will.pop(von))
 
     # ---- Überlauf --------------------------------------------------------------------------------------------------------------
     def _verfuegbar(self) -> int:
+        """Verfügbare Breite."""
         return int(self.platz()) if self.platz else self.width()
 
     def _versteckte(self) -> list[int]:
+        """Reiter, die keinen Platz haben."""
         return [i for i in range(min(self.count(), len(self._will))) if self._will[i] and not QTabBar.isTabVisible(self, i)]      # Qt fragt die Größe, bevor ``tabInserted`` den Reiter eingetragen hat
 
     def _sichtbare_waehlen(self, wollen: list[int], gesamt: int) -> set[int]:
@@ -78,12 +87,14 @@ class UeberlaufLeiste(ReiterUeberlauf, QTabBar):
         return set(zeige_l)
 
     def _sichtbarkeit_setzen(self, zeige: set[int]) -> None:
+        """Sichtbare Reiter setzen."""
         if any(QTabBar.isTabVisible(self, i) != (i in zeige) for i in range(self.count())):
             for i in range(self.count()):
                 QTabBar.setTabVisible(self, i, i in zeige)
             self.setUsesScrollButtons(True); self.setUsesScrollButtons(False)       # setzt den alten Rollversatz von Qt zurück (sonst steht der erste Reiter angeschnitten)
 
     def _mehr_knopf_setzen(self) -> None:
+        """Knopf für versteckte Reiter ein- oder ausblenden."""
         mehr = bool(self._versteckte())
         self._mehr.setVisible(mehr)
         if mehr:
@@ -92,6 +103,7 @@ class UeberlaufLeiste(ReiterUeberlauf, QTabBar):
             self._mehr.raise_()
 
     def neu_verteilen(self) -> None:
+        """Reiter nach dem Platz neu verteilen."""
         if self._im_verteilen or len(self._will) != self.count():
             return
         gesamt = self._verfuegbar()
@@ -107,17 +119,21 @@ class UeberlaufLeiste(ReiterUeberlauf, QTabBar):
         self.updateGeometry()
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         sh = super().sizeHint()
         return QSize(sh.width() + (_MEHR if self._versteckte() else 0), sh.height())
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(2 * _MEHR, super().sizeHint().height())
 
     def resizeEvent(self, e) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self.neu_verteilen()
 
     def tabLayoutChange(self) -> None:
+        """Nach Änderungen neu verteilen."""
         super().tabLayoutChange()
         if not self._im_verteilen:
             self.neu_verteilen()

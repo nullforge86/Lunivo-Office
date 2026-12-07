@@ -13,7 +13,9 @@ from .zustaende import nachziehen
 
 
 class XmlPanel(BereichSeite):
+    """Bereich XML-Struktur."""
     def __init__(self, fenster, leiste):
+        """Baut XmlPanel auf."""
         super().__init__(leiste, bereichskatalog.XML)
         self.fenster = fenster
         self.daten = lade("xml_struktur")
@@ -21,6 +23,7 @@ class XmlPanel(BereichSeite):
         anordnen(self.inhalt, self.daten["seite"]["aufbau"], self.teile)
 
     def aktualisieren(self) -> None:
+        """Anzeige nachführen."""
         nachziehen(self)
 
     nachziehen = aktualisieren

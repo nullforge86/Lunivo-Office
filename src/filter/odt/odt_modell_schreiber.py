@@ -29,6 +29,7 @@ class _InhaltModell(_Inhalt):
     """``content.xml`` aus dem Modell: überschreibt die Teile von ``_Inhalt``, die das Modell betreffen."""
 
     def __init__(self, dok: Dokument, rep: IOReport):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         super().__init__(rep)
         self.dok = dok
         self.liste_stile: dict[int, str] = {}
@@ -36,6 +37,7 @@ class _InhaltModell(_Inhalt):
 
     # ---- Formate ----
     def _absatz_stil_modell(self, f: dict) -> str:
+        """Namen des Absatzstils; neue Stile werden angelegt."""
         ausr = _AUSRICHTUNG.get(f.get("ausrichtung", ""), "start")
         schl = (ausr, round(float(f.get("einzug_links") or 0.0), 2), round(float(f.get("einzug_rechts") or 0.0), 2),
                 round(float(f.get("abstand_vor") or 0.0), 2), round(float(f.get("abstand_nach") or 0.0), 2), round(float(f.get("einzug_erste") or 0.0), 2),
@@ -45,6 +47,7 @@ class _InhaltModell(_Inhalt):
         return self.absatz_stile[schl]
 
     def _text_stil_modell(self, f: dict) -> str | None:
+        """Namen des Textstils; ``None``, wenn nichts abweicht."""
         name = f.get("schrift")
         if isinstance(name, (list, tuple)):
             name = name[0] if name else ""
@@ -60,6 +63,7 @@ class _InhaltModell(_Inhalt):
         return self.text_stile[schl]
 
     def _listen_stil_modell(self, lid: int) -> str:
+        """Namen des Listenstils zur Liste."""
         if lid not in self.liste_stile:
             name = f"L{len(self.liste_stile) + 1}"
             definition = self.dok.listen.get(lid)
@@ -80,6 +84,7 @@ class _InhaltModell(_Inhalt):
 
     # ---- Inhalt ----
     def _bild_modell(self, x: InlineObjekt) -> str:
+        """XML eines Bildes oder einer Form im Text."""
         if x.art in _ZEICHENARTEN and not self.dok.ressourcen.get(x.ressource):
             return self.formen.element(x.art, x.breite, x.hoehe, x.daten, x.alt_text, None, len(self.rahmen_stile) + 1)
         if x.art == "roh":
@@ -103,6 +108,7 @@ class _InhaltModell(_Inhalt):
                 f'svg:height="{_laenge(h)}">{bild}{beschr}</draw:frame>')
 
     def _freie_objekte(self, a: Absatz) -> list[str]:
+        """XML der frei verankerten Objekte des Absatzes."""
         out = []
         for o in self.dok.objekte.values():
             if o.anker != a.id:
@@ -137,6 +143,7 @@ class _InhaltModell(_Inhalt):
         return element.replace(" ", ' lunivo:versteckt="true" ', 1) if versteckt else element
 
     def _note_modell(self, text: str, marke: str, f: dict) -> str | None:
+        """XML einer Fuß- oder Endnote; ``None`` bei ungültiger Marke."""
         art, _, nummer = marke.partition(":")
         if art not in ("f", "e") or not nummer.isdigit():
             return None
@@ -152,12 +159,14 @@ class _InhaltModell(_Inhalt):
 
     @staticmethod
     def _kommentar_modell(k) -> str:
+        """XML eines Kommentars."""
         absaetze = "".join(f"<text:p>{_text_xml(z)}</text:p>" for z in (k.text or "").split("\n"))
         autor = f"<dc:creator>{_text_xml(k.autor)}</dc:creator>" if k.autor else ""
         datum = f"<dc:date>{_text_xml(k.datum)}</dc:date>" if k.datum else ""
         return f'<office:annotation office:name="k{k.id}">{autor}{datum}{absaetze}</office:annotation>'
 
     def absatz_modell(self, a: Absatz) -> str:
+        """XML eines Absatzes mit Inhalten."""
         inhalt = self._freie_objekte(a)
         teile: list = []                                                          # Inhalte der Absätze, in die ein Absatz mit Seitenumbruch mitten im Text zerfällt
         offen = None                                                              # Id des gerade offenen Kommentarbereichs
@@ -207,6 +216,7 @@ class _InhaltModell(_Inhalt):
 
     # ---- Tabellen ----
     def tabelle_modell(self, t: Tabelle) -> str:
+        """XML einer Tabelle."""
         self.tabellen += 1
         spalten = len(t.zellen[0]) if t.zellen else 0
         gesamt = sum(t.spaltenbreiten) if t.spaltenbreiten and sum(t.spaltenbreiten) > 0 else 0.0
@@ -234,10 +244,12 @@ class _InhaltModell(_Inhalt):
 
     # ---- Blöcke, Listen ----
     def bloecke_modell(self, bloecke: list) -> str:
+        """XML von Blöcken mit Listen- und Tabellenstruktur."""
         teile: list[str] = []
         offen: list[int] = []                                       # Listen-Id je offener Ebene, außen zuerst
 
         def schliessen(bis: int) -> None:
+            """Offene Listenebenen bis zur Tiefe schließen."""
             while len(offen) > bis:
                 offen.pop()
                 teile.append("</text:list-item></text:list>")
@@ -267,6 +279,7 @@ class _InhaltModell(_Inhalt):
         return "".join(teile)
 
     def xml_modell(self) -> str:
+        """XML des gesamten Textkörpers."""
         if len(self.dok.abschnitte) > 1:                              # mehrere Abschnitte: je ein ``text:section``, damit sie beim Lesen erhalten bleiben
             koerper = "".join(f'<text:section text:name="Abschnitt{n}">{self.bloecke_modell(ab.bloecke)}</text:section>'
                               for n, ab in enumerate(self.dok.abschnitte, 1))

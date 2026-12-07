@@ -13,6 +13,7 @@ class EinwilligungenPanel(QWidget):
     """Wer darf welchen Text bekommen: die gespeicherten Einwilligungen, einzeln oder alle widerrufbar. Ohne Einwilligung wird nichts gesendet."""
 
     def __init__(self, konfig):
+        """Baut EinwilligungenPanel auf."""
         super().__init__()
         self.k = konfig
         v = _spalte("oben", self)
@@ -32,6 +33,7 @@ class EinwilligungenPanel(QWidget):
         self.fuellen()
 
     def fuellen(self) -> None:
+        """Einwilligungen auflisten."""
         self.liste.clear()
         for e in self.k.einwilligungen():
             seit = f" — seit {e.seit}" if e.seit else ""
@@ -44,14 +46,17 @@ class EinwilligungenPanel(QWidget):
         self._knoepfe()
 
     def _knoepfe(self, *_) -> None:
+        """Knöpfe freigeben."""
         self.widerruf.setEnabled(self.liste.currentItem() is not None and self.liste.currentItem().data(Qt.UserRole) is not None)
         self.alle.setEnabled(bool(self.k.einwilligungen()))
 
     def _widerrufen(self) -> None:
+        """Gewählte Einwilligung widerrufen."""
         d = self.liste.currentItem().data(Qt.UserRole) if self.liste.currentItem() else None
         if d:
             self.k.einwilligung_widerrufen(*d); self.fuellen()
 
     def _alle(self) -> None:
+        """Alle Einwilligungen widerrufen."""
         if QMessageBox.question(self, "Alle widerrufen", "Alle gespeicherten Einwilligungen zurücknehmen?") == QMessageBox.Yes:
             self.k.einwilligung_widerrufen(); self.fuellen()

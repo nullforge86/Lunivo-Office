@@ -34,6 +34,7 @@ RICHTUNGEN = ("waagerecht", "senkrecht_rl", "senkrecht_lr", "dreh90", "dreh270",
 
 
 def gedreht(richtung: str | None) -> bool:
+    """Wahr, wenn der Text nicht waagerecht läuft."""
     return richtung not in (None, "", "waagerecht")
 
 

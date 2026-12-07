@@ -35,6 +35,7 @@ def _titel_achsentitel(p, fl, angaben, el, w, h, mittel) -> None:
 
 
 def _legende(p, fl, pos, w, h, mittel) -> None:
+    """Legende im Sinnbild zeichnen."""
     feld = lambda r: (p.setPen(QPen(mittel, 1)), p.setBrush(Qt.NoBrush), p.drawRect(r), p.setPen(Qt.NoPen), p.setBrush(mittel))
     if pos == "unten":
         p.drawRect(QRectF(w * 0.30, h - 8, w * 0.40, 3)); fl.setBottom(min(fl.bottom(), h - 12))
@@ -95,6 +96,7 @@ def _saeulen(p, fl, angaben, el, tab, n, farben) -> list[QRectF]:
 
 
 def _tabelle(p, tab, n, mittel) -> None:
+    """Datentabelle im Sinnbild zeichnen."""
     p.setPen(QPen(mittel, STIFT_BILDCHEN)); p.setBrush(Qt.NoBrush); p.drawRect(tab)
     p.drawLine(QPointF(tab.left(), tab.center().y()), QPointF(tab.right(), tab.center().y()))
     for k in range(1, n):

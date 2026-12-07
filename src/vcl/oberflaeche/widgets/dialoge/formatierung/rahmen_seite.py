@@ -67,6 +67,7 @@ def _stil_symbol(art: str, groesse: QSize = QSize(*GROESSE_RAHMENART_BILD)) -> Q
 
 
 def _breite_symbol(pt: float, groesse: QSize = QSize(*GROESSE_LINIENBREITE_BILD_STANDARD)) -> QIcon:
+    """Symbol einer Linienbreite."""
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
     p = QPainter(pm)
     p.setPen(QPen(QColor(Farbe.GITTER), max(1.0, pt * PX_JE_ZOLL / PT_JE_ZOLL), Qt.SolidLine, Qt.FlatCap))
@@ -81,6 +82,7 @@ class _RahmenSeite(QWidget):
 
     def __init__(self, linie: Linie | None, *, seitenrand: bool = False, innen_h: bool = False, fuer: list[str] | None = None,
                  abstand_mm: float | None = None):
+        """Baut _RahmenSeite auf."""
         super().__init__()
         self.seitenrand, self.innen_h = seitenrand, innen_h
         self.abstand_mm = abstand_mm if abstand_mm is not None else 8.0
@@ -136,6 +138,7 @@ class _RahmenSeite(QWidget):
         self.vorschau.kante.connect(lambda k: self.kantenknoepfe[k].toggle() if k in self.kantenknoepfe else None)
 
     def _bauen_farbe_breite_art(self, g, basis) -> None:
+        """Felder für Farbe, Breite und Art."""
         seitenrand = self.seitenrand
         self.farbe = FarbFeld("" if basis.farbe in ("", Farbe.SCHWARZ) else basis.farbe, "Rahmenfarbe", keine_text="Automatisch")
         self.breite = Auswahlfeld(); self.breite.setIconSize(QSize(*GROESSE_LINIENBREITE_BILD))
@@ -151,6 +154,7 @@ class _RahmenSeite(QWidget):
         self.kunst.currentIndexChanged.connect(lambda _i: self._neu())
 
     def _bauen_linienart(self, g) -> None:
+        """Liste der Linienarten."""
         seitenrand = self.seitenrand
         g.breit(abschnittstitel("Linienart"))
         self.arten = QListWidget(); self.arten.setIconSize(QSize(*GROESSE_RAHMENART_BILD)); self.arten.setFixedHeight(HOEHE_RAHMENARTEN_SEITENRAND if seitenrand else HOEHE_RAHMENARTEN)    # Seitenrand hat zusätzlich „Art:“: sonst rollt die Seite
@@ -180,11 +184,13 @@ class _RahmenSeite(QWidget):
 
     # ---- Zustand
     def linie_wert(self) -> Linie:
+        """Gewählte Linie."""
         it = self.arten.currentItem()
         ab = ",".join(f"{x:g}" for x in self.polster) if not self.seitenrand and self.polster != (1.0, 1.0, 4.0, 4.0) else ""
         return Linie(self.farbe.farbe or Farbe.SCHWARZ, float(self.breite.currentData()), it.data(Qt.UserRole) if it else "einfach", abstand=ab)
 
     def _setze_einstellung(self, art: str) -> None:
+        """Voreinstellung der Seiten anwenden."""
         if art == "ohne":
             self.seiten = ""
         elif art == "kontur":
@@ -194,12 +200,14 @@ class _RahmenSeite(QWidget):
         self._zeige_seiten()
 
     def _kante(self, k: str, an: bool) -> None:
+        """Eine Rahmenseite ein- oder ausschalten."""
         s = set(self.seiten)
         (s.add if an else s.discard)(k)
         self.seiten = "".join(c for c in "tblrh" if c in s)
         self._zeige_seiten()
 
     def _zeige_seiten(self) -> None:
+        """Kantenknöpfe nachführen."""
         for k, b in self.kantenknoepfe.items():
             b.blockSignals(True); b.setChecked(k in self.seiten); b.blockSignals(False)
         gewaehlt = "ohne" if not self.seiten else "kontur" if self.seiten == "tblr" else "alle" if self.seiten == "tblrh" and self.innen_h else "anpassen"
@@ -207,6 +215,7 @@ class _RahmenSeite(QWidget):
         self._neu()
 
     def _neu(self) -> None:
+        """Vorschau neu zeichnen."""
         v = self.vorschau
         v.seiten, v.linie = self.seiten, self.linie_wert()
         if self.seitenrand:
@@ -220,10 +229,12 @@ class _RahmenSeite(QWidget):
         self.abstand_mm = sum(o["abstand"]) / 4 / 72 * 25.4 if o["messen"] == "seitenrand" else 6.0
 
     def _optionen(self) -> None:
+        """Optionsdialog öffnen."""
         if self.seitenrand:                              # Rahmen um die Seite: Abstand, Gemessen von, Optionen
             d = _SeitenOptionenDialog(self, self.rand_optionen, self.linie_wert())
 
             def fertig_seite() -> None:
+                """Seitenrahmenoptionen übernehmen."""
                 self.rand_optionen = d.werte()
                 self._abstand_vorschau()
                 self._neu()
@@ -232,6 +243,7 @@ class _RahmenSeite(QWidget):
         d = _PolsterDialog(self, self.polster, self.linie_wert())      # Absatzrahmen: Abstand zum Text auf allen vier Seiten
 
         def fertig_absatz() -> None:
+            """Absatzabstände übernehmen."""
             self.polster = d.werte()
             self._neu()
         zeige_unter(self, d, fertig_absatz)

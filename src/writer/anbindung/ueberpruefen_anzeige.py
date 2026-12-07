@@ -6,4 +6,5 @@ from writer.werte import unveraenderlich
 
 
 def anzeigen():
+    """Liefert anzeigen als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(_fw.ANZEIGEN)

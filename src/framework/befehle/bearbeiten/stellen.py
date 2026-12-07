@@ -20,10 +20,12 @@ Stelle = tuple[int, int]
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _stelle(pos) -> Stelle:
+    """Stelle als (Absatz-Id, Versatz)."""
     return pos[0], pos[1]
 
 
@@ -40,6 +42,7 @@ def auswahl_bereich(kennung: int) -> tuple[Stelle, Stelle]:
 
 
 def auswahl_setzen(kennung: int, anker: Stelle, kopf: Stelle) -> None:
+    """Auswahl von Anker bis Kopf setzen."""
     _sitzung(kennung).setze_auswahl(anker, kopf)
 
 
@@ -50,6 +53,7 @@ def schreibmarke_setzen(kennung: int, ziel: Stelle, auswaehlen: bool) -> None:
 
 
 def alles_auswaehlen(kennung: int) -> None:
+    """Gesamtes Dokument auswählen."""
     s = _sitzung(kennung)
     d = s.dokument
     s.setze_auswahl(d.anfang(), d.ende())
@@ -67,6 +71,7 @@ def lauf_format_bei(kennung: int, stelle: Stelle) -> Mapping[str, Daten]:
 
 
 def _zeichen_an_marke(s) -> dict:
+    """Zeichenformat an der Schreibmarke."""
     start, _ende = s._bereich()
     a = s._absatz(start.absatz_id)
     fmt = s.zeichenformat_bei(start if s.auswahl.leer else Position(start.absatz_id, min(start.versatz + 1, a.laenge)))
@@ -104,6 +109,7 @@ def absatz_schriftgroesse(kennung: int) -> float:
 
 
 def absatz_laenge(kennung: int, absatz_id: int) -> int:
+    """Länge des Absatzes in Zeichen."""
     return _sitzung(kennung)._absatz(absatz_id).laenge
 
 
@@ -166,6 +172,7 @@ def ausschnitt_kopieren(kennung: int) -> tuple[str, str] | None:
 
 
 def _ausschnitt_lesen(inhalt: str) -> tuple:
+    """Zwischenablageninhalt als Blöcke lesen; leer bei ungültigem Inhalt."""
     try:
         daten = json.loads(inhalt)
         bloecke = bloecke_aus_daten(daten["bloecke"])

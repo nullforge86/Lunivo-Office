@@ -175,6 +175,7 @@ def textfeld_setzen(d: Mapping, laeufe: Sequence[Mapping], b: float, h: float, s
 
 
 def textfeld_freigeben(nummer: int) -> None:
+    """Textsatz des Textfelds freigeben."""
     _fw.textfeld_freigeben(nummer)
 
 
@@ -189,6 +190,7 @@ def textfeld_hoehe(nummer: int) -> float:
 
 
 def textfeld_farbe(nummer: int) -> str:
+    """Reicht ``textfeld_farbe`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.textfeld_farbe(nummer)
 
 

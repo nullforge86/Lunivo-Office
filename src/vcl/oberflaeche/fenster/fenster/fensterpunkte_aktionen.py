@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QWidget
 
 
 def umschalten_maximiert(fenster: QWidget) -> None:
+    """Fenster maximieren oder wiederherstellen."""
     fenster.showNormal() if fenster.isMaximized() else fenster.showMaximized()
 
 

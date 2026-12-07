@@ -14,7 +14,9 @@ from .aktionen import formate_einstellen, formate_umschalten, melden, naechster_
 
 
 class EinstellenAnsicht(QWidget):
+    """Ansicht zum Einrichten des Dokumentschutzes."""
     def __init__(self, panel):
+        """Baut EinstellenAnsicht auf."""
         super().__init__()
         self.panel = panel
         v = spalte("standard", self)
@@ -28,6 +30,7 @@ class EinstellenAnsicht(QWidget):
         self._wahl_zeigen()
 
     def _formate_bauen(self, v) -> None:
+        """Abschnitt Formatierung."""
         v.addWidget(abschnittstitel(texte.GRUPPE_FORMATE))
         self.formate = UmbruchSchalter(texte.FORMATE)
         self.formate.toggled.connect(lambda an: formate_umschalten(self.panel.fenster, self.panel.kennung(), an))
@@ -37,6 +40,7 @@ class EinstellenAnsicht(QWidget):
         v.addWidget(self.einstellungen, 0, Qt.AlignLeft)
 
     def _arten_bauen(self, v) -> None:
+        """Abschnitt Bearbeitungsart."""
         v.addWidget(abschnittstitel(texte.GRUPPE_BEARBEITUNG))
         self.einstellen = UmbruchSchalter(texte.EINSTELLEN)
         self.einstellen.toggled.connect(lambda _an: self._wahl_zeigen())
@@ -50,6 +54,7 @@ class EinstellenAnsicht(QWidget):
         self.wahl[texte.ARTEN[0][0]].setChecked(True)
 
     def _ausnahmen_bauen(self, v) -> None:
+        """Abschnitt Ausnahmen."""
         self.ausnahmen = QWidget(); a = spalte("standard", self.ausnahmen)
         a.addWidget(hinweis_label(texte.AUSNAHMEN))
         a.addWidget(abschnittstitel(texte.GRUPPEN))
@@ -70,9 +75,11 @@ class EinstellenAnsicht(QWidget):
         v.addWidget(self.ausnahmen)
 
     def art(self) -> str:
+        """Gewählte Schutzart."""
         return next(s for s, o in self.wahl.items() if o.isChecked())
 
     def _wahl_zeigen(self) -> None:
+        """Felder je nach Wahl freigeben."""
         if not hasattr(self, "starten"):
             return
         an = self.einstellen.isChecked()
@@ -82,12 +89,15 @@ class EinstellenAnsicht(QWidget):
         self.starten.setEnabled(an)
 
     def _freigeben(self, an: bool) -> None:
+        """Bereich freigeben."""
         melden(self.panel.fenster, zustand.bereich_freigeben(self.panel.kennung(), an))
 
     def _starten(self) -> None:
+        """Schutz anwenden."""
         schutz_anfangen(self.panel.fenster, self.panel.kennung(), self.art())
 
     def zeigen(self, z) -> None:
+        """Schutzstand anzeigen."""
         for feld, wert in ((self.formate, z.formate), (self.jeder, z.marke_im_freien_bereich)):
             feld.blockSignals(True); feld.setChecked(wert); feld.blockSignals(False)
         self.einstellungen.setEnabled(z.formate)

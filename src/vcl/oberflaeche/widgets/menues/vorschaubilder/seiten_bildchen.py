@@ -43,6 +43,7 @@ def _blatt(p: QPainter, r: QRectF, verhaeltnis: float = 1.36) -> QRectF:
 
 
 def _zeilen(p: QPainter, r: QRectF, n: int) -> None:
+    """Angedeutete Textzeilen zeichnen."""
     p.setPen(QPen(_LINIE, STIFT_BILDCHEN_LINIE))
     for i in range(n):
         y = r.top() + (i + 0.5) * r.height() / n
@@ -52,6 +53,7 @@ def _zeilen(p: QPainter, r: QRectF, n: int) -> None:
 def seitenzahl_zeichner(ort: str, ausrichtung: str) -> Zeichner:
     """``ort``: "kopf" | "fuss"; ``ausrichtung``: "left" | "center" | "right" | "aussen" | "innen" (zwei Seiten nebeneinander)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Seitenzahlposition zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         doppelt = ausrichtung in ("aussen", "innen")
         blaetter = []
@@ -78,6 +80,7 @@ def seitenzahl_zeichner(ort: str, ausrichtung: str) -> Zeichner:
 def leerseite_zeichner() -> Zeichner:
     """Blatt nur mit blassen Textzeilen (Seitenzahl ▾ ▸ „Keine Seitenzahl“)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Leere Seite zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         b = _blatt(p, r)
         rand = b.width() * 0.14
@@ -89,6 +92,7 @@ def leerseite_zeichner() -> Zeichner:
 def wasserzeichen_vorschau(w: dict) -> Zeichner:
     """Blatt mit einem beliebigen Wasserzeichen (Text oder Bild, Lage, Transparenz) wie in der Ausgabe (``core/layout/drucklayout/ausgabe/seite/wasserzeichen.py``)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Wasserzeichenvorschau zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         b = _blatt(p, r)
         pw, ph = mm_to_px(210), mm_to_px(297)
@@ -99,7 +103,9 @@ def wasserzeichen_vorschau(w: dict) -> Zeichner:
 
 
 def wasserzeichen_zeichner(text: str, winkel: float = -45, farbe: str = _f.WASSERZEICHEN_VORSCHAU) -> Zeichner:
+    """Zeichenfunktion eines Wasserzeichens."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Wasserzeichen zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         b = _blatt(p, r)
         schrift = QFont(p.font()); schrift.setPixelSize(SCHRIFT_WASSERZEICHEN_VORSCHAU_PX)
@@ -118,6 +124,7 @@ def wasserzeichen_zeichner(text: str, winkel: float = -45, farbe: str = _f.WASSE
 def plus_zeichner(beschriftung: str = "") -> Zeichner:
     """Kachel „Hinzufügen“: großes graues Plus auf hellem Blatt, im selben Format wie die übrigen Blätter."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Pluszeichen zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         q = _blattflaeche(r)
         p.setPen(QPen(QColor(_STRICH_HELL), 1, Qt.DashLine)); p.setBrush(QColor(_FLAECHE_HELL)); p.drawRoundedRect(q, RADIUS_ZEICHNUNG_MITTEL, RADIUS_ZEICHNUNG_MITTEL)
@@ -134,12 +141,14 @@ def plus_zeichner(beschriftung: str = "") -> Zeichner:
 def deckblatt_zeichner(vorlage: str) -> Zeichner:
     """Die Deckblätter aus ``editor.dokument.einfuegen.DECKBLATT_VORLAGEN`` im Kleinen: Titel als dicker Balken, Angaben als dünne Zeilen."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Deckblattvorschau zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         b = _blatt(p, r)
         mitte = vorlage != "Schlicht"
         w = b.width()
 
         def balken(y: float, breite: float, dicke: float, farbe: str) -> None:
+            """Textbalken zeichnen."""
             x = b.center().x() - breite / 2 if mitte else b.left() + w * 0.12
             p.setPen(Qt.NoPen); p.setBrush(QColor(farbe)); p.drawRect(QRectF(x, b.top() + y * b.height(), breite, dicke))
         if vorlage == "Farbband":
@@ -159,6 +168,7 @@ def deckblatt_zeichner(vorlage: str) -> Zeichner:
 def raender_zeichner(oben: float, unten: float, links: float, rechts: float) -> Zeichner:
     """Blatt mit dem Satzspiegel als Rahmen (Seitenlayout ▸ Ränder); die Maße in mm, Blatt A4."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Seitenränder zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         b = _blatt(p, r)
         sx, sy = b.width() / 210, b.height() / 297
@@ -171,6 +181,7 @@ def raender_zeichner(oben: float, unten: float, links: float, rechts: float) -> 
 def format_zeichner(quer: bool) -> Zeichner:
     """Hoch- oder Querformat: ein Blatt mit gestrichelter Mittellinie."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Papierformat zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         h = r.height() - 2
         b = QRectF(0, 0, h * 1.36, h * 0.82) if quer else QRectF(0, 0, h / 1.36, h)
@@ -188,6 +199,7 @@ def format_zeichner(quer: bool) -> Zeichner:
 def papier_zeichner() -> Zeichner:
     """Blatt mit Eselsohr (Seitenlayout ▸ Größe)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Papiersymbol zeichnen."""
         from PySide6.QtGui import QPolygonF
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         h = r.height() - 4; w = h / 1.36
@@ -203,6 +215,7 @@ def papier_zeichner() -> Zeichner:
 def textrichtung_zeichner(art: str) -> Zeichner:
     """Kästchen mit „ABC“ in der jeweiligen Richtung: "waagerecht", "senkrecht_rl", "senkrecht_lr", "dreh90", "dreh270", "asiatisch270"."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Textrichtung zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         k = QRectF(0, 0, r.height() - 2, r.height() - 2); k.moveCenter(r.center())
         p.setPen(QPen(_RAND, STIFT_BILDCHEN)); p.setBrush(QColor(Farbe.WEISS)); p.drawRect(k)

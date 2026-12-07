@@ -1,3 +1,4 @@
+"""Darstellung der Diagrammstile."""
 from __future__ import annotations
 from PySide6.QtGui import QColor
 

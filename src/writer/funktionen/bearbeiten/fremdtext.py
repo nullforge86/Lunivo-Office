@@ -15,6 +15,7 @@ def fremdtext_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
 
 
 def fremdtext_verwerfen(nummer: int) -> None:
+    """Geladene fremde Datei freigeben."""
     _befehle.fremddatei_verwerfen(nummer)
 
 

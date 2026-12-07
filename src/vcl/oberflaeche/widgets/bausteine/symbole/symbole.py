@@ -34,6 +34,7 @@ def pfade_original() -> dict:
 
 
 def pfade() -> dict:
+    """Pfaddaten der Symbole (einmal geladen)."""
     global _PFADE
     if _PFADE is None:
         _PFADE = dict(pfade_original())
@@ -59,6 +60,7 @@ from vcl.oberflaeche.widgets.bausteine.symbole.piktogramme import katalog  # noq
 
 
 def katalog_bild(name: str, px: int = 96, farbe: str | None = None, strich: float = STRICH) -> QImage:
+    """Piktogramm in der Standardfarbe."""
     return piktogramme.katalog_bild(name, px, farbe or Farbe.SYMBOL, strich)
 
 
@@ -78,6 +80,7 @@ def pfad_bild(pfad: str, px: int = 48, farbe: str | None = None) -> QImage:
 from vcl.oberflaeche.widgets.bausteine.farben import SYMBOL_STRICH_DUNKEL, SYMBOL_STRICH_HELL  # noqa: E402
 
 def hat(name: str) -> bool:
+    """Wahr, wenn es das Symbol gibt."""
     return name in pfade() or name in katalog()
 
 
@@ -114,6 +117,7 @@ def eigene_zeichnung(text: str, gefuellt: bool = False) -> str | None:
 
 
 def _svg(pfad: str, farbe: str) -> bytes:
+    """SVG-Text des Symbols in der Farbe."""
     if pfad.startswith(EIGEN):
         e = json.loads(pfad[len(EIGEN):])
         s = e["s"]
@@ -144,6 +148,7 @@ def svg_datei(name: str, farbe: str) -> str:
 
 
 def symbol_pixmap(name: str, farbe: str, px: int) -> QPixmap:
+    """Symbol als Pixmap (zwischengespeichert)."""
     key = (name, farbe, px)
     if key in _CACHE:
         return _CACHE[key]
@@ -276,6 +281,7 @@ def faktor_setzen(wert: float) -> None:
 
 
 def leeren() -> None:
+    """Symbolzwischenspeicher leeren."""
     _CACHE.clear()
 
 

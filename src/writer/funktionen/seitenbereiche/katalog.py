@@ -17,6 +17,7 @@ ART_SEITE = "seite"                # eine eigene Seite der Seitenleiste
 
 @dataclass(frozen=True)
 class Bereich:
+    """Bereich der Randleiste mit Schlüssel und Titel."""
     schluessel: str                # Kurzname: Name des Knopfes in der Randleiste
     titel: str                     # Titel im Menü und in der Kopfzeile
     symbol: str

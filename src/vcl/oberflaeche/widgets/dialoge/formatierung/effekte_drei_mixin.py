@@ -18,9 +18,11 @@ from vcl.oberflaeche.widgets.bausteine.felder import WinkelFeld
 
 
 class NurDreiEffekteMixin:
+    """Beschränkt die Effekte auf drei Arten."""
     NUR_DREI_EFFEKTE = True                      # False in der Panelklasse schaltet das Mixin ab (SmartArt)
 
     def _seite_effekte(self, w: dict):
+        """Reiter Effekte mit den erlaubten Arten."""
         seite = super()._seite_effekte(w)
         if not self.NUR_DREI_EFFEKTE:
             return seite
@@ -40,10 +42,12 @@ class NurDreiEffekteMixin:
         return seite
 
     def alle_zu(self) -> None:
+        """Alle Abschnitte schließen."""
         if self.NUR_DREI_EFFEKTE:
             self._effekt_gruppe.schliesse_alle()
 
     def _teil_in_regler(self, name: str) -> None:
+        """Effektwerte in die Regler laden."""
         if not self.NUR_DREI_EFFEKTE:
             super()._teil_in_regler(name)
             return
@@ -58,10 +62,12 @@ class NurDreiEffekteMixin:
             self.w_winkel.setValue(self.s_winkel.value())
 
     def _fx_null_schatten(self) -> None:
+        """Schattenregler zurücksetzen."""
         self.s_farbe.setFarbe(Farbe.SCHWARZ); self.s_trans.setValue(0); self.s_gross.setValue(0)
         self.s_weich.setValue(0); self.s_abst.setValue(0); self.s_winkel.setValue(0)
 
     def _setze_effekte(self, w: dict) -> None:
+        """Effektwerte übernehmen."""
         super()._setze_effekte(w)
         if self.NUR_DREI_EFFEKTE and not w.get("weich"):
             self.w_radius.setValue(0)

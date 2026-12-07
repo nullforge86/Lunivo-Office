@@ -8,6 +8,7 @@ class _KachelFueller(QObject):
     """Ein Kachelraster füllt seine Breite mit drei Kacheln je Zeile (Größe folgt der Breite) und ist genau so hoch wie seine Zeilen."""
 
     def __init__(self, raster: QListWidget, spalten: int = 3):
+        """Baut _KachelFueller auf."""
         super().__init__(raster)
         self.r, self.spalten = raster, spalten
         raster.installEventFilter(self); raster.viewport().installEventFilter(self)      # auch die sichtbare Fläche: ihre Breite ist maßgebend
@@ -15,6 +16,7 @@ class _KachelFueller(QObject):
         self._anpassen()
 
     def eventFilter(self, obj, ev) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         try:
             if ev.type() == QEvent.Resize and obj in (self.r, self.r.viewport()):
                 self._anpassen()
@@ -23,6 +25,7 @@ class _KachelFueller(QObject):
         return False
 
     def _anpassen(self) -> None:
+        """Kachelgröße an die Breite anpassen."""
         b = max(120, self.r.viewport().width() or self.r.width() - 4)
         zelle = (b - 6) // self.spalten
         icon = QSize(zelle - 8, int((zelle - 8) * 0.7))

@@ -30,7 +30,9 @@ def _fertig_merken(schluessel, zeilen: tuple) -> None:
 
 
 class RasterBilder:
+    """Bilddarstellung des Rasterziels: Bilder, Pixelpuffer und Bildeffekte."""
     def draw_image(self, data: bytes, rect: Rect, smooth: bool = False, wash: float = 0.0, source_rect: Rect | None = None) -> None:
+        """Bild in das Rechteck zeichnen."""
         quad = [(rect.x, rect.y), (rect.x + rect.width, rect.y), (rect.x + rect.width, rect.y + rect.height), (rect.x, rect.y + rect.height)]
         polys = [[_pt(self._m, x, y) for x, y in quad]]
         kasten = self._bild_kasten(data, rect, smooth, wash, source_rect)
@@ -108,6 +110,7 @@ class RasterBilder:
         return True
 
     def _bild_fuellen(self, data: bytes, rect: Rect, polys: list, gerade: bool, smooth: bool = True, wash: float = 0.0, source_rect: Rect | None = None, fertig=None) -> None:
+        """Bild in die Polygone füllen, mit Glättung, Aufhellung und Ausschnitt."""
         sx, sy = math.hypot(self._m[0], self._m[1]), math.hypot(self._m[2], self._m[3])
         bild = fertig if fertig is not None else self._bild(data, rect.width * sx / (source_rect.width if source_rect is not None and source_rect.width > 0 else 1.0))
         if bild is None or rect.width <= 0 or rect.height <= 0:
@@ -132,9 +135,11 @@ class RasterBilder:
 
     # ---- Bildeffekte ----
     def _massstab(self) -> float:
+        """Maßstab der aktuellen Matrix."""
         return math.sqrt(abs(self._m[0] * self._m[3] - self._m[1] * self._m[2])) or 1.0
 
     def _bild_in_groesse(self, data: bytes, rect: Rect):
+        """Bild auf die Pixelgröße des Rechtecks dekodieren."""
         sc = self._massstab()
         w, h = max(1, int(round(rect.width * sc))), max(1, int(round(rect.height * sc)))
         bild = self._bild(data, float(w))
@@ -143,10 +148,12 @@ class RasterBilder:
         return w, h, skaliert(bild[0], bild[1], bild[2], w, h)
 
     def _puffer_zeichnen(self, w: int, h: int, puffer, rect: Rect) -> None:
+        """Pixelpuffer als Bild in das Rechteck zeichnen."""
         quad = [(rect.x, rect.y), (rect.x + rect.width, rect.y), (rect.x + rect.width, rect.y + rect.height), (rect.x, rect.y + rect.height)]
         self._bild_fuellen(b"", rect, [[_pt(self._m, x, y) for x, y in quad]], True, True, 0.0, None, (w, h, puffer))
 
     def apply_image_effects(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> tuple[bytes, bool]:
+        """Bildeffekte in die Pixel rechnen."""
         if effects.get("weich") or bildteile_bild3d.braucht_nachbearbeitung(effects):
             g = self._bild_in_groesse(data, rect)
             if g is not None:
@@ -174,6 +181,7 @@ class RasterBilder:
         boden = max(0.0, float(dreh.get("boden", 0.0))) * bildteile_bildeffekte.PX_PT
 
         def rgb(text, standard):
+            """Farbtext in RGB wandeln; bei Fehler der Standardwert."""
             try:
                 return rgba(text or standard)[:3]
             except (ValueError, IndexError, TypeError):

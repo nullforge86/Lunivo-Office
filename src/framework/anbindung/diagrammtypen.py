@@ -10,41 +10,49 @@ from framework.schnittstellen.datentypen import Daten, fest
 
 @cache
 def alt() -> Mapping[str, str]:
+    """Alte Diagrammnamen und ihre neuen."""
     return fest(_k.ALT)
 
 
 @cache
 def beispiel_kategorien() -> Sequence[str]:
+    """Beispielkategorien für neue Diagramme."""
     return fest(_k.BEISPIEL_KATEGORIEN)
 
 
 @cache
 def beispiel_reihen() -> Mapping[str, Sequence[float]]:
+    """Beispielreihen für neue Diagramme."""
     return fest(_k.BEISPIEL_REIHEN)
 
 
 @cache
 def farben() -> Sequence[str]:
+    """Standardfarben der Reihen."""
     return fest(_k.FARBEN)
 
 
 @cache
 def kombi_typen() -> Sequence[tuple[str, str]]:
+    """Diagrammarten für Kombinationen."""
     return fest(_k.KOMBI_TYPEN)
 
 
 @cache
 def namen() -> Mapping[str, str]:
+    """Anzeigenamen der Diagrammarten."""
     return fest(_k.NAMEN)
 
 
 @cache
 def typen() -> Sequence[tuple[str, str, Sequence[tuple[str, str]]]]:
+    """Diagrammarten mit ihren Untertypen."""
     return fest(_k.TYPEN)
 
 
 @cache
 def vorlagen() -> Mapping[str, tuple[str, Sequence[str]]]:
+    """Diagrammvorlagen mit Art und Farben."""
     return fest(_k.VORLAGEN)
 
 

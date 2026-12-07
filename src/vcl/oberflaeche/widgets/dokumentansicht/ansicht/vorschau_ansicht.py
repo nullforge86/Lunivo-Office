@@ -11,6 +11,7 @@ from writer.funktionen import ansicht as AN
 
 
 def aktiv(tab, art: str | None = None) -> bool:
+    """Wahr, wenn eine Vorschauansicht läuft."""
     return getattr(tab, "_vorschau_ansicht", None) is not None and art in (None, getattr(tab, "_vorschau_art", None))
 
 
@@ -26,6 +27,7 @@ def zeigen(tab, kennung: int, art: str = "serien") -> None:
 
 
 def beenden(tab) -> None:
+    """Vorschauansicht beenden."""
     v = getattr(tab, "_vorschau_ansicht", None)
     if v is None:
         return

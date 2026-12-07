@@ -6,6 +6,7 @@ from vcl.oberflaeche.rendering import textfelder as formular
 
 
 class VerknuepfungenTeil:
+    """Hyperlinks und Verweise im Editor."""
     def verknuepfung_einfuegen(self, href: str, text: str | None = None, tipp: str = "") -> None:
         """Verknüpfung auf die Auswahl; ohne Auswahl und mit ``text`` wird der Text eingefügt, sonst gilt sie für das Wort an der Schreibmarke."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_link_setzen(self.kennung, href, text, tipp))

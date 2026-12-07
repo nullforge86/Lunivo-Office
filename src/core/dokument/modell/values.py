@@ -7,6 +7,7 @@ from typing import Literal, TypeAlias
 
 @dataclass(frozen=True)
 class Color:
+    """Farbe aus Rot-, Grün-, Blau- und Alphawert."""
     r: int
     g: int
     b: int

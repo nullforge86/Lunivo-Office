@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def warp_formen() -> tuple[tuple[str, str], ...]:
+    """Verformungen für Texteffekte."""
     return fest(_k.WARP_FORMEN)
 
 

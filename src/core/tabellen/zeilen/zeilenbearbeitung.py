@@ -5,6 +5,7 @@ from core.tabellen.zellen import verbund_anker
 
 
 def zeilen_einfuegen(gitter: list, index: int, anzahl: int) -> list:
+    """Zeilen vor dem Index einfügen und Zellverbünde anpassen."""
     g = [list(zeile) for zeile in gitter]
     for z, s, c in list(verbund_anker(g)):
         if z < index < z + c.zeilenspanne:
@@ -15,6 +16,7 @@ def zeilen_einfuegen(gitter: list, index: int, anzahl: int) -> list:
 
 
 def zeilen_loeschen(gitter: list, index: int, anzahl: int) -> list:
+    """Zeilen löschen und Zellverbünde anpassen."""
     g = [list(zeile) for zeile in gitter]
     ende = index + anzahl
     for z, s, c in list(verbund_anker(g)):

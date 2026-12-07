@@ -9,6 +9,7 @@ from framework.dokumentverwaltung import dokumentpflege
 
 
 def _lauf_von(r) -> BausteinLauf:
+    """Textlauf eines Bausteins aus den gespeicherten Werten."""
     return BausteinLauf(t=str(r.get("t") or ""), fett=bool(r.get("fett")), kursiv=bool(r.get("kursiv")), unter=bool(r.get("unter")),
                         durch=bool(r.get("durch")), farbe=str(r.get("farbe") or ""), marker=str(r.get("marker") or ""),
                         pt=float(r.get("pt") or 0), schrift=str(r.get("schrift") or ""))
@@ -44,6 +45,7 @@ def baustein_merken(kennung: int, name: str, kuerzel: str = "") -> None:
 
 
 def baustein_entfernen(name: str) -> None:
+    """Baustein mit dem Namen entfernen."""
     entfernen(name)
 
 

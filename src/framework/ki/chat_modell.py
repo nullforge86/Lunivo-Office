@@ -24,12 +24,15 @@ def fehler_objekt(text: str) -> ChatFehler:
 
 
 def gespraechstitel(text: str) -> str:
+    """Titel eines Gesprächs aus dem ersten Text, auf eine Zeile gekürzt."""
     z = " ".join(text.split())
     return z if len(z) <= TITEL_LAENGE else z[:TITEL_LAENGE - 1].rstrip() + "…"
 
 
 class ChatModell:
+    """Zustand des KI-Chats: laufendes Gespräch, frühere Gespräche und offene Anfrage."""
     def __init__(self) -> None:
+        """Leeren Chat anlegen."""
         self._nachrichten: list[ChatNachricht] = []      # das laufende Gespräch
         self._gespraeche: list[ChatGespraech] = []       # frühere Gespräche, neuestes zuerst
         self._offen: int | None = None           # Kennung der Anfrage, auf die noch gewartet wird
@@ -52,6 +55,7 @@ class ChatModell:
 
     @property
     def phase(self) -> str:
+        """Aktuelle Phase des Chats (zum Beispiel laufend oder bereit)."""
         if self._offen is not None:
             return "laufend"
         if not self._nachrichten:
@@ -60,6 +64,7 @@ class ChatModell:
 
     @property
     def titel(self) -> str:
+        """Titel des laufenden Gesprächs."""
         for n in self._nachrichten:
             if n.rolle == "mensch":
                 return gespraechstitel(n.text)
@@ -74,6 +79,7 @@ class ChatModell:
     # ---- Änderungen
     def _neu(self, rolle: str, text: str, cent=None, fehler: ChatFehler | None = None, bilder: Sequence[ChatBild] | None = None,
              bezug: ChatBezug | None = None, zusatz: Mapping[str, str] | None = None) -> ChatNachricht:
+        """Neue Nachricht mit fortlaufender Nummer anlegen."""
         self._nr += 1
         einleitung, kern, erklaerung = CA.teilen(text) if rolle == "ki" and fehler is None else ("", "", "")
         n = ChatNachricht(rolle, text, self._nr, cent, fehler, tuple(bilder or ()), bezug or None, einleitung, kern, erklaerung, **(zusatz or {}))
@@ -86,6 +92,7 @@ class ChatModell:
         return self.beginnen(bezug)
 
     def beginnen(self, bezug: ChatBezug | None = None) -> int:
+        """Neue Anfrage beginnen; liefert ihre Kennung."""
         self._bezug_offen = bezug
         self.teil = ""
         self._zaehler += 1
@@ -100,6 +107,7 @@ class ChatModell:
         return True
 
     def antwort(self, kennung: int, text: str, cent=None, notiz: str = "", kuerzung: str = "", fundstellen: str = "") -> bool:
+        """Antwort der KI aufnehmen; falsch, wenn die Anfrage veraltet ist."""
         if kennung != self._offen:
             return False                      # veraltet (neues Gespräch, Abbruch, Wiederholung)
         self._offen = None
@@ -109,6 +117,7 @@ class ChatModell:
         return True
 
     def fehler(self, kennung: int, text: str) -> bool:
+        """Fehler der Anfrage aufnehmen; falsch, wenn die Anfrage veraltet ist."""
         if kennung != self._offen:
             return False
         self._offen = None
@@ -158,6 +167,7 @@ class ChatModell:
         return letzte.text
 
     def neues_gespraech(self) -> None:
+        """Laufendes Gespräch ablegen und ein neues beginnen."""
         if self._nachrichten:
             self._gespraeche.insert(0, ChatGespraech(self.titel or "Gespräch", tuple(self._nachrichten)))
             del self._gespraeche[MAX_GESPRAECHE:]
@@ -168,6 +178,7 @@ class ChatModell:
         self._bezug_offen = None
 
     def gespraech_laden(self, index: int) -> bool:
+        """Früheres Gespräch laden; falsch bei ungültigem Index."""
         if not 0 <= index < len(self._gespraeche):
             return False
         eintrag = self._gespraeche.pop(index)

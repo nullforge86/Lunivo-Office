@@ -17,9 +17,11 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import LINEAL_ABSTAND
 
 
 class DocumentTab(QScrollArea):
+    """Bereich eines geöffneten Dokuments mit Editor und Linealen."""
     layout_geaendert = Signal(str)
 
     def __init__(self, kennung: int, path: str | None = None, title: str | None = None):
+        """Baut DocumentTab auf."""
         super().__init__()
         self.setWidgetResizable(True)
         self.setFrameShape(QScrollArea.NoFrame)
@@ -57,18 +59,21 @@ class DocumentTab(QScrollArea):
         self.layout_geaendert.emit(art)
 
     def resizeEvent(self, ev):
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self._lineale_anordnen()
         if self.layout_art == "web":
             self.editor.ansicht.set_seitenansicht("web")                   # die Seite folgt der Breite des Fensters
 
     def _rand(self, seite: str, mm: float) -> None:
+        """Seitenrand vom Lineal übernehmen."""
         pg = self.editor.abschnitt_seite()
         setattr(pg, {"links": "margin_left_mm", "rechts": "margin_right_mm", "oben": "margin_top_mm",
                      "unten": "margin_bottom_mm"}[seite], mm)
         self.editor.seiteneinrichtung_geaendert(pg)
 
     def zeige_lineale(self, waagerecht: bool, senkrecht: bool) -> None:
+        """Lineale ein- oder ausblenden."""
         self._lineale = (waagerecht, senkrecht)
         self._lineale_anordnen()
 
@@ -94,6 +99,7 @@ class DocumentTab(QScrollArea):
         return max(0, round(blatt_links) - HOEHE - LINEAL_ABSTAND)
 
     def _lineale_neu_zeichnen(self, *_) -> None:
+        """Lineale nachführen."""
         if self.lineal_v.isVisible():
             self.lineal_v.move(self._lineal_v_links(True), self.lineal_v.y())      # das Blatt hat sich bewegt (Rollen, Zoom, Fensterbreite): das Lineal bleibt an ihm
             self.lineal_v.update()
@@ -124,12 +130,15 @@ class DocumentTab(QScrollArea):
 
     @property
     def page(self):
+        """Seiteneinstellung des Dokuments."""
         return self.editor.page
 
     def is_modified(self) -> bool:
+        """Wahr bei ungespeicherten Änderungen."""
         return self.editor.ist_geaendert()
 
     def set_path(self, path: str) -> None:
+        """Speicherpfad setzen."""
         self.path = path
         self.untitled = False
         self.title = os.path.basename(path)

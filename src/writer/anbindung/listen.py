@@ -10,11 +10,13 @@ from writer.werte import eigene_kopie
 
 @cache
 def nummerierungen():
+    """Liefert nummerierungen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_nummerierungen())
 
 
 @cache
 def stile():
+    """Liefert stile als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(stile_aus_listen())
 
 

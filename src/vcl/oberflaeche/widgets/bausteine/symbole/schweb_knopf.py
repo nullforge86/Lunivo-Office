@@ -11,9 +11,11 @@ import vcl.oberflaeche.widgets.bausteine.symbole.symbole as symbole
 
 from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_SCHWEBKNOPF, ICON_SCHWEBKNOPF
 class SchwebKnopf(QToolButton):
+    """Über dem Editor schwebender Knopf."""
     RAND = 16
 
     def __init__(self, editor, symbol: str, tipp: str, aktion):
+        """Baut SchwebKnopf auf."""
         super().__init__(editor)
         self.editor = editor
         symbole.setze(self, symbol, ICON_SCHWEBKNOPF); self.setIconSize(QSize(ICON_SCHWEBKNOPF, ICON_SCHWEBKNOPF)); self.setToolTip(tipp); self.setAccessibleName(tipp)
@@ -25,6 +27,7 @@ class SchwebKnopf(QToolButton):
         self.platzieren()
 
     def platzieren(self) -> None:
+        """Knopf am Rand des Editors platzieren."""
         r = self.editor.rect()                                   # das Blatt-Fenster (der Reiter des Dokuments), nicht das lange Blatt
         bar = self.editor.verticalScrollBar().width() if self.editor.verticalScrollBar().isVisible() else 0
         unten = self.editor.horizontalScrollBar().height() if self.editor.horizontalScrollBar().isVisible() else 0
@@ -32,6 +35,7 @@ class SchwebKnopf(QToolButton):
         self.raise_()
 
     def eventFilter(self, obj: QObject, e: QEvent) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if e.type() in (QEvent.Resize, QEvent.Show):
             self.platzieren()
         return False

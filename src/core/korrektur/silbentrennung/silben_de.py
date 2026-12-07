@@ -92,6 +92,7 @@ def _stueck(w: str) -> list[int]:
 
 @lru_cache(maxsize=4)
 def _pyphen():
+    """Pyphen-Wörterbuch für Deutsch laden; ``None``, wenn nicht verfügbar."""
     try:
         import pyphen
         return pyphen.Pyphen(lang="de_DE", left=2, right=2)
@@ -100,6 +101,7 @@ def _pyphen():
 
 
 def _hat_kern(s: str) -> bool:
+    """Wahr, wenn die Silbe einen Vokal enthält."""
     return any(c in VOKALE for c in s.lower())
 
 

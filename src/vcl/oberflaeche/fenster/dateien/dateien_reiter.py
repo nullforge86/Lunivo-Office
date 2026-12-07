@@ -29,6 +29,7 @@ class DateienReiterBaustein:
         m.exec(pos)
 
     def _reiter_schliessen(self, behalten, nur_andere: bool) -> None:
+        """Mehrere Reiter schließen."""
         for i in range(self.tabs.count() - 1, -1, -1):
             t = self.tabs.widget(i)
             if isinstance(t, DocumentTab) and not (nur_andere and t is behalten):
@@ -36,6 +37,7 @@ class DateienReiterBaustein:
                     return
 
     def close_tab(self, index: int) -> bool:
+        """Reiter nach Prüfung auf ungespeicherte Änderungen schließen."""
         w = self.tabs.widget(index)
         if not isinstance(w, DocumentTab):
             return False
@@ -77,6 +79,7 @@ class DateienReiterBaustein:
             self._kuerzel.append(sc)
 
     def _tab_weiter(self, d: int):
+        """Zum nächsten oder vorigen Reiter wechseln."""
         n = self.tabs.count()
         if n > 1:
             self.tabs.setCurrentIndex((self.tabs.currentIndex() + d) % n)

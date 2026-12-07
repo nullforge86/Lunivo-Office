@@ -16,6 +16,7 @@ from vcl.oberflaeche.widgets.dialoge.verweise import TextmarkeDialog
 
 class VerweiseAktionen:
     # ---- Beschriftungen, Textmarken, Querverweise, Index, Zitate -------------------------------------------------------
+    """Bedienaktionen des Reiters „Verweise“."""
     def beschriftung(self, k=None):
         """Fenster „Beschriftung“: die Nummer steht schon im Feld („Tabelle 1“), dahinter schreibt man weiter. Eigene Bezeichnungen
         merkt sich Lunivo in den Einstellungen."""
@@ -32,20 +33,25 @@ class VerweiseAktionen:
             fw.beschriftung_einfuegen(r["label"], r["oben"], r["nach"], r["ohne"], r["zahl"])
 
     def _verzeichnis(self, art, titel, leer):
+        """Verzeichnis einfügen."""
         fw = self._vw()
         if fw is not None and fw.verzeichnis_einfuegen(art) == 0:
             QMessageBox.information(self.w, titel, leer)
 
     def abbildungsverzeichnis(self, k=None):
+        """Bedienaktion »abbildungsverzeichnis«."""
         self._verzeichnis("abb", "Abbildungsverzeichnis", "Es gibt keine Beschriftungen „Abbildung“. Fügen Sie sie über Verweise ▸ Beschriftung ein.")
 
     def stichwortverzeichnis(self, k=None):
+        """Bedienaktion »stichwortverzeichnis«."""
         self._verzeichnis("index", "Stichwortverzeichnis", "Es sind keine Stichwörter markiert. Verwenden Sie Verweise ▸ Indexeintrag.")
 
     def literaturverzeichnis(self, k=None):
+        """Bedienaktion »literaturverzeichnis«."""
         self._verzeichnis("lit", "Literaturverzeichnis", "Es sind keine Quellen angelegt (Verweise ▸ Neue Quelle).")
 
     def textmarke(self, k=None):
+        """Bedienaktion »textmarke«."""
         fw = self._vw()
         if fw is not None:
             TextmarkeDialog(self.w, fw).exec()
@@ -71,36 +77,49 @@ class VerweiseAktionen:
         d.exec()
 
     def indexAktualisieren(self, k=None):
+        """Bedienaktion »index Aktualisieren«."""
         fw = self._vw()
         if fw is not None:
             fw.verzeichnis_aktualisieren("index", "Im Dokument gibt es noch keinen Index (Verweise ▸ Index einfügen).")
 
     def inhaltsverzeichnisAktualisieren(self, k=None):
+        """Bedienaktion »inhaltsverzeichnis Aktualisieren«."""
         fw = self._vw()
         if fw is not None:
             fw.verzeichnis_aktualisieren("toc", "Im Dokument gibt es noch kein Inhaltsverzeichnis (Verweise ▸ TOC einfügen).")
 
     def inhaltsEbene(self, k=None, ebene: int = 0):
+        """Bedienaktion »inhalts Ebene«."""
         e = self.ed
         if e is not None:                                   # Formatvorlage anwenden: noch über den Editor (Katalog der Vorlagen liegt dort)
             e.formatvorlage_anwenden(f"Überschrift {ebene}" if ebene else "Standard")
 
     # ---- Fuß- und Endnoten einzeln durchgehen -----------------------------------------------------------------------------
     def _note_gehe(self, delta, art, titel):
+        """Zur nächsten Note springen."""
         fw = self._vw()
         if fw is not None:
             fw.note_springen(delta, art, titel)
 
-    def fussnoteZurueck(self, k=None): self._note_gehe(-1, "f", "Fußnoten")
+    def fussnoteZurueck(self, k=None):
+        """Bedienaktion »fussnote Zurueck«."""
+        self._note_gehe(-1, "f", "Fußnoten")
 
-    def fussnoteWeiter(self, k=None): self._note_gehe(1, "f", "Fußnoten")
+    def fussnoteWeiter(self, k=None):
+        """Bedienaktion »fussnote Weiter«."""
+        self._note_gehe(1, "f", "Fußnoten")
 
-    def endnoteZurueck(self, k=None): self._note_gehe(-1, "e", "Endnoten")
+    def endnoteZurueck(self, k=None):
+        """Bedienaktion »endnote Zurueck«."""
+        self._note_gehe(-1, "e", "Endnoten")
 
-    def endnoteWeiter(self, k=None): self._note_gehe(1, "e", "Endnoten")
+    def endnoteWeiter(self, k=None):
+        """Bedienaktion »endnote Weiter«."""
+        self._note_gehe(1, "e", "Endnoten")
 
     # ---- Quellen und Zitate -----------------------------------------------------------------------------------------------
     def quelleNeu(self, k=None):
+        """Bedienaktion »quelle Neu«."""
         fw = self._vw()
         if fw is None:
             return
@@ -109,11 +128,13 @@ class VerweiseAktionen:
             fw.quelle_neu(**d.ergebnis())
 
     def quellenVerwalten(self, k=None):
+        """Bedienaktion »quellen Verwalten«."""
         fw = self._vw()
         if fw is not None:
             QuellenDialog(self.w, fw).exec()
 
     def zitat(self, k=None):
+        """Bedienaktion »zitat«."""
         fw = self._vw()
         if fw is None:
             return
@@ -127,6 +148,7 @@ class VerweiseAktionen:
             fw.zitat_einfuegen(quellen[namen.index(n)].tag)
 
     def zitierweise(self, k=None):
+        """Bedienaktion »zitierweise«."""
         fw = self._vw()
         if fw is None:
             return

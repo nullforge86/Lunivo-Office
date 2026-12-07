@@ -15,6 +15,7 @@ class McpListe(QWidget):
     """Die eingetragenen MCP-Server: hinzufügen, bearbeiten, entfernen."""
 
     def __init__(self, fenster, konfig):
+        """Baut McpListe auf."""
         super().__init__()
         self.fenster, self.k = fenster, konfig
         v = _spalte("oben", self)
@@ -29,6 +30,7 @@ class McpListe(QWidget):
         self.fuellen()
 
     def fuellen(self) -> None:
+        """Werkzeugserver auflisten."""
         self.liste.clear()
         for m in self.k.mcp_server():
             it = QListWidgetItem(f"{m.name}{'' if m.an else '  (aus)'}\n{m.befehl}")
@@ -38,20 +40,24 @@ class McpListe(QWidget):
         self.leiste.knoepfe_pruefen()
 
     def _aktuell(self):
+        """Gewählter Server."""
         it = self.liste.currentItem()
         return next((m for m in self.k.mcp_server() if it and m.id == it.data(Qt.UserRole)), None)
 
     def _neu(self) -> None:
+        """Server hinzufügen."""
         d = McpDialog(self.fenster)
         zeige_unter(self, d, lambda: (self.k.mcp_speichern(None, *d.werte()), self.fuellen()))
 
     def _bearbeiten(self) -> None:
+        """Server bearbeiten."""
         m = self._aktuell()
         if m:
             d = McpDialog(self.fenster, m)
             zeige_unter(self, d, lambda: (self.k.mcp_speichern(m.id, *d.werte()), self.fuellen()))
 
     def _entfernen(self) -> None:
+        """Server entfernen."""
         m = self._aktuell()
         if m and QMessageBox.question(self, "Entfernen", f"„{m.name}“ aus der Liste entfernen?") == QMessageBox.Yes:
             self.k.mcp_entfernen(m.id); self.fuellen()

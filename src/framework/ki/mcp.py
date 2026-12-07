@@ -25,11 +25,14 @@ MAX_ERGEBNIS = 64 * 1024                       # Zeichen, die ein Werkzeug zurü
 
 
 class McpFehler(Exception):
+    """Fehler bei der Verbindung zu einem MCP-Server."""
     pass
 
 
 class McpClient:
+    """Client für einen MCP-Server, der als Unterprozess über JSON-RPC läuft."""
     def __init__(self, befehl: str):
+        """Server mit dem Befehl starten und die Verbindung aufbauen."""
         try:
             teile = shlex.split(befehl)
         except ValueError as e:
@@ -52,16 +55,19 @@ class McpClient:
             raise
 
     def _starten(self) -> None:
+        """Verbindung mit dem Server herstellen (initialize)."""
         self._senden({"jsonrpc": "2.0", "id": self._neu(), "method": "initialize",
                       "params": {"protocolVersion": "2024-11-05", "capabilities": {}, "clientInfo": {"name": "Lunivo Writer", "version": "1"}}})
         self._antwort(self.nr)
         self._senden({"jsonrpc": "2.0", "method": "notifications/initialized"})
 
     def _neu(self) -> int:
+        """Nächste Anfragenummer."""
         self.nr += 1
         return self.nr
 
     def _lesen(self) -> None:
+        """Antworten des Servers fortlaufend lesen."""
         while True:
             try:
                 zeile = self.p.stdout.readline(MAX_ZEILE + 1)
@@ -80,12 +86,14 @@ class McpClient:
         self.q.put(None)
 
     def _senden(self, nachricht: dict) -> None:
+        """Nachricht an den Server schicken."""
         try:
             self.p.stdin.write(json.dumps(nachricht) + "\n"); self.p.stdin.flush()
         except (OSError, ValueError):
             raise McpFehler("Der Server antwortet nicht mehr.")
 
     def _antwort(self, nr: int) -> dict:
+        """Auf die Antwort zur Anfragenummer warten, bis die Frist abläuft."""
         while True:
             rest = self.ende - time.monotonic()
             if rest <= 0:
@@ -108,6 +116,7 @@ class McpClient:
         return tuple(self._antwort(self.nr).get("tools", []))
 
     def aufrufen(self, name: str, argumente: JsonObjekt) -> str:
+        """Werkzeug des Servers mit Argumenten aufrufen; liefert den Ergebnistext."""
         self._senden({"jsonrpc": "2.0", "id": self._neu(), "method": "tools/call", "params": {"name": name, "arguments": argumente or {}}})
         r = self._antwort(self.nr)
         text = "\n".join(t.get("text", "") for t in r.get("content", []) if t.get("type") == "text")
@@ -116,6 +125,7 @@ class McpClient:
         return ("Fehler des Werkzeugs: " + text) if r.get("isError") else text
 
     def schliessen(self) -> None:
+        """Verbindung beenden und den Server stoppen."""
         try:
             self.p.stdin.close()
         except OSError:

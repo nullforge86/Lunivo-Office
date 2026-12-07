@@ -28,6 +28,7 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
     GRENZE = 240
 
     def __init__(self, parent, settings, name: str | None = None):
+        """Baut SymbolTauschenDialog auf."""
         super().__init__(parent)
         self.w, self.settings = parent, settings
         self.setWindowTitle("Symbol austauschen")
@@ -75,6 +76,7 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
 
     # ---- Kopf: welches Symbol, und wo es steht --------------------------------------------------------------------
     def _befehle(self) -> list[str]:
+        """Namen der tauschbaren Befehlssymbole."""
         namen: list[str] = []
         try:
             for r in plan(self.w.band.daten):
@@ -87,6 +89,7 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
         return namen
 
     def _kopf_zeigen(self) -> None:
+        """Aktuelles Symbol im Kopf anzeigen."""
         self.jetzt.setPixmap(symbole.symbolbild(self.welches, ICON_KACHEL).pixmap(ICON_KACHEL, ICON_KACHEL))
         b = self._befehle()
         self.wo.setText((", ".join(b[:4]) + (" und weitere" if len(b) > 4 else "")) if b else "Wird zurzeit nirgends im Register benutzt.")
@@ -94,6 +97,7 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
 
     # ---- Auswahl --------------------------------------------------------------------------------------------------
     def _gitter_zeigen(self) -> None:
+        """Auswahlgitter der Symbole aufbauen."""
         while self.gitter.count():
             it = self.gitter.takeAt(0)
             w = it.widget()
@@ -120,6 +124,7 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
 
     # ---- Wirkung --------------------------------------------------------------------------------------------------
     def _anwenden(self, meldung: str) -> None:
+        """Tausch speichern und anwenden."""
         self.settings.set("ui/symbol_tausch", json.dumps(self.tausch))
         symbole.uebersteuern(self.tausch)
         self.geaendert = True
@@ -127,20 +132,24 @@ class SymbolTauschenDialog(PanelFaehig, QDialog):
         self.meldung.setText(meldung)
 
     def _waehle(self, katalogname: str) -> None:
+        """Symbol aus dem Katalog zuordnen."""
         self.tausch[self.welches] = katalogname
         self._anwenden(f"Symbol getauscht: {katalogname}.")
 
     def _eigene(self) -> None:
+        """Eigene Zeichnung als Symbol verwenden."""
         d = EigeneZeichnungDialog(self)
         if d.exec() and d.wert:
             self.tausch[self.welches] = d.wert
             self._anwenden("Eigene Zeichnung übernommen.")
 
     def _dieses_zurueck(self) -> None:
+        """Dieses Symbol zurücksetzen."""
         self.tausch.pop(self.welches, None)
         self._anwenden("Zurückgesetzt.")
 
     def _alle_zurueck(self) -> None:
+        """Alle Symbole zurücksetzen."""
         self.tausch = {}
         self._anwenden("Alle Symbole wieder wie ausgeliefert.")
 

@@ -10,6 +10,7 @@ from writer import hauptfenster as _dienste
 
 
 def _umwandeln(wert):
+    """Alten Einstellungswert in eine speicherbare Form bringen."""
     if isinstance(wert, QByteArray):
         return bytes(wert.toBase64()).decode("ascii")             # JSON kennt keine Bytes; die Oberfläche liest sie als Base64 zurück
     if isinstance(wert, (list, tuple)):

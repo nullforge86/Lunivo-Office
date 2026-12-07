@@ -8,6 +8,7 @@ from framework.ereignisse import Melder
 
 
 class BearbeitenAnschluss:
+    """Anbindung der Bearbeiten-Leiste an die Befehle."""
     def _bearbeiten(self) -> BearbeitenBefehle | None:
         """Die Befehle des Farmworks für den aktuellen Editor (``None`` ohne Dokument)."""
         if self.ed is None:
@@ -18,4 +19,5 @@ class BearbeitenAnschluss:
         return BearbeitenBefehle(self.ed, self._be_melder)
 
     def _be_meldung(self, e: Ereignis) -> None:
+        """Meldung in der Statuszeile zeigen."""
         self.w.statusBar().showMessage(e.text, e.daten.get("dauer_ms", 4000))

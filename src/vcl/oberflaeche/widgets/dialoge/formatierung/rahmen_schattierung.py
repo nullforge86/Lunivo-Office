@@ -1,3 +1,4 @@
+"""Teile des Dialogs Rahmen und Schattierung."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog, QDoubleSpinBox, QLabel
@@ -13,6 +14,7 @@ def _kopf(text: str) -> QLabel:
 class _AbstandDialog(QDialog):
     """„Optionen …“ am Seitenrand: Abstand des Rahmens vom Seitenrand."""
     def __init__(self, parent, mm: float):
+        """Baut _AbstandDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Rahmen- und Schattierungsoptionen")
         v = _spalte("standard", self)
@@ -22,4 +24,5 @@ class _AbstandDialog(QDialog):
         fussleiste(self, v)
 
     def wert(self) -> float:
+        """Eingegebener Abstand."""
         return self.feld.value()

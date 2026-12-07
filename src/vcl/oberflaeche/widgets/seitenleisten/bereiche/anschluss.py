@@ -8,9 +8,11 @@ from writer.funktionen.seitenbereiche import bereichskatalog as k, bereichszuord
 
 
 class SeitenleisteBereiche:
+    """Öffnen der Bereiche in der Seitenleiste."""
     BEREICHSSEITEN: dict = {}                                    # Schlüssel → Klasse der Seite (setzt die Seitenleiste)
 
     def _bereichsseiten(self) -> dict:
+        """Bereits gebaute Bereichsseiten."""
         return self.__dict__.setdefault("_bereichsseiten_", {})
 
     def aktueller_bereich(self) -> str:
@@ -53,6 +55,7 @@ class SeitenleisteBereiche:
             self.fenster.toggle_sidebar()
 
     def bereich_oeffnen(self, schluessel: str) -> None:
+        """Bereich öffnen."""
         if self.aktueller_bereich() == schluessel:
             return
         zusatz = getattr(self, "_zusatz", None)
@@ -67,6 +70,7 @@ class SeitenleisteBereiche:
             self._bereich_zeigen(bereichszuordnung.bereich(schluessel))
 
     def _bereich_zeigen(self, bereich) -> None:
+        """Bereich anzeigen."""
         if self.isHidden():
             self.fenster.toggle_sidebar()
         if bereich.art == k.ART_FENSTER:

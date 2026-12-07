@@ -32,6 +32,7 @@ _MENUE_SYMBOLE = {
 
 
 def _menue_symbol(name: str) -> QIcon:
+    """Symbol zum Menünamen."""
     if name == "Als PDF exportieren":
         return datei_symbol(".pdf")
     return symbole.symbolbild(_MENUE_SYMBOLE.get(name, "file"), ICON_MITTEL)
@@ -46,7 +47,9 @@ def _datum(pfad: str) -> str:
 
 
 class MenueTafel(PopupVerhalten, QFrame):
+    """Zweispaltige Menütafel."""
     def __init__(self, punkte: list, befehle, fenster):
+        """Baut MenueTafel auf."""
         super().__init__(fenster, Qt.Popup)
         self.setFrameShape(QFrame.StyledPanel); self.setProperty("dropdownFenster", True)
         self.punkte, self.b, self.w = punkte, befehle, fenster
@@ -91,6 +94,7 @@ class MenueTafel(PopupVerhalten, QFrame):
         self._zeige_zuletzt()
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         from PySide6.QtCore import QEvent
         if ev.type() == QEvent.Enter and hasattr(obj, "_punkt"):
             p = obj._punkt
@@ -103,12 +107,14 @@ class MenueTafel(PopupVerhalten, QFrame):
         return super().eventFilter(obj, ev)
 
     def _leeren(self):
+        """Rechte Spalte leeren."""
         while self.rechts.count():
             it = self.rechts.takeAt(0)
             if it.widget():
                 it.widget().deleteLater()
 
     def _zeige_zuletzt(self):
+        """Zuletzt geöffnete Dateien zeigen."""
         self._leeren()
         kopf = _reihe("standard")
         t = text_label("Zuletzt verwendete Dokumente", fett=True, umbruch=False)
@@ -138,6 +144,7 @@ class MenueTafel(PopupVerhalten, QFrame):
             self.rechts.addWidget(zw)
 
     def _zeige_unter(self, p: dict):
+        """Unterpunkte zeigen."""
         self._leeren()
         self.rechts.addWidget(text_label(p["name"], fett=True, umbruch=False))
         for u in p["unter"]:
@@ -156,6 +163,7 @@ class MenueTafel(PopupVerhalten, QFrame):
             self.rechts.addWidget(b)
 
     def _klick(self, p: dict):
+        """Menüpunkt ausführen."""
         if p.get("unter"):
             self._zeige_unter(p)
             return
@@ -166,6 +174,7 @@ class MenueTafel(PopupVerhalten, QFrame):
             self.b.tun(p["tun"])
 
     def zeigen_unter(self, widget):
+        """Tafel unter dem Widget öffnen."""
         self.adjustSize()
         self.move(widget.mapToGlobal(QPoint(0, widget.height())))
         self.show()

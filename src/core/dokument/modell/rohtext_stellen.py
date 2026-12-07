@@ -17,6 +17,7 @@ def offset_zu_position(dok: Dokument, offset: int) -> Position:
 
 
 def position_zu_offset(dok: Dokument, pos: Position) -> int:
+    """Position als Zeichenversatz im gesamten Rohtext."""
     n = 0
     for a in dok.absaetze():
         if a.id == pos.absatz_id:

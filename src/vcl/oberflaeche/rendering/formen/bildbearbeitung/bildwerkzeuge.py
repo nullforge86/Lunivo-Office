@@ -21,6 +21,7 @@ def frei_bild(ed):
 
 
 def sperre(z) -> bool:
+    """Wahr, wenn das Seitenverhältnis gesperrt ist."""
     return bool(z and z[2].get("sperre"))
 
 
@@ -49,6 +50,7 @@ def farbe_transparent(img: QImage, farbe: QColor, toleranz: int = 12) -> QImage:
 
 
 def transparent(ed, z, farbe: QColor, toleranz: int = 12) -> bool:
+    """Farbe im Bild durchsichtig machen."""
     return BL.frei_bild_ersetzen(ed, z, lambda img: farbe_transparent(img, farbe, toleranz))
 
 
@@ -69,6 +71,7 @@ def aendern(ed, z, bild: QImage, alt: str | None = None) -> bool:
 
 
 def aus_datei(ed, z, pfad: str) -> bool:
+    """Bild durch eines aus der Datei ersetzen."""
     img = bild_aus_datei(pfad)
     return aendern(ed, z, img) if not img.isNull() else False
 

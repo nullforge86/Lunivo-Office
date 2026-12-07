@@ -33,7 +33,9 @@ STANDARD = {"ausrichtung": "zentriert", "abstand": 0.0, "groesse": 7.0}
 
 
 class RubyDialog(PanelFaehig, QDialog):
+    """Dialog für Aussprachehilfen (Ruby)."""
     def __init__(self, parent=None, teile=(), schrift: str = ""):
+        """Baut RubyDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Phonetisches Leitzeichen")
         self._wie: list[dict] = []
@@ -80,6 +82,7 @@ class RubyDialog(PanelFaehig, QDialog):
 
     # ---- Zeilen ----
     def _zeile_anhaengen(self, basis: str, ruby: str, wie: dict | None = None, an: int | None = None) -> None:
+        """Zeile in die Tabelle einfügen."""
         z = self.tabelle.rowCount() if an is None else an
         self.tabelle.insertRow(z)
         b = QTableWidgetItem(basis); b.setFlags(b.flags() & ~Qt.ItemIsEditable)
@@ -87,9 +90,11 @@ class RubyDialog(PanelFaehig, QDialog):
         self._wie.insert(z, dict(wie or STANDARD))
 
     def _gewaehlt(self) -> list[int]:
+        """Gewählte Zeilen."""
         return sorted({i.row() for i in self.tabelle.selectedIndexes()})
 
     def _gruppieren(self) -> None:
+        """Gewählte Zeilen zusammenfassen."""
         zeilen = self._gewaehlt()
         if len(zeilen) < 2:
             return
@@ -101,6 +106,7 @@ class RubyDialog(PanelFaehig, QDialog):
         self._zeile_anhaengen(basis, ruby, wie, zeilen[0]); self.tabelle.selectRow(zeilen[0]); self.vorschau.update()
 
     def _mono(self) -> None:
+        """Gruppe in Einzelzeichen auflösen."""
         for r in reversed(self._gewaehlt()):
             basis, wie = self.tabelle.item(r, 0).text(), dict(self._wie[r])
             ruby = self.tabelle.item(r, 1).text().split()
@@ -112,15 +118,18 @@ class RubyDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _alle_weg(self) -> None:
+        """Alle Hilfstexte entfernen."""
         for r in range(self.tabelle.rowCount()):
             self.tabelle.item(r, 1).setText("")
 
     def _standard(self) -> None:
+        """Standardlesung für die Zeile."""
         r = self.tabelle.currentRow()
         if r >= 0:
             self._wie[r] = dict(STANDARD); self._zeile_gewaehlt(r, 0, 0, 0)
 
     def _alles(self) -> None:
+        """Einstellung auf alle Zeilen übertragen."""
         r = self.tabelle.currentRow()
         if r >= 0:
             for i in range(len(self._wie)):
@@ -128,6 +137,7 @@ class RubyDialog(PanelFaehig, QDialog):
             self.vorschau.update()
 
     def _zeile_gewaehlt(self, r: int, _c: int, _vr: int, _vc: int) -> None:
+        """Werte der Zeile in die Felder laden."""
         if r < 0 or r >= len(self._wie):
             return
         w = self._wie[r]
@@ -141,12 +151,14 @@ class RubyDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _feld_geaendert(self, *_) -> None:
+        """Feldwerte in die Zeile übernehmen."""
         r = self.tabelle.currentRow()
         if 0 <= r < len(self._wie):
             self._wie[r] = {"ausrichtung": self.ausrichtung.currentData(), "abstand": self.abstand.value(), "groesse": self.groesse.value()}
         self.vorschau.update()
 
     def _malen(self, p, rect) -> None:
+        """Vorschau zeichnen."""
         f = QFont(self.schrift.currentFont()); f.setPixelSize(SCHRIFT_RUBY_VORSCHAU_PX); p.setFont(f)
         x = rect.left() + 10
         for r in range(self.tabelle.rowCount()):
@@ -161,5 +173,6 @@ class RubyDialog(PanelFaehig, QDialog):
             x += max(breite, 4)
 
     def zeilen(self) -> list[tuple[str, str, dict]]:
+        """Grundtext und Hilfstext je Zeile."""
         return [(self.tabelle.item(r, 0).text(), self.tabelle.item(r, 1).text().strip(), {**self._wie[r], "schrift": self.schrift.currentFont().family()})
                 for r in range(self.tabelle.rowCount())]

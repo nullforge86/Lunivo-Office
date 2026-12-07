@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def typen() -> Sequence[tuple[str, str]]:
+    """Zahlformattypen mit Namen."""
     return fest(_k.TYPEN)
 
 

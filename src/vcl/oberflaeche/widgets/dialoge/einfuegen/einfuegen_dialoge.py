@@ -1,3 +1,4 @@
+"""Dialoge für Formel und Deckblatt."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtGui import QColor, QPainter, QPixmap
@@ -16,7 +17,9 @@ _BILDCHEN: dict = {}
 
 
 class FormelDialog(PanelFaehig, QDialog):
+    """Dialog zum Einfügen einer Formel."""
     def __init__(self, parent):
+        """Baut FormelDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Formel")
         v = _spalte("standard", self)
@@ -28,6 +31,7 @@ class FormelDialog(PanelFaehig, QDialog):
         self.eingabe.textChanged.connect(self._zeige); self._zeige()
 
     def _zeige(self, *_):
+        """Vorschau der Formel."""
         from PySide6.QtGui import QColor, QPainter, QPixmap
         img = FE.formel_bild(self.eingabe.text())
         pm = QPixmap(img.width() + 16, img.height() + 12); pm.fill(QColor(Farbe.PAPIER))
@@ -36,7 +40,9 @@ class FormelDialog(PanelFaehig, QDialog):
 
 
 class DeckblattDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl eines Deckblatts."""
     def __init__(self, parent, autor: str = ""):
+        """Baut DeckblattDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Deckblatt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
@@ -52,7 +58,9 @@ _BILDCHEN: dict = {}
 
 
 class FormelDialog(PanelFaehig, QDialog):
+    """Dialog zum Einfügen einer Formel."""
     def __init__(self, parent):
+        """Baut den Formeldialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Formel")
         v = _spalte("standard", self)
@@ -64,6 +72,7 @@ class FormelDialog(PanelFaehig, QDialog):
         self.eingabe.textChanged.connect(self._zeige); self._zeige()
 
     def _zeige(self, *_):
+        """Vorschau der Formel."""
         from PySide6.QtGui import QColor, QPainter, QPixmap
         img = FE.formel_bild(self.eingabe.text())
         pm = QPixmap(img.width() + 16, img.height() + 12); pm.fill(QColor(Farbe.PAPIER))
@@ -72,7 +81,9 @@ class FormelDialog(PanelFaehig, QDialog):
 
 
 class DeckblattDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl eines Deckblatts."""
     def __init__(self, parent, autor: str = ""):
+        """Baut den Deckblattdialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Deckblatt")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)

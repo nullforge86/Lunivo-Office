@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def warp_formen():
+    """Liefert warp formen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_warp_formen())
 
 

@@ -68,6 +68,7 @@ class BefehleSeiten:
 
     @staticmethod
     def _schieben(liste: QListWidget, d: int) -> None:
+        """Eintrag in der Liste verschieben."""
         i = liste.currentRow(); j = i + d
         if i < 0 or not 0 <= j < liste.count():
             return
@@ -77,6 +78,7 @@ class BefehleSeiten:
 
 
     def _menueband(self, titel):
+        """Seite Menüband anpassen."""
         p = _Seite(self.w, titel)
         links, rechts, suche, b_hinzu, b_weg, auf, ab, unten = self._zwei_listen(
             p, _t("optionen.befehle.register_die_ausgeblendet_sind"), _t("optionen.befehle.menueband_anpassen"), _t("optionen.befehle.hinzufuegen"), _t("optionen.befehle.entfernen"), _t("optionen.befehle.ausgeblendete_register"))
@@ -88,12 +90,14 @@ class BefehleSeiten:
             (links if n in versteckt else rechts).addItem(n)
 
         def speichern():
+            """Reiterauswahl speichern."""
             sichtbar = [rechts.item(i).text() for i in range(rechts.count())]
             weg = [links.item(i).text() for i in range(links.count())]
             self.w.settings.set("ui/register_plan", json.dumps({"reihenfolge": sichtbar + weg, "versteckt": weg}))
             self._band_merken()
 
         def verschiebe(von, nach):
+            """Reiter zwischen den Listen verschieben."""
             it = von.currentItem()
             if it is None or (nach is links and it.text() in IMMER):
                 return
@@ -129,6 +133,7 @@ class BefehleSeiten:
 
 
     def _schnellzugriff(self, titel):
+        """Seite Schnellzugriffsleiste."""
         p = _Seite(self.w, titel)
         links, rechts, suche, b_hinzu, b_weg, auf, ab, unten = self._zwei_listen(
             p, _t("optionen.befehle.befehle_auswaehlen"), _t("optionen.befehle.derzeit_angezeigte_optionen"), _t("optionen.befehle.hinzufuegen_pfeil"), _t("optionen.befehle.entfernen_pfeil"), _t("optionen.befehle.haeufig_verwendete_befehle"))
@@ -136,12 +141,14 @@ class BefehleSeiten:
         vorgabe = [a for _s, _n, a in RegisterBand.SCHNELL]
 
         def eintrag(aktion):
+            """Listeneintrag eines Befehls."""
             sym, name = alle[aktion]
             it = QListWidgetItem(symbole.symbolbild(sym, ICON_GROSS), name)
             it.setData(Qt.UserRole, aktion)
             return it
 
         def fuellen(aktuell):
+            """Beide Befehlslisten füllen."""
             links.clear(); rechts.clear()
             for a in aktuell:
                 if a in alle:
@@ -152,10 +159,12 @@ class BefehleSeiten:
         fuellen(lade_json(self.w.settings, "ui/schnellzugriff", None) or vorgabe)
 
         def speichern():
+            """Schnellzugriffe speichern."""
             self.w.settings.set("ui/schnellzugriff", json.dumps([rechts.item(i).data(Qt.UserRole) for i in range(rechts.count())]))
             self._band_merken()
 
         def verschiebe(von, nach):
+            """Befehl zwischen den Listen verschieben."""
             it = von.currentItem()
             if it is None:
                 return
@@ -178,6 +187,7 @@ class BefehleSeiten:
 
 
     def _sicherheit(self, titel):
+        """Seite Sicherheit."""
         p = _Seite(self.w, titel)
         t = self.w.current_tab()
         f = p.gruppe(_t("optionen.befehle.kennwortschutz"))
@@ -197,6 +207,7 @@ class BefehleSeiten:
         f.addRow(stand)
 
         def zeige(meldung: str = ""):
+            """Stand des Schutzes anzeigen."""
             if not t:
                 stand.setText(_t("optionen.befehle.kein_dokument_geoeffnet_das_kennwort_geh"))
             elif meldung:
@@ -208,6 +219,7 @@ class BefehleSeiten:
             c.setEnabled(t is not None)
 
         def setze():
+            """Kennwort setzen."""
             if not k1.text():
                 zeige(_t("optionen.befehle.bitte_ein_kennwort_eingeben")); return
             if k1.text() != k2.text():
@@ -235,6 +247,7 @@ class BefehleSeiten:
 
 
     def _verfolgen(self, titel):
+        """Seite Änderungen verfolgen."""
         p = _Seite(self.w, titel)
         f = p.gruppe(_t("optionen.befehle.aenderungen_verfolgen"))
         b = UmbruchSchalter(_t("optionen.befehle.aenderungen_im_aktuellen_dokument_verfol"))

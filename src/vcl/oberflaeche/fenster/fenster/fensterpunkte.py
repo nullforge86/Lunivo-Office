@@ -17,7 +17,9 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_FENSTERPUNKTE, G
 
 
 class Fensterpunkte(QWidget):
+    """Knöpfe zum Minimieren, Maximieren und Schließen des Fensters."""
     def __init__(self, fenster):
+        """Baut Fensterpunkte auf."""
         super().__init__(fenster)
         self.fenster = fenster
         alle = daten.lade("fensterknoepfe").get("knoepfe", [])
@@ -68,14 +70,17 @@ class Fensterpunkte(QWidget):
         return bild
 
     def _symbol(self, k) -> QIcon:
+        """Symbol des Knopfes je nach Fensterzustand."""
         alt = k.get("symbol_alt")
         return QIcon.fromTheme(alt if alt and self.fenster.isMaximized() else k["symbol"])
 
     def _mitte(self, i: int) -> QPointF:
+        """Mittelpunkt des Knopfes."""
         x = RAND_FENSTERPUNKTE[0] + i * (self._zelle + ABSTAND_FENSTERPUNKTE) + self._zelle / 2
         return QPointF(x, self.height() / 2)
 
     def _knopf_bei(self, pos) -> int:
+        """Index des Knopfes an der Position."""
         halb = (self._zelle + ABSTAND_FENSTERPUNKTE) / 2
         for i in range(len(self.knoepfe)):
             if abs(pos.x() - self._mitte(i).x()) <= halb:
@@ -83,25 +88,30 @@ class Fensterpunkte(QWidget):
         return -1
 
     def _text(self, k) -> str:
+        """Hinweistext des Knopfes."""
         alt = k.get("text_alt")
         return daten.text(alt if alt and self.fenster.isMaximized() else k["text"])
 
     def enterEvent(self, ev) -> None:
+        """Reagiert, wenn die Maus das Widget betritt."""
         self._ueber = True
         self.update()
 
     def leaveEvent(self, ev) -> None:
+        """Reagiert, wenn die Maus das Widget verlässt."""
         self._ueber = False
         self._unter = -1
         self.update()
 
     def mouseMoveEvent(self, ev) -> None:
+        """Reagiert auf Mausbewegungen."""
         i = self._knopf_bei(ev.position())
         if i != self._unter:
             self._unter = i
             self.update()
 
     def event(self, ev) -> bool:
+        """Zeigt den Hinweistext des Knopfes unter der Maus."""
         if ev.type() == QEvent.ToolTip:
             i = self._knopf_bei(ev.pos())
             if i >= 0:
@@ -112,11 +122,13 @@ class Fensterpunkte(QWidget):
         return super().event(ev)
 
     def mousePressEvent(self, ev) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         i = self._knopf_bei(ev.position()) if ev.button() == Qt.LeftButton else -1
         if i >= 0:
             AKTIONEN[self.knoepfe[i]["aktion"]](self.fenster)
 
     def paintEvent(self, ev) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing, True)
         p.setRenderHint(QPainter.SmoothPixmapTransform, True)

@@ -22,6 +22,7 @@ def _farbe(wert) -> str:
 
 
 def _zahl(wert, standard: float = 0.0) -> float:
+    """Zahl aus dem Wert; bei Fehlern der Standard."""
     try:
         return float(wert)
     except (TypeError, ValueError):

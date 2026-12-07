@@ -26,6 +26,7 @@ _FORMEN = {"einfach": "Einfach", "doppelt": "Doppelt", "dick_duenn": "Dick–dü
 
 
 def linien_schluessel(art: str, form: str, breite: float) -> str:
+    """Schlüssel aus Art, Form und Breite."""
     return f"{art}|{form}|{float(breite):g}"
 
 
@@ -46,6 +47,7 @@ def linien_bild(spec: dict, groesse: QSize) -> QPixmap:
 
 
 def linien_menue(parent: QWidget | None = None, aktuell: str = "", arten: dict[str, str] | None = None) -> VoreinstellungMenue:
+    """Menü der Linienvoreinstellungen."""
     m = VoreinstellungMenue(parent, keine=None, kachel=KACHEL)
     m.aktuell = aktuell
     keine_zeile(m, "Keine Linie")

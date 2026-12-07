@@ -76,15 +76,19 @@ def _schnitte_der_datei(pfad: str):
 
 
 class SchriftDatenbank:
+    """Verzeichnis der installierten Schriften nach Familie und Schnitt."""
     def __init__(self, ordner: tuple[str, ...] | None = None):
+        """Datenbank über den Schriftordnern anlegen; ohne Angabe die Systemordner."""
         self._ordner_vorgabe = ordner                      # ohne Angabe: die Schriftordner, die das Framework angemeldet hat (erst beim ersten Lesen abgefragt)
         self._index: dict[str, list[Schnitt]] | None = None
 
     @property
     def _ordner(self) -> list[str]:
+        """Schriftordner mit aufgelöstem Benutzerverzeichnis."""
         return [os.path.expanduser(o) for o in (schrift_ordner() if self._ordner_vorgabe is None else self._ordner_vorgabe)]
 
     def _gelesen(self) -> dict[str, list[Schnitt]]:
+        """Index der Schriften beim ersten Gebrauch aufbauen."""
         if self._index is not None:
             return self._index
         index: dict[str, list[Schnitt]] = {}
@@ -107,9 +111,11 @@ class SchriftDatenbank:
         return sorted({s.familie for liste in self._gelesen().values() for s in liste}, key=str.lower)
 
     def hat_familie(self, familie: str) -> bool:
+        """Wahr, wenn die Schriftfamilie installiert ist."""
         return self._schluessel(familie) in self._gelesen()
 
     def _schluessel(self, familie: str) -> str:
+        """Suchschlüssel einer Familie in Kleinschreibung."""
         schluessel = familie.lower().strip()
         if schluessel not in self._gelesen() and schluessel.endswith("]") and "[" in schluessel:        # „Nimbus Sans [urw]“: Herstellerzusatz mancher Listen
             schluessel = schluessel[:schluessel.rindex("[")].strip()

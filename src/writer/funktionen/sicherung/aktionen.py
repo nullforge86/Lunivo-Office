@@ -14,11 +14,13 @@ _ZEIT = re.compile(r"^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})-")
 
 @dataclass(frozen=True)
 class Fassung:
+    """Gesicherte Fassung mit Pfad und Beschriftung."""
     pfad: str
     beschriftung: str
 
 
 def beschriftung(pfad: str) -> str:
+    """Beschriftung der Fassung aus dem Dateinamen."""
     name = os.path.basename(pfad)
     t = _ZEIT.match(name)
     if t is None:
@@ -40,4 +42,5 @@ def loeschen(kopien: tuple[str, ...]) -> int:
 
 
 def ordner() -> str:
+    """Ordner der Sicherungen."""
     return sicherungs_ordner()

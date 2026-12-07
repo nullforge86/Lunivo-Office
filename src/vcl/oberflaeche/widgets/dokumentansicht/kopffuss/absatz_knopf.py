@@ -14,7 +14,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class KopfFussAbsatzKnopf(QWidget):
+    """Absatzsymbol in der Kopf- und Fußzeile."""
     def __init__(self, eltern: QWidget, bearbeiter):
+        """Baut KopfFussAbsatzKnopf auf."""
         super().__init__(eltern)
         self.ausgeblendet = False                                # vom Benutzer ausgeblendet: bleibt weg, bis die Bearbeitung neu beginnt
         zeile = reihe("kein", self)
@@ -28,5 +30,6 @@ class KopfFussAbsatzKnopf(QWidget):
         self.adjustSize()
 
     def _ausblenden(self) -> None:
+        """Symbol ausblenden."""
         self.ausgeblendet = True
         self.hide()

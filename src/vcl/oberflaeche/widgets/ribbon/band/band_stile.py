@@ -47,6 +47,7 @@ class BandStileBaustein:
     """Stellt die Formatvorlagen-Galerie und ihre Ereignisbehandlung bereit."""
 
     def _stile(self, spalten: int = 3) -> QWidget:
+        """Formatvorlagenkacheln."""
         host = QWidget()
         g = tabellen_gitter(host, abstand=ABSTAND_DICHT)
         self._stile_host, self._stile_gitter, self._stil_knoepfe = host, g, []
@@ -92,6 +93,7 @@ class BandStileBaustein:
         m.aktion("Weitere Stile anzeigen", lambda an: w.settings.set("ui/stile_mehr", an), haken=mehr)
 
         def kontext(name, pos):
+            """Kontextmenü einer Formatvorlage."""
             km = MenueListe(m)
             km.eintrag("Ändern …", lambda: (m.close(), self.b.formatvorlageAendern(name)))
             if ist_eigen(name):
@@ -135,6 +137,7 @@ class BandStileBaustein:
         self._stile_host.adjustSize()
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         from PySide6.QtCore import QEvent
         sa = getattr(self, "_stile_scroll", None)
         if sa is not None and obj is sa.viewport() and ev.type() == QEvent.Wheel:

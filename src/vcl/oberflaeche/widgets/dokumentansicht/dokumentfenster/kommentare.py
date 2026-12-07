@@ -17,7 +17,9 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
 class NavigationKommentare:
     # ---- Kommentare --------------------------------------------------------------------------------------------------
+    """Seite Kommentare der Seitenleiste."""
     def _bau_kommentare(self) -> PanelRahmen:
+        """Seite aufbauen."""
         m = MenueListe(self)
         gs = QActionGroup(m); gs.setExclusive(True)
         for key, text in SORTIERUNG:
@@ -81,6 +83,7 @@ class NavigationKommentare:
                 k.eingabe.setFocus()
 
     def _bearbeiten_speichern(self, kid: int, text: str) -> None:
+        """Bearbeiteten Kommentar speichern."""
         ed = self.get_editor()
         if ed is not None and text:
             ed.kommentar_text_setzen(kid, text)
@@ -88,23 +91,29 @@ class NavigationKommentare:
         self._kommentare()
 
     def _bearbeiten_abbrechen(self) -> None:
+        """Bearbeitung abbrechen."""
         self._bearbeite = None
         self._kommentare()
 
     def _sortieren(self, key: str) -> None:
+        """Sortierung wählen."""
         self.sortierung = key; self._kommentare()
 
     def _anzeigen(self, key: str) -> None:
+        """Anzeigefilter wählen."""
         self.anzeige = key; self._kommentare()
 
     def _neu_zeigen(self) -> None:
+        """Eingabe für neuen Kommentar zeigen."""
         self.show(); self.zeige_tab("kommentare")
         self.neu_feld.show(); self.neu_text.setFocus()
 
     def _neu_schliessen(self) -> None:
+        """Eingabe schließen."""
         self.neu_text.clear(); self.neu_feld.hide()
 
     def _neu_speichern(self) -> None:
+        """Neuen Kommentar speichern."""
         ed = self.get_editor()
         text = self.neu_text.toPlainText().strip()
         if ed is None or not text:
@@ -117,6 +126,7 @@ class NavigationKommentare:
         self._kommentare()
 
     def _kommentare(self) -> None:
+        """Kommentarkarten neu aufbauen."""
         for k in self._karten:
             self._karten_layout.removeWidget(k); k.hide(); k.setParent(None); k.deleteLater()
         self._karten = []

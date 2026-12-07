@@ -14,9 +14,11 @@ from vcl.oberflaeche.rendering.formen.bedienung import text_aus_datei
 
 class EinfuegenDateien:
     # Dateitypen im Fenster „Dateiobjekt einfügen“
+    """Befehle „Dateien“ des Reiters „Einfügen“."""
     DATEIOBJEKT_TYPEN = EinfuegenWerte.DATEIOBJEKT_TYPEN_OHNE_BILDER + [("Bilder", BILD_MUSTER)]
 
     def bild(self, k=None):
+        """Bedienaktion »bild«."""
         self.w.insert_image()
 
     def hyperlink(self, k=None):
@@ -105,12 +107,14 @@ class EinfuegenDateien:
         return m
 
     def menue_objektKlappe(self):
+        """Klappe „Objekt“."""
         m = MenueListe()
         m.eintrag("Objekt …", self.objekt, symbol=self._sym("objekte"))
         m.eintrag("Text aus Datei …", self.textAusDatei, symbol=self._sym("ausdatei"))
         return m
 
     def menue_bildKlappe(self):
+        """Klappe „Bild“."""
         m = MenueListe()
         m.eintrag("Bild aus Datei einfügen …", self.bild, symbol=self._sym("bild"))
         m.eintrag("Bildschirmfoto …", self.screenshot, symbol=self._sym("bildfoto"))

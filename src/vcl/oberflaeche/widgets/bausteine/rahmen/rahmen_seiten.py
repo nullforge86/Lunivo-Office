@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QApplication
 
 
 class RahmenSeiten(Flag):
+    """Seiten eines Rahmens als Flags."""
     KEINE = 0
     OBEN = auto()
     UNTEN = auto()

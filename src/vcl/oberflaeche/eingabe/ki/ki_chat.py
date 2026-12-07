@@ -35,9 +35,11 @@ class KIChatMixin:
     # ---- Chat-Einstellungen fürs Menü (Quelle: ``konfig.chat_optionen()``; Änderungen lösen ``geaendert`` aus)
 
     def denktiefe(self) -> str:
+        """Gewählte Denktiefe des Chats."""
         return KD.denkstufe(self.konfig.chat_optionen().denktiefe)
 
     def denktiefe_setzen(self, stufe: str) -> bool:
+        """Denktiefe setzen; Falsch bei unbekannter Stufe."""
         if stufe not in KD.denkstufen():
             return False
         self.konfig.chat_setzen(denktiefe=stufe)            # dauerhaft
@@ -45,6 +47,7 @@ class KIChatMixin:
         return True
 
     def werkzeugmodus(self) -> str:
+        """Gewählter Umgang mit Werkzeugen."""
         return self.konfig.chat_optionen().werkzeuge
 
     def werkzeugmodus_setzen(self, modus: str) -> bool:
@@ -57,9 +60,11 @@ class KIChatMixin:
         return True
 
     def kann_bild(self) -> bool:
+        """Wahr, wenn »bild« derzeit möglich ist."""
         return self.ki.kann_bild()
 
     def kann_denken(self) -> bool:
+        """Wahr, wenn »denken« derzeit möglich ist."""
         return self.ki.kann_denken()
 
     def werkzeuge_vorhanden(self) -> bool:
@@ -68,6 +73,7 @@ class KIChatMixin:
         return an and self.ki.modell("chatbot").startswith((KD.ollama_marke(), KD.eigen_marke()))
 
     def bild_hinweis(self) -> str:
+        """Hinweistext zur Bildfunktion."""
         m = self.ki.modell("chatbot")
         if self.kann_bild():
             return "Bild anhängen (PNG, JPEG oder WebP, bis 5 MB)."
@@ -78,11 +84,13 @@ class KIChatMixin:
         return "Das gewählte Modell kann keine Bilder."
 
     def denken_hinweis(self) -> str:
+        """Hinweistext zur Denktiefe."""
         if self.kann_denken():
             return "Wie gründlich das Modell nachdenkt. „Automatisch“ lässt es beim Bisherigen."
         return "Das gewählte Modell denkt nicht nach oder meldet es nicht."
 
     def werkzeuge_hinweis(self) -> str:
+        """Hinweistext zu den Werkzeugen."""
         if self.werkzeuge_vorhanden():
             return "Automatisch gilt nur für Lesen und Schreiben und nur in dieser Sitzung; Löschen und Netzwerk fragen immer."
         if not any(m.an and m.befehl for m in self.konfig.mcp_server()):
@@ -99,6 +107,7 @@ class KIChatMixin:
         return bool(text or bilder) and self.chat_senden(text, bilder[0].pfad if bilder else None)
 
     def chat_neu(self) -> None:
+        """Neues Gespräch beginnen."""
         self.chat_modell.neues_gespraech()
         self.chatGeaendert.emit()
 
@@ -118,10 +127,12 @@ class KIChatMixin:
             return None
 
     def aktion_in_chat(self, name: str, text: str, cent, bezug=None) -> None:
+        """Ergebnis einer Aktion in den Chat schreiben."""
         self.chat_modell.aktion(name, text, cent, bezug)
         self.chatGeaendert.emit()
 
     def _chat_anfragen(self, aufnehmen) -> bool:
+        """Chat-Anfrage starten, nachdem alle Zustimmungen vorliegen."""
         if not self._chat_bereit():                      # Zustimmungen zuerst: ohne sie wird nichts aufgenommen
             return False
         kennung = aufnehmen(self.chat_bezug())
@@ -228,6 +239,7 @@ class KIChatMixin:
         return self._antwort_anwenden(index, True, rezension=True)
 
     def _antwort_anwenden(self, index: int, ersetzen: bool, rezension: bool = False) -> tuple[bool, str]:
+        """Antwort in den Text übernehmen, wenn der Bezug noch gilt."""
         ok, grund = self.rezension_gueltig(index) if rezension else self.bezug_gueltig(index, ersetzen)
         if not ok:
             return False, grund
@@ -285,6 +297,7 @@ class KIChatMixin:
         self.laeuft.emit(True)
         self._chat_abbruch = abbruch = threading.Event()
         def teil_senden(text: str) -> None:
+            """Teilantwort an die Oberfläche melden."""
             try:
                 self._sig.teil.emit(kennung, text)
             except RuntimeError:
@@ -294,5 +307,6 @@ class KIChatMixin:
                                lambda: self.ki.chat(verlauf, doc, markiert, teil_senden, abbruch), self._sig))
 
     def _chat_teil(self, kennung: int, text: str) -> None:
+        """Teilantwort in den Chat einfügen."""
         if self.chat_modell.teil_setzen(kennung, text):
             self.chatTeil.emit()

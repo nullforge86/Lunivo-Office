@@ -17,6 +17,7 @@ from filter.docx.docx_wasserzeichen import wasserzeichen_zu_xml, ist_wasserzeich
 
 
 class SchreiberSeite:
+    """Schreibt Seiteneinrichtung sowie Kopf- und Fußzeilen in ein DOCX."""
     def seite_einrichten(self, s, p: PageSettings, beginn: str, k: int, vorher: PageSettings | None) -> None:
         """Seiteneinrichtung des Abschnitts ``k`` (``s``: ``Section``); Kopf- und Fußzeilen, die denen des Abschnitts davor gleichen, bleiben mit ihnen verknüpft."""
         from docx.enum.section import WD_ORIENT, WD_SECTION
@@ -81,6 +82,7 @@ class SchreiberSeite:
                 bezug_v = {"seite": "page", "rand": "margin"}.get(a.get("bv"), "page")
 
                 def lage(ausr: str, versatz, erlaubt: tuple) -> str:
+                    """Lage als Ausrichtung oder Versatz."""
                     return f"<wp:align>{ausr}</wp:align>" if ausr in erlaubt else f"<wp:posOffset>{int(float(versatz or 0) * EMU_JE_PX)}</wp:posOffset>"
                 alt = str(a.get("alt", "")).replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
                 lauf = parse_xml(
@@ -219,6 +221,7 @@ class SchreiberSeite:
         self.seite_einrichten(Section(sectpr, d.part), ab.seite, ab.beginn, k, vorher)
 
     def kopf_fuss(self, teil, hf: HeaderFooter, davor: HeaderFooter | None = None) -> None:
+        """Kopf- oder Fußzeile schreiben."""
         from docx.enum.text import WD_ALIGN_PARAGRAPH
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
@@ -258,6 +261,7 @@ class SchreiberSeite:
 
     @staticmethod
     def _kopf_format(run, fmt: dict) -> None:
+        """Zeichenformat auf den Lauf der Kopfzeile anwenden."""
         from docx.shared import Pt, RGBColor
         if fmt.get("family"):
             run.font.name = fmt["family"]

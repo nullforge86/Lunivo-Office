@@ -13,6 +13,7 @@ SALZ_BYTES = 16
 
 
 def _hash(kennwort: str, salz: bytes, runden: int) -> bytes:
+    """Kennwort mit Salz und ``runden`` Durchläufen hashen."""
     h = hashlib.sha512(salz + kennwort.encode("utf-16-le")).digest()
     for i in range(runden):
         h = hashlib.sha512(h + i.to_bytes(4, "little")).digest()
@@ -29,6 +30,7 @@ def erzeugen(kennwort: str) -> dict:
 
 
 def passt(angaben: dict, kennwort: str) -> bool:
+    """Wahr, wenn das Kennwort zu den gespeicherten Angaben passt; ohne Angaben immer."""
     if not angaben:
         return True
     try:

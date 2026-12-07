@@ -26,6 +26,7 @@ HINWEIS = "Bitte zuerst ein Bild auswählen."
 
 
 class BildToolsBefehle:
+    """Befehle des Reiters Bildtools."""
     def _bz(self):
         """Das gewählte freie Bild (``bildlayout``-Ziel) oder None (dann Hinweis in der Statuszeile)."""
         z = BW.frei_bild(self.ed) if self.ed else None
@@ -43,7 +44,9 @@ class BildToolsBefehle:
         e.ansicht.update()
         self.w.band.aktualisieren()
 
-    def an_bildZuschneidenModus(self): return bool(self.ed and self.ed.__dict__.get("_frei_zuschnitt"))
+    def an_bildZuschneidenModus(self):
+        """Schaltzustand von »bild Zuschneiden Modus«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed and self.ed.__dict__.get("_frei_zuschnitt"))
 
     def bildZuschneidenForm(self, k=None, name=None):
         """Nach Form zuschneiden: ``name`` ist eine Form des Formenkatalogs (zum Beispiel „Ellipse“, „Herz“)."""
@@ -85,6 +88,7 @@ class BildToolsBefehle:
             self.w.band.aktualisieren()
 
     def an_bildSeitenverhaeltnis(self):
+        """Schaltzustand von »bild Seitenverhaeltnis«: Wahr, wenn eingeschaltet."""
         return bool(self.ed and BW.sperre(BW.frei_bild(self.ed)))
 
     # ==== Farbe, Inhalt =============================================================================================================
@@ -155,6 +159,7 @@ class BildToolsBefehle:
         return e, (z if z is not None and z[0] == "frei" else None)
 
     def bildFarbe(self, k=None):
+        """Bedienaktion »bild Farbe«."""
         e, z = self._bild_frei()
         if z is None:
             e, f = self._bild()
@@ -178,6 +183,7 @@ class BildToolsBefehle:
                 E.bild_ersetzen(e, lambda img, n=n: E.farbe_anwenden(img, n))
 
     def bildZuschneiden(self, k=None):
+        """Bedienaktion »bild Zuschneiden«."""
         e, z = self._bild_frei()
         if z is None:
             e, f = self._bild()
@@ -194,6 +200,7 @@ class BildToolsBefehle:
                 E.bild_ersetzen(e, lambda img: E.zuschneiden(img, l, o, r, u))
 
     def objektDrehen(self, k=None):
+        """Bedienaktion »objekt Drehen«."""
         e, f = self._bild()
         if f is None:
             return
@@ -203,6 +210,7 @@ class BildToolsBefehle:
             E.bild_ersetzen(e, lambda img: E.bild_drehen(img, namen[n]))
 
     def objektAusrichten(self, k=None):
+        """Bedienaktion »objekt Ausrichten«."""
         e, f = self._bild()
         if f is None:
             return
@@ -213,6 +221,7 @@ class BildToolsBefehle:
 
     # ==== Bildtools (Kontext) =========================================================================================================
     def _bild(self):
+        """Editor und gewähltes Bild."""
         e = self.ed
         if not e:
             return None, None
@@ -220,6 +229,7 @@ class BildToolsBefehle:
         return (e, f) if f is not None else (e, None)
 
     def bildGroesse(self, k=None):
+        """Bedienaktion »bild Groesse«."""
         e, z = self._bild_frei()
         if z is not None:
             d = BildGroesseDialog(z[2]["b"], z[2]["h"], self.w)
@@ -234,6 +244,7 @@ class BildToolsBefehle:
             e.bild_setzen(width=d.breite_px(), height=d.hoehe_px())
 
     def bildBreite(self, k=None):
+        """Bedienaktion »bild Breite«."""
         e, z = self._bild_frei()
         if z is not None:                                                # auf Inhaltsbreite, Seitenverhältnis bleibt
             b = e.page.content_width_px
@@ -260,6 +271,7 @@ class BildToolsBefehle:
         self._popup(m)
 
     def bildOriginal(self, k=None):
+        """Bedienaktion »bild Original«."""
         e, z = self._bild_frei()
         if z is not None:
             BL.frei_original_groesse(e, z)
@@ -277,6 +289,7 @@ class BildToolsBefehle:
             werte = {"alt": z[2].get("alt", ""), "dekor": bool(z[2].get("dekor"))}
 
             def anwenden(w: dict) -> None:
+                """Eingegebenen Alternativtext auf das Bild anwenden."""
                 aktuell = BL.bildlayout_ziel(e)                                 # die Angabe kann sich seit dem Öffnen geändert haben
                 if aktuell is not None and aktuell[0] == "frei":
                     BL.frei_aendern(e, aktuell, alt=w["alt"], dekor=bool(w["dekor"]))
@@ -288,11 +301,13 @@ class BildToolsBefehle:
             werte = {"alt": i.alt_text or "", "dekor": bool(i.daten.get("dekor"))}
 
             def anwenden(w: dict) -> None:
+                """Alternativtext und Dekorativ-Angabe auf das Bild anwenden."""
                 e.bild_setzen(alt=w["alt"], dekor=bool(w["dekor"]))
         self.w._seitenleiste_oeffnen()
         self.w.sidebar.zeige_bildalternativtext(werte, anwenden)
 
     def bildEntfernen(self, k=None):
+        """Bedienaktion »bild Entfernen«."""
         e, z = self._bild_frei()
         if z is not None:
             BL.frei_entfernen(e)

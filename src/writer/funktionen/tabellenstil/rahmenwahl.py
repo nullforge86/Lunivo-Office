@@ -9,8 +9,10 @@ _SEITEN = {"unten": ("unten",), "oben": ("oben",), "links": ("links",), "rechts"
 
 
 def seiten(schluessel: str) -> tuple[str, ...]:
+    """Rahmenseiten zum Schlüssel."""
     return _SEITEN[schluessel]
 
 
 def alle_seiten() -> tuple[str, ...]:
+    """Alle Rahmenseiten."""
     return _SEITEN["alle"]

@@ -17,6 +17,7 @@ PX = 96.0 / 72.0
 
 
 def _farbe(text, standard=(0, 0, 0, 255), transparenz: float = 0.0):
+    """Farbtext in RGBA wandeln, mit Transparenz."""
     try:
         r, g, b, _a = rgba(text or "#000000")
     except (ValueError, IndexError, TypeError, AttributeError):
@@ -41,12 +42,14 @@ def _abbilden(ops: list, a: float, b: float, c: float, d: float, e: float, f: fl
 
 
 def _schranken(ops: list):
+    """Umgebendes Rechteck der Pfadbefehle."""
     xs = [op[i] for op in ops if op[0] in ("M", "L", "Q", "C") for i in range(1, len(op), 2)]
     ys = [op[i] for op in ops if op[0] in ("M", "L", "Q", "C") for i in range(2, len(op), 2)]
     return (min(xs), min(ys), max(xs), max(ys)) if xs else (0.0, 0.0, 0.0, 0.0)
 
 
 def _verlauf(schranken, v: dict) -> LinearGradient:
+    """Linearen Verlauf über die Schranken mit dem Winkel aus den Einstellungen."""
     x0, y0, x1, y1 = schranken
     w = math.radians(float(v.get("winkel", 90)))
     mx, my = (x0 + x1) / 2, (y0 + y1) / 2
@@ -56,6 +59,7 @@ def _verlauf(schranken, v: dict) -> LinearGradient:
 
 
 def _pinsel(d: dict, farbe):
+    """Pinsel (Muster oder Farbe) für den Texteffekt aus den Einstellungen."""
     art = d.get("art", "muster")
     if art == "muster":
         return PatternFill(str(d.get("key", "rein")), str(d.get("farbe") or "#000000"), d.get("grund") or None)
@@ -240,10 +244,12 @@ def _ebene(b, schranken: tuple, rand: float, zeichne):
 
 
 def _ebene_zeichnen(b, x0: float, y0: float, w: int, h: int, rgba_puffer, faktor: float) -> None:
+    """Pixelebene als Bild an die Stelle zeichnen."""
     b.draw_image(png_bytes(w, h, rgba_puffer), Rect(x0, y0, w / faktor, h / faktor), True)
 
 
 def _schieben(daten, w: int, h: int, sx: int, sy: int, fuell: int) -> bytearray:
+    """Pixeldaten um (sx, sy) verschieben; frei werdende Stellen werden mit ``fuell`` gefüllt."""
     aus = bytearray([fuell]) * (w * h)
     for y in range(h):
         qy = y - sy

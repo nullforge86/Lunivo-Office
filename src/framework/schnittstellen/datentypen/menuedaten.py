@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Menueeintrag:
+    """Eintrag eines Menüs."""
     text: str = ""
     symbol: str = ""
     befehl: str = ""                                  # Name des Befehls, den die Oberfläche über writer auslöst

@@ -24,6 +24,7 @@ def schrift(grund: FontSpec, fmt: dict) -> FontSpec:
 
 
 def _mit_effekt(hf) -> bool:
+    """Wahr, wenn die Kopf- oder Fußzeile Texteffekte oder Konturen enthält."""
     return any((fmt or {}).get("effekt") or (fmt or {}).get("kontur") for _t, fmt in hf.laeufe())
 
 

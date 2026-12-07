@@ -5,10 +5,13 @@ from framework.schnittstellen.datentypen import Ereignis
 
 
 class DiagrammEreignisse:
+    """Reaktionen auf Ereignisse des Diagramms."""
     def _dg_meldung(self, e: Ereignis) -> None:
+        """Meldung anzeigen."""
         self.w.lbl_msg.setText(e.text)
 
     def _dg_oeffnen(self, e: Ereignis) -> None:
+        """Weitere Optionen öffnen."""
         if e.text == "format":                                          # „Weitere Optionen …“: den Diagrammteil wählen, dann die Seitenleiste
             vorhanden = dict(self.diagrammTeile())
             self.diagrammTeilWaehlen(None, e.daten["teil"] if e.daten["teil"] in vorhanden else e.daten["ersatz"])

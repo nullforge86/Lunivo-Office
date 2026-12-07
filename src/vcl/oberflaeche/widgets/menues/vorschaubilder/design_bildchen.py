@@ -26,6 +26,7 @@ _RAND = QColor(DESIGN_BILDCHEN_RAND)
 
 def _text(p: QPainter, r: QRectF, text: str, familie: str | None, px: int, ausr=Qt.AlignLeft | Qt.AlignVCenter, fett: bool = False,
           farbe: QColor | None = None) -> None:
+    """Text in der Vorschau zeichnen."""
     f = QFont(p.font())
     if familie:
         f.setFamilies([familie])
@@ -37,6 +38,7 @@ def _text(p: QPainter, r: QRectF, text: str, familie: str | None, px: int, ausr=
 def design_zeichner(farben: list[str], kopf: str) -> Zeichner:
     """Weiße Karte mit „Aa“ in der Überschriftschrift und den sechs Akzentfarben als Band."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Vorschau eines Designs zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         k = r.adjusted(1, 1, -1, -1)
         p.setPen(QPen(_RAND, 1)); p.setBrush(QColor(Farbe.PAPIER)); p.drawRect(k)
@@ -52,6 +54,7 @@ def design_zeichner(farben: list[str], kopf: str) -> Zeichner:
 def farbreihe_zeichner(farben: list[str], name: str) -> Zeichner:
     """Eine Zeile der Liste „Farben“: acht Farbfelder, rechts daneben der Name."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Farbreihe zeichnen."""
         p.save()
         s = min(r.height() - 4, 18)
         for i, c in enumerate(farben[:8]):
@@ -66,6 +69,7 @@ def farbreihe_zeichner(farben: list[str], name: str) -> Zeichner:
 def schriftpaar_zeichner(name: str, kopf: str, text: str) -> Zeichner:
     """Eine Zeile der Liste „Schriftarten“: Kästchen „Aa“, darüber der Name, dann die Überschrift- und die Textschrift in sich selbst."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Schriftpaar zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         k = QRectF(r.left() + 4, r.top() + 6, r.height() - 12, r.height() - 12)
         p.setPen(QPen(_RAND, 1)); p.setBrush(QColor(Farbe.PAPIER)); p.drawRect(k)
@@ -82,6 +86,7 @@ def schriftpaar_zeichner(name: str, kopf: str, text: str) -> Zeichner:
 def effekt_zeichner(fx: dict) -> Zeichner:
     """Blauer Blockpfeil auf hellem Feld, mit dem Effekt gezeichnet (wie er an Formen erscheint)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Effektvorschau zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
         k = r.adjusted(1, 1, -1, -1)
         p.setPen(QPen(_RAND, 1)); p.setBrush(QColor(Farbe.PAPIER)); p.drawRect(k)

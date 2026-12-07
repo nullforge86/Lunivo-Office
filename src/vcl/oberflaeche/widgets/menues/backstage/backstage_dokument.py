@@ -19,6 +19,7 @@ class BackstageDokumentBaustein:
     """Umbenennen, Einfügen, Sperren und Kopf-/Fußzeilen eines Dokuments."""
 
     def rename_document(self):
+        """Dokument umbenennen."""
         t = self.current_tab()
         if not t or not t.path:
             QMessageBox.information(self, "Umbenennen", "Das Dokument ist noch nicht gespeichert.")
@@ -52,10 +53,12 @@ class BackstageDokumentBaustein:
 
 
     def toggle_marks(self, on: bool):
+        """Formatierungszeichen schalten."""
         self.marken_setzen(on, on)
 
 
     def insert_table(self):
+        """Tabelle über den Dialog einfügen."""
         if not self.current_editor():
             return
         d = TableDialog(self, (self.settings.get_int("tabelle/spalten", 5), self.settings.get_int("tabelle/zeilen", 2)))
@@ -66,6 +69,7 @@ class BackstageDokumentBaustein:
 
 
     def insert_image(self):
+        """Bild einfügen."""
         e = self.current_editor()
         if not e:
             return
@@ -81,6 +85,7 @@ class BackstageDokumentBaustein:
 
 
     def insert_link(self):
+        """Hyperlink einfügen."""
         e = self.current_editor()
         if not e:
             return
@@ -90,10 +95,12 @@ class BackstageDokumentBaustein:
 
 
     def insert_date(self):
+        """Datum einfügen."""
         self._ed(lambda e: e.text_einfuegen(datetime.now().strftime("%d.%m.%Y")))
 
 
     def edit_header_footer(self, header: bool):
+        """Kopf- oder Fußzeile bearbeiten."""
         t = self.current_tab()
         if not t:
             return
@@ -127,10 +134,12 @@ class BackstageDokumentBaustein:
 
 
     def _kopffuss_aus(self):
+        """Kontextreiter ausblenden."""
         self.band.kontext("kopffuss", False)
 
 
     def insert_page_number(self):
+        """Seitenzahl einfügen."""
         t = self.current_tab()
         if not t:
             return

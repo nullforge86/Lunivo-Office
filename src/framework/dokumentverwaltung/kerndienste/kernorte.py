@@ -6,4 +6,5 @@ from system import pfade
 
 
 def anmelden() -> None:
+    """Orte der Ressourcen, Vorlagen und Schriften beim Kern anmelden."""
     orte_anmelden(pfade.RESSOURCEN, pfade.vorlagen_dir, pfade.schrift_ordner)

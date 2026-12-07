@@ -23,9 +23,11 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_K
 
 
 class KachelFeld(QWidget):
+    """Auswahl aus Kacheln."""
     gewaehlt = Signal(str)
 
     def __init__(self, parent=None, *, spalten: int = 4, groesse: QSize = QSize(*GROESSE_KACHELFELD_STANDARD), mit_text: bool = True, fliessend: bool = False):
+        """Baut KachelFeld auf."""
         super().__init__(parent)
         self._spalten, self._groesse, self._text, self._fliessend = spalten, groesse, mit_text, fliessend
         self._gitter = kachel_gitter((), spalten, eltern=self, abstand=ABSTAND_KLEIN)
@@ -34,6 +36,7 @@ class KachelFeld(QWidget):
         eigenschaft(self, rolle="kachelfeld")
 
     def hinzu(self, schluessel: str, text: str, bild=None) -> QToolButton:
+        """Kachel hinzufügen."""
         b = werkzeugknopf("standard", umschaltbar=True); b.setFocusPolicy(Qt.ClickFocus)
         b.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)          # die Kachel füllt ihre Rasterzelle: alle Kacheln einer Spalte gleich breit, Bild und Text mittig
         b.setAccessibleName(text); b.installEventFilter(self)
@@ -67,6 +70,7 @@ class KachelFeld(QWidget):
             self._gitter.setColumnStretch(k, 1 if benutzt else 0)
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         if self._fliessend and self.knoepfe:
             return next(iter(self.knoepfe.values())).sizeHint()
         return super().minimumSizeHint()
@@ -87,6 +91,7 @@ class KachelFeld(QWidget):
             b.setFocusPolicy(Qt.StrongFocus if k == ziel else Qt.ClickFocus)
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if ev.type() == QEvent.KeyPress and obj in self.knoepfe.values():
             schluessel = list(self.knoepfe)
             i = list(self.knoepfe.values()).index(obj)
@@ -101,6 +106,7 @@ class KachelFeld(QWidget):
         return super().eventFilter(obj, ev)
 
     def setze(self, schluessel: str | None, melden: bool = False) -> None:
+        """Kachel wählen."""
         self._aktuell = schluessel
         for k, b in self.knoepfe.items():
             b.setChecked(k == schluessel)
@@ -109,4 +115,5 @@ class KachelFeld(QWidget):
             self.gewaehlt.emit(schluessel)
 
     def aktuell(self) -> str | None:
+        """Gewählte Kachel."""
         return self._aktuell

@@ -40,6 +40,7 @@ class Verdraengt:
 def zeige_leer(s: str) -> str:
     """Leerzeichen und Zeilenumbrüche in Worten statt in Symbolen: „2 Leerzeichen“, „Zeilenumbruch“ (auch gut vorlesbar)."""
     def wort(m):
+        """Ersetzt Zeilenumbruch und Leerräume durch sichtbare Zeichen."""
         t = m.group(0)
         if t.startswith("\n"):
             return "Zeilenumbruch" if len(t) == 1 else f"{len(t)} Zeilenumbrüche"
@@ -50,6 +51,7 @@ def zeige_leer(s: str) -> str:
 
 @dataclass(frozen=True)
 class ProofingIssue:
+    """Fund der Korrektur: Bereich im Text, Fundtext, Vorschlag, Begründung und Quelle."""
     von: int                                   # Textposition (Zeichen), Anfang
     bis: int                                   # Ende (exklusiv)
     alt: str                                   # ursprünglicher Text
@@ -65,6 +67,7 @@ class ProofingIssue:
     weitere: tuple = field(default_factory=tuple)  # unbekannte Schlüssel als (Name, Wert)-Paare
 
     def _pruefe_bereich(self, text_laenge: int | None) -> None:
+        """Prüft, dass Anfang und Ende ganze Zahlen in gültiger Reihenfolge sind (und im Text liegen)."""
         if not (isinstance(self.von, int) and isinstance(self.bis, int)) or isinstance(self.von, bool) or isinstance(self.bis, bool):
             raise FundFehler("von/bis sind keine ganzen Zahlen")
         if self.von < 0 or self.bis <= self.von:
@@ -73,12 +76,14 @@ class ProofingIssue:
             raise FundFehler("Textbereich liegt außerhalb des Textes")
 
     def _pruefe_texte(self) -> None:
+        """Prüft die Typen von Fundtext, Vorschlag und Begründung."""
         if not isinstance(self.alt, str) or not isinstance(self.grund, str) or not (self.neu is None or isinstance(self.neu, str)):
             raise FundFehler("alt, neu oder grund haben den falschen Typ")
         if self.art not in ARTEN:
             raise FundFehler(f"unbekannte Art „{self.art}“")
 
     def _pruefe_herkunft(self) -> None:
+        """Prüft, dass die Quelle bekannt ist."""
         if self.quelle is not None and self.quelle not in QUELLEN:
             raise FundFehler(f"unbekannte Quelle „{self.quelle}“")
         if self.konfidenz is not None and not (isinstance(self.konfidenz, (int, float)) and 0.0 <= self.konfidenz <= 1.0):
@@ -95,18 +100,22 @@ class ProofingIssue:
 
     @property
     def laenge(self) -> int:
+        """Länge des Fundbereichs in Zeichen."""
         return self.bis - self.von
 
     @property
     def zeige_alt(self) -> str:
+        """Fundtext mit sichtbar gemachten Leerzeichen."""
         return zeige_leer(self.alt)
 
     @property
     def zeige_neu(self) -> str:
+        """Vorschlag mit sichtbar gemachten Leerzeichen."""
         return zeige_leer(self.neu or "")
 
     @property
     def hat_vorschlag(self) -> bool:
+        """Wahr, wenn ein Ersatztext vorgeschlagen wird."""
         return bool(self.neu)
 
     def ersetzt(self, **felder) -> "ProofingIssue":
@@ -114,6 +123,7 @@ class ProofingIssue:
         return replace(self, **felder)
 
     def verschoben(self, delta: int) -> "ProofingIssue":
+        """Kopie, deren Bereich um ``delta`` verschoben ist."""
         return replace(self, von=self.von + delta, bis=self.bis + delta)
 
     @property
@@ -123,6 +133,7 @@ class ProofingIssue:
 
     @classmethod
     def von_dict(cls, f: dict) -> "ProofingIssue":
+        """Fund aus gespeicherten Werten."""
         return cls(
             von=f["von"], bis=f["bis"], alt=f.get("alt", ""), neu=f.get("neu"), grund=f.get("grund", ""),
             art=f.get("art", "fehler"), wort_ebene=bool(f.get("wortEbene", False)),

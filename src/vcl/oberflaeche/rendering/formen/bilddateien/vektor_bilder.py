@@ -29,6 +29,7 @@ def emf_bild(blob: bytes, hoehe_px: int = 0, breite_px: int = 0) -> QImage | Non
 
 
 def wmf_bild(blob: bytes, breite_px: int = 0, hoehe_px: int = 0) -> QImage | None:
+    """WMF als Bild."""
     return _qimage(metafile_rgba(blob, breite_px, hoehe_px)) if ist_metafile_wmf(blob) else None
 
 
@@ -48,4 +49,5 @@ def emf_zeichnen(blob: bytes, p: QPainter, ziel: QRectF) -> bool:
 
 
 def wmf_zeichnen(blob: bytes, p: QPainter, ziel: QRectF) -> bool:
+    """WMF auf den Zeichner zeichnen."""
     return ist_metafile_wmf(blob) and _auf_zeichner(blob, p, ziel)

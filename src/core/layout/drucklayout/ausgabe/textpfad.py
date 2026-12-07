@@ -46,6 +46,7 @@ class TextAusKern:
     """Textkasten, Textmaße und Texteffekte für Zeichenflächen des Kerns, allein aus der Engine (``self.engine``) und ``draw_text`` / ``draw_path`` der Fläche."""
 
     def _zeilen(self, text: str, font: FontSpec, breite: float, wrap: bool) -> list[str]:
+        """Text in Zeilen umbrechen, auf Wunsch an der Breite."""
         aus = []
         for absatz in text.split("\n"):
             if not wrap or not absatz:
@@ -56,6 +57,7 @@ class TextAusKern:
         return aus
 
     def draw_text_box(self, text: str, rect, font, style: Style, align: str = "left", wrap: bool = True, valign: str = "center") -> None:
+        """Text in ein Rechteck setzen, mit Ausrichtung, Umbruch und senkrechter Lage."""
         if not isinstance(font, FontSpec):
             return
         zeilen = self._zeilen(text, font, rect.width, wrap)
@@ -69,16 +71,19 @@ class TextAusKern:
             y += m.line_spacing
 
     def text_bounds(self, text: str, rect, font, align: str = "left", wrap: bool = True):
+        """Rechteck, das der gesetzte Text einnimmt."""
         if not isinstance(font, FontSpec):
             return Rect(rect.x, rect.y, 0.0, 0.0)
         zeilen = self._zeilen(text, font, rect.width, wrap)
         return Rect(rect.x, rect.y, max((self.engine.measure_text(z.rstrip(), font) for z in zeilen), default=0.0), len(zeilen) * self.engine.font_metrics(font).line_spacing)
 
     def draw_text_path(self, text: str, font, origin: Point, style: Style) -> None:
+        """Text als Pfad aus den Glyphenumrissen zeichnen."""
         if isinstance(font, FontSpec):
             self.draw_path(self.engine.glyphen_pfad(text, font, origin.x, origin.y), style)
 
     def draw_text_effects(self, text: str, font, origin: Point, color: tuple, effects, contour, highlight, width: float, line_height: float, ascent: float, underline: bool = False) -> None:
+        """Texteffekte werden nicht dargestellt; der Text erscheint einfach und ein Hinweis wird gemerkt."""
         if effects:
             self.hinweise.append("Texteffekte stehen in dieser Ausgabe als einfacher Text.")
         if highlight:

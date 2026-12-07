@@ -22,6 +22,7 @@ class _Pfeil(QToolButton):
     toggled = Signal(bool)
 
     def __init__(self):
+        """Baut _Pfeil auf."""
         super().__init__()
         self._an = False
         self.setAutoRaise(True); self.setArrowType(Qt.RightArrow)
@@ -29,15 +30,18 @@ class _Pfeil(QToolButton):
         self.clicked.connect(self.toggle)
 
     def isChecked(self) -> bool:
+        """Wahr, wenn aufgeklappt."""
         return self._an
 
     def setChecked(self, an: bool) -> None:
+        """Auf- oder zuklappen."""
         if an != self._an:
             self._an = bool(an)
             self.setArrowType(Qt.DownArrow if self._an else Qt.RightArrow)
             self.toggled.emit(self._an)
 
     def toggle(self) -> None:
+        """Zustand umschalten."""
         self.setChecked(not self._an)
 
 
@@ -45,6 +49,7 @@ class Abschnitt(QWidget):
     """Aufklappbarer Abschnitt: Pfeil und Überschrift in Großbuchstaben links, optional ein Bedienelement rechts (z. B. die Voreinstellung)."""
 
     def __init__(self, titel: str, rechts: QWidget | None = None):
+        """Baut Abschnitt auf."""
         super().__init__()
         v = _spalte("standard", self)
         kopf = _reihe("standard")
@@ -62,6 +67,7 @@ class Abschnitt(QWidget):
             self.kopffeld(rechts)
 
     def _umschalten(self, an: bool) -> None:
+        """Inhalt ein- oder ausblenden."""
         self.knopf.setArrowType(Qt.DownArrow if an else Qt.RightArrow); self.inhalt.setVisible(an)
         self.updateGeometry()
         p = self.parentWidget()
@@ -78,6 +84,7 @@ class Abschnitt(QWidget):
         self.layout().itemAt(0).layout().addWidget(widget)
 
     def zeile(self, text: str, widget: QWidget) -> None:
+        """Beschriftete Zeile hinzufügen."""
         self.gitter.zeile(text, widget)
 
     def auswahl(self, *radios: QWidget) -> None:
@@ -87,4 +94,5 @@ class Abschnitt(QWidget):
             self.gitter.breit(r)
 
     def breit(self, widget: QWidget) -> None:
+        """Element über die ganze Breite hinzufügen."""
         self.gitter.breit(widget)

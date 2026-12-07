@@ -15,6 +15,7 @@ class LayoutEngine:
     """Berechnet das Layout eines ``Dokument``. ``engine`` liefert Schriftmaße und Vorschübe (Standard: ``HarfBuzzEngine``)."""
 
     def __init__(self, engine: TextLayoutEngine | None = None, optionen: dict | None = None):
+        """Layoutmaschine mit Textmesser und Optionen der Ansicht anlegen."""
         self.optionen = optionen if optionen is not None else {}      # Ansicht: buchstaben, wort, zeilenluft (Lesehilfe), versteckt (Text zeigen)
         if engine is None:
             engine = HarfBuzzEngine()

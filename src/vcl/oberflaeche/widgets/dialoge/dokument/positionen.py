@@ -15,6 +15,7 @@ class _Positionen(QWidget):
     geaendert = Signal()
 
     def __init__(self):
+        """Baut _Positionen auf."""
         super().__init__()
         v = _spalte("standard", self)
         g1 = gruppe("Nummernposition"); a = FormularGitter(g1); a.setContentsMargins(*RAND_DIALOG_GRUPPE)
@@ -31,6 +32,7 @@ class _Positionen(QWidget):
             sig.connect(lambda *_: self.geaendert.emit())
 
     def setze(self, ausr: float, art: str, tab: float, einzug: float) -> None:
+        """Positionsfelder füllen."""
         ws = (self.art, self.ausr, self.tab, self.einzug)
         for w in ws:
             w.blockSignals(True)
@@ -39,4 +41,5 @@ class _Positionen(QWidget):
             w.blockSignals(False)
 
     def werte(self) -> dict:
+        """Werte der Positionsfelder."""
         return {"ausr": self.ausr.value(), "ausr_art": self.art.currentData(), "tab": self.tab.value(), "einzug": self.einzug.value()}

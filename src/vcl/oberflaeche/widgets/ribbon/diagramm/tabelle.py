@@ -17,13 +17,16 @@ KEIN_PROGRAMM = "Auf diesem Rechner ist kein Tabellenprogramm eingerichtet; die 
 
 
 class DiagrammTabelle:
+    """Bearbeiten der Diagrammdaten in einer externen Tabelle."""
     def _dg_verbindungen(self) -> list[Tabellenverbindung]:
+        """Offene Tabellenverbindungen."""
         if getattr(self, "_dg_tabellen", None) is None:
             self._dg_tabellen = []
             QApplication.instance().aboutToQuit.connect(self._dg_tabellen_schliessen)
         return self._dg_tabellen
 
     def _dg_verbindung(self, editor, objekt_id: int) -> Tabellenverbindung | None:
+        """Verbindung zum Objekt."""
         return next((v for v in self._dg_verbindungen() if v.editor is editor and v.objekt_id == objekt_id), None)
 
     def diagrammDatenExtern(self) -> bool:
@@ -41,6 +44,7 @@ class DiagrammTabelle:
         return True
 
     def _dg_programm_oeffnen(self, pfad: str) -> bool:
+        """Datei im Tabellenprogramm öffnen."""
         offen = QDesktopServices.openUrl(QUrl.fromLocalFile(pfad))
         self.w.lbl_msg.setText(GEOEFFNET if offen else KEIN_PROGRAMM)
         return offen
@@ -70,6 +74,7 @@ class DiagrammTabelle:
             fw.daten_tabelle_uebernehmen(verbindung.pfad)
 
     def _dg_verbindung_beenden(self, verbindung: Tabellenverbindung) -> None:
+        """Verbindung beenden."""
         self._dg_verbindungen().remove(verbindung)
         verbindung.beenden()
         self._dg_tabelle_entfernen(verbindung.pfad)

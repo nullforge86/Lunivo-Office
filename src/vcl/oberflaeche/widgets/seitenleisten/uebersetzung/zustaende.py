@@ -9,6 +9,7 @@ from .anschluss import gemerkt, gemerkt_an, markierter_text, merken, zielsprache
 
 
 def anfangen(a) -> None:
+    """Anfangszustand herstellen."""
     quelle = a.teile["quelle"]
     quelle.setCurrentIndex(max(0, quelle.findData(gemerkt(a.fenster, "quelle", a.daten["auswahlfelder"]["quelle"]["voran"]["wert"]))))
     ziel_nachziehen(a)
@@ -18,6 +19,7 @@ def anfangen(a) -> None:
 
 
 def oeffnen(a) -> None:
+    """Sprache und Markierung übernehmen."""
     ziel_nachziehen(a)
     markierung_uebernehmen(a)
     a.teile["eingabe"].setFocus()
@@ -36,6 +38,7 @@ def markierung_uebernehmen(a) -> None:
 
 
 def ziel_nachziehen(a) -> None:
+    """Zielsprache angleichen."""
     ziel = a.teile["ziel"]
     i = ziel.findData(zielsprache(a.fenster))
     if i >= 0 and i != ziel.currentIndex():
@@ -45,6 +48,7 @@ def ziel_nachziehen(a) -> None:
 
 
 def quelle_gewaehlt(a) -> None:
+    """Quellsprache merken."""
     quelle = a.teile["quelle"].currentData()
     merken(a.fenster, "quelle", quelle)
     kann = s.tauschen(quelle, a.teile["ziel"].currentData()) is not None
@@ -53,10 +57,12 @@ def quelle_gewaehlt(a) -> None:
 
 
 def ziel_gewaehlt(a) -> None:
+    """Zielsprache setzen."""
     zielsprache_setzen(a.fenster, a.teile["ziel"].currentData())
 
 
 def schrift_setzen(a, wert: str) -> None:
+    """Schriftgröße setzen."""
     a.schrift = wert if wert in SCHRIFT_UEBERSETZUNG else a.daten["schrift_vorgabe"]
     merken(a.fenster, "schrift", a.schrift)
     for name in a.daten["textfelder"]:
@@ -67,10 +73,12 @@ def schrift_setzen(a, wert: str) -> None:
 
 
 def meldung(a, stichwort: str = "") -> None:
+    """Meldung anzeigen."""
     a.teile["stand"].setText(_t(stichwort) if stichwort else "")
 
 
 def laeuft(a, an: bool) -> None:
+    """Zustand während der Übersetzung."""
     a.teile["los"].setEnabled(not an)
     if not a.eigen:
         return
@@ -82,6 +90,7 @@ def laeuft(a, an: bool) -> None:
 
 
 def fertig(a, eintrag) -> None:
+    """Ergebnis anzeigen."""
     a.teile["ergebnis"].setPlainText(eintrag.uebersetzung)
     meldung(a)
     a.verlauf = s.merken(a.verlauf, eintrag, a.daten["grenzen"]["verlauf"])

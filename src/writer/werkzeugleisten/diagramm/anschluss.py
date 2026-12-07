@@ -11,6 +11,7 @@ from framework.schnittstellen.datentypen import Art
 
 
 class DiagrammAnschluss:
+    """Anbindung der Diagrammleiste an die Befehle."""
     def _dfw(self, anzeige: DiagrammPort | None = None) -> DiagrammBefehle | None:
         """Die Befehle des Frameworks für den aktuellen Editor (``None`` ohne Dokument); die Ereignisse landen in diesem Fenster.
         ``anzeige``: ein bestimmtes Diagramm statt des gewählten im aktuellen Editor (die Tabelle eines Diagramms im Tabellenprogramm)."""

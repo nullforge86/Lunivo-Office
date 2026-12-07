@@ -21,6 +21,7 @@ BAND_STILE = ((0, 1), (1, 1), (2, 1))
 
 
 def form_bearbeiten_menue(b) -> MenueListe:
+    """Menü „Form bearbeiten“."""
     m = MenueListe()
     m.einhaengen("Form ändern", b.menue_formAendernRaster())              # wie in der Vorlage ein Raster nach Gruppen, nicht Untermenüs je Gruppe
     m.eintrag("Punkte bearbeiten", lambda: b.formPunkteBearbeiten(),
@@ -29,6 +30,7 @@ def form_bearbeiten_menue(b) -> MenueListe:
 
 
 def formstile_galerie(b) -> dict:
+    """Kacheln der Formstile."""
     kacheln = []
     for z, s in BAND_STILE:
         pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
@@ -45,7 +47,9 @@ def linien_galerie(b) -> dict:
     namen = list(dict(K.KATEGORIEN)["Linie"])
 
     def zeichner(name):
+        """Zeichenfunktion einer Linienkachel."""
         def zeichne(p, r):
+            """Linie zeichnen."""
             p.setPen(QPen(QApplication.palette().color(QPalette.WindowText), STIFT_AUSWAHL)); p.setBrush(Qt.NoBrush)
             p.drawPath(K.form_pfad(name, R(r).adjusted(DROPDOWN_INNEN_FORM, DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM, -DROPDOWN_INNEN_FORM)))
         return zeichne

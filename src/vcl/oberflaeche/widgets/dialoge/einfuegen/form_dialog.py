@@ -14,7 +14,9 @@ from vcl.oberflaeche.rendering.formen.bedienung import FORMEN
 
 
 class FormDialog(PanelFaehig, QDialog, VorschauMixin):
+    """Dialog zum Einfügen einer Form."""
     def __init__(self, parent, form: str | None = None):
+        """Baut FormDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Form einfügen")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
@@ -37,19 +39,24 @@ class FormDialog(PanelFaehig, QDialog, VorschauMixin):
         self.aktualisieren()
 
     def bild(self):
+        """Form als Bild."""
         return FE.form_bild(self.art.currentText(), self.breite.value(), self.hoehe.value(), self.fuell.farbe, self.linie.farbe,
                            self.strich.value(), self.text.text())
 
     def daten(self):
+        """Angaben der Form."""
         return {"form": self.art.currentText(), "fuell": self.fuell.farbe, "linie": self.linie.farbe,
                 "strich": self.strich.value(), "text": self.text.text()}
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         self._zeige(self.bild())
 
 
 class FormDialog(PanelFaehig, QDialog, VorschauMixin):
+    """Dialog zum Einfügen einer Form."""
     def __init__(self, parent, form: str | None = None):
+        """Baut den Formdialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Form einfügen")
         v = _spalte("standard", self); f = FormularGitter(); v.addLayout(f)
@@ -72,12 +79,15 @@ class FormDialog(PanelFaehig, QDialog, VorschauMixin):
         self.aktualisieren()
 
     def bild(self):
+        """Form als Bild."""
         return FE.form_bild(self.art.currentText(), self.breite.value(), self.hoehe.value(), self.fuell.farbe, self.linie.farbe,
                            self.strich.value(), self.text.text())
 
     def daten(self):
+        """Angaben der Form."""
         return {"form": self.art.currentText(), "fuell": self.fuell.farbe, "linie": self.linie.farbe,
                 "strich": self.strich.value(), "text": self.text.text()}
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         self._zeige(self.bild())

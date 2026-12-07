@@ -10,11 +10,13 @@ import vcl.oberflaeche.rendering.formen.einfuegen.form_einfuegen as FE
 
 
 def _zeichnen(d: dict) -> QImage:
+    """Form zu den Daten als Bild."""
     return FE.form_bild(d["form"], d["breite"], d["hoehe"], d["fuell"], d["linie"], d["strich"], d["text"], adj=d.get("adj"),
                        fuell_art=d.get("fuell_art") or "", punkte=d.get("punkte"))
 
 
 def _gruppe_zeichnen(kinder: list[dict]) -> QImage:
+    """Mehrere Formen zu einem Bild zusammensetzen."""
     bilder = [_zeichnen(k) for k in kinder]
     b = sum(i.width() for i in bilder) + gruppen_abstand() * (len(bilder) - 1)
     h = max(i.height() for i in bilder)

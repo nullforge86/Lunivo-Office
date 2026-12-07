@@ -25,6 +25,7 @@ class ChatPanel(QWidget):
     zurueck = Signal()
 
     def __init__(self, dienst, fenster):
+        """Baut ChatPanel auf."""
         super().__init__()
         self.d, self.w = dienst, fenster
         self._phase = "leer"
@@ -185,6 +186,7 @@ class ChatPanel(QWidget):
 
     # ---- Aktionen
     def _verlauf_fuellen(self) -> None:
+        """Menü der früheren Gespräche füllen."""
         self.verlauf_menue.clear()
         for i, g in enumerate(self.d.chat_modell.gespraeche):
             self.verlauf_menue.eintrag(g.titel, lambda i=i: self._gespraech(i))
@@ -192,25 +194,31 @@ class ChatPanel(QWidget):
             self.verlauf_menue.eintrag("Noch keine früheren Gespräche", aktiv=False)
 
     def _gespraech(self, index: int) -> None:
+        """Gespräch laden."""
         if self.d.chat_modell.gespraech_laden(index):
             self._phase = self.d.chat_modell.phase
             self.d.chatGeaendert.emit()
 
     def _neu(self) -> None:
+        """Neues Gespräch beginnen."""
         self.eingabe.anhang_entfernen()
         self.d.chat_neu()
 
     def _einstellungen(self) -> None:
+        """KI-Einstellungen öffnen."""
         self.w.befehle.tun("w.kiEinstellungen")             # derselbe Befehl wie in Band und Schreibhilfe, kein zweites Öffnen
         self.d.geaendert.emit()
 
     def _melden(self, text: str) -> None:
+        """Meldung anzeigen."""
         self.w.lbl_msg.setText(text)
 
     def _senden(self, text: str) -> None:
+        """Nachricht senden."""
         if self.d.chat_senden(text, self.eingabe.anhang()):
             self.eingabe.leeren()
 
     def _bild(self, text: str) -> None:
+        """Bild aus Text erzeugen."""
         self.eingabe.leeren()
         self.d.bild_aus_text(text or None)

@@ -8,6 +8,7 @@ from writer.werte import eigene_kopie
 
 
 def muster() -> Sequence[Mapping]:
+    """Liefert muster als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(muster_aus_vorlagen())
 
 

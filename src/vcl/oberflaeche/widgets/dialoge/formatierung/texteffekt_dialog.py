@@ -1,3 +1,4 @@
+"""Dialog für Texteffekte."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog
@@ -12,6 +13,7 @@ class TexteffektDialog(PanelFaehig, QDialog):
     """Das Fenster „Texteffekte formatieren“: das Panel mit „OK“ (wie in der Vorlage; das Schließen-Kreuz bricht ab). Felder des Panels sind hier erreichbar."""
 
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut TexteffektDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Texteffekte formatieren")
         v = _spalte("standard", self)
@@ -25,6 +27,7 @@ class TexteffektDialog(PanelFaehig, QDialog):
         self.setMinimumHeight(max(HOEHE_TEXTEFFEKT_MIN, hoehe - HOEHE_TEXTEFFEKT_KNOPFZEILE))                       # abzüglich Knopfzeile
 
     def __getattr__(self, name: str):
+        """Zugriffe an das Panel weiterreichen."""
         if name == "panel":                                  # noch nicht gebaut: kein Umweg über das Panel
             raise AttributeError(name)
         return getattr(self.panel, name)

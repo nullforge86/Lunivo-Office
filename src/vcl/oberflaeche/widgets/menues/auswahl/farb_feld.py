@@ -15,6 +15,7 @@ class FarbFeld(QPushButton):
     verlaufGewaehlt = Signal(str)          # Farbe, die als Farbverlauf gemeint ist (nur mit ``verlauf=True``)
 
     def __init__(self, farbe: str | None = None, titel: str = "Farbe", keine_text: str | None = None, parent=None, verlauf: bool = False):
+        """Baut FarbFeld auf."""
         super().__init__(parent)
         self.setMinimumHeight(DROPDOWN_HOEHE); self.setProperty("dropdownFeld", True)          # Höhe wie jedes Dropdown
         farbe = Farbe.SCHWARZ if farbe is None else farbe
@@ -23,19 +24,23 @@ class FarbFeld(QPushButton):
         self._zeige()
 
     def setFarbe(self, farbe: str) -> None:
+        """Farbe setzen."""
         self.farbe = farbe
         self._zeige()
 
     def _waehle(self) -> None:
+        """Farbpalette öffnen."""
         pal = FarbPalette(self, keine_text=self.keine_text, start=self.farbe or None, titel=self.titel, verlauf=self._verlauf)
         pal.gewaehlt.connect(self._uebernehmen)
         pal.verlauf_gewaehlt.connect(lambda c: self.verlaufGewaehlt.emit(c.name()))
         self._zeige_popup(pal)
 
     def _zeige_popup(self, pal: QMenu) -> None:
+        """Palette unter dem Feld zeigen."""
         pal.exec(self.mapToGlobal(QPoint(0, self.height())))
 
     def _uebernehmen(self, c: QColor | None) -> None:
+        """Gewählte Farbe übernehmen."""
         self.farbe = c.name() if c is not None else ""
         self._zeige()
         self.farbeGeaendert.emit(self.farbe)

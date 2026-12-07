@@ -7,6 +7,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 
 class AuswahlTeil:
     # ---- Stellen ---------------------------------------------------------------------------------------------------------------------
+    """Auswahlfunktionen des Editors."""
     def schreibmarke(self) -> int:
         """Die Stelle der Schreibmarke im Rohtext (bei einer Auswahl ihr bewegliches Ende)."""
         return self.position_im_text(_bearbeiten.auswahl(self.kennung).kopf)
@@ -22,6 +23,7 @@ class AuswahlTeil:
         return min(anker, kopf), max(anker, kopf)
 
     def hat_auswahl(self) -> bool:
+        """Wahr, wenn Text ausgewählt ist."""
         von, bis = self.auswahl_grenzen()
         return von != bis
 
@@ -57,6 +59,7 @@ class AuswahlTeil:
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_text_einfuegen(self.kennung, text, format={} if ohne_format else None))
 
     def auswahl_loeschen(self) -> None:
+        """Ausgewählten Text löschen."""
         self.ansicht.nach_bewegung()
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_loeschen(self.kennung))
 

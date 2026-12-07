@@ -18,6 +18,7 @@ def auswahl_bereich(kennung: int) -> tuple[Stelle, Stelle]:
 
 
 def auswahl_setzen(kennung: int, anker: tuple[int, int], kopf: tuple[int, int]) -> None:
+    """Auswahl von Anker bis Kopf setzen."""
     _befehle.auswahl_setzen(kennung, (anker[0], anker[1]), (kopf[0], kopf[1]))
 
 
@@ -27,6 +28,7 @@ def gehen(kennung: int, ziel: tuple[int, int], auswaehlen: bool) -> None:
 
 
 def alles_auswaehlen(kennung: int) -> None:
+    """Gesamten Text auswählen."""
     _befehle.alles_auswaehlen(kennung)
 
 
@@ -36,6 +38,7 @@ def zeichenformat_bei(kennung: int, stelle: tuple[int, int]) -> dict:
 
 
 def absatz_laenge(kennung: int, absatz_id: int) -> int:
+    """Reicht ``absatz_laenge`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.absatz_laenge(kennung, absatz_id)
 
 
@@ -50,6 +53,7 @@ def stelle_von(kennung: int, im_text: int) -> Stelle:
 
 
 def objekt_vorhanden(kennung: int, objekt_id: int) -> bool:
+    """Reicht ``objekt_vorhanden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.objekt_vorhanden(kennung, objekt_id)
 
 
@@ -80,6 +84,7 @@ def ausschnitt_kopieren(kennung: int) -> tuple[str, str] | None:
 
 
 def ausschnitt_gueltig(inhalt: str) -> bool:
+    """Reicht ``ausschnitt_gueltig`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.ausschnitt_gueltig(inhalt)
 
 

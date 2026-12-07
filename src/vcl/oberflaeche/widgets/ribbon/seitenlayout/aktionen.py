@@ -8,26 +8,34 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 class SeitenlayoutAktionen:
     # ---- Ränder ------------------------------------------------------------------------------------------------------------------------
+    """Bedienaktionen des Reiters „Seitenlayout“."""
     def w_setzeRandVorgabe(self, k, art):
+        """Randvorgabe anwenden."""
         o, u, l, r = self.RAND[art]
         self.w.set_margins(o, u, l, r)
 
     def randVorgabeWaehlen(self, art):
+        """Randvorgabe wählen."""
         self.w_setzeRandVorgabe(None, art)
 
     def setzeRaender(self, oben, unten, links, rechts):
+        """Seitenränder setzen."""
         self.w.set_margins(oben, unten, links, rechts)
 
-    def seitenraender(self, k=None, *_): self.w.page_setup()
+    def seitenraender(self, k=None, *_):
+        """Bedienaktion »seitenraender«."""
+        self.w.page_setup()
 
     seitenraenderRahmen = seitenraender
 
     # ---- Spalten (Seitenansicht, Druck, PDF; die Bearbeitungsansicht bleibt einspaltig) ----------------------------------------------
     def spaltenSetzen(self, k=None, n=1):
+        """Bedienaktion »spalten Setzen«."""
         self.w._page_change(lambda p: setattr(p, "spalten", int(n)))
         self.w.statusBar().showMessage("Eine Spalte." if int(n) == 1 else f"{int(n)} Spalten.", 4000)
 
     def spalten(self, k=None):
+        """Bedienaktion »spalten«."""
         self.w.page_setup()
 
     def spaltenumbruch(self, k=None):
@@ -37,6 +45,7 @@ class SeitenlayoutAktionen:
 
     # ---- Papier und Ausrichtung ----------------------------------------------------------------------------------------------------------
     def w_setzePapier(self, k, art):
+        """Papierformat setzen."""
         b, h = self.PAPIER[art]
         self.w._page_change(lambda p: (setattr(p, "width_mm", min(b, h) if not p.landscape else max(b, h)),
                                        setattr(p, "height_mm", max(b, h) if not p.landscape else min(b, h))))
@@ -47,14 +56,18 @@ class SeitenlayoutAktionen:
             self.w.set_orientation(bool(quer))
 
     def querformat(self, k=None):
+        """Bedienaktion »querformat«."""
         t = self.w.current_tab()
         if t:
             self.w.set_orientation(not t.editor.abschnitt_seite().landscape)
 
-    def papierformatFenster(self, k=None): self.w.page_setup()
+    def papierformatFenster(self, k=None):
+        """Bedienaktion »papierformat Fenster«."""
+        self.w.page_setup()
 
     # ---- Thema ---------------------------------------------------------------------------------------------------------------------------
     def w_setzeThema(self, k, wahl):
+        """Farbschema der Oberfläche setzen."""
         self.w.set_theme(wahl)
 
     # ---- Zeilennummern -------------------------------------------------------------------------------------------------------------------
@@ -71,12 +84,14 @@ class SeitenlayoutAktionen:
         self.ed.absatz_option_setzen("ohne_zeilennr", not self._ohne_zeilennr())
 
     def zeilennummern(self, k=None):
+        """Bedienaktion »zeilennummern«."""
         if self.ed:
             self.ed.zeilennummern_setzen(not self.ed.page.zeilennummern)
             self.ed.geaendert_setzen(True)
 
     # ---- Absatzabstand -------------------------------------------------------------------------------------------------------------------
     def absatzabstand(self, k=None):
+        """Bedienaktion »absatzabstand«."""
         if not self.ed:
             return
         m = MenueListe()
@@ -85,6 +100,7 @@ class SeitenlayoutAktionen:
         self._popup(m)
 
     def _abstand_setzen(self, vor, nach):
+        """Absatzabstand setzen."""
         e = self.ed
         if _bearbeiten.auswahl(e.kennung).leer:                                   # ohne Markierung: ganzes Dokument
             ids = [aid for aid, _laenge in _bearbeiten.dok_absatzlaengen(e.kennung)]
@@ -94,6 +110,7 @@ class SeitenlayoutAktionen:
 
     # ---- Silbentrennung ------------------------------------------------------------------------------------------------------------------
     def silbentrennung(self, k=None):
+        """Bedienaktion »silbentrennung«."""
         if not self.ed:
             return
         pg = self.ed.abschnitt_seite()
@@ -110,14 +127,17 @@ class SeitenlayoutAktionen:
 
     # ---- Textrichtung und Zeilenumbruch --------------------------------------------------------------------------------------------------
     def textrichtung(self, k=None):
+        """Bedienaktion »textrichtung«."""
         if self.ed:
             self.ed.rtl_umschalten()
 
     def textrichtungLinks(self, k=None):
+        """Bedienaktion »textrichtung Links«."""
         if self.ed and self.an_textrichtung():
             self.ed.rtl_umschalten()
 
     def textrichtungRechts(self, k=None):
+        """Bedienaktion »textrichtung Rechts«."""
         if self.ed and not self.an_textrichtung():
             self.ed.rtl_umschalten()
 

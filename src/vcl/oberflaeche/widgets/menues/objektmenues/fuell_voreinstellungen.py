@@ -32,18 +32,21 @@ def graduell_paar(farbe: str) -> tuple[str, str]:
 
 
 def _feld(farbe: str, groesse: QSize = KACHEL) -> QPixmap:
+    """Einfarbige Kachel."""
     pm = QPixmap(groesse); pm.fill(QColor(farbe))
     p = QPainter(pm); p.setPen(QColor(Farbe.VORSCHAU_RAND)); p.drawRect(pm.rect().adjusted(0, 0, -1, -1)); p.end()
     return pm
 
 
 def _gekachelt(kachel: QPixmap, groesse: QSize) -> QPixmap:
+    """Fläche mit wiederholtem Muster."""
     pm = QPixmap(groesse); pm.fill(QColor(Farbe.PAPIER))
     p = QPainter(pm); p.drawTiledPixmap(pm.rect(), kachel); p.end()
     return pm
 
 
 def _muster_kachel(key: str, farbe: str | None = None) -> QPixmap:
+    """Kachel eines Füllmusters."""
     return M.kachel(key, Farbe.TINTE if farbe is None else farbe, Farbe.WEISS)
 
 
@@ -69,6 +72,7 @@ class FuellPalette(FarbPalette):
     schluessel_gewaehlt = Signal(str)
 
     def __init__(self, parent=None, aktuell: str = "", **kw):
+        """Baut FuellPalette auf."""
         super().__init__(parent, **kw)
         self.aktuell = aktuell
         self.gewaehlt.connect(lambda c: self.schluessel_gewaehlt.emit("" if c is None else f"farbe:{c.name()}"))
@@ -77,6 +81,7 @@ class FuellPalette(FarbPalette):
 
 
 def fuell_menue(parent: QWidget | None = None, aktuell: str = "") -> FarbPalette:
+    """Menü der Füllvoreinstellungen."""
     namen = dict(TEXTUREN)
     reihen = [("Musterfüllung", [(f"muster:{k}", _gekachelt(_muster_kachel(k), QSize(*GROESSE_MUSTER_KACHEL)), MW.name_von(k)) for k in MUSTER_AUSWAHL]),
               ("Strukturfüllung", [(f"textur:{k}", _textur(k, 18), namen[k]) for k in TEXTUR_AUSWAHL])]

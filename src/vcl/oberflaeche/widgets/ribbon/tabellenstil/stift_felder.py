@@ -18,16 +18,19 @@ from vcl.oberflaeche.widgets.menues.objektmenues import linien_symbol
 
 
 def _strich(art: str) -> Callable:
+    """Zeichenfunktion einer Linienart."""
     if art != OHNE_LINIE:
         return strich_zeichner(art)
 
     def zeichnen(p, rechteck, farbe):
+        """Text „Kein Rahmen“ zeichnen."""
         p.setPen(farbe)
         p.drawText(rechteck, Qt.AlignVCenter | Qt.AlignLeft, "Kein Rahmen")
     return zeichnen
 
 
 def linienart_feld(art: str, setzen: Callable[[str], None]) -> QWidget:
+    """Auswahlfeld der Linienarten."""
     eintraege = [(OHNE_LINIE, _strich(OHNE_LINIE), "Kein Rahmen")]
     eintraege.extend((schluessel, _strich(schluessel), werte[0]) for schluessel, werte in LINIENARTEN.items())
     feld = StrichAuswahl(eintraege)
@@ -43,10 +46,12 @@ class _StaerkeMitFarbe(QWidget):
     """Wirt von Linienstärke und Farbknopf; das Stiftsymbol zeigt die gewählte Linienfarbe."""
 
     def __init__(self, farbknopf: DropdownKnopf, farbe: Callable[[], str]):
+        """Baut _StaerkeMitFarbe auf."""
         super().__init__()
         self._knopf, self._farbe = farbknopf, farbe
 
     def auffrischen(self) -> None:
+        """Stiftsymbol in der Farbe zeigen."""
         farbe = self._farbe()
         self._knopf.setIcon(symbole.symbolbild("pen-line", ICON_NORMAL, farbe) if farbe else symbole.symbolbild("pen-line", ICON_NORMAL))
 

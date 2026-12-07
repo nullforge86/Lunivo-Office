@@ -46,16 +46,20 @@ class Zeile:
 
     def __init__(self, text: str = "", align: str = "center", fmt: dict | None = None, runs: list | None = None, linie: str = "",
                  linie_farbe: str = ""):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.text, self.align, self.fmt, self.runs = text, align, dict(fmt or {}), [dict(r) for r in (runs or [])]
         self.linie, self.linie_farbe = linie, linie_farbe
 
     def kopie(self, text: str | None = None, align: str | None = None) -> "Zeile":
+        """Kopie der Zeile, optional mit anderem Text oder anderer Ausrichtung."""
         return Zeile(self.text if text is None else text, self.align if align is None else align, self.fmt, self.runs, self.linie, self.linie_farbe)
 
     def is_empty(self) -> bool:
+        """Wahr, wenn die Zeile nur aus Leerraum besteht."""
         return not self.text.strip()
 
     def als_felder(self) -> dict:
+        """Die Felder der Zeile als Wörterbuch."""
         return {"text": self.text, "align": self.align, "fmt": dict(self.fmt), "runs": [dict(r) for r in self.runs], "linie": self.linie,
                 "linie_farbe": self.linie_farbe}
 
@@ -65,6 +69,7 @@ class Seiteneinrichtung:
     Einrichtung über einen Befehl an das Dokument zurückgeht."""
 
     def __init__(self, felder: dict):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         import copy
         for name, wert in felder.items():
             setattr(self, name, Zeile(**wert) if name in KOPF_FUSS else copy.deepcopy(wert))
@@ -72,30 +77,37 @@ class Seiteneinrichtung:
 
     @property
     def landscape(self) -> bool:
+        """Wahr, wenn die Seite im Querformat ist."""
         return self.width_mm > self.height_mm
 
     def set_orientation(self, landscape: bool) -> None:
+        """Hoch- oder Querformat setzen; Breite und Höhe werden bei Bedarf getauscht."""
         if landscape != self.landscape:
             self.width_mm, self.height_mm = self.height_mm, self.width_mm
 
     def set_paper(self, name: str) -> None:
+        """Papierformat nach Namen setzen und die Ausrichtung beibehalten."""
         w, h = paper_mm()[name]
         if self.landscape:
             w, h = h, w
         self.width_mm, self.height_mm = w, h
 
     def paper_name(self) -> str:
+        """Name des Papierformats zu den aktuellen Maßen."""
         return papier_name(self.width_mm, self.height_mm)
 
     def _inhalt(self) -> tuple[float, float]:
+        """Breite und Höhe des Inhaltsbereichs in Pixel."""
         return inhalt_px(self.width_mm, self.height_mm, self.margin_top_mm, self.margin_bottom_mm, self.margin_left_mm, self.margin_right_mm)
 
     @property
     def content_width_px(self) -> float:
+        """Breite des Inhaltsbereichs in Pixel."""
         return self._inhalt()[0]
 
     @property
     def content_height_px(self) -> float:
+        """Höhe des Inhaltsbereichs in Pixel."""
         return self._inhalt()[1]
 
     def als_felder(self) -> dict:
@@ -104,6 +116,7 @@ class Seiteneinrichtung:
         return {n: getattr(self, n).als_felder() if n in KOPF_FUSS else copy.deepcopy(getattr(self, n)) for n in self._namen}
 
     def copy(self) -> "Seiteneinrichtung":
+        """Unabhängige Kopie der Seiteneinrichtung."""
         return Seiteneinrichtung(self.als_felder())
 
 
@@ -116,32 +129,39 @@ class Metadaten(dict):
     """Die Metadaten eines Dokuments für die Oberfläche: eine eigene Kopie, deren Änderungen sofort als Befehl an das Framework gehen."""
 
     def __init__(self, kennung: int):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         super().__init__(eigene_kopie(_bearbeiten.abbild_metadaten(kennung)))
         self._kennung = kennung
 
     def __setitem__(self, name, wert) -> None:
+        """Metadatum setzen und im Dokument speichern."""
         super().__setitem__(name, wert)
         _bearbeiten.abbild_metadatum_setzen(self._kennung, name, wert)
 
     def __delitem__(self, name) -> None:
+        """Metadatum entfernen und im Dokument löschen."""
         super().__delitem__(name)
         _bearbeiten.abbild_metadatum_entfernen(self._kennung, name)
 
     def pop(self, name, *ersatz):
+        """Metadatum entnehmen und im Dokument löschen."""
         wert = super().pop(name, *ersatz)
         _bearbeiten.abbild_metadatum_entfernen(self._kennung, name)
         return wert
 
     def update(self, *quellen, **eintraege) -> None:
+        """Mehrere Metadaten setzen."""
         for name, wert in dict(*quellen, **eintraege).items():
             self[name] = wert
 
     def setdefault(self, name, ersatz=None):
+        """Metadatum nur setzen, wenn es noch fehlt."""
         if name not in self:
             self[name] = ersatz
         return self[name]
 
     def clear(self) -> None:
+        """Alle Metadaten entfernen."""
         for name in list(self):
             del self[name]
 

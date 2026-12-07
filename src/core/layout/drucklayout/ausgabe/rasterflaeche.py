@@ -15,8 +15,10 @@ _ABDECKUNG_EINTRAG_MAX = 40_000                                              # g
 
 class RasterFlaeche:
     # ---- Zustand ----
+    """Pixelfläche des Rasterziels: Zeichenzustand, Ausschnitt und Füllen von Polygonen mit Abdeckung."""
     def push_state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
                    antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> None:
+        """Zeichenzustand sichern und Deckkraft, Verschiebung, Drehung, Ausschnitt, Spiegelung und Glättung setzen."""
         self._stapel.append((self._m, self._clip, self._deckkraft))
         if clip is not None:
             self._ausschnitt([(clip.x, clip.y), (clip.x + clip.width, clip.y), (clip.x + clip.width, clip.y + clip.height), (clip.x, clip.y + clip.height)], True)
@@ -32,10 +34,12 @@ class RasterFlaeche:
             self._m = _mal(self._m, (-1.0 if flip_h else 1.0, 0.0, 0.0, -1.0 if flip_v else 1.0, 0.0, 0.0))
 
     def pop_state(self) -> None:
+        """Zuletzt gesicherten Zeichenzustand wiederherstellen."""
         if self._stapel:
             self._m, self._clip, self._deckkraft = self._stapel.pop()
 
     def _ausschnitt(self, user_poly, ist_rechteck: bool) -> None:
+        """Ausschnitt auf das Polygon einengen."""
         dev = [_pt(self._m, x, y) for x, y in user_poly]
         x0, y0, x1, y1, maske = self._clip
         achsen = abs(self._m[1]) < 1e-9 and abs(self._m[2]) < 1e-9 or abs(self._m[0]) < 1e-9 and abs(self._m[3]) < 1e-9
@@ -55,6 +59,7 @@ class RasterFlaeche:
 
     # ---- Abdeckung ----
     def _abdecken(self, polys, gerade: bool = True, grenze=None):
+        """Pixelabdeckung der Polygone je Zeile berechnen."""
         cx0, cy0, cx1, cy1 = grenze if grenze is not None else self._clip[:4]
         kanten = []
         mnx = mny = 1e18
@@ -121,6 +126,7 @@ class RasterFlaeche:
             yield y, xa, cov
 
     def _zeile(self, y: int, x0: int, cov: list, farbe, shader) -> None:
+        """Eine Pixelzeile mit Farbe oder Farbgeber und Abdeckung mischen."""
         px, breite, maske = self.px, self.b, self._clip[4]
         basis = (y * breite + x0)
         deck = self._deckkraft
@@ -180,6 +186,7 @@ class RasterFlaeche:
                     px[o + 3] = int(ra * 255 + 0.5)
 
     def _fuellen(self, polys, gerade: bool, farbe=None, shader=None) -> None:
+        """Polygone füllen; berechnete Abdeckungen werden gemerkt."""
         schluessel = (tuple(tuple(p) for p in polys), gerade, self._clip[:4])
         zeilen = _ABDECKUNGEN.get(schluessel)
         if zeilen is None:                                                   # gleiche Umrisse an gleicher Stelle (unveränderter Text) nicht noch einmal abtasten

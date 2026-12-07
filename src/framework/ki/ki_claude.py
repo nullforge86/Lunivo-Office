@@ -17,6 +17,7 @@ FEHLER_HTTP = {401: "Der Schlüssel wird abgelehnt. Er wird bei der Erstellung n
 
 
 def cent_fuer(modell: str, verbrauch: JsonObjekt | None):
+    """Kosten einer Anfrage in Cent aus dem Verbrauch; ``None`` ohne Angabe."""
     if not verbrauch:
         return None
     name = next((k for k in PREISE if str(modell or "").startswith(k)), None)
@@ -30,6 +31,7 @@ def cent_fuer(modell: str, verbrauch: JsonObjekt | None):
 
 
 def _ausgabe_einstellungen(modell: str, bauplan, optionen) -> dict:
+    """Ausgabeeinstellungen (Denkaufwand, Format) für die Anfrage."""
     ausgabe = {}
     effort = T.stufe(optionen)["claude"]              # „aus“ = kein thinking; „auto“ = bisher (low, adaptiv); Haiku denkt nicht
     if effort and MF.claude_faehig(modell)[0]:
@@ -40,6 +42,7 @@ def _ausgabe_einstellungen(modell: str, bauplan, optionen) -> dict:
 
 
 def bitte_bauen(anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> JsonObjekt:
+    """Anfrage an Claude aus Anweisung, Text, Bauplan und Optionen aufbauen."""
     bitte = {"model": modell, "max_tokens": int((optionen or {}).get("maxLaenge") or 16000), "system": anweisung,
              "messages": T.nachrichten(text, "claude")}
     stopp = T.stopp_liste(optionen)
@@ -54,6 +57,7 @@ def bitte_bauen(anweisung, text, bauplan, modell, optionen: KiOptionen | None = 
 
 
 def _meldung(e: urllib.error.HTTPError) -> str:
+    """Fehlermeldung aus der Antwort des Dienstes."""
     try:
         return json.loads(e.read().decode("utf-8")).get("error", {}).get("message", "")
     except (ValueError, OSError):
@@ -61,6 +65,7 @@ def _meldung(e: urllib.error.HTTPError) -> str:
 
 
 def fehler_http(e: urllib.error.HTTPError) -> AnbieterAntwort:
+    """Fehlerantwort zu einem HTTP-Fehler, zum Beispiel bei aufgebrauchtem Guthaben."""
     zusatz = _meldung(e)
     if re.search(r"credit balance", zusatz, re.I):
         return AnbieterAntwort(fehler="Das Guthaben ist aufgebraucht. Bitte bei Anthropic aufladen.")
@@ -68,6 +73,7 @@ def fehler_http(e: urllib.error.HTTPError) -> AnbieterAntwort:
 
 
 def antwort_lesen(daten: JsonObjekt, modell: str) -> AnbieterAntwort:
+    """Antwort von Claude in eine Anbieterantwort umsetzen."""
     if daten.get("stop_reason") == "refusal":
         return AnbieterAntwort(fehler="Die KI wollte diesen Text nicht bearbeiten.")
     bloecke = daten.get("content") if isinstance(daten.get("content"), list) else []
@@ -78,6 +84,7 @@ def antwort_lesen(daten: JsonObjekt, modell: str) -> AnbieterAntwort:
 
 
 def claude_anfrage(url: str, schluessel: str, anweisung, text, bauplan, modell, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+    """Anfrage an Claude stellen und die Antwort liefern."""
     if not schluessel:
         return AnbieterAntwort(fehler="Es ist kein Schlüssel gespeichert. Optionen ▸ Schreibhilfe und KI.")
     bitte = bitte_bauen(anweisung, text, bauplan, modell, optionen)

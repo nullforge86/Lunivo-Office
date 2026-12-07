@@ -15,6 +15,7 @@ from writer.statusleiste import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN
 
 
 class StatusBar(QStatusBar):
+    """Statusleiste mit Seite, Wörtern, Meldung und Zoom."""
     zoom_kleiner = Signal()
     zoom_groesser = Signal()
     zoom_geaendert = Signal(int)          # Prozent, vom Regler oder aus der Zoom-Klappe
@@ -28,6 +29,7 @@ class StatusBar(QStatusBar):
     lesemodus_beenden = Signal()
 
     def __init__(self, parent=None):
+        """Baut StatusBar auf."""
         super().__init__(parent)
         self.setSizeGripEnabled(True)
         self.lbl_words = QLabel("0 Wörter, 0 Zeichen")
@@ -75,6 +77,7 @@ class StatusBar(QStatusBar):
             self.addPermanentWidget(w)
 
     def thema_zeigen(self, dunkel: bool) -> None:
+        """Farbschema anzeigen."""
         self.thema.setText("Dunkel" if dunkel else "Hell")
 
     def schutz_zeigen(self, text: str) -> None:
@@ -83,15 +86,19 @@ class StatusBar(QStatusBar):
         self.lbl_schutz.setVisible(bool(text))
 
     def meldung(self, text: str) -> None:
+        """Meldung anzeigen."""
         self.lbl_msg.setText(text)
 
     def zaehler(self, woerter: int, zeichen: int) -> None:
+        """Wort- und Zeichenzahl anzeigen."""
         self.lbl_words.setText(f"{woerter} Wörter, {zeichen} Zeichen")
 
     def seite(self, aktuell: int | None, gesamt: int | None) -> None:
+        """Seitenstand anzeigen."""
         self.lbl_page.setText("Seite – von –" if aktuell is None else f"Seite {aktuell} von {gesamt}")
 
     def zoom_zeigen(self, faktor: float) -> None:
+        """Zoom anzeigen."""
         prozent = int(round(faktor * 100))
         self.lbl_zoom.setText(f"{prozent} %")
         self.zoom_regler.blockSignals(True)

@@ -1,3 +1,4 @@
+"""Bedienfunktionen zum Einfügen."""
 from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QImage
@@ -103,6 +104,7 @@ def datum_feldanweisung(fmt: str) -> str:
 
 
 def datum_text(fmt: str, sprache: str = "de_DE") -> str:
+    """Aktuelles Datum im Format und in der Sprache."""
     from PySide6.QtCore import QDateTime, QLocale
     return QLocale(sprache).toString(QDateTime.currentDateTime(), fmt)
 

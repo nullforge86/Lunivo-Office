@@ -16,10 +16,12 @@ _KOPF_FUSS = ("header", "footer", "first_header", "first_footer", "even_header",
 
 
 def seite_zu_daten(seite: PageSettings) -> dict:
+    """Seiteneinstellungen als Wörterbuch für die Speicherung."""
     return dataclasses.asdict(seite)
 
 
 def seite_aus_daten(daten: dict) -> PageSettings:
+    """Seiteneinstellungen aus gespeicherten Daten; unbekannte Felder werden ignoriert."""
     seite = PageSettings()
     for f in dataclasses.fields(PageSettings):
         if f.name not in daten:
@@ -33,10 +35,12 @@ def seite_aus_daten(daten: dict) -> PageSettings:
 
 
 def _fmt(fmt: dict) -> dict:
+    """Formatwerte für die Speicherung; Tupel werden zu Listen."""
     return {k: (list(v) if isinstance(v, tuple) else v) for k, v in fmt.items()}
 
 
 def bloecke_zu_daten(bloecke: list) -> list:
+    """Blöcke (Absätze, Tabellen, Rahmen) als Daten für die Speicherung."""
     daten = []
     for b in bloecke:
         if isinstance(b, Absatz):
@@ -75,6 +79,7 @@ def bloecke_zu_daten(bloecke: list) -> list:
 
 
 def bloecke_aus_daten(daten: list) -> list:
+    """Blöcke aus gespeicherten Daten wiederherstellen."""
     bloecke = []
     for e in daten:
         if e.get("art") == "rahmen":
@@ -105,6 +110,7 @@ def bloecke_aus_daten(daten: list) -> list:
 
 
 def dokument_zu_daten(d: Dokument) -> dict:
+    """Gesamtes Dokument als Daten für die Speicherung."""
     return {
         "fassung": FASSUNG,
         "naechste_id": d.naechste_id,
@@ -123,6 +129,7 @@ def dokument_zu_daten(d: Dokument) -> dict:
 
 
 def dokument_aus_daten(daten: dict) -> Dokument:
+    """Dokument aus gespeicherten Daten; neuere Formatversionen werden abgelehnt."""
     if int(daten.get("fassung", 0)) > FASSUNG:
         raise ValueError("Die Dokumentdaten stammen aus einer neueren Formatversion")
     d = Dokument()

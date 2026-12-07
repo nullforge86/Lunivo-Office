@@ -16,6 +16,7 @@ from vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung_hilfen imp
 class _PolsterDialog(QDialog):
     """„Optionen …“ am Absatzrahmen: Abstand des Rahmens vom Text, oben, unten, links und rechts (mit Einheit), dazu eine Vorschau."""
     def __init__(self, parent, werte: tuple[float, float, float, float], linie: Linie | None = None):
+        """Baut _PolsterDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Rahmen- und Schattierungsoptionen"); self.resize(*GROESSE_FENSTER_RAHMENABSTAND); self.setMinimumSize(0, 0)
         self._linie = linie
@@ -37,6 +38,7 @@ class _PolsterDialog(QDialog):
         fussleiste(self, v)
 
     def werte(self) -> tuple[float, float, float, float]:
+        """Abstände zum Text."""
         f = self.felder
         return tuple(round(f[k].value() / PT_MM, 2) for k in ("o", "u", "l", "r"))
 

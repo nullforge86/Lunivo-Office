@@ -13,6 +13,7 @@ FORMEN: dict[str, tuple[QFrame.Shape, QFrame.Shadow]] = {
 
 
 def formen(rahmen: QFrame, form: str) -> QFrame:
+    """Linienform des Rahmens setzen."""
     shape, shadow = FORMEN[form]
     rahmen.setFrameShape(shape)
     if shape in (QFrame.HLine, QFrame.VLine):

@@ -7,6 +7,7 @@ from .zustaende import knoepfe_nachziehen
 
 
 def verbinden(a) -> None:
+    """Signale verbinden."""
     liste = a.teile["liste"]
     liste.itemClicked.connect(lambda eintrag: markieren(a.ed, eintrag))
     liste.itemChanged.connect(lambda eintrag: haken_geaendert(a, eintrag))

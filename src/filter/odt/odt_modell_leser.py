@@ -20,7 +20,9 @@ class NichtImModell(Exception):
 
 
 class _Stile:
+    """Sammelt die Stile einer ODT-Datei und löst Vererbung auf."""
     def __init__(self):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.stile: dict[tuple[str, str], ET.Element] = {}
         self.standard: dict[str, ET.Element] = {}
         self.listen: dict[str, ET.Element] = {}
@@ -30,6 +32,7 @@ class _Stile:
         self.zeichen: dict[tuple[str, str], ET.Element] = {}                       # benannte Zeichenvorlagen: ("gradient" | "hatch" | "fill-image" | "stroke-dash", Name)
 
     def lesen(self, wurzel: ET.Element | None) -> None:
+        """Stile aus dem XML-Element einlesen."""
         if wurzel is None:
             return
         for element in wurzel.iter(_q("style:font-face")):
@@ -54,6 +57,7 @@ class _Stile:
                     self.seiten[name] = element
 
     def eigenschaften(self, familie: str, name: str | None, art: str) -> dict[str, str]:
+        """Eigenschaften eines Stils inklusive geerbter Werte (zwischengespeichert)."""
         key = (familie, name, art)
         if key in self.cache:
             return self.cache[key]
@@ -74,6 +78,7 @@ class _Stile:
         return werte
 
     def liste_von(self, absatzstil: str | None) -> str | None:
+        """Listenstil, der zum Absatzstil gehört; ``None``, wenn keiner."""
         gesehen = set()
         while absatzstil and absatzstil not in gesehen and ("paragraph", absatzstil) in self.stile:
             gesehen.add(absatzstil)
@@ -86,6 +91,7 @@ class _Stile:
 
 
 def _farbe(wert: str | None) -> Color | None:
+    """Farbe aus ``#rrggbb``; ``None`` bei transparent oder ungültig."""
     if not wert or wert == "transparent" or len(wert) != 7 or wert[0] != "#":
         return None
     try:
@@ -95,7 +101,9 @@ def _farbe(wert: str | None) -> Color | None:
 
 
 class _Leser:
+    """Basis zum Lesen von ODT-Inhalten mit Stilen und Metadaten."""
     def __init__(self, inhalt: ET.Element, stilelement: ET.Element | None, metaelement: ET.Element | None, bild_laden=None):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.inhalt, self.stilelement, self.metaelement = inhalt, stilelement, metaelement
         self.bild_laden = bild_laden or (lambda _name: None)
         self.stile = _Stile()
@@ -106,12 +114,14 @@ class _Leser:
 
     @staticmethod
     def _repeat(node: ET.Element, key: str) -> int:
+        """Wiederholungsanzahl eines Elements, auf das erlaubte Maximum begrenzt."""
         try:
             return max(1, min(MAX_WIEDERHOLUNG, int(node.get(_q(key), "1"))))
         except ValueError:
             return 1
 
     def _seite(self) -> PageSettings:
+        """Seiteneinstellungen aus den Seitenvorlagen."""
         page = PageSettings()
         masters = self.stilelement.find(_q("office:master-styles")) if self.stilelement is not None else None
         if masters is None:
@@ -184,4 +194,5 @@ class _Leser:
 
 
 def _xml(data: bytes) -> ET.Element:
+    """XML sicher aus Bytes lesen."""
     return sicheres_xml(data)

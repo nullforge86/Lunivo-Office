@@ -67,6 +67,7 @@ def im_menue(knopf: dict) -> list[dict]:
 
 
 def _knoepfe(gruppe: dict) -> list[dict]:
+    """Knöpfe der Gruppe ohne Zeilenumbrüche und unbenannte Einträge."""
     return [e for e in gruppe.get("knoepfe", []) if e.get("name") and not e.get("zeilenumbruch")]
 
 

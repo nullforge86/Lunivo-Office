@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def toc_vorgabe() -> Mapping[str, bool | int | str]:
+    """Vorgaben des Inhaltsverzeichnisses."""
     return fest(_k.TOC_VORGABE)

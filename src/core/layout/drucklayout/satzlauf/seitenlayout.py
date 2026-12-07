@@ -24,7 +24,9 @@ from core.layout.drucklayout.grundlagen import BLATT_ABSTAND_PX, FORTLAUFEND, GE
 
 
 class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
+    """Seitenlauf des Textsatzes: setzt Absätze, Tabellen, Fußnoten und Umfluss über Spalten und Seiten."""
     def __init__(self, engine: TextLayoutEngine, dok: Dokument, marken: dict, frei_an: dict | None, optionen: dict | None = None):
+        """Lauf für das Dokument mit Textmessung, Marken, Ankern freier Objekte und Layout-Optionen anlegen."""
         self.engine, self.dok, self.marken = engine, dok, marken
         self.opt = optionen or {}
         self.frei_an = frei_an                      # Absatz-Id → freie Objekte (nur im Hauptfluss)
@@ -50,6 +52,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
 
     # ---- Seiten und Spalten ----
     def neue_seite(self) -> None:
+        """Neue Seite beginnen und Spalten, Ränder und Kopf- und Fußbereich einrichten."""
         oben = 0.0
         if self.erg.seiten:
             letzte = self.erg.seiten[-1]
@@ -63,6 +66,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
         self.spalte, self.y, self.y0, self.leer, self.unten = 0, 0.0, 0.0, True, 0.0
 
     def weiter(self) -> None:
+        """In die nächste Spalte wechseln, sonst auf die nächste Seite."""
         if self.spalte + 1 < len(self.spalten):
             self.spalte += 1
             self.y, self.leer, self.unten = self.y0, True, 0.0
@@ -70,9 +74,11 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
             self.neue_seite()
 
     def breite(self) -> float:
+        """Breite der aktuellen Spalte."""
         return self.spalten[self.spalte][1]
 
     def links(self) -> float:
+        """Linke Kante der aktuellen Spalte."""
         return self.rand_links + self.spalten[self.spalte][0]
 
     def frei(self) -> float:
@@ -80,6 +86,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
         return self.hoehe - self.noten_hoehe(self.noten.get(self.seite.index, []))
 
     def platz_fuer(self, h: float, extra: float = 0.0) -> None:
+        """Weiterschalten, wenn die Höhe ``h`` nicht mehr in die Spalte passt."""
         if self.y + h > self.frei() - extra + 0.01 and not self.leer:
             self.weiter()
 
@@ -90,6 +97,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
             self.y += a
 
     def abschnitt_beginnt(self, nr: int, abschnitt) -> None:
+        """Neuen Abschnitt mit seinen Seiteneinstellungen beginnen."""
         p = abschnitt.seite
         self.abschnitt, self.einr = nr, p
         web = self.opt.get("web")
@@ -126,6 +134,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
     # ---- Blöcke ----
 
     def blocks(self, bloecke: list) -> None:
+        """Blöcke (Absätze, Tabellen, Rahmen) der Reihe nach setzen."""
         for i, b in enumerate(bloecke):
             if isinstance(b, Absatz):
                 self.absatz(b, bloecke[i + 1:i + 5])

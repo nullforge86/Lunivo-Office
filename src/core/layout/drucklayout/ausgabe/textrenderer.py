@@ -51,6 +51,7 @@ def zeichne_zeile(b: RenderTarget, satz: Absatzsatz, zeile: int, rect: Rect, obj
         effekt = lauf.stil.get("effekt")
 
         def _text(t: str, p: Point) -> None:
+            """Textstück an der Position zeichnen, mit oder ohne Effekt."""
             if effekt:
                 zeichne_text_mit_effekt(b, engine_fuer(b), t, p, lauf.schrift, farbe, effekt)
             else:

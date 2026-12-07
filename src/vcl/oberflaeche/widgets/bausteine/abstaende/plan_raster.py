@@ -16,12 +16,14 @@ class PlanRaster(RasterLayout):
     dehnt_nicht = True                                       # das Layout verlangt selbst keinen überzähligen Platz
 
     def __init__(self, eltern: QWidget | None = None):
+        """Baut PlanRaster auf."""
         self._rest: QSpacerItem | None = None
         super().__init__(eltern) if eltern is not None else super().__init__()
         self.setSpacing(0)
 
     # ---- von Unterklassen -------------------------------------------------------------------------------
     def _anordnung(self, breite: int) -> Anordnung:
+        """Plätze der Elemente für die Breite; von Unterklassen zu liefern."""
         raise NotImplementedError
 
     def _vergessen(self, it: QLayoutItem) -> None:
@@ -40,13 +42,16 @@ class PlanRaster(RasterLayout):
         return -1
 
     def count(self) -> int:
+        """Anzahl der Elemente ohne den Platzhalter."""
         return QGridLayout.count(self) - (1 if self._rest is not None else 0)
 
     def itemAt(self, i: int):
+        """Element am Index."""
         j = self._innen(i) if i >= 0 else -1
         return QGridLayout.itemAt(self, j) if j >= 0 else None
 
     def takeAt(self, i: int):                                                          # Qt entnimmt Elemente (gelöschtes Widget, removeWidget)
+        """Element entnehmen."""
         j = self._innen(i) if i >= 0 else -1
         if j < 0:
             return None
@@ -56,6 +61,7 @@ class PlanRaster(RasterLayout):
         return it
 
     def elemente(self) -> list:
+        """Alle Elemente."""
         return [self.itemAt(i) for i in range(self.count())]
 
     def addItem(self, it: QLayoutItem, *gitter) -> None:                               # type: ignore[override]
@@ -78,15 +84,18 @@ class PlanRaster(RasterLayout):
         return it
 
     def element_layout(self, l: QLayout) -> QLayoutItem:
+        """Unterlayout aufnehmen."""
         QGridLayout.addLayout(self, l, 0, 0)
         return l
 
     # ---- Legen ----------------------------------------------------------------------------------------
     @staticmethod
     def _schluessel(it: QLayoutItem):
+        """Eindeutiger Schlüssel eines Elements."""
         return it.widget() or it.layout() or it.spacerItem() or it
 
     def _uebernehmen(self, a: Anordnung) -> None:
+        """Berechnete Anordnung in das Gitter übernehmen."""
         soll = {self._schluessel(it): (r, c, rs, cs, al) for it, r, c, rs, cs, al in a.zellen}
         aendern = False
         for j in range(QGridLayout.count(self)):
@@ -116,26 +125,33 @@ class PlanRaster(RasterLayout):
             self.setVerticalSpacing(a.senkrecht)
 
     def _innen_rest(self) -> int:
+        """Gitterindex des Platzhalters."""
         return next((j for j in range(QGridLayout.count(self)) if QGridLayout.itemAt(self, j) is self._rest), -1)
 
     def setGeometry(self, r) -> None:
+        """Anordnung für die neue Fläche berechnen."""
         m = self.contentsMargins()
         self._uebernehmen(self._anordnung(max(1, r.width() - m.left() - m.right())))
         super().setGeometry(r)
 
     # ---- Maße aus der Anordnung (nicht aus der gerade belegten Zelle) -----------------------------------------
     def hasHeightForWidth(self) -> bool:
+        """Die Höhe hängt von der Breite ab."""
         return True
 
     def heightForWidth(self, breite: int) -> int:
+        """Höhe, die bei dieser Breite benötigt wird."""
         m = self.contentsMargins()
         return self._anordnung(max(1, breite - m.left() - m.right())).hoehe + m.top() + m.bottom()
 
     def minimumHeightForWidth(self, breite: int) -> int:
+        """Mindesthöhe bei der Breite."""
         return self.heightForWidth(breite)
 
     def maximumSize(self) -> QSize:
+        """Keine Größenbegrenzung."""
         return QSize(_MAX, _MAX)
 
     def expandingDirections(self):
+        """Richtungen, in die sich das Layout ausdehnt."""
         return Qt.Orientation(0) if self.dehnt_nicht else super().expandingDirections()

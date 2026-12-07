@@ -8,14 +8,17 @@ from .zustand import UmschlagEingaben
 
 
 def formate() -> tuple[str, ...]:
+    """Verfügbare Umschlagformate."""
     return umschlag_groessen()
 
 
 def masse(e: UmschlagEingaben) -> UmschlagMasse:
+    """Maße des Umschlags aus den Eingaben."""
     return umschlag_masse(e.auftrag())
 
 
 def zum_dokument_hinzufuegen(kennung: int, e: UmschlagEingaben) -> bool:
+    """Umschlag zum Dokument hinzufügen."""
     return umschlag_hinzufuegen(kennung, e.auftrag())
 
 
@@ -25,4 +28,5 @@ def druckausgabe(e: UmschlagEingaben) -> int:
 
 
 def hat_inhalt(e: UmschlagEingaben) -> bool:
+    """Wahr, wenn ein Empfänger eingegeben ist."""
     return bool(e.empfaenger.strip())

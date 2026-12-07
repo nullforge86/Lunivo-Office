@@ -15,6 +15,7 @@ _HOEHEN = {"kurz": HOEHE_LISTE_KURZ, "reiter": HOEHE_LISTE_REITER}
 
 
 def teile_aus_daten(daten: dict, aktionen: Mapping) -> dict[str, QWidget]:
+    """Widgets aus der Datenbeschreibung erzeugen."""
     teile: dict[str, QWidget] = {name: hinweis_label(_t(stichwort) if stichwort else "") for name, stichwort in daten.get("hinweise", {}).items()}
     teile.update({name: _liste(d) for name, d in daten.get("listen", {}).items()})
     teile.update({name: _zeile(d) for name, d in daten.get("zeilenfelder", {}).items()})
@@ -23,6 +24,7 @@ def teile_aus_daten(daten: dict, aktionen: Mapping) -> dict[str, QWidget]:
 
 
 def _liste(daten: dict) -> QListWidget:
+    """Liste aus den Daten."""
     liste = QListWidget()
     liste.setMinimumHeight(_HOEHEN[daten["hoehe"]])
     liste.setAccessibleName(_t(daten["name"]))
@@ -30,6 +32,7 @@ def _liste(daten: dict) -> QListWidget:
 
 
 def _zeile(daten: dict) -> QWidget:
+    """Eingabezeile aus den Daten."""
     feld = zeilenfeld("frei", name=_t(daten["name"]))
     feld.setReadOnly(daten.get("nur_lesen", False))
     return feld

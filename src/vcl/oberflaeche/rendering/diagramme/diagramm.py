@@ -54,10 +54,12 @@ def bild(untertyp: str, titel: str, kategorien: list[str], reihen: dict[str, lis
 
 
 def _kern_bild(d: dict, b: float, h: float, skala: float, geo: dict | None) -> QImage:
+    """Diagramm in der Größe als Bild erzeugen."""
     b, h = max(1, round(b)), max(1, round(h))
     kern_geo: dict = {}
 
     def erzeuge(flaeche: tuple) -> tuple:
+        """Diagramm auf die Rasterfläche zeichnen."""
         rasterbild, teile_geo = diagramm(flaeche, (0, 0, b, h), d, geo is not None)
         kern_geo.update(teile_geo)
         return rasterbild
@@ -72,12 +74,14 @@ NAMEN_QUELLEN = ("zeile1", "spalte_a", "keine")
 
 
 def _namen_aus_spalte_a(kategorien: list[str], reihen: dict, aus: dict) -> tuple[list[str], dict, dict | None]:
+    """Reihennamen aus der ersten Spalte übernehmen."""
     namen = list(reihen)
     neu = {k: [(reihen[n][j] if j < len(reihen[n]) else 0.0) for n in namen] for j, k in enumerate(kategorien)}
     return namen, neu, ({"reihen": aus.get("rubriken", []), "rubriken": aus.get("reihen", [])} if aus else None)
 
 
 def _namen_keine(kategorien: list[str], reihen: dict, aus: dict) -> tuple[list[str], dict, dict | None]:
+    """Reihen und Kategorien durchnummerieren."""
     rn = {n: f"Reihe {i + 1}" for i, n in enumerate(reihen)}
     kn = {k: str(j + 1) for j, k in enumerate(kategorien)}
     return (list(kn.values()), {rn[n]: v for n, v in reihen.items()},
@@ -102,6 +106,7 @@ def bild_aus_daten(d: dict, b: float, h: float, skala: float = 1.0, geo: dict | 
 
 # ---- Diagrammteile (Auswahl, Anklicken) -----------------------------------------------------------------------------------------
 def _legenden_namen(u: str, namen: list[str], kategorien: list[str]) -> list[str]:
+    """Namen für die Legende."""
     return list(kategorien) if ist_kreis(u) else (["Volumen", "Kurs"] if u.startswith("kurs_v") else ["Kurs"]) if u.startswith("kurs") else list(namen)
 
 

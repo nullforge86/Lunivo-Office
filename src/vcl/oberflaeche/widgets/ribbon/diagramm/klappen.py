@@ -27,13 +27,16 @@ def _typ_bild(untertyp: str, groesse: QSize) -> QPixmap:
 def _bild_zeichner(bild: QPixmap):
     """Zeichenfunktion für ``zeilenkachel``: setzt das fertige Bild in das Feld der Zeile."""
     def zeichnen(p: QPainter, feld: QRectF) -> None:
+        """Bild in die Kachel zeichnen."""
         p.drawPixmap(feld, bild, QRectF(bild.rect()))
     return zeichnen
 
 
 class DiagrammKlappen:
     # ---- Diagrammelement hinzufügen ------------------------------------------------------------------------------------------------
+    """Aufklappmenüs des Reiters „Diagramm“."""
     def menue_diagrammElement(self) -> MenueListe:
+        """Klappe der Diagrammelemente."""
         m = MenueListe(self.w)
         m.aboutToShow.connect(lambda: self._dg_elemente_fuellen(m))
         self._dg_elemente_fuellen(m)
@@ -71,6 +74,7 @@ class DiagrammKlappen:
         galerie.gewaehlt.connect(self._dg_aktion)
 
         def zeigen() -> None:
+            """Typengalerie füllen."""
             fw = self._dfw()
             gruppen = fw.typgruppen(symbol) if fw is not None else ()
             if not galerie.knoepfe:

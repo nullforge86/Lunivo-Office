@@ -13,9 +13,11 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import reihe, spalte
 
 
 class _Haken(QWidget):
+    """Block der Kopf- und Fußzeilenoptionen."""
     auffrischen = None
 
     def showEvent(self, ev):                       # beim Einblenden den Stand des Abschnitts holen
+        """Bereitet den Inhalt beim Anzeigen vor."""
         if self.auffrischen:
             self.auffrischen()
         super().showEvent(ev)
@@ -28,6 +30,7 @@ def haken_block(befehle: Callable) -> QWidget:
     kaestchen: dict = {}
 
     def laden() -> None:
+        """Häkchen an den Stand angleichen."""
         fw = befehle()
         stand = {}
         if fw is not None:
@@ -42,6 +45,7 @@ def haken_block(befehle: Callable) -> QWidget:
             k.blockSignals(False)
 
     def umschalten(schluessel: str, an: bool) -> None:
+        """Option umschalten."""
         fw = befehle()
         if fw is None:
             return

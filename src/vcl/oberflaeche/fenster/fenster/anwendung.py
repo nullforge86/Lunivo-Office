@@ -28,7 +28,9 @@ def programm_symbol(anwendung: str = "writer") -> QIcon:
 
 
 class LunivoApplication:
+    """Qt-Anwendung von Lunivo Office."""
     def __init__(self, argv: list[str]):
+        """Baut LunivoApplication auf."""
         self.argv = argv
         self.app = QApplication(argv)
         self.app.setApplicationName(_dienste.programmname())
@@ -49,6 +51,7 @@ class LunivoApplication:
         self.fenster = MainWindow(self.settings)
 
     def start(self) -> int:
+        """Hauptfenster zeigen und die Anwendung starten."""
         win = self.fenster
         win.show()
         dateien = [a for a in self.argv[1:] if not a.startswith("-")]

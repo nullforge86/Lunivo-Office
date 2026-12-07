@@ -14,12 +14,15 @@ from vcl.oberflaeche.widgets.dialoge.dokument.speichern_ordnername import ordner
 
 
 class Ordnernavigation:
+    """Navigation durch Ordner mit Verlauf."""
     def navigation_vorbereiten(self) -> None:
+        """Verlauf anlegen."""
         self._zurueck: list[str] = []
         self._vor: list[str] = []
         self.ordner = ""
 
     def gehe_zu(self, pfad: str, merken: bool = True) -> None:
+        """In einen Ordner wechseln."""
         pfad = os.path.abspath(os.path.expanduser(pfad))
         if not os.path.isdir(pfad):
             return
@@ -37,23 +40,28 @@ class Ordnernavigation:
         """Haken für das Fenster, das auf einen Ordnerwechsel reagieren will."""
 
     def zurueck(self) -> None:
+        """Im Verlauf zurück."""
         if self._zurueck:
             self._vor.append(self.ordner)
             self.gehe_zu(self._zurueck.pop(), merken=False)
 
     def vor(self) -> None:
+        """Im Verlauf vor."""
         if self._vor:
             self._zurueck.append(self.ordner)
             self.gehe_zu(self._vor.pop(), merken=False)
 
     def hoch(self) -> None:
+        """In den übergeordneten Ordner."""
         self.gehe_zu(os.path.dirname(self.ordner))
 
     def ansicht(self, nr: int) -> None:
+        """Ansicht wechseln."""
         self.ansichten.zeige(nr)
         self.leiste.ansicht(nr)
 
     def neuer_ordner(self) -> None:
+        """Neuen Ordner anlegen."""
         name = ordner_name_fragen(self)
         if not name:
             return

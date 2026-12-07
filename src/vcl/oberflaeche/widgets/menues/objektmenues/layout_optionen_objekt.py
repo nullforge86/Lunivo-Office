@@ -25,7 +25,9 @@ UMBRUCH = (("quadrat", "Quadrat"), ("passend", "Passend"), ("transparent", "Tran
 
 
 class LayoutOptionenObjekt(LayoutOptionen):
+    """Layoutoptionen mit Positionswahl für Objekte."""
     def __init__(self, parent=None, art: str = "textfluss", mit_text: bool = False):
+        """Baut LayoutOptionenObjekt auf."""
         super().__init__(parent, art, mit_text)
         self._kopf_mit_schliessen()
         self._kacheln_gross()
@@ -37,6 +39,7 @@ class LayoutOptionenObjekt(LayoutOptionen):
 
     # ---- Kopf mit ✕ ----------------------------------------------------------------------------------------------------------
     def _kopf_mit_schliessen(self) -> None:
+        """Kopf um Schließknopf ergänzen."""
         v = self.layout()
         kopf = v.itemAt(0).widget()
         v.removeWidget(kopf)
@@ -47,6 +50,7 @@ class LayoutOptionenObjekt(LayoutOptionen):
 
     # ---- größere Kacheln -----------------------------------------------------------------------------------------------------
     def _kacheln_gross(self) -> None:
+        """Kacheln vergrößern."""
         v = self.layout()
         alt_zeile, alt_umbruch = self.zeile, self.umbruch
         self.zeile = KachelFeld(spalten=1, groesse=KACHEL, mit_text=False)
@@ -61,10 +65,12 @@ class LayoutOptionenObjekt(LayoutOptionen):
     # ---- Vorwahl der Radios --------------------------------------------------------------------------------------------------
     @property
     def verschieben_wahl(self) -> str | None:
+        """Gewähltes Verschiebeverhalten."""
         return "mit_text" if self.r_mit.isChecked() else "fest" if self.r_fest.isChecked() else None
 
     @verschieben_wahl.setter
     def verschieben_wahl(self, wahl: str | None) -> None:
+        """Verschiebeverhalten anzeigen."""
         for r in (self.r_mit, self.r_fest):
             r.blockSignals(True)
         if wahl is None:

@@ -5,4 +5,5 @@ from vcl.oberflaeche.widgets.ribbon.abschnitte.aktionen import AbschnitteAktione
 
 
 class AbschnitteBandBefehle(AbschnitteAktionen):
+    """Alle Befehle des Reiters „Abschnitte“."""
     pass

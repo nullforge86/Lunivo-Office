@@ -41,46 +41,58 @@ def _ziel_daten(ziel: QuerverweisZiel):
 
 
 def _quelle_von(q) -> Quelle:
+    """Literaturquelle aus einem Wörterbuch mit allen bekannten Feldern."""
     return Quelle(**{f: str(q.get(f, "") or "") for f in _QUELLE_FELDER})
 
 
 class VerweiseBefehle:
+    """Befehle für Beschriftungen, Textmarken, Querverweise, Stichwortverzeichnis, Noten und Literaturquellen eines Dokuments."""
     def __init__(self, kennung: int, einstellungen: Einstellungen | None = None, melder: Melder | None = None):
+        """Befehle für das Dokument mit dieser Kennung anlegen; Einstellungen und Melder sind optional."""
         self._kennung = kennung
         self._einstellungen = einstellungen
         self._melder = melder
 
     def _melden(self, text: str, dauer_ms: int = 4000) -> None:
+        """Meldung für die Oberfläche senden."""
         if self._melder is not None:
             self._melder.melden(Ereignis(Art.MELDUNG, text, {"dauer_ms": dauer_ms}))
 
     def _lesen(self, arbeit):
+        """Wert aus dem Dokument lesen, ohne es zu ändern."""
         return lesen(self._kennung, lambda s: arbeit(Kontext(s)))
 
     def _aendern(self, arbeit):
+        """Änderung am Dokument als einen Schritt ausführen."""
         return ausfuehren(self._kennung, lambda s: arbeit(Kontext(s)))
 
     def _bewegen(self, arbeit):
+        """Schreibmarke oder Auswahl bewegen, ohne das Dokument zu ändern."""
         return bewegen(self._kennung, lambda s: arbeit(Kontext(s)))
 
     # ---- Beschriftung -------------------------------------------------------------------------------------------------------------
     def beschriftung_vorbereiten(self) -> BeschriftungsStart:
+        """Ausgangslage für den Beschriftungsdialog: Beschriftungsart und Platz laut Auswahl."""
         tabelle, auswahl = self._lesen(lambda k: (k.tabelle_an_marke() is not None, k.auswahl_text())) or (False, "")
         objekt = tabelle or _OBJEKT in auswahl
         eigene = verweise_einstellungen.eigene_beschriftungen(self._einstellungen) if self._einstellungen is not None else []
         return BeschriftungsStart(eigene, bool(objekt), "Tabelle" if tabelle else "Abbildung")
 
     def naechste_nummer(self, label: str, zahl: str) -> str:
+        """Nächste Nummer der Beschriftungsart in der gewählten Zahlenart."""
         return self._lesen(lambda k: beschriftung.naechste_nummer(k, label, zahl)) or ""
 
     def eigene_beschriftungen_speichern(self, eigene: Sequence[str]) -> None:
+        """Selbst angelegte Beschriftungsarten in den Einstellungen speichern."""
         if self._einstellungen is not None:
             verweise_einstellungen.eigene_beschriftungen_setzen(self._einstellungen, eigene)
 
     def beschriftung_einfuegen(self, label: str, oben: bool, nach: str | None, ohne: bool, zahl: str) -> None:
+        """Beschriftung einfügen, oberhalb oder unterhalb des Objekts."""
         self._aendern(lambda k: beschriftung.beschriftung_einfuegen(k, label, "", oben, nach=nach, ohne_bezeichnung=ohne, zahl=zahl))
 
     def beschriftungen_liste(self) -> tuple[Beschriftung, ...]:
+        """Alle Beschriftungen des Dokuments."""
         return tuple(Beschriftung(x["label"], x["text"], x["pos"], x["block"]) for x in self._lesen(beschriftung.beschriftungen_liste) or ())
 
     # ---- Verzeichnisse ------------------------------------------------------------------------------------------------------------
@@ -89,6 +101,7 @@ class VerweiseBefehle:
         return self._aendern(lambda k: verzeichnis.verzeichnis_einfuegen(k, art, dict(opt) if opt is not None else None)) or 0
 
     def verzeichnis_aktualisieren(self, art: str, fehlt_meldung: str) -> None:
+        """Verzeichnis dieser Art aktualisieren; fehlt es, wird die Meldung gezeigt."""
         if not self._lesen(lambda k: verzeichnis.vorhanden(k.sitzung.dokument, art)):
             self._melden(fehlt_meldung)
             return
@@ -100,22 +113,28 @@ class VerweiseBefehle:
 
     # ---- Textmarken ---------------------------------------------------------------------------------------------------------------
     def textmarken_liste(self, versteckte: bool = True) -> tuple[Textmarke, ...]:
+        """Alle Textmarken des Dokuments, auf Wunsch ohne versteckte."""
         return tuple(Textmarke(x["name"], x["von"], x["bis"]) for x in self._lesen(lambda k: textmarke.lesezeichen_liste(k, versteckte=versteckte)) or ())
 
     def lesezeichen_namen(self, versteckte: bool = False) -> tuple[str, ...]:
+        """Namen der Lesezeichen."""
         return tuple(m.name for m in self.textmarken_liste(versteckte))
 
     @staticmethod
     def lesezeichen_name_gueltig(name: str) -> bool:
+        """Wahr, wenn der Name als Lesezeichenname erlaubt ist."""
         return textmarke.lesezeichen_name_gueltig(name)
 
     def lesezeichen_setzen(self, name: str) -> bool:
+        """Lesezeichen an der Auswahl setzen; wahr bei Erfolg."""
         return bool(self._aendern(lambda k: textmarke.lesezeichen_setzen(k, name)))
 
     def lesezeichen_loeschen(self, name: str) -> None:
+        """Lesezeichen löschen."""
         self._aendern(lambda k: textmarke.lesezeichen_loeschen(k, name))
 
     def lesezeichen_gehe(self, name: str) -> bool:
+        """Zum Lesezeichen springen; wahr, wenn es existiert."""
         return bool(self._bewegen(lambda k: textmarke.lesezeichen_gehe(k, name)))
 
     # ---- Querverweis --------------------------------------------------------------------------------------------------------------
@@ -133,14 +152,17 @@ class VerweiseBefehle:
         return self._aendern(lambda k: querverweis.marke_sichern(k, _ziel_daten(ziel))) or ""
 
     def querverweis_einfuegen(self, ziel: QuerverweisZiel, wie: str, link: bool, oben_unten: bool) -> None:
+        """Querverweis auf das Ziel einfügen."""
         self._aendern(lambda k: querverweis.querverweis_einfuegen(k, _ziel_daten(ziel), wie, link=link, oben_unten=oben_unten))
 
     # ---- Index --------------------------------------------------------------------------------------------------------------------
     def index_vorbereiten(self) -> IndexStart:
+        """Ausgangslage für den Indexdialog: markierter Text und vorhandene Lesezeichen."""
         text = (self._lesen(lambda k: k.auswahl_text()) or "").strip()
         return IndexStart(text, self.lesezeichen_namen(), bool(text))
 
     def index_markieren(self, eintrag: IndexEintrag, alle: bool) -> int:
+        """Indexeintrag setzen, bei ``alle`` an allen Fundstellen; liefert die Zahl der Einträge."""
         e = Eintrag(**{f: getattr(eintrag, f) for f in ("haupt", "unter", "lesung", "lesung_unter", "siehe", "marke", "fett", "kursiv")})
         n = self._aendern(lambda k: stichwort.index_eintragen(k, e, alle)) or 0
         self._melden(f"{n} Indexeintrag markiert." if n == 1 else f"{n} Indexeinträge markiert." if n else "Bitte Text markieren oder in ein Wort klicken.")
@@ -148,9 +170,11 @@ class VerweiseBefehle:
 
     # ---- Gliederung und Noten -------------------------------------------------------------------------------------------------------
     def gliederungsebene(self) -> int:
+        """Gliederungsebene des Absatzes an der Schreibmarke."""
         return int(self._lesen(lambda k: k.absatzformat().get("gliederungsebene") or 0) or 0)
 
     def note_springen(self, delta: int, art: str, titel: str) -> None:
+        """Zur nächsten oder vorigen Note springen; ohne Ziel kommt eine Meldung."""
         ziel = self._bewegen(lambda k: k.springe([n for n in k.noten_stellen() if art is None or n["art"] == art], delta))
         if ziel is None:
             self._melden(f"Im Dokument gibt es keine {titel}.", 3000)
@@ -161,6 +185,7 @@ class VerweiseBefehle:
         return tuple(dict(q) for q in self._lesen(lambda k: k.quellen) or ())
 
     def _quelle_roh(self, tag: str):
+        """Rohdaten der Quelle mit diesem Kennzeichen; ``None``, wenn es sie nicht gibt."""
         return next((q for q in self._quellen_roh() if q["tag"] == tag), None)
 
     def quellen(self) -> tuple[Quelle, ...]:
@@ -173,26 +198,32 @@ class VerweiseBefehle:
         return literatur_eintrag(q, self.zitierweise()) if q is not None else ""
 
     def zitierweise(self) -> str:
+        """Zitierweise des Dokuments; Standard APA."""
         return self._lesen(lambda k: k.zitierweise) or "APA"
 
     def zitierweise_setzen(self, name: str) -> None:
+        """Zitierweise des Dokuments setzen."""
         self._aendern(lambda k: k.sitzung.eigenschaft_setzen("zitierweise", name))
 
     def quelle_neu(self, *, typ: str, autor: str, titel: str, jahr: str, verlag: str, ort: str, url: str) -> None:
+        """Neue Literaturquelle anlegen."""
         q = {"autor": autor, "titel": titel, "jahr": jahr, "verlag": verlag, "ort": ort, "url": url, "typ": typ}
         q["tag"] = quellen_kurzname(self._quellen_roh(), q)
         self._aendern(lambda k: k.sitzung.quelle_setzen(q))
 
     def quelle_aendern(self, tag: str, *, typ: str, autor: str, titel: str, jahr: str, verlag: str, ort: str, url: str) -> None:
+        """Felder einer Literaturquelle ändern."""
         q = self._quelle_roh(tag)
         if q is not None:
             werte = {"autor": autor, "titel": titel, "jahr": jahr, "verlag": verlag, "ort": ort, "url": url, "typ": typ}
             self._aendern(lambda k: k.sitzung.quelle_setzen({**q, **werte}))
 
     def quelle_entfernen(self, tag: str) -> None:
+        """Literaturquelle löschen."""
         self._aendern(lambda k: k.sitzung.quelle_loeschen(tag))
 
     def zitat_einfuegen(self, tag: str) -> None:
+        """Zitat der Quelle einfügen."""
         q = self._quelle_roh(tag)
         if q is not None:
             self._aendern(lambda k: zitat_einfuegen(k, q))

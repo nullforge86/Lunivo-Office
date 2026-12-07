@@ -20,13 +20,16 @@ _PT = 72.0                                                   # Punkt je Inch
 
 
 def _still(x, wert, setter: str) -> None:
+    """Wert ohne Signale setzen."""
     x.blockSignals(True); getattr(x, setter)(wert); x.blockSignals(False)
 
 
 class TextfeldAbschnitt(Abschnitt):
+    """Abschnitt mit den Textfeldoptionen."""
     geaendert = Signal()
 
     def __init__(self, parent=None):
+        """Baut TextfeldAbschnitt auf."""
         super().__init__("Ausrichtung")
         self.vertikal, self.richtung = Auswahlfeld(), Auswahlfeld()
         for k, n in diagramm_vertikal_ausrichtungen():
@@ -58,6 +61,7 @@ class TextfeldAbschnitt(Abschnitt):
         self.knopf.setChecked(True)
 
     def freigeben(self, raender: bool, gerade: bool) -> None:
+        """Felder freigeben."""
         for x in (*self.raender.values(), self.anpassen, self.umbruch, *self._rand_texte):
             x.setEnabled(raender)
         self.gerade.setEnabled(gerade)
@@ -73,6 +77,7 @@ class TextfeldAbschnitt(Abschnitt):
             _still(x, w, "setChecked")
 
     def werte(self) -> dict:
+        """Einstellungen des Textfelds."""
         return {"vertikal": self.vertikal.currentData(), "richtung": self.richtung.currentData(), "winkel": self.winkel.value(),
                 "anpassen": self.anpassen.isChecked(), "umbruch": self.umbruch.isChecked(), "gerade": self.gerade.isChecked(),
                 "raender": {k: round(x.value() * _PT, 2) for k, x in self.raender.items()}}

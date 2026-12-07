@@ -30,6 +30,7 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
 
     def __init__(self, parent, titel: str, startpfad: str, typen: list[tuple], vorwahl: str, oeffnen: bool = False,
                  mehrere: bool = False):
+        """Baut SpeichernFenster auf."""
         super().__init__(parent)
         self.huelle_einrichten(titel)
         self.typen = list(typen)
@@ -79,33 +80,40 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
 
     @property
     def name(self):
+        """Feld für den Dateinamen."""
         return self.fuss.name
 
     @property
     def typ(self):
+        """Feld für den Dateityp."""
         return self.fuss.typ
 
     @property
     def modell(self):
+        """Dateimodell."""
         return self.ansichten.modell
 
     @property
     def endung(self) -> str:
+        """Endung des gewählten Typs."""
         return self.typ.currentData() or ""
 
     # ---- Navigation: ``Ordnernavigation`` ----------------------------------------------------------------------------------
     def ordner_gewechselt(self, pfad: str) -> None:
+        """Anzeige nach Ordnerwechsel anpassen."""
         if self.nur_ordner:
             self.name.setEditText(pfad)
 
     # ---- Dateien -----------------------------------------------------------------------------------------------------------
     def _filter_setzen(self) -> None:
+        """Dateifilter nach dem Typ setzen."""
         if self.nur_ordner:
             return
         muster = self._muster[self.typ.currentIndex()] if 0 <= self.typ.currentIndex() < len(self._muster) else []
         self.modell.setNameFilters([] if "*" in muster else muster)
 
     def _typ_gewechselt(self) -> None:
+        """Auf geänderten Dateityp reagieren."""
         self._filter_setzen()
         if self.oeffnen:
             return
@@ -115,18 +123,21 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
             self.name.setEditText(stamm + self.endung)
 
     def _angeklickt(self, idx: QModelIndex) -> None:
+        """Angeklickten Eintrag übernehmen."""
         if self.nur_ordner:
             self.name.setEditText(self.modell.filePath(idx))
         elif not self.modell.isDir(idx):
             self.name.setEditText(self.modell.fileName(idx))
 
     def _auswahl_geaendert(self, *_a) -> None:
+        """Namen der Auswahl ins Namensfeld schreiben."""
         ansicht = self.ansichten.widget.currentWidget()
         namen = [self.modell.fileName(i) for i in ansicht.selectionModel().selectedRows() if not self.modell.isDir(i)]
         if len(namen) > 1:
             self.name.setEditText(" ".join(f"\"{n}\"" for n in namen))
 
     def _doppelklick(self, idx: QModelIndex) -> None:
+        """Ordner betreten oder Datei bestätigen."""
         if self.modell.isDir(idx):
             self.gehe_zu(self.modell.filePath(idx))
         else:
@@ -156,6 +167,7 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
             self._speicherort_bestaetigen(text)
 
     def _warnen(self, text: str) -> None:
+        """Warnung zeigen."""
         QMessageBox.warning(self, self.windowTitle(), text)
 
     def _hinein(self, ordner: str) -> None:
@@ -164,6 +176,7 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
         self.name.setEditText("")
 
     def _oeffnen_bestaetigen(self, text: str) -> None:
+        """Dateien zum Öffnen prüfen und übernehmen."""
         namen = re.findall(r'"([^"]+)"', text) or [text]
         pfade = [os.path.join(self.ordner, os.path.expanduser(n)) if not os.path.isabs(os.path.expanduser(n)) else os.path.expanduser(n)
                  for n in namen]
@@ -179,6 +192,7 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
         self.accept()
 
     def _ordner_bestaetigen(self, text: str) -> None:
+        """Ordner prüfen und übernehmen."""
         ziel = os.path.expanduser(text) if os.path.isabs(os.path.expanduser(text)) else os.path.join(self.ordner, text)
         if not os.path.isdir(ziel):
             self._warnen(_t("speichern.den_ordner_0_gibt_es_nicht").format(ziel))
@@ -187,6 +201,7 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
         self.accept()
 
     def _speicherort_bestaetigen(self, text: str) -> None:
+        """Speicherort prüfen und übernehmen."""
         ziel = os.path.join(self.ordner, os.path.expanduser(text)) if not os.path.isabs(text) else text
         if os.path.isdir(ziel):
             self._hinein(ziel)
@@ -211,7 +226,9 @@ class SpeichernFenster(FensterHuelle, Ordnernavigation, QDialog):
         return frage.clickedButton() is ersetzen
 
     def ergebnis(self) -> tuple[str, str] | None:
+        """Gewählter Pfad."""
         return self._ergebnis
 
     def dateien(self) -> list[str]:
+        """Gewählte Dateien."""
         return list(self._dateien)

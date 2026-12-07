@@ -73,7 +73,9 @@ def werte_an_marke(editor) -> dict:
 
 
 class AbsatzDialog(PanelFaehig, QDialog):
+    """Dialog für die Absatzformatierung."""
     def __init__(self, parent=None, werte: dict | None = None, *, umfang: str = "text"):
+        """Baut AbsatzDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Absatz")
         self.resize(*GROESSE_FENSTER_ABSATZ)
@@ -156,6 +158,7 @@ class AbsatzDialog(PanelFaehig, QDialog):
         self._neu()
 
     def setze(self, w: dict) -> None:
+        """Felder mit den Werten füllen."""
         self.ausr.setCurrentIndex(max(0, self.ausr.findData(w["ausr"])))
         (self.r_rtl if w["rtl"] else self.r_ltr).setChecked(True)
         self.ebene.setCurrentIndex(max(0, self.ebene.findData(w["ebene"])))
@@ -181,6 +184,7 @@ class AbsatzDialog(PanelFaehig, QDialog):
         self._zeilenart()
 
     def _zeilenart(self, *_) -> None:
+        """Gewählte Art des Zeilenabstands."""
         art, f = tuple(self.zeilen_art.currentData())
         if art == "faktor" and f:
             self.zeilen.setValue(f)
@@ -189,10 +193,12 @@ class AbsatzDialog(PanelFaehig, QDialog):
         self._neu()
 
     def _neu(self) -> None:
+        """Felder freigeben und Vorschau nachführen."""
         self.sonder_mass.setEnabled(self.sonder.currentData() != "keiner")
         self.vorschau.update()
 
     def werte(self) -> dict:
+        """Eingaben des Dialogs."""
         s = self.sonder.currentData()
         m = self.sonder_mass.value()
         art = tuple(self.zeilen_art.currentData())[0]
@@ -205,15 +211,18 @@ class AbsatzDialog(PanelFaehig, QDialog):
         return w
 
     def _opt(self) -> dict:
+        """Optionen zum Textfluss."""
         o = dict(getattr(self, "_opt_alt", {}))
         o.update({k: c.isChecked() for k, c in self.cb.items()})
         o.update(rest_einzug=self.rest_einzug.isChecked(), raster=self.raster.isChecked(), textausr=self.textausr.currentData())
         return o
 
     def _tabstopps(self) -> None:
+        """Tabstoppdialog öffnen."""
         d = TabstoppDialog(self, self._tabs, self._tab_standard)
 
         def fertig() -> None:
+            """Tabstopps übernehmen."""
             self._tabs = d.stopps()
             if d.standard_abstand():
                 self._tab_standard = d.standard_abstand()

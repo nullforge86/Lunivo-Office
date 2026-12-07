@@ -16,7 +16,9 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
 
 class NavigationAenderungen:
+    """Seiten Änderungen und Noten der Seitenleiste."""
     def _bau_aenderungen(self) -> PanelRahmen:
+        """Seite Änderungen aufbauen."""
         m = MenueListe(self)
         m.eintrag("Alle Änderungen annehmen", lambda: self._befehl("aenderungenUebernehmen"))
         m.eintrag("Alle Änderungen ablehnen", lambda: self._befehl("aenderungenVerwerfen"))
@@ -33,17 +35,20 @@ class NavigationAenderungen:
         return r
 
     def _befehl(self, name: str) -> None:
+        """Befehl des Fensters ausführen."""
         if self.fenster is not None:
             self.fenster.befehle.tun(name)
             self.aktualisieren()
 
     def _verfolgen_zeigen(self) -> None:
+        """Stand der Nachverfolgung anzeigen."""
         an = bool(self.fenster.befehle.zustand("verfolgen")) if self.fenster is not None else False
         self.verfolgen_knopf.setChecked(an)
         self.verfolgen_knopf.setText("an" if an else "aus")
         eigenschaft(self.verfolgen_knopf, rolle="schalter_an")
 
     def _bau_noten(self) -> PanelRahmen:
+        """Seite Noten aufbauen."""
         r = PanelRahmen(TITEL["noten"])
         zeile = _reihe("standard")
         for text, befehl in (("＋ Fußnote", "fussnote"), ("＋ Endnote", "endnote")):
@@ -58,6 +63,7 @@ class NavigationAenderungen:
 
     @staticmethod
     def _karte(titel: str, text: str, farbe: str, kopf_rechts: str = "") -> tuple[QFrame, RasterSpalte]:
+        """Karte für einen Eintrag."""
         k = rahmen("flach", name="sKarte")
         als_karte(k, "kompakt")
         v = _spalte("panel", k)
@@ -72,6 +78,7 @@ class NavigationAenderungen:
         return k, v
 
     def _aenderungen_und_noten(self) -> None:
+        """Karten neu aufbauen."""
         for kk in self._aend_karten + self._noten_karten:
             kk.hide(); kk.setParent(None); kk.deleteLater()
         self._aend_karten, self._noten_karten = [], []
@@ -107,5 +114,6 @@ class NavigationAenderungen:
         self._noten_leer.setVisible(not self._noten_karten)
 
     def _aend_aktion(self, name: str, daten: dict) -> None:
+        """Aktion einer Änderungskarte ausführen."""
         if self.aktion is not None:
             self.aktion(name, daten)

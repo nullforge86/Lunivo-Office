@@ -1,3 +1,4 @@
+"""Zeichnet Sprechblasen für Kommentare."""
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
@@ -18,6 +19,7 @@ def sprechblase_zeichnen(p: QPainter, bl: Sprechblase, r: QRectF, font: BlasenSc
     katalog = SBW_katalog()
 
     def farbe(c: QColor) -> tuple:
+        """Farbe als RGBA-Tupel."""
         return c.red(), c.green(), c.blue(), c.alpha()
     farben = (farbe(pal.color(QPalette.Button)), farbe(pal.color(QPalette.Mid)), farbe(pal.color(QPalette.ButtonText)))
     fb = QColor(bl.farbe)

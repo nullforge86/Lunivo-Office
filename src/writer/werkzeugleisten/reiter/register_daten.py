@@ -10,6 +10,7 @@ STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3
 
 
 def lade_register() -> dict:
+    """Register der Reiter aus der Ressourcendatei laden."""
     with open(os.path.join(pfade.RESSOURCEN, "register.json"), encoding="utf-8") as fh:
         d = json.load(fh)
     # Start ▸ Stile: Startknopf für „Formatvorlagen verwalten“ (alt: Dialog unter „Neue Formatvorlage“)

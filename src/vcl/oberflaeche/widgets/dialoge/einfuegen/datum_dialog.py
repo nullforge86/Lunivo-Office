@@ -15,6 +15,7 @@ class DatumDialog(PanelFaehig, QDialog):
     """Wie die Vorlage: links „Verfügbare Formate“, rechts „Sprache“, darunter „Automatisch aktualisieren“ (dann als Datumsfeld)."""
 
     def __init__(self, parent, sprache: str = "de_DE"):
+        """Baut DatumDialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
         self.setWindowTitle("Datum und Uhrzeit")
@@ -38,15 +39,18 @@ class DatumDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _loc(self) -> str:
+        """Gewählte Sprache."""
         return self.sprache.currentData()
 
     def _fuellen(self, *_):
+        """Datumsformate auflisten."""
         self.liste.clear()
         for fmt in DATUM_SPRACHEN[self._loc()][1]:
             it = QListWidgetItem(datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
         self.liste.setCurrentRow(0)
 
     def ergebnis(self) -> str:
+        """Gewählter Datumstext."""
         it = self.liste.currentItem()
         return it.text() if it else ""
 
@@ -60,6 +64,7 @@ class DatumDialog(PanelFaehig, QDialog):
     """Wie die Vorlage: links „Verfügbare Formate“, rechts „Sprache“, darunter „Automatisch aktualisieren“ (dann als Datumsfeld)."""
 
     def __init__(self, parent, sprache: str = "de_DE"):
+        """Baut den Datumsdialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QCheckBox
         self.setWindowTitle("Datum und Uhrzeit")
@@ -83,15 +88,18 @@ class DatumDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _loc(self) -> str:
+        """Gewählte Sprache."""
         return self.sprache.currentData()
 
     def _fuellen(self, *_):
+        """Datumsformate auflisten."""
         self.liste.clear()
         for fmt in DATUM_SPRACHEN[self._loc()][1]:
             it = QListWidgetItem(datum_text(fmt, self._loc())); it.setData(Qt.UserRole, fmt); self.liste.addItem(it)
         self.liste.setCurrentRow(0)
 
     def ergebnis(self) -> str:
+        """Gewählter Datumstext."""
         it = self.liste.currentItem()
         return it.text() if it else ""
 

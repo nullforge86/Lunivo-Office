@@ -26,15 +26,19 @@ class _BildFormat:
     """Maße eines Bildes im Text (die Fenster fragen ``width()``, ``height()`` und ``name()``)."""
 
     def __init__(self, o):
+        """Baut _BildFormat auf."""
         self._o = o
 
     def width(self) -> float:
+        """Breite des Bilds."""
         return self._o.breite
 
     def height(self) -> float:
+        """Höhe des Bilds."""
         return self._o.hoehe
 
     def name(self) -> str:
+        """Ressourcenname des Bilds."""
         return self._o.ressource
 
 
@@ -44,11 +48,13 @@ class KernObjekte:
     # ---- Auswahl ---------------------------------------------------------------------------------------------------------------------------
     @property
     def _frei_sel(self):
+        """Gewähltes freies Objekt."""
         oid = self.ansicht.gewaehltes_objekt
         return ("o", oid) if oid is not None and _bearbeiten.dok_objekt(self.kennung, oid) is not None else None
 
     @_frei_sel.setter
     def _frei_sel(self, wert) -> None:
+        """Objektauswahl setzen."""
         neu = wert[1] if wert else None
         if neu != self.ansicht.gewaehltes_objekt:
             self.ansicht.gewaehltes_objekt = neu
@@ -69,6 +75,7 @@ class KernObjekte:
         return ("text", i) if i is not None else None
 
     def objekt_art(self) -> str | None:
+        """Art des gewählten Objekts."""
         o = self.objekt_gewaehlt()
         return o.art if o is not None else None
 
@@ -78,6 +85,7 @@ class KernObjekte:
         return _BildFormat(i) if i is not None else None
 
     def _bild_cursor(self):
+        """Gewähltes Objekt in der Textzeile."""
         return self.inline_gewaehlt()
 
     def _frei_liste(self) -> list:
@@ -196,6 +204,7 @@ class KernObjekte:
         return None
 
     def inline_waehlen(self, objekt_id: int) -> None:
+        """Objekt in der Textzeile auswählen."""
         pos = _bearbeiten.dok_objekt_position(self.kennung, objekt_id)
         if pos is not None:
             ST.auswahl_setzen(self.kennung, pos, Stelle(pos.absatz_id, pos.versatz + 1))
@@ -204,12 +213,14 @@ class KernObjekte:
 
     # ---- Befehle ---------------------------------------------------------------------------------------------------------------------------
     def objekt_drehen(self, grad: float) -> bool:
+        """Objekt drehen."""
         o = self.objekt_gewaehlt()
         if o is None:
             return False
         return self.objekt_setzen(o.id, daten={**o.daten, "dreh": (float(o.daten.get("dreh", 0.0)) + grad) % 360.0})
 
     def objekt_spiegeln(self, waagerecht: bool) -> bool:
+        """Objekt spiegeln."""
         o = self.objekt_gewaehlt()
         if o is None:
             return False
@@ -262,6 +273,7 @@ class KernObjekte:
         a.nach_zeichnen = self.freiform_zeichnen
 
         def nachfuehren(*_):
+            """Offenes Eingabefeld nachführen."""
             if getattr(self, "_frei_edit", None) is not None:
                 TE.edit_platzieren(self)
         a.zoomChanged.connect(nachfuehren)
@@ -281,6 +293,7 @@ class KernObjekte:
 
     @staticmethod
     def _frei_abbilden(r, a: dict, rr):
+        """Rechteck auf den neuen Rahmen abbilden."""
         return abbilden(r, a, rr)
 
     def teil_klick(self, pos) -> None:
@@ -294,23 +307,28 @@ class KernObjekte:
         return FB.aktiv(self) and FB.maus(self, ev, art)
 
     def freiform_taste(self, ev) -> bool:
+        """Taste an die Punktbearbeitung geben."""
         return FB.taste(self, ev)
 
     def freiform_zeichnen(self, p) -> None:
+        """Punkte der Freiform zeichnen."""
         if FB.aktiv(self):
             t = FB._eintrag(self)
             if t is not None:
                 FB.zeichnen(self, p, t[2], t[1])
 
     def objekt_gedreht(self, objekt_id: int, winkel: float) -> None:
+        """Drehwinkel eines Objekts übernehmen."""
         o = _bearbeiten.dok_objekt(self.kennung, objekt_id)
         if o is not None:
             self.objekt_setzen(objekt_id, daten={**o.daten, "dreh": float(winkel) % 360.0})
 
     def inline_groesse(self, objekt_id: int, breite: float, hoehe: float) -> None:
+        """Größe eines Objekts in der Zeile setzen."""
         self.inline_aendern(objekt_id, breite=breite, hoehe=hoehe)
 
     def objekt_art_von(self, art: str, objekt_id: int):
+        """Art eines Objekts."""
         if art == "frei":
             o = _bearbeiten.dok_objekt(self.kennung, objekt_id)
             return o.art if o is not None else None

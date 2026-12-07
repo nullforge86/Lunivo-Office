@@ -9,4 +9,5 @@ from vcl.oberflaeche.widgets.ribbon.tabellentools.zustaende import TabellenTools
 
 
 class TabellenToolsBandBefehle(TabellenToolsAktionen, TabellenToolsZustaende, TabellenToolsKlappen):
+    """Alle Befehle des Reiters „Tabellenlayout“."""
     pass

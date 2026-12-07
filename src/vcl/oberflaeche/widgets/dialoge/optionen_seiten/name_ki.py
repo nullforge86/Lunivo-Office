@@ -26,6 +26,7 @@ class NameKiSeiten:
 
 
     def _name_ki(self, titel):
+        """Seite mit Name und KI-Grundangaben."""
         p = _Seite(self.w, titel)
         f = p.gruppe(_t("optionen.name_ki.wer_schreibt"))
         f.addRow(_t("optionen.name_ki.name"), p.eingabe("benutzer/name", _t("optionen.name_ki.name_autor_in_docx_dokumenten")))

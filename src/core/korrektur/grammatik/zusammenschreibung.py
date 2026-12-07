@@ -4,6 +4,7 @@ from core.korrektur.woerterbuecher import GROSS_ANFANG, TRENN_KURZ, WORT_MUSTER,
 
 
 def trenne_zusammen(wort):
+    """Wort in zwei Wörterbuchwörter teilen; ``None``, wenn das nicht geht."""
     woerter = lade_woerter()
     if not woerter:
         return None
@@ -28,6 +29,7 @@ def trenne_zusammen(wort):
 
 
 def pruefe_zusammengeschrieben(text, funde):
+    """Falsch zusammengeschriebene Wörter finden und Funde ergänzen."""
     for m in WORT_MUSTER.finditer(text):
         wort = m.group(0)
         getrennt = trenne_zusammen(wort)

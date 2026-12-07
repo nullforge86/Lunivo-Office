@@ -17,6 +17,7 @@ def orte_anmelden(ressourcen: str, vorlagen: Callable[[], str], schriften: Calla
 
 
 def _angemeldet() -> None:
+    """Fehler, wenn die Orte (Ressourcen, Vorlagen, Schriften) noch nicht angemeldet sind."""
     if _ressourcen is None or _vorlagen is None or _schriften is None:
         raise RuntimeError("Die Orte des Kerns sind nicht angemeldet: zuerst ``framework`` importieren (``framework.dokumentverwaltung.kerndienste.kernorte``).")
 

@@ -6,6 +6,7 @@ from framework.schnittstellen.datentypen import Menueeintrag
 
 
 def wortextras_menue() -> tuple[Menueeintrag, ...]:
+    """Menüeinträge der Wortextras."""
     return _befehle.MENUE
 
 

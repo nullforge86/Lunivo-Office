@@ -20,6 +20,7 @@ class TabellenEigenschaftenDialog(PanelFaehig, QDialog):
     ``rahmen``: öffnet „Rahmen und Schattierung“ (``None``: ohne diesen Knopf)."""
 
     def __init__(self, parent, stand, *, breiten, hoehen, rahmen=None):
+        """Baut TabellenEigenschaftenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Tabelleneigenschaften")
         v = spalte("standard", self)
@@ -47,6 +48,7 @@ class TabellenEigenschaftenDialog(PanelFaehig, QDialog):
             seite.zeigen()
 
     def werte(self) -> dict:
+        """Werte aller Reiter."""
         if self._breitenfeld is not None:
             self._breitenfeld.merken()
         return {**self.tabelle.werte(), **self.zeile.werte(), **self.zelle.werte(), **self.alternativtext.werte(),

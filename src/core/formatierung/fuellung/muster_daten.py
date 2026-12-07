@@ -18,14 +18,17 @@ _VON_OOXML = {o: k for k, _n, o in MUSTER}
 
 
 def name_von(schluessel: str) -> str:
+    """Anzeigename des Musters."""
     return _NAME.get(schluessel, schluessel)
 
 
 def ooxml_von(schluessel: str) -> str:
+    """OOXML-Name des Musters; Standard ``clear``."""
     return _OOXML.get(schluessel, "clear")
 
 
 def schluessel_von_ooxml(wert: str | None) -> str | None:
+    """Mustername aus dem OOXML-Wert; ``None``, wenn unbekannt."""
     return _VON_OOXML.get(wert or "")
 
 
@@ -45,10 +48,12 @@ def an(schluessel: str, x: int, y: int) -> bool:
 
 
 def als_text(schluessel: str, muster: str, fuell: str | None) -> str:
+    """Mustereinstellung als Text für die Speicherung."""
     return f"{schluessel}|{muster}|{fuell or ''}"
 
 
 def aus_text(text: str | None) -> tuple[str, str, str | None] | None:
+    """Mustereinstellung aus dem Text; ``None``, wenn leer."""
     if not text:
         return None
     t = text.split("|")

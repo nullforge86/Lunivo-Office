@@ -16,6 +16,7 @@ class _Abbruch(Exception):
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
@@ -41,10 +42,12 @@ def schritt_abbrechen(kennung: int) -> None:
 
 
 def rueckgaengig(kennung: int) -> bool:
+    """Letzten Schritt rückgängig machen."""
     return bool(_sitzung(kennung).rueckgaengig())
 
 
 def wiederholen(kennung: int) -> bool:
+    """Rückgängig gemachten Schritt wiederholen."""
     return bool(_sitzung(kennung).wiederholen())
 
 
@@ -70,10 +73,12 @@ def vorschau_beenden(kennung: int, schritte: int) -> None:
 
 
 def nachverfolgen(kennung: int) -> bool:
+    """Wahr, wenn Änderungen nachverfolgt werden."""
     return bool(_sitzung(kennung).nachverfolgen)
 
 
 def nachverfolgen_setzen(kennung: int, an: bool) -> None:
+    """Änderungsverfolgung ein- oder ausschalten."""
     _sitzung(kennung).nachverfolgen = bool(an)
 
 
@@ -83,6 +88,7 @@ def dokument_geaendert(kennung: int) -> bool:
 
 
 def als_gespeichert_merken(kennung: int) -> None:
+    """Aktuellen Stand als gespeichert vermerken."""
     _sitzung(kennung).als_gespeichert_merken()
 
 

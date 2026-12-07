@@ -49,6 +49,7 @@ def sperre_oeffnen(datei: str) -> int:
 
 
 def sperre_freigeben(fd: int) -> None:
+    """Dateisperre freigeben und die Datei schließen."""
     try:
         if fcntl is not None:
             fcntl.flock(fd, fcntl.LOCK_UN)

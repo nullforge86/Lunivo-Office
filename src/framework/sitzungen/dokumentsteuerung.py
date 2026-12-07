@@ -25,6 +25,7 @@ ANZEIGE = "anzeige_geaendert"            # Markup oder Verfolgen umgeschaltet: d
 
 @dataclass
 class _Datensatz:
+    """Eine offene Sitzung mit ihren Zusatzangaben."""
     sitzung: Bearbeitungssitzung
     meta: dict
     page: object
@@ -38,12 +39,15 @@ class _Datensatz:
 
 
 class Sitzung:
+    """Verwaltet alle offenen Dokumente: Anlegen, Öffnen, Aktivieren, Schließen und Zustände wie Markup und Nur-Lesen."""
     def __init__(self) -> None:
+        """Leere Verwaltung ohne offene Dokumente anlegen."""
         self._sitzungen: dict[int, _Datensatz] = {}             # privat: Kern-Dokumente bleiben im Framework
         self._aktiv: int | None = None
         self._naechste = 1
 
     def neu(self, grundschrift: tuple[str, float] | None = None) -> int:
+        """Neues leeres Dokument anlegen; liefert seine Kennung."""
         dokument = neues_dokument()
         if grundschrift is not None:
             dokument.standardformat = {"schrift": grundschrift[0], "groesse_pt": float(grundschrift[1])}
@@ -51,6 +55,7 @@ class Sitzung:
         return self._anlegen(dokument, meta, None)
 
     def oeffnen_datei(self, pfad: str, kennwort: str | None = None) -> Geoeffnet:
+        """Datei öffnen, gegebenenfalls mit Kennwort."""
         try:
             geladen = lade_modell(pfad, kennwort)
         except PasswortNoetig as e:                             # Fehler des Kerns bleiben im Framework: hinaus gehen eigene Fehlertypen
@@ -61,6 +66,7 @@ class Sitzung:
         return Geoeffnet(self._anlegen(geladen.document, dict(geladen.meta), geladen.page), hinweise)
 
     def _anlegen(self, dokument, meta: dict, page: object) -> int:
+        """Dokument mit eingebauten Vorlagen als Sitzung anlegen."""
         for name, vorlage in eingebaute_vorlagen().items():
             dokument.vorlagen.setdefault(name, vorlage)
         nummer = self._naechste
@@ -87,12 +93,14 @@ class Sitzung:
             self._sitzungen.pop(nummer, None)
 
     def schliessen(self, nummer: int) -> None:
+        """Dokument schließen."""
         self._sitzungen.pop(nummer, None)
         if self._aktiv == nummer:
             self._aktiv = next((n for n in reversed(self._sitzungen) if not self._sitzungen[n].neben), None)
         melder.melden(Ereignis(Art.GEAENDERT, "dokument_geschlossen", {"nummer": nummer}))
 
     def aktivieren(self, nummer: int) -> None:
+        """Dokument zum aktiven machen."""
         if nummer in self._sitzungen:
             self._aktiv = nummer
             melder.melden(Ereignis(Art.GEAENDERT, "dokument_aktiv", {"nummer": nummer}))
@@ -115,6 +123,7 @@ class Sitzung:
             self.anzeige_melden(nummer)
 
     def markup_an(self, nummer: int) -> bool:
+        """Wahr, wenn für das Dokument die Markierungen angezeigt werden."""
         satz = self._sitzungen.get(nummer)
         return True if satz is None else satz.markup
 
@@ -127,6 +136,7 @@ class Sitzung:
         return MappingProxyType(f)
 
     def markup_filter_setzen(self, nummer: int, **werte) -> None:
+        """Anzeigefilter der Markierungen für das Dokument ändern."""
         satz = self._sitzungen.get(nummer)
         if satz is not None:
             satz.markup_filter.update(werte)
@@ -137,6 +147,7 @@ class Sitzung:
         melder.melden(Ereignis(Art.GEAENDERT, ANZEIGE, {"kennung": nummer}))
 
     def ist_nur_lesen(self, nummer: int) -> bool:
+        """Wahr, wenn das Dokument nur gelesen wird."""
         satz = self._sitzungen.get(nummer)
         return satz is not None and satz.nur_lesen
 
@@ -152,10 +163,12 @@ class Sitzung:
 
     @property
     def aktiv(self) -> int | None:
+        """Kennung des aktiven Dokuments; ``None``, wenn keins offen ist."""
         return self._aktiv
 
     @property
     def offene(self) -> tuple[int, ...]:
+        """Kennungen der offenen Dokumente (ohne Nebenfenster)."""
         return tuple(n for n, satz in self._sitzungen.items() if not satz.neben)
 
 

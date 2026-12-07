@@ -17,6 +17,7 @@ SCHLUESSEL = ("verlauf", "kontur_verlauf", "kontur_form", "schatten", "reflektio
 
 
 def hat_effekt(fx: dict | None) -> bool:
+    """Wahr, wenn mindestens ein Texteffekt gesetzt ist."""
     return bool(fx) and any(k in fx for k in SCHLUESSEL)
 
 
@@ -31,6 +32,7 @@ def als_text(fx: dict | None) -> str:
 
 
 def aus_text(text: str | None) -> dict:
+    """Texteffekte aus gespeichertem Text; leer bei Fehler."""
     try:
         d = json.loads(text) if text else {}
         return d if isinstance(d, dict) else {}

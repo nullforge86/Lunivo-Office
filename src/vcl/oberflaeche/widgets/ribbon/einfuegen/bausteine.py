@@ -9,6 +9,7 @@ import writer.referenzwerkzeuge.steuerung as RW
 
 
 class EinfuegenBausteine:
+    """Befehle „Bausteine“ des Reiters „Einfügen“."""
     def menue_schnellbausteineKlappe(self):
         """Schnellbausteine wie in der Vorlage: Datum und Uhrzeit …, Formulare ▸, AutoText-Liste ▸ und Felder …"""
         m = MenueListe()
@@ -48,6 +49,7 @@ class EinfuegenBausteine:
         m.eintrag("Textbausteine verwalten …", self.textbaustein)
 
     def _autotext_seite(self, teile) -> None:
+        """AutoText einfügen."""
         if not self.ed:
             return
         kontext = F.kontext_sammeln(self.ed)
@@ -68,6 +70,7 @@ class EinfuegenBausteine:
             self.w.statusBar().showMessage(f"AutoText „{d.name()}“ gespeichert.", 4000)
 
     def schnellbausteine(self, k=None):
+        """Bedienaktion »schnellbausteine«."""
         self._popup(self.menue_schnellbausteineKlappe())
 
     def felder(self, k=None):

@@ -26,16 +26,19 @@ SCHATTIERUNG_SCHLUESSEL = "formularschattierung"   # in ``dokument.eigenschaften
 
 
 def meta(art: str, name: str = "", **kw) -> dict:
+    """Beschreibung eines Formularfeldes (Art, Name und weitere Werte) als Wörterbuch; leere Werte entfallen."""
     m = {"art": art, "name": name}
     m.update({k: v for k, v in kw.items() if v not in (None, "")})
     return m
 
 
 def meta_text(m: dict) -> str:
+    """Feldbeschreibung als kompakten JSON-Text."""
     return json.dumps(m, ensure_ascii=False, separators=(",", ":"))
 
 
 def meta_lesen(s: str) -> dict | None:
+    """Feldbeschreibung aus JSON-Text lesen; ``None`` bei Fehler."""
     try:
         m = json.loads(s)
         return m if isinstance(m, dict) and m.get("art") in ARTEN else None
@@ -114,6 +117,7 @@ def bereiche(dok) -> list[tuple[int, int, dict]]:
 
 
 def feld_an(dok, pos: int):
+    """Formularfeld an der Textstelle ``pos`` als (von, bis, Beschreibung); ``None``, wenn dort keins steht."""
     for v, e, m in bereiche(dok):
         if v <= pos <= e:
             return v, e, m
@@ -121,6 +125,7 @@ def feld_an(dok, pos: int):
 
 
 def _auswahl(s, v: int, e: int):
+    """Auswahl zwischen zwei Zeichenversätzen."""
     d = s.dokument
     return Auswahl(offset_zu_position(d, v), offset_zu_position(d, e))
 
@@ -131,6 +136,7 @@ def ersetzen(s, v: int, e: int, m: dict, text: str, leer: bool = False) -> None:
 
 
 def wert_von(s, v: int, e: int) -> str:
+    """Text des Feldbereichs."""
     return s.text(_auswahl(s, v, e))
 
 
@@ -141,6 +147,7 @@ def kasten_umschalten(s, v: int, e: int, m: dict) -> None:
 
 
 def ist_leer(s, pos: int) -> bool:
+    """Wahr, wenn das Feld an der Stelle noch seinen Platzhalter zeigt."""
     treffer = feld_an(s.dokument, pos)
     return bool(treffer and treffer[2].get("leer"))
 

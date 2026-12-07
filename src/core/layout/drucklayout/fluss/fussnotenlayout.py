@@ -14,12 +14,14 @@ class FussnotenLayout:
     """Fußnoten am Seitenende und Endnoten am Dokumentende."""
 
     def noten_hoehe(self, eintraege: list) -> float:
+        """Gesamthöhe der Noten auf der Seite."""
         if not eintraege:
             return 0.0
         gesamt = NOTEN_TRENNER + sum(self.note_satz(nr, nid).hoehe + NOTEN_ABSTAND for nr, nid in eintraege)
         return min(gesamt, self.hoehe * NOTEN_SEITENANTEIL)
 
     def note_satz(self, nr: int, nid: int) -> Absatzsatz:
+        """Gesetzte Note mit Nummer in der Spaltenbreite."""
         breite = self.spalten[0][1] if len(self.spalten) == 1 else sum(b for _x, b in self.spalten)
         return self.noten_satz(str(nr), self.noten_text.get(nid, ""), breite)
 
@@ -64,5 +66,6 @@ class FussnotenLayout:
                 y += satz.hoehe + NOTEN_ABSTAND
 
     def noten_hoehe_seite(self, eintraege: list, breite: float, hoehe: float) -> float:
+        """Höhe, die die Noten auf der Seite beanspruchen, nach oben auf einen Seitenanteil begrenzt."""
         gesamt = NOTEN_TRENNER + sum(self.noten_satz(str(nr), self.noten_text.get(nid, ""), breite).hoehe + NOTEN_ABSTAND for nr, nid in eintraege)
         return min(gesamt, hoehe * NOTEN_SEITENANTEIL)

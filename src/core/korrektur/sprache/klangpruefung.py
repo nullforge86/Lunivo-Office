@@ -35,10 +35,12 @@ def regel_varianten(wort):
 
 
 def _geruest(w):
+    """Wort ohne Vokale."""
     return re.sub(r'[aeiouäöüy]', '', w)
 
 
 def _klang_kandidaten(w):
+    """Wörterbuchwörter, die ähnlich wie ``w`` klingen."""
     woerter = lade_woerter()
     kandidaten = set(klingt_wie(w))
     kandidaten |= {k for k in verwechslungen(w) if k in woerter}
@@ -85,6 +87,7 @@ def _klang_reihe(bewertet):
 
 
 def _klang_eindeutig(reihe):
+    """Wahr, wenn ein Klangtreffer eindeutig ist."""
     if len(reihe) < 2:
         return True
     (d1, k1), (d2, k2) = reihe[0], reihe[1]
@@ -156,6 +159,7 @@ def klang_fund_wort(text, m, gelernt, schalter):
 
 
 def pruefe_klang(text, funde, gelernt=None, schalter=None):
+    """Wörter nach Klang prüfen und Funde ergänzen."""
     for m in WORT_MUSTER.finditer(text):
         neu = klang_fund_wort(text, m, gelernt, schalter)
         if not neu:

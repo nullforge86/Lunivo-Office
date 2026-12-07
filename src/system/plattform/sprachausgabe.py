@@ -32,6 +32,7 @@ def abspieler() -> list[str] | None:
 
 
 def system_da() -> bool:
+    """Wahr, wenn die Sprachausgabe des Systems (spd-say) verfügbar ist."""
     return LINUX and shutil.which("spd-say") is not None
 
 
@@ -52,6 +53,7 @@ def system_stimmen() -> list[dict]:
 
 
 def system_stoppen() -> None:
+    """Laufende Sprachausgabe des Systems beenden."""
     if system_da():
         try:
             subprocess.run(["spd-say", "-C"], timeout=5)
@@ -60,6 +62,7 @@ def system_stoppen() -> None:
 
 
 def system_sprechen(text: str, stimme: str, tempo: int) -> subprocess.Popen:
+    """Text mit Stimme und Tempo über die Sprachausgabe des Systems sprechen."""
     befehl = ["spd-say", "-l", "de", "-w"] + (["-y", stimme] if stimme else []) + ["-r", str(tempo), text]
     return prozess.starten(befehl, env=dict(os.environ))
 

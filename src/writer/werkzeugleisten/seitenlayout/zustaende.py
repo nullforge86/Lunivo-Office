@@ -8,11 +8,13 @@ from writer.anbindung import richtung as richtung_von
 
 
 class SeitenlayoutZustaende:
+    """Zustände der Bedienelemente im Reiter Seitenlayout."""
     def galerie_randVorgaben(self):
         """Die Randvorgaben der Galerie im Band: ``[(art, Beschriftung), ...]``."""
         return list(self.RAND_TEXTE)
 
     def w_randVorgabeJetzt(self):
+        """Aktuell gewählte Randvorgabe."""
         t = self.w.current_tab()
         if not t:
             return ""
@@ -24,10 +26,12 @@ class SeitenlayoutZustaende:
         return ""
 
     def w_spaltenJetzt(self):
+        """Anzahl der Spalten des Abschnitts."""
         t = self.w.current_tab()
         return t.editor.abschnitt_seite().spalten if t else 1
 
     def w_papierJetzt(self):
+        """Aktuell gewähltes Papierformat."""
         t = self.w.current_tab()
         if not t:
             return ""
@@ -38,18 +42,26 @@ class SeitenlayoutZustaende:
         return ""
 
     def w_querJetzt(self):
+        """Wahr, wenn der Abschnitt im Querformat ist."""
         t = self.w.current_tab()
         return bool(t) and t.editor.abschnitt_seite().landscape
 
     def w_themaJetzt(self):
+        """Aktuell gewähltes Thema."""
         return thema(self.w.settings)
 
     def _ohne_zeilennr(self) -> bool:
+        """Wahr, wenn für den Absatz keine Zeilennummern gelten."""
         return self.ed.absatz_option("ohne_zeilennr")
 
-    def an_zeilennummern(self): return bool(self.ed and self.ed.page.zeilennummern)
+    def an_zeilennummern(self):
+        """Schaltzustand von »zeilennummern«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed and self.ed.page.zeilennummern)
 
-    def an_silbentrennung(self): return bool(self.ed and self.ed.page.silbentrennung)
+    def an_silbentrennung(self):
+        """Schaltzustand von »silbentrennung«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed and self.ed.page.silbentrennung)
 
     def an_textrichtung(self):
+        """Schaltzustand von »textrichtung«: Wahr, wenn eingeschaltet."""
         return bool(self.ed and richtung_von(self.ed.absatzformat()) == "rtl")

@@ -1,3 +1,4 @@
+"""RasterLayout, das zentrale Gitterlayout der Oberfläche."""
 from __future__ import annotations
 from PySide6.QtWidgets import QWidget
 from vcl.oberflaeche.widgets.bausteine.abstaende.raster_hilfen import Anordnung
@@ -8,6 +9,7 @@ class RasterSpalte(RasterLinie):
     """Elemente untereinander."""
 
     def __init__(self, eltern: QWidget | None = None):
+        """Baut RasterSpalte auf."""
         super().__init__(True, eltern)
 
 
@@ -15,6 +17,7 @@ class RasterZeile(RasterLinie):
     """Elemente nebeneinander."""
 
     def __init__(self, eltern: QWidget | None = None):
+        """Baut RasterZeile auf."""
         super().__init__(False, eltern)
 
 

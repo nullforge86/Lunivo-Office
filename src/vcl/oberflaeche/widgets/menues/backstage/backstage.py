@@ -52,6 +52,7 @@ HAUPTSEITE = _DATEN["hauptseite"]                                    # die Haupt
 
 
 def symbol(name: str, px: int = ICON_LISTE):
+    """Symbol der Dateiansicht."""
     return symbole.symbolbild(SYMBOLE.get(name, name), px)
 
 
@@ -59,6 +60,7 @@ class _Zeile(QStyledItemDelegate):
     """Zeichnet die Trennlinien quer über die Liste und den kleinen Pfeil rechts bei Einträgen mit eigener Seite."""
 
     def paint(self, p: QPainter, opt, idx):
+        """Menüzeile zeichnen."""
         art = idx.data(ART)
         if art == "trenner":
             p.save()
@@ -80,9 +82,11 @@ ART, PFEIL = Qt.UserRole + 1, Qt.UserRole + 2
 
 
 class Backstage(QWidget):
+    """Ansicht „Datei“ mit ihren Seiten."""
     schliessen = Signal()
 
     def __init__(self, fenster):
+        """Baut Backstage auf."""
         super().__init__()
         self.w = fenster
         self.setObjectName("bsAnsicht")
@@ -150,6 +154,7 @@ class Backstage(QWidget):
 
     @staticmethod
     def _alle_seiten() -> list[str]:
+        """Alle Seitenziele."""
         ziele = [e["ziel"] for e in _DATEN["menue"] if e["art"] == "seite"] + list(_DATEN["seiten"]) + _DATEN.get("zusatzseiten", []) + list(_DATEN.get("inhaltsseiten", {}))
         return list(dict.fromkeys(ziele))
 
@@ -181,6 +186,7 @@ class Backstage(QWidget):
         return ph
 
     def _optionen_zeigen(self) -> None:
+        """Optionen anzeigen."""
         ph = self._seite_sicher("optionen")
         self._links.hide()                                           # die Optionen füllen die ganze Breite; das Menü ist für die Dauer weg
         if ph._ansicht is None:
@@ -226,6 +232,7 @@ class Backstage(QWidget):
         return (lambda: self._zeigen(self._eltern(schl))) if self._ist_unterseite(schl) else None
 
     def _zeigen(self, schl: str):
+        """Seite anzeigen."""
         vorher = next((k for k, w in self.seiten.items() if w is self.stapel.currentWidget()), None)
         if self._ist_unterseite(schl) and vorher is not None and vorher != schl:
             self._herkunft[schl] = vorher
@@ -249,6 +256,7 @@ class Backstage(QWidget):
             self._gewaehlt(it)
 
     def _gewaehlt(self, it: QListWidgetItem):
+        """Menüeintrag ausführen."""
         schl = next(k for k, v in self.zeilen.items() if v is it)
         art, ziel = next((e[3], e[4]) for e in EINTRAEGE if e[0] == schl)
         if art == "seite":
@@ -258,6 +266,7 @@ class Backstage(QWidget):
             self.w.befehle.tun(ziel)
 
     def _speicherort(self):
+        """Ordner des aktuellen Dokuments."""
         t = self.w.current_tab()
         if t and t.path and os.path.exists(t.path):
             QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(os.path.abspath(t.path))))
@@ -266,10 +275,12 @@ class Backstage(QWidget):
 
     # ---- Bausteine -------------------------------------------------------------------------------------------
     def _seite(self, titel: str, zurueck=None) -> tuple[QScrollArea, RasterSpalte]:
+        """Seitenrahmen mit Titel."""
         return seitenrahmen(titel, zurueck)
 
     @staticmethod
     def _gruppe(v: RasterSpalte, text: str, hinweis: str = ""):
+        """Gruppenüberschrift."""
         gruppenkopf(v, text, hinweis)
 
     def _inhaltsseite(self, schluessel: str) -> QWidget:
@@ -288,6 +299,7 @@ class Backstage(QWidget):
     def _aus_beschreibung(self, schluessel: str) -> QWidget:
         """Seiten, die nur aus Titel, Gruppen und Befehlsknöpfen bestehen (Hilfe, Speichern unter, Öffnen mit): Inhalt aus der Datendatei."""
         def ausloeser(k: dict) -> None:
+            """Aktion zu einer Kachel bilden."""
             if "seite" in k:
                 self._zeigen(k["seite"])
             elif "aktion" in k:
@@ -358,6 +370,7 @@ class Backstage(QWidget):
         return ph
 
     def _vorlage_zeigen(self) -> None:
+        """Seite Vorlage zeigen."""
         ph = self._seite_sicher("vorlage")
         if ph._ansicht is None:
             g = VorlagenGalerie(self.w.settings, self.w.current_tab() is not None, self.w.benutzerdaten())
@@ -384,6 +397,7 @@ class Backstage(QWidget):
         return ph
 
     def _pdf_zeigen(self) -> None:
+        """Seite PDF-Export zeigen."""
         ph = self._seite_sicher("pdf")
         if ph._ansicht is None:
             ph._ansicht = self.w.pdf_export_widget()
@@ -399,12 +413,14 @@ class Backstage(QWidget):
         return ph
 
     def _bild_zeigen(self) -> None:
+        """Seite Bildexport zeigen."""
         ph = self._seite_sicher("bild")
         if ph._ansicht is None:
             ph._ansicht = self.w.bild_export_widget()
             ph.setWidget(ph._ansicht)
 
     def _drucken_zeigen(self) -> None:
+        """Seite Drucken zeigen."""
         ph = self._seite_sicher("drucken")
         t = self.w.current_tab()
         if ph._ansicht is not None or t is None:
@@ -421,6 +437,7 @@ class Backstage(QWidget):
         v.addLayout(fuss)
 
     def _schuetzen(self):
+        """Seite Dokument schützen."""
         sa, v = self._seite(_t("datei.schuetzen.titel"))
         t = self.w.current_tab()
         self._gruppe(v, _t("datei.schuetzen.gruppe.kennwort"), _t("datei.schuetzen.gruppe.kennwort.hinweis"))
@@ -450,6 +467,7 @@ class Backstage(QWidget):
         aktionen.addWidget(setzen); aktionen.addWidget(entfernen); aktionen.addStretch(1); v.addLayout(aktionen)
 
         def setze_kennwort():
+            """Kennwort setzen."""
             if not kennwort.text():
                 status.setText(_t("datei.schuetzen.fehler.leer")); kennwort.setFocus(); return
             if kennwort.text() != bestaetigung.text():
@@ -459,6 +477,7 @@ class Backstage(QWidget):
             status.setText(_t("datei.schuetzen.status.gesetzt"))
 
         def entferne_kennwort():
+            """Kennwort entfernen."""
             t.meta.pop("kennwort", None); t.editor.geaendert_setzen(True)
             kennwort.clear(); bestaetigung.clear(); entfernen.setEnabled(False)
             status.setText(_t("datei.schuetzen.status.entfernt"))
@@ -489,6 +508,7 @@ class Backstage(QWidget):
         return sa
 
     def _info(self):
+        """Seite Informationen."""
         sa, v = self._seite(_t("datei.info.titel"), self._rueckweg("info"))
         t = self.w.current_tab()
         if t is None:
@@ -504,6 +524,7 @@ class Backstage(QWidget):
         return sa
 
     def _info_allgemein(self, v, t):
+        """Allgemeine Dateiangaben."""
         groesse = os.path.getsize(t.path) if t.path and os.path.exists(t.path) else None
         self._gruppe(v, _t("datei.info.gruppe.allgemein"))
         for name, wert in ((_t("datei.info.name"), t.title), (_t("datei.info.ort"), t.path or _t("datei.info.ungespeichert")),
@@ -512,6 +533,7 @@ class Backstage(QWidget):
             self._zeile(v, name, QLabel(str(wert)))
 
     def _info_statistik(self, v, ed):
+        """Textstatistik."""
         text = ed.dokumenttext()
         absaetze = sum(1 for z in text.split("\n") if z.strip())
         self._gruppe(v, _t("datei.info.gruppe.statistik"))
@@ -520,6 +542,7 @@ class Backstage(QWidget):
             self._zeile(v, name, QLabel(str(wert)))
 
     def _info_eigenschaften(self, v, t):
+        """Dokumenteigenschaften zum Bearbeiten."""
         self._gruppe(v, _t("datei.info.gruppe.eigenschaften"), _t("datei.info.gruppe.eigenschaften.hinweis"))
         for schl, name in (("author", _t("datei.info.verfasser")), ("title", _t("datei.info.titel_feld"))):
             e = zeilenfeld("frei", t.meta.get(schl, "") or "")
@@ -527,12 +550,14 @@ class Backstage(QWidget):
             self._zeile(v, name, e)
 
     def _meta_setzen(self, t, schl: str, wert: str):
+        """Eigenschaft speichern."""
         if (t.meta.get(schl, "") or "") != wert:
             t.meta[schl] = wert
             t.editor.geaendert_setzen(True)
 
     @staticmethod
     def _zeile(v: RasterSpalte, name: str, feld: QWidget):
+        """Beschriftete Zeile."""
         row = _reihe("standard")
         n = QLabel(name)
         n.setFixedWidth(BREITE_NAMENSFELD)

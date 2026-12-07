@@ -48,6 +48,7 @@ def bildlayout_ziel(ed):
 
 # ---- Lesen -----------------------------------------------------------------------------------------------------------------
 def _achse_lesen(a: dict, waagerecht: bool) -> dict:
+    """Ausrichtung oder Versatz einer Achse lesen."""
     ausr, off = a.get("ah" if waagerecht else "av") or "", float(a.get("xh" if waagerecht else "yv", 0.0))
     bezug = a.get("bh" if waagerecht else "bv", "spalte" if waagerecht else "absatz")
     w = {"modus": "abs", "mm": px_to_mm(off), "bezug_abs": bezug}
@@ -69,6 +70,7 @@ def verschieben_wahl(a: dict) -> str | None:
 
 
 def bildlayout_lesen(ed, z) -> dict:
+    """Lage- und Größenangaben eines Bildes lesen."""
     import copy
     w = copy.deepcopy(STANDARD)
     if z[0] == "frei":
@@ -95,12 +97,14 @@ def bildlayout_lesen(ed, z) -> dict:
 
 # ---- Anwenden --------------------------------------------------------------------------------------------------------------
 def _box(page, bezug: str, waagerecht: bool) -> float:
+    """Größe des Bezugsrahmens in Pixel."""
     if bezug == "seite":
         return mm_to_px(page.width_mm if waagerecht else page.height_mm)
     return page.content_width_px if waagerecht else page.content_height_px
 
 
 def _achse_schreiben(a: dict, w: dict, page, waagerecht: bool) -> None:
+    """Lage einer Achse in die Angaben schreiben."""
     ak, ok_ = ("ah", "xh") if waagerecht else ("av", "yv")
     bk = "bh" if waagerecht else "bv"
     if w["modus"] == "ausr":
@@ -114,6 +118,7 @@ def _achse_schreiben(a: dict, w: dict, page, waagerecht: bool) -> None:
 
 
 def _mass(w: dict, page, waagerecht: bool, alt: float) -> float:
+    """Breite oder Höhe aus absoluter oder relativer Angabe."""
     if w["modus"] == "rel":
         return _box(page, w["bezug"], waagerecht) * w["proz"] / 100.0
     return mm_to_px(w["mm"]) if w["mm"] > 0 else alt
@@ -166,6 +171,7 @@ def anwenden(ed, z, werte: dict) -> None:
 
 
 def _speichern_frei(ed, key, neu: dict) -> None:
+    """Angaben eines freien Objekts speichern."""
     ed.angabe_speichern(key[1], {k: neu[k] for k in FW.ohne_hilfsangaben(tuple(neu))})
 
 
@@ -258,6 +264,7 @@ def ausrichten(ed, z, wie: str) -> bool:
 
 
 def objekt_drehen(ed, z, grad: float) -> bool:
+    """Freies Objekt drehen."""
     if z is None or z[0] != "frei":
         return False
     return frei_aendern(ed, z, dreh=(float(z[2].get("dreh", 0.0)) + grad) % 360.0)
@@ -283,6 +290,7 @@ def masse_lesen(ed, z) -> tuple[float, float] | None:
 
 
 def masse_setzen(ed, z, breite_mm: float | None = None, hoehe_mm: float | None = None) -> bool:
+    """Größe des Objekts setzen."""
     if z is None:
         return False
     if z[0] == "frei":
@@ -299,6 +307,7 @@ def format_merken(z) -> dict | None:
 
 
 def format_uebertragen(ed, z, merk: dict) -> bool:
+    """Gemerktes Format auf das Objekt übertragen."""
     if z is None or z[0] != "frei" or not merk:
         return False
     neu = dict(z[2])

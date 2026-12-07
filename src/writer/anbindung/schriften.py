@@ -10,4 +10,5 @@ def familien() -> list[str]:
 
 
 def hat_familie(familie: str) -> bool:
+    """Wahr, wenn die Schriftfamilie vorhanden ist."""
     return _fw_hat_familie(familie)

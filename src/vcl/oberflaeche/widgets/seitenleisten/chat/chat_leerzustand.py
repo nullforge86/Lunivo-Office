@@ -22,9 +22,11 @@ TEXT = "Ihr KI-Assistent für Dokumente"
 
 
 class ChatLeerzustand(QWidget):
+    """Anzeige des leeren Chats."""
     gewaehlt = Signal(str)
 
     def __init__(self, dienst):
+        """Baut ChatLeerzustand auf."""
         super().__init__()
         self.d = dienst
         v = _spalte("inhalt", self)
@@ -40,9 +42,11 @@ class ChatLeerzustand(QWidget):
         self.neu_aufbauen()
 
     def _bild(self) -> None:
+        """Symbol setzen."""
         self.symbol.setPixmap(symbole.symbolbild("sparkles", CHAT_LEER_ICON).pixmap(CHAT_LEER_ICON, CHAT_LEER_ICON))
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         from PySide6.QtCore import QEvent
         if e.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "symbol"):
             self._bild()

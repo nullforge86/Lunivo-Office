@@ -26,12 +26,14 @@ def kopf_symbolfarbe() -> str | None:
 class _RundFilter(QObject):
     """Rundet die Ecken eines Widgets (Maske), solange er installiert ist; Radius aus ``MINT_FARBEN``."""
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if ev.type() == QEvent.Resize:
             self.runden(obj)
         return False
 
     @staticmethod
     def runden(w) -> None:
+        """Ecken eines Fensters abrunden."""
         pfad = QPainterPath()
         pfad.addRoundedRect(QRectF(w.rect()), MINT_FARBEN["radius"], MINT_FARBEN["radius"])
         w.setMask(QRegion(pfad.toFillPolygon().toPolygon()))
@@ -75,6 +77,7 @@ def karte_einrichten(widget, layout, breite: int | None = None, seite: str = "")
 
 
 def _karten_rand_setzen(widget) -> None:
+    """Ränder einer Karte setzen."""
     lay = widget.layout()
     if lay is not None:
         r = karten_rand()
@@ -114,6 +117,7 @@ def mint_abstaende(fenster) -> None:
 
 
 def apply_theme(app: QApplication, mode: str) -> None:
+    """Farbschema auf die Anwendung anwenden."""
     mint_setzen(mode == "mint")
     Farbe.AN, Farbe.AN_SCHRIFT = (MINT_FARBEN["akzent"], AUF_AKZENT) if mint_aktiv() else ("#2f9e75", "#ffffff")
     Farbe.AUF_AKZENT = AUF_AKZENT if mint_aktiv() else "#ffffff"
@@ -144,6 +148,7 @@ def apply_theme(app: QApplication, mode: str) -> None:
 
 
 def _ist_dunkel(app: QApplication) -> bool:
+    """Wahr bei dunkler Fensterfarbe."""
     return app.palette().color(QPalette.Window).lightness() < 128
 
 
@@ -349,10 +354,12 @@ def _pfeile(farbe: str) -> tuple[str, str]:
 
 
 def _kreuz(farbe: str) -> str:
+    """Datei des Schließsymbols in der Farbe."""
     return symbole.svg_datei("x", farbe)
 
 
 def _stil(app: QApplication) -> None:
+    """Stylesheet des Farbschemas."""
     f = dict(MINT_FARBEN if mint_aktiv() else (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)])
     if not mint_aktiv():
         f.update(kennfarbe(_ist_dunkel(app)))                          # Akzent in der Kennfarbe der laufenden Anwendung
@@ -373,6 +380,7 @@ def _stil(app: QApplication) -> None:
 
 
 def _setze(app: QApplication, mode: str) -> None:
+    """Palette und Stil der Anwendung setzen."""
     global _FUSION
     if not _FUSION:                                                 # ein Stilwechsel baut alle Widgets neu auf (Sekunden): nur einmal
         fusion = QStyleFactory.create("Fusion")
@@ -420,6 +428,7 @@ def _setze(app: QApplication, mode: str) -> None:
 
 
 def _mint_palette() -> QPalette:
+    """Farbpalette des Mint-Schemas."""
     p = QPalette()
     f = MINT_FARBEN
     fest = {QPalette.Window: f["bg"], QPalette.WindowText: f["text"], QPalette.Base: f["feld"], QPalette.AlternateBase: f["karte"],
@@ -465,4 +474,5 @@ def _hell_feinschliff(app: QApplication) -> None:
 
 
 def Qt_white() -> QColor:
+    """Weiß als QColor."""
     return QColor(255, 255, 255)

@@ -11,4 +11,5 @@ FUELL = {"": ("1 Ohne", "", "none"), "punkt": ("2 .....", ".", "dot"), "strich":
 
 
 def aus_docx(wert: str | None) -> str:
+    """Füllzeichen aus dem DOCX-Wert; leer, wenn unbekannt."""
     return next((k for k, v in FUELL.items() if k and v[2] == wert), "")

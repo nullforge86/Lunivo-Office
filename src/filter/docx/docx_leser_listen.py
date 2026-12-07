@@ -9,7 +9,9 @@ from filter.docx.docx_leser_hilfen import _PLATZHALTER, _PUNKT, _W, _ZAHLENART, 
 
 
 class LeserListen:
+    """Liest Listen und Nummerierungen aus einem DOCX."""
     def _nummerierung(self) -> dict:
+        """Nummerierungsdefinitionen des Dokuments."""
         try:
             teil = self.d.part.numbering_part
         except Exception:                                                          # noqa: BLE001 — kein numbering.xml
@@ -25,6 +27,7 @@ class LeserListen:
         return aus
 
     def _liste(self, num_id: str) -> int:
+        """Kennung der Liste zur Nummerierung."""
         if num_id not in self.nummern:
             raise _Nicht("Liste ohne Definition")
         a, ueberschreibt = self.nummern[num_id]

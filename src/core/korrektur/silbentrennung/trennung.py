@@ -28,6 +28,7 @@ def trenner_fuer(sprache: str) -> Callable[[str], list[int]] | None:
         return None
 
     def stellen(text: str) -> list[int]:
+        """Mögliche Trennstellen für alle Wörter des Textes."""
         aus: list[int] = []
         for m in _WORT.finditer(text):
             wort = m.group()

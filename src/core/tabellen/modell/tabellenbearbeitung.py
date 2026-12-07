@@ -1,3 +1,4 @@
+"""Bearbeitung von Tabellen im Dokument: Zeilen, Spalten, Zellen verbinden und teilen, Zellinhalt."""
 from __future__ import annotations
 import dataclasses
 from core.dokument import Absatz, Auswahl, Lauf, Position, Rahmen, Tabelle, Zelle, normalisiere, teile
@@ -56,13 +57,16 @@ def abgleichen(gitter: list, frisch) -> list:
 
 
 class TabellenTeil:
+    """Tabellenoperationen der Bearbeitungssitzung: Tabelle löschen, Spalten und Zellen ändern, sortieren, skalieren, in Text umwandeln."""
     def _tabelle(self, tabellen_id: int) -> Tabelle:
+        """Tabelle mit dieser Id holen; fehlt sie, wird ein Bearbeitungsfehler gemeldet."""
         try:
             return self.dokument.tabelle(tabellen_id)
         except KeyError as e:
             raise BearbeitungsFehler(str(e)) from None
 
     def _frische_zelle(self, vorbild: Zelle | None = None) -> Zelle:
+        """Neue leere Zelle mit einem Absatz anlegen, der Zeichenformat und Absatzformat des Vorbilds übernimmt."""
         absatz = Absatz(self._id())
         if vorbild is not None and vorbild.bloecke and isinstance(vorbild.bloecke[0], Absatz):
             muster = vorbild.bloecke[0]
@@ -76,6 +80,7 @@ class TabellenTeil:
         alt = t.zellen
 
         def frisch(z, s):
+            """Neue Zelle für die Stelle (Zeile, Spalte) anlegen, mit Vorbild falls vorhanden."""
             return self._frische_zelle(vorbild(z, s) if vorbild else None)
 
         gitter = abgleichen(gitter, frisch)
@@ -119,6 +124,7 @@ class TabellenTeil:
 
     @schritt("Tabelle löschen", "tabelle")
     def tabelle_loeschen(self, tabellen_id: int) -> None:
+        """Tabelle samt Inhalt aus dem Dokument entfernen."""
         self._tabelle(tabellen_id)
         _bes, bloecke, i, t = self.dokument.finde(tabellen_id)
         weg = [x for a in alle_absaetze([t]) for x in a.inhalte]
@@ -142,6 +148,7 @@ class TabellenTeil:
 
     @schritt("Spalten einfügen", "tabelle")
     def spalten_einfuegen(self, tabellen_id: int, index: int, anzahl: int = 1, breite: float | None = None) -> None:
+        """``anzahl`` Spalten vor dem Index einfügen, optional mit fester Breite."""
         t = self._tabelle(tabellen_id)
         if not 0 <= index <= t.spalten or anzahl < 1:
             raise BearbeitungsFehler("Die Spalte liegt nicht in der Tabelle")
@@ -163,6 +170,7 @@ class TabellenTeil:
         kopf = min(max(0, int(t.format.get("kopfzeilen") or 0)), t.zeilen)
 
         def schluessel(i: int):
+            """Sortierschlüssel der Zeile ``i``: Zahl, wenn der Zellentext eine ist, sonst Text."""
             text = "".join(a.text() for a in alle_absaetze(t.zellen[i][spalte].bloecke)).strip().replace(",", ".")
             try:
                 return (0, float(text), "")
@@ -188,6 +196,7 @@ class TabellenTeil:
 
     @schritt("Spalten löschen", "tabelle")
     def spalten_loeschen(self, tabellen_id: int, index: int, anzahl: int = 1) -> None:
+        """``anzahl`` Spalten ab dem Index löschen."""
         t = self._tabelle(tabellen_id)
         if not 0 <= index < t.spalten or anzahl < 1 or index + anzahl > t.spalten:
             raise BearbeitungsFehler("Die Spalten liegen nicht in der Tabelle")
@@ -259,6 +268,7 @@ class TabellenTeil:
         self._gitter_setzen(t, gitter)
 
     def _zellen(self, t: Tabelle, zellen) -> list:
+        """Zellen als (Zeile, Spalte)-Paare; ohne Angabe alle nicht verdeckten Zellen."""
         if zellen is None:
             return [(z, s) for z in range(t.zeilen) for s in range(t.spalten) if t.zellen[z][s].verdeckt_von is None]
         stellen = []
@@ -272,6 +282,7 @@ class TabellenTeil:
     # ---- Formate und Maße --------------------------------------------------------------------------------------------------
     @schritt("Zellformat", "tabelle")
     def zellformat_anwenden(self, tabellen_id: int, aenderung: dict, zellen=None, ersetzen: bool = False) -> None:
+        """Zellformat auf die angegebenen Zellen (oder alle) anwenden; mit ``ersetzen`` ersetzt es das bisherige."""
         t = self._tabelle(tabellen_id)
         aenderung = pruefe("zelle", aenderung, leer_erlaubt=True)
         gitter = [list(z) for z in t.zellen]
@@ -282,6 +293,7 @@ class TabellenTeil:
 
     @schritt("Tabellenformat", "tabelle")
     def tabellenformat_anwenden(self, tabellen_id: int, aenderung: dict, ersetzen: bool = False) -> None:
+        """Tabellenformat ändern oder ersetzen."""
         t = self._tabelle(tabellen_id)
         self._attr(t, "format", verschmelze({} if ersetzen else t.format, pruefe("tabelle", aenderung, leer_erlaubt=True)))
         self._beruehrt(t.id)
@@ -348,6 +360,7 @@ class TabellenTeil:
             raise BearbeitungsFehler("Der Faktor muss größer als 0 sein")
 
         def basis(vorgaben, gemessen) -> list:
+            """Ausgangsmaße: Vorgaben, wo gesetzt, sonst die gemessenen Werte."""
             return [v if v > 0 else (float(gemessen[i]) if i < len(gemessen) and gemessen[i] > 0 else 0.0) for i, v in enumerate(vorgaben)]
 
         if faktor_breite != 1.0:
@@ -390,6 +403,7 @@ class TabellenTeil:
         behalten = []
 
         def verbinden_(links, rechts, separator: str, leere_trennen: bool = True):
+            """Zwei Textteile mit dem Trenner verbinden; leere Teile bleiben je nach Einstellung getrennt."""
             if not links:
                 return rechts
             if not rechts:
@@ -402,6 +416,7 @@ class TabellenTeil:
             return links[:-1] + [(davor + mitte + danach, quellen_vor + quellen_nach)] + rechts[1:]
 
         def zellinhalt(inhalt):
+            """Inhalt einer Zelle als Textzeilen, verschachtelte Tabellen eingeschlossen."""
             ergebnis = []
             for block in inhalt:
                 if isinstance(block, Absatz):
@@ -421,6 +436,7 @@ class TabellenTeil:
             return ergebnis or [([], [])]
 
         def tabellenzeilen(tabelle):
+            """Alle Zeilen einer Tabelle als Textzeilen."""
             zeilen = []
             for zeile in tabelle.zellen:
                 ausgabe = []

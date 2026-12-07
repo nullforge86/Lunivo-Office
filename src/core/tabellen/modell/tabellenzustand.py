@@ -32,6 +32,7 @@ def _zelle_ganz(sitzung, tabelle, zeile: int, spalte: int) -> bool:
 
 
 def zustand(sitzung, nur_lesen: bool = False) -> str:
+    """Zustand der Tabellenbedienung für die Sitzung (außerhalb, in Tabelle, nur lesen)."""
     if sitzung is None:
         return AUSSEN
     if nur_lesen:

@@ -10,6 +10,7 @@ from framework.befehle.kopffuss import KopfFussBefehle
 
 
 class KopfFussAnschluss:
+    """Anbindung der Kopf- und Fußzeilenleiste an die Befehle."""
     def _fw(self) -> KopfFussBefehle | None:
         """Die Befehle des Frameworks für den aktuellen Editor (``None`` ohne Dokument); die Ereignisse landen in diesem Fenster."""
         editor: SeitenPort | None = self.ed
@@ -22,6 +23,7 @@ class KopfFussAnschluss:
         return KopfFussBefehle(editor, self._kf_melder)
 
     def _kf_aktion(self, aktion: str) -> None:
+        """Aktion der Kopf- und Fußzeile ausführen."""
         fw = self._fw()
         if fw is not None:
             fw.ausfuehren(aktion)

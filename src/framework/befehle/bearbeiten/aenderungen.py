@@ -24,10 +24,12 @@ KOPF_FUSS = ("header", "footer", "first_header", "first_footer", "even_header", 
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _tun(kennung: int, tat) -> bool:
+    """Änderung an der Sitzung ausführen; wahr bei Erfolg, bei Bearbeitungsfehler falsch."""
     try:
         tat(_sitzung(kennung))
     except BearbeitungsFehler:
@@ -36,6 +38,7 @@ def _tun(kennung: int, tat) -> bool:
 
 
 def _wert(kennung: int, tat):
+    """Wert aus der Sitzung berechnen; ``None``, wenn die Bearbeitung scheitert."""
     try:
         return tat(_sitzung(kennung))
     except BearbeitungsFehler:
@@ -43,22 +46,27 @@ def _wert(kennung: int, tat):
 
 
 def _d(m):
+    """Kopie als Wörterbuch; ``None`` bleibt ``None``."""
     return None if m is None else dict(m)
 
 
 def _l(folge):
+    """Kopie als Liste; ``None`` bleibt ``None``."""
     return None if folge is None else list(folge)
 
 
 def _auswahl(b):
+    """Auswahl aus zwei Stellen (Absatz-Id, Versatz); ``None`` bleibt ``None``."""
     return None if b is None else Auswahl(Position(*b[0]), Position(*b[1]))
 
 
 def _stelle(st):
+    """Stelle aus (Absatz-Id, Versatz); ``None`` bleibt ``None``."""
     return None if st is None else Position(*st)
 
 
 def _seite(felder: Mapping):
+    """Seiteneinstellungen aus Feldern; Kopf- und Fußzeilen werden aus Wörterbüchern gebildet."""
     return PageSettings(**{k: HeaderFooter(**v) if k in KOPF_FUSS and isinstance(v, Mapping) else v for k, v in felder.items()})
 
 
@@ -84,6 +92,7 @@ def loeschen_von(kennung: int, anfang: Stelle) -> bool:
 
 
 def zeichen_loeschen(kennung: int, vorwaerts: bool = False) -> bool:
+    """Zeichen vor oder hinter der Schreibmarke (oder die Auswahl) löschen."""
     return _tun(kennung, lambda s: s.zeichen_loeschen(vorwaerts=vorwaerts))
 
 
@@ -96,6 +105,7 @@ def fundstelle_ersetzen(kennung: int, von: int, bis: int, neu: str, zeichen: Map
                         vorlage: str | None = None) -> bool:
     """Den Rohtext-Bereich durch ``neu`` ersetzen (mit Zeichen-/Absatzformat) und dem Absatz danach die Formatvorlage geben."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Ersetzen"):
             ende = s.ersetzen_durch(von, bis, neu, _d(zeichen), _d(absatz))
             if vorlage:
@@ -117,6 +127,7 @@ def ersetzen_verfolgt(kennung: int, von: int, bis: int, neu: str, autor: str = "
 def markdown_ersetzen(kennung: int, von: int, bis: int, bloecke: Sequence[Mapping[str, Daten]], anfang: Stelle) -> bool:
     """Den Rohtext-Bereich durch die Blöcke eines Markdown-Textes ersetzen (je Block Text, Vorlage, Liste, formatierte Läufe)."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Ersetzen"):
             ende = s.ersetzen_durch(von, bis, " ".join(b["text"] for b in bloecke), None, None)
             absaetze = list(s.dokument.absaetze())
@@ -134,12 +145,14 @@ def markdown_ersetzen(kennung: int, von: int, bis: int, bloecke: Sequence[Mappin
 
 
 def feld_einfuegen(kennung: int, anweisung: str, ergebnis: str, format: Mapping[str, Daten] | None = None) -> bool:
+    """Feld mit Anweisung und angezeigtem Ergebnis einfügen."""
     return _tun(kennung, lambda s: s.feld_einfuegen(anweisung, ergebnis, format=_d(format)))
 
 
 def link_setzen(kennung: int, ziel: str, text: str | None = None, tipp: str = "") -> bool:
     """Verknüpfung auf die Auswahl; ohne Auswahl und mit ``text`` wird der Text eingefügt, sonst gilt sie für das Wort an der Schreibmarke."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Hyperlink"):
             if s.auswahl.leer and text:
                 s.link_setzen(ziel, None, text)
@@ -154,6 +167,7 @@ def leittext_setzen(kennung: int, teile: Sequence[tuple[str, str, Mapping[str, D
     """Phonetisches Leitzeichen: die Auswahl durch die Textstücke mit ihrem Leittext ersetzen; je Stück (Basis, Leittext, Ausrichtung/Abstand/Größe)."""
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Phonetisches Leitzeichen"):
             if not s.auswahl.leer:
                 s.loeschen()
@@ -164,16 +178,19 @@ def leittext_setzen(kennung: int, teile: Sequence[tuple[str, str, Mapping[str, D
 
 # ---- Format ----------------------------------------------------------------------------------------------------------------------------------------
 def zeichenformat_anwenden(kennung: int, aenderung: Mapping[str, Daten], bereich: Bereich | None = None, ersetzen: bool = False) -> bool:
+    """Zeichenformat auf den Bereich (oder die Auswahl) anwenden."""
     return _tun(kennung, lambda s: s.zeichenformat_anwenden(dict(aenderung), _auswahl(bereich), ersetzen=ersetzen))
 
 
 def absatzformat_anwenden(kennung: int, aenderung: Mapping[str, Daten], absatz_ids: Sequence[int] | None = None, ersetzen: bool = False) -> bool:
+    """Absatzformat auf die Absätze anwenden."""
     return _tun(kennung, lambda s: s.absatzformat_anwenden(dict(aenderung), absatz_ids=_l(absatz_ids), ersetzen=ersetzen))
 
 
 def format_uebertragen(kennung: int, zeichen: Mapping[str, Daten], absatz: Mapping[str, Daten]) -> bool:
     """Das aufgenommene Format auf die Auswahl legen (Zeichen) – bei leerer Auswahl auch auf den Absatz."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Format übertragen"):
             s.zeichenformat_anwenden({k: zeichen.get(k) for k in ZEICHEN_DER_PROBE})
             if s.auswahl.leer:
@@ -186,6 +203,7 @@ def design_anwenden(kennung: int, text_schrift: str | None, kopf_schrift: str | 
     import dataclasses
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Design"):
             for name, v in list(s.dokument.vorlagen.items()):
                 z = dict(v.zeichen)
@@ -202,6 +220,7 @@ def design_anwenden(kennung: int, text_schrift: str | None, kopf_schrift: str | 
 
 
 def vorlage_loeschen(kennung: int, name: str) -> bool:
+    """Formatvorlage löschen."""
     return _tun(kennung, lambda s: s.vorlage_loeschen(name))
 
 
@@ -210,6 +229,7 @@ def umbruch_einfuegen(kennung: int, art: str) -> bool:
     name, feld = {"seite": ("Seitenumbruch", "seitenumbruch_vor"), "spalte": ("Spaltenumbruch", "spaltenumbruch_vor")}[art]
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe(name):
             s.absatz_teilen()
             s.absatzformat_anwenden({feld: True})
@@ -217,6 +237,7 @@ def umbruch_einfuegen(kennung: int, art: str) -> bool:
 
 
 def absaetze_umstellen(kennung: int, absatz_ids: Sequence[int], ordnung: Sequence[int]) -> bool:
+    """Absätze in eine neue Reihenfolge bringen."""
     return _tun(kennung, lambda s: s.absaetze_umstellen(list(absatz_ids), list(ordnung)))
 
 
@@ -227,22 +248,26 @@ def eigenschaft_setzen(kennung: int, name: str, wert: Daten = None) -> bool:
 
 # ---- Listen ----------------------------------------------------------------------------------------------------------------------------------------
 def liste_entfernen(kennung: int) -> bool:
+    """Aufzählung oder Nummerierung der Auswahl entfernen."""
     return _tun(kennung, lambda s: s.liste_entfernen())
 
 
 def liste_anlegen_anwenden(kennung: int, ebenen: Daten) -> bool:
     """Eine neue Liste anlegen und auf die Auswahl legen."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Liste"):
             s.liste_anwenden(s.liste_anlegen(ebenen))
     return _tun(kennung, tat)
 
 
 def liste_neu_beginnen(kennung: int, absatz_id: int, start: int | None = 1) -> bool:
+    """Nummerierung am Absatz mit dem Startwert neu beginnen."""
     return _tun(kennung, lambda s: s.liste_neu_beginnen(absatz_id, start))
 
 
 def listenebene_aendern(kennung: int, schritte: int) -> bool:
+    """Listenebene der Auswahl um ``schritte`` verschieben."""
     return _tun(kennung, lambda s: s.listenebene_aendern(schritte))
 
 
@@ -253,6 +278,7 @@ def tabelle_einfuegen(kennung: int, zeilen: int, spalten: int, format: Mapping[s
         return _tun(kennung, lambda s: s.tabelle_einfuegen(zeilen, spalten, format=_d(format)))
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Tabelle zeichnen"):
             s.setze_auswahl(_stelle(stelle))
             s.tabelle_einfuegen(zeilen, spalten, format=_d(format))
@@ -262,6 +288,7 @@ def tabelle_einfuegen(kennung: int, zeilen: int, spalten: int, format: Mapping[s
 def textfeld_einfuegen(kennung: int, text: str, format: Mapping[str, Daten]) -> bool:
     """Ein Textfeld als einzellige Tabelle mit dem Tabellenformat ``format`` und dem Text darin."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Textfeld"):
             tid = s.tabelle_einfuegen(1, 1, format=dict(format))
             s.text_einfuegen(text, s.zelle_anfang(tid, 0, 0))
@@ -269,18 +296,22 @@ def textfeld_einfuegen(kennung: int, text: str, format: Mapping[str, Daten]) -> 
 
 
 def text_zu_tabelle(kennung: int, trenner: str, spalten: int | None) -> bool:
+    """Markierten Text in eine Tabelle umwandeln."""
     return _tun(kennung, lambda s: s.text_zu_tabelle(None, trenner, spalten))
 
 
 def tabelle_zu_text(kennung: int, tabellen_id: int, trenner: str, geschachtelt: bool) -> bool:
+    """Tabelle in Text umwandeln."""
     return _tun(kennung, lambda s: s.tabelle_zu_text(tabellen_id, trenner, geschachtelt))
 
 
 def tabelle_loeschen(kennung: int, tabellen_id: int) -> bool:
+    """Tabelle löschen."""
     return _tun(kennung, lambda s: s.tabelle_loeschen(tabellen_id))
 
 
 def tabelle_sortieren(kennung: int, tabellen_id: int, spalte: int, aufsteigend: bool = True) -> bool:
+    """Tabelle nach einer Spalte sortieren."""
     return _tun(kennung, lambda s: s.tabelle_sortieren(tabellen_id, spalte, aufsteigend))
 
 
@@ -296,16 +327,19 @@ def tabelle_skalieren(kennung: int, tabellen_id: int, faktor_breite: float, fakt
 
 
 def tabellenformat_anwenden(kennung: int, tabellen_id: int, aenderung: Mapping[str, Daten]) -> bool:
+    """Tabellenformat ändern."""
     return _tun(kennung, lambda s: s.tabellenformat_anwenden(tabellen_id, dict(aenderung)))
 
 
 def zellformat_anwenden(kennung: int, tabellen_id: int, aenderung: Mapping[str, Daten], zellen: Sequence[tuple[int, int]] | None = None) -> bool:
+    """Zellformat der Zellen ändern."""
     return _tun(kennung, lambda s: s.zellformat_anwenden(tabellen_id, dict(aenderung), _l(zellen)))
 
 
 def zell_richtung(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, int]], absatz_ids: Sequence[int], richtung: str) -> bool:
     """Textrichtung der Zellen und ihrer Absätze."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Textrichtung"):
             s.zellformat_anwenden(tabellen_id, {"textrichtung": richtung}, list(zellen))
             if absatz_ids:
@@ -314,6 +348,7 @@ def zell_richtung(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, in
 
 
 def spaltenbreiten_setzen(kennung: int, tabellen_id: int, breiten: Sequence[float]) -> bool:
+    """Spaltenbreiten der Tabelle setzen."""
     return _tun(kennung, lambda s: s.spaltenbreiten_setzen(tabellen_id, list(breiten)))
 
 
@@ -323,6 +358,7 @@ def zeilenhoehen_setzen(kennung: int, tabellen_id: int, hoehen: Mapping[int, flo
 
 
 def zeilen_gleich(kennung: int, tabellen_id: int, hoehe: float) -> bool:
+    """Alle Zeilen auf gleiche Höhe bringen."""
     return _tun(kennung, lambda s: s.zeilen_gleich(tabellen_id, hoehe))
 
 
@@ -339,26 +375,32 @@ def tabelle_an_fenster(kennung: int, tabellen_id: int, spalten: int, breite: flo
 
 
 def zeilen_einfuegen(kennung: int, tabellen_id: int, index: int, anzahl: int = 1) -> bool:
+    """Zeilen vor dem Index in die Tabelle einfügen."""
     return _tun(kennung, lambda s: s.zeilen_einfuegen(tabellen_id, index, anzahl))
 
 
 def spalten_einfuegen(kennung: int, tabellen_id: int, index: int) -> bool:
+    """Spalte vor dem Index in die Tabelle einfügen."""
     return _tun(kennung, lambda s: s.spalten_einfuegen(tabellen_id, index))
 
 
 def zeilen_loeschen(kennung: int, tabellen_id: int, index: int) -> bool:
+    """Zeile der Tabelle löschen."""
     return _tun(kennung, lambda s: s.zeilen_loeschen(tabellen_id, index))
 
 
 def spalten_loeschen(kennung: int, tabellen_id: int, index: int) -> bool:
+    """Spalte der Tabelle löschen."""
     return _tun(kennung, lambda s: s.spalten_loeschen(tabellen_id, index))
 
 
 def zellen_verbinden(kennung: int, tabellen_id: int, zeile: int, spalte: int, zeilen: int, spalten: int) -> bool:
+    """Zellbereich zu einer Zelle verbinden."""
     return _tun(kennung, lambda s: s.zellen_verbinden(tabellen_id, zeile, spalte, zeilen, spalten))
 
 
 def zelle_teilen(kennung: int, tabellen_id: int, zeile: int, spalte: int, zeilen: int = 1, spalten: int = 1) -> bool:
+    """Zelle in Zeilen und Spalten teilen."""
     return _tun(kennung, lambda s: s.zelle_teilen(tabellen_id, zeile, spalte, zeilen, spalten))
 
 
@@ -367,6 +409,7 @@ def tabellenvorlage_anwenden(kennung: int, tabellen_id: int, name: str, kopf: bo
     kopf_fill, kopf_schrift, streifen_fill, rahmen = VORLAGEN[name]
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Tabellenformatvorlage"):
             tab = s._tabelle(tabellen_id)
             s.tabellenformat_anwenden(tabellen_id, {"vorlage": name, "optionen": (1 if kopf else 0) | (2 if streifen else 0) | (4 if spalte else 0) or None,
@@ -403,12 +446,14 @@ def objekt_frei_einfuegen(kennung: int, art: str, breite: float, hoehe: float, b
 
 
 def objekt_aendern(kennung: int, objekt_id: int, **felder: Daten) -> bool:
+    """Felder eines Objekts ändern."""
     return _tun(kennung, lambda s: s.objekt_aendern(objekt_id, **felder))
 
 
 def inline_aendern(kennung: int, objekt_id: int, ressourcen: Mapping[str, bytes], felder: Mapping[str, Daten]) -> bool:
     """Ein Objekt im Text ändern; neue Bilder (``ressourcen``) kommen im selben Schritt ins Dokument."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Objekt ändern"):
             for name, daten in ressourcen.items():
                 s.ressource_setzen(name, daten)
@@ -417,10 +462,12 @@ def inline_aendern(kennung: int, objekt_id: int, ressourcen: Mapping[str, bytes]
 
 
 def objekt_entfernen(kennung: int, objekt_id: int) -> bool:
+    """Objekt entfernen."""
     return _tun(kennung, lambda s: s.objekt_entfernen(objekt_id))
 
 
 def objekt_ebene(kennung: int, objekt_id: int, wohin: str) -> bool:
+    """Objekt in der Stapelreihenfolge verschieben."""
     return _tun(kennung, lambda s: s.objekt_ebene(objekt_id, wohin))
 
 
@@ -431,6 +478,7 @@ def objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) 
         return False
 
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Objekte einblenden" if sichtbar else "Objekte ausblenden"):
             for objekt_id in ziele:
                 s.objekt_aendern(objekt_id, versteckt=not sichtbar)
@@ -438,11 +486,14 @@ def objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) 
 
 
 def objekt_zu_inline(kennung: int, objekt_id: int) -> bool:
+    """Freies Objekt in eine Textzeile verankern."""
     return _tun(kennung, lambda s: s.objekt_zu_inline(objekt_id))
 
 
 def objekt_zu_frei(kennung: int, objekt_id: int, umbruch: str) -> bool:
+    """Objekt aus dem Text lösen und frei platzieren, mit der Umbruchart."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Textumbruch"):
             s.objekt_zu_frei(objekt_id, umbruch)
     return _tun(kennung, tat)
@@ -450,14 +501,17 @@ def objekt_zu_frei(kennung: int, objekt_id: int, umbruch: str) -> bool:
 
 # ---- Kommentare, Noten, nachverfolgte Änderungen, Quellen ----------------------------------------------------------------------------------------------
 def kommentar_einfuegen(kennung: int, text: str, autor: str = "", initialen: str = "") -> int | None:
+    """Kommentar zur Auswahl einfügen; liefert seine Id."""
     return _wert(kennung, lambda s: s.kommentar_einfuegen(text, autor, initialen))
 
 
 def kommentar_aendern(kennung: int, kommentar_id: int, text: str | None = None, geloest: bool | None = None) -> bool:
+    """Text oder Gelöst-Status eines Kommentars ändern."""
     return _tun(kennung, lambda s: s.kommentar_aendern(kommentar_id, text=text, geloest=geloest))
 
 
 def kommentar_loeschen(kennung: int, kommentar_id: int | None = None) -> bool:
+    """Kommentar löschen."""
     return _tun(kennung, lambda s: s.kommentar_loeschen(kommentar_id))
 
 
@@ -467,26 +521,32 @@ def aenderungen_entscheiden(kennung: int, annehmen: bool, bereich: Bereich | Non
 
 
 def note_einfuegen(kennung: int, text: str, art: str = "f") -> int | None:
+    """Fuß- oder Endnote einfügen; liefert ihre Id."""
     return _wert(kennung, lambda s: s.note_einfuegen(text, art))
 
 
 def note_aendern(kennung: int, art: str, note_id: int, text: str) -> bool:
+    """Text einer Note ändern."""
     return _tun(kennung, lambda s: s.note_aendern(art, note_id, text))
 
 
 def note_loeschen(kennung: int, art: str, note_id: int) -> bool:
+    """Note löschen."""
     return _tun(kennung, lambda s: s.note_loeschen(art, note_id))
 
 
 def beschriftungen_nummerieren(kennung: int) -> bool:
+    """Alle Beschriftungen neu nummerieren."""
     return _tun(kennung, lambda s: s.beschriftungen_nummerieren())
 
 
 def quelle_setzen(kennung: int, quelle: Mapping[str, Daten]) -> bool:
+    """Literaturquelle anlegen oder ersetzen."""
     return _tun(kennung, lambda s: s.quelle_setzen(dict(quelle)))
 
 
 def quelle_loeschen(kennung: int, tag: str) -> bool:
+    """Literaturquelle löschen."""
     return _tun(kennung, lambda s: s.quelle_loeschen(tag))
 
 
@@ -497,10 +557,12 @@ def abschnitt_einfuegen(kennung: int, beginn: str = "naechste") -> int | None:
 
 
 def abschnitt_entfernen(kennung: int, index: int, behalte: str = "vorher") -> bool:
+    """Abschnitt entfernen; die Einstellungen des vorigen oder nächsten bleiben."""
     return _tun(kennung, lambda s: s.abschnitt_entfernen(index, behalte))
 
 
 def abschnitt_beginn_setzen(kennung: int, index: int, beginn: str) -> bool:
+    """Beginn des Abschnitts setzen."""
     return _tun(kennung, lambda s: s.abschnitt_beginn_setzen(index, beginn))
 
 
@@ -518,6 +580,7 @@ def leere_seite(kennung: int, letzter_absatz: int, blatt: Mapping[str, Daten] | 
     """Ein leeres Blatt hinter dem Absatz ``letzter_absatz``; mit ``blatt`` (eigene Seiteneinrichtung) bekommt es einen eigenen Abschnitt, und
     der Text danach geht mit ``einrichtung`` weiter."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Leere Seite"):
             letzter = s._absatz(letzter_absatz)
             absaetze = list(s.dokument.absaetze())
@@ -535,6 +598,7 @@ def leere_seite(kennung: int, letzter_absatz: int, blatt: Mapping[str, Daten] | 
 def titelblatt_einfuegen(kennung: int, teile: Sequence[tuple[str, Mapping[str, Daten], Mapping[str, Daten]]]) -> bool:
     """Ein einfaches Deckblatt an den Anfang setzen: je Zeile (Text, Absatzformat, Zeichenformat); danach beginnt der Text auf einer neuen Seite."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Deckblatt"):
             s.text_einfuegen("\n".join(t[0] for t in teile) + "\n\n", s.dokument.anfang())
             absaetze = list(s.dokument.absaetze())
@@ -554,6 +618,7 @@ def deckblatt_einfuegen(kennung: int, felder: Sequence[tuple[str, Mapping[str, D
     des Deckblatts und ``rest`` für das Dokument dahinter. ``textfelder``: frei platzierbare Textfelder auf dem Blatt (ohne Füllung und Rand,
     am ersten Absatz des Deckblatts verankert), ``bilder``: je Textfeld seine Darstellung."""
     def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Deckblatt"):
             s.text_einfuegen("\n".join(text for text, _af, _zf in felder) + "\n", s.dokument.anfang(), format={})
             absaetze = list(s.dokument.absaetze())

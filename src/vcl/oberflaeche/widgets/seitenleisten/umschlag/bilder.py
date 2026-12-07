@@ -16,10 +16,12 @@ ANSCHRIFT_ZEILEN = 3                       # so viele Striche steht eine leere A
 
 
 def _stift() -> QPen:
+    """Zeichenstift der Sinnbilder."""
     return QPen(QColor(Farbe.SCHWARZ), STIFT_UMSCHLAG)
 
 
 def _striche(p: QPainter, x: float, y: float, breite: float, anzahl: int, abstand: float) -> None:
+    """Angedeutete Zeilen zeichnen."""
     for i in range(anzahl):
         p.drawLine(QPointF(x, y + i * abstand), QPointF(x + breite, y + i * abstand))
 
@@ -59,6 +61,7 @@ def einzug_malen(p: QPainter, rect, anteil: float, oben: bool) -> None:
 
 
 def zufuhr_symbol(anteil: float) -> QIcon:
+    """Sinnbild der Zufuhrlage."""
     bild = QPixmap(*GROESSE_ZUFUHR_BILD)
     bild.fill(Qt.transparent)
     p = QPainter(bild)
@@ -68,11 +71,14 @@ def zufuhr_symbol(anteil: float) -> QIcon:
 
 
 def umschlag_vorschau(eingaben: Callable[[], UmschlagEingaben], hoehe: int) -> VorschauFlaeche:
+    """Vorschaufläche des Umschlags."""
     return VorschauFlaeche(lambda p, r: umschlag_malen(p, r, eingaben()), hoehe)
 
 
 def einzug_vorschau(eingaben: Callable[[], UmschlagEingaben], hoehe: int) -> VorschauFlaeche:
+    """Vorschaufläche des Einzugs."""
     def male(p: QPainter, r) -> None:
+        """Einzug zeichnen."""
         e = eingaben()
         b, h = GROESSE_ZUFUHR_BILD
         f = r.height() / h

@@ -15,6 +15,7 @@ import writer.formatierungswerkzeuge.schrift as W
 
 
 class DateienDruckenBaustein:
+    """Fensterbaustein für Drucken und Druckvorschau."""
     def druck_start(self) -> dict:
         """Letzte Wahl im Druckfenster; Hintergrund, Grafik und Leerseiten teilen sich die Schalter mit den Optionen."""
         g, gb = self.settings.get, self.settings.get_bool
@@ -27,6 +28,7 @@ class DateienDruckenBaustein:
 
 
     def druck_merken(self, e: dict) -> None:
+        """Druckoptionen in den Einstellungen speichern."""
         for k in ("hintergrund", "zeichnungen", "leere"):
             self.settings.set(f"drucken/{k}", e[k])
         for k in ("drucker", "sortieren", "platzhalter", "steuerelemente", "kommentare", "schwarz", "vorschau", "beidseitig"):
@@ -35,12 +37,15 @@ class DateienDruckenBaustein:
 
     def druck_vorschau(self, t):
 
+        """Druckvorschau des Dokuments zeigen."""
         def bilder(nummern, ein):
+            """Vorschaubilder für die Seiten erzeugen."""
             return vorschau_bild(t.editor.kennung, nummern, optionen=self.druckoptionen())
         return bilder
 
 
     def _druck_args(self, t) -> dict:
+        """Startwerte des Druckdialogs."""
         start = self.druck_start()
         if self.settings.get("drucken/vorgabe", "Alle Seiten") == "Aktuelle Seite":
             start.update(bereich="seiten", seiten_text=str(t.editor.aktuelle_seite()))
@@ -75,6 +80,7 @@ class DateienDruckenBaustein:
 
 
     def druck_hilfe(self):
+        """Hilfetext zum Drucken zeigen."""
         QMessageBox.information(self, "Drucken", "Oben wählen Sie Drucker, Seiten, Kopien und Papier; darunter sehen Sie das Blatt, wie es gedruckt wird. "
                                 "Auf „Lunivo-Office“ stehen die Inhalte des Dokuments.")
 
@@ -96,6 +102,7 @@ class DateienDruckenBaustein:
 
 
     def _drucker_eigenschaften(self, dlg, name: str) -> None:
+        """Eigenschaften des Druckers öffnen."""
         from PySide6.QtPrintSupport import QPrinterInfo
         pr = QPrinter(QPrinterInfo.printerInfo(name))
         sys_dlg = QPrintDialog(pr, self)
@@ -105,6 +112,7 @@ class DateienDruckenBaustein:
 
 
     def print_preview(self):
+        """Druckvorschau öffnen."""
         t = self.current_tab()
         if not t:
             return
@@ -123,6 +131,7 @@ class DateienDruckenBaustein:
 
 
     def druckoptionen(self) -> dict:
+        """Gespeicherte Druckoptionen."""
         return {"umgekehrt": self.settings.get_bool("drucken/umgekehrt", False),
                 "duplex": self.settings.get("drucken/duplex", "alle"),
                 "hintergrund": self.settings.get_bool("drucken/hintergrund", True),
@@ -142,6 +151,7 @@ class DateienDruckenBaustein:
 
 
     def _blasen_fuer_druck(self):
+        """Sprechblasen für den Ausdruck."""
         e = self.current_editor()
         k = konfig_lesen(self.settings)
         if e is None or not self.settings.get_bool("sprechblasen/drucken", False) or not aktiv(k):
@@ -150,10 +160,12 @@ class DateienDruckenBaustein:
 
 
     def _silben_fuer_druck(self):
+        """Silbenfarben für den Ausdruck."""
         return W.fuer_den_druck(W.einstellung_lesen(self.settings))
 
 
     def _neuer_drucker(self):
+        """Neues Druckerobjekt mit der gewählten Auflösung."""
         return QPrinter(QPrinter.HighResolution if self.settings.get_bool("drucken/hoch", True) else QPrinter.ScreenResolution)
 
 

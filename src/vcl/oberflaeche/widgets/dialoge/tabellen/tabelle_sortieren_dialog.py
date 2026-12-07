@@ -10,7 +10,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 
 
 class TabelleSortierenDialog(PanelFaehig, QDialog):
+    """Dialog Tabelle sortieren."""
     def __init__(self, parent, spalten: int, spalte_vorgabe: int):
+        """Baut TabelleSortierenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Tabelle sortieren")
         v = spalte("standard", self)

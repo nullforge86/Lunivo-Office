@@ -9,7 +9,9 @@ import vcl.oberflaeche.widgets.bausteine.farben as BF
 
 
 class TextZeichenAktionen:
+    """Aktionen der Zeichenformatierung."""
     def stilAnwenden(self, name):
+        """Formatvorlage auf die Auswahl anwenden."""
         self.w.stil_anwenden(name)
 
     def stilVorschau(self, name, ed):
@@ -17,9 +19,11 @@ class TextZeichenAktionen:
         ed.formatvorlage_anwenden("Standard" if name == "Fließtext" else name)
 
     def schriftGroesser(self, k=None):
+        """Bedienaktion »schrift Groesser«."""
         if self.ed: self.ed.schriftgroesse_aendern(1)
 
     def schriftKleiner(self, k=None):
+        """Bedienaktion »schrift Kleiner«."""
         if self.ed: self.ed.schriftgroesse_aendern(-1)
 
     groesser = schriftGroesser
@@ -27,9 +31,11 @@ class TextZeichenAktionen:
     kleiner = schriftKleiner
 
     def schlicht(self, k=None):
+        """Bedienaktion »schlicht«."""
         if self.ed: self.ed.formatierung_loeschen()
 
     def fett(self, k=None):
+        """Bedienaktion »fett«."""
         if self.ed: self.ed.fett_umschalten(not self.an_fett())
 
     def _zeichen_dict(self) -> dict:
@@ -39,15 +45,18 @@ class TextZeichenAktionen:
         return self.ed.zeichenformat()
 
     def kursiv(self, k=None):
+        """Bedienaktion »kursiv«."""
         if self.ed: self.ed.kursiv_umschalten(not self.an_kursiv())
 
     def unter(self, k=None):
+        """Bedienaktion »unter«."""
         if self.ed: self.ed.unterstrichen_umschalten(not self.an_unter())
 
     # Knopf „Durchgestrichen“ mit Klappe wie in der Vorlage: Durchgestrichen oder Betonungszeichen; der Knopf führt das zuletzt Gewählte aus
     _DURCH = (("durch", "Durchgestrichen", "durchgestrichen"), ("betonung", "Betonungszeichen", "betonung"))
 
     def durchJetzt(self, k=None):
+        """Bedienaktion »durch Jetzt«."""
         self.betonung() if getattr(self, "_durch_art", "durch") == "betonung" else self.durch()
 
     def betonung(self, k=None):
@@ -77,6 +86,7 @@ class TextZeichenAktionen:
         self.w.statusBar().showMessage("Im Dokument gibt es keine Bilder.", 4000)
 
     def zeichenumriss(self, k=None):
+        """Bedienaktion »zeichenumriss«."""
         if self.ed:
             self.ed.zeichenumriss_setzen(not self.an_zeichenumriss())
 
@@ -84,15 +94,19 @@ class TextZeichenAktionen:
     SCHATTIERUNG = BF.VORGABE_SCHATTIERUNG
 
     def zeichenschattierung(self, k=None):
+        """Bedienaktion »zeichenschattierung«."""
         if self.ed: self.ed.hervorhebung_setzen(None if self.an_zeichenschattierung() else QColor(self.SCHATTIERUNG))
 
     def durch(self, k=None):
+        """Bedienaktion »durch«."""
         if self.ed: self.ed.durchgestrichen_umschalten(not self.an_durch())
 
     def hoch(self, k=None):
+        """Bedienaktion »hoch«."""
         if self.ed: self.ed.hoch_tief_setzen(None if self.an_hoch() else "sup")
 
     def tief(self, k=None):
+        """Bedienaktion »tief«."""
         if self.ed: self.ed.hoch_tief_setzen(None if self.an_tief() else "sub")
 
     # Menü „Groß-/Kleinschreibung“: vier Einträge; der Knopf zeigt das Symbol des zuletzt gewählten und führt ihn beim Klicken wieder aus
@@ -102,6 +116,7 @@ class TextZeichenAktionen:
            ("phonetisch", "Phonetisches Leitzeichen …", "phonetisch", "phonetischesLeitzeichen"))
 
     def schreibweise(self, k=None):
+        """Bedienaktion »schreibweise«."""
         wahl = getattr(self, "_aa", "umwandeln")
         getattr(self, next(b for a, _t, _s, b in self._AA if a == wahl))()
 
@@ -112,7 +127,9 @@ class TextZeichenAktionen:
         return int(self._zeichen_dict().get("skalierung") or 100)
 
     def schriftfarbeJetzt(self, k=None):
+        """Bedienaktion »schriftfarbe Jetzt«."""
         if self.ed: self.ed.textfarbe_setzen(QColor(getattr(self, "_schriftfarbe", Farbe.ROT)))
 
     def hervorhebenJetzt(self, k=None):
+        """Bedienaktion »hervorheben Jetzt«."""
         if self.ed: self.ed.hervorhebung_setzen(QColor(getattr(self, "_marker", BF.VORGABE_MARKER)))

@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def toc_vorgabe():
+    """Liefert toc vorgabe als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_toc_vorgabe())

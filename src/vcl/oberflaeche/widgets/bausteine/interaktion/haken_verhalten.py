@@ -7,6 +7,7 @@ from PySide6.QtWidgets import QAbstractButton
 
 
 def verbinden(haken: QAbstractButton, an: bool = False, aktion: Callable[[bool], object] | None = None, aktiv: bool = True) -> QAbstractButton:
+    """Zustand und Aktion verbinden."""
     haken.setChecked(an)
     haken.setEnabled(aktiv)
     if aktion is not None:

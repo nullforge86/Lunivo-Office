@@ -36,6 +36,7 @@ class ChatEingabe(QPlainTextEdit):
     abgeschickt = Signal()
 
     def __init__(self):
+        """Baut ChatEingabe auf."""
         super().__init__()
         self.setPlaceholderText(PLATZHALTER)
         self.setTabChangesFocus(True)
@@ -45,25 +46,30 @@ class ChatEingabe(QPlainTextEdit):
         self._hoehe()
 
     def _hoehe(self) -> None:
+        """Höhe an die Zeilenzahl anpassen."""
         zeilen = max(1, int(self.document().documentLayout().documentSize().height()))
         h = zeilen * self.fontMetrics().lineSpacing() + 2 * int(self.document().documentMargin()) + 12
         self.setFixedHeight(max(CHAT_EINGABE_MIN, min(CHAT_EINGABE_MAX, h)))
 
     def keyPressEvent(self, e) -> None:
+        """Reagiert auf Tastendrücke."""
         if e.key() in (Qt.Key_Return, Qt.Key_Enter) and not (e.modifiers() & Qt.ShiftModifier):
             self.abgeschickt.emit()
             return
         super().keyPressEvent(e)
 
     def text(self) -> str:
+        """Eingegebener Text."""
         return self.toPlainText()
 
     def setText(self, t: str) -> None:
+        """Text setzen."""
         self.setPlainText(t)
         self.moveCursor(QTextCursor.End)
 
 
 class ChatEingabeKasten(QWidget):
+    """Eingabebereich des Chats mit Anhang, Modell und Werkzeugen."""
     senden = Signal(str)
     bild = Signal(str)
     stopp = Signal()
@@ -73,6 +79,7 @@ class ChatEingabeKasten(QWidget):
     neuer_assistent = Signal()                  # „Neuer Assistent …“ im Befehls-Menü; das Panel ruft ``w.kiAssistentErstellen``
 
     def __init__(self, dienst):
+        """Baut ChatEingabeKasten auf."""
         super().__init__()
         self.d = dienst
         self._frei, self._beschaeftigt = True, False
@@ -123,12 +130,15 @@ class ChatEingabeKasten(QWidget):
 
     # ---- Anzeige
     def text(self) -> str:
+        """Eingegebener Text."""
         return self.eingabe.text()
 
     def setText(self, t: str) -> None:
+        """Text setzen und fokussieren."""
         self.eingabe.setText(t); self.eingabe.setFocus()
 
     def leeren(self) -> None:
+        """Eingabe und Anhang leeren."""
         self.eingabe.clear(); self.anhang_entfernen()
 
     # ---- Bild-Anhang
@@ -137,6 +147,7 @@ class ChatEingabeKasten(QWidget):
         return self._anhang.pfad if self._anhang is not None else None
 
     def anhang_setzen(self, pfad: str, groesse: int) -> None:
+        """Anhang anzeigen."""
         self.anhang_entfernen()
         self._anhang = AnhangChip(pfad, groesse)
         self._anhang.entfernt.connect(self.anhang_entfernen)
@@ -144,11 +155,13 @@ class ChatEingabeKasten(QWidget):
         self._zustand()
 
     def anhang_entfernen(self) -> None:
+        """Anhang entfernen."""
         if self._anhang is not None:
             self._anhang.hide(); self._anhang.setParent(None); self._anhang.deleteLater(); self._anhang = None
             self._zustand()
 
     def _bild_waehlen(self) -> None:
+        """Bild als Anhang wählen."""
         pfad, _ = Dateifenster.getOpenFileName(self, "Lokales Bild hinzufügen", "", "Bilder (*.png *.jpg *.jpeg *.webp)")
         if not pfad:
             return
@@ -171,6 +184,7 @@ class ChatEingabeKasten(QWidget):
         self._zustand()
 
     def _zustand(self) -> None:
+        """Bedienelemente freigeben."""
         has = bool(self.eingabe.text().strip())
         self.eingabe.setEnabled(self._frei)
         self.plus.setEnabled(self._frei and not self._beschaeftigt)
@@ -184,14 +198,17 @@ class ChatEingabeKasten(QWidget):
         self._symbole()
 
     def _symbole(self) -> None:
+        """Symbole je nach Zustand setzen."""
         self.knopf.setIcon(symbole.symbolbild("circle-stop" if self._beschaeftigt else "arrow-up", ICON_NORMAL, Farbe.AUF_AKZENT))
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         if e.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "knopf"):
             self._symbole()
         super().changeEvent(e)
 
     def eventFilter(self, o, e) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if o is self.eingabe and e.type() in (QEvent.FocusIn, QEvent.FocusOut):
             self.kasten.setProperty("fokus", e.type() == QEvent.FocusIn)
             self.kasten.style().unpolish(self.kasten); self.kasten.style().polish(self.kasten)          # Rahmenfarbe aus dem Thema neu lesen
@@ -204,10 +221,12 @@ class ChatEingabeKasten(QWidget):
         modell_felder_fuellen(self.modell, self.d.konfig, "chatbot", standard=name or "Standard")
 
     def _modell_gewaehlt(self) -> None:
+        """Gewähltes Modell speichern."""
         self.d.konfig.aufgabe_setzen("chatbot", self.modell.currentData() or "")
         self.d.geaendert.emit()
 
     def _websuche_gewaehlt(self, an: bool) -> None:
+        """Websuche schalten."""
         if bool(self.d.konfig.websuche_optionen().an) != an:
             self.d.konfig.websuche_setzen(an=an)
             self.d.geaendert.emit()
@@ -230,6 +249,7 @@ class ChatEingabeKasten(QWidget):
             sub.eintrag(name, lambda k=k: self._werkzeugmodus_waehlen(k), haken=k == modus)
 
     def _werkzeugmodus_waehlen(self, modus: str) -> None:
+        """Werkzeugmodus wählen."""
         if modus == "automatisch" and self.d.werkzeugmodus() != "automatisch":
             if QMessageBox.question(self, "Automatisch genehmigen", "Werkzeuge dürfen dann ohne Rückfrage lesen und schreiben. "
                                     "Löschen, Netzwerk und Unbekanntes fragen weiter. Das gilt nur für diese Sitzung.") != QMessageBox.Yes:
@@ -245,6 +265,7 @@ class ChatEingabeKasten(QWidget):
             menue.eintrag(e.titel, lambda a=e.anweisung: self.setText(a), tip=e.hinweis)
 
     def _aktionen_fuellen(self) -> None:
+        """Menü der Aktionen füllen."""
         for alt in self._menue.findChildren(MenueListe):
             alt.deleteLater()
         self._menue.clear()
@@ -259,10 +280,12 @@ class ChatEingabeKasten(QWidget):
 
     # ---- Senden
     def _abschicken(self) -> None:
+        """Eingabe senden."""
         if self._frei and not self._beschaeftigt and (self.eingabe.text().strip() or self._anhang is not None):
             self.senden.emit(self.eingabe.text().strip())
 
     def _knopf(self) -> None:
+        """Senden oder Abbrechen."""
         if self._beschaeftigt:
             self.stopp.emit()
         else:

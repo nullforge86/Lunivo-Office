@@ -12,6 +12,7 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 
 
 class QuelleDialog(PanelFaehig, QDialog):
+    """Dialog zum Erfassen einer Literaturquelle."""
     FELDER = [("autor", "Autor(en) — „Nachname, Vorname; …“"), ("titel", "Titel"), ("jahr", "Jahr"), ("verlag", "Verlag"),
               ("ort", "Ort"), ("url", "Adresse (URL)")]
 
@@ -28,6 +29,7 @@ class QuelleDialog(PanelFaehig, QDialog):
         f.breit(knopfzeile(self))
 
     def ergebnis(self) -> dict:
+        """Angaben der Quelle."""
         d = {k: e.text().strip() for k, e in self.eingaben.items()}
         d["typ"] = self.typ.currentText()
         return d

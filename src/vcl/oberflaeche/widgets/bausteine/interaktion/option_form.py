@@ -12,6 +12,7 @@ FORMEN: dict[str, int | None] = {
 
 
 def formen(option: QAbstractButton, form: str) -> QAbstractButton:
+    """Größe des Optionsfelds nach der Form."""
     hoehe = FORMEN[form]
     if hoehe is not None:
         option.setMinimumHeight(hoehe)

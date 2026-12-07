@@ -23,6 +23,7 @@ class _Textsatz:
     passt, steht auf Seite 2 — daran erkennen verknüpfte Felder, wie viel Text in ein Feld passt."""
 
     def __init__(self, d, laeufe, b: float, h: float, standard_farbe: str, farbe_ueber: str | None = None):
+        """Textsatz für ein Textfeld in der Größe und den Standardfarben anlegen."""
         vorlage = None
         if d.get("vorlage") is not None:
             vorlage = WORDART_VORLAGEN[int(d["vorlage"])]
@@ -58,6 +59,7 @@ class _Textsatz:
         self.erg = self.layout.berechnen(self.dok)
 
     def _zeilen_seite1(self):
+        """Rechtecke der Zeilen der ersten Seite."""
         return [p.rect for p in self.erg.seiten[0].plaetze if p.art == "zeile" and not p.kopie]
 
 
@@ -75,6 +77,7 @@ def textfeld_setzen(d: Mapping[str, Daten], laeufe: Sequence[Mapping[str, Daten]
 
 
 def textfeld_freigeben(nummer: int) -> None:
+    """Textsatz des Textfelds freigeben."""
     _SAETZE.pop(nummer, None)
 
 
@@ -146,6 +149,7 @@ def absaetze(flaeche: Flaeche, r: Rechteck, texte: Sequence[tuple[Mapping[str, D
     versatz = max(0.0, (r[3] - hoehe) / 2) if mittig else 0
 
     def zeichne(z) -> None:
+        """Gesetzten Text auf das Ziel zeichnen."""
         z.push_state(translate=Point(r[0], r[1] + versatz))
         DokumentRenderer(layout.engine).zeichne_seite(z, dok, erg, 0, None)
         z.pop_state()

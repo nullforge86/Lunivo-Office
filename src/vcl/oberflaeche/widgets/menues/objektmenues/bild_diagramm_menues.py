@@ -39,6 +39,7 @@ BAND_STILE = 4                    # so viele Stilkacheln stehen im Band; der Pfe
 
 # ---- Zuschneiden --------------------------------------------------------------------------------------------------------------
 def _form_bild(name: str) -> QIcon:
+    """Vorschaubild einer Form."""
     pm = QPixmap(QSize(*GROESSE_FORMBILD_KACHEL)); pm.fill(Qt.transparent)
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     p.setPen(QPen(QColor(Farbe.AKZENT), STIFT_BILDCHEN_LINIE)); p.setBrush(Qt.NoBrush)
@@ -48,6 +49,7 @@ def _form_bild(name: str) -> QIcon:
 
 
 def _abschnittsleiste(text: str) -> QLabel:
+    """Abschnittsband im Menü."""
     return abschnittsband(text)
 
 
@@ -69,6 +71,7 @@ def zuschneiden_menue(b) -> QMenu:
     v.addLayout(kopf)
 
     def waehlen(aktion, *args):
+        """Menü schließen und Aktion ausführen."""
         m.close()
         aktion(None, *args)
 
@@ -156,6 +159,7 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL) -> QPixmap:
 
 
 def _stilname(nr: int) -> str:
+    """Name eines Diagrammstils."""
     return stile_aus_diagramm_stile_modell()[nr][0]
 
 

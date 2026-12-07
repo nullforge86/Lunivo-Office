@@ -29,6 +29,7 @@ _DASH = {"gestrichelt": "dash", "gepunktet": "dot", "strichpunkt": "dashdot", "s
 
 
 def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
+    """Farbtext in RGBA wandeln; bei Fehler der Standardwert."""
     try:
         return rgba(text)
     except (ValueError, IndexError, TypeError, AttributeError):
@@ -36,20 +37,24 @@ def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
 
 
 def mit_deckkraft(c: tuple, transparenz) -> tuple:
+    """Farbe mit Transparenz in Prozent (0 bis 100) abschwächen."""
     return (c[0], c[1], c[2], int(c[3] * max(0.0, min(1.0, 1.0 - float(transparenz or 0) / 100.0))))
 
 
 def fuell_dict(f) -> dict | None:
+    """Füllung als Wörterbuch; ``None``, wenn keine Füllung gesetzt ist."""
     if not f:
         return None
     return {"art": "farbe", "farbe": f} if isinstance(f, str) else f
 
 
 def ist_keine(f) -> bool:
+    """Wahr, wenn ausdrücklich keine Füllung gewählt ist."""
     return f == "" or (isinstance(f, dict) and f.get("art") == "keine")
 
 
 def hauptfarbe(f) -> str | None:
+    """Hauptfarbe der Füllung als Text; ``None``, wenn keine Farbe vorhanden ist."""
     d = fuell_dict(f)
     if not d:
         return None
@@ -100,11 +105,13 @@ def linie_stile(linie, standard_farbe: tuple, standard_breite: float) -> list:
 
 
 def versatz(linie) -> list:
+    """Versätze der Teillinien einer zusammengesetzten Linie (einfach, doppelt, dreifach)."""
     k = str((linie or {}).get("kombiniert") or "einfach")
     return {"doppelt": [-0.33, 0.33], "dick_duenn": [-0.25, 0.4], "duenn_dick": [-0.4, 0.25], "dreifach": [-0.39, 0.0, 0.39]}.get(k, [0.0])
 
 
 def rahmen_zeichnen(b, rect: Rect, linie, standard_farbe: tuple = (0, 0, 0, 255), standard_breite: float = 0.0) -> None:
+    """Rahmen mit Linienart, Farbe und Breite um das Rechteck zeichnen."""
     stile = linie_stile(linie, standard_farbe, standard_breite)
     gesamt = float((linie or {}).get("breite", 0.75)) * PX
     for st, off in zip(stile, versatz(linie)):
@@ -114,6 +121,7 @@ def rahmen_zeichnen(b, rect: Rect, linie, standard_farbe: tuple = (0, 0, 0, 255)
 
 # ---- Effekte -------------------------------------------------------------------------------------------------------------------
 def effekt(fmt: dict, name: str) -> dict | None:
+    """Einstellungen des Effekts ``name``; ``None``, wenn er nicht gesetzt ist."""
     w = (fmt or {}).get(name)
     if not w:
         return None
@@ -121,10 +129,12 @@ def effekt(fmt: dict, name: str) -> dict | None:
 
 
 def hat_effekte(fmt: dict) -> bool:
+    """Wahr, wenn mindestens ein Effekt gesetzt ist."""
     return any((fmt or {}).get(k) for k in FX_SCHLUESSEL)
 
 
 def _rect_ops(r: Rect) -> list:
+    """Pfadbefehl für ein Rechteck."""
     return [("R", r.x, r.y, r.width, r.height)]
 
 

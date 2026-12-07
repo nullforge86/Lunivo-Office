@@ -12,11 +12,13 @@ from core.objekte.anordnung import Anchor
 
 @cache
 def max_bildpunkte() -> int:
+    """Höchstzahl der Bildpunkte."""
     return fest(_k.MAX_BILDPUNKTE)
 
 
 @cache
 def schema() -> Mapping[str, str]:
+    """Schema der Bildangaben."""
     return fest(_k.SCHEMA)
 
 

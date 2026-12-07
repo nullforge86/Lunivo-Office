@@ -99,6 +99,7 @@ def websuche_anbieter() -> tuple[tuple[str, str], ...]:
 
 
 def ist_lokale_url(url: str) -> bool:
+    """Reicht ``ist_lokale_url`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return konfiguration.ist_lokale_url(url)
 
 
@@ -108,14 +109,17 @@ def anbieter_modelle(url: str, schluessel: str = "") -> tuple[str, ...]:
 
 
 def keep_alive_begrenzen(wert) -> int:
+    """Reicht ``keep_alive_begrenzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _anbieter.keep_alive_begrenzen(wert)
 
 
 def num_ctx_begrenzen(wert) -> int:
+    """Reicht ``num_ctx_begrenzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _anbieter.num_ctx_begrenzen(wert)
 
 
 def num_thread_begrenzen(wert) -> int:
+    """Reicht ``num_thread_begrenzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _anbieter.num_thread_begrenzen(wert)
 
 
@@ -128,14 +132,17 @@ def mcp_pruefen(befehl: str) -> tuple[tuple[str, ...], str]:
 
 
 def argos_installierte_richtungen() -> tuple[Sprachrichtung, ...]:
+    """Installierte Übersetzungsrichtungen von Argos."""
     return _anbieter.installierte_richtungen()
 
 
 def argos_verfuegbare_richtungen() -> Sprachpakete:
+    """Verfügbare Sprachpakete von Argos."""
     return _anbieter.verfuegbare_richtungen()
 
 
 def argos_richtung_installieren(von: str, nach: str) -> Sprachpakete:
+    """Sprachpaket für die Richtung installieren."""
     return _anbieter.richtung_installieren(von, nach)
 
 

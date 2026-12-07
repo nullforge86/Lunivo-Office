@@ -14,6 +14,7 @@ from core.bearbeitung.sitzung import Bearbeitungssitzung
 
 
 def _einstellung(k: dict) -> BlasenEinstellung:
+    """Einstellung der Sprechblasen aus den Werten des Kerns."""
     return BlasenEinstellung(verwenden=k["verwenden"], breite_mm=float(k["breite_mm"]), empfohlen=bool(k["empfohlen"]), rand=k["rand"],
                              linien=bool(k["linien"]), ausrichtung=k["ausrichtung"])
 
@@ -31,10 +32,12 @@ def konfig_lesen(e: Einstellungen) -> BlasenEinstellung:
 
 
 def breite_mm(konfig: BlasenEinstellung) -> float:
+    """Breite der Sprechblasen in mm."""
     return modell.breite_mm(asdict(konfig))
 
 
 def aktiv(konfig: BlasenEinstellung) -> bool:
+    """Wahr, wenn Sprechblasen verwendet werden."""
     return modell.aktiv(asdict(konfig))
 
 
@@ -55,6 +58,7 @@ def blasen_schrift(px: float) -> BlasenSchrift:
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
@@ -69,6 +73,7 @@ def _blasen(dokument, verwenden: str) -> tuple[Sprechblase, ...]:
 
 
 def _beschreibungen(gefunden) -> tuple[Sprechblase, ...]:
+    """Sprechblasen als Beschreibungen für die Oberfläche."""
     return tuple(Sprechblase(b.von, b.bis, b.autor, b.datum, b.art, b.text, b.farbe, b.kid) for b in gefunden)
 
 

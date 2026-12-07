@@ -6,8 +6,10 @@ from framework.schnittstellen.programm import Einstellungen
 
 
 def pruefsprache(e: Einstellungen) -> str:
+    """Sprache der Rechtschreibprüfung."""
     return _lesen(e)
 
 
 def pruefsprache_setzen(e: Einstellungen, kennung: str) -> None:
+    """Sprache der Rechtschreibprüfung speichern."""
     _setzen(e, kennung)

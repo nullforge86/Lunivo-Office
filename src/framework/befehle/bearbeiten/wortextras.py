@@ -9,6 +9,7 @@ from framework.schnittstellen.datentypen import Menueeintrag
 
 
 def _eintrag(z) -> Menueeintrag:
+    """Menüeintrag aus dem Zeichen; „-“ ergibt einen Trenner."""
     if z == "-":
         return Menueeintrag(trenner=True)
     text, symbol, ziel = z

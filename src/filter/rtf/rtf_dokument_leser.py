@@ -17,10 +17,12 @@ _TWIP_JE_PX = 15.0
 
 
 def _hex(wert) -> str | None:
+    """Farbwert, wenn er als ``#rrggbb`` vorliegt, sonst ``None``."""
     return wert if isinstance(wert, str) and len(wert) == 7 and wert[0] == "#" else None
 
 
 def _zeichenformat(z: Zerleger, roh: tuple) -> dict:
+    """Zeichenformat aus den RTF-Eigenschaften."""
     p = dict(roh)
     f: dict = {}
     familie = z.schriften.get(p.get("f"), z.schriften.get(z.standard_schrift, "Liberation Serif"))
@@ -61,6 +63,7 @@ def _zeichenformat(z: Zerleger, roh: tuple) -> dict:
 
 
 def _absatzformat(roh: dict, z: Zerleger | None = None) -> dict:
+    """Absatzformat aus den RTF-Eigenschaften."""
     f: dict = {}
     sl = roh.get("sl")
     if sl:                                                              # Zeilenabstand: \\slmult1 = Vielfaches von 240stel, sonst mindestens (positiv) oder genau (negativ)
@@ -94,7 +97,9 @@ def _absatzformat(roh: dict, z: Zerleger | None = None) -> dict:
 
 
 class _Aufbau:
+    """Baut aus den zerlegten RTF-Daten das Dokumentmodell auf."""
     def __init__(self, z: Zerleger):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.z = z
         self.dok = neues_dokument(z.seite)
         self.dok.abschnitte[0].bloecke = []
@@ -106,6 +111,7 @@ class _Aufbau:
         self.komm_modell: dict[int, int] = {}
 
     def liste(self, art: str) -> int:
+        """Kennung der Liste dieser Art; neue Listen werden angelegt."""
         if art not in self.listen:
             lid = self.dok.neue_id()
             self.dok.listen[lid] = ListenDefinition(lid, [ListenEbene("dezimal" if art == "zahl" else "disc")])
@@ -129,6 +135,7 @@ class _Aufbau:
         return lid
 
     def _kommentar_id(self, nr: int) -> int:
+        """Kennung des Kommentars; neue Kommentare werden angelegt."""
         if nr not in self.komm_modell:
             k = self.z.kommentare[nr]
             kid = self.dok.neue_id()
@@ -175,6 +182,7 @@ class _Aufbau:
                                        umbruch=lage["umbruch"], ebene=lage.get("ebene", 0), ressource=ressource, daten=daten, alt_text=d.get("alt", "")))
 
     def absatz(self, a: RtfAbsatz) -> Absatz:
+        """Absatz mit Inhalten übernehmen."""
         inhalte = []
         self._frei = []
         for lauf in a.laeufe:
@@ -213,6 +221,7 @@ class _Aufbau:
         return absatz
 
     def tabelle(self, t: RtfTabelle) -> Tabelle:
+        """Tabelle übernehmen."""
         spalten = max((len(zellen) for zellen, _g in t.zeilen), default=1)
         zeilen = []
         for zellen, _grenzen in t.zeilen:
@@ -268,9 +277,11 @@ class _Aufbau:
         return [self.bloecke_aus(g) for g in gruppen]
 
     def bloecke(self, ziel: Ziel) -> list:
+        """Blöcke des Ziels übernehmen."""
         return self.bloecke_aus(ziel.teile)
 
     def bloecke_aus(self, teile: list) -> list:
+        """Blöcke aus den Teilen aufbauen."""
         aus: list = []
         for teil in teile:
             if isinstance(teil, RtfAbsatz):
@@ -309,6 +320,7 @@ def _kopf_fuss_bilder(ziel: Ziel, key: str, page, report) -> list:
 
 
 def _kopf_fuss(ziel: Ziel) -> HeaderFooter:
+    """Kopf- oder Fußzeile aus dem Ziel aufbauen."""
     absatzteile = [t for t in ziel.teile if isinstance(t, RtfAbsatz)]
     if ziel.laeufe:
         absatzteile.append(RtfAbsatz({}, ziel.laeufe, None))
@@ -347,6 +359,7 @@ def lese_rtf_dokument(path: str):
     infos = z.sek_liste                                               # Eigenschaften je Abschnitt (\\sectd, \\pgwsxn, \\marglsxn …, \\sbk…); gelten nur für ihren Abschnitt
 
     def seite_von(i: int):
+        """Seiteneinstellungen des Abschnitts mit dem Index."""
         s = copy.copy(page) if i else page
         for k, v in (infos[i] if i < len(infos) else {}).items():
             if k != "beginn":

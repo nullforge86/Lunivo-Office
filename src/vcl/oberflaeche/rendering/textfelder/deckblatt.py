@@ -1,3 +1,4 @@
+"""Darstellung der Deckblatt-Grafiken."""
 from __future__ import annotations
 import dataclasses
 from writer.funktionen import bearbeiten as _bearbeiten
@@ -19,6 +20,7 @@ def zeichnen(p, name: str, r, mit_text: bool = True) -> None:
 
 
 def grafik_bild(name: str, breite_px: int, hoehe_px: int) -> QImage:
+    """Deckblatt-Grafik als Bild in der Größe."""
     return raster_bild(breite_px, hoehe_px, lambda f: deckblatt_grafik(f, name, (0, 0, breite_px, hoehe_px)), (255, 255, 255, 255))
 
 
@@ -70,4 +72,5 @@ def _setzen(ed, quer: bool, bild_name: str, bild, kennzeichen, textfelder_fuer) 
 
 
 def _bild_text(img: QImage) -> str:
+    """Bild als Text kodieren."""
     return bild_zu_text(img)

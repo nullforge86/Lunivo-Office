@@ -14,6 +14,7 @@ from .rollen import reihe
 
 
 def anordnen(layout: QBoxLayout, aufbau: list, teile: Mapping[str, QWidget]) -> None:
+    """Teile nach der Aufbaubeschreibung anordnen."""
     for block in aufbau:
         if "zeile" in block:
             zeile = reihe(block["abstand"])
@@ -28,6 +29,7 @@ def anordnen(layout: QBoxLayout, aufbau: list, teile: Mapping[str, QWidget]) -> 
 
 
 def _fluss(bloecke: list, teile: Mapping[str, QWidget]) -> QWidget:
+    """Blöcke im Flusslayout anordnen."""
     halter = QWidget()
     fluss = FlussLayout()
     halter.setLayout(fluss)

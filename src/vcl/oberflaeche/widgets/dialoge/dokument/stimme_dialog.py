@@ -23,7 +23,9 @@ HINWEIS_TEMPO = "Links langsamer, rechts schneller; 0 ist das normale Tempo."
 
 
 class StimmeDialog(PanelFaehig, QDialog):
+    """Dialog für Stimme und Tempo beim Vorlesen."""
     def __init__(self, parent, stimmen, kennung: str, tempo: int, bereich: tuple[int, int, int]):
+        """Baut StimmeDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Stimme und Tempo")
         v = _spalte("panel_inhalt", self)
@@ -46,7 +48,9 @@ class StimmeDialog(PanelFaehig, QDialog):
         self.setMinimumHeight(hoehe - PANEL_HOEHE_ABZUG)
 
     def stimme(self) -> str:
+        """Gewählte Stimme."""
         return self.liste.currentData() or ""
 
     def tempo(self) -> int:
+        """Gewähltes Tempo."""
         return int(round(self.regler.value()))

@@ -27,6 +27,7 @@ def als_text(w: dict | None) -> str:
 
 
 def aus_text(text: str | None) -> dict:
+    """Absatzoptionen aus gespeichertem Text; Fehlendes aus der Vorgabe."""
     w = dict(VORGABE)
     for teil in (text or "").split(";"):
         k, _s, v = teil.partition("=")

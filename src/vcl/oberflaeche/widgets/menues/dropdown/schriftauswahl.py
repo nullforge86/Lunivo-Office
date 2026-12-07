@@ -17,6 +17,7 @@ class Schriftauswahl(_Feldlaenge, QFontComboBox):
         min_zeichen: int = DROPDOWN_MIN_ZEICHEN,
         popup_min: int = DROPDOWN_SCHRIFT_POPUP_BREITE,
     ):
+        """Baut Schriftauswahl auf."""
         super().__init__(parent)
 
         self._popup_min = popup_min
@@ -28,6 +29,7 @@ class Schriftauswahl(_Feldlaenge, QFontComboBox):
         self.setMinimumHeight(DROPDOWN_HOEHE)
 
     def showPopup(self) -> None:
+        """Schriftliste in passender Breite öffnen."""
         view = self.view()
         pop = view.window() if view is not None else None
         if pop is not None:

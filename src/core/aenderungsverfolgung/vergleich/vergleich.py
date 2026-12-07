@@ -27,15 +27,18 @@ def ops_bestimmen(basis: Dokument, andere: Dokument, autor: str) -> list[dict]:
     ops: list[dict] = []
 
     def loeschen(i):
+        """Löschung des ganzen Absatzes ``i`` vormerken."""
         if ta[i]:
             ops.append({"art": "del", "absatz": i, "von": 0, "bis": len(ta[i]), "autor": autor})
         else:
             ops.append({"art": "delleer", "absatz": i, "von": 0, "bis": 0, "autor": autor})
 
     def einfuegen_vor(i, j):
+        """Einfügung des Absatzes ``j`` der anderen Fassung vor Absatz ``i`` vormerken."""
         ops.append({"art": "insblock", "absatz": i, "von": -1, "bis": -1, "autor": autor, "text": tb[j]})
 
     def wortweise(i, j):
+        """Absatz ``i`` und ``j`` Wort für Wort vergleichen und Einfügungen und Löschungen vormerken."""
         wa, wb = TOKEN.findall(ta[i]), TOKEN.findall(tb[j])
         pos = [0]
         for w in wa:
@@ -75,6 +78,7 @@ def ops_bestimmen(basis: Dokument, andere: Dokument, autor: str) -> list[dict]:
 
 
 def _bereich(op: dict) -> tuple[int, int]:
+    """Textbereich einer Änderungsoperation; leere Absätze betreffen den ganzen Absatz."""
     return (0, 10 ** 9) if op["art"] in ("delleer",) else (op["von"], op["bis"])
 
 
@@ -101,6 +105,7 @@ def zusammenlegen(listen: list[list[dict]]) -> tuple[list[dict], list[str]]:
 
 
 def _jetzt() -> str:
+    """Aktuelle Zeit als Text für den Zeitstempel der Änderungen."""
     return kernfunktion()
 
 
@@ -127,6 +132,7 @@ def anwenden(s: Bearbeitungssitzung, ops: list[dict], datum: str | None = None) 
     ids = [a.id for a in s.dokument.absaetze()]
 
     def schluessel(op):
+        """Sortierschlüssel der Operation: Absatz, Beginn, Einfügungen nach Löschungen."""
         return (op["absatz"], op["von"], 1 if op["art"] in ("ins", "insblock") else 0)
 
     for op in sorted(ops, key=schluessel, reverse=True):
@@ -152,6 +158,7 @@ def anwenden(s: Bearbeitungssitzung, ops: list[dict], datum: str | None = None) 
 
 
 def vergleichen(basis: Dokument, andere: Dokument, autor: str = "Vergleich") -> tuple[Dokument, dict]:
+    """Dokument ``andere`` mit ``basis`` vergleichen; liefert das Ergebnisdokument mit nachverfolgten Änderungen und eine Auswertung."""
     ziel = copy.deepcopy(basis)
     s = Bearbeitungssitzung(ziel)
     ops = ops_bestimmen(ziel, andere, autor)
@@ -161,6 +168,7 @@ def vergleichen(basis: Dokument, andere: Dokument, autor: str = "Vergleich") -> 
 
 
 def zusammenfuehren(basis: Dokument, fassungen: list[tuple[str, Dokument]]) -> tuple[Dokument, dict, list[str]]:
+    """Mehrere Fassungen mit ``basis`` zusammenführen; liefert das Ergebnisdokument mit nachverfolgten Änderungen und eine Auswertung."""
     ziel = copy.deepcopy(basis)
     s = Bearbeitungssitzung(ziel)
     listen = [ops_bestimmen(ziel, doc, autor) for autor, doc in fassungen]

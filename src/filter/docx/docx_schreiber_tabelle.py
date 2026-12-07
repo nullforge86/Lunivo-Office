@@ -9,8 +9,10 @@ from filter.docx.docx_schreiber_hilfen import (EMU_JE_PX, PT_JE_PX, TWIP_FREIE_T
 
 
 class SchreiberTabelle:
+    """Schreibt Tabellen in ein DOCX."""
     @staticmethod
     def _kante(angabe: str) -> tuple[str, str, str]:
+        """Rahmenkante aus der Angabe: Farbe, Stärke, Art."""
         t = str(angabe).split("|")
         farbe = _farbe(t[0]) or "000000"
         try:
@@ -21,6 +23,7 @@ class SchreiberTabelle:
         return art, str(breite), farbe
 
     def tabelle(self, container, t: Tabelle) -> None:
+        """Tabelle mit Zeilen, Zellen und Rahmen schreiben."""
         from docx.enum.table import WD_ROW_HEIGHT_RULE, WD_CELL_VERTICAL_ALIGNMENT
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
@@ -117,10 +120,12 @@ class SchreiberTabelle:
 
     @staticmethod
     def _block_sdt(b):
+        """Gruppe des Inhaltssteuerelements des Blocks; ``None`` ohne."""
         sdt = b.format.get("docx_sdt") if isinstance(b, Absatz) else None
         return sdt.get("gruppe") if isinstance(sdt, dict) else None
 
     def _block(self, container, b) -> None:
+        """Block (Absatz oder Tabelle) im Container schreiben."""
         if isinstance(b, Absatz):
             self.absatz(container, b)
         elif isinstance(b, Tabelle):

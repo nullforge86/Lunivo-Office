@@ -10,7 +10,9 @@ _HOECHSTENS = 20
 
 
 class ZellenTeilenDialog(PanelFaehig, QDialog):
+    """Dialog Zellen teilen."""
     def __init__(self, parent):
+        """Baut ZellenTeilenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Zellen teilen")
         v = spalte("standard", self)
@@ -25,4 +27,5 @@ class ZellenTeilenDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def werte(self) -> tuple[int, int]:
+        """Spalten- und Zeilenzahl."""
         return self.spalten.value(), self.zeilen.value()

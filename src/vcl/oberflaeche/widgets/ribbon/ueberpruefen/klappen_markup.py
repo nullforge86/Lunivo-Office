@@ -9,12 +9,15 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class MarkupKlappen:
+    """Klappen zu Markierungen im Reiter „Überprüfen“."""
     def _filter_setzen(self, **werte) -> None:
+        """Anzeigefilter setzen."""
         fw = self._markup()
         if fw is not None:
             fw.filter_setzen(**werte)
 
     def _bearbeiter_fuellen(self, m) -> None:
+        """Untermenü der Bearbeiter füllen."""
         fw = self._markup()
         namen = fw.bearbeiter_namen() if fw is not None else ()
         m.clear(); m.setEnabled(bool(namen))
@@ -25,6 +28,7 @@ class MarkupKlappen:
             m.eintrag(n, lambda n=n: self._markup().bearbeiter_umschalten(n), haken=gewaehlt is None or n in gewaehlt)
 
     def _zeiten_fuellen(self, m) -> None:
+        """Untermenü der Zeitpunkte füllen."""
         fw = self._markup()
         tage = fw.zeiten() if fw is not None else ()
         m.clear(); m.setEnabled(bool(tage))
@@ -35,6 +39,7 @@ class MarkupKlappen:
             m.eintrag(tag, lambda tag=tag: self._filter_setzen(zeit=tag), haken=gewaehlt == tag)
 
     def menue_markupKlappe(self):
+        """Klappe „Markup anzeigen“."""
         m = MenueListe()
         kom = m.eintrag("Kommentare anzeigen(&C)", lambda: self._filter_setzen(kommentare=not self._markup().filter().kommentare), haken=True)
         ein = m.eintrag("Einfügungen und Löschungen anzeigen",
@@ -44,10 +49,12 @@ class MarkupKlappen:
         ballons = m.untermenue("Ballons verwenden", self._sym("sprechblase"))
 
         def setze_ballons(wert):
+            """Sprechblasenart setzen."""
             ballons_setzen(self.w.settings, wert)
             self.w.markup_neu()
 
         def auffrischen():
+            """Menüstand nachführen."""
             fw = self._markup()
             da = fw is not None
             for a in (kom, ein):
@@ -65,6 +72,7 @@ class MarkupKlappen:
         return m
 
     def menue_ueberpruefenKlappe(self):
+        """Klappe „Überprüfungsbereich“."""
         m = MenueListe()
         bearb = m.untermenue("Bearbeiter", self._sym("bearbeiter"))
         zeit = m.untermenue("Überprüfungszeit", self._sym("pruefzeit"))
@@ -75,11 +83,13 @@ class MarkupKlappen:
         return m
 
     def _angezeigte(self, annehmen: bool) -> None:
+        """Angezeigte Änderungen annehmen oder ablehnen."""
         fw = self._markup()
         if fw is not None:
             fw.angezeigte_entscheiden(annehmen, self._schutz_wert())
 
     def _entscheiden_menue(self, annehmen: bool):
+        """Menü zum Annehmen oder Ablehnen."""
         wort = "annehmen" if annehmen else "ablehnen"
         sym = self._sym("aenderungannehmen" if annehmen else "aenderungablehnen")
         m = MenueListe()
@@ -91,6 +101,7 @@ class MarkupKlappen:
                          symbol=sym)
 
         def auffrischen():
+            """Einträge freigeben."""
             fw = self._markup()
             z = fw.entscheiden_zustand(self._schutz_wert()) if fw is not None else entscheiden_zustand_leer()
             eins.setEnabled(z.eine)
@@ -99,6 +110,10 @@ class MarkupKlappen:
         m.aboutToShow.connect(auffrischen)
         return m
 
-    def menue_annehmenKlappe(self): return self._entscheiden_menue(True)
+    def menue_annehmenKlappe(self):
+        """Klappe „Annehmen“."""
+        return self._entscheiden_menue(True)
 
-    def menue_ablehnenKlappe(self): return self._entscheiden_menue(False)
+    def menue_ablehnenKlappe(self):
+        """Klappe „Ablehnen“."""
+        return self._entscheiden_menue(False)

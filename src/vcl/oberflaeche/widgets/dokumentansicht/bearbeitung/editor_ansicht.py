@@ -5,6 +5,7 @@ from __future__ import annotations
 
 
 class AnsichtsoptionenTeil:
+    """Ansichtsoptionen des Editors."""
     marken = False
     gitter = False
     zeilenfokus = False
@@ -12,19 +13,24 @@ class AnsichtsoptionenTeil:
 
     @property
     def zoom(self) -> float:
+        """Aktueller Zoom."""
         return self.ansicht.zoom
 
     def zoom_setzen(self, faktor: float) -> None:
+        """Zoom setzen."""
         self.ansicht.zoom_setzen(faktor)
 
     def formatzeichen_setzen(self, absatz: bool, leer: bool) -> None:
+        """Formatierungszeichen schalten."""
         self.ansicht.formatzeichen_setzen(absatz, leer)
 
     @property
     def web(self) -> bool:
+        """Wahr im Weblayout."""
         return self.ansicht.seitenansicht == "web"
 
     def web_setzen(self, an: bool) -> None:
+        """Weblayout schalten."""
         self.ansicht.set_seitenansicht("web" if an else "einzeln")
 
     def gliederung_setzen(self, an: bool) -> None:
@@ -33,6 +39,7 @@ class AnsichtsoptionenTeil:
         self.ansicht.set_ansicht(gliederung=self.gliederung)
 
     def textbegrenzungen_setzen(self, an: bool) -> None:
+        """Textbegrenzungen schalten."""
         self.marken = bool(an)
         self.ansicht.set_ansicht(textgrenzen=self.marken)
 
@@ -42,10 +49,12 @@ class AnsichtsoptionenTeil:
             self.ansicht.set_ansicht(freie_bereiche=bool(an))
 
     def gitter_setzen(self, an: bool) -> None:
+        """Gitternetz schalten."""
         self.gitter = bool(an)
         self.ansicht.set_ansicht(gitter=self.gitter)
 
     def zeilenfokus_setzen(self, an: bool) -> None:
+        """Zeilenfokus schalten."""
         self.zeilenfokus = bool(an)
         self.ansicht.set_ansicht(zeilenfokus=self.zeilenfokus)
 
@@ -54,9 +63,11 @@ class AnsichtsoptionenTeil:
         self.ansicht.set_ansicht(papier=str(papier), buchstaben=float(buchstaben), wort=float(wort))
 
     def zeilenluft_setzen(self, faktor: float) -> None:
+        """Zusätzlichen Zeilenabstand der Ansicht setzen."""
         self.ansicht.set_ansicht(zeilenluft=float(faktor))
 
     def versteckt_zeigen_setzen(self, an: bool) -> None:
+        """Anzeige versteckten Texts schalten."""
         self.ansicht.set_ansicht(versteckt=bool(an))
 
     def silbenfarben_setzen(self, k) -> None:

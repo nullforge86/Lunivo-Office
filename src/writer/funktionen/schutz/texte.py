@@ -55,6 +55,7 @@ ALLE_ZULASSEN = "<< Alle zulassen"
 
 
 def bereich_zeile(vorschau: str, absaetze: int) -> str:
+    """Anzeigezeile eines freien Bereichs mit Vorschau und Absatzzahl."""
     return f"{vorschau}  ({absaetze} Absatz)" if absaetze == 1 else f"{vorschau}  ({absaetze} Absätze)"
 
 

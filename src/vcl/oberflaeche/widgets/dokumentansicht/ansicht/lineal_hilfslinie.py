@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 
 
 class Hilfslinie(QWidget):
+    """Gestrichelte Hilfslinie beim Ziehen am Lineal."""
     def __init__(self, tab, senkrecht: bool):
+        """Baut Hilfslinie auf."""
         super().__init__(tab)
         self.tab = tab
         self.senkrecht = senkrecht                    # senkrechte Linie (waagerechtes Lineal) oder waagerechte Linie (senkrechtes Lineal)
@@ -21,6 +23,7 @@ class Hilfslinie(QWidget):
         self.hide()
 
     def zeigen(self, wo: float) -> None:
+        """Linie an der Stelle zeigen."""
         self.wo = wo
         self.setGeometry(self.tab.viewport().geometry())      # die Lineale beginnen an derselben Kante wie der Ausschnitt: gleiche Bildpunkte
         self.show()
@@ -28,9 +31,11 @@ class Hilfslinie(QWidget):
         self.update()
 
     def weg(self) -> None:
+        """Linie ausblenden."""
         self.hide()
 
     def paintEvent(self, ev):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setPen(QPen(QColor(Farbe.AKZENT_DUNKEL), 1, Qt.DashLine))
         if self.senkrecht:

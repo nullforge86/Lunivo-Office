@@ -9,6 +9,7 @@ from writer.werkzeugleisten.reiter.baustein import k as _k
 
 
 def bauen(register: dict) -> dict:
+    """Reiter Überprüfen aus dem Register aufbauen."""
     tab = next(t for t in register["register"] if t["name"] == "Überprüfen")
     gruppen = [
         {"name": "Dokumentprüfung", "reihenfolge": True, "knoepfe": [

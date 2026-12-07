@@ -23,6 +23,7 @@ _KAPPA = 0.5522847498
 
 
 def _abgerundet(x: float, y: float, w: float, h: float, rad: float) -> list:
+    """Pfad eines abgerundeten Rechtecks."""
     rad = min(rad, w / 2, h / 2)
     k = rad * _KAPPA
     r, b = x + w, y + h
@@ -31,6 +32,7 @@ def _abgerundet(x: float, y: float, w: float, h: float, rad: float) -> list:
 
 
 def _polygon(punkte: list) -> list:
+    """Pfad eines Vielecks."""
     return [("M", *punkte[0])] + [("L", *q) for q in punkte[1:]] + [("Z",)]
 
 

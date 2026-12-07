@@ -12,10 +12,12 @@ _GEGENUEBER = {"oben": "unten", "unten": "oben", "links": "rechts", "rechts": "l
 
 
 def _ueberlappt(a: int, a_spanne: int, b: int, b_spanne: int) -> bool:
+    """Wahr, wenn sich zwei Bereiche (Anfang, Spanne) überlappen."""
     return a < b + b_spanne and b < a + a_spanne
 
 
 def _nachbarn(zellen: Sequence, zelle: tuple, kante: str) -> list:
+    """Nachbarzellen an einer Kante der Zelle."""
     z, s, zs, ss = zelle
     treffer = {"oben": lambda a, b, c, d: a + c == z and _ueberlappt(b, d, s, ss),
                "unten": lambda a, b, c, d: a == z + zs and _ueberlappt(b, d, s, ss),

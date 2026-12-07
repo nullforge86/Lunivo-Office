@@ -26,6 +26,7 @@ def formen_kategorien() -> list[tuple[str, list[str]]]:
 
 
 def hat(a: dict) -> bool:
+    """Wahr, wenn das Bild beschnitten oder maskiert ist."""
     return any(zuschnitt_lesen(a)) or bool(a.get("maske"))
 
 
@@ -57,6 +58,7 @@ def anzeige(bild: QImage, a: dict) -> QImage:
 
 # ---- Ändern ---------------------------------------------------------------------------------------------------------------------
 def zuschnitt_quelle(ed, a: dict) -> QImage | None:
+    """Ursprüngliches Bild zum Zuschnitt."""
     return ed.bild_ressource(a.get("n", ""))
 
 

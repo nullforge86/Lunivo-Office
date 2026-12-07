@@ -11,6 +11,7 @@ VERKNUEPFUNGSFELDER = {"kopf": "kopf_verknuepft", "fuss": "fuss_verknuepft"}
 
 
 def erste_seite_anders_umschalten(seite: PageSettings) -> None:
+    """Andere erste Seite ein- oder ausschalten."""
     seite.diff_first = not seite.diff_first
     if seite.diff_first and seite.first_header.is_empty() and seite.first_footer.is_empty():
         seite.first_header = HeaderFooter()
@@ -26,14 +27,17 @@ def gerade_ungerade_umschalten(seite: PageSettings) -> None:
 
 
 def verknuepft(seite: PageSettings, was: str) -> bool:
+    """Wahr, wenn der Teil mit dem vorigen Abschnitt verknüpft ist."""
     return bool(getattr(seite, VERKNUEPFUNGSFELDER[was]))
 
 
 def verknuepfung_setzen(seite: PageSettings, was: str, an: bool) -> None:
+    """Verknüpfung mit dem vorigen Abschnitt ein- oder ausschalten."""
     setattr(seite, VERKNUEPFUNGSFELDER[was], an)
 
 
 def leeren(seite: PageSettings, felder: tuple[str, ...]) -> None:
+    """Genannte Kopf- und Fußzeilen leeren."""
     for f in felder:
         zeile = getattr(seite, f).kopie("")
         zeile.linie, zeile.linie_farbe = "", ""
@@ -47,4 +51,5 @@ def abstand_mm(seite: PageSettings, zone: str) -> float:
 
 
 def abstand_setzen(seite: PageSettings, zone: str, mm: float) -> None:
+    """Abstand der Kopf- oder Fußzeile zum Rand in mm setzen."""
     setattr(seite, ABSTANDSFELDER[zone], float(mm))

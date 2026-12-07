@@ -64,6 +64,7 @@ def beschriftung_einfuegen(k, label: str, text: str, oben: bool = False, *, nach
     schluss = nach if nach is not None else (": " + text if text else "")
 
     def f(sitz):
+        """Beschriftung als einen Schritt einfügen."""
         with sitz.gruppe("Beschriftung"):
             neu = sitz.beschriftung_einfuegen(label, "", block, davor=oben, zahlenart=ZAHLENART.get(zahl, "dezimal"))
             a = sitz._absatz(neu)
@@ -78,4 +79,5 @@ def beschriftung_einfuegen(k, label: str, text: str, oben: bool = False, *, nach
 
 
 def beschriftungen_nummerieren(k) -> None:
+    """Alle Beschriftungen neu nummerieren."""
     k.aendern(lambda s: s.beschriftungen_nummerieren())

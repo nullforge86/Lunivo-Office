@@ -6,7 +6,9 @@ from PySide6.QtCore import QTimer
 
 class SchreibhilfeKI:
     # ---- KI ------------------------------------------------------------------------------------
+    """KI-Anbindung der Seitenleiste."""
     def verbinde_ki(self, dienst, fenster) -> None:
+        """KI-Dienst verbinden."""
         self.ki, self.fenster = dienst, fenster
         self._werk_bauen()
         self.ki_korrektur.clicked.connect(lambda: fenster.befehle.tun("kiKorrektur"))            # ohne KI führt der Klick in die KI-Einstellungen
@@ -21,12 +23,14 @@ class SchreibhilfeKI:
 
     # ---- Verbindung mit den Optionen: was dort (oder anderswo) umgestellt wird, steht hier sofort richtig -----------------------
     def _schalter_nachziehen(self, name: str, an: bool) -> None:
+        """Schalter angleichen."""
         b = self.chips.get(name)
         if b is not None and b.isChecked() != an:
             b.blockSignals(True); b.setChecked(an); b.blockSignals(False)
             b.setToolTip(b.toolTip().rsplit(" — ", 1)[0] + (" — an" if an else " — aus"))
 
     def _thema_nachziehen(self, name: str) -> None:
+        """Themenauswahl angleichen."""
         if self.thema.currentText() != name:
             self.thema.blockSignals(True); self.thema.setCurrentText(name); self.thema.blockSignals(False)
 
@@ -49,12 +53,15 @@ class SchreibhilfeKI:
         self.werkbank_aktualisieren()
 
     def _ollama_pruefen(self) -> None:
+        """Im Hintergrund nach lokalem Ollama suchen."""
         from PySide6.QtCore import QRunnable, QThreadPool
 
         panel = self
 
         class _O(QRunnable):
+            """Hintergrundlauf der Abfrage."""
             def run(s_):
+                """Modelle abfragen."""
                 try:
                     panel._ollama_gefunden.emit(list(panel.ki.ki.ollama_modelle()))
                 except Exception:
@@ -64,6 +71,7 @@ class SchreibhilfeKI:
         QThreadPool.globalInstance().start(_O())
 
     def _ollama_da(self, modelle: list) -> None:
+        """Gefundenes Modell verwenden."""
         if self.ki.verfuegbar() or not modelle:
             return
         m = modelle[0]

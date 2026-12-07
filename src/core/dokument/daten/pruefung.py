@@ -13,11 +13,13 @@ class _Pruefer:
     """Ein Prüflauf über ein Dokument: sammelt die Fehler als Texte und die schon vergebenen Ids."""
 
     def __init__(self, d: Dokument) -> None:
+        """Prüfer für ein Dokument anlegen; Fehler sammelt er in ``fehler``."""
         self.d = d
         self.fehler: list = []
         self.ids: set = set()
 
     def neue_id(self, i, was) -> None:
+        """Prüft, dass eine Id eine positive Ganzzahl ist."""
         if not isinstance(i, int) or i < 1:
             self.fehler.append(f"{was}: ungültige Id {i!r}")
         elif i in self.ids:
@@ -27,12 +29,14 @@ class _Pruefer:
         self.ids.add(i)
 
     def fmt(self, art, werte, was) -> None:
+        """Prüft Formatwerte gegen die erlaubten Eigenschaften."""
         try:
             pruefe(art, werte)
         except FormatFehler as e:
             self.fehler.append(f"{was}: {e}")
 
     def bloecke(self, liste, wo, anfang_ok=False) -> None:
+        """Prüft eine Blockliste (Absätze, Tabellen, Rahmen) auf Aufbau und doppelte Ids."""
         fehler = self.fehler
         if not liste:
             fehler.append(f"{wo}: enthält keinen Absatz")
@@ -55,6 +59,7 @@ class _Pruefer:
                 fehler.append(f"{wo}: unbekannter Block {type(b).__name__}")
 
     def absatz(self, a) -> None:
+        """Prüft einen Absatz: Id, Läufe, Formate, Liste und Objekte."""
         d, fehler = self.d, self.fehler
         was = f"Absatz {a.id}"
         self.neue_id(a.id, was)
@@ -100,6 +105,7 @@ class _Pruefer:
         return True
 
     def objekt(self, o, was) -> None:
+        """Prüft ein Inline-Objekt auf bekannte Art und gültige Daten."""
         if o.art not in OBJEKT_ARTEN:
             self.fehler.append(f"{was}: unbekannte Art {o.art}")
         if o.breite < 0 or o.hoehe < 0:
@@ -108,6 +114,7 @@ class _Pruefer:
             self.fehler.append(f"{was}: Bilddaten „{o.ressource}“ fehlen")
 
     def tabelle(self, t) -> None:
+        """Prüft eine Tabelle: volles Gitter, Maße, Zellverbund und Zellinhalt."""
         fehler = self.fehler
         was = f"Tabelle {t.id}"
         self.neue_id(t.id, was)
@@ -157,6 +164,7 @@ class _Pruefer:
         return belegt
 
     def abschnitte(self) -> None:
+        """Prüft die Abschnitte des Dokuments."""
         d, fehler = self.d, self.fehler
         if not d.abschnitte:
             fehler.append("Das Dokument hat keinen Abschnitt")
@@ -172,6 +180,7 @@ class _Pruefer:
             self.bloecke(abschnitt.bloecke, f"Abschnitt {n}", anfang_ok=n > 0)
 
     def freie_objekte(self) -> None:
+        """Prüft frei positionierte Objekte und ihre Ankerabsätze."""
         d, fehler = self.d, self.fehler
         absaetze = {a.id for a in d.absaetze()}
         for oid, o in d.objekte.items():
@@ -186,12 +195,14 @@ class _Pruefer:
                 fehler.append(f"{was}: unbekannter Textumbruch {o.umbruch}")
 
     def listen(self) -> None:
+        """Prüft Listendefinitionen."""
         for lid, liste in self.d.listen.items():
             self.neue_id(liste.id, f"Liste {lid}")
             if liste.id != lid or not 1 <= len(liste.ebenen) <= 9:
                 self.fehler.append(f"Liste {lid}: Id oder Zahl der Ebenen stimmt nicht")
 
     def vorlagen(self) -> None:
+        """Prüft Formatvorlagen und ihre Verweise aufeinander."""
         d, fehler = self.d, self.fehler
         for name, v in d.vorlagen.items():
             if v.name != name:
@@ -207,6 +218,7 @@ class _Pruefer:
                 basis = d.vorlagen[basis].basis if basis in d.vorlagen else ""
 
     def kommentare_und_noten(self) -> None:
+        """Prüft Kommentare, Fußnoten und Endnoten."""
         d, fehler = self.d, self.fehler
         for kid, k in d.kommentare.items():
             if k.id != kid:

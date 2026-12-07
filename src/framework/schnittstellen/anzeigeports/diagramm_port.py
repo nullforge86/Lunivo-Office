@@ -9,6 +9,7 @@ from typing import Protocol
 
 
 class DiagrammPort(Protocol):
+    """Vertrag der Oberfläche für das gewählte Diagramm."""
     def diagramm_daten(self) -> Mapping | None:
         """Kopie der Daten des gewählten Diagramms; ``None``, wenn kein Diagramm gewählt ist."""
 

@@ -40,9 +40,11 @@ GROESSEN = [8, 9, 10, 10.5, 11, 12, 14, 16, 18, 20, 22, 24, 26, 28, 36, 48, 72]
 
 
 def _symbole() -> dict[str, str]:
+    """Symbole je Befehl sammeln."""
     out = {}
 
     def lauf(o):
+        """Beschreibung rekursiv durchsuchen."""
         if isinstance(o, dict):
             if isinstance(o.get("tun"), str) and o.get("symbol"):
                 out.setdefault(o["tun"], o["symbol"])
@@ -61,7 +63,9 @@ def _symbole() -> dict[str, str]:
 
 
 class MiniLeiste(QFrame):
+    """Kleine Formatleiste neben dem Kontextmenü."""
     def __init__(self, fenster):
+        """Baut MiniLeiste auf."""
         super().__init__(fenster, Qt.Tool | Qt.FramelessWindowHint | Qt.WindowDoesNotAcceptFocus)
         self.w = fenster
         self.setAttribute(Qt.WA_ShowWithoutActivating)
@@ -163,6 +167,7 @@ class MiniLeiste(QFrame):
         return z
 
     def _aktionsmenue(self, b: QToolButton, aktionen) -> None:
+        """Menü aus Aktionen an den Knopf hängen."""
         m = MenueListe(b)
         for a in aktionen:
             m.eintrag(a.name, lambda bf=a.befehl: self._tun(bf), symbol=symbole.symbolbild(a.symbol, ICON_NORMAL) if symbole.hat(a.symbol) else None)
@@ -184,12 +189,14 @@ class MiniLeiste(QFrame):
         return alt != modus
 
     def _ausrichtung_menue(self) -> QMenu:
+        """Menü der Ausrichtungen."""
         m = MenueListe()
         for text, tun in (("Linksbündig", "links"), ("Zentriert", "mitte"), ("Rechtsbündig", "rechts"), ("Blocksatz", "block")):
             m.eintrag(text, lambda t=tun: self._tun(t), symbol=symbole.symbolbild(tun, ICON_NORMAL) if symbole.hat(tun) else None)
         return m
 
     def _rahmen_menue(self) -> QMenu:
+        """Menü der Tabellenrahmen."""
         m = MenueListe()
         for text, tun in (("Rahmenlinien ein/aus", "tabelleRahmen"), ("Rahmen und Schattierung …", "tabelleRahmenSchattierung")):
             m.eintrag(text, lambda t=tun: self._tun(t), symbol=symbole.symbolbild("rahmen", ICON_NORMAL))
@@ -210,22 +217,27 @@ class MiniLeiste(QFrame):
         m.aboutToHide.connect(lambda: QTimer.singleShot(0, lambda: self._menue_setzen(b, tun)))
 
     def _nach_farbe(self, b: QToolButton, tun: str) -> None:
+        """Farbe anwenden."""
         if self._ed is not None:
             self._ed.fokus_setzen()
 
     def _schrift(self, name: str) -> None:
+        """Schriftart anwenden."""
         self.w.schrift_anwenden(name)
 
     def _groesse(self, text: str) -> None:
+        """Schriftgröße anwenden."""
         self.w.groesse_anwenden(text)
 
     def _tun(self, tun: str) -> None:
+        """Befehl ausführen und Zustand nachführen."""
         self.w.befehle.tun(tun)
         self.aktualisieren()
         if self._ed is not None:
             self._ed.fokus_setzen()
 
     def aktualisieren(self) -> None:
+        """Zustand der Knöpfe nachführen."""
         for tun, b in self.knoepfe.items():
             z = self.w.befehle.zustand(tun) if not tun.startswith("tabellen_") else None
             if z is not None:
@@ -306,6 +318,7 @@ class MiniLeiste(QFrame):
         return x, y
 
     def _pruefen(self, editor) -> None:
+        """Leiste schließen, wenn sie nicht mehr passt."""
         if not (self.isVisible() and self._ed is editor):
             return
         if not editor.hat_auswahl() and not self._rechtsklick:
@@ -323,10 +336,12 @@ class _Zu(QObject):
     """Schließt die Leiste bei Tastendruck, Mausrad und Fokusverlust des Editors."""
 
     def __init__(self, leiste: MiniLeiste, editor):
+        """Baut _Zu auf."""
         super().__init__(editor)
         self.l = leiste
 
     def eventFilter(self, o, e):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if e.type() == QEvent.FocusOut and e.reason() in (Qt.PopupFocusReason, Qt.ActiveWindowFocusReason):
             return False                                           # Palette der Leiste oder das Werkzeugfenster der Leiste selbst ging auf: sie bleibt
         if e.type() in (QEvent.KeyPress, QEvent.Wheel, QEvent.FocusOut, QEvent.Hide) and self.l.isVisible():

@@ -14,6 +14,7 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
     """Titel und Daten des Diagramms (Unterfenster von „Diagramm einfügen“): erste Spalte Rubriken, weitere Spalten Datenreihen."""
 
     def __init__(self, parent, titel: str, kategorien: list[str], reihen: dict[str, list[float]]):
+        """Baut DiagrammDatenDialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QWidget
         self.setWindowTitle("Daten bearbeiten")
@@ -40,10 +41,12 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
         self.resize(*GROESSE_FENSTER_TABELLE)
 
     def _reihe_dazu(self) -> None:
+        """Datenreihe hinzufügen."""
         n = self.tab.columnCount()
         self.tab.setColumnCount(n + 1); self.tab.setHorizontalHeaderItem(n, QTableWidgetItem(f"Datenreihe {n}"))
 
     def daten(self) -> tuple[str, list[str], dict[str, list[float]]]:
+        """Titel, Kategorien und Reihen."""
         kat, reihen = [], {}
         for c in range(1, self.tab.columnCount()):
             kopf = self.tab.horizontalHeaderItem(c)
@@ -64,6 +67,7 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
     """Titel und Daten des Diagramms (Unterfenster von „Diagramm einfügen“): erste Spalte Rubriken, weitere Spalten Datenreihen."""
 
     def __init__(self, parent, titel: str, kategorien: list[str], reihen: dict[str, list[float]]):
+        """Baut den Dialog für Diagrammdaten auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QWidget
         self.setWindowTitle("Daten bearbeiten")
@@ -90,10 +94,12 @@ class DiagrammDatenDialog(PanelFaehig, QDialog):
         self.resize(*GROESSE_FENSTER_TABELLE)
 
     def _reihe_dazu(self) -> None:
+        """Datenreihe hinzufügen."""
         n = self.tab.columnCount()
         self.tab.setColumnCount(n + 1); self.tab.setHorizontalHeaderItem(n, QTableWidgetItem(f"Datenreihe {n}"))
 
     def daten(self) -> tuple[str, list[str], dict[str, list[float]]]:
+        """Titel, Kategorien und Reihen."""
         kat, reihen = [], {}
         for c in range(1, self.tab.columnCount()):
             kopf = self.tab.horizontalHeaderItem(c)

@@ -15,7 +15,9 @@ from filter.docx.docx_wasserzeichen import wasserzeichen_aus_xml, ist_wasserzeic
 
 
 class LeserSeite:
+    """Liest Seiteneinrichtung sowie Kopf- und Fußzeilen aus einem DOCX."""
     def _text_hf(self, teil, vorher: HeaderFooter | None = None, ort: str = "") -> HeaderFooter:
+        """Kopf- oder Fußzeile als Text; verknüpfte übernehmen die vorige."""
         if teil.is_linked_to_previous:
             return vorher.kopie() if vorher is not None else HeaderFooter()          # verknüpft: dieselbe Zeile wie im Abschnitt davor
         self._bezugsteil = teil.part
@@ -30,6 +32,7 @@ class LeserSeite:
             self._bezugsteil = self.d.part
 
     def _text_hf_lesen(self, teil, ort: str) -> HeaderFooter:
+        """Zeilen der Kopf- oder Fußzeile einlesen."""
         zeilen: list[str] = []
         ausr = "center"
         fmt: dict = {}
@@ -132,6 +135,7 @@ class LeserSeite:
 
     @staticmethod
     def _raise(grund: str):
+        """Fehler auslösen, der das Element als nicht lesbar markiert."""
         raise _Nicht(grund)
 
     def seite(self, index: int, vorher: PageSettings | None = None) -> tuple[PageSettings, str]:

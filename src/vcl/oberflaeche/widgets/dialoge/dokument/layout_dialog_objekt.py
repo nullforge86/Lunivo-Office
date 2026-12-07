@@ -23,7 +23,9 @@ OHNE_ORIGINAL = ("smartart",)                           # Arten ohne Originalgr�
 
 
 class LayoutDialogObjekt(LayoutDialog):
+    """Layoutdialog für freie Objekte ohne Originalbild."""
     def __init__(self, parent=None, werte: dict | None = None, art: str | None = None):
+        """Baut LayoutDialogObjekt auf."""
         self._art = art
         super().__init__(parent, werte)
         self._abstand_ordnen()
@@ -34,6 +36,7 @@ class LayoutDialogObjekt(LayoutDialog):
 
     # ---- Reiter Position: bei „Im Textfluss“ alles grau ----------------------------------------------------------------------
     def _pruefen(self) -> None:
+        """Eingaben prüfen und Felder sperren."""
         super()._pruefen()
         if not hasattr(self, "h"):
             return
@@ -43,6 +46,7 @@ class LayoutDialogObjekt(LayoutDialog):
 
     # ---- Reiter Textumbruch: Oben, Unten, Links, Rechts -----------------------------------------------------------------------
     def _abstand_ordnen(self) -> None:
+        """Abstandsfelder neu anordnen."""
         alt = self._abstand_box
         seite = alt.parentWidget()
         neu = gruppe(alt.title()); g = FormularGitter(neu); g.setContentsMargins(*RAND_DIALOG_GRUPPE)
@@ -55,6 +59,7 @@ class LayoutDialogObjekt(LayoutDialog):
 
     # ---- Reiter Größe ---------------------------------------------------------------------------------------------------------
     def _relativ_sperren(self) -> None:
+        """Relative Maße sperren."""
         for m in (self.hoehe, self.breite):
             m["r_abs"].setChecked(True)
             for k in ("r_rel", "proz", "bezug"):
@@ -62,6 +67,7 @@ class LayoutDialogObjekt(LayoutDialog):
             m["r_rel"].setEnabled(False)
 
     def _ohne_original(self) -> None:
+        """Funktionen ohne Original sperren."""
         self.skal_original.setChecked(False)
         for x in (self.drehung, self.skal_original):
             x.setEnabled(False)
@@ -71,6 +77,7 @@ class LayoutDialogObjekt(LayoutDialog):
         self.orig_text.setText("")
 
     def _orig_anzeigen(self) -> None:
+        """Originalgröße nur bei Objekten mit Original zeigen."""
         if getattr(self, "_art", None) in OHNE_ORIGINAL:
             self.orig_text.setText("")
         else:

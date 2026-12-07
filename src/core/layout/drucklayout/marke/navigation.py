@@ -20,10 +20,12 @@ def _zeile(erg: Ergebnis, pos: Position):
 
 
 def _zeilen_der_seite(erg: Ergebnis, seite: int) -> list:
+    """Zeilenplätze der Seite in Lesereihenfolge."""
     return [p for p in erg.seiten[seite].plaetze if p.art == "zeile" and not p.kopie] if 0 <= seite < len(erg.seiten) else []
 
 
 def _stelle_in(erg: Ergebnis, platz, x: float) -> Position:
+    """Textposition in der Zeile an der Querlage ``x``."""
     satz = erg.absaetze[platz.block_id].satz
     return Position(platz.block_id, satz.treffer(x - platz.rect.x, satz.zeilen[platz.zeile].y + 0.1))
 
@@ -32,11 +34,13 @@ def _senkrecht(erg: Ergebnis, seite: int, r: Rect, x: float, runter: bool):
     """Die Stelle in der nächsten Zeile unter (über) der Zeile ``r``: zuerst eine Zeile, über der x liegt (dieselbe Spalte oder Zelle), sonst die
     nächstgelegene; am Seitenrand die Nachbarseite."""
     def kandidaten(s: int, alle: bool):
+        """Zeilen der Seite als Kandidaten für die Auf- und Abwärtsbewegung."""
         for p in _zeilen_der_seite(erg, s):
             if alle or (p.rect.y >= r.bottom - 0.5 if runter else p.rect.bottom <= r.y + 0.5):
                 yield p
 
     def wahl(liste: list):
+        """Zeile mit dem nächsten Abstand zur Ausgangszeile wählen."""
         if not liste:
             return None
         ueber = [p for p in liste if p.rect.x - 0.5 <= x <= p.rect.right + 0.5] or liste
@@ -51,6 +55,7 @@ def _senkrecht(erg: Ergebnis, seite: int, r: Rect, x: float, runter: bool):
 def _wortgrenze(text: str, i: int, vor: bool) -> int:
     """Die nächste Wortgrenze rechts (``vor``) oder links von ``i`` im Text eines Absatzes."""
     def wort(c: str) -> bool:
+        """Wahr, wenn das Zeichen zu einem Wort gehört."""
         return c.isalnum() or c == "_"
     if vor:
         while i < len(text) and not wort(text[i]):

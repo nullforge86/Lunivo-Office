@@ -9,6 +9,7 @@ from core.bearbeitung.protokoll import schritt
 
 
 class ZwischenablageTeil:
+    """Kopieren, Ausschneiden und Einfügen von Blöcken in der Sitzung."""
     def ausschnitt(self, auswahl: Auswahl | None = None) -> list:
         """Eine unabhängige Kopie des Bereichs als Blockliste. Liegt der Bereich in einem Textfluss, sind Tabellen dazwischen
         enthalten; sonst nur die Absätze."""
@@ -82,6 +83,7 @@ class ZwischenablageTeil:
         return ziel
 
     def _neue_ids(self, bloecke: list) -> None:
+        """Allen Blöcken (und deren Inhalten) neue Ids geben."""
         for b in bloecke:
             b.id = self._id()
             if isinstance(b, Absatz):

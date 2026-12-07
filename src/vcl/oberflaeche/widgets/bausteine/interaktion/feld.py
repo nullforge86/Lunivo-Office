@@ -13,6 +13,7 @@ from vcl.oberflaeche.widgets.bausteine.interaktion.feld_verhalten import verbind
 def zeilenfeld(form: str = "standard", text: str = "", *, platzhalter: str = "", name: str = "", nur_lesen: bool = False,
                bei_aenderung: Callable[[str], object] | None = None, bei_eingabe: Callable[[], object] | None = None,
                passwort: bool = False, aktiv: bool = True, eltern: QWidget | None = None) -> QLineEdit:
+    """Baustein Eingabezeile aus Form, Inhalt und Verhalten."""
     f = QLineEdit(eltern)
     formen(f, form)
     beschriften(f, text, platzhalter, name)

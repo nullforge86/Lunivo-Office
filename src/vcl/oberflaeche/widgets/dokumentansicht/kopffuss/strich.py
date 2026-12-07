@@ -8,6 +8,7 @@ from vcl.oberflaeche.widgets.bausteine.farben import KOPFFUSS_RAHMEN
 
 
 def strichstift() -> QPen:
+    """Gestrichelter Stift der Rahmen."""
     stift = QPen(QColor(KOPFFUSS_RAHMEN))
     stift.setStyle(Qt.DashLine)
     return stift

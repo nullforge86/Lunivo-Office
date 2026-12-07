@@ -28,6 +28,7 @@ def zahl(text: str) -> float | None:
 
 
 def rechne(funktion: str, werte: Sequence[float]) -> float:
+    """Tabellenfunktion (SUM, AVERAGE, COUNT, MIN, MAX …) auf die Werte anwenden."""
     if funktion == "COUNT":
         return float(len(werte))
     if not werte:

@@ -40,11 +40,13 @@ AUTOMATISCH = "Automatisch"
 
 
 def _titel(text: str, feld) -> QLabel:
+    """Beschriftung mit zugehörigem Feld."""
     t = QLabel(text); t.setBuddy(feld)
     return t
 
 
 def _feld(w, breite: int = 0):
+    """Breite eines Eingabefelds setzen."""
     if not isinstance(w, QComboBox):                        # Dropdowns bekommen ihre Höhe vom Baustein (DROPDOWN_HOEHE)
         w.setMinimumHeight(HOEHE_KNOPF)
     if breite:
@@ -60,9 +62,11 @@ def _lage_vorbelegen(fmt, hz, hm, vt, vm, a: dict, winkel_vorgabe: int) -> None:
     vt.setCurrentIndex(max(0, vt.findData(a.get("v", "mitte")))); vm.setValue(float(a.get("v_mm", 0)))
 
 class WasserzeichenDialog(PanelFaehig, QDialog):
+    """Dialog für das Wasserzeichen."""
     BEREICHE = (("dokument", "Gesamtes Dokument"), ("abschnitt", "Aktueller Abschnitt"))
 
     def __init__(self, parent=None, aktuell: dict | None = None, page=None, ordner: str = ""):
+        """Baut WasserzeichenDialog auf."""
         super().__init__(parent)
         a = dict(aktuell or {})
         self._page = page or standardmasse()
@@ -148,6 +152,7 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         return tuple(felder)
 
     def _vorbelegen(self, a: dict) -> None:
+        """Felder mit vorhandenem Wasserzeichen füllen."""
         bild = bool(a.get("bild"))
         text = bool((a.get("text") or "").strip()) and not bild
         self.mit_bild.setChecked(bild); self.mit_text.setChecked(text)
@@ -167,17 +172,20 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         self.bereich_wahl.setCurrentIndex(1 if a.get("abschnitt") else 0)
 
     def _art(self, an: bool, andere: QCheckBox) -> None:
+        """Text- und Bildwasserzeichen gegeneinander ausschließen."""
         if an and andere.isChecked():
             andere.setChecked(False)
         self._zustand()
 
     def _bild_waehlen(self) -> None:
+        """Bild wählen."""
         wahl = datei_waehlen(self, "Bild auswählen", self._ordner or os.path.expanduser("~"),
                              BILD_FILTER)
         if wahl:
             self.bild_laden(wahl[0])
 
     def bild_laden(self, pfad: str) -> bool:
+        """Bild aus der Datei laden."""
         img = bild_aus_datei(pfad, still=True)
         if img.isNull():
             self.bild_name.setText("(Bild lässt sich nicht lesen)")
@@ -190,6 +198,7 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         return True
 
     def _zustand(self, *_a) -> None:
+        """Felder je nach Art freigeben."""
         for w in self._bild_teile:
             w.setEnabled(self.mit_bild.isChecked())
         self.bild_name.setEnabled(True)
@@ -203,6 +212,7 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _male(self, p, r) -> None:
+        """Vorschau zeichnen."""
         pw, ph = mm_to_px(self._page.width_mm), mm_to_px(self._page.height_mm)
         f = min(r.width() / pw, r.height() / ph)
         blatt = QRectF(r.center().x() - pw * f / 2, r.center().y() - ph * f / 2, pw * f, ph * f)
@@ -241,4 +251,5 @@ class WasserzeichenDialog(PanelFaehig, QDialog):
         return None
 
     def bereich(self) -> str:
+        """Gewählter Geltungsbereich."""
         return self.bereich_wahl.currentData()

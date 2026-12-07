@@ -19,11 +19,13 @@ class DateienOeffnenBaustein:
 
     # ==== Dateien ======================================================================
     def new_document(self):
+        """Neues Dokument in einem Reiter anlegen."""
         tab = DocumentTab(dokumente.neu((self.settings.get("standard/schrift", "Liberation Sans"), float(self.settings.get("standard/groesse", 11)))))
         self._add_tab(tab)
 
 
     def _add_tab(self, tab: DocumentTab):
+        """Dokumentreiter hinzufügen und verbinden."""
         self._connect_tab(tab)
         tab.editor.nur_lesen_setzen(self.lesemodus)
         i = self.tabs.addTab(tab, self._tab_title(tab))
@@ -33,6 +35,7 @@ class DateienOeffnenBaustein:
 
 
     def open_dialog(self):
+        """Dateiauswahl zum Öffnen zeigen."""
         start = self.settings.get("last_dir", os.path.expanduser("~"))
         paths = datei_waehlen(self, "Öffnen", start, open_filter(), mehrere=True)
         for p in paths:
@@ -40,6 +43,7 @@ class DateienOeffnenBaustein:
 
 
     def open_path(self, path: str) -> bool:
+        """Datei öffnen oder zum offenen Reiter wechseln."""
         path = os.path.abspath(path)
         for i, t in enumerate(self._doc_tabs()):
             if t.path == path:
@@ -75,11 +79,13 @@ class DateienOeffnenBaustein:
 
 
     def _show_report(self, rep, title: str, when: str):
+        """Bericht zum Öffnen oder Speichern anzeigen."""
         if rep:
             self._zeige_hinweise(tuple(rep.warnings), title, when)
 
 
     def _zeige_hinweise(self, hinweise: tuple[str, ...], title: str, when: str):
+        """Hinweise zum Öffnen oder Speichern anzeigen."""
         if hinweise:
             QMessageBox.information(self, title,
                                     f"Nicht alles konnte {when} übernommen werden:\n\n• " + "\n• ".join(hinweise))

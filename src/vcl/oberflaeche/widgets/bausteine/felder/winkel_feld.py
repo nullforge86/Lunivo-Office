@@ -17,9 +17,11 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_MITTEL, GROESSE_
 
 
 class WinkelFeld(QWidget):
+    """Winkelwahl mit Drehknopf und Zahlenfeld."""
     valueChanged = Signal(float)
 
     def __init__(self, lo: float = 0.0, hi: float = 360.0, suffix: str = "°", schritt: float = 1.0, nachkomma: int = 1, wert: float = 0.0):
+        """Baut WinkelFeld auf."""
         super().__init__()
         self._lo, self._hi = lo, hi
         h = _reihe("inhalt", self)
@@ -32,17 +34,21 @@ class WinkelFeld(QWidget):
         self.zaehler.valueChanged.connect(self._vom_zaehler)
 
     def _vom_knopf(self, v: int) -> None:
+        """Wert vom Drehknopf übernehmen."""
         self.zaehler.blockSignals(True); self.zaehler.setValue(float(v)); self.zaehler.blockSignals(False)
         self.valueChanged.emit(float(v))
 
     def _vom_zaehler(self, v: float) -> None:
+        """Wert vom Zahlenfeld übernehmen."""
         self.knopf.blockSignals(True); self.knopf.setValue(int(round(v))); self.knopf.blockSignals(False)
         self.valueChanged.emit(v)
 
     def value(self) -> float:
+        """Winkel in Grad."""
         return self.zaehler.value()
 
     def setValue(self, v: float) -> None:
+        """Winkel setzen."""
         v = max(self._lo, min(self._hi, float(v)))
         for x in (self.knopf, self.zaehler):
             x.blockSignals(True)

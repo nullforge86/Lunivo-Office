@@ -18,14 +18,17 @@ STILE = [("Standard", "#ffffff", "#3c4043", True), ("Ohne Raster", "#ffffff", "#
 
 # ---- Daten vorbereiten ------------------------------------------------------------------------------------------------------
 def heller(c: tuple, f: float) -> tuple:
+    """Farbe um den Faktor ``f`` Richtung Weiß aufhellen."""
     return tuple(int(c[i] + (255 - c[i]) * f) for i in range(3)) + (c[3],)
 
 
 def dunkler(c: tuple, f: float) -> tuple:
+    """Farbe um den Faktor ``f`` Richtung Schwarz abdunkeln."""
     return tuple(int(c[i] * (1 - f)) for i in range(3)) + (c[3],)
 
 
 def farbe_rgba(text, standard=(0, 0, 0, 255)) -> tuple:
+    """Farbtext in RGBA wandeln; bei Fehler der Standardwert."""
     try:
         return rgba(text)
     except (ValueError, IndexError, TypeError, AttributeError):
@@ -33,6 +36,7 @@ def farbe_rgba(text, standard=(0, 0, 0, 255)) -> tuple:
 
 
 def reihenfarbe(v: dict, i: int, nr: int) -> tuple:
+    """Farbe der Reihe ``i`` aus ihrer Füllung oder der Stilpalette."""
     fmt = (v["tf"].get(f"reihe_{nr}") or {}).get("fuell")
     if isinstance(fmt, dict) and fmt.get("farbe"):
         return farbe_rgba(fmt["farbe"])
@@ -41,7 +45,9 @@ def reihenfarbe(v: dict, i: int, nr: int) -> tuple:
 
 # ---- Zeichenkontext ------------------------------------------------------------------------------------------------------------
 class Zeichenlauf:
+    """Zustand beim Zeichnen eines Diagramms: Ziel, aufbereitete Daten, Fläche, Stil, Schrift und Hinweise."""
     def __init__(self, b: RenderTarget, v: dict, r: Rect, geo):
+        """Zeichenlauf mit Stilfarben und Schriften des Diagrammstils anlegen."""
         self.b, self.v, self.r, self.geo = b, v, r, geo
         stil = STILE[v["stil"]]
         self.grund, self.text, self.raster_an = farbe_rgba(stil[1]), farbe_rgba(stil[2]), stil[3]
@@ -56,6 +62,7 @@ class Zeichenlauf:
         self.hinweise: list = []
 
     def textformat(self, schluessel: str):
+        """Textformat des Diagrammteils ``schluessel``; ``None``, wenn keines gesetzt ist."""
         return (self.tf.get(schluessel) or {}).get("text")
 
     def tx(self, schluessel: str, t: str, rect: Rect, ausr: str = "center", valign: str = "center", box=None, raender=None) -> Rect:
@@ -63,17 +70,21 @@ class Zeichenlauf:
         return DF.text_zeichnen(self.b, self.engine, t, rect, self.textformat(schluessel), self.schrift, self.text, ausr, valign, raender, box, self.v.get("objekt_dreh", 0.0))
 
     def melden(self, text: str) -> None:
+        """Hinweis (zum Beispiel nicht darstellbare Funktion) einmalig merken."""
         if text not in self.hinweise:
             self.hinweise.append(text)
         if hasattr(self.b, "hinweise") and text not in self.b.hinweise:
             self.b.hinweise.append(text)
 
     def breite(self, t: str, f=None) -> float:
+        """Breite des Textes in der Schrift."""
         return self.b.text_bounds(t, Rect(0, 0, 3000, 200), f or self.schrift, "left", False).width
 
     def text_(self, t: str, rect: Rect, ausr="center", valign="center", f=None, farbe=None) -> None:
+        """Text in ein Rechteck zeichnen."""
         self.b.draw_text_box(t, rect, f or self.schrift, Style(color=farbe or self.text), ausr, False, valign)
 
     def teil(self, schluessel: str, rect: Rect) -> None:
+        """Rechteck eines Diagrammteils für die Trefferprüfung merken."""
         if self.geo is not None:
             self.geo[schluessel] = rect

@@ -10,11 +10,13 @@ from writer.werte import eigene_kopie
 
 @cache
 def stile():
+    """Liefert stile als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(stile_aus_diagramm_stile_modell())
 
 
 @cache
 def stil_extra():
+    """Liefert stil extra als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_stil_extra())
 
 

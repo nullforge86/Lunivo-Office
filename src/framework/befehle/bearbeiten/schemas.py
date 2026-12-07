@@ -18,6 +18,7 @@ VORLAGE = "dokumentvorlage"              # Dokumenteigenschaft: Pfad der angefü
 
 @dataclass(frozen=True)
 class SchemaDatei:
+    """XML-Schema-Datei mit Namensraum und Pfad."""
     uri: str = ""                        # Zielnamensraum; ohne Angabe im Schema steht hier der Dateiname
     pfad: str = ""
     fehler: str = ""
@@ -38,6 +39,7 @@ def schema_lesen(pfad: str) -> SchemaDatei:
 
 
 def dokument_schemas(kennung: int) -> tuple[str, ...]:
+    """Angehängte XML-Schemas des Dokuments."""
     return lesen(kennung, lambda s: tuple(s.dokument.eigenschaften.get(SCHEMAS) or ())) or ()
 
 
@@ -47,12 +49,14 @@ def dokument_schemas_setzen(kennung: int, uris: tuple[str, ...]) -> bool:
         return False
 
     def tun(s):
+        """Schemas in der Sitzung speichern."""
         s.eigenschaft_setzen(SCHEMAS, list(uris) or None)
         return 1
     return bool(ausfuehren(kennung, tun))
 
 
 def dokumentvorlage(kennung: int) -> str:
+    """Angehängte Dokumentvorlage."""
     return lesen(kennung, lambda s: str(s.dokument.eigenschaften.get(VORLAGE) or "")) or ""
 
 
@@ -70,6 +74,7 @@ def vorlage_anfuegen(kennung: int, pfad: str) -> str:
         return str(ex)
 
     def tun(s):
+        """Vorlagen aus der Datei an das Dokument anfügen."""
         with s.gruppe("Dokumentvorlage anfügen"):
             offen = dict(quelle.vorlagen)
             while offen:                                # Basisvorlagen zuerst

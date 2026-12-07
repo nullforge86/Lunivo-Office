@@ -23,6 +23,7 @@ def naechster_nachbar(bild: tuple, inv: tuple, quelle: tuple, tap: tuple, weiss:
     bw1, bh1 = bw - 1, bh - 1
 
     def schnell(x, y):
+        """Pixel am Zielpunkt als nächster Nachbar der Quelle."""
         u = ia * x + ic * y + ie
         v = ib * x + id_ * y + if_
         u = 0.0 if u < 0.0 else 1.0 if u > 1.0 else u
@@ -49,6 +50,7 @@ def bilinear_einfach(bild: tuple, inv: tuple, quelle: tuple, tap: tuple, weiss: 
     bw1, bh1 = bw - 1, bh - 1
 
     def bilinear(x, y):
+        """Pixel am Zielpunkt bilinear aus den vier Nachbarn der Quelle."""
         u = ia * x + ic * y + ie
         v = ib * x + id_ * y + if_
         u = 0.0 if u < 0.0 else 1.0 if u > 1.0 else u
@@ -80,6 +82,7 @@ def mehrfach(bild: tuple, inv: tuple, quelle: tuple, taps: list, weiss: float, g
     u0, v0, du, dv = quelle
 
     def abtasten(x, y):
+        """Pixel am Zielpunkt aus mehreren Abtastpunkten gemittelt."""
         u, v = _pt(inv, x, y)
         r = g = b_ = al = 0.0
         for tx, ty in taps:

@@ -15,6 +15,7 @@ class BackstageFensterBaustein:
         self._seitenleiste_oeffnen()
 
         def anwenden(w: dict):
+            """Texteffekte anwenden."""
             e = self.current_editor()
             if e is not None:
                 e._zf(texteffekt.zu_zeichen(w))
@@ -27,6 +28,7 @@ class BackstageFensterBaustein:
 
 
     def toggle_sidebar(self):
+        """Seitenleiste ein- oder ausblenden."""
         on = self.sidebar.isHidden()
         self.sidebar.setVisible(on)
         self.settings.set("ui/seitenleiste", on)
@@ -49,6 +51,7 @@ class BackstageFensterBaustein:
             self.band.reiter.setFocus()
 
     def toggle_menubar(self):
+        """Menüleiste ein- oder ausblenden."""
         self.menubar_wanted = not self.menubar_wanted
         self.menuBar().setVisible(self.menubar_wanted)
         self.settings.set("ui/menueleiste", self.menubar_wanted)

@@ -13,6 +13,7 @@ _STRICH = {"gestrichelt": 1, "gepunktet": 2, "strichpunkt": 4, "strichpunktpunkt
 
 
 def _bgr(farbe) -> int:
+    """Farbe als BGR-Zahl."""
     if isinstance(farbe, str) and len(farbe) == 7 and farbe.startswith("#"):
         try:
             return int(farbe[5:7] + farbe[3:5] + farbe[1:3], 16)
@@ -22,10 +23,12 @@ def _bgr(farbe) -> int:
 
 
 def _sp(name: str, wert) -> str:
+    """Eigenschaft einer Form als RTF-Gruppe."""
     return f"{{\\sp{{\\sn {name}}}{{\\sv {wert}}}}}"
 
 
 def _text_gruppe(text: str, innen: dict) -> str:
+    """Text der Form als RTF-Gruppe."""
     fmt = f"\\fs{int(round(float(innen.get('pt') or 12) * 2))}" + ("\\b" if innen.get("fett") else "") + ("\\i" if innen.get("kursiv") else "")
     absaetze = "\\par ".join(_text(z) for z in text.split("\n"))
     return f"{{\\shptxt \\pard\\plain{fmt} {absaetze}\\par}}"

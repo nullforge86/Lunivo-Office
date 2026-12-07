@@ -8,6 +8,7 @@ from writer.funktionen.umschlag import umschlagwerte as w
 
 
 def anschrift_feld(text: str, hoehe: int, name: str) -> QPlainTextEdit:
+    """Mehrzeiliges Anschriftfeld."""
     feld = QPlainTextEdit(text)
     feld.setFixedHeight(hoehe)
     feld.setTabChangesFocus(True)

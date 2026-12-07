@@ -26,6 +26,7 @@ class SymbolAuswahl(RasterAuswahl):
     """Das Raster der Symbole (meldet den Schlüssel)."""
 
     def __init__(self, parent=None, symbole=ASSISTENT_SYMBOLE, aktuell: str = VORGABE_SYMBOL, spalten: int = 6):
+        """Baut SymbolAuswahl auf."""
         super().__init__(parent, spalten=spalten, groesse=QSize(*GROESSE_SYMBOLWAHL_KACHEL))
         for schl, name in symbole:
             self.kachel(schl, name, icons.symbolbild(schl, ICON_NORMAL), aktuell=schl == aktuell)
@@ -37,6 +38,7 @@ class SymbolWahl(DropdownTaste):
     geaendert = Signal(str)
 
     def __init__(self, wert: str = VORGABE_SYMBOL, parent=None, symbole=ASSISTENT_SYMBOLE):
+        """Baut SymbolWahl auf."""
         super().__init__(parent)
         self._symbole = symbole
         self.setMinimumSize(*GROESSE_SYMBOLWAHL); self.setIconSize(QSize(ICON_NORMAL, ICON_NORMAL))
@@ -45,9 +47,11 @@ class SymbolWahl(DropdownTaste):
         self.setzen(wert, melden=False)
 
     def wert(self) -> str:
+        """Gewähltes Symbol."""
         return self._wert
 
     def setzen(self, schluessel: str, melden: bool = True) -> None:
+        """Symbol auswählen."""
         if schluessel not in dict(self._symbole):
             schluessel = VORGABE_SYMBOL
         gleich = schluessel == self._wert

@@ -53,6 +53,7 @@ ABGEBILDET: dict[str, frozenset] = {
 
 
 def _name(e) -> str:
+    """Lokaler Name des Elements."""
     return etree.QName(e).localname
 
 

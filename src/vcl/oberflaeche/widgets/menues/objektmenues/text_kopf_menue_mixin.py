@@ -26,13 +26,16 @@ def text_fuell_menue(parent=None, aktuell: str = "") -> FarbPalette:
 
 
 def _text_bild(text: str, groesse) -> QPixmap:
+    """Vorschaubild für Textfüllung."""
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
     p = QPainter(pm); p.setPen(QColor(Farbe.TINTE_DUNKEL)); p.drawText(pm.rect(), Qt.AlignCenter, text); p.end()
     return pm
 
 
 class TextKopfMenueMixin:
+    """Aufklappmenüs für Textfüllung und -kontur im Panelkopf."""
     def _text_kopf_bauen(self) -> None:
+        """Kopfmenüs anlegen."""
         self.fuell_farbe_kopf.hide(); self.linie_knopf.hide()
         arten = {k: v[0] for k, v in T.KONTUR_ARTEN.items()}
         self.kopf_fuell = KopfDropdown(lambda p: text_fuell_menue(p, self._text_fuell_schluessel()))
@@ -44,6 +47,7 @@ class TextKopfMenueMixin:
         self._text_kopf_aktualisieren()
 
     def _text_fuell_wahl(self, schluessel: str) -> None:
+        """Textfüllung wählen."""
         art, _, wert = schluessel.partition(":")
         if art == "graduell":
             self._kopf_verlauf(wert)
@@ -51,6 +55,7 @@ class TextKopfMenueMixin:
             self._kopffarbe(wert)                      # "" = keine Füllung
 
     def _text_fuell_schluessel(self) -> str:
+        """Schlüssel der Textfüllung."""
         if self.r_keine.isChecked():
             return ""
         if self.r_verlauf.isChecked():
@@ -58,11 +63,13 @@ class TextKopfMenueMixin:
         return f"farbe:{QColor(self.farbe.farbe or Farbe.SCHWARZ).name()}"
 
     def _text_linien_schluessel(self) -> str:
+        """Schlüssel der Textkontur."""
         if not self.k_linie.isChecked():
             return ""
         return linien_schluessel(self.k_art.currentData(), self.k_form.currentData(), self.k_breite.value())
 
     def _text_kopf_aktualisieren(self) -> None:
+        """Symbole im Kopf nachführen."""
         if not getattr(self, "kopf_fuell", None) or not hasattr(self, "k_breite"):
             return
         if self.r_keine.isChecked():
@@ -80,9 +87,11 @@ class TextKopfMenueMixin:
                                                          "breite": self.k_breite.value(), "farbe": farbe}, KopfDropdown.SYMBOL)))
 
     def _neu(self, *a) -> None:
+        """Änderung verarbeiten und Kopf nachführen."""
         super()._neu(*a)
         self._text_kopf_aktualisieren()
 
     def _setze_fuellung(self, w: dict) -> None:
+        """Füllung laden und Kopf nachführen."""
         super()._setze_fuellung(w)
         self._text_kopf_aktualisieren()

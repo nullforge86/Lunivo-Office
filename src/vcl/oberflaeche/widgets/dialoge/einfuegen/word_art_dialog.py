@@ -15,6 +15,7 @@ from vcl.oberflaeche.rendering.formen.bedienung import WORDART_STILE
 
 
 class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
+    """Dialog zum Einfügen von WordArt."""
     def __init__(self, parent, text: str = "Ihr Text", stil: str = "Verlauf", farbe: str | None = None, vorlage: int | None = None):
         """``vorlage``: Nummer eines Galerie-Stils (``E.WORDART_VORLAGEN``); ohne sie gelten ``stil`` und ``farbe``."""
         super().__init__(parent)
@@ -38,18 +39,22 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         self.aktualisieren()
 
     def vorlage_nr(self) -> int | None:
+        """Nummer der gewählten Vorlage."""
         i = self.vorlage.currentIndex() - 1
         return i if i >= 0 else None
 
     def bild(self):
+        """WordArt als Bild."""
         return WE.wordart_bild(self.text.text() or " ", self.stil.currentText(), self.schrift.text() or "Liberation Sans",
                               self.pt.value(), self.farbe.farbe, self.vorlage_nr())
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         self._zeige(self.bild())
 
 
 class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
+    """Dialog zum Einfügen von WordArt."""
     def __init__(self, parent, text: str = "Ihr Text", stil: str = "Verlauf", farbe: str | None = None, vorlage: int | None = None):
         """``vorlage``: Nummer eines Galerie-Stils (``E.WORDART_VORLAGEN``); ohne sie gelten ``stil`` und ``farbe``."""
         super().__init__(parent)
@@ -73,12 +78,15 @@ class WordArtDialog(PanelFaehig, QDialog, VorschauMixin):
         self.aktualisieren()
 
     def vorlage_nr(self) -> int | None:
+        """Nummer der gewählten Vorlage."""
         i = self.vorlage.currentIndex() - 1
         return i if i >= 0 else None
 
     def bild(self):
+        """WordArt als Bild."""
         return WE.wordart_bild(self.text.text() or " ", self.stil.currentText(), self.schrift.text() or "Liberation Sans",
                               self.pt.value(), self.farbe.farbe, self.vorlage_nr())
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         self._zeige(self.bild())

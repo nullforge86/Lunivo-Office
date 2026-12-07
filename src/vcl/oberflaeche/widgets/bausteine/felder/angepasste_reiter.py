@@ -10,6 +10,7 @@ class AngepassteReiter(QTabWidget):
     """Reiter, deren Höhe dem gewählten Reiter folgt (ein ``QTabWidget`` richtet sich sonst nach dem höchsten und lässt kürzeren Reitern leeren Platz)."""
 
     def __init__(self, parent: QWidget | None = None):
+        """Baut AngepassteReiter auf."""
         super().__init__(parent)
         self.setTabBar(FlacheReiterLeiste(HAUPT))          # EINE Reiterleiste für alle Fenster: flach, die Beschriftung bricht um, nichts wird abgeschnitten
         self.currentChanged.connect(self._aktuelle_seite)
@@ -30,11 +31,13 @@ class AngepassteReiter(QTabWidget):
             e = e.parentWidget()
 
     def tabInserted(self, index: int) -> None:
+        """Größe nach dem Einfügen eines Reiters anpassen."""
         super().tabInserted(index)
         self._aktuelle_seite()
         self.tabBar().setTabToolTip(index, self.tabText(index))
 
     def _mass(self, minimum: bool) -> QSize:
+        """Größe nach der aktuellen Seite."""
         w = self.currentWidget()
         if w is None:
             return super().minimumSizeHint() if minimum else super().sizeHint()
@@ -47,6 +50,7 @@ class AngepassteReiter(QTabWidget):
         return QSize(ws.width() + 6, ws.height() + tb.height() + 8 + ABSTAND_UNTER_REITER)               # die Leiste kürzt ihre Namen, sie bestimmt die Breite nicht
 
     def hasHeightForWidth(self) -> bool:
+        """Die Höhe hängt von der Breite ab."""
         w = self.currentWidget()
         return w is not None and w.hasHeightForWidth()
 
@@ -57,7 +61,9 @@ class AngepassteReiter(QTabWidget):
         return w.heightForWidth(max(1, breite - 6)) + tb.height() + 8 + ABSTAND_UNTER_REITER
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return self._mass(False)
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return self._mass(True)

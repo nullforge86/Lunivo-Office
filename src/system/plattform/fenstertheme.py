@@ -21,6 +21,7 @@ _SCHATTEN = re.compile(r"^shade/(.+)/([0-9.]+)$")
 
 
 def _gsettings(schemata: tuple[str, ...], schluessel: str) -> str:
+    """Wert aus den GSettings-Schemata lesen; leer, wenn nicht verfügbar."""
     for schema in schemata:
         try:
             ausgabe = subprocess.run(["gsettings", "get", schema, schluessel], capture_output=True, text=True, timeout=3, check=False).stdout
@@ -39,11 +40,13 @@ def knopf_reihenfolge() -> tuple[str, ...]:
 
 
 def _themenordner() -> list[Path]:
+    """Ordner, in denen Fenster-Themen liegen können."""
     daheim = Path.home()
     return [daheim / ".themes", daheim / ".local/share/themes", Path("/usr/share/themes"), Path("/usr/local/share/themes")]
 
 
 def _suche(name: str) -> Path | None:
+    """Ordner des Themas mit dem Namen suchen."""
     for wurzel in _themenordner():
         for ordner in (wurzel.iterdir() if wurzel.is_dir() else ()):
             if ordner.name.lower() == name.lower() and (ordner / "metacity-1").is_dir():
@@ -53,6 +56,7 @@ def _suche(name: str) -> Path | None:
 
 @functools.cache
 def _wurzel() -> tuple[Path, ET.Element] | None:
+    """Metacity-Themendatei des aktiven Fensterthemas laden."""
     for name in (_gsettings(_FENSTER, "theme"), _gsettings(_OBERFLAECHE, "gtk-theme")):
         ordner = _suche(name) if name else None
         for datei in _VERSIONEN if ordner else ():
@@ -87,6 +91,7 @@ def _farbe(wurzel: ET.Element, wert: str | None, tiefe: int = 0) -> str | None:
 
 
 def _ebenen(wurzel: ET.Element, ordner: Path, ops_name: str, tiefe: int = 0) -> list[tuple[str, str | None]]:
+    """Zeichenebenen des Themas für die Titelleiste auslesen, mit Auflösung von Verweisen."""
     ebenen: list[tuple[str, str | None]] = []
     for ops in wurzel.iter("draw_ops"):
         if ops.get("name") != ops_name:

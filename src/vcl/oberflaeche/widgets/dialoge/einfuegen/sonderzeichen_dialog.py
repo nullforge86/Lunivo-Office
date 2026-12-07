@@ -38,7 +38,9 @@ NORMAL = "(Normaler Text)"
 
 
 class SonderzeichenDialog(PanelFaehig, QDialog):
+    """Dialog Sonderzeichen."""
     def __init__(self, parent, einfuegen: Callable[[str], None], daten: SymbolDaten | None = None, *, bei_tasten: Callable | None = None):
+        """Baut SonderzeichenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Symbol")
         self.resize(*GROESSE_FENSTER_SONDERZEICHEN)
@@ -64,6 +66,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
 
     # ---- Reiter „Symbole“
     def _symbole(self) -> QWidget:
+        """Reiter Symbole."""
         s = QWidget(); g = FormularGitter(s)
         self.schrift = Auswahlfeld(); self.schrift.addItem(NORMAL)
         self.schrift.addItems(familien())
@@ -91,6 +94,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         return s
 
     def _schrift_neu(self, *_) -> None:
+        """Zeichen der gewählten Schrift anzeigen."""
         name = self.schrift.currentText()
         if name not in self._cache:
             f = QFont(QApplication.font()) if name == NORMAL else QFont(name)
@@ -107,6 +111,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self._code_zeigen()
 
     def _gewaehlt(self, cp: int) -> None:
+        """Zeichen wählen."""
         self._code = cp
         self.raster.waehle(cp)
         self._code_zeigen()
@@ -117,10 +122,12 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
             self.rollen.ensureVisible(r.center().x(), r.center().y(), 0, ZELLE)
 
     def _code_zeigen(self) -> None:
+        """Zeichencode anzeigen."""
         basis = self.von.currentData() or 10
         self.zeichencode.setText("" if self._code is None else (f"{self._code:X}" if basis == 16 else str(self._code)))
 
     def _code_getippt(self, text: str) -> None:
+        """Zeichen zum eingegebenen Code wählen."""
         try:
             cp = int(text.strip(), self.von.currentData() or 10)
         except ValueError:
@@ -136,6 +143,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
 
     # ---- Reiter „Sonderzeichen“
     def _sonderzeichen(self) -> QWidget:
+        """Reiter Sonderzeichen."""
         s = QWidget(); g = FormularGitter(s)
         self.sonder = QTreeWidget(); self.sonder.setColumnCount(2); self.sonder.setHeaderHidden(True); self.sonder.setRootIsDecorated(False)
         self.sonder.setUniformRowHeights(True); self.sonder.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
@@ -155,6 +163,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
 
     # ---- Reiter „Benutzerdefinierte Symbole“
     def _benutzer(self) -> QWidget:
+        """Reiter der eigenen Zeichen."""
         s = QWidget(); g = FormularGitter(s)
         self.liste = QTreeWidget(); self.liste.setColumnCount(2); self.liste.setRootIsDecorated(False); self.liste.setUniformRowHeights(True)
         self.liste.setHeaderLabels(["Benutzerdefinierte Symbole:", "Tastenkombinationen:"]); self.liste.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
@@ -180,17 +189,21 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         return s
 
     def _breiten(self) -> None:
+        """Spaltenbreiten setzen."""
         self.liste.setColumnWidth(0, max(60, int(self.liste.viewport().width() * 0.45)))
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self._breiten()
 
     def showEvent(self, ev) -> None:
+        """Bereitet den Inhalt beim Anzeigen vor."""
         super().showEvent(ev)
         self._breiten()
 
     def _benutzer_fuellen(self, wahl: int | None = None) -> None:
+        """Liste der eigenen Zeichen füllen."""
         tasten = self.daten.tasten()
         self.liste.blockSignals(True)
         self.liste.clear()
@@ -206,10 +219,12 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self._liste_knoepfe()
 
     def _liste_aus_widget(self) -> list[tuple[str, bool]]:
+        """Eigene Zeichen mit Häkchen auslesen."""
         return [(it.data(0, Qt.UserRole), it.checkState(0) == Qt.Checked)
                 for it in (self.liste.topLevelItem(i) for i in range(self.liste.topLevelItemCount()))]
 
     def _liste_knoepfe(self) -> None:
+        """Listenknöpfe freigeben."""
         i = self.liste.indexOfTopLevelItem(self.liste.currentItem()) if self.liste.currentItem() else -1
         n = self.liste.topLevelItemCount()
         self.hoch.setEnabled(i > 0); self.runter.setEnabled(0 <= i < n - 1)
@@ -219,9 +234,11 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self._knoepfe()
 
     def _haken(self, *_) -> None:
+        """Häkchen speichern."""
         self.daten.setze_benutzer(self._liste_aus_widget())
 
     def _verschieben(self, schritt: int) -> None:
+        """Zeichen in der Liste verschieben."""
         i = self.liste.indexOfTopLevelItem(self.liste.currentItem())
         liste = self._liste_aus_widget()
         j = i + schritt
@@ -232,6 +249,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self._benutzer_fuellen(j)
 
     def _entfernen(self) -> None:
+        """Zeichen entfernen."""
         i = self.liste.indexOfTopLevelItem(self.liste.currentItem())
         liste = self._liste_aus_widget()
         if i < 0:
@@ -243,11 +261,13 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self._tasten_melden()
 
     def _zuruecksetzen(self) -> None:
+        """Liste zurücksetzen."""
         self.daten.zuruecksetzen()
         self._benutzer_fuellen()
         self._tasten_melden()
 
     def _taste_festlegen(self) -> None:
+        """Tastenkombination für ein Zeichen festlegen."""
         it = self.liste.currentItem()
         if it is None:
             return
@@ -255,6 +275,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         tasten = self.daten.tasten()
 
         def belegt(t: str):
+            """Zeichen, das die Taste schon nutzt."""
             return next((f"„{a}“" for a, b in tasten.items() if a != z and QKeySequence(b) == QKeySequence(t)), None)
         d = _TastenFenster(self, tasten.get(z, ""), belegt=belegt)
         d.setWindowTitle(f"Tastenkombination für „{z}“")
@@ -265,6 +286,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
             self._tasten_melden()
 
     def _tasten_melden(self) -> None:
+        """Geänderte Tasten melden."""
         if self._bei_tasten:
             self._bei_tasten()
 
@@ -278,15 +300,18 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         return (it.data(0, Qt.UserRole) or "") if it is not None else ""
 
     def _reiter(self, i: int) -> None:
+        """Knöpfe beim Reiterwechsel anpassen."""
         self.abbrechen.setText("Schließen" if i == 2 else "Abbrechen")
         self._knoepfe()
 
     def _knoepfe(self) -> None:
+        """Knöpfe freigeben."""
         i = self.reiter.currentIndex()
         self.bei_benutzer.setEnabled(i != 2 and bool(self.zeichen_jetzt()))
         self.ok.setEnabled(bool(self.zeichen_jetzt()))
 
     def _einfuegen(self) -> None:
+        """Zeichen einfügen."""
         z = self.zeichen_jetzt()
         if not z:
             return
@@ -295,6 +320,7 @@ class SonderzeichenDialog(PanelFaehig, QDialog):
         self.zuletzt.setze([ord(c) for c in self.daten.zuletzt() if len(c) == 1])
 
     def _zu_benutzer(self) -> None:
+        """Zeichen zu den eigenen hinzufügen."""
         z = self.zeichen_jetzt()
         liste = self.daten.benutzer()
         if z and z not in [a for a, _ in liste]:

@@ -13,6 +13,7 @@ class Zeichenraster(QWidget):
     gewaehlt_doppelt = Signal(int)
 
     def __init__(self, parent=None):
+        """Baut Zeichenraster auf."""
         super().__init__(parent)
         self._zeichen: list[int] = []
         self._schrift = QFont(QApplication.font())
@@ -22,6 +23,7 @@ class Zeichenraster(QWidget):
         self.setMinimumWidth(0)
 
     def setze(self, zeichen: list[int], schrift: QFont | None = None) -> None:
+        """Zeichen und Schrift setzen."""
         self._zeichen = list(zeichen)
         if schrift is not None:
             self._schrift = QFont(schrift); self._schrift.setPixelSize(SCHRIFT_SONDERZEICHEN_PX)
@@ -29,33 +31,42 @@ class Zeichenraster(QWidget):
         self.updateGeometry(); self.update()
 
     def zeichen(self) -> list[int]:
+        """Angezeigte Zeichen."""
         return self._zeichen
 
     def waehle(self, code: int | None) -> None:
+        """Zeichen auswählen."""
         self._aktuell = self._zeichen.index(code) if code in self._zeichen else -1
         self.update()
 
     def spalten(self) -> int:
+        """Spaltenzahl bei der Breite."""
         return max(1, self.width() // ZELLE)
 
     def hasHeightForWidth(self) -> bool:
+        """Die Höhe hängt von der Breite ab."""
         return True
 
     def heightForWidth(self, breite: int) -> int:
+        """Höhe, die bei dieser Breite benötigt wird."""
         sp = max(1, breite // ZELLE)
         return max(1, -(-len(self._zeichen) // sp)) * ZELLE + 1
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(ZELLE * 8 + 1, self.heightForWidth(ZELLE * 8))
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(ZELLE, ZELLE + 1)
 
     def zelle_von(self, i: int) -> QRect:
+        """Rechteck der Zelle."""
         sp = self.spalten()
         return QRect((i % sp) * ZELLE, (i // sp) * ZELLE, ZELLE, ZELLE)
 
     def paintEvent(self, _ev) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         pal = self.palette()
         p.fillRect(self.rect(), pal.base())
@@ -70,26 +81,31 @@ class Zeichenraster(QWidget):
         p.end()
 
     def _index_bei(self, pos) -> int:
+        """Index des Zeichens an der Position."""
         i = (pos.y() // ZELLE) * self.spalten() + pos.x() // ZELLE
         return i if 0 <= i < len(self._zeichen) and pos.x() < self.spalten() * ZELLE else -1
 
     def mousePressEvent(self, ev) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         i = self._index_bei(ev.position().toPoint())
         if i >= 0:
             self._setze_index(i)
         self.setFocus(Qt.MouseFocusReason)
 
     def mouseDoubleClickEvent(self, ev) -> None:
+        """Reagiert auf einen Doppelklick."""
         i = self._index_bei(ev.position().toPoint())
         if i >= 0:
             self.gewaehlt_doppelt.emit(self._zeichen[i])
 
     def _setze_index(self, i: int) -> None:
+        """Auswahl setzen."""
         self._aktuell = i
         self.update()
         self.gewaehlt.emit(self._zeichen[i])
 
     def keyPressEvent(self, ev) -> None:
+        """Reagiert auf Tastendrücke."""
         sp = self.spalten()
         schritt = {Qt.Key_Left: -1, Qt.Key_Right: 1, Qt.Key_Up: -sp, Qt.Key_Down: sp}.get(ev.key())
         if schritt is None or not self._zeichen:
@@ -98,7 +114,9 @@ class Zeichenraster(QWidget):
         self._setze_index(i)
 
     def focusInEvent(self, ev) -> None:
+        """Reagiert auf den Erhalt des Fokus."""
         super().focusInEvent(ev); self.update()
 
     def focusOutEvent(self, ev) -> None:
+        """Reagiert auf den Verlust des Fokus."""
         super().focusOutEvent(ev); self.update()

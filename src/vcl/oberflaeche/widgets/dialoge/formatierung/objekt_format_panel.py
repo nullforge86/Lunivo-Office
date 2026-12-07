@@ -31,6 +31,7 @@ WEICH_STUFEN = (1, 2.5, 5, 10, 25, 50)
 
 
 class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
+    """Panel zum Formatieren von Objekten: Füllung, Linie und Effekte."""
     MIT_ABSCHLUSS = True
     TEXT_KLASSE = TextPanel                      # die Textoptionen; ein Panel mit mehr Feldern (Diagramm) setzt eine eigene Klasse
     TITEL = ("Füllung und Linie", "Effekte")
@@ -38,6 +39,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
     text_geaendert = Signal(dict)                 # Änderung in den Textoptionen (Format von ``vcl/oberflaeche/rendering/wordart/texteffekt.py``)
 
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut ObjektFormatPanel auf."""
         super().__init__(parent, werte)
         v = self.layout()
         v.removeWidget(self.reiter)
@@ -56,6 +58,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         self.text_panel.setze({**T.EFFEKT, **werte})
 
     def text_werte(self) -> dict:
+        """Werte der Textformatierung."""
         return self.text_panel.werte()
 
     @staticmethod
@@ -73,6 +76,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
 
     # ---- Seite 1: Füllung und Linie ------------------------------------------------------------------------------------------
     def _seite_fuellung(self, w: dict) -> QWidget:
+        """Reiter Füllung und Linie."""
         seite = QWidget(); v = _spalte("abschnitt", seite)
         self.a_fuell = Abschnitt("Füllung")
         self.r_keine, self.r_farbe, self.r_verlauf = option("standard", "Keine Füllung"), option("standard", "Einfarbige Füllung"), option("standard", "Farbverlauf")
@@ -131,9 +135,11 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
 
     # Linienstärke in pt: die Stärke steht in der Auswahlzeile (``LinienWahl``), nach außen bleibt der Wert in pt
     def _k_breite(self) -> float:
+        """Gewählte Konturbreite."""
         return float(self.k_wahl.breite.currentData())
 
     def _k_breite_setzen(self, pt: float) -> None:
+        """Konturbreite setzen."""
         self.k_wahl.setLinie(Linie(self.k_farbe.farbe or Farbe.SCHWARZ, float(pt), str(self.k_art.currentData() or "einfach")))
 
     def fuellung_waehlen(self, art: str) -> None:
@@ -144,6 +150,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
             radio.setChecked(True)
 
     def _neu(self, *_) -> None:
+        """Felder nach Änderung nachführen."""
         super()._neu()
         self._felder_zeigen()
 
@@ -162,6 +169,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
             a.updateGeometry()
 
     def _setze_fuellung(self, w: dict) -> None:
+        """Füllung und Kontur in die Felder laden."""
         f, r = w.get("fuell"), w.get("rand")
         art = (f or {}).get("art")
         radios = (self.r_keine, self.r_farbe, self.r_verlauf, self.r_textur, self.r_muster, self.r_bild, self.k_keine, self.k_linie)
@@ -186,6 +194,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         self._felder_zeigen()
 
     def _werte_fuellung(self) -> tuple[dict, dict]:
+        """Füllung und Kontur aus den Feldern."""
         if self.r_keine.isChecked():
             fuell = None
         elif self.r_verlauf.isChecked():
@@ -204,6 +213,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
 
     # ---- Seite 2: Effekte (dieselben wie beim Text, dazu Weiche Kanten und 3D-Drehung) ------------------------------------------------
     def _seite_effekte(self, w: dict) -> QWidget:
+        """Reiter Effekte."""
         seite = super()._seite_effekte(w)
         self.weich_knopf = self._voreinstellungs_knopf()
         self.a_weich = Abschnitt("Weiche Kanten", self.weich_knopf)
@@ -231,11 +241,13 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         return seite
 
     def _drehung_zuruecksetzen(self) -> None:
+        """3D-Drehung zurücksetzen."""
         for f in (self.dr_x, self.dr_y, self.dr_z):
             f.setValue(0)
         self.dr_pers.setValue(45); self.dr_boden.setValue(0); self.dr_text.setChecked(False)
 
     def _weich_einschalten(self) -> None:
+        """Weiche Kanten einschalten."""
         if not self._weich_an:
             self._weich_an = True; self.weich_knopf.setText("Eigene")
         self._neu()
@@ -256,6 +268,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         """Voreinstellungen als Liste mit Bild und Text: Keine weichen Kanten · 1 · 2,5 · 5 · 10 · 25 · 50 Punkt."""
 
         def waehle(k: float) -> None:
+            """Weiche Kanten wählen."""
             self._weich_an = bool(k)
             self.weich_knopf.setText(f"{k:g} pt" if k else "Keine")
             if k:
@@ -268,6 +281,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         m.exec(self.weich_knopf.mapToGlobal(self.weich_knopf.rect().bottomLeft()))
 
     def _setze_effekte(self, w: dict) -> None:
+        """Effekte in die Felder laden."""
         super()._setze_effekte(w)
         wk = w.get("weich")
         self._weich_an = bool(wk)
@@ -278,6 +292,7 @@ class ObjektFormatPanel(_DreiDUntereinander, TexteffektPanel):
         self.dr_boden.setValue(dr.get("boden", 0.0)); self.dr_text.blockSignals(True); self.dr_text.setChecked(bool(dr.get("text_gerade"))); self.dr_text.blockSignals(False)
 
     def _werte_effekte(self) -> dict:
+        """Effekte aus den Feldern."""
         fx = super()._werte_effekte()
         if getattr(self, "_weich_an", False):
             fx["weich"] = {"radius": self.w_radius.value()}

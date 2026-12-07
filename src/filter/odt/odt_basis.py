@@ -39,10 +39,12 @@ AUSR_V = {"top": "top", "center": "middle", "bottom": "bottom"}
 
 
 def _mm(wert: float) -> str:
+    """Millimeter als ODF-Länge."""
     return f"{max(0.0, float(wert)):.2f}mm"
 
 
 def _laenge(px: float) -> str:
+    """Pixel als ODF-Länge."""
     return f"{px * 25.4 / 96:.2f}mm"
 
 
@@ -54,6 +56,7 @@ def _odf(element: str, attr: dict | None = None, inhalt: str | None = None) -> s
 
 
 def manifest(namen: list[str]) -> str:
+    """Inhaltsverzeichnis (Manifest) des ODT-Pakets."""
     eintraege = [f'<manifest:file-entry manifest:media-type="{MIMETYPE.decode()}" manifest:full-path="/"/>']
     for n in namen:
         if n in ("mimetype", "META-INF/manifest.xml") or n.endswith("/"):
@@ -65,6 +68,7 @@ def manifest(namen: list[str]) -> str:
 
 
 def meta_xml(meta: dict) -> str:
+    """Metadaten des Dokuments als XML."""
     teile = []
     if meta.get("title"):
         teile.append(f"<dc:title>{escape(meta['title'])}</dc:title>")
@@ -91,6 +95,7 @@ def _leerzeichen_lauf(s: str, i: int) -> tuple[str, int]:
 
 
 def text_xml(s: str) -> str:
+    """Text als XML mit Tabulatoren und Leerzeichen."""
     teile, i = [], 0
     while i < len(s):
         if s[i] == " " and s[i + 1:i + 2] == " ":
@@ -200,6 +205,7 @@ class InhaltBasis:
     """Zustand von ``content.xml``: Vorlagen (Absatz, Text, Liste), Schriften, Bilder, Rahmenvorlagen; baut den Vorlagen- und Schriftenteil."""
 
     def __init__(self, rep: IOReport):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.rep = rep
         self.absatz_stile: dict[tuple, str] = {}
         self.text_stile: dict[tuple, str] = {}
@@ -210,6 +216,7 @@ class InhaltBasis:
         self.rahmen_stile: list[str] = []
 
     def _vorlagen_xml(self) -> str:
+        """Absatzvorlagen als XML."""
         stile = [absatz_vorlage_xml(name, schl) for schl, name in self.absatz_stile.items()]
         stile.extend(f'<style:style style:name="{stil}" style:family="text"><style:text-properties '
                      f'{text_eigenschaften(*schl)}/></style:style>' for schl, stil in self.text_stile.items())
@@ -219,4 +226,5 @@ class InhaltBasis:
         return "".join(stile)
 
     def _schriften_xml(self) -> str:
+        """Schriftdeklarationen als XML."""
         return "".join(f'<style:font-face style:name="{escape(n, ATTR_QUOTE)}" svg:font-family="{escape(n, ATTR_QUOTE)}"/>' for n in sorted(self.schriften))

@@ -13,6 +13,7 @@ from system import pfade
 
 
 def _pfad() -> str:
+    """Pfad der Bausteindatei."""
     return os.path.join(data_dir(), "bausteine.json")
 
 
@@ -27,6 +28,7 @@ def laden() -> JsonFolge:
 
 
 def speichern(liste: Sequence[JsonObjekt]) -> None:
+    """Bausteine sicher speichern."""
     try:
         tmp = _pfad() + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -69,6 +71,7 @@ def blockdaten(bloecke) -> tuple[JsonFolge, str]:
 
 
 def entfernen(name: str) -> None:
+    """Baustein mit dem Namen entfernen."""
     speichern([b for b in laden() if b["name"] != name])
 
 

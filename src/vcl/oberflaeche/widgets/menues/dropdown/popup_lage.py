@@ -85,11 +85,13 @@ class PopupVerhalten:
         self._popup_anker = anker
 
     def _an_anker(self) -> None:
+        """Popup an seinem Anker ausrichten."""
         anker = self._popup_anker
         if anker is not None and anker.isVisible():
             self.move(anker.mapToGlobal(QPoint(0, anker.height())))
 
     def showEvent(self, ev) -> None:
+        """Bereitet den Inhalt beim Anzeigen vor."""
         self.setMinimumWidth(max(self.minimumWidth(), DROPDOWN_BREITE_MIN))        # alle gleich breit, nie schmaler als die Mindestbreite
         super().showEvent(ev)
         self._an_anker()

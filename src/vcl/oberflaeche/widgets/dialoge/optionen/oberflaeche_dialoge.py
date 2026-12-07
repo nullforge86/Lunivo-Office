@@ -1,3 +1,4 @@
+"""Dialoge zum Anpassen der Oberfläche."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf
 from vcl.oberflaeche.widgets.bausteine.interaktion import option_option as option
@@ -20,6 +21,7 @@ class RegisterAnpassenDialog(PanelFaehig, QDialog):
     """Reiter ein-/ausblenden und umordnen — wie „Menüband anpassen“."""
 
     def __init__(self, parent, settings, daten: dict):
+        """Baut RegisterAnpassenDialog auf."""
         super().__init__(parent)
         self.settings = settings
         self.setWindowTitle("Register anpassen")
@@ -47,6 +49,7 @@ class RegisterAnpassenDialog(PanelFaehig, QDialog):
         fussleiste(self, v, bei_ok=self._speichern)
 
     def _schieben(self, d: int):
+        """Reiter in der Reihenfolge verschieben."""
         i = self.liste.currentRow(); j = i + d
         if i < 0 or not 0 <= j < self.liste.count():
             return
@@ -55,6 +58,7 @@ class RegisterAnpassenDialog(PanelFaehig, QDialog):
         self.liste.setCurrentRow(j)
 
     def _speichern(self):
+        """Reihenfolge und Sichtbarkeit speichern."""
         namen = [self.liste.item(i).text() for i in range(self.liste.count())]
         versteckt = [self.liste.item(i).text() for i in range(self.liste.count())
                      if self.liste.item(i).checkState() == Qt.Unchecked and self.liste.item(i).text() not in IMMER]
@@ -66,6 +70,7 @@ class SchnellzugriffDialog(PanelFaehig, QDialog):
     """Welche Knöpfe in der Schnellzugriffsleiste neben dem ☰-Menü stehen."""
 
     def __init__(self, parent, settings, alle: list[tuple[str, str, str]], aktuell: list[str]):
+        """Baut SchnellzugriffDialog auf."""
         super().__init__(parent)
         self.settings = settings
         self.setWindowTitle("Symbolleiste für den Schnellzugriff")
@@ -82,6 +87,7 @@ class SchnellzugriffDialog(PanelFaehig, QDialog):
         fussleiste(self, v, bei_ok=self._speichern)
 
     def _speichern(self):
+        """Auswahl der Schnellzugriffe speichern."""
         gewaehlt = [self.liste.item(i).data(Qt.UserRole) for i in range(self.liste.count())
                     if self.liste.item(i).checkState() == Qt.Checked]
         self.settings.set("ui/schnellzugriff", json.dumps(gewaehlt))
@@ -89,7 +95,9 @@ class SchnellzugriffDialog(PanelFaehig, QDialog):
 
 
 class OberflaecheDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl der Oberflächenart."""
     def __init__(self, parent, settings):
+        """Baut OberflaecheDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Benutzeroberfläche")
         v = _spalte("standard", self)
@@ -107,4 +115,5 @@ class OberflaecheDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def wahl(self) -> str:
+        """Gewählte Oberfläche."""
         return "symbolleisten" if self.sym.isChecked() else "register"

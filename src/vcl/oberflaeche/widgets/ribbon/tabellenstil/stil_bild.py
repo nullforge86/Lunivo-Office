@@ -36,10 +36,12 @@ def stil_bild(vorlage: str, optionen: int, groesse: tuple[int, int]) -> QPixmap:
 
 
 def stil_symbol(vorlage: str, optionen: int, groesse: tuple[int, int]) -> QIcon:
+    """Stilvorschau als Symbol."""
     return QIcon(stil_bild(vorlage, optionen, groesse))
 
 
 def farbkreis(farbe: str, gewaehlt: bool, groesse: tuple[int, int]) -> QIcon:
+    """Farbkreis der Themenfarbe."""
     pm = QPixmap(QSize(*groesse))
     pm.fill(Qt.transparent)
     p = QPainter(pm)

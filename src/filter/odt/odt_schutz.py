@@ -39,4 +39,5 @@ def lesen(meta_element) -> dict:
 
 
 def ist_freigegeben(absatz_element) -> bool:
+    """Wahr, wenn der Absatz für die Bearbeitung freigegeben ist."""
     return absatz_element.get(_FREI) == "true"

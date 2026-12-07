@@ -5,10 +5,12 @@ PX_PER_MM = 96.0 / 25.4
 
 
 def mm_to_px(mm: float) -> float:
+    """Millimeter in Pixel umrechnen."""
     return mm * PX_PER_MM
 
 
 def px_to_mm(px: float) -> float:
+    """Pixel in Millimeter umrechnen."""
     return px / PX_PER_MM
 
 

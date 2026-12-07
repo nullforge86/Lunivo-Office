@@ -12,6 +12,7 @@ def abschnitte_bilden(zeilen) -> tuple[tuple[str, str], ...]:
     titel, teile, laenge = "Anfang", [], 0
 
     def abschliessen() -> None:
+        """Gesammelte Teile als einen Abschnitt abschließen."""
         nonlocal teile, laenge
         text = "\n".join(teile).strip()
         if text:

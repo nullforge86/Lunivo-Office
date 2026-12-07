@@ -14,6 +14,7 @@ from core.bearbeitung.protokoll import BearbeitungsFehler
 
 @dataclass(frozen=True)
 class Suchangabe:
+    """Angaben zur Suche: Text, Optionen und gesuchte Formate."""
     text: str = ""
     gross: bool = False                    # Groß-/Kleinschreibung beachten
     ganz: bool = False                     # Nur ganzes Wort suchen
@@ -27,18 +28,22 @@ class Suchangabe:
 
     @property
     def hat_format(self) -> bool:
+        """Wahr, wenn nach einem Format gesucht wird."""
         return self.zeichen is not None or self.absaetze is not None
 
     @property
     def leer(self) -> bool:
+        """Wahr, wenn weder Text noch Format gesucht wird."""
         return not self.text and not self.hat_format
 
 
 def _schluessel(format) -> str:
+    """Vergleichbarer Schlüssel eines Formats."""
     return json.dumps(format, sort_keys=True, default=repr, ensure_ascii=False)
 
 
 def _auftrag(a: Suchangabe):
+    """Suchauftrag des Kerns aus den Angaben."""
     k = Suchauftrag(a.text, gross=a.gross, ganz=a.ganz, platzhalter=a.platzhalter, praefix=a.praefix, suffix=a.suffix,
                     ohne_satzzeichen=a.ohne_satzzeichen, ohne_leerzeichen=a.ohne_leerzeichen)
     if a.zeichen is not None:

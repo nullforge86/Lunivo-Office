@@ -7,4 +7,5 @@ from framework.schnittstellen.datentypen import fest
 
 
 def ohne_schalter(anweisung: str) -> str:
+    """Feldanweisung ohne Schalter."""
     return fest(_k.ohne_schalter(anweisung))

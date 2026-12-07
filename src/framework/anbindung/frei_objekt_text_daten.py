@@ -10,31 +10,37 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def arten() -> tuple[str, ...]:
+    """Arten frei platzierter Objekte."""
     return fest(_k.FREI_OBJEKT_ARTEN)
 
 
 @cache
 def form_standard() -> Mapping[str, float | str]:
+    """Standardwerte einer Form."""
     return fest(_k.FORM_STANDARD)
 
 
 @cache
 def standard_mass() -> Mapping[str, tuple[int, int]]:
+    """Standardmaße je Objektart."""
     return fest(_k.STANDARD_MASS)
 
 
 @cache
 def textfeld_fuell() -> Mapping[str, str]:
+    """Standardfüllung eines Textfelds."""
     return fest(_k.TEXTFELD_FUELL)
 
 
 @cache
 def textfeld_rand() -> Mapping[str, float | str]:
+    """Standardrand eines Textfelds."""
     return fest(_k.TEXTFELD_RAND)
 
 
 @cache
 def text_arten() -> tuple[str, str]:
+    """Arten der Textrichtung."""
     return fest(_k.TEXT_ARTEN)
 
 

@@ -21,7 +21,9 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.bausteine.rahmen import knopfzeile
 from writer.funktionen.objekte import formular_aktionen
 class FormFeldDialog(PanelFaehig, QDialog):
+    """Dialog für ein Formularfeld."""
     def __init__(self, fenster, art: str, bestehend: Feldbeschreibung | None = None):
+        """Baut FormFeldDialog auf."""
         super().__init__(fenster)
         self.art = art
         m = bestehend or Feldbeschreibung(art)
@@ -56,12 +58,14 @@ class FormFeldDialog(PanelFaehig, QDialog):
         v.addWidget(knopfzeile(self, bei_ok=self._ok))
 
     def _ok(self) -> None:
+        """Eingaben prüfen und übernehmen."""
         if self.art == "auswahl" and not [z for z in self.liste.toPlainText().splitlines() if z.strip()]:
             self.liste.setFocus()
             return
         self.accept()
 
     def meta(self) -> Feldbeschreibung:
+        """Beschreibung des Formularfelds."""
         if self.art == "auswahl":
             return FO.meta("auswahl", self.name.text().strip(), platzhalter=self.platz.text().strip(),
                            optionen=tuple(z.strip() for z in self.liste.toPlainText().splitlines() if z.strip()))

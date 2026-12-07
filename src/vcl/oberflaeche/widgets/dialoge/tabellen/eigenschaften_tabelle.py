@@ -16,7 +16,9 @@ _VOLL = 100.0
 
 
 class TabellenSeite(QWidget):
+    """Reiter Tabelle."""
     def __init__(self, fenster, stand, rahmen=None):
+        """Baut TabellenSeite auf."""
         super().__init__()
         self.fenster, self.stand = fenster, stand
         self._polster, self._abstand = stand.zellpolster, stand.zellabstand
@@ -52,28 +54,35 @@ class TabellenSeite(QWidget):
         self._aktiv()
 
     def _aktiv(self) -> None:
+        """Felder je nach Breitenart freigeben."""
         a = self.art.currentData()
         self.prozent.setEnabled(a == "prozent"); self.fest.setEnabled(a == "fest")
         self.position.setEnabled(bool(self.umbruch.wert()))
 
     def _positionierung(self) -> None:
+        """Positionsdialog öffnen."""
         d = TabellenpositionDialog(self.fenster, self._x, self._y)
 
         def fertig():
+            """Position übernehmen."""
             self._x, self._y = d.werte()
         zeige_unter(self.fenster, d, fertig)
 
     def _optionen(self) -> None:
+        """Optionsdialog öffnen."""
         d = TabellenoptionenDialog(self.fenster, self._polster, self._abstand)
 
         def fertig():
+            """Optionen übernehmen."""
             self._polster, self._abstand = d.werte()
         zeige_unter(self.fenster, d, fertig)
 
     def polster(self) -> float:
+        """Zellpolsterung."""
         return self._polster
 
     def werte(self) -> dict:
+        """Eingaben des Reiters."""
         s, a = self.stand, self.art.currentData()
         if a == "prozent":
             breite = s.breite if s.breite_art == a and self.prozent.value() == self._prozent_start else self.prozent.value()
@@ -85,4 +94,5 @@ class TabellenSeite(QWidget):
                 "umgebend": bool(self.umbruch.wert()), "frei_x": self._x, "frei_y": self._y, "zellpolster": self._polster, "zellabstand": self._abstand}
 
     def setze_breite(self, px: float) -> None:
+        """Feste Breite setzen."""
         setze_px(self.fest, px)

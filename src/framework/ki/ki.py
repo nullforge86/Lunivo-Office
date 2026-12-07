@@ -52,6 +52,7 @@ import framework.ki.ki_werkzeugschleife as WS
 
 
 def als_geld(cent) -> str:
+    """Kosten in Cent als Geldbetrag mit Euro-Zeichen; leer ohne Angabe."""
     if cent is None:
         return ""
     return "unter 1 Cent" if cent < 1 else f"{cent / 100:.2f} $".replace(".", ",")
@@ -59,14 +60,18 @@ def als_geld(cent) -> str:
 
 
 class KI:
+    """Zugang zur KI: wählt Modell und Anbieter und führt Anfragen für Korrektur, Übersetzung, Zusammenfassung und weitere Aufgaben aus."""
     def __init__(self, konfig: KIKonfig, gelernt: dict | None = None):
+        """KI über den gespeicherten Einstellungen anlegen, optional mit gelernten Wörtern."""
         self.k = konfig
         self.gelernt = gelernt if gelernt is not None else {"woerter": {}, "inRuhe": {}}
 
     def modell(self, aufgabe: str | None = None) -> str:
+        """Modell für die Aufgabe; ohne eigene Zuweisung das Standardmodell."""
         return (self.k["aufgaben"].get(aufgabe) if aufgabe else None) or self.k["modell"]
 
     def verfuegbar(self) -> bool:
+        """Wahr, wenn das gewählte Modell benutzbar ist (Schlüssel, Dienst oder eigener Anbieter vorhanden)."""
         m = self.k["modell"]
         if m.startswith(EIGEN_MARKE):
             return self.k.anbieter_holen(m[len(EIGEN_MARKE):]) is not None
@@ -111,6 +116,7 @@ class KI:
         return self._ollama_faehigkeiten_holen(name)
 
     def _ollama_faehigkeiten_holen(self, name: str) -> set | None:
+        """Fähigkeiten eines Ollama-Modells vom Dienst abfragen; ``None`` bei Fehler."""
         try:
             with post(OLLAMA_URL + "/api/show", {}, {"model": name}, 3) as r:
                 f = _json_dict(r).get("capabilities")
@@ -143,6 +149,7 @@ class KI:
         return self.faehigkeit(modell or self.modell("chatbot"), False)[1]
 
     def kann_denken(self, modell: str | None = None) -> bool:
+        """Wahr, wenn das Modell Denkschritte unterstützt."""
         return self.faehigkeit(modell or self.modell("chatbot"), False)[0]
 
     def websuche_ziel(self) -> str | None:
@@ -166,6 +173,7 @@ class KI:
         return f"Es liegt keine Zustimmung vor, Text an „{ziel}“ zu senden ({UMFAENGE[umfang]}). Nichts wurde gesendet."
 
     def anfrage(self, anweisung: str, text, bauplan=None, modell: str | None = None, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+        """Anfrage an das Modell stellen; vorher wird die Einwilligung geprüft."""
         m = modell or self.k["modell"]
         if self.verfuegbar() and (sperre := self.zustimmung_fehlt(m)) is not None:      # fehlt schon der Schlüssel, nennt der Zweig unten den eigentlichen Grund
             return AnbieterAntwort(fehler=sperre)
@@ -179,12 +187,15 @@ class KI:
     _stopp = staticmethod(T.stopp_liste)
 
     def _claude(self, anweisung, text, bauplan, modell, optionen=None) -> AnbieterAntwort:
+        """Anfrage an Claude richten."""
         return claude_anfrage(CLAUDE_URL, self.k["apiKey"], anweisung, text, bauplan, modell, optionen)
 
     def _ollama(self, anweisung, text, bauplan, modell, optionen=None) -> AnbieterAntwort:
+        """Anfrage an den lokalen Ollama-Dienst richten."""
         return ollama_anfrage(OLLAMA_URL, self.k.chat_optionen(), anweisung, text, bauplan, modell, optionen)
 
     def _eigen(self, a, anweisung, text, bauplan, optionen=None) -> AnbieterAntwort:
+        """Anfrage an einen selbst eingerichteten Anbieter richten."""
         return eigen_anfrage(a, anweisung, text, bauplan, optionen)
 
     # ---- die Anwendungen
@@ -196,13 +207,17 @@ class KI:
         return KiAntwort(text=r.ergebnis, cent=r.cent, abgeschnitten=r.abgeschnitten, methode=methode)
 
     def _text(self, anweisung, text, aufgabe=None, optionen: KiOptionen | None = None) -> KiAntwort:
+        """Anfrage stellen und die Antwort als Text liefern."""
         return self._als_text(self.anfrage(anweisung, text, None, self.modell(aufgabe), optionen))
 
     def _kosten(self, cent) -> None:
+        """Kosten der Anfrage zur Summe addieren."""
         if cent:
             self.k.setze("kosten", self.k["kosten"] + cent)
 
-    def korrigieren(self, text): return self._text(anweisung_korrektur(self.k, self.gelernt), text)
+    def korrigieren(self, text):
+        """Text korrigieren lassen."""
+        return self._text(anweisung_korrektur(self.k, self.gelernt), text)
     def uebersetzen(self, text, sprache, quelle: str = "") -> KiAntwort:
         """Je nach Modell der Aufgabe: Argos (lokal), KI oder Automatisch (KI wenn eingeschaltet, erlaubt und erreichbar, sonst lokal;
         schlägt die KI fehl, einmal lokal). Im Ergebnis steht ``methode`` („KI“ oder „Lokal“). Ohne ``quelle`` wird die Ausgangssprache erkannt."""
@@ -220,10 +235,15 @@ class KI:
         return r if r.fehler is not None else replace(r, methode="KI")
 
     def _uebersetzen_ki(self, text, sprache, modell, quelle: str = "") -> KiAntwort:
+        """Text mit dem Modell in die Sprache übersetzen."""
         r = self._als_text(self.anfrage(anweisung_uebersetzung(sprache, quelle), text, None, modell), "KI")
         return r if r.fehler is not None else replace(r, abgeschnitten=False)
-    def zusammenfassen(self, text): return self._text(ANWEISUNG_ZUSAMMENFASSUNG, text, "zusammenfassen")
-    def text_analyse(self, text): return self._text(ANWEISUNG_ANALYSE, text, "textanalyse")
+    def zusammenfassen(self, text):
+        """Text zusammenfassen lassen."""
+        return self._text(ANWEISUNG_ZUSAMMENFASSUNG, text, "zusammenfassen")
+    def text_analyse(self, text):
+        """Text analysieren lassen."""
+        return self._text(ANWEISUNG_ANALYSE, text, "textanalyse")
     def eigener_assistent(self, text, prompt, kommentar: bool = False, modell: str = "", nur_kommentar: bool = False,
                           optionen: KiOptionen | None = None) -> KiAntwort:
         """``kommentar``: die KI begründet ihre Änderung nach ``KOMMENTAR_ZUSATZ``; ``nur_kommentar``: sie antwortet nur mit einem Kommentar;
@@ -239,7 +259,9 @@ class KI:
                      + " Antworte ausschließlich mit den neuen Sätzen: keine Erklärung, keine Anführungszeichen, keine Vorrede.")
         return self._text(anweisung, satz, "textanalyse")
 
-    def text_aktion(self, text, aktion): return self._text(anweisung_text_aktion(self.k, aktion), text)
+    def text_aktion(self, text, aktion):
+        """Textaktion (zum Beispiel kürzen, umformulieren) ausführen lassen."""
+        return self._text(anweisung_text_aktion(self.k, aktion), text)
 
     werkzeug_frage = staticmethod(lambda name, argumente, server, art="unbekannt": False)      # vom KI-Dienst ersetzt: fragt den Benutzer vor jedem Werkzeugaufruf
     server_frage = staticmethod(lambda name, befehl: False)       # vom KI-Dienst ersetzt: zeigt den vollständigen Startbefehl und fragt vor dem Start
@@ -265,6 +287,7 @@ class KI:
         return CK.abschliessen(r, quellen, notiz)
 
     def _chat_optionen(self, strom, abbruch) -> dict:
+        """Optionen für den Chat, mit Strom und Abbruch."""
         opt = asdict(self.k.chat_optionen())
         if strom is None:
             return opt
@@ -285,6 +308,7 @@ class KI:
         return WS.chat(self, system, verlauf, server, ziel, optionen)
 
     def vorschlaege(self, text: str) -> KiAntwort:
+        """Verbesserungsvorschläge zum Text holen."""
         r = self.anfrage(anweisung_vorschlaege(self.k), text, VORSCHLAG_BAUPLAN, self.modell("textanalyse"))
         if r.fehler is not None:
             return KiAntwort(fehler=r.fehler)
@@ -316,6 +340,7 @@ class KI:
         return BG.erzeugen(a, beschreibung)
 
     def ollama_modelle(self) -> tuple[str, ...]:
+        """Namen der lokal installierten Ollama-Modelle; leer, wenn der Dienst nicht antwortet."""
         try:
             with urllib.request.urlopen(OLLAMA_URL + "/api/tags", timeout=3) as r:
                 return tuple(sorted(m["name"] for m in _json_dict(r).get("models", []) if isinstance(m, dict) and m.get("name")))

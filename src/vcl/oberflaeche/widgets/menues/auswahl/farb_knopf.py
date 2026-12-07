@@ -15,6 +15,7 @@ class FarbKnopf(QToolButton):
 
     def __init__(self, symbol: QIcon | None = None, text: str = "", farbe: str | None = None, *, keine_text: str | None = "Keine Farbe",
                  titel: str = "Farbe", parent=None):
+        """Baut FarbKnopf auf."""
         super().__init__(parent)
         farbe = Farbe.ROT if farbe is None else farbe
         self._symbol, self.farbe, self._titel, self._keine = symbol, farbe, titel, keine_text
@@ -27,18 +28,21 @@ class FarbKnopf(QToolButton):
         self._balken()
 
     def menu_neu(self) -> None:
+        """Farbpalette als Menü aufbauen."""
         pal = FarbPalette(self, keine_text=self._keine, start=self.farbe, titel=self._titel)
         pal.gewaehlt.connect(self._gewaehlt)
         self.setMenu(pal)
         self._palette = pal
 
     def _gewaehlt(self, c: QColor | None) -> None:
+        """Farbe merken und anwenden."""
         if c is not None:
             self.farbe = c.name(); self._balken()
         self.angewendet.emit(c)
         self.menu_neu()                                   # „Zuletzt benutzt“ aktualisieren
 
     def _balken(self) -> None:
+        """Farbbalken unter das Symbol zeichnen."""
         if self._symbol is None:
             return
         pm = self._symbol.pixmap(ICON_MITTEL, ICON_MITTEL)

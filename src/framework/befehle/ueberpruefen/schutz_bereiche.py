@@ -27,6 +27,7 @@ def _gruppen(s) -> list[list]:
 
 
 def freie_bereiche(kennung: int) -> tuple[FreierBereich, ...]:
+    """Freie, bearbeitbare Bereiche des geschützten Dokuments."""
     satz = _steuerung._sitzungen.get(kennung)
     if satz is None:
         return ()
@@ -38,12 +39,15 @@ def freie_bereiche(kennung: int) -> tuple[FreierBereich, ...]:
 
 
 def _waehlen(s, gruppe) -> int:
+    """Bereich der Gruppe als Auswahl setzen."""
     s.setze_auswahl(Position(gruppe[0].id, 0), Position(gruppe[-1].id, gruppe[-1].laenge))
     return 1
 
 
 def bereich_waehlen(kennung: int, nummer: int) -> bool:
+    """Freien Bereich mit dieser Nummer wählen."""
     def tat(s):
+        """Bereich in der Sitzung wählen."""
         gruppen = _gruppen(s)
         return _waehlen(s, gruppen[nummer]) if 0 <= nummer < len(gruppen) else 0
     return bool(bewegen(kennung, tat))
@@ -52,6 +56,7 @@ def bereich_waehlen(kennung: int, nummer: int) -> bool:
 def naechster_bereich(kennung: int) -> bool:
     """Den nächsten bearbeitbaren Bereich hinter der Schreibmarke auswählen (nach dem letzten wieder den ersten)."""
     def tat(s):
+        """Zum nächsten freien Bereich springen."""
         gruppen = _gruppen(s)
         if not gruppen:
             return 0

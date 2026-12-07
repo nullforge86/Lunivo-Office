@@ -12,6 +12,7 @@ class VerlaufTeil:
     """Baustein des ``KopfFussBearbeiter``: die Schritte der Bearbeitung."""
 
     def _verlauf_beginnen(self) -> None:
+        """Verlauf zurücksetzen."""
         self._verlauf, self._wieder = [], []
 
     def _textschritte_verwerfen(self) -> None:
@@ -20,26 +21,31 @@ class VerlaufTeil:
         self._wieder = [a for a in self._wieder if a[0] != TEXT]
 
     def _stand(self) -> tuple:
+        """Aktueller Formatstand."""
         zeile = self.hf()
         return (self.zone, dict(zeile.fmt), zeile.align)
 
     def _merken(self, vorher: tuple) -> None:
+        """Änderung in den Verlauf legen."""
         nachher = self._stand()
         if nachher != vorher:
             self._verlauf.append((ZEILE, vorher[0], vorher, nachher))
             self._wieder.clear()
 
     def _text_gemerkt(self, zone: str) -> None:
+        """Textänderung in den Verlauf legen."""
         if self.aktiv and not self._laedt:
             self._verlauf.append((TEXT, zone))
             self._wieder.clear()
 
     def _stand_setzen(self, stand: tuple) -> None:
+        """Früheren Stand herstellen."""
         zone, fmt, ausrichtung = stand
         alt, self.zone = self.zone, zone
         feldname = self._feldname(zone)
 
         def setze(seite) -> None:
+            """Format in die Seite schreiben."""
             zeile = getattr(seite, feldname).kopie(align=ausrichtung)
             zeile.fmt = dict(fmt)
             setattr(seite, feldname, zeile)
@@ -59,6 +65,7 @@ class VerlaufTeil:
                 break
 
     def rueckgaengig(self) -> None:
+        """Rückgängig."""
         self.speichern()
         if not self._verlauf:
             return
@@ -70,6 +77,7 @@ class VerlaufTeil:
         self._wieder.append(schritt)
 
     def wiederholen(self) -> None:
+        """Wiederholen."""
         if not self._wieder:
             return
         schritt = self._wieder.pop()

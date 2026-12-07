@@ -13,7 +13,9 @@ _SEITENFELDER = {f.name for f in dataclasses.fields(PageSettings)}
 
 
 class AbschnittTeil:
+    """Abschnitte der Sitzung: Beginn, Seiteneinstellungen und Kopf-/Fußzeilen ändern."""
     def _abschnitt(self, index: int) -> Abschnitt:
+        """Abschnitt mit diesem Index; ungültige Indizes werden als Bearbeitungsfehler gemeldet."""
         if not 0 <= index < len(self.dokument.abschnitte):
             raise BearbeitungsFehler(f"Kein Abschnitt {index}")
         return self.dokument.abschnitte[index]
@@ -98,6 +100,7 @@ class AbschnittTeil:
 
     @schritt("Abschnittsbeginn", "abschnitt")
     def abschnitt_beginn_setzen(self, index: int, beginn: str) -> None:
+        """Beginn des Abschnitts setzen (fortlaufend, neue Seite, …)."""
         if beginn not in ABSCHNITT_BEGINN:
             raise BearbeitungsFehler(f"Unbekannter Abschnittsbeginn: {beginn}")
         self._attr(self._abschnitt(index), "beginn", beginn)

@@ -18,21 +18,25 @@ from vcl.oberflaeche.widgets.bausteine.farben import DURCHSICHTIG, TEXTOBJEKT_FU
 
 
 def _fmt_unter(cf, k, v) -> None:
+    """Unterstreichung in das Qt-Format übertragen."""
     cf.setFontUnderline(bool(v))                       # die Art der Linie steht im Objekt; das Eingabefeld zeigt nur „unterstrichen“
 
 
 def _fmt_hoch_tief(cf, k, v) -> None:
+    """Hoch-/Tiefstellung übertragen."""
     from PySide6.QtGui import QTextCharFormat
     cf.setVerticalAlignment(QTextCharFormat.AlignSuperScript if k == "hoch" and v else QTextCharFormat.AlignSubScript if k == "tief" and v
                             else QTextCharFormat.AlignNormal)
 
 
 def _fmt_schrift(cf, k, v) -> None:
+    """Schriftart übertragen."""
     if v:
         cf.setFontFamilies([v])
 
 
 def _fmt_pt(cf, k, v) -> None:
+    """Schriftgröße übertragen."""
     if v:
         cf.setFontPointSize(float(v))
 
@@ -93,6 +97,7 @@ def _lauf_farben(cf, setze) -> None:
 
 
 def _lauf_schrift(cf, setze) -> None:
+    """Schriftart eines Textlaufs auslesen."""
     from PySide6.QtGui import QTextFormat
     if cf.hasProperty(QTextFormat.FontFamilies) and cf.fontFamilies():
         setze("schrift", cf.fontFamilies()[0])
@@ -105,6 +110,7 @@ def _lauf_aus_format(cf, basis: dict) -> dict:
     lauf: dict = {}
 
     def setze(k, wert):
+        """Wert nur bei Abweichung merken."""
         if wert != basis.get(k):
             lauf[k] = wert
     _lauf_schnitt(cf, setze); _lauf_farben(cf, setze); _lauf_schrift(cf, setze)
@@ -112,6 +118,7 @@ def _lauf_aus_format(cf, basis: dict) -> dict:
 
 
 def _basis(d: dict, art: str) -> dict:
+    """Grundformat des Objekttexts."""
     return {k: d.get(k, True if (k == "fett" and art == "wordart") else None) for k in zeichen_schluessel()}
 
 
@@ -201,17 +208,21 @@ def bearbeiten_starten(ed) -> bool:
         return False
 
     class Feld(QTextEdit):
+        """Eingabefeld im Objekt."""
         def keyPressEvent(self, e):
+            """Reagiert auf Tastendrücke."""
             if e.key() == Qt.Key_Escape:
                 bearbeiten_beenden(ed); return
             super().keyPressEvent(e)
 
         def focusOutEvent(self, e):
+            """Reagiert auf den Verlust des Fokus."""
             super().focusOutEvent(e)
             if getattr(ed, "_frei_edit", None) is self and e.reason() not in (Qt.PopupFocusReason, Qt.ActiveWindowFocusReason):
                 bearbeiten_beenden(ed)
 
         def insertFromMimeData(self, quelle):                        # Einfügen: nur Text
+            """Nur Klartext einfügen."""
             self.insertPlainText(quelle.text())
 
     w = Feld(ed.ansicht)
@@ -259,6 +270,7 @@ def edit_uebernehmen(ed) -> None:
 
 
 def bearbeiten_beenden(ed) -> None:
+    """Texteingabe beenden und übernehmen."""
     w = getattr(ed, "_frei_edit", None)
     if w is None:
         return

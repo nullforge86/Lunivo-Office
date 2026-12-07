@@ -61,6 +61,7 @@ def anzeige_laeufe(d: dict) -> list[dict]:
 
 
 def laeufe_text(laeufe: list[dict]) -> str:
+    """Gesamttext aus den Läufen."""
     return "".join(r["t"] for r in laeufe)
 
 
@@ -91,10 +92,12 @@ def _stil(d: dict, pt: float, vorlagen) -> tuple:
 
 
 def _format(d: dict, r: dict) -> dict:
+    """Zeichenformat eines Laufs, ergänzt durch die Werte des Objekts."""
     return {k: r.get(k, d.get(k)) for k in ZEICHEN_SCHLUESSEL}
 
 
 def _schrift(e: dict, pt: float) -> FontSpec:
+    """Schrift zum Format; hoch- und tiefgestellter Text wird verkleinert."""
     gr = float(e["pt"] or pt)
     if e["hoch"] or e["tief"]:
         gr *= 0.6
@@ -102,7 +105,9 @@ def _schrift(e: dict, pt: float) -> FontSpec:
 
 
 class _Satz:
+    """Gesetzter WordArt-Text: Zeilen aus Läufen mit Schriften und Maßen."""
     def __init__(self, engine, d: dict, laeufe: list, pt: float):
+        """Text aus den Läufen mit Messung durch ``engine`` in Zeilen setzen."""
         self.engine = engine
         zeilen = zeilen_laeufe(laeufe) or [[]]
         self.marken = listenmarken(d.get("liste"), len(zeilen))
@@ -126,6 +131,7 @@ class _Satz:
 
 
 def _effekte(d: dict) -> dict:
+    """Effekte des WordArt-Objekts als Wörterbuch; die alte Schreibweise (Name) wird umgesetzt."""
     ef = d.get("effekt") or {}
     if isinstance(ef, str):                                            # alte Schreibweise: Name
         ef = {({"schatten": "schatten", "spiegelung": "reflektion", "leuchten": "leuchten"}.get(ef.lower(), ef.lower())): {}}
@@ -133,12 +139,14 @@ def _effekte(d: dict) -> dict:
 
 
 def _verteilt(sg: list, marke, ausr: str, letzte: bool) -> bool:
+    """Wahr, wenn die Zeile mit Blocksatz-Verteilung gesetzt wird."""
     einzeln = len(sg) <= 1 or (len(sg) == 2 and bool(marke))
     woerter = (sg[-1][0].split(" ") if sg else [])
     return ausr in ("block", "verteilt") and einzeln and len(woerter) > 1 and (ausr == "verteilt" or not letzte)
 
 
 def _rechteck(x: float, y: float, w: float, h: float) -> list:
+    """Pfadbefehle für ein Rechteck."""
     return [("M", x, y), ("L", x + w, y), ("L", x + w, y + h), ("L", x, y + h), ("Z",)]
 
 
@@ -181,6 +189,7 @@ def _zeile(s: _Satz, i: int, ctx: dict, aus: tuple) -> None:
 
 
 def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
+    """Farbtext in RGBA wandeln; bei Fehler der Standardwert."""
     try:
         return rgba(text)
     except (ValueError, IndexError, TypeError, AttributeError):
@@ -188,6 +197,7 @@ def _farbe(text, standard=(0, 0, 0, 255)) -> tuple:
 
 
 def _glut_schatten(z, gesamt: list, ef: dict, stil: tuple, pt: float) -> None:
+    """Leuchten und Schatten des WordArt-Textes zeichnen."""
     f1, f2, kontur, schatten = stil
     if "leuchten" in ef:
         c = _farbe((ef["leuchten"] or {}).get("farbe") or f2 or kontur or "#4f93d1")
@@ -203,6 +213,7 @@ def _glut_schatten(z, gesamt: list, ef: dict, stil: tuple, pt: float) -> None:
 
 
 def _fuellen(z, gruppen: dict, stil: tuple, h: int, pt: float) -> None:
+    """Füllung der Textgruppen zeichnen, einfarbig oder als Verlauf."""
     f1, f2, kb = stil
     for (fl, kl), pf in gruppen.items():
         if not pf:

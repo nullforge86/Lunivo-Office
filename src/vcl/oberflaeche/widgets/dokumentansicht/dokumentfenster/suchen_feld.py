@@ -39,6 +39,7 @@ RICHTUNGEN = (("abwaerts", "Abwärts"), ("aufwaerts", "Aufwärts"), ("alles", "A
 
 
 def _linie() -> QFrame:
+    """Trennlinie."""
     l = trennlinie()
     return l
 
@@ -48,6 +49,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
     schliessen = Signal()
 
     def __init__(self, get_editor: Callable, unterfenster: Callable[[QDialog], bool]):
+        """Baut SuchenFeld auf."""
         super().__init__()
         self.get_editor, self.unterfenster = get_editor, unterfenster
         self.hervorheben = True                    # Lesehervorhebung: alle Treffer farbig hinterlegt
@@ -69,11 +71,13 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
 
     # ---- Aufbau: Suchen und Ersetzen ----------------------------------------------------------------------------------------------
     def _feld(self) -> QComboBox:
+        """Editierbares Auswahlfeld mit Verlauf."""
         c = Auswahlfeld(); c.setEditable(True); c.setInsertPolicy(QComboBox.NoInsert)
         c.lineEdit().setClearButtonEnabled(True)
         return c
 
     def _knopf(self, text: str, menue: MenueListe | None = None) -> QPushButton:
+        """Knopf mit Menü."""
         k = DropdownTaste(text)
         if menue is not None:
             k.menue_setzen(menue)
@@ -86,6 +90,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
 
     @staticmethod
     def _titel(text: str, feld: QWidget) -> QLabel:
+        """Beschriftung zum Feld."""
         l = QLabel(text); l.setBuddy(feld)
         f = l.font(); f.setBold(True); l.setFont(f)
         return l
@@ -181,6 +186,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
         return w
 
     def eventFilter(self, obj, e) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if e.type() == e.Type.FocusIn and obj.property("such_rolle"):
             self._fokus = obj.property("such_rolle")
         if e.type() == e.Type.KeyPress and obj is self.suchfeld and e.key() in (Qt.Key_Return, Qt.Key_Enter):
@@ -189,6 +195,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
         return super().eventFilter(obj, e)
 
     def keyPressEvent(self, e) -> None:
+        """Reagiert auf Tastendrücke."""
         if e.key() == Qt.Key_Escape:                                # Esc schließt das Feld (wie das ✕ oben)
             self.schliessen.emit(); return
         super().keyPressEvent(e)
@@ -209,6 +216,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
             self.suchfeld.setFocus(); self.suchfeld.selectAll()
 
     def _reiter(self, i: int) -> None:
+        """Zwischen Suchen, Ersetzen und Gehe zu wechseln."""
         self.seiten.setCurrentIndex({2: 1, 3: 2}.get(i, 0))
         ersetzen = i == 1
         self.ersatz_bereich.setVisible(ersetzen)
@@ -217,6 +225,7 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
             self._fokus = "suchen"
 
     def _optionen_neu(self) -> None:
+        """Optionen je nach Eingabe freigeben."""
         pl = self.platzhalter.isChecked()
         sonder = "^" in self.suchfeld.text()
         self.ganz.setEnabled(not pl and not sonder)
@@ -234,9 +243,11 @@ class SuchenFeld(SuchenGeheZu, SuchenAuftrag, SuchenAblauf, SuchenFormat, QWidge
         self._format_zeilen_neu()
 
     def _format_zeilen_neu(self) -> None:
+        """Anzeige der Formatangaben erneuern."""
         for feld, label in (("suchen", self.such_format), ("ersetzen", self.ersatz_format)):
             t = _format_text(self.formate[feld])
             label.setText("Format: " + t if t else ""); label.setVisible(bool(t) and (feld == "suchen" or self.reiter.currentIndex() == 1))
 
     def _geaendert(self) -> None:
+        """Nach Eingabe neu zählen."""
         self._optionen_neu(); self.zaehlen()

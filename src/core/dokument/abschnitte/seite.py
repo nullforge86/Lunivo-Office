@@ -30,6 +30,7 @@ class HeaderFooter:
     linie_farbe: str = ""                        # „#rrggbb“; leer = automatisch (schwarz)
 
     def kopie(self, text: str | None = None, align: str | None = None) -> "HeaderFooter":
+        """Kopie mit geändertem Text oder geänderter Ausrichtung."""
         return HeaderFooter(self.text if text is None else text, self.align if align is None else align, dict(self.fmt),
                             [dict(r) for r in self.runs], self.linie, self.linie_farbe)
 
@@ -40,6 +41,7 @@ class HeaderFooter:
         return [(self.text, self.fmt)]
 
     def is_empty(self) -> bool:
+        """Wahr, wenn der Text leer ist."""
         return not self.text.strip()
 
     def hat_inhalt(self) -> bool:
@@ -49,6 +51,7 @@ class HeaderFooter:
 
 @dataclass
 class PageSettings:
+    """Seiteneinstellungen: Papiergröße, Ränder, Spalten, Kopf- und Fußzeile."""
     width_mm: float = 210.0
     height_mm: float = 297.0
     margin_top_mm: float = 25.0
@@ -88,19 +91,23 @@ class PageSettings:
 
     @property
     def landscape(self) -> bool:
+        """Wahr bei Querformat."""
         return self.width_mm > self.height_mm
 
     def set_orientation(self, landscape: bool) -> None:
+        """Ausrichtung setzen und Breite und Höhe bei Bedarf tauschen."""
         if landscape != self.landscape:
             self.width_mm, self.height_mm = self.height_mm, self.width_mm
 
     def set_paper(self, name: str) -> None:
+        """Papiergröße nach Namen setzen, Ausrichtung bleibt."""
         w, h = PAPER_MM[name]
         if self.landscape:
             w, h = h, w
         self.width_mm, self.height_mm = w, h
 
     def paper_name(self) -> str:
+        """Name der Papiergröße; leer, wenn keine bekannte passt."""
         a, b = sorted((self.width_mm, self.height_mm))
         for name, (w, h) in PAPER_MM.items():
             if abs(a - w) < 1.0 and abs(b - h) < 1.0:
@@ -109,6 +116,7 @@ class PageSettings:
 
     @property
     def content_width_px(self) -> float:
+        """Breite des Textbereichs in Pixeln."""
         return mm_to_px(self.width_mm - self.margin_left_mm - self.margin_right_mm)
 
     @property
@@ -153,6 +161,7 @@ class PageSettings:
         return max(0.0, max(unten, bild_unten) - mm_to_px(self.margin_top_mm))
 
     def copy(self) -> "PageSettings":
+        """Unabhängige Kopie der Einstellungen."""
         import dataclasses
         return dataclasses.replace(
             self, header=self.header.kopie(), footer=self.footer.kopie(),

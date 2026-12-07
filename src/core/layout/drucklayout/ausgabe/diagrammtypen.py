@@ -90,5 +90,6 @@ def kombi_vorgabe(untertyp: str, anzahl: int) -> list[tuple[str, bool]]:
 
 
 def art(daten: dict) -> str:
+    """Diagrammart nach Auflösung von Vorlagen und alten Namen."""
     u = daten.get("art", "saeule_gruppiert")
     return ALT.get(VORLAGEN[u][0] if u in VORLAGEN else u, VORLAGEN[u][0] if u in VORLAGEN else u)

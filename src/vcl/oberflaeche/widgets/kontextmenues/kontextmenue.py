@@ -18,6 +18,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import knoten_gewaehlt
 
 
 def _symbole() -> dict[str, str]:
+    """Symbolzuordnung der Menüpunkte laden."""
     return lade()
 
 
@@ -30,6 +31,7 @@ def menue_bauen(editor, fenster) -> MenueListe:
     auswahl = editor.hat_auswahl()
 
     def punkt(text: str, tun=None, taste: str = "", icon: str = "", an: bool = True, aktion=None):
+        """Menüpunkt mit Symbol und Kürzel anlegen."""
         name = icon or (sym.get(tun, "") if isinstance(tun, str) else "")      # icon="-": bewusst ohne Symbol
         return m.eintrag(text, aktion if aktion is not None else (lambda t=tun: b.tun(t)),
                          symbol=symbole.symbolbild(name, ICON_NORMAL) if name and symbole.hat(name) else None,
@@ -59,6 +61,7 @@ def menue_bauen(editor, fenster) -> MenueListe:
 
 
 def _symbol(name: str):
+    """Symbolbild zum Namen."""
     return symbole.symbolbild(name, ICON_NORMAL) if name and symbole.hat(name) else None
 
 
@@ -109,6 +112,7 @@ def objektmenue_bauen(editor, fenster) -> MenueListe:
     art = art or (editor.inline_gewaehlt().art if editor.inline_gewaehlt() is not None else "bild")
 
     def punkt(text: str, tun=None, taste: str = "", icon: str = "", an: bool = True, aktion=None):
+        """Menüpunkt mit Symbol und Kürzel anlegen."""
         name = icon or (sym.get(tun, "") if isinstance(tun, str) else "")
         return m.eintrag(text, aktion if aktion is not None else (lambda t=tun: b.tun(t)), symbol=symbole.symbolbild(name, ICON_NORMAL) if name and symbole.hat(name) else None,
                          kuerzel=QKeySequence(taste) if taste else "", echt=True, aktiv=an)

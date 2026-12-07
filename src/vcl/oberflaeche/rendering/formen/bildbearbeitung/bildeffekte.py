@@ -1,3 +1,4 @@
+"""Zeichnet Bildeffekte wie Schatten, Leuchten, Spiegelung und 3D."""
 from __future__ import annotations
 import math
 from PySide6.QtCore import QRectF, Qt
@@ -11,6 +12,7 @@ _MERK: dict = {}                                                    # Schlüssel
 
 
 def _merken(schluessel, bauen):
+    """Berechnetes Effektbild zwischenspeichern."""
     if schluessel not in _MERK:
         if len(_MERK) > 48:
             _MERK.pop(next(iter(_MERK)))
@@ -43,6 +45,7 @@ def _maske(bild: QImage, groesse: tuple[int, int], ellipse: bool) -> QImage:
 
 
 def _getoent(maske: QImage, farbe: QColor) -> QImage:
+    """Maske in einer Farbe einfärben."""
     out = QImage(maske)
     p = QPainter(out); p.setCompositionMode(QPainter.CompositionMode_SourceIn); p.fillRect(out.rect(), farbe); p.end()
     return out
@@ -64,6 +67,7 @@ def weiche_kanten(bild: QImage, r: QRectF, ellipse: bool, radius_pt: float) -> Q
     rad = radius_pt * px_pt()
 
     def bauen():
+        """Bild mit weichen Kanten berechnen."""
         m = _maske(bild, (w, h), ellipse)
         pad = int(rad * 2) + 2
         gross = QImage(w + 2 * pad, h + 2 * pad, QImage.Format_ARGB32_Premultiplied); gross.fill(Qt.transparent)
@@ -109,6 +113,7 @@ def unter_zeichnen(p: QPainter, bild: QImage, r: QRectF, ellipse: bool, fx: dict
         faktor = 1.0 + 2 * rad / max(w, h)
 
         def bauen_l():
+            """Leuchtbild berechnen."""
             return _schatten_bild(bild, w, h, ellipse, c, rad * 0.9, faktor)
         img, pad = _merken(("leuchten", id(bild), w, h, ellipse, c.name(QColor.HexArgb), round(rad, 1)), bauen_l)
         from PySide6.QtCore import QPointF
@@ -120,6 +125,7 @@ def unter_zeichnen(p: QPainter, bild: QImage, r: QRectF, ellipse: bool, fx: dict
         faktor = max(0.2, sch.get("groesse", 100) / 100.0)
 
         def bauen_s():
+            """Schattenbild berechnen."""
             return _schatten_bild(bild, w, h, ellipse, c, weich, faktor)
         img, pad = _merken(("schatten", id(bild), w, h, ellipse, c.name(QColor.HexArgb), round(weich, 1), round(faktor, 2)), bauen_s)
         a = math.radians(float(sch.get("winkel", 45)))
@@ -135,6 +141,7 @@ def unter_zeichnen(p: QPainter, bild: QImage, r: QRectF, ellipse: bool, fx: dict
         alpha0 = max(0.0, min(1.0, 1 - refl.get("transparenz", 50) / 100))
 
         def bauen_r():
+            """Spiegelbild berechnen."""
             m = gespiegelt(_maske(bild, (w, h), ellipse), senkrecht=True).copy(0, 0, w, hoehe)     # gespiegelt, nur der obere Streifen
             out = QImage(w, hoehe, QImage.Format_ARGB32_Premultiplied); out.fill(Qt.transparent)
             q = QPainter(out); q.drawImage(0, 0, m)
@@ -180,10 +187,12 @@ def extrusion_zeichnen(p: QPainter, bild: QImage, r: QRectF, ellipse: bool, d3: 
     m = _merken(("d3maske", id(bild), w, h, ellipse), lambda: _maske(bild, (w, h), ellipse))
 
     def getoent(c: QColor) -> QImage:
+        """Eingefärbte Maske für die Tiefe."""
         return _merken(("d3ton", id(bild), w, h, ellipse, c.name()), lambda: _getoent(m, c))
     p.save(); p.setRenderHint(QPainter.SmoothPixmapTransform)
 
     def ring(ox: float, oy: float) -> None:
+        """3D-Kontur versetzt zeichnen."""
         if kontur <= 0:
             return
         img = getoent(QColor(d3.get("kontur_farbe", Farbe.TINTE)))
@@ -245,6 +254,7 @@ def drehung_3d(bild: QImage, r: QRectF, ellipse: bool, dreh: dict) -> QImage:
     gerade = bool(dreh.get("text_gerade"))
 
     def bauen():
+        """Perspektivisch gedrehtes Bild berechnen."""
         ziel, bw, bh = _projektion(w, h, dreh)
         out = QImage(w, h, QImage.Format_ARGB32_Premultiplied); out.fill(Qt.transparent)
         q = QPainter(out); q.setRenderHint(QPainter.Antialiasing); q.setRenderHint(QPainter.SmoothPixmapTransform)
@@ -277,6 +287,7 @@ def _erodiert(m: QImage, rad: float) -> QImage:
 
 
 def _band(aussen: QImage, innen: QImage) -> QImage:
+    """Ringförmiger Bereich zwischen zwei Masken."""
     b = QImage(aussen)
     q = QPainter(b); q.setCompositionMode(QPainter.CompositionMode_DestinationOut); q.drawImage(0, 0, innen); q.end()
     return b
@@ -311,6 +322,7 @@ def abschluss_oben(bild: QImage, r: QRectF, ellipse: bool, ab: dict) -> QImage:
     st = max(0.1, min(0.9, 0.15 + float(ab.get("hoehe", 6.0)) / 20.0 * 0.55))
 
     def bauen():
+        """Abschlusskante der Oberseite berechnen."""
         m = _maske(bild, (w, h), ellipse)
         if art == "keine":
             return m

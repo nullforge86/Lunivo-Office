@@ -42,7 +42,9 @@ def _feld(w: QWidget, breite: int = 0) -> QWidget:
 
 
 class SortierOptionenDialog(PanelFaehig, QDialog):
+    """Dialog mit Sortieroptionen."""
     def __init__(self, parent=None, trenner: str = "\t", gross_klein: bool = False, sprache: str = "de_DE", nur_spalte: bool = False):
+        """Baut SortierOptionenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Sortieroptionen")
         v = _spalte("standard", self)
@@ -72,6 +74,7 @@ class SortierOptionenDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def trenner(self) -> str:
+        """Gewähltes Trennzeichen."""
         i = self._trenner.checkedId()
         return TRENNER[i][0] if i < len(TRENNER) else (self.andere.text() or "-")
 
@@ -80,6 +83,7 @@ class _Schluessel:
     """Ein Schlüssel „nach … Typ … Aufsteigend/Absteigend“ im ``FormularGitter`` ``g``: Feld über die Breite, darunter Typ, dann die Richtung."""
 
     def __init__(self, g: FormularGitter, eltern: QDialog, mit_keine: bool):
+        """Baut _Schluessel auf."""
         self.mit_keine = mit_keine
         self.feld = _feld(Auswahlfeld())
         self.typ_text = QLabel("Typ:")
@@ -94,6 +98,7 @@ class _Schluessel:
         self.feld.currentIndexChanged.connect(lambda _i: self._aktiv())
 
     def fuellen(self, felder: int) -> None:
+        """Auswahl der Sortierfelder füllen."""
         alt = self.feld.currentData()
         self.feld.blockSignals(True); self.feld.clear()
         if self.mit_keine:
@@ -107,11 +112,13 @@ class _Schluessel:
         self.feld.blockSignals(False); self._aktiv()
 
     def _aktiv(self) -> None:
+        """Felder je nach Wahl freigeben."""
         an = self.feld.isEnabled() and self.feld.currentData() != "keine"
         for w in (self.typ_text, self.typ, self.auf, self.ab):
             w.setEnabled(an)
 
     def wert(self):
+        """Angaben des Sortierschlüssels."""
         d = self.feld.currentData()
         if not self.feld.isEnabled() or d == "keine":
             return None
@@ -119,7 +126,9 @@ class _Schluessel:
 
 
 class SortierenDialog(PanelFaehig, QDialog):
+    """Dialog Sortieren."""
     def __init__(self, parent=None, texte: list[str] | None = None):
+        """Baut SortierenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Text sortieren")
         self.texte = list(texte or [])
@@ -155,13 +164,16 @@ class SortierenDialog(PanelFaehig, QDialog):
             self.ohne_kopf.setChecked(True)
 
     def _optionen(self) -> None:
+        """Optionsdialog öffnen."""
         d = SortierOptionenDialog(self, self._trenner, self._gross_klein, self._sprache)
 
         def fertig():
+            """Optionen übernehmen."""
             self._trenner, self._gross_klein, self._sprache = d.trenner(), d.gross_klein.isChecked(), d.sprache.currentData()
             self._aktualisieren()
         zeige_unter(self, d, fertig)
 
     def werte(self) -> dict:
+        """Alle Sortierangaben."""
         return {"schluessel": [w for w in (s.wert() for s in self.schluessel) if w is not None], "trenner": self._trenner,
                 "gross_klein": self._gross_klein, "sprache": self._sprache, "kopfzeile": self._kopf.checkedId() == 1}

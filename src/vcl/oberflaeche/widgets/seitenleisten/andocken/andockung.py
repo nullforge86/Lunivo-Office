@@ -15,7 +15,9 @@ from .griff import griff_bauen
 
 
 class Andockung(QObject):
+    """Anheften, Lösen und Andocken der Seitenleiste."""
     def __init__(self, fenster, feld: QWidget, rand: QWidget):
+        """Baut Andockung auf."""
         super().__init__(feld)
         self.fenster, self.feld, self.rand = fenster, feld, rand
         self.daten = daten()
@@ -27,14 +29,18 @@ class Andockung(QObject):
 
     @property
     def schwebt(self) -> bool:
+        """Wahr, wenn die Leiste schwebt."""
         return self.fenster_schwebend is not None
 
     def anheften_setzen(self, an: bool) -> None:
+        """Anheften schalten und merken."""
         self.angeheftet = an
         angeheftet_merken(self.fenster, an)
 
     def loesen(self, wo: QPoint | None = None) -> None:
+        """Leiste lösen."""
         loesen(self, wo)
 
     def andocken(self) -> None:
+        """Leiste andocken."""
         andocken(self)

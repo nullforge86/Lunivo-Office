@@ -14,6 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.interaktion.option_verhalten import verbi
 
 def option(form: str = "standard", text: str = "", *, an: bool = False, aktion: Callable[[bool], object] | None = None, tooltip: str = "",
            name: str = "", aktiv: bool = True, gruppe: QButtonGroup | None = None, nummer: int = -1, eltern: QWidget | None = None) -> QRadioButton:
+    """Baustein Optionsfeld."""
     o = QRadioButton(eltern)
     formen(o, form)
     beschriften(o, text, tooltip, name)

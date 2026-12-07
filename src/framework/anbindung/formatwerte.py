@@ -10,10 +10,12 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def standard_familie() -> str:
+    """Standardschriftfamilie."""
     return fest(_k.STANDARD_FAMILIE)
 
 
 def abstaende(a: Mapping) -> tuple[float, float]:
+    """Abstand vor und nach dem Absatz aus den Angaben."""
     return fest(_k.abstaende(a))
 
 
@@ -33,6 +35,7 @@ def tabfuellung(a: Mapping) -> Mapping[float, str]:
 
 
 def zeilenabstand(a: Mapping) -> tuple[str, float]:
+    """Art und Wert des Zeilenabstands aus den Angaben."""
     return fest(_k.zeilenabstand(a))
 
 

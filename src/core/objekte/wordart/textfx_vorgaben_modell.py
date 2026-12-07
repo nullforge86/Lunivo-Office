@@ -43,6 +43,7 @@ def leuchten_vorgaben() -> list[tuple[str, dict]]:
 def wordart_vorgaben() -> list[tuple[str, dict]]:
     """Die 15 Formatvorlagen im Menü „Texteffekte ▸ WordArt“: Füllung, Kontur, Schatten (vollständige Effekte, ersetzen die bisherigen)."""
     def e(**k):
+        """Effektvorgabe mit Standardwerten, durch Argumente überschrieben."""
         return {"fuell": "farbe", "farbe": "#111417", "transparenz": 0, "kontur": False, "kontur_farbe": Farbe.SCHWARZ, "kontur_breite": 0.75, "kontur_art": "einfach", **k}
     sch = {"art": "aussen", "farbe": Farbe.SCHWARZ, "transparenz": 55, "groesse": 100, "weich": 2, "abstand": 3, "winkel": 45}
     return [("Schwarz", e()), ("Blau", e(farbe="#4a90d9")), ("Orange", e(farbe="#f08c2e")),

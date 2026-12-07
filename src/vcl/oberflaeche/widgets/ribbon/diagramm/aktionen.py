@@ -5,6 +5,7 @@ from vcl.oberflaeche.widgets.ribbon.diagramm.anzeige import DiagrammAnzeige
 
 
 class DiagrammAktionen:
+    """Bedienaktionen des Reiters „Diagramm“."""
     def _dg_anzeige(self) -> DiagrammAnzeige | None:
         """Das gewählte Diagramm des aktuellen Editors für das Framework (``None`` ohne Dokument)."""
         return DiagrammAnzeige(self.ed, self.w.band.aktualisieren) if self.ed else None

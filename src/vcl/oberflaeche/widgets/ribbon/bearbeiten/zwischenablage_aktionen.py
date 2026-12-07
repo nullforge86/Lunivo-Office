@@ -8,12 +8,15 @@ from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster
 
 
 class ZwischenablageAktionen:
+    """Bedienaktionen des Reiters „Bearbeiten“."""
     def einfuegen(self, k=None):
+        """Bedienaktion »einfuegen«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.einfuegen()
 
     def einfuegenOhne(self, k=None):
+        """Bedienaktion »einfuegen Ohne«."""
         self.w.paste_plain()
 
     def einfuegenUnformatiert(self, k=None):
@@ -51,11 +54,13 @@ class ZwischenablageAktionen:
             fw.einfuegen_formatiert()
 
     def ausschneiden(self, k=None):
+        """Bedienaktion »ausschneiden«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.ausschneiden()
 
     def kopieren(self, k=None):
+        """Bedienaktion »kopieren«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.kopieren()

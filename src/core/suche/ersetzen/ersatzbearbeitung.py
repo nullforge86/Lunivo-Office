@@ -9,6 +9,7 @@ from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
 
 
 class ErsatzTeil:
+    """Ersetzen von Absatzfolgen in der Sitzung."""
     @schritt("Eingabe", "text")
     def absatzfolge_ersetzen(self, erste_id: int, anzahl: int, neue: list, listen: dict | None = None, ressourcen: dict | None = None,
                              tippen: bool = False, anhaengen: bool = False, objekte: list | None = None) -> dict:

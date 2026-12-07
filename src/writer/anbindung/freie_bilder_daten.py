@@ -9,11 +9,13 @@ from writer.werte import eigene_kopie
 
 @cache
 def max_bildpunkte():
+    """Liefert max bildpunkte als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_max_bildpunkte())
 
 
 @cache
 def schema():
+    """Liefert schema als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_schema())
 
 

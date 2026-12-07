@@ -11,6 +11,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def zeichen_schluessel():
+    """Liefert zeichen schluessel als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_zeichen_schluessel())
 
 
@@ -20,6 +21,7 @@ def anzeige_laeufe(d: Mapping) -> Sequence[Mapping]:
 
 
 def laeufe_text(laeufe: Sequence[Mapping]) -> str:
+    """Liefert laeufe text als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_laeufe_text(laeufe))
 
 

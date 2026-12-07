@@ -23,6 +23,7 @@ LEERES_FELD = "​"                  # ein Feld ohne Ergebnis behält eine unsic
 
 class ZusatzTeil:
     # ---- Hilfen ----------------------------------------------------------------------------------------------------------
+    """Weitere Bearbeitungen der Sitzung: Kommentare, Noten, Textmarken, Quellen, Beschriftungen und Verzeichnisse."""
     def _markiere(self, start: Position, ende: Position, wandle) -> None:
         """Wendet ``wandle(format) -> format`` auf alle Inhalte des Bereichs an."""
         for a, von, bis in self._stuecke(start, ende):
@@ -76,6 +77,7 @@ class ZusatzTeil:
         return Position(pos.absatz_id, von), Position(pos.absatz_id, bis)
 
     def _bereich_oder_wort(self, auswahl: Auswahl | None) -> tuple:
+        """Bereich der Auswahl; ohne Markierung das Wort an der Schreibmarke."""
         start, ende = self._bereich(auswahl)
         return self._wort_bei(start) if start == ende else (start, ende)
 
@@ -97,6 +99,7 @@ class ZusatzTeil:
 
     @schritt("Kommentar ändern", "zusatz")
     def kommentar_aendern(self, kommentar_id: int, text: str | None = None, geloest: bool | None = None) -> None:
+        """Text und Gelöst-Status eines Kommentars ändern."""
         alt = self.dokument.kommentare.get(kommentar_id)
         if alt is None:
             raise BearbeitungsFehler(f"Kein Kommentar mit der Id {kommentar_id}")
@@ -135,12 +138,14 @@ class ZusatzTeil:
 
     @schritt("Note ändern", "zusatz")
     def note_aendern(self, art: str, note_id: int, text: str) -> None:
+        """Text einer Fuß- oder Endnote ändern."""
         if note_id not in self.dokument.noten.get(art, {}):
             raise BearbeitungsFehler(f"Keine Note {art}:{note_id}")
         self._dict(self.dokument.noten[art], note_id, Note(note_id, art, text))
 
     @schritt("Note löschen", "zusatz")
     def note_loeschen(self, art: str, note_id: int) -> None:
+        """Fuß- oder Endnote samt Verweis im Text löschen."""
         if note_id not in self.dokument.noten.get(art, {}):
             raise BearbeitungsFehler(f"Keine Note {art}:{note_id}")
         schluessel = f"{art}:{note_id}"
@@ -197,13 +202,16 @@ class ZusatzTeil:
         self._markiere(start, ende, lambda f: verschmelze(f, {"anker": sorted({*f.get("anker", ()), name})}))
 
     def _marke_weg(self, name: str) -> None:
+        """Textmarke von allen Formaten entfernen."""
         def ohne(f):
+            """Format ohne den Verweis auf die Textmarke."""
             rest = [n for n in f["anker"] if n != name]
             return verschmelze(f, {"anker": rest or None})
         self._wandle_ueberall(lambda f: name in f.get("anker", ()), ohne)
 
     @schritt("Textmarke löschen", "zusatz")
     def textmarke_loeschen(self, name: str) -> None:
+        """Textmarke löschen."""
         if name not in self.textmarken():
             raise BearbeitungsFehler(f"Keine Textmarke „{name}“")
         self._marke_weg(name)
@@ -334,6 +342,7 @@ class ZusatzTeil:
 
     @schritt("Quelle löschen", "zusatz")
     def quelle_loeschen(self, tag: str) -> None:
+        """Literaturquelle mit dem Kennzeichen löschen."""
         for i, q in enumerate(self.dokument.quellen):
             if q.get("tag") == tag:
                 self._liste(self.dokument.quellen, i, 1)
@@ -380,6 +389,7 @@ class ZusatzTeil:
         zahlenarten = {"ARABIC": "dezimal", "alphabetic": "klein", "ALPHABETIC": "gross", "roman": "roem_klein", "ROMAN": "roem_gross"}
 
         def rechner(anweisung, _text, _absatz_id):
+            """Wertet SEQ-Feldanweisungen aus und liefert die laufende Nummer."""
             teile_ = anweisung.split()
             if len(teile_) < 2 or teile_[0].upper() != "SEQ":
                 return None
@@ -435,6 +445,7 @@ class ZusatzTeil:
 
     @schritt("Verzeichnis entfernen", "zusatz")
     def verzeichnis_entfernen(self, art: str) -> None:
+        """Verzeichnis dieser Art aus dem Dokument entfernen."""
         for a in [a for a in self.dokument.absaetze() if a.format.get("verzeichnis_art") == art]:
             _b, liste, j, _x = self.dokument.finde(a.id)
             if len(liste) > 1 and (j + 1 < len(liste) or isinstance(liste[j - 1], Absatz)):

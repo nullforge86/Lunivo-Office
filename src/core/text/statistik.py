@@ -13,6 +13,7 @@ ASIATISCH = re.compile(r"[⺀-⿿　-〿぀-ヿ㄀-ㇿ㐀-䶿一-鿿가-힯豈-�
 
 
 def texte_des_dokuments(doc) -> list[str]:
+    """Alle Texte des Dokuments als Absatzliste für die Zählung."""
     out = []
     if hasattr(doc, "absaetze"):                              # Dokumentmodell: Absätze samt denen in Tabellen
         return [a.text().replace("￼", "") for a in doc.absaetze()]

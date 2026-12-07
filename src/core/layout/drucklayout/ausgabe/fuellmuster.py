@@ -13,6 +13,7 @@ _KACHELN: dict = {}
 
 
 def _farbe(text, standard):
+    """Farbtext in RGBA wandeln; bei Fehler der Standardwert."""
     try:
         return rgba(text)
     except (ValueError, IndexError, TypeError, AttributeError):
@@ -53,6 +54,7 @@ def textur_kachel(name: str, groesse: int = 64):
     px = [basis] * (groesse * groesse)
 
     def setze(x, y, farbe):
+        """Pixel der Kachel setzen, wenn es in ihr liegt."""
         if 0 <= x < groesse and 0 <= y < groesse:
             px[y * groesse + x] = farbe
     for _ in range(groesse * 3):

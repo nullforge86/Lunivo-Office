@@ -21,6 +21,7 @@ LUECKE_PX = 12                   # Abstand zwischen den Seiten im langen Bild (b
 
 @dataclass
 class BildWahl:
+    """Auswahl für den Export der Seiten als Bild."""
     lang: bool = False           # False: jede Seite eine Datei · True: ein langes Bild
     wasserzeichen: str = ""
     dpi: int = 150
@@ -40,6 +41,7 @@ def _frei(pfad: str) -> str:
 
 
 def _speichern(img: QImage, pfad: str, fmt: str) -> None:
+    """Bild im gewählten Format speichern; bei JPG ohne Transparenz."""
     endung, qt_fmt = FORMATE[fmt]
     if fmt == "JPG" and img.hasAlphaChannel():
         img = img.convertToFormat(QImage.Format_RGB32)

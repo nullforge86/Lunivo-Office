@@ -26,6 +26,7 @@ def aenderung_loeschen_von(kennung, anfang):
 
 
 def aenderung_zeichen_loeschen(kennung, vorwaerts=False):
+    """Reicht ``aenderung_zeichen_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zeichen_loeschen(kennung, vorwaerts)
 
 
@@ -50,6 +51,7 @@ def aenderung_markdown_ersetzen(kennung, von, bis, bloecke, anfang):
 
 
 def aenderung_feld_einfuegen(kennung, anweisung, ergebnis, format=None):
+    """Reicht ``aenderung_feld_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_feld_einfuegen(kennung, anweisung, ergebnis, format)
 
 
@@ -64,10 +66,12 @@ def aenderung_leittext_setzen(kennung, teile):
 
 
 def aenderung_zeichenformat_anwenden(kennung, aenderung, bereich=None, ersetzen=False):
+    """Reicht ``aenderung_zeichenformat_anwenden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zeichenformat_anwenden(kennung, aenderung, bereich, ersetzen)
 
 
 def aenderung_absatzformat_anwenden(kennung, aenderung, absatz_ids=None, ersetzen=False):
+    """Reicht ``aenderung_absatzformat_anwenden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_absatzformat_anwenden(kennung, aenderung, absatz_ids, ersetzen)
 
 
@@ -82,6 +86,7 @@ def aenderung_design_anwenden(kennung, text_schrift, kopf_schrift, farbe):
 
 
 def aenderung_vorlage_loeschen(kennung, name):
+    """Reicht ``aenderung_vorlage_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_vorlage_loeschen(kennung, name)
 
 
@@ -91,6 +96,7 @@ def aenderung_umbruch_einfuegen(kennung, art):
 
 
 def aenderung_absaetze_umstellen(kennung, absatz_ids, ordnung):
+    """Reicht ``aenderung_absaetze_umstellen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_absaetze_umstellen(kennung, absatz_ids, ordnung)
 
 
@@ -100,6 +106,7 @@ def aenderung_eigenschaft_setzen(kennung, name, wert=None):
 
 
 def aenderung_liste_entfernen(kennung):
+    """Reicht ``aenderung_liste_entfernen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_liste_entfernen(kennung)
 
 
@@ -109,10 +116,12 @@ def aenderung_liste_anlegen_anwenden(kennung, ebenen):
 
 
 def aenderung_liste_neu_beginnen(kennung, absatz_id, start=1):
+    """Reicht ``aenderung_liste_neu_beginnen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_liste_neu_beginnen(kennung, absatz_id, start)
 
 
 def aenderung_listenebene_aendern(kennung, schritte):
+    """Reicht ``aenderung_listenebene_aendern`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_listenebene_aendern(kennung, schritte)
 
 
@@ -127,18 +136,22 @@ def aenderung_textfeld_einfuegen(kennung, text, format):
 
 
 def aenderung_text_zu_tabelle(kennung, trenner, spalten):
+    """Reicht ``aenderung_text_zu_tabelle`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_text_zu_tabelle(kennung, trenner, spalten)
 
 
 def aenderung_tabelle_zu_text(kennung, tabellen_id, trenner, geschachtelt):
+    """Reicht ``aenderung_tabelle_zu_text`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_tabelle_zu_text(kennung, tabellen_id, trenner, geschachtelt)
 
 
 def aenderung_tabelle_loeschen(kennung, tabellen_id):
+    """Reicht ``aenderung_tabelle_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_tabelle_loeschen(kennung, tabellen_id)
 
 
 def aenderung_tabelle_sortieren(kennung, tabellen_id, spalte, aufsteigend=True):
+    """Reicht ``aenderung_tabelle_sortieren`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_tabelle_sortieren(kennung, tabellen_id, spalte, aufsteigend)
 
 
@@ -148,14 +161,17 @@ def aenderung_tabelle_frei_setzen(kennung, tabellen_id, x, y, vor_absatz_id=None
 
 
 def aenderung_tabelle_skalieren(kennung, tabellen_id, faktor_breite, faktor_hoehe, breiten=(), hoehen=()):
+    """Reicht ``aenderung_tabelle_skalieren`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_tabelle_skalieren(kennung, tabellen_id, faktor_breite, faktor_hoehe, breiten, hoehen)
 
 
 def aenderung_tabellenformat_anwenden(kennung, tabellen_id, aenderung):
+    """Reicht ``aenderung_tabellenformat_anwenden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_tabellenformat_anwenden(kennung, tabellen_id, aenderung)
 
 
 def aenderung_zellformat_anwenden(kennung, tabellen_id, aenderung, zellen=None):
+    """Reicht ``aenderung_zellformat_anwenden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zellformat_anwenden(kennung, tabellen_id, aenderung, zellen)
 
 
@@ -165,6 +181,7 @@ def aenderung_zell_richtung(kennung, tabellen_id, zellen, absatz_ids, richtung):
 
 
 def aenderung_spaltenbreiten_setzen(kennung, tabellen_id, breiten):
+    """Reicht ``aenderung_spaltenbreiten_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_spaltenbreiten_setzen(kennung, tabellen_id, breiten)
 
 
@@ -174,6 +191,7 @@ def aenderung_zeilenhoehen_setzen(kennung, tabellen_id, hoehen):
 
 
 def aenderung_zeilen_gleich(kennung, tabellen_id, hoehe):
+    """Reicht ``aenderung_zeilen_gleich`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zeilen_gleich(kennung, tabellen_id, hoehe)
 
 
@@ -188,26 +206,32 @@ def aenderung_tabelle_an_fenster(kennung, tabellen_id, spalten, breite):
 
 
 def aenderung_zeilen_einfuegen(kennung, tabellen_id, index, anzahl=1):
+    """Reicht ``aenderung_zeilen_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zeilen_einfuegen(kennung, tabellen_id, index, anzahl)
 
 
 def aenderung_spalten_einfuegen(kennung, tabellen_id, index):
+    """Reicht ``aenderung_spalten_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_spalten_einfuegen(kennung, tabellen_id, index)
 
 
 def aenderung_zeilen_loeschen(kennung, tabellen_id, index):
+    """Reicht ``aenderung_zeilen_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zeilen_loeschen(kennung, tabellen_id, index)
 
 
 def aenderung_spalten_loeschen(kennung, tabellen_id, index):
+    """Reicht ``aenderung_spalten_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_spalten_loeschen(kennung, tabellen_id, index)
 
 
 def aenderung_zellen_verbinden(kennung, tabellen_id, zeile, spalte, zeilen, spalten):
+    """Reicht ``aenderung_zellen_verbinden`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zellen_verbinden(kennung, tabellen_id, zeile, spalte, zeilen, spalten)
 
 
 def aenderung_zelle_teilen(kennung, tabellen_id, zeile, spalte, zeilen=1, spalten=1):
+    """Reicht ``aenderung_zelle_teilen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_zelle_teilen(kennung, tabellen_id, zeile, spalte, zeilen, spalten)
 
 
@@ -227,6 +251,7 @@ def aenderung_objekt_frei_einfuegen(kennung, art, breite, hoehe, bilddaten, date
 
 
 def aenderung_objekt_aendern(kennung, objekt_id, **felder):
+    """Reicht ``aenderung_objekt_aendern`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekt_aendern(kennung, objekt_id, **felder)
 
 
@@ -236,34 +261,42 @@ def aenderung_inline_aendern(kennung, objekt_id, ressourcen, felder):
 
 
 def aenderung_objekt_entfernen(kennung, objekt_id):
+    """Reicht ``aenderung_objekt_entfernen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekt_entfernen(kennung, objekt_id)
 
 
 def aenderung_objekt_ebene(kennung, objekt_id, wohin):
+    """Reicht ``aenderung_objekt_ebene`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekt_ebene(kennung, objekt_id, wohin)
 
 
 def aenderung_objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) -> bool:
+    """Reicht ``aenderung_objekte_sichtbar`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekte_sichtbar(kennung, objekt_ids, sichtbar)
 
 
 def aenderung_objekt_zu_inline(kennung, objekt_id):
+    """Reicht ``aenderung_objekt_zu_inline`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekt_zu_inline(kennung, objekt_id)
 
 
 def aenderung_objekt_zu_frei(kennung, objekt_id, umbruch):
+    """Reicht ``aenderung_objekt_zu_frei`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekt_zu_frei(kennung, objekt_id, umbruch)
 
 
 def aenderung_kommentar_einfuegen(kennung, text, autor='', initialen=''):
+    """Reicht ``aenderung_kommentar_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_kommentar_einfuegen(kennung, text, autor, initialen)
 
 
 def aenderung_kommentar_aendern(kennung, kommentar_id, text=None, geloest=None):
+    """Reicht ``aenderung_kommentar_aendern`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_kommentar_aendern(kennung, kommentar_id, text, geloest)
 
 
 def aenderung_kommentar_loeschen(kennung, kommentar_id=None):
+    """Reicht ``aenderung_kommentar_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_kommentar_loeschen(kennung, kommentar_id)
 
 
@@ -273,26 +306,32 @@ def aenderung_aenderungen_entscheiden(kennung, annehmen, bereich=None):
 
 
 def aenderung_note_einfuegen(kennung, text, art='f'):
+    """Reicht ``aenderung_note_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_note_einfuegen(kennung, text, art)
 
 
 def aenderung_note_aendern(kennung, art, note_id, text):
+    """Reicht ``aenderung_note_aendern`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_note_aendern(kennung, art, note_id, text)
 
 
 def aenderung_note_loeschen(kennung, art, note_id):
+    """Reicht ``aenderung_note_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_note_loeschen(kennung, art, note_id)
 
 
 def aenderung_beschriftungen_nummerieren(kennung):
+    """Reicht ``aenderung_beschriftungen_nummerieren`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_beschriftungen_nummerieren(kennung)
 
 
 def aenderung_quelle_setzen(kennung, quelle):
+    """Reicht ``aenderung_quelle_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_quelle_setzen(kennung, quelle)
 
 
 def aenderung_quelle_loeschen(kennung, tag):
+    """Reicht ``aenderung_quelle_loeschen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_quelle_loeschen(kennung, tag)
 
 
@@ -302,10 +341,12 @@ def aenderung_abschnitt_einfuegen(kennung, beginn='naechste'):
 
 
 def aenderung_abschnitt_entfernen(kennung, index, behalte='vorher'):
+    """Reicht ``aenderung_abschnitt_entfernen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_abschnitt_entfernen(kennung, index, behalte)
 
 
 def aenderung_abschnitt_beginn_setzen(kennung, index, beginn):
+    """Reicht ``aenderung_abschnitt_beginn_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_abschnitt_beginn_setzen(kennung, index, beginn)
 
 
@@ -320,6 +361,7 @@ def aenderung_seite_setzen(kennung, index, **felder):
 
 
 def aenderung_leere_seite(kennung, letzter_absatz, blatt, einrichtung):
+    """Reicht ``aenderung_leere_seite`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_leere_seite(kennung, letzter_absatz, blatt, einrichtung)
 
 

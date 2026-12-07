@@ -33,11 +33,13 @@ class BackstageObjektformatBaustein:
         self._seitenleiste_oeffnen()
 
         def anwenden(neu: dict):
+            """Objektformat anwenden."""
             ed = self.current_editor()
             if ed is not None:
                 BL.format_aus_panel(ed, BL.bildlayout_ziel(ed), neu)
 
         def bild():
+            """Bildfüllung wählen."""
             ed = self.current_editor()
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
             if ed is not None and pfad:
@@ -60,6 +62,7 @@ class BackstageObjektformatBaustein:
 
 
     def _smartart_werte(self, e) -> dict | None:
+        """Formatwerte des SmartArts."""
         return format_lesen(e)
 
     def smartartformat_seitenleiste(self) -> None:
@@ -72,12 +75,14 @@ class BackstageObjektformatBaustein:
         self._seitenleiste_oeffnen()
 
         def anwenden(angaben: dict):
+            """SmartArt-Format anwenden."""
             ed = self.current_editor()
             if ed is not None:
                 format_setzen(ed, **dict(angaben))
                 self.band.aktualisieren()
 
         def bild():
+            """Bildfüllung wählen."""
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
             b64 = bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
             if b64 and self.current_editor() is not None:
@@ -116,6 +121,7 @@ class BackstageObjektformatBaustein:
         self._seitenleiste_oeffnen()
 
         def anwenden(angaben: dict):
+            """Diagrammformat anwenden."""
             angaben = dict(angaben)
             ed = self.current_editor()
             obj, gr, dreh = angaben.pop("objekt", None), angaben.pop("groesse", None), angaben.pop("dreh", None)
@@ -129,20 +135,24 @@ class BackstageObjektformatBaustein:
                 self.befehle.diagrammTeilFormat(None, angaben)
 
         def alt(titel: str, beschreibung: str):
+            """Alternativtext setzen."""
             self.befehle.diagrammAltText(None, titel, beschreibung)
 
         def dekor(an: bool):
+            """Als dekorativ markieren."""
             ed = self.current_editor()
             if ed is not None and BL.bildlayout_ziel(ed) is not None:
                 BL.frei_aendern(ed, BL.bildlayout_ziel(ed), dekor=bool(an))
 
         def bild():
+            """Bildfüllung wählen."""
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
             b64 = bild_kodieren(bild_aus_datei(pfad, still=True)) if pfad else ""
             if b64:
                 self.befehle.diagrammTeilFormat(None, {"fuell": {"art": "bild", "bild_b64": b64}})
                 self.diagrammformat_folgen()
         def teil(schluessel: str):
+            """Diagrammteil auswählen."""
             self.befehle.diagrammTeilWaehlen(None, schluessel)
             self.diagrammformat_folgen()
         self.sidebar.zeige_diagrammformat(w, anwenden, alt, bild, teil, dekor)

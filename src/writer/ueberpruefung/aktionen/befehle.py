@@ -17,6 +17,7 @@ def schutz_hinweis() -> str:
 
 
 def ist_geschuetzt(schutz: str | None, *arten: str) -> bool:
+    """Wahr, wenn der Schutz eine der Arten ist."""
     return _geschuetzt(schutz, *arten)
 
 
@@ -28,20 +29,25 @@ def meldungen_an(empfaenger: Callable[[str, int], None]) -> Melder:
 
 
 def kommentare_befehle(kennung: int, melder: Melder) -> KommentareBefehle:
+    """Kommentarbefehle für das Dokument."""
     return KommentareBefehle(kennung, melder)
 
 
 def aenderungen_befehle(kennung: int, melder: Melder) -> AenderungenBefehle:
+    """Befehle für die Änderungsverfolgung."""
     return AenderungenBefehle(kennung, melder)
 
 
 def noten_befehle(kennung: int) -> NotenBefehle:
+    """Befehle für Fuß- und Endnoten."""
     return NotenBefehle(kennung)
 
 
 def markup_befehle(kennung: int, einstellungen: Einstellungen, melder: Melder) -> MarkupBefehle:
+    """Befehle für die Markup-Anzeige."""
     return MarkupBefehle(kennung, einstellungen, melder)
 
 
 def anzeige_befehle(kennung: int | None, vorschau: VorschauPort) -> AnzeigeBefehle:
+    """Befehle für die Anzeige in der Vorschau."""
     return AnzeigeBefehle(kennung, vorschau)

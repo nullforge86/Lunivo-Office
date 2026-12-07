@@ -6,16 +6,19 @@ TYPEN = ["Buch", "Aufsatz", "Webseite", "Bericht", "Sonstiges"]
 
 
 def _nachname(autor: str) -> str:
+    """Nachname des ersten Autors."""
     a = (autor or "").split(";")[0].strip()
     return a.split(",")[0].strip() if "," in a else (a.split()[-1] if a else "")
 
 
 def _autoren(autor: str) -> str:
+    """Autorenangabe für Zitate: bis zu zwei Autoren, sonst „et al.“."""
     teile = [t.strip() for t in (autor or "").split(";") if t.strip()]
     return " & ".join(teile) if len(teile) <= 2 else teile[0] + " et al."
 
 
 def zitat(q: dict, weise: str, nr: int = 1) -> str:
+    """Kurzzitat der Quelle in der Zitierweise (APA, IEEE …)."""
     n, j = _nachname(q.get("autor", "")) or q.get("titel", "?"), q.get("jahr", "o. J.") or "o. J."
     if weise == "IEEE":
         return f"[{nr}]"
@@ -29,6 +32,7 @@ def zitat(q: dict, weise: str, nr: int = 1) -> str:
 
 
 def eintrag(q: dict, weise: str, nr: int = 1) -> str:
+    """Eintrag der Quelle im Literaturverzeichnis in der Zitierweise."""
     a, t, j = _autoren(q.get("autor", "")), q.get("titel", ""), q.get("jahr", "o. J.") or "o. J."
     v, o, u = q.get("verlag", ""), q.get("ort", ""), q.get("url", "")
     ort_verlag = ", ".join(x for x in (o, v) if x)
@@ -48,5 +52,6 @@ def eintrag(q: dict, weise: str, nr: int = 1) -> str:
 
 
 def literaturverzeichnis(quellen: list[dict], weise: str) -> list[str]:
+    """Verzeichniszeilen für alle Quellen; bei IEEE nach Zitierfolge, sonst alphabetisch."""
     ordnung = quellen if weise == "IEEE" else sorted(quellen, key=lambda q: _nachname(q.get("autor", "")).casefold())
     return [eintrag(q, weise, i) for i, q in enumerate(ordnung, start=1)]

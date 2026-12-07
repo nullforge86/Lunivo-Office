@@ -18,6 +18,7 @@ def _gitter(tabelle) -> tuple:
 
 
 def _schrift(s, tabellen_id: int, zeile: int, spalte: int, fett: bool, farbe: str | None) -> None:
+    """Fett und Schriftfarbe in allen Absätzen einer Zelle setzen."""
     zelle = s.dokument.tabelle(tabellen_id).zellen[zeile][spalte]
     ids = [b.id for b in zelle.bloecke if hasattr(b, "inhalte")]
     if ids:
@@ -26,6 +27,7 @@ def _schrift(s, tabellen_id: int, zeile: int, spalte: int, fett: bool, farbe: st
 
 
 def _planen(s, tabellen_id: int, vorlage: str, optionen: int, rahmenfarbe: str) -> None:
+    """Stilplan für die Tabelle berechnen und auf Tabelle und Zellen anwenden."""
     t = s.dokument.tabelle(tabellen_id)
     ergebnis = plan(vorlage, optionen, _gitter(t), t.zeilen, t.spalten, rahmenfarbe)
     with s.gruppe("Tabellenstil"):
@@ -42,6 +44,7 @@ def stil_anwenden(kennung: int, tabellen_id: int, vorlage: str, rahmenfarbe: str
         return False
 
     def tat(s):
+        """Tabellenstil in der Sitzung anwenden."""
         f = s.dokument.tabelle(tabellen_id).format
         neu = "optionen" not in f and "vorlage" not in f
         optionen = KOPF | STREIFEN if neu and vorlage in VORLAGEN else int(f.get("optionen") or 0)
@@ -53,6 +56,7 @@ def stil_anwenden(kennung: int, tabellen_id: int, vorlage: str, rahmenfarbe: str
 def option_umschalten(kennung: int, tabellen_id: int, bit: int, themenfarbe: str, rahmenfarbe: str) -> bool:
     """Eine Option umschalten; ohne bekannte Vorlage gilt dafür der Standardstil in der Themenfarbe."""
     def tat(s):
+        """Stiloption (Kopfzeile, Streifen, …) in der Sitzung umschalten."""
         f = s.dokument.tabelle(tabellen_id).format
         vorlage = f.get("vorlage") or ""
         if not bekannt(vorlage):
@@ -65,6 +69,7 @@ def option_umschalten(kennung: int, tabellen_id: int, bit: int, themenfarbe: str
 def themenfarbe_setzen(kennung: int, tabellen_id: int, farbe: str, rahmenfarbe: str) -> bool:
     """Den voreingestellten Stil der Tabelle in einer anderen Themenfarbe neu anwenden."""
     def tat(s):
+        """Themenfarbe des Stils in der Sitzung setzen."""
         f = s.dokument.tabelle(tabellen_id).format
         schluessel, alt = zerlege(f.get("vorlage") or "")
         if not alt:
@@ -75,6 +80,7 @@ def themenfarbe_setzen(kennung: int, tabellen_id: int, farbe: str, rahmenfarbe: 
 
 
 def _zellen_aendern(s, tabellen_id: int, aenderungen: dict, name: str) -> bool:
+    """Zellformate ändern; wahr, wenn etwas geändert wurde."""
     if not aenderungen:
         return False
     with s.gruppe(name):
@@ -86,6 +92,7 @@ def _zellen_aendern(s, tabellen_id: int, aenderungen: dict, name: str) -> bool:
 def rahmen(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, int]], seiten: Sequence[str], linie: str) -> bool:
     """Rahmenlinien der Zellen setzen (``seiten`` leer: kein Rahmen)."""
     def tat(s):
+        """Rahmen der Zellen in der Sitzung setzen."""
         t = s.dokument.tabelle(tabellen_id)
         gitter = _gitter(t)
         formate = {(z, sp): dict(t.zellen[z][sp].format) for z, sp, _a, _b in gitter}
@@ -94,7 +101,9 @@ def rahmen(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, int]], se
 
 
 def linie_malen(kennung: int, tabellen_id: int, zelle: tuple[int, int], kante: str, linie: str) -> bool:
+    """Eine Kante einer Zelle mit dem Rahmenstift übermalen."""
     def tat(s):
+        """Linie in der Sitzung malen."""
         gitter = _gitter(s.dokument.tabelle(tabellen_id))
         return _zellen_aendern(s, tabellen_id, rahmen_uebermalen(gitter, tuple(zelle), kante, linie), "Rahmenlinie zeichnen")
     return bool(ausfuehren(kennung, tat))
@@ -104,6 +113,7 @@ def diagonale(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, int]],
               zusammenfuehren: bool) -> bool:
     """Das Diagonalmuster in die Zellen setzen; ``zusammenfuehren``: vorher zu einer Zelle verbinden."""
     def tat(s):
+        """Zelldiagonale in der Sitzung setzen."""
         t = s.dokument.tabelle(tabellen_id)
         stellen = list(dict.fromkeys(t.anker(z, sp) for z, sp in zellen))
         if not stellen:
@@ -124,6 +134,7 @@ def diagonale(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, int]],
 def format_loeschen(kennung: int, tabellen_id: int, rahmenfarbe: str) -> bool:
     """Stil, Füllungen und eigene Linien entfernen; zurück bleibt das schlichte Tabellenraster."""
     def tat(s):
+        """Tabellenformat in der Sitzung entfernen."""
         t = s.dokument.tabelle(tabellen_id)
         gestaltet = bool(t.format.get("vorlage"))
         gitter = _gitter(t)

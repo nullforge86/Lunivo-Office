@@ -16,12 +16,15 @@ from writer.werte import px_zu_mm as px_to_mm
 
 
 class TabellenFormatBefehle:
+    """Befehle zur Formatierung von Tabellen."""
     def tabelleRahmen(self, k=None):
+        """Bedienaktion »tabelle Rahmen«."""
         e, t = self._tab()
         if t:
             e.tabelle_rahmen_umschalten()
 
     def an_tabelleRahmen(self):
+        """Schaltzustand von »tabelle Rahmen«: Wahr, wenn eingeschaltet."""
         e, t = self._tab()
         return bool(t) and e.tabelle_rahmen_an()
 
@@ -61,28 +64,43 @@ class TabellenFormatBefehle:
             RW.verweise_befehle(e.kennung).beschriftung_einfuegen(r["label"], r["oben"], r["nach"], r["ohne"], r["zahl"])
 
     def _zelle_ausrichten(self, wo):
+        """Zellinhalt senkrecht ausrichten."""
         e, t = self._tab()
         if t:
             e.zell_senkrecht(wo)
 
-    def zelleOben(self, k=None): self._zelle_ausrichten("oben")
+    def zelleOben(self, k=None):
+        """Bedienaktion »zelle Oben«."""
+        self._zelle_ausrichten("oben")
 
-    def zelleMitte(self, k=None): self._zelle_ausrichten("mitte")
+    def zelleMitte(self, k=None):
+        """Bedienaktion »zelle Mitte«."""
+        self._zelle_ausrichten("mitte")
 
-    def zelleUnten(self, k=None): self._zelle_ausrichten("unten")
+    def zelleUnten(self, k=None):
+        """Bedienaktion »zelle Unten«."""
+        self._zelle_ausrichten("unten")
 
     def _zelle_waagrecht(self, wo):
+        """Zellinhalt waagrecht ausrichten."""
         e, t = self._tab()
         if t:
             e.zell_waagrecht(wo)
 
-    def zelleLinks(self, k=None): self._zelle_waagrecht("links")
+    def zelleLinks(self, k=None):
+        """Bedienaktion »zelle Links«."""
+        self._zelle_waagrecht("links")
 
-    def zelleZentriert(self, k=None): self._zelle_waagrecht("mitte")
+    def zelleZentriert(self, k=None):
+        """Bedienaktion »zelle Zentriert«."""
+        self._zelle_waagrecht("mitte")
 
-    def zelleRechts(self, k=None): self._zelle_waagrecht("rechts")
+    def zelleRechts(self, k=None):
+        """Bedienaktion »zelle Rechts«."""
+        self._zelle_waagrecht("rechts")
 
     def menue_tabelleAutoAnpassen(self):
+        """Menü zur automatischen Anpassung der Tabelle."""
         m = MenueListe()
         m.eintrag("An Inhalt anpassen", lambda: self._tabelle_anpassen("inhalt"))
         m.eintrag("An Fenster anpassen", lambda: self._tabelle_anpassen("fenster"))
@@ -93,6 +111,7 @@ class TabellenFormatBefehle:
         return m
 
     def _tabelle_anpassen(self, art):
+        """Tabelle an Inhalt oder Fenster anpassen."""
         e, t = self._tab()
         if t:
             e.tabelle_anpassen(art)
@@ -134,6 +153,7 @@ class TabellenFormatBefehle:
         return px_to_mm(breite), px_to_mm(gemessen[1])
 
     def an_tabelleGitternetz(self):
+        """Schaltzustand von »tabelle Gitternetz«: Wahr, wenn eingeschaltet."""
         e, t = self._tab()
         return bool(t) and e.tabelle_gitternetz_an()
 
@@ -148,6 +168,7 @@ class TabellenFormatBefehle:
         e.tabelle_gitternetz()
 
     def menue_tabelleTextrichtung(self):
+        """Menü der Textrichtung in Zellen."""
         m = MenueListe()
         m.eintrag("Waagrecht (links nach rechts)", lambda: self._tabelle_richtung("ltr"))
         m.eintrag("Rechts nach links", lambda: self._tabelle_richtung("rtl"))

@@ -9,4 +9,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def formen() -> tuple[str, ...]:
+    """Namen der Grundformen."""
     return fest(_k.GRUNDFORMEN)

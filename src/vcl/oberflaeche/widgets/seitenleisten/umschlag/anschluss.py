@@ -5,9 +5,11 @@ from .panel import UmschlagPanel
 
 
 class SeitenleisteUmschlag:
+    """Umschlagbereich der Seitenleiste."""
     _umschlag: UmschlagPanel | None = None
 
     def zeige_umschlag(self) -> None:
+        """Umschlagbereich zeigen."""
         if self._umschlag is None:
             self._umschlag = UmschlagPanel(self.fenster)
             self._umschlag.schliessen.connect(lambda: self.zeige_bereich(0))

@@ -11,17 +11,21 @@ class KernTabelle:
     """Die Tabelle an der Schreibmarke: Id, Zeile und Spalte; Maße über Zeilen- und Spaltenzahl."""
 
     def __init__(self, tabelle, zeile: int, spalte: int):
+        """Baut KernTabelle auf."""
         self.tabelle, self.zeile, self.spalte = tabelle, zeile, spalte
         self.id = tabelle.id
 
     def rows(self) -> int:
+        """Zeilenzahl."""
         return self.tabelle.zeilen
 
     def columns(self) -> int:
+        """Spaltenzahl."""
         return self.tabelle.spalten
 
 
 class TabellenTeil:
+    """Tabellenfunktionen des Editors."""
     def tabelle_an_marke(self):
         """``KernTabelle`` der Tabelle, in der die Schreibmarke steht (sonst ``None``)."""
         stelle = _bearbeiten.dok_tabelle_von(self.kennung, _bearbeiten.auswahl(self.kennung).kopf.absatz_id)
@@ -32,6 +36,7 @@ class TabellenTeil:
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_tabelle_sortieren(self.kennung, tabellen_id, spalte, aufsteigend))
 
     def tabelle_einfuegen(self, zeilen: int, spalten: int) -> None:
+        """Tabelle einfügen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_tabelle_einfuegen(self.kennung, zeilen, spalten, format={"rahmen_breite": 1.0, "rahmen_farbe": TABELLENRAND_SCHWARZ}))      # wie in Word: Tabellenraster
 
     def tabelle_aktion(self, art: str) -> bool:
@@ -71,6 +76,7 @@ class TabellenTeil:
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_zellen_verbinden(self.kennung, tid, z1, s1, z2 - z1 + 1, s2 - s1 + 1))
 
     def zelle_teilen(self, spalten: int, zeilen: int) -> bool:
+        """Zelle teilen."""
         t = self.tabelle_an_marke()
         return t is not None and self.ansicht._befehl(lambda: _bearbeiten.aenderung_zelle_teilen(self.kennung, t.id, t.zeile, t.spalte, zeilen, spalten))
 
@@ -87,5 +93,6 @@ class TabellenTeil:
         return r is not None and self.ansicht._befehl(lambda: _bearbeiten.aenderung_zellformat_anwenden(self.kennung, r[0], aenderung, r[1]))
 
     def tabellenformat(self, aenderung: dict) -> bool:
+        """Tabellenformat ändern."""
         t = self.tabelle_an_marke()
         return t is not None and self.ansicht._befehl(lambda: _bearbeiten.aenderung_tabellenformat_anwenden(self.kennung, t.id, aenderung))

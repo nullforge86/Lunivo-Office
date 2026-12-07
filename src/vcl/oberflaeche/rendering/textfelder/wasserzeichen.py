@@ -1,3 +1,4 @@
+"""Bilddaten des Wasserzeichens kodieren und dekodieren."""
 from __future__ import annotations
 import base64
 from PySide6.QtCore import QBuffer, QByteArray, QIODevice, QRectF
@@ -7,6 +8,7 @@ from vcl.oberflaeche.rendering.formen.grundlagen import raster_malen
 
 
 def bild_zu_text(img: QImage) -> str:
+    """Bild als Base64-Text."""
     ba = QByteArray()
     buf = QBuffer(ba); buf.open(QIODevice.WriteOnly)
     img.save(buf, "PNG")
@@ -14,6 +16,7 @@ def bild_zu_text(img: QImage) -> str:
 
 
 def bild_aus_text(text: str) -> QImage:
+    """Bild aus Base64-Text."""
     img = QImage()
     try:
         img.loadFromData(base64.b64decode(text))

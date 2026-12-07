@@ -18,6 +18,7 @@ from vcl.oberflaeche.widgets.bausteine.farben import als_karte
 
 
 def _link(text: str = "") -> QPushButton:
+    """Textknopf wie ein Link."""
     b = knopf("standard", text, ohne_rand=True, hand=True); b.setProperty("dropdownLink", True)
     return b
 
@@ -28,6 +29,7 @@ class VorlagenChips(QWidget):
     gewaehlt = Signal(int)
 
     def __init__(self, namen, zuerst: int = 6, parent=None):
+        """Baut VorlagenChips auf."""
         super().__init__(parent)
         self._zuerst = zuerst
         v = _spalte("eng", self)
@@ -43,6 +45,7 @@ class VorlagenChips(QWidget):
         self.umschalten()
 
     def umschalten(self) -> None:
+        """Zwischen wenigen und allen wechseln."""
         self.alle = not self.alle
         while self.fluss.count():                                    # ausgeblendete Chips dürfen im Fluss keinen Platz belegen
             self.fluss.takeAt(0)
@@ -60,6 +63,7 @@ class AufklappBereich(QWidget):
     """Ein Link-Knopf „<Titel> anzeigen/ausblenden“ und darunter ein Bereich, der aufklappt (``layout_innen``)."""
 
     def __init__(self, titel: str, parent=None):
+        """Baut AufklappBereich auf."""
         super().__init__(parent)
         self._titel = titel
         v = _spalte("eng", self)
@@ -70,5 +74,6 @@ class AufklappBereich(QWidget):
         self.umschalten(False)
 
     def umschalten(self, an: bool) -> None:
+        """Inhalt ein- oder ausblenden."""
         self.inhalt.setVisible(an)
         self.knopf.setText(f"{self._titel} {'ausblenden' if an else 'anzeigen'}")

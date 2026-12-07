@@ -20,6 +20,7 @@ POPUP_KACHEL = QSize(*GROESSE_SMARTART_STIL_POPUP)
 
 
 def stil_bild_org(nr: int, groesse: QSize = BAND_KACHEL, blau: str | None = None) -> QPixmap:
+    """Stilvorschau eines Organigramms."""
     blau = Farbe.AKZENT if blau is None else blau
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
@@ -52,6 +53,7 @@ def stil_bild_org(nr: int, groesse: QSize = BAND_KACHEL, blau: str | None = None
 
 
 def stile_menue_org(b) -> RasterAuswahl:
+    """Menü der Organigrammstile."""
     stile = katalog().stile
     m = RasterAuswahl(b.w, spalten=len(stile), groesse=POPUP_KACHEL)
     aktuell = _sa(b).get("stil", 1)
@@ -62,5 +64,6 @@ def stile_menue_org(b) -> RasterAuswahl:
 
 
 def stile_galerie_org(b) -> dict:
+    """Kacheln der Organigrammstile."""
     return {"kacheln": [(name, stil_bild_org(i), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(katalog().stile)],
             "menue": stile_menue_org(b), "name": "SmartArt-Stile"}

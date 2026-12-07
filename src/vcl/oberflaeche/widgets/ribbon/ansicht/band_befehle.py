@@ -10,4 +10,5 @@ from vcl.oberflaeche.widgets.ribbon.ansicht.zoom_aktionen import ZoomAktionen
 
 
 class AnsichtBandBefehle(HilfeAktionen, OberflaecheAktionen, FensterAktionen, LayoutAktionen, AnsichtswahlAktionen, ZoomAktionen, LesenAktionen, AnsichtAnschluss):
+    """Alle Befehle des Reiters „Ansicht“."""
     pass

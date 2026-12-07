@@ -39,18 +39,22 @@ class Bereich:
 
     @property
     def blatt_px(self) -> tuple[float, float]:
+        """Blattgröße in Pixeln."""
         return mm_to_px(self.seite.width_mm), mm_to_px(self.seite.height_mm)
 
     @property
     def text_links_px(self) -> float:
+        """Linker Textrand in Pixeln."""
         return mm_to_px(self.seite.margin_left_mm)
 
     @property
     def text_oben_px(self) -> float:
+        """Oberer Textrand in Pixeln."""
         return mm_to_px(self.seite.margin_top_mm)
 
 
 def spalten(ps: PageSettings) -> list[Spalte]:
+    """Spalten der Seiteneinstellungen als Liste mit Lage und Breite."""
     return [Spalte(x, b) for x, b in ps.spaltenraster_px()]
 
 
@@ -71,10 +75,12 @@ class Seitenplan:
     """Die Bereiche eines Dokuments, in Reihenfolge."""
 
     def __init__(self, bereiche: list[Bereich], hinweise: list[str] | None = None):
+        """Seitenplan aus Bereichen und Hinweisen anlegen."""
         self.bereiche = bereiche
         self.hinweise = hinweise or []
 
     def bereich_von_abschnitt(self, abschnitt: int) -> Bereich:
+        """Bereich, der den Abschnitt enthält."""
         for b in self.bereiche:
             if b.von_abschnitt <= abschnitt <= b.bis_abschnitt:
                 return b

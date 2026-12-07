@@ -1,3 +1,4 @@
+"""Füllungen für Diagrammflächen zeichnen."""
 from __future__ import annotations
 import base64
 import math
@@ -50,6 +51,7 @@ def pinsel(fuell, r: QRectF | None = None) -> tuple[QBrush | None, float]:
 
 
 def flaeche_zeichnen(p: QPainter, r: QRectF, fuell) -> None:
+    """Fläche mit der Füllung zeichnen."""
     pi, opaz = pinsel(fuell, r)
     if pi is None:
         return
@@ -99,6 +101,7 @@ def stift(linie: dict | None, standard_farbe: str = Farbe.DIAGRAMM_LINIE, r: QRe
 
 
 def _verlauf_pinsel(v: dict, r: QRectF, alpha: float = 1.0) -> QBrush:
+    """Pinsel für einen Farbverlauf."""
     w = math.radians(float(v.get("winkel", 0)))
     m = r.center(); dx, dy = math.cos(w) * r.width() / 2, math.sin(w) * r.height() / 2
     g = QLinearGradient(QPointF(m.x() - dx, m.y() - dy), QPointF(m.x() + dx, m.y() + dy))

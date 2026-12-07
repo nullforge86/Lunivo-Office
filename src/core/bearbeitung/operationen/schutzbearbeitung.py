@@ -7,12 +7,14 @@ from core.dokument import absaetze_in
 
 
 class SchutzTeil:
+    """Dokumentschutz und Änderungsverfolgung der Sitzung."""
     _nachverfolgen = False
     _schutz_grenze = 0                      # so viele Schritte des Verlaufs stammen aus der Zeit vor dem Schutz
     bei_ablehnung = None                    # ``f(meldung)``: der Schutz hat eine Änderung abgewiesen
 
     @property
     def schutz(self) -> S.Schutz:
+        """Aktuelle Schutzeinstellung des Dokuments."""
         return S.von_dokument(self.dokument)
 
     @property
@@ -22,9 +24,11 @@ class SchutzTeil:
 
     @nachverfolgen.setter
     def nachverfolgen(self, an: bool) -> None:
+        """Änderungsverfolgung ein- oder ausschalten."""
         self._nachverfolgen = bool(an)
 
     def schutz_starten(self, art: str, kennwort: str = "", formate: bool = False, vorlagen: tuple = ()) -> None:
+        """Dokumentschutz einer Art starten, optional mit Kennwort."""
         if self.schutz.art:
             raise BearbeitungsFehler("Der Dokumentschutz läuft schon.")
         if art and art not in S.ARTEN:
@@ -40,6 +44,7 @@ class SchutzTeil:
         self._schutz_ablegen(S.Schutz("", alt.formate, alt.vorlagen))
 
     def formatschutz_setzen(self, an: bool, vorlagen: tuple = ()) -> None:
+        """Formatierungsschutz setzen, mit erlaubten Vorlagen."""
         alt = self.schutz
         if alt.art:
             raise BearbeitungsFehler("Während der Dokumentschutz läuft, bleibt die Beschränkung der Formatierung unverändert.")
@@ -87,16 +92,19 @@ class SchutzTeil:
 
     # ---- Abnahme -------------------------------------------------------------------------------------------------
     def _ablehnen(self, grund: str) -> None:
+        """Ablehnung mit Begründung an den Rückruf melden."""
         if self.bei_ablehnung is not None:
             self.bei_ablehnung(grund)
         raise BearbeitungsFehler(grund)
 
     def _vor_operation(self, name: str) -> None:
+        """Vor einer Operation prüfen, ob der Schutz sie verbietet."""
         grund = S.operation_verboten(self.schutz, name)
         if grund:
             self._ablehnen(grund)
 
     def _vor_uebernahme(self, offen) -> None:
+        """Vor der Übernahme eines Schrittes prüfen, ob der Schutz ihn verbietet."""
         s = self.schutz
         grund = S.schritt_verboten(s, self.dokument, offen) if s.aktiv else ""
         if grund:

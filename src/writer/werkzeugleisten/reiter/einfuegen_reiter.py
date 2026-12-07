@@ -10,11 +10,13 @@ from writer.werkzeugleisten.reiter.baustein import alle, k as _k
 
 
 def einfuegen_reiter_bauen(register: dict) -> dict:
+    """Reiter Einfügen aus dem Register aufbauen."""
     tab = next(t for t in register["register"] if t["name"] == "Einfügen")
     kn = alle(tab)
     benutzt: set = set()
 
     def nimm(_name, **kw):
+        """Knopf übernehmen, als benutzt merken und Angaben ändern."""
         benutzt.add(_name)
         return {s: w for s, w in dict(kn[_name], **kw).items() if w is not None}
 

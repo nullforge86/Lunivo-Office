@@ -78,6 +78,7 @@ def kopflinie_aus_ppr(ppr) -> tuple[str, str]:
 
 
 def _name(e) -> str:
+    """Lokaler Name des Elements."""
     return etree.QName(e).localname
 
 

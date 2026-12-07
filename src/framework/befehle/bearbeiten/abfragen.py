@@ -167,6 +167,7 @@ def _tabellen(dok):
     """Alle Tabellen des Dokuments (auch geschachtelte) in Dokumentreihenfolge."""
 
     def lauf(bloecke):
+        """Tabellen in den Blöcken sammeln."""
         for b in bloecke:
             if isinstance(b, Tabelle):
                 yield b
@@ -219,6 +220,7 @@ def ueberschriften(kennung: int) -> tuple[tuple[int, int, str], ...]:
 
 
 def _abschnitt_an_marke(s) -> int:
+    """Index des Abschnitts an der Auswahlmarke."""
     return s.abschnitt_index(s.auswahl.kopf.absatz_id)
 
 

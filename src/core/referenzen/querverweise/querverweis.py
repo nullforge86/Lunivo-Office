@@ -25,6 +25,7 @@ _BESCHRIFTUNG_AUF = [("text", "Vollständige Beschriftung"), ("nummer", "Nur Bez
 
 
 def verweisen_auf(art: str) -> list[tuple[str, str]]:
+    """Verweisarten für die Art des Ziels."""
     return VERWEISEN_AUF.get(art, _BESCHRIFTUNG_AUF)
 
 
@@ -62,6 +63,7 @@ def _beschriftungstext(a) -> str:
 
 
 def _ziele_beschriftungen(k) -> list[dict]:
+    """Querverweisziele für Beschriftungen."""
     d = k.sitzung.dokument
     z = []
     for b in beschriftungen_liste(k):
@@ -72,6 +74,7 @@ def _ziele_beschriftungen(k) -> list[dict]:
 
 
 def _ziele_textmarken(k) -> list[dict]:
+    """Querverweisziele für Textmarken."""
     marken = lesezeichen_liste(k, versteckte=False)
     text = k.sitzung.text() if marken else ""
     return [{"art": "Textmarke", "text": d["name"], "pos": d["von"], "name": d["name"], "inhalt": text[d["von"]:d["bis"]].replace("\n", " ")} for d in marken]
@@ -117,6 +120,7 @@ def marke_sichern(k, ziel: dict) -> str:
 
 
 def querverweis_text(k, ziel: dict, wie: str, oben_unten: bool = False) -> str:
+    """Text eines Querverweises zum Ziel in der gewählten Form (Nummer, Text, Seite)."""
     seitenzahl = None
     if wie == "seite":
         seitenzahl = k.seiten_von([ziel["pos"]])[0]
@@ -129,6 +133,7 @@ def querverweis_einfuegen(k, ziel: dict, wie: str, *, link: bool = True, oben_un
     name = marke_sichern(k, ziel) if link else ""
 
     def f(s):
+        """Querverweis als einen Schritt einfügen."""
         with s.gruppe("Querverweis"):
             if name:
                 s.querverweis_einfuegen(name, text)

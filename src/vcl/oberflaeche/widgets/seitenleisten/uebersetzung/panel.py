@@ -17,7 +17,9 @@ from .zustaende import anfangen, markierung_uebernehmen, oeffnen
 
 
 class UebersetzungAnsicht(QWidget):
+    """Übersetzungsbereich der Seitenleiste."""
     def __init__(self, fenster, zurueck: Callable[[], None]):
+        """Baut UebersetzungAnsicht auf."""
         super().__init__()
         self.fenster = fenster
         self.daten = daten()
@@ -35,7 +37,9 @@ class UebersetzungAnsicht(QWidget):
         verbinden(self)
 
     def oeffnen(self) -> None:
+        """Ansicht öffnen."""
         oeffnen(self)
 
     def nachziehen(self) -> None:
+        """Markierung übernehmen."""
         markierung_uebernehmen(self)

@@ -6,10 +6,13 @@ from writer.werte import Stelle
 
 
 class AbschnitteTeil:
+    """Abschnittsfunktionen des Editors."""
     def abschnitt_einfuegen(self, art: str = "naechste") -> int:
+        """Abschnittsumbruch einfügen."""
         nr = [0]
 
         def f() -> bool:
+            """Änderung ausführen und Nummer merken."""
             neu = _bearbeiten.aenderung_abschnitt_einfuegen(self.kennung, art)
             nr[0] = neu if neu is not None else 0
             return neu is not None
@@ -17,12 +20,14 @@ class AbschnitteTeil:
         return nr[0]
 
     def abschnitt_entfernen(self) -> bool:
+        """Aktuellen Abschnittsumbruch entfernen."""
         n = self.abschnitt_nr()
         if n < 1:
             return False
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_entfernen(self.kennung, n, "vorher"))
 
     def abschnitt_gehe(self, n: int) -> None:
+        """Zum Abschnitt springen."""
         erster = _bearbeiten.dok_abschnitt_erster_absatz(self.kennung, n)
         if erster is not None:
             _bearbeiten.auswahl_setzen(self.kennung, Stelle(erster, 0), Stelle(erster, 0))
@@ -30,16 +35,20 @@ class AbschnitteTeil:
 
     # ---- Seiteneinrichtung je Abschnitt -----------------------------------------------------------------------------------------------
     def abschnitt_seite_setzen(self, nr: int, seite) -> None:
+        """Seiteneinstellung des Abschnitts setzen."""
         self._seite_ersetzen(nr, seite)
         self.pageApplied.emit()
 
     def abschnitte_anzahl(self) -> int:
+        """Anzahl der Abschnitte."""
         return _bearbeiten.dok_abschnitte_anzahl(self.kennung)
 
     def abschnitt_beginn(self, nr: int) -> str:
+        """Beginnart des Abschnitts."""
         return _bearbeiten.dok_abschnitt_beginn(self.kennung, nr)
 
     def abschnitt_beginn_setzen(self, nr: int, art: str) -> None:
+        """Beginnart setzen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_beginn_setzen(self.kennung, nr, art))
 
     # ---- Leere Seite --------------------------------------------------------------------------------------------------------------------

@@ -18,6 +18,7 @@ _NAME = re.compile(r"^[A-Za-zÄÖÜäöüß][A-Za-z0-9ÄÖÜäöüß_]{0,39}$")
 
 
 def lesezeichen_name_gueltig(name: str) -> bool:
+    """Wahr, wenn der Name als Textmarkenname erlaubt ist."""
     return bool(_NAME.match(name))
 
 
@@ -30,10 +31,12 @@ def lesezeichen_setzen(k, name: str) -> bool:
 
 
 def lesezeichen_loeschen(k, name: str) -> None:
+    """Textmarke löschen."""
     k.aendern(lambda s: s.textmarke_loeschen(name))
 
 
 def lesezeichen_gehe(k, name: str) -> bool:
+    """Zur Textmarke springen; wahr, wenn sie existiert."""
     for d in lesezeichen_liste(k):
         if d["name"] == name:
             k.auswaehlen(d["von"], d["bis"])
@@ -42,4 +45,5 @@ def lesezeichen_gehe(k, name: str) -> bool:
 
 
 def intern_springen(k, href: str) -> bool:
+    """Internen Verweis (``#name``) verfolgen; wahr, wenn das Ziel existiert."""
     return href.startswith("#") and lesezeichen_gehe(k, href[1:])

@@ -12,6 +12,7 @@ from vcl.oberflaeche.widgets.menues.objektmenues import zeichne_miniatur
 
 
 def _ok(dlg):
+    """Knopfzeile eines Dialogs."""
     return knopfzeile(dlg)
 
 
@@ -22,6 +23,7 @@ class _Vorschau(QLabel):
     """Vorschaubild, das sich der Breite anpasst (in der Seitenleiste kleiner, nie breiter als 460 px)."""
 
     def __init__(self):
+        """Baut _Vorschau auf."""
         super().__init__()
         self._bild = None
         self.setMinimumHeight(HOEHE_VORSCHAU_KLEIN); self.setAlignment(Qt.AlignCenter)
@@ -29,10 +31,12 @@ class _Vorschau(QLabel):
         eigenschaft(self, rolle="vorschaublatt")
 
     def setze(self, img) -> None:
+        """Vorschaubild setzen."""
         self._bild = img
         self._neu()
 
     def _neu(self) -> None:
+        """Bild passend skalieren."""
         if self._bild is None:
             return
         pm = QPixmap.fromImage(self._bild)
@@ -42,16 +46,20 @@ class _Vorschau(QLabel):
         self.setPixmap(pm)
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self._neu()
 
 
 class VorschauMixin:
+    """Ergänzt einen Dialog um eine Bildvorschau."""
     def _vorschau_bauen(self, layout):
+        """Vorschaufläche anlegen."""
         self.vorschau = _Vorschau()
         layout.addWidget(self.vorschau) if not isinstance(layout, FormularGitter) else layout.breit(self.vorschau)
 
     def _zeige(self, img):
+        """Bild in der Vorschau zeigen."""
         self.vorschau.setze(img)
 
 
@@ -61,9 +69,12 @@ def _layout_bildchen(p, r, name: str) -> None:
 
 
 class VorschauMixin:
+    """Ergänzt einen Dialog um eine Bildvorschau."""
     def _vorschau_bauen(self, layout):
+        """Vorschaufläche anlegen."""
         self.vorschau = _Vorschau()
         layout.addWidget(self.vorschau) if not isinstance(layout, FormularGitter) else layout.breit(self.vorschau)
 
     def _zeige(self, img):
+        """Bild in der Vorschau zeigen."""
         self.vorschau.setze(img)

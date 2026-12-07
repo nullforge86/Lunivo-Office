@@ -5,6 +5,7 @@ from writer.objektwerkzeuge.wordart import EffektDaten
 
 
 def _wert_zu_dict(w):
+    """Effektdaten in Wörterbuchform wandeln."""
     if isinstance(w, EffektDaten):
         return zu_dict(w)
     if isinstance(w, tuple):
@@ -18,6 +19,7 @@ def zu_dict(e: EffektDaten | None) -> dict:
 
 
 def _wert_zu_daten(w):
+    """Wörterbuchform in Effektdaten wandeln."""
     if isinstance(w, dict):
         return zu_daten(w)
     if isinstance(w, (list, tuple)):

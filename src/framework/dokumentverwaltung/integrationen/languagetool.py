@@ -30,20 +30,24 @@ _lauf = {"proc": None, "port": None, "jar": None, "fremd": None}
 
 
 class LanguageToolFehler(Exception):
+    """Fehler bei der Anbindung an LanguageTool."""
     pass
 
 
 def ordner() -> str:
+    """Ordner, in dem LanguageTool liegt."""
     return os.path.join(data_dir(), "languagetool")
 
 
 def laeuft(port: int = PORT) -> bool:
+    """Wahr, wenn auf dem Port ein Dienst antwortet."""
     with socket.socket() as s:
         s.settimeout(0.5)
         return s.connect_ex(("127.0.0.1", port)) == 0
 
 
 def jar_finden() -> str | None:
+    """Pfad des LanguageTool-Servers; ``None``, wenn er fehlt."""
     for wurzel, _d, dateien in os.walk(ordner()):
         if "languagetool-server.jar" in dateien:
             return os.path.join(wurzel, "languagetool-server.jar")
@@ -56,6 +60,7 @@ def fremd_erlauben(port: int | None) -> None:
 
 
 def eigener_prozess_laeuft() -> bool:
+    """Wahr, wenn der von uns gestartete Server noch läuft."""
     p = _lauf["proc"]
     return p is not None and p.poll() is None and _lauf["port"] is not None and laeuft(_lauf["port"])
 
@@ -78,6 +83,7 @@ def verfuegbar(port: int | None = None) -> bool:
 
 
 def _freier_port() -> int:
+    """Freien lokalen Port finden."""
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         return s.getsockname()[1]

@@ -30,6 +30,7 @@ class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle
         """Das Menü „Wort-Extras“ wie in der Vorlage, mit dem Untermenü „Löschen“; jeder Eintrag ist ein Schritt für Rückgängig."""
 
         def fuellen(m, eintraege):
+            """Menü mit den Wortextras füllen."""
             for e in eintraege:
                 if e.trenner:
                     m.trenner()
@@ -42,7 +43,10 @@ class KontextBefehle(TabellenBefehle, TabellenFormatBefehle, ZeichenToolsBefehle
         return m
 
     def _wort_extra(self, text, befehl):
+        """Wortextra ausführen und das Ergebnis melden."""
         n = WX.wortextra_ausfuehren(self.ed.kennung, befehl)
         self.w.statusBar().showMessage(f"{text}: {n} Stelle(n) geändert." if n else f"{text}: nichts zu ändern.", 5000)
 
-    def exportierenRtf(self, k=None): self.w.export_as(".rtf")
+    def exportierenRtf(self, k=None):
+        """Bedienaktion »exportieren Rtf«."""
+        self.w.export_as(".rtf")

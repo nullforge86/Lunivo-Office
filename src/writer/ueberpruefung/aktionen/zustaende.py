@@ -3,15 +3,19 @@ from __future__ import annotations
 
 
 class UeberpruefenZustaende:
+    """Zustände der Bedienelemente im Reiter Überprüfen."""
     def _hat_kommentare(self) -> bool:
+        """Wahr, wenn das Dokument Kommentare hat."""
         fw = self._markup()
         return bool(fw is not None and fw.hat_kommentare())
 
     def _hat_aenderungen(self) -> bool:
+        """Wahr, wenn das Dokument Änderungen enthält."""
         fw = self._markup()
         return bool(fw is not None and fw.hat_aenderungen())
 
     def _schutz(self) -> str | None:
+        """Art des Dokumentschutzes; ``None`` ohne Schutz."""
         return self._schutz_wert()
 
     def _darf_aendern(self) -> bool:
@@ -22,4 +26,5 @@ class UeberpruefenZustaende:
     kann_aenderungAnnehmen = kann_aenderungAblehnen = _darf_aendern
 
     def an_bearbeitungEinschraenken(self) -> bool:
+        """Schaltzustand von »bearbeitung Einschraenken«: Wahr, wenn eingeschaltet."""
         return self._schutz() is not None

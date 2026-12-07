@@ -6,6 +6,7 @@ from core.dokument import kopf_fusszeilen as _k
 
 
 def marke(ausrichtung: str, bezug: str, fuellung: str) -> str:
+    """Tabstoppmarke aus Ausrichtung, Bezug und Füllung."""
     return _k.tabstopp_marke(ausrichtung, bezug, fuellung)
 
 

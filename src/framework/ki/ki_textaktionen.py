@@ -14,6 +14,7 @@ SYNONYM_BAUPLAN = {"type": "object", "properties": {"woerter": {"type": "array",
 
 
 def anweisung_synonyme(wort: str) -> str:
+    """Anweisung, Synonyme zum Wort zu nennen."""
     return (f"Nenne gebräuchliche deutsche Wörter, die statt „{wort}“ an dieser Stelle stehen könnten. "
             "Achte auf den Zusammenhang: Dasselbe Wort bedeutet je nach Satz Verschiedenes. "
             "Nimm einfache, geläufige Wörter — dieser Text wird von einem Menschen mit Legasthenie geschrieben, "
@@ -40,12 +41,14 @@ def _vorschlag_gueltig(v, text: str) -> bool:
 
 def vorschlaege_bereinigen(lst: Sequence[JsonWert], text: str) -> tuple[KiVorschlag, ...]:
     # Sicherheit des Modells (0…1), fehlt sie oder ist sie Unsinn: 0,5
+    """Vorschläge des Modells prüfen und nach Sicherheit ordnen."""
     gut = [KiVorschlag(v["alt"], v["neu"], str(v.get("grund") or ""), klemmen(v.get("konfidenz")), "ki") for v in lst if _vorschlag_gueltig(v, text)]
     gut.sort(key=lambda v: -v.konfidenz)
     return tuple(gut)
 
 
 def synonyme_bereinigen(lst: Sequence[JsonWert], wort: str) -> tuple[str, ...]:
+    """Synonyme des Modells prüfen und von Doppelten befreien."""
     sauber = []
     for w in lst:
         if isinstance(w, str) and w.strip() and len(w) < SYNONYM_LAENGE and w.strip().lower() != wort.lower() and w.strip() not in sauber:

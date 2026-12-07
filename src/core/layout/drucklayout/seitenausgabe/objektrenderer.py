@@ -127,6 +127,7 @@ _WARP_WELLE = ("textWave1", "textWave2", "textWave4", "textDoubleWave1")
 
 
 def _wordart_stil(d: dict, breite: float, hoehe: float):
+    """Füllstil eines WordArt-Objekts im Rechteck der Maße."""
     voll = FillStyle.aus_dict(d["fuell"]) if isinstance(d.get("fuell"), dict) and d.get("fuell") else FillStyle("farbe", str(d.get("farbe") or "#000000"))
     stil = fuellstil(voll, Rect(0.0, 0.0, breite, hoehe))
     kontur = d.get("kontur") if isinstance(d.get("kontur"), dict) else None

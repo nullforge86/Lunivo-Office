@@ -14,20 +14,24 @@ AUSRICHTUNGEN = (("zentriert", "Zentriert"), ("links", "Links"), ("rechts", "Rec
 
 
 def umschlossen_text(form: str, vorlage: str) -> str:
+    """Umschlossene Zeichen (Form und Vorlage) als Text für die Speicherung."""
     return "" if vorlage == "ohne" or form not in dict(FORMEN) else f"{form}|{vorlage}"
 
 
 def umschlossen_lesen(text: str) -> tuple[str, str] | None:
+    """Form und Vorlage aus dem Text; ``None``, wenn ungültig."""
     teile = (text or "").split("|")
     return (teile[0], teile[1]) if len(teile) == 2 and teile[0] in dict(FORMEN) and teile[1] in ("reduzieren", "erweitern") else None
 
 
 def ruby_text(ruby: str, ausrichtung: str = "zentriert", abstand: float = 0.0, groesse: float = 7.0) -> str:
+    """Rubytext (Aussprachehilfe) mit Ausrichtung, Abstand und Größe als Text für die Speicherung."""
     ruby = ruby.replace("|", " ")
     return f"{ruby}|{ausrichtung}|{abstand:g}|{groesse:g}" if ruby.strip() else ""
 
 
 def ruby_lesen(text: str) -> dict | None:
+    """Rubytext aus dem gespeicherten Text; ``None``, wenn ungültig."""
     teile = (text or "").split("|")
     if len(teile) != 4 or not teile[0]:
         return None

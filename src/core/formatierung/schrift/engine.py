@@ -24,7 +24,9 @@ def _stellen(vorschuebe: list[float]) -> list[GlyphPosition]:
 
 
 class HarfBuzzEngine(TextLayoutEngine):
+    """Textmesser und Zeilenumbruch mit HarfBuzz-Formung."""
     def __init__(self, datenbank: SchriftDatenbank | None = None):
+        """Textmesser über der Schriftdatenbank anlegen."""
         self._datenbank = datenbank or standard_datenbank
         self._geladen: dict[FontSpec, Schrift] = {}
         self._flaechen: dict[tuple[str, int], object] = {}
@@ -42,17 +44,21 @@ class HarfBuzzEngine(TextLayoutEngine):
         return self._datenbank.finden(font.family, font.weight, font.italic)
 
     def font_metrics(self, font: FontSpec) -> FontMetrics:
+        """Schriftmaße: Ober- und Unterlänge, Zeilenabstand."""
         s = self.schrift_von(font)
         return FontMetrics(s.ascent, s.descent, s.line_spacing)
 
     # ---- Maße ----
     def measure_text(self, text: str, font: FontSpec) -> float:
+        """Breite des Textes in der Schrift."""
         return sum(formen.vorschuebe(self.schrift_von(font), text))
 
     def shape_text(self, text: str, font: FontSpec) -> list[GlyphPosition]:
+        """Glyphen des Textes mit Positionen."""
         return _stellen(formen.vorschuebe(self.schrift_von(font), text))
 
     def layout_paragraph(self, text: str, font: FontSpec, width: float) -> list[LineBox]:
+        """Absatz in der Breite in Zeilen umbrechen."""
         s = self.schrift_von(font)
         return zeilen_umbrechen(text, formen.vorschuebe(s, text), max(1.0, width), s.line_spacing, s.ascent)
 

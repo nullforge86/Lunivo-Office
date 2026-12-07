@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+"""Rechtschreibprüfung: findet unbekannte Wörter, Tippfehler und Vorschläge anhand von Wörterbuch, Regeln und Klang."""
 import re
 from core.korrektur.sprache import de_schluessel as _de_schluessel, gleicher_anfang, ist_teilfolge, ABC, nachbar_woerter
 from core.korrektur.grammatik import pruefe_kongruenz, pruefe_satzbau, pruefe_satzende
@@ -47,19 +48,23 @@ ABKUERZUNG = re.compile(
 
 
 def ist_abkuerzung(text, punkt):
+    """Wahr, wenn der Punkt am Ende einer Abkürzung steht."""
     return bool(ABKUERZUNG.search(text[max(0, punkt - 9):punkt + 1]))
 
 
 def gross_dahinter(m, text):
+    """Wahr, wenn nach dem Fund Leerraum und ein Großbuchstabe folgen."""
     return bool(re.match(r'^[ \t]+[A-ZÄÖÜ]', text[m.end():]))
 
 
 def regel(muster, bau, grund, art='fehler', gruppe=None, pruefe=None, flags=0):
+    """Prüfregel aus Muster, Ersetzung, Begründung, Art und optionaler Zusatzprüfung bilden."""
     return {'muster': re.compile(muster, flags), 'bau': bau, 'grund': grund,
             'art': art, 'gruppe': gruppe, 'pruefe': pruefe}
 
 
 def wende_regeln_an(text, regeln, funde):
+    """Alle Regeln auf den Text anwenden und Treffer als Funde sammeln."""
     for r in regeln:
         for m in r['muster'].finditer(text):
             if r['pruefe'] and not r['pruefe'](m, text):
@@ -180,6 +185,7 @@ for _zeile in ZEITWOERTER:
 
 
 def _tippfehler_treffer(w, woerter):
+    """Wörterbuchwörter, die dem Wort ``w`` durch einen Tippfehler entsprechen können."""
     treffer = []
     for k in nachbar_woerter(w):
         if k not in woerter:
@@ -200,6 +206,7 @@ _TIPP_ZW_GRENZE = 20000
 
 
 def tippfehler_vorschlag(wort):
+    """Wörterbuchwort, das ein falsch getipptes Wort am wahrscheinlichsten meint; ``None``, wenn keines passt."""
     woerter = lade_woerter()
     if not woerter:
         return None
@@ -215,11 +222,13 @@ def tippfehler_vorschlag(wort):
 
 
 def _tippfehler_berechnen(w, woerter):
+    """Besten Vorschlag unter den Treffern bestimmen, Teilfolgen zuerst."""
     treffer = _tippfehler_treffer(w, woerter)
     if not treffer:
         return None
 
     def rang(k):
+        """Rang eines Vorschlags: 0 bei Teilfolge des Wortes, 1 bei umgekehrter Teilfolge, sonst 2."""
         return 0 if ist_teilfolge(w, k) else (1 if ist_teilfolge(k, w) else 2)
 
     treffer.sort(key=lambda k: (rang(k), -gleicher_anfang(k, w),
@@ -229,6 +238,7 @@ def _tippfehler_berechnen(w, woerter):
 
 
 def _tippfehler_fund(text, m, gelernt, schalter, klang_an):
+    """Fund für ein Wort bilden, das nach Tippfehlerprüfung unbekannt ist; ``None``, wenn es richtig oder schon vom Klang-Prüfer erfasst ist."""
     wort = m.group(0)
     # Hat der Klang-Prüfer das Wort schon, bleibt es bei ihm.
     if klang_an and klang_fund_wort(text, m, gelernt, schalter):
@@ -249,6 +259,7 @@ def _tippfehler_fund(text, m, gelernt, schalter, klang_an):
 
 
 def pruefe_tippfehler(text, funde, gelernt=None, schalter=None):
+    """Wörter auf Tippfehler prüfen und Funde ergänzen."""
     klang_an = pruefer_aktiv("klang", schalter)
     for m in WORT_MUSTER.finditer(text):
         fund = _tippfehler_fund(text, m, gelernt, schalter, klang_an)
@@ -287,6 +298,7 @@ def _wort_fund(wort, stelle, eigene):
 
 
 def pruefe_woerter(text, funde, gelernt=None, schalter=None):
+    """Wörter gegen Wörterbuch und gelernte Wörter prüfen und Funde ergänzen."""
     eigene = (gelernt or {}).get('woerter', {})
     schalter = schalter or SCHALTER_STANDARD
     for m in WORT_MUSTER.finditer(text):
@@ -305,9 +317,11 @@ def ohne_ueberschneidung(funde):
     belegt = []
 
     def passt(f):
+        """Wahr, wenn der Fund keinen schon belegten Bereich überschneidet."""
         return all(f.bis <= b.von or f.von >= b.bis for b in belegt)
 
     def nach_stelle(f):
+        """Sortierschlüssel: Stelle des Fundes im Text."""
         return f.stellenschluessel
 
     for durchgang in ([f for f in funde if f.wort_ebene],

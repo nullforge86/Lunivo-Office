@@ -5,7 +5,9 @@ from writer.funktionen.seitenbereiche import bereichskatalog
 
 
 class SchutzAktionen:
+    """Bedienaktionen des Reiters „Überprüfen“."""
     def bearbeitungEinschraenken(self, k=None):
+        """Bedienaktion »bearbeitung Einschraenken«."""
         if self.w.current_tab() is None:
             return
         self.w.sidebar.bereich_oeffnen(bereichskatalog.SCHUTZ)

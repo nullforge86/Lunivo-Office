@@ -67,6 +67,7 @@ class _Lesefeld(QTextBrowser):
     ``BREITE_HANDBUCH_SPALTE`` (schmal: kleiner Rand). Alle Maße stehen in ``mass``."""
 
     def resizeEvent(self, e):
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self.setViewportMargins(*RAND_KEIN)
         self.raender_setzen()
@@ -180,6 +181,7 @@ class _Handbuch:
     """Baut den Inhalt des Handbuchs (ohne Fenster): Gliederung, Suche und Text, als Ansicht oder für das Fenster."""
 
     def __init__(self, als_ansicht: bool) -> None:
+        """Baut _Handbuch auf."""
         self.als_ansicht = als_ansicht
         self.d = QWidget()
         self.v = _spalte("kein" if als_ansicht else "standard", self.d)
@@ -191,6 +193,7 @@ class _Handbuch:
         self.eintraege: dict[int, QListWidgetItem] = {}                      # Seite → ihr Eintrag in der Gliederung
 
     def bauen(self) -> QWidget:
+        """Handbuchfenster aufbauen."""
         d, nav = self.d, self.nav
         spalten = self.geruest_ansicht() if self.als_ansicht else self.geruest_fenster()
         d.spalten = spalten
@@ -251,6 +254,7 @@ class _Handbuch:
         self.seiten = _hb_seiten(text) if self.als_ansicht else [text]
 
     def seite_zeigen(self, i: int) -> None:
+        """Seite des Handbuchs zeigen."""
         b = self.b
         if self.offen != [i]:
             self.offen[:] = [i]
@@ -274,6 +278,7 @@ class _Handbuch:
                         stellen[t] = stellen[lang]
 
     def gliederung_fuellen(self) -> None:
+        """Inhaltsübersicht füllen."""
         nav, stellen, eintraege, als_ansicht = self.nav, self.stellen, self.eintraege, self.als_ansicht
         ueber_kopf = QListWidgetItem(_t("hilfe.lunivo_writer_ein_raum_fuer_worte_das_ha")); ueber_kopf.setData(Qt.UserRole, "")
         f = ueber_kopf.font(); f.setBold(True); ueber_kopf.setFont(f)
@@ -295,6 +300,7 @@ class _Handbuch:
             eintraege[0] = ueber_kopf
 
     def springe(self, it) -> None:
+        """Zum gewählten Eintrag springen."""
         b = self.b
         t = it.data(Qt.UserRole)
         if t == "":
@@ -347,11 +353,13 @@ def _fuss(d: QDialog, v: RasterSpalte) -> None:
 
 
 def _titel(text: str) -> QLabel:
+    """Überschrift im Hilfefenster."""
     t = QLabel(text); f = t.font(); f.setPointSize(f.pointSize() + SCHRIFT_HILFE_TITEL_PLUS_PT); f.setBold(True); t.setFont(f)
     return t
 
 
 def _dialog(parent, titel: str, breite: int) -> tuple[QDialog, RasterSpalte]:
+    """Hilfefenster anlegen."""
     d = HilfeFenster(parent); d.setWindowTitle(titel)
     if breite: d.setMinimumWidth(breite)
     v = _spalte("fenster", d)
@@ -364,10 +372,12 @@ class _GemeinsameSpalte(QWidget):
     Gemessen wird beim Zeigen, weil erst dann die Schrift der Seite gilt."""
 
     def __init__(self):
+        """Baut _GemeinsameSpalte auf."""
         super().__init__()
         self.beschriftungen: list[QLabel] = []
 
     def showEvent(self, e):
+        """Bereitet den Inhalt beim Anzeigen vor."""
         super().showEvent(e)
         for l in self.beschriftungen:
             l.setMinimumWidth(0)
@@ -396,6 +406,7 @@ def tastenkuerzel_inhalt() -> QWidget:
 
 
 def tastenkuerzel(parent) -> QDialog:
+    """Fenster der Tastenkombinationen."""
     d, v = _dialog(parent, _t("hilfe.tastenkombinationen"), 0)
     v.addWidget(tastenkuerzel_inhalt(), 1)
     _fuss(d, v)
@@ -403,6 +414,7 @@ def tastenkuerzel(parent) -> QDialog:
 
 
 def _erweiterungen_liste() -> list[tuple[bool, str, str, str]]:
+    """Liste der Erweiterungen mit Stand."""
     schriften = [f for f in ("OpenDyslexic", "Lexend", _t("hilfe.atkinson_hyperlegible")) if hat_familie(f)]
     return [(bool(verfuegbar_aus_languagetool()), "LanguageTool", _t("hilfe.gruendlich_pruefen_grammatik_ueber_die_e"), _t("hilfe.ca_386_mb")),
             (bool(piper_da()), _t("hilfe.stimmen_zum_vorlesen"), _t("hilfe.aufgenommene_stimmen_statt_der_blecherne"), _t("hilfe.ca_439_mb")),
@@ -433,6 +445,7 @@ def erweiterungen_inhalt() -> QWidget:
 
 
 def erweiterungen(parent) -> QDialog:
+    """Fenster Erweiterungen."""
     d, v = _dialog(parent, _t("hilfe.erweiterungen"), 0)
     v.addWidget(erweiterungen_inhalt(), 1)
     _fuss(d, v)
@@ -453,6 +466,7 @@ def ueber_inhalt(version: str | None = None) -> QWidget:
 
 
 def ueber(parent, version: str) -> QDialog:
+    """Fenster „Über“."""
     d, v = _dialog(parent, _t("hilfe.ueber_lunivo_writer"), 0)
     v.addWidget(ueber_inhalt(version), 1)
     _fuss(d, v)

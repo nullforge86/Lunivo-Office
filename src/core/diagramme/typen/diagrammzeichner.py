@@ -1,3 +1,4 @@
+"""Zeichnet Diagramme: bereitet die Diagrammdaten auf und ruft den Zeichner der jeweiligen Diagrammart auf."""
 from __future__ import annotations
 from core.geometrie import Rect
 from core.textsatz import FontSpec
@@ -39,6 +40,7 @@ def namen_angewendet(kategorien: list, reihen: dict, ausgeblendet: dict | None, 
 
 
 def _vorbereiten(d: dict) -> dict:
+    """Rohdaten eines Diagramms normalisieren: Vorlage und Art auflösen, Namensquelle und Filter anwenden."""
     art = str(d.get("art") or "saeule_gruppiert")
     farben = d.get("farben")
     if art in VORLAGEN:

@@ -30,7 +30,9 @@ STANDARD_BLATT_MM = (210.0, 297.0)
 
 
 class _Ausgabe:
+    """Gesetztes Dokument für Seitenansicht und Ausgabe."""
     def __init__(self, dokument, versteckt: bool, blasen: BlasenEinstellung | None):
+        """Ausgabe für das Dokument setzen."""
         self.dokument = dokument
         self.layout_opt = {"versteckt": True} if versteckt else None
         self.layout = LayoutEngine(None, self.layout_opt)
@@ -57,6 +59,7 @@ _naechste = [1]
 
 
 def _anlegen(dokument, versteckt: bool = False, blasen: BlasenEinstellung | None = None) -> int:
+    """Ausgabe anlegen und ihre Nummer vergeben."""
     nummer = _naechste[0]
     _naechste[0] += 1
     _AUSGABEN[nummer] = _Ausgabe(dokument, versteckt, blasen)
@@ -91,10 +94,12 @@ def ausgabe_aus_datei(pfad: str) -> int:
 
 
 def ausgabe_schliessen(nummer: int) -> None:
+    """Ausgabe freigeben."""
     _AUSGABEN.pop(nummer, None)
 
 
 def ausgabe_anzahl(nummer: int) -> int:
+    """Anzahl der Seiten der Ausgabe."""
     return len(_AUSGABEN[nummer].erg.seiten)
 
 

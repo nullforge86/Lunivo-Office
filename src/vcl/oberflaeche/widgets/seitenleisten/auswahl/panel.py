@@ -19,7 +19,9 @@ from .zustaende import fuellen
 
 
 class AuswahlBereich(PanelFaehig, QDialog):
+    """Bereich zum Auswählen und Ausblenden von Objekten."""
     def __init__(self, parent=None, ed=None):
+        """Baut AuswahlBereich auf."""
         super().__init__(parent)
         self.ed = ed
         self.daten = daten()
@@ -32,4 +34,5 @@ class AuswahlBereich(PanelFaehig, QDialog):
         self.fuellen()
 
     def fuellen(self) -> None:
+        """Objektliste füllen."""
         fuellen(self)

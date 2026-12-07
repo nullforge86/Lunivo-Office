@@ -43,11 +43,14 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import aendern, daten_d
 
 class EinfuegenObjektBefehle:
     # ---- Einfügen: Illustrationen, Text, Symbole, Tabellen, Seiten ----------------------------------------------------
+    """Befehle zum Einfügen von Objekten (Bilder, Formen, Diagramme, Felder)."""
     def _bild_einfuegen(self, img, alt, art=None, daten=None):
+        """Bild in den Editor einfügen."""
         BE.qimage_einfuegen(self.ed, img, alt, art, daten)
 
 
     def formenGalerie(self, k=None):
+        """Bedienaktion »formen Galerie«."""
         if self.ed:
             self._popup(self.menue_formenKlappe())
 
@@ -67,6 +70,7 @@ class EinfuegenObjektBefehle:
                 m.abschnitt(gruppe)
             for name in formen:
                 def zeichne(p, r, name=name):
+                    """Vorschau einer Form in der Galerie zeichnen."""
                     from PySide6.QtWidgets import QApplication
                     p.setPen(QPen(QApplication.palette().color(QPalette.WindowText), STIFT_BILDCHEN_LINIE)); p.setBrush(Qt.NoBrush)
                     p.drawPath(K.form_pfad(name, QRectF(r).adjusted(2, 3, -2, -3)))
@@ -102,6 +106,7 @@ class EinfuegenObjektBefehle:
 
 
     def zeichnen(self, k=None):
+        """Bedienaktion »zeichnen«."""
         if self.ed:
             d = FormDialog(self.w)
             if d.exec():
@@ -109,6 +114,7 @@ class EinfuegenObjektBefehle:
 
 
     def smartart(self, k=None):
+        """Bedienaktion »smartart«."""
         if self.ed:
             d = SmartArtDialogFoto(self.w)
             if d.exec():
@@ -116,6 +122,7 @@ class EinfuegenObjektBefehle:
 
 
     def smartartText(self, k=None):
+        """Bedienaktion »smartart Text«."""
         if not self.ed:
             return
         daten = daten_der_auswahl(self.ed)
@@ -128,6 +135,7 @@ class EinfuegenObjektBefehle:
 
 
     def menue_smartartLayout(self):
+        """Menü der SmartArt-Layouts."""
         m = MenueListe()
         for e in katalog().galerie:
             m.eintrag(e.name, lambda n=e.schluessel: self.ed and aendern(self.ed, layout=n))
@@ -135,6 +143,7 @@ class EinfuegenObjektBefehle:
 
 
     def menue_smartartFarben(self):
+        """Menü der SmartArt-Farben."""
         m = MenueListe()
         for n, f in katalog().farben.items():
             m.eintrag(n, lambda n=n: self.ed and aendern(self.ed, farben=n), symbol=farbfeld(f[0]))
@@ -142,6 +151,7 @@ class EinfuegenObjektBefehle:
 
 
     def wordart(self, k=None):
+        """Bedienaktion »wordart«."""
         if self.ed:
             d = WordArtDialog(self.w, self.ed.auswahl_text().replace("\u2029", " ").strip() or "Ihr Text")
             if d.exec():
@@ -230,7 +240,9 @@ class EinfuegenObjektBefehle:
         m = RasterAuswahl(self.w, spalten=DECKBLATT_SPALTEN, groesse=QSize(*DECKBLATT_KACHEL), hoehe_max=DECKBLATT_GALERIE_HOEHE)
 
         def zeichner(name):
+            """Zeichenfunktion für die Vorschau eines Deckblatts."""
             def f(p: QPainter, r: QRectF) -> None:
+                """Deckblattvorschau in das Rechteck zeichnen."""
                 p.setPen(QColor(Farbe.LEISTE_RAND)); p.drawRect(r.adjusted(0.5, 0.5, -0.5, -0.5))
                 DB_zeichnen(p, name, r.adjusted(1, 1, -1, -1))
             return f
@@ -276,6 +288,7 @@ class EinfuegenObjektBefehle:
 
 
     def diagramm(self, k=None):
+        """Bedienaktion »diagramm«."""
         if self.ed:
             d = DiagrammDialog(self.w)
             if d.exec():
@@ -283,6 +296,7 @@ class EinfuegenObjektBefehle:
 
 
     def piktogramm(self, k=None):
+        """Bedienaktion »piktogramm«."""
         if self.ed:
             d = PiktogrammDialog(self.w)
             if d.exec():
@@ -292,6 +306,7 @@ class EinfuegenObjektBefehle:
 
 
     def screenshot(self, k=None):
+        """Bedienaktion »screenshot«."""
         if not self.ed:
             return
         antwort = QMessageBox(QMessageBox.Question, "Bildschirmfoto", "Was soll aufgenommen werden?", QMessageBox.NoButton, self.w)
@@ -317,6 +332,7 @@ class EinfuegenObjektBefehle:
 
 
     def _aufnehmen(self, nur_bereich: bool):
+        """Bildschirmfoto aufnehmen, ganz oder als Ausschnitt."""
         pm = QApplication.primaryScreen().grabWindow(0)
         if not nur_bereich:
             self.w.show()
@@ -328,11 +344,13 @@ class EinfuegenObjektBefehle:
 
 
     def _bereich_fertig(self, pm):
+        """Fenster wieder zeigen und den Ausschnitt einfügen."""
         self.w.show()
         self._foto_einfuegen(pm)
 
 
     def _foto_einfuegen(self, pm):
+        """Aufnahme in das Dokument einfügen."""
         ed = getattr(self, "_foto_editor", None)
         try:
             if (ed is None or self.ed is not ed or ed.kennung != getattr(self, "_foto_dokument", None)
@@ -348,6 +366,7 @@ class EinfuegenObjektBefehle:
 
 
     def textfeld(self, k=None):
+        """Bedienaktion »textfeld«."""
         if self.ed:
             from dataclasses import asdict
             FO_einfuegen(self.ed, "textfeld", asdict(FW.textfeld_standard()), 240, 60)
@@ -365,6 +384,7 @@ class EinfuegenObjektBefehle:
 
 
     def textAusDatei(self, k=None):
+        """Bedienaktion »text Aus Datei«."""
         if not self.ed:
             return
         wahl = datei_waehlen(self.w, "Text aus Datei einfügen", self.w.settings.get("last_dir", "") or "", open_filter())
@@ -380,6 +400,7 @@ class EinfuegenObjektBefehle:
 
 
     def formel(self, k=None):
+        """Bedienaktion »formel«."""
         if self.ed:
             d = FormelDialog(self.w)
             if d.exec() and d.eingabe.text().strip():
@@ -387,6 +408,7 @@ class EinfuegenObjektBefehle:
 
 
     def schnelltabelle(self, k=None):
+        """Bedienaktion »schnelltabelle«."""
         if not self.ed:
             return
         m = MenueListe()
@@ -396,6 +418,7 @@ class EinfuegenObjektBefehle:
 
 
     def deckblatt(self, k=None):
+        """Bedienaktion »deckblatt«."""
         if not self.ed:
             return
         d = DeckblattDialog(self.w, self.w.settings.get("benutzer/name", ""))
@@ -404,6 +427,7 @@ class EinfuegenObjektBefehle:
 
 
     def datumUhrzeit(self, k=None):
+        """Bedienaktion »datum Uhrzeit«."""
         if self.ed:
             d = DatumDialog(self.w, self.w.settings.get("einfuegen/datum_sprache", "de_DE") or "de_DE")
             if d.exec() and d.ergebnis():
@@ -421,11 +445,13 @@ class EinfuegenObjektBefehle:
 
 
     def textbaustein(self, k=None):
+        """Bedienaktion »textbaustein«."""
         if self.ed:
             BausteinDialog(self.w, self.ed).exec()
 
 
     def textbausteine(self, k=None):
+        """Bedienaktion »textbausteine«."""
         self.textbaustein()
 
 

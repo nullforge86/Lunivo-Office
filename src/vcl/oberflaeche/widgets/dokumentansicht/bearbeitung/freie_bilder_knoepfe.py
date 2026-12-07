@@ -20,7 +20,9 @@ from vcl.oberflaeche.rendering.formen.bildbearbeitung import bild_aus_datei
 
 
 class FreieBilderKnoepfeMixin:
+    """Knöpfe und Menüs an gewählten Objekten."""
     def _frei_knopf(self, name: str, pos) -> None:
+        """Aktion eines Objektknopfs ausführen."""
         if name == "anker":
             self._frei_anker_menue(pos)
         elif name == "minus":
@@ -67,6 +69,7 @@ class FreieBilderKnoepfeMixin:
         m.popup(pos); self._frei_menue = m
 
     def _frei_anker_ausblenden(self) -> None:
+        """Ankersymbol ausblenden."""
         self._frei_anker_zeigen = False
         self.ansicht.update()
 
@@ -77,13 +80,16 @@ class FreieBilderKnoepfeMixin:
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_absatzformat_anwenden(self.kennung, {}, absatz_ids=[o.anker], ersetzen=True))
 
     def _frei_wirken(self, **teile) -> None:
+        """Formatänderung auf das Objekt anwenden."""
         BL.format_setzen(self, BL.bildlayout_ziel(self), **teile)
 
     def _frei_formstile(self, pos) -> None:
+        """Formstilmenü öffnen."""
         m = self.frei_formstile_menue(self.ansicht)
         m.popup(pos); self._frei_menue = m
 
     def frei_formstile_menue(self, parent=None, ed=None):
+        """Menü der Formstile."""
         return formstile_menue(parent, ed or (lambda: self))       # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
 
     def _frei_formatierung(self, reiter: int = 0) -> None:
@@ -99,10 +105,12 @@ class FreieBilderKnoepfeMixin:
             fenster.objektformat_seitenleiste(1)
 
     def _frei_fuell(self, pos) -> None:
+        """Füllmenü öffnen."""
         m = self.frei_fuell_menue(self.ansicht)
         m.popup(pos); self._frei_menue = m
 
     def frei_fuell_menue(self, parent=None, ed=None):
+        """Menü der Füllungen."""
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
         from PySide6.QtGui import QImage
         m = FuellMenue(parent)
@@ -113,6 +121,7 @@ class FreieBilderKnoepfeMixin:
         m.textur_gewaehlt.connect(lambda k: E()._frei_wirken(fuell={"art": "textur", "key": k}))
 
         def bild():
+            """Bild als Füllung wählen."""
             pfad, _ = Dateifenster.getOpenFileName(E().fenster, "Bild als Füllung", "", BILD_FILTER)
             if pfad:
                 BL.fuellbild_setzen(E(), BL.bildlayout_ziel(E()), bild_aus_datei(pfad, still=True))
@@ -127,10 +136,12 @@ class FreieBilderKnoepfeMixin:
             fenster.objektformat_seitenleiste(0, art)
 
     def _frei_kontur(self, pos) -> None:
+        """Konturmenü öffnen."""
         m = self.frei_kontur_menue(self.ansicht)
         m.popup(pos); self._frei_menue = m
 
     def frei_kontur_menue(self, parent=None, ed=None):
+        """Menü der Konturen."""
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
         m = KonturMenue(parent)
         m.gewaehlt.connect(lambda c: E()._frei_wirken(rand=None) if c is None else E()._frei_wirken(rand_teil={"farbe": c.name(QColor.HexArgb)}))
@@ -147,9 +158,11 @@ class FreieBilderKnoepfeMixin:
 
     # ---- Layout: Popup neben dem Bild und das Fenster ---------------------------------------------------------------------------
     def bild_layout_popup(self, global_pos) -> None:
+        """Layoutoptionen eines Bilds öffnen."""
         self._frei_layout_popup(global_pos)
 
     def _frei_layout_popup(self, global_pos) -> None:
+        """Layoutoptionen anzeigen."""
         z = BL.bildlayout_ziel(self)
         if z is None:
             return

@@ -8,7 +8,9 @@ from framework.schnittstellen.datentypen import Art, Ereignis
 
 
 class Melder:
+    """Verteilt Ereignisse an angemeldete Empfänger nach Art."""
     def __init__(self) -> None:
+        """Melder ohne Empfänger anlegen."""
         self._empfaenger: dict[Art, list[Callable[[Ereignis], None]]] = {}
         self._abos: dict[int, tuple[Art, Callable[[Ereignis], None]]] = {}
         self._naechstes = 1
@@ -27,6 +29,7 @@ class Melder:
             self._empfaenger[abo[0]].remove(abo[1])
 
     def melden(self, ereignis: Ereignis) -> None:
+        """Ereignis an alle Empfänger seiner Art senden."""
         ausgang.pruefe(ereignis, "Ereignis")                      # nie ein Kern-Objekt an die Oberfläche
         for empfaenger in list(self._empfaenger.get(ereignis.art, [])):
             empfaenger(ereignis)

@@ -15,6 +15,7 @@ FESTE_BREITE = frozenset({"zahl"})            # Formen mit fester statt Mindestb
 
 
 def formen(feld: QWidget, form: str) -> QWidget:
+    """Größe der Eingabezeile nach der Form."""
     hoehe, breite = FORMEN[form]
     if hoehe is not None:
         feld.setMinimumHeight(hoehe)

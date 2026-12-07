@@ -35,6 +35,7 @@ class Ueberlagerung:
     def schluessel(self) -> tuple:
         """Wenn sich dieser Wert nicht ändert, bleibt das Überlagerungsbild gleich (die Schreibmarke zählt nicht dazu, sie hat ein eigenes Bild)."""
         def r(x):
+            """Rechteck als vergleichbares Tupel."""
             return (x.x, x.y, x.width, x.height)
         return (self.formatzeichen, tuple((a, r(x), f) for a, x, f in self.markup), tuple((r(x), f) for x, f in self.wellen), tuple(r(x) for x in self.treffer),
                 tuple(r(x) for x in self.flaechen), self.auswahlfarbe, self.gitter, self.textgrenzen, self.lesefokus, self.fokus_absatz_id, self.zeilenfokus,

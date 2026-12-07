@@ -21,7 +21,9 @@ VORGABEN = {"papier": "Weiß", "buchstaben": 0.0, "wort": 0.0, "zeilenluft": 1.0
 
 
 class LesehilfeDialog(PanelFaehig, QDialog):
+    """Dialog der Lesehilfen."""
     def __init__(self, fenster):
+        """Baut LesehilfeDialog auf."""
         super().__init__(fenster)
         self.setWindowTitle("Lesehilfe")
         self.w = fenster
@@ -35,6 +37,7 @@ class LesehilfeDialog(PanelFaehig, QDialog):
         self.felder: dict[str, QComboBox] = {}
 
         def feld(schluessel: str, text: str, eintraege, standard) -> QComboBox:
+            """Auswahlfeld für eine Einstellung."""
             c = Auswahlfeld()
             for anzeige, wert in eintraege:
                 c.addItem(anzeige, wert)
@@ -73,6 +76,7 @@ class LesehilfeDialog(PanelFaehig, QDialog):
         self.show()
 
     def anwenden(self) -> None:
+        """Einstellungen speichern und anwenden."""
         s = self.w.settings
         for k, c in self.felder.items():
             s.set("lesehilfe/" + k, c.currentData())

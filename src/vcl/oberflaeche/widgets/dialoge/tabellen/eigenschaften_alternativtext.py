@@ -11,7 +11,9 @@ _ERKLAERUNG = ("Titel und Beschreibungen bieten alternative, textbasierte Darste
 
 
 class AlternativtextSeite(QWidget):
+    """Reiter Alternativtext."""
     def __init__(self, stand):
+        """Baut AlternativtextSeite auf."""
         super().__init__()
         g = FormularGitter(self)
         g.breit(abschnittstitel("Titel"))
@@ -25,4 +27,5 @@ class AlternativtextSeite(QWidget):
         g.breit(erklaerung)
 
     def werte(self) -> dict:
+        """Titel und Beschreibung."""
         return {"alt_titel": self.titel.text(), "alt_text": self.text.toPlainText()}

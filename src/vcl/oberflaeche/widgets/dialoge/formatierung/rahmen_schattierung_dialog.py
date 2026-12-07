@@ -20,6 +20,7 @@ class RahmenSchattierungDialog(PanelFaehig, QDialog):
     def __init__(self, parent=None, *, rahmen: Linie | None = None, fuell: str | None = None, muster: tuple[str, str] | None = None,
                  seitenrand: dict | None = None, mit_seitenrand: bool = True, fuer: list[str] | None = None, innen_h: bool = True,
                  seite: str = "rahmen"):
+        """Baut RahmenSchattierungDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Rahmen und Schattierung")
         self.resize(*GROESSE_FENSTER_RAHMEN_SCHATTIERUNG)
@@ -51,6 +52,7 @@ class RahmenSchattierungDialog(PanelFaehig, QDialog):
 
     # ---- Ergebnis
     def rahmen(self) -> Linie | None:
+        """Gewählter Absatzrahmen."""
         s = self.p_rahmen.seiten
         return self.p_rahmen.linie_wert().mit_seiten(s) if s else None
 
@@ -59,6 +61,7 @@ class RahmenSchattierungDialog(PanelFaehig, QDialog):
         return self.p_schatt.werte()
 
     def seitenrand(self) -> dict | None:
+        """Gewählter Seitenrahmen."""
         if self.p_rand is None or not self.p_rand.seiten:
             return None
         li = self.p_rand.linie_wert()

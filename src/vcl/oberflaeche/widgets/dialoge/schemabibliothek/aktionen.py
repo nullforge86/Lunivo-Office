@@ -14,11 +14,13 @@ from .zustaende import fuellen, gewaehlt, melden
 
 
 def aktionen(d) -> dict[str, Callable]:
+    """Zuordnung der Knöpfe zu ihren Aktionen."""
     return {"hinzufuegen": partial(_hinzufuegen, d), "umbenennen": partial(_umbenennen, d), "loeschen": partial(_loeschen, d),
             "neu_lesen": partial(_neu_lesen, d)}
 
 
 def _lesen(d, pfad: str) -> bool:
+    """Schema aus Datei in die Bibliothek lesen."""
     d.bibliothek, uri, grund = schemabibliothek.hinzufuegen(d.bibliothek, pfad)
     if grund:
         melden(d, grund)
@@ -28,18 +30,21 @@ def _lesen(d, pfad: str) -> bool:
 
 
 def _hinzufuegen(d) -> None:
+    """Schemadateien wählen und hinzufügen."""
     datei = d.daten["schema_datei"]
     for pfad in datei_waehlen(d, _t(datei["titel"]), "", _t(datei["filter"]))[:1]:
         _lesen(d, pfad)
 
 
 def _neu_lesen(d) -> None:
+    """Gewähltes Schema neu einlesen."""
     schema = gewaehlt(d)
     if schema is not None and _lesen(d, schema.pfad):
         melden(d, _t(d.daten["bibliothek"]["aktualisiert"]))
 
 
 def _umbenennen(d) -> None:
+    """Gewähltes Schema umbenennen."""
     schema = gewaehlt(d)
     if schema is None:
         return
@@ -51,6 +56,7 @@ def _umbenennen(d) -> None:
 
 
 def _loeschen(d) -> None:
+    """Gewähltes Schema entfernen."""
     schema = gewaehlt(d)
     if schema is not None:
         d.bibliothek = schemabibliothek.entfernen(d.bibliothek, schema.uri)

@@ -18,6 +18,7 @@ def index_eintragen(k, e, alle: bool = False) -> int:
     zaehler = [0]
 
     def f(sitz):
+        """Indexeinträge an den Stellen als einen Schritt eintragen."""
         with sitz.gruppe("Indexeintrag"):
             for st in stellen:
                 sitz.index_eintragen(e.text(), e.schalter(), st)
@@ -27,6 +28,7 @@ def index_eintragen(k, e, alle: bool = False) -> int:
 
 
 def index_markieren(k, term: str) -> bool:
+    """Wort als Indexeintrag markieren; wahr, wenn es gelang."""
     s = k.sitzung
     try:
         start, ende = s._bereich_oder_wort(None)

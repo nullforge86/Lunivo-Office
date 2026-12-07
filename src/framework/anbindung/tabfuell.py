@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def fuell() -> Mapping[str, tuple[str, str, str]]:
+    """Füllarten der Tabelle."""
     return fest(_k.FUELL)

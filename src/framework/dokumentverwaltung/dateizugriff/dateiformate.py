@@ -33,10 +33,12 @@ def endung_zum_filter(filter_text: str) -> str | None:
 
 
 def ext(path: str) -> str:
+    """Dateiendung in Kleinbuchstaben."""
     return os.path.splitext(path)[1].lower()
 
 
 def _verschluesselt(path: str) -> bool:
+    """Wahr, wenn die Datei mit Kennwort verschlüsselt ist."""
     try:
         with open(path, "rb") as fh:
             return fh.read(4) == b"\xd0\xcf\x11\xe0"
@@ -45,6 +47,7 @@ def _verschluesselt(path: str) -> bool:
 
 
 def _entschluesseln(path: str, kennwort: str | None, ziel: str) -> None:
+    """Datei mit dem Kennwort entschlüsseln und in die Zieldatei schreiben."""
     if not kennwort:
         raise PasswortNoetig()
     try:
@@ -122,6 +125,7 @@ def _als_docx(path: str, ziel: str) -> str:
 
 
 def _verschluesseln(data: bytes, kennwort: str) -> bytes:
+    """Daten mit dem Kennwort verschlüsseln."""
     try:
         import msoffcrypto
     except ImportError as ex:

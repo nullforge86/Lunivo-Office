@@ -13,6 +13,7 @@ from vcl.oberflaeche.widgets.bausteine.felder.farbwaehler_hilfen import Modell
 class _Flaeche(QWidget):
     """Farbton quer, Sättigung von oben (voll) nach unten (grau)."""
     def __init__(self, modell: Modell):
+        """Baut _Flaeche auf."""
         super().__init__()
         self.m = modell
         self.setFixedSize(*GROESSE_FARBFLAECHE)
@@ -32,6 +33,7 @@ class _Flaeche(QWidget):
         self.update()
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.drawImage(0, 0, self.bild)
@@ -41,7 +43,12 @@ class _Flaeche(QWidget):
         p.end()
 
     def _setze(self, pos) -> None:
+        """Farbton und Sättigung aus der Mausposition."""
         self.m.setze_hsv(h=pos.x() / self.width(), s=1 - pos.y() / (self.height() - 1))
 
-    def mousePressEvent(self, e): self._setze(e.position())
-    def mouseMoveEvent(self, e): self._setze(e.position())
+    def mousePressEvent(self, e):
+        """Reagiert auf das Drücken einer Maustaste."""
+        self._setze(e.position())
+    def mouseMoveEvent(self, e):
+        """Reagiert auf Mausbewegungen."""
+        self._setze(e.position())

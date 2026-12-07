@@ -44,6 +44,7 @@ def messen(engine, text: str, breite: float, font: FontSpec) -> float:
 
 
 def _rund(x: float, y: float, w: float, h: float, rad: float) -> list:
+    """Pfadbefehle für ein Rechteck mit abgerundeten Ecken."""
     k, r, b = rad * _KAPPA, x + w, y + h
     return [("M", x + rad, y), ("L", r - rad, y), ("C", r - rad + k, y, r, y + rad - k, r, y + rad), ("L", r, b - rad), ("C", r, b - rad + k, r - rad + k, b, r - rad, b),
             ("L", x + rad, b), ("C", x + rad - k, b, x, b - rad + k, x, b - rad), ("L", x, y + rad), ("C", x, y + rad - k, x + rad - k, y, x + rad, y), ("Z",)]

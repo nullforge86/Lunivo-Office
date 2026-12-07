@@ -15,6 +15,7 @@ def umschlag_groessen() -> tuple[str, ...]:
 
 
 def umschlag_masse(auftrag: UmschlagAuftrag) -> UmschlagMasse:
+    """Maße und Lage der Umschlagelemente berechnen."""
     lage = kern_serienbrief.umschlag_lage(kern_serienbrief.UmschlagAngaben(**dataclasses.asdict(auftrag)))
     return UmschlagMasse(**dataclasses.asdict(lage))
 

@@ -10,4 +10,5 @@ from writer.werkzeugleisten.seitenhintergrund import SeitenhintergrundZustaende
 
 
 class SeitenhintergrundBandBefehle(SeitenhintergrundAktionen, SeitenhintergrundZustaende, SeitenhintergrundKlappen):
+    """Alle Befehle des Reiters „Seitenhintergrund“."""
     pass

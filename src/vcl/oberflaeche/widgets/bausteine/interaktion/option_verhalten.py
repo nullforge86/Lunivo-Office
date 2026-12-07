@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QAbstractButton, QButtonGroup
 
 def verbinden(option: QAbstractButton, an: bool = False, aktion: Callable[[bool], object] | None = None, aktiv: bool = True,
               gruppe: QButtonGroup | None = None, nummer: int = -1) -> QAbstractButton:
+    """Gruppe, Zustand und Aktion verbinden."""
     if gruppe is not None:
         gruppe.addButton(option, nummer)
     option.setChecked(an)

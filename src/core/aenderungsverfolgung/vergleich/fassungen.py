@@ -26,8 +26,10 @@ def original(dok: Dokument) -> Dokument:
 
 
 def bearbeiter(dok: Dokument) -> list[str]:
+    """Namen aller Bearbeiter von Änderungen im Dokument, sortiert."""
     return sorted({a for _art, a, _z in _stuecke(dok) if a})
 
 
 def zeiten(dok: Dokument) -> list[str]:
+    """Alle Änderungstage (JJJJ-MM-TT) im Dokument, sortiert."""
     return sorted({z[:10] for _art, _a, z in _stuecke(dok) if z})

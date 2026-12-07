@@ -37,6 +37,7 @@ class BildAktionenTeil:
         ergebnis = []
 
         def befehl() -> bool:
+            """Bild in die Zeile einfügen."""
             ergebnis.append(_bearbeiten.kopffuss_bild_einfuegen(ed.kennung, abschnitt, zone, breite, hoehe, roh))
             return ergebnis[0] is not None
         if not ed.ansicht._befehl(befehl) or ergebnis[0] is None:
@@ -82,6 +83,7 @@ class BildAktionenTeil:
                 abbild.hide()
 
     def _bilder_verbergen(self) -> None:
+        """Bildabbilder ausblenden."""
         self._abbild_stand = None
         for abbild in self._abbilder.values():
             abbild.hide()

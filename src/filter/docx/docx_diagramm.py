@@ -10,10 +10,12 @@ _A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 
 
 def _texte(el) -> list[str]:
+    """Texte der Datenpunkte."""
     return ["".join(pt.findtext(_C + "v") or "") for pt in sorted(el.iter(_C + "pt"), key=lambda p: int(p.get("idx") or 0))] if el is not None else []
 
 
 def _zahlen(el) -> list[float]:
+    """Zahlen der Datenpunkte."""
     aus = []
     for t in _texte(el):
         try:
@@ -24,6 +26,7 @@ def _zahlen(el) -> list[float]:
 
 
 def _untertyp(plot) -> str | None:
+    """Untertyp des Diagramms (z. B. gestapelt)."""
     gruppe = (plot.find(_C + "grouping").get("val") if plot.find(_C + "grouping") is not None else "standard")
     art = plot.tag.replace(_C, "")
     if art == "barChart":

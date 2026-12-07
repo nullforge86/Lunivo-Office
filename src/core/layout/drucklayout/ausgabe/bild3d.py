@@ -16,6 +16,7 @@ from core.layout.drucklayout.ausgabe.backend import rgba
 
 # ---- Bausteine ---------------------------------------------------------------------------------------------------------------------
 def _rgb(text, standard: str) -> tuple:
+    """Farbtext in RGB wandeln; bei Fehler der Standardwert."""
     try:
         return tuple(rgba(text or standard)[:3])
     except (ValueError, IndexError, TypeError):
@@ -46,10 +47,12 @@ def tiefe_richtung(dreh: dict | None) -> tuple:
 
 
 def dreht(dreh: dict | None) -> bool:
+    """Wahr, wenn die 3D-Drehung merklich von null abweicht."""
     return bool(dreh) and any(abs(float(dreh.get(k, 0.0))) > 0.01 for k in ("x", "y", "z"))
 
 
 def hat_abschluss(fx: dict | None) -> bool:
+    """Wahr, wenn oben ein Abschluss (Fase) gesetzt ist."""
     return ((((fx or {}).get("d3") or {}).get("oben") or {}).get("art", "keine")) != "keine"
 
 
@@ -59,6 +62,7 @@ def braucht_nachbearbeitung(fx: dict | None) -> bool:
 
 
 def hat_extrusion(fx: dict | None) -> bool:
+    """Wahr, wenn Tiefe oder Kontur der Extrusion gesetzt ist."""
     d3 = (fx or {}).get("d3") or {}
     return float(d3.get("tiefe", 0) or 0) > 0 or float(d3.get("kontur", 0) or 0) > 0
 
@@ -74,6 +78,7 @@ def _einbetten(alpha, w: int, h: int, pad: int) -> bytearray:
 
 
 def _verschoben_zeile(zeile: bytes, sx: int) -> bytes:
+    """Pixelzeile um ``sx`` verschieben."""
     n = len(zeile)
     if sx == 0:
         return zeile
@@ -181,6 +186,7 @@ def extrusion(daten, w: int, h: int, ellipse: bool, d3: dict, dreh: dict | None,
 
 # ---- Oberer Abschluss ---------------------------------------------------------------------------------------------------------------
 def _gradient(stops: list, t: float) -> tuple:
+    """Farbe an der Stelle ``t`` (0 bis 1) im Verlauf."""
     t = max(0.0, min(1.0, t))
     for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
         if t <= p1:
@@ -237,6 +243,7 @@ def abschluss_oben(daten, w: int, h: int, ellipse: bool, ab: dict, sc: float) ->
     maske = bytearray(out[3::4])
 
     def band(aussen, innen):
+        """Bandmaske als Unterschied zweier Masken."""
         return bytearray(max(0, a - i) for a, i in zip(aussen, innen))
     voll = _kombiniert(maske, w, h, rad, min)
     if art == "kreuz":

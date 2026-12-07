@@ -10,9 +10,11 @@ class AuswahlTeil:
 
     @property
     def auswahl(self) -> Auswahl:
+        """Aktuelle Auswahl (Anker und Kopf)."""
         return self._auswahl
 
     def setze_auswahl(self, anker: Position, kopf: Position | None = None) -> None:
+        """Auswahl setzen; ohne Kopf steht die Schreibmarke am Anker."""
         anker = self._pruefe_position(anker)
         kopf = anker if kopf is None else self._pruefe_position(kopf)
         self._auswahl = Auswahl(anker, kopf)
@@ -27,10 +29,12 @@ class AuswahlTeil:
             self._rueck[-1].nach = self._auswahl
 
     def _setze(self, pos: Position) -> None:
+        """Schreibmarke an die Position setzen und das Tippformat verwerfen."""
         self._auswahl = Auswahl(pos, pos)
         self.tippformat = None
 
     def _pruefe_position(self, pos: Position) -> Position:
+        """Position gegen das Dokument prüfen; ungültige Stellen werden als Bearbeitungsfehler gemeldet."""
         pos = Position(*pos)
         a = self._absatz(pos.absatz_id)
         if not 0 <= pos.versatz <= a.laenge:
@@ -38,6 +42,7 @@ class AuswahlTeil:
         return pos
 
     def _absatz(self, absatz_id: int) -> Absatz:
+        """Absatz mit dieser Id; fehlt er, wird ein Bearbeitungsfehler gemeldet."""
         try:
             return self.dokument.absatz(absatz_id)
         except KeyError as e:
@@ -70,6 +75,7 @@ class AuswahlTeil:
         return stuecke
 
     def _ziel_absaetze(self, auswahl: Auswahl | None = None, absatz_ids=None) -> list:
+        """Absätze, auf die eine Operation wirkt: die genannten Ids oder die der Auswahl."""
         if absatz_ids is not None:
             return [self._absatz(i) for i in absatz_ids]
         return [a for a, _v, _b in self._stuecke(*self._bereich(auswahl))]

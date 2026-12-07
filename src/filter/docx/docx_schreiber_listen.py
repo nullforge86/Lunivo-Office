@@ -5,12 +5,15 @@ from filter.docx.docx_schreiber_hilfen import _PLATZHALTER, _PUNKT, _ZAHLENART, 
 
 
 class SchreiberListen:
+    """Schreibt Listen und Nummerierungen in ein DOCX."""
     def _numbering_teil(self):
+        """Teil der Nummerierung im Dokument."""
         if self._numbering is None:
             self._numbering = self.d.part.numbering_part.element
         return self._numbering
 
     def _abstrakte_liste(self, lid: int) -> int:
+        """Abstrakte Listendefinition zur Liste."""
         from lxml import etree
         from docx.oxml.ns import qn
         if lid in self.abstrakt:
@@ -42,6 +45,7 @@ class SchreiberListen:
         return nr
 
     def _num(self, lid: int, neu_bei: int | None = None) -> int:
+        """Nummerierungsinstanz der Liste; optional mit Neubeginn."""
         from lxml import etree
         from docx.oxml.ns import qn
         if lid in self.listen_num and neu_bei is None:

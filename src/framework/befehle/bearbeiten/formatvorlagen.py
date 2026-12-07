@@ -31,6 +31,7 @@ def _absaetze_mit(dok, name: str) -> list:
 def vorlage_stellen(kennung: int, name: str) -> tuple[tuple[int, int], ...]:
     """(von, bis) im Rohtext für jeden Absatz mit der Vorlage ``name``."""
     def suchen(s):
+        """Stellen aller Absätze mit der Vorlage."""
         stellen = gehe_zu_stellen(s.dokument)
         return tuple((stellen[a.id], stellen[a.id] + a.laenge) for a in _absaetze_mit(s.dokument, name))
     return lesen(kennung, suchen) or ()
@@ -39,6 +40,7 @@ def vorlage_stellen(kennung: int, name: str) -> tuple[tuple[int, int], ...]:
 def vorlage_formate_entfernen(kennung: int, name: str) -> int:
     """Nimmt allen Absätzen mit der Vorlage ``name`` die Vorlage und die direkte Formatierung (ein Rückgängig-Schritt). → Zahl der Absätze."""
     def tun(s):
+        """Formate der Vorlage von den Absätzen entfernen."""
         ziele = _absaetze_mit(s.dokument, name)
         if not ziele:
             return 0
@@ -62,6 +64,7 @@ def tabs_als_text(stopps: tuple[Tabstopp, ...]) -> str:
 
 
 def tabs_aus_text(text: str | None) -> tuple[Tabstopp, ...]:
+    """Tabstopps aus gespeichertem Text."""
     return tuple(_aus_text(text))
 
 

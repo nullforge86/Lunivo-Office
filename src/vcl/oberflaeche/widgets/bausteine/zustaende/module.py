@@ -9,6 +9,7 @@ from typing import NamedTuple
 
 
 class Modul(NamedTuple):
+    """Angemeldetes Modul mit Titel, Bauer und Rang."""
     schluessel: str
     titel: str
     bauer: object
@@ -19,8 +20,10 @@ _REGISTER: dict[str, dict[str, Modul]] = {}
 
 
 def anmelden(bereich: str, schluessel: str, titel: str, bauer, rang: int = 100) -> None:
+    """Modul in einem Bereich anmelden."""
     _REGISTER.setdefault(bereich, {})[schluessel] = Modul(schluessel, titel, bauer, rang)
 
 
 def liste(bereich: str) -> list[Modul]:
+    """Module des Bereichs nach Rang."""
     return sorted(_REGISTER.get(bereich, {}).values(), key=lambda m: (m.rang, m.schluessel))

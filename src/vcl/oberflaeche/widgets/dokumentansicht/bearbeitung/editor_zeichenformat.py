@@ -20,7 +20,9 @@ def _hex(farbe) -> str | None:
 
 class ZeichenformatTeil:
     # ---- Format an der Schreibmarke ------------------------------------------------------------------------------------------------------
+    """Zeichenformatierung des Editors."""
     def _absatz_an_marke(self):
+        """Absatz an der Schreibmarke."""
         return _bearbeiten.dok_absatz_an_marke(self.kennung)
 
     def _zeichen(self) -> dict:
@@ -36,6 +38,7 @@ class ZeichenformatTeil:
 
     # ---- Zeichenformat ----------------------------------------------------------------------------------------------------------------------
     def _zf(self, aenderung: dict) -> None:
+        """Zeichenformat anwenden."""
         kf = self._kf()
         if kf is not None:                                      # die Schreibmarke steht im Kopf-/Fußfeld: das Format gilt der Zeile
             kf.format_anwenden(aenderung)
@@ -43,35 +46,45 @@ class ZeichenformatTeil:
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_zeichenformat_anwenden(self.kennung, aenderung))
 
     def fett_umschalten(self, an: bool) -> None:
+        """Fett schalten."""
         self._zf({"fett": True if an else None, "gewicht": None})
 
     def kursiv_umschalten(self, an: bool) -> None:
+        """Kursiv schalten."""
         self._zf({"kursiv": True if an else None})
 
     def unterstrichen_umschalten(self, an: bool) -> None:
+        """Unterstreichung schalten."""
         self._zf({"unterstrichen": True if an else None, "unter_art": None})
 
     def durchgestrichen_umschalten(self, an: bool) -> None:
+        """Durchstreichung schalten."""
         self._zf({"durchgestrichen": True if an else None})
 
     def hoch_tief_setzen(self, art) -> None:
+        """Hoch- oder tiefstellen."""
         self._zf({"hoch_tief": {"sup": "hoch", "sub": "tief"}.get(art)})
 
     def schriftart_setzen(self, familie: str) -> None:
+        """Schriftart setzen."""
         self._zf({"schrift": familie})
 
     def schriftgroesse_setzen(self, pt: float) -> None:
+        """Schriftgröße setzen."""
         if pt > 0:
             self._zf({"groesse_pt": float(pt)})
 
     def schriftgroesse_aendern(self, delta: float) -> None:
+        """Schriftgröße schrittweise ändern."""
         aktuell = float(self._zeichen().get("groesse_pt") or STANDARD_PT)
         self.schriftgroesse_setzen(max(1.0, min(400.0, aktuell + delta)))
 
     def textfarbe_setzen(self, farbe) -> None:
+        """Textfarbe setzen."""
         self._zf({"farbe": _hex(farbe)})
 
     def hervorhebung_setzen(self, farbe) -> None:
+        """Hervorhebungsfarbe setzen."""
         self._zf({"marker": _hex(farbe)})
 
     def grossschreibung_setzen(self, art: str) -> None:
@@ -79,9 +92,11 @@ class ZeichenformatTeil:
         self._zf({"kapitaelchen": True if art == "kapitaelchen" else None, "grossbuchstaben": True if art == "gross" else None})
 
     def zeichenabstand_setzen(self, px: float) -> None:
+        """Zeichenabstand setzen."""
         self._zf({"zeichenabstand": float(px) if px else None, "zeichenabstand_art": 1 if px else None})
 
     def formatierung_loeschen(self) -> None:
+        """Zeichenformatierung entfernen."""
         kf = self._kf()
         if kf is not None:
             kf.format_loeschen()
@@ -100,12 +115,15 @@ class ZeichenformatTeil:
 
     # ---- Umriss, versteckter Text, Format übertragen ---------------------------------------------------------------------------------
     def zeichenumriss_setzen(self, an: bool) -> None:
+        """Zeichenkontur schalten."""
         self._zf({"effekt": {"kontur": True} if an else None})
 
     def ist_versteckt(self) -> bool:
+        """Wahr bei verstecktem Text."""
         return bool(self._zeichen().get("versteckt"))
 
     def versteckt_setzen(self, an: bool) -> None:
+        """Text verstecken oder zeigen."""
         self._zf({"versteckt": True if an else None})
 
     def format_aufnehmen(self) -> dict:

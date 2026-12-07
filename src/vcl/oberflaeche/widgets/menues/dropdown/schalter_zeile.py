@@ -13,9 +13,11 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import KippSchalter
 
 
 class SchalterZeile(QWidget):
+    """Menüzeile mit Schalter."""
     umgeschaltet = Signal(bool)
 
     def __init__(self, text: str, an: bool, symbol: QIcon | None = None, parent=None):
+        """Baut SchalterZeile auf."""
         super().__init__(parent)
         h = _reihe("standard", self); h.setContentsMargins(ABSTAND_MITTEL, DROPDOWN_ZEILE_PAD_V, ABSTAND_MITTEL, DROPDOWN_ZEILE_PAD_V); h.setSpacing(ABSTAND_BLOCK)
         self.symbol = QLabel(); self.symbol.setFixedWidth(ICON_NORMAL)
@@ -29,6 +31,7 @@ class SchalterZeile(QWidget):
         self.setCursor(Qt.PointingHandCursor)
 
     def an(self) -> bool:
+        """Wahr, wenn eingeschaltet."""
         return self.schalter.isChecked()
 
     def an_setzen(self, an: bool) -> None:
@@ -37,6 +40,7 @@ class SchalterZeile(QWidget):
             self.schalter.blockSignals(True); self.schalter.setChecked(an); self.schalter.blockSignals(False); self.schalter.update()
 
     def mousePressEvent(self, e) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         if e.button() == Qt.LeftButton and self.isEnabled():
             self.schalter.toggle()
         else:

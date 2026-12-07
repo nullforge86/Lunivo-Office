@@ -32,6 +32,7 @@ def themenwoerter() -> dict[str, frozenset]:
 
 
 def thema_woerter(name: str) -> frozenset:
+    """Wörter eines Themas; leer, wenn es unbekannt ist."""
     return themenwoerter().get(name, frozenset())
 
 
@@ -44,6 +45,7 @@ def thema_aufnehmen(woerter) -> None:
 
 
 def _liste() -> list[str]:
+    """Sortierte Wortliste beim ersten Gebrauch aufbauen."""
     global _SORTIERT
     if _SORTIERT is None:
         _SORTIERT = sorted(set(lade_woerter()) | _EXTRA)
@@ -52,6 +54,7 @@ def _liste() -> list[str]:
 
 def faengt_an_mit(anfang: str, hoechstens: int = 8, gelernt: dict | None = None,
                   thema: frozenset = frozenset()) -> list[str]:
+    """Wörter für Texteingabevorschläge, die mit dem Anfang beginnen."""
     a = str(anfang).lower()
     if len(a) < 3 or len(a) > 20:
         return []

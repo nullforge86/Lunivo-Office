@@ -10,6 +10,7 @@ _VML_FARBEN = {"silver": "#c0c0c0", "gray": "#808080", "grey": "#808080", "black
 
 
 def ist_wasserzeichen(pict) -> bool:
+    """Wahr, wenn das Bild ein Wasserzeichen ist."""
     return any((s.get("id") or "").startswith("PowerPlusWaterMarkObject") for s in _x(pict, ".//v:shape"))
 
 

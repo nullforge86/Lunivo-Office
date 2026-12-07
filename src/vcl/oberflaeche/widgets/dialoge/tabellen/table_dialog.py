@@ -10,6 +10,7 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import knopfzeile
 
 
 def _titel(text: str, feld) -> QLabel:
+    """Beschriftung, die mit dem Feld verbunden ist."""
     t = QLabel(text); t.setBuddy(feld)
     return t
 
@@ -19,6 +20,7 @@ class TableDialog(PanelFaehig, QDialog):
     ``vorgabe``: (Spalten, Zeilen) aus den Einstellungen; ``speichern.isChecked()`` sagt dem Aufrufer, ob er sie merken soll."""
 
     def __init__(self, parent=None, vorgabe: tuple[int, int] = (5, 2)):
+        """Baut TableDialog auf."""
         from PySide6.QtWidgets import QButtonGroup, QRadioButton
         super().__init__(parent)
         self.setWindowTitle("Tabelle einfügen")

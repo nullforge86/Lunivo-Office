@@ -47,7 +47,9 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_GROSS #
 
 
 class ObjektBedienung:
+    """Auswählen, Verschieben und Skalieren freier Objekte mit der Maus."""
     def _objekt_init(self) -> None:
+        """Zustand der Objektbedienung anlegen."""
         self.gewaehltes_objekt: int | None = None  # frei positioniertes Objekt (Id)
         self._objekt_zug = None                    # laufendes Ziehen (Verschieben, Größe, Drehen)
         self.objekt_geaendert = None               # Rückruf(Id, Seitenindex, Rechteck) nach Verschieben oder Größe ändern
@@ -92,10 +94,12 @@ class ObjektBedienung:
         return None
 
     def _rahmen(self, sel) -> Rechteck:
+        """Rahmen des Objekts, beim Ziehen der vorläufige."""
         zug = self._objekt_zug
         return zug["rect"] if zug is not None and zug.get("id") == sel[1] else sel[3]
 
     def _ansicht_punkt(self, seite: int, x: float, y: float) -> tuple:
+        """Seitenpunkt in Ansichtskoordinaten."""
         blatt = self.blatt(seite)
         return blatt.left() + x * self.zoom, blatt.top() + y * self.zoom
 
@@ -107,11 +111,13 @@ class ObjektBedienung:
 
     @staticmethod
     def _griffe(r) -> dict:
+        """Lage der Griffe am Rahmen."""
         mx, my = r.x + r.width / 2, r.y + r.height / 2
         return {"nw": (r.x, r.y), "n": (mx, r.y), "ne": (r.right, r.y), "e": (r.right, my), "se": (r.right, r.bottom), "s": (mx, r.bottom),
                 "sw": (r.x, r.bottom), "w": (r.x, my)}
 
     def _griffe_ansicht(self, sel) -> dict:
+        """Griffe in Ansichtskoordinaten."""
         r = self._rahmen(sel)
         aus = {n: self._ansicht_punkt(sel[2], gx, gy) for n, (gx, gy) in self._griffe(r).items()}
         if sel[0] == "frei":
@@ -132,6 +138,7 @@ class ObjektBedienung:
         return None
 
     def _punktemodus(self) -> bool:
+        """Wahr, wenn Freiformpunkte bearbeitet werden."""
         return bool(self.freiform_aktiv is not None and self.freiform_aktiv())
 
     # ---- Schaltflächen ---------------------------------------------------------------------------------------------------------------
@@ -148,6 +155,7 @@ class ObjektBedienung:
         return [(n, z, h, QRectF(x, oben + i * (KNOPF + 3.0), KNOPF, KNOPF)) for i, (n, z, h) in enumerate(liste)]
 
     def knopf_bei(self, pos, sel=None):
+        """Griff an der Position."""
         sel = sel or self._auswahl_objekt()
         if sel is None or self._objekt_zug is not None or self._punktemodus():
             return None
@@ -292,6 +300,7 @@ class ObjektBedienung:
         return False
 
     def objekt_maus_bewegen(self, ev) -> bool:
+        """Ziehen eines Objekts verfolgen."""
         zug = self._objekt_zug
         pos = ev.position()
         if zug is None:
@@ -360,6 +369,7 @@ class ObjektBedienung:
         return True
 
     def objekt_maus_loslassen(self, ev) -> bool:
+        """Ziehen abschließen."""
         zug, self._objekt_zug = self._objekt_zug, None
         if zug is None:
             return False

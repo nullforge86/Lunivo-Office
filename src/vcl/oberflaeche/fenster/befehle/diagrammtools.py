@@ -32,6 +32,7 @@ def _nummer(k, nr) -> int:
 
 class DiagrammToolsBefehle:
     # ==== Hilfen =====================================================================================================================
+    """Befehle des Reiters Diagrammtools."""
     def _dg(self) -> dict | None:
         """Die Daten des gewählten Diagramms (Kopie) oder None."""
         return daten_lesen(self.ed, "diagramm") if self.ed else None
@@ -81,6 +82,7 @@ class DiagrammToolsBefehle:
 
     # ==== Schnelllayout, Farben, Elemente, Stile =====================================================================================
     def menue_diagrammSchnelllayout(self):
+        """Menü der Schnelllayouts für Diagramme."""
         m = MenueListe()
         for name, kw in SCHNELLLAYOUTS:
             m.eintrag(name, lambda kw=kw: self._dg_set(**kw))
@@ -130,6 +132,7 @@ class DiagrammToolsBefehle:
         return self._dg_set(elemente={**(d.get("elemente") or {}), name: neu})
 
     def _element_an(self, name: str) -> bool:
+        """Wahr, wenn das Diagrammelement eingeblendet ist."""
         w = elemente_wirksam(self._dg() or {})[name]
         return w != "aus" if name == "legende" else bool(w)
 
@@ -137,17 +140,29 @@ class DiagrammToolsBefehle:
         """Für die Liste „Diagrammelemente“: [(Name, Anzeigename, Haken)] in der Reihenfolge der Vorlage."""
         return [(n, element_namen()[n], self._element_an(n)) for n in elemente()]
 
-    def diagrammTitel(self, k=None): self._dg_set(titel_an=not (self._dg() or {}).get("titel_an", True))
+    def diagrammTitel(self, k=None):
+        """Bedienaktion »diagramm Titel«."""
+        self._dg_set(titel_an=not (self._dg() or {}).get("titel_an", True))
 
-    def an_diagrammTitel(self): return bool((self._dg() or {}).get("titel_an", True))
+    def an_diagrammTitel(self):
+        """Schaltzustand von »diagramm Titel«: Wahr, wenn eingeschaltet."""
+        return bool((self._dg() or {}).get("titel_an", True))
 
-    def diagrammLegende(self, k=None): self._dg_set(legende=not (self._dg() or {}).get("legende", True))
+    def diagrammLegende(self, k=None):
+        """Bedienaktion »diagramm Legende«."""
+        self._dg_set(legende=not (self._dg() or {}).get("legende", True))
 
-    def an_diagrammLegende(self): return bool((self._dg() or {}).get("legende", True))
+    def an_diagrammLegende(self):
+        """Schaltzustand von »diagramm Legende«: Wahr, wenn eingeschaltet."""
+        return bool((self._dg() or {}).get("legende", True))
 
-    def diagrammBeschriftungen(self, k=None): self._dg_set(labels=not (self._dg() or {}).get("labels", False))
+    def diagrammBeschriftungen(self, k=None):
+        """Bedienaktion »diagramm Beschriftungen«."""
+        self._dg_set(labels=not (self._dg() or {}).get("labels", False))
 
-    def an_diagrammBeschriftungen(self): return bool((self._dg() or {}).get("labels", False))
+    def an_diagrammBeschriftungen(self):
+        """Schaltzustand von »diagramm Beschriftungen«: Wahr, wenn eingeschaltet."""
+        return bool((self._dg() or {}).get("labels", False))
 
     def diagrammStil(self, k=None, nr=None):
         """Diagrammstil ``nr`` (Nummer in ``diagramm.STILE``, Liste: ``diagramm.stile_liste()``)."""

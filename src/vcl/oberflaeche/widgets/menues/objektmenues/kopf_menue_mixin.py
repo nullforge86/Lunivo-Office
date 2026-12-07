@@ -18,13 +18,16 @@ from .linien_voreinstellungen import linien_bild, linien_menue, linien_schluesse
 
 
 def _hex(farbe: str | None) -> str:
+    """Farbe als Hexwert."""
     return QColor(farbe).name() if farbe else ""
 
 
 class KopfMenueMixin:
+    """Aufklappmenüs für Füllung und Linie im Panelkopf."""
     KOPF_MENUES = True
 
     def _kopf_menues_bauen(self) -> None:
+        """Kopfmenüs anlegen."""
         if not self.KOPF_MENUES:
             return
         self.kopf_fuell = KopfDropdown(lambda p: fuell_menue(p, self._fuell_schluessel()))
@@ -37,6 +40,7 @@ class KopfMenueMixin:
 
     # ---- Wahl im Popup → Felder des Abschnitts -------------------------------------------------------------------------------
     def _fuell_voreinstellung(self, schluessel: str) -> None:
+        """Füllvoreinstellung anwenden."""
         art, _, wert = schluessel.partition(":")
         if not schluessel:
             self.fuellung_waehlen("keine")
@@ -51,6 +55,7 @@ class KopfMenueMixin:
         self._neu()
 
     def _linien_voreinstellung(self, schluessel: str) -> None:
+        """Linienvoreinstellung anwenden."""
         if not schluessel:
             self.k_keine.setChecked(True)
         else:
@@ -62,6 +67,7 @@ class KopfMenueMixin:
 
     # ---- aktuelles Ergebnis ----------------------------------------------------------------------------------------------------
     def _fuell_spec(self) -> dict:
+        """Aktuelle Füllung."""
         if self.r_auto.isChecked():
             return {}
         if self.r_keine.isChecked():
@@ -75,12 +81,14 @@ class KopfMenueMixin:
         return {"art": "farbe", "farbe": self.farbe.farbe}
 
     def _fuell_schluessel(self) -> str:
+        """Schlüssel der aktuellen Füllung."""
         s = self._fuell_spec()
         art = s.get("art")
         return {"farbe": f"farbe:{_hex(s.get('farbe'))}", "graduell": f"graduell:{_hex(s.get('dunkel'))}", "muster": f"muster:{s.get('key')}",
                 "textur": f"textur:{s.get('key')}"}.get(art, "")
 
     def _linien_spec(self) -> dict:
+        """Aktuelle Linie."""
         if self.k_keine.isChecked():
             return {"art": "keine"}
         farbe = (self.kv1.farbe if self.k_verlauf.isChecked() else self.k_farbe.farbe) or Farbe.GRAU
@@ -89,17 +97,20 @@ class KopfMenueMixin:
                 "breite": 0.75 if auto else self._k_breite(), "farbe": farbe}
 
     def _linien_schluessel(self) -> str:
+        """Schlüssel der aktuellen Linie."""
         if not self.k_linie.isChecked():
             return ""
         s = self._linien_spec()
         return linien_schluessel(s["art"], s["form"], s["breite"])
 
     def _kopf_aktualisieren(self) -> None:
+        """Symbole im Kopf nachführen."""
         if not getattr(self, "kopf_fuell", None):
             return
         self.kopf_fuell.setSymbol(QIcon(fuell_bild(self._fuell_spec(), KopfDropdown.SYMBOL)))
         self.kopf_linie.setSymbol(QIcon(linien_bild(self._linien_spec(), KopfDropdown.SYMBOL)))
 
     def _felder_zeigen(self) -> None:
+        """Felder zeigen und Kopf nachführen."""
         super()._felder_zeigen()
         self._kopf_aktualisieren()

@@ -154,17 +154,21 @@ def assistent_normiert(a: JsonObjekt) -> KiAssistent:
 
 
 def _anbieter_von(e: JsonObjekt) -> KiAnbieter:
+    """KI-Anbieter aus gespeicherten Werten."""
     return KiAnbieter(str(e.get("id") or ""), str(e.get("name") or ""), str(e.get("url") or ""), str(e.get("schluessel") or ""),
                       str(e.get("modell") or ""), tuple(e.get("verwendungFuer") or ()))
 
 
 def _server_von(e: JsonObjekt) -> McpServer:
+    """MCP-Server aus gespeicherten Werten."""
     return McpServer(str(e.get("id") or ""), str(e.get("name") or ""), str(e.get("befehl") or ""), bool(e.get("an")))
 
 
 # ---------------------------------------------------------------- Konfiguration (mit Schlüsseln, 0600)
 class KIKonfig:
+    """Gespeicherte KI-Einstellungen: Anbieter, Modelle, Einwilligungen, Websuche, Dokumentsuche, MCP-Server und Assistenten."""
     def __init__(self, pfad: str):
+        """Einstellungen aus der Datei laden oder mit Vorgaben anlegen."""
         self.pfad = pfad
         self.d = {"modell": "claude-opus-5", "sprache": "Englisch", "empfaenger": "egal", "zettel": "",
                   "apiKey": "", "anbieter": [], "aufgaben": {"uebersetzung": AUTO_MARKE}, "kosten": 0.0, "claude_erlaubt": False, "einwilligungen": [], "assistenten": [], "assistenten_dauerbetrieb": False, "chat": {}, "mcp": [], "websuche": {}, "dokumentsuche": {}}
@@ -177,6 +181,7 @@ class KIKonfig:
             self.d["chat"] = {**self.d["chat"], "werkzeuge": "fragen"}       # beim Start immer „fragen“
 
     def speichern(self) -> None:
+        """Einstellungen sicher in die Datei schreiben (nur für den Benutzer lesbar)."""
         tmp = self.pfad + ".tmp"
         fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
@@ -184,9 +189,12 @@ class KIKonfig:
         os.replace(tmp, self.pfad)
         os.chmod(self.pfad, 0o600)
 
-    def __getitem__(self, k): return self.d[k]
+    def __getitem__(self, k):
+        """Wert der Einstellung ``k``."""
+        return self.d[k]
 
     def setze(self, k, v) -> None:
+        """Wert setzen und sofort speichern."""
         self.d[k] = v
         self.speichern()
 
@@ -202,6 +210,7 @@ class KIKonfig:
         return tuple(r)
 
     def _einwilligungen_setzen(self, liste) -> None:
+        """Liste der Einwilligungen speichern."""
         self.setze("einwilligungen", [{"anbieter": e.anbieter, "umfang": e.umfang, "seit": e.seit} for e in liste])
 
     def hat_einwilligung(self, anbieter: str, umfang: str = "auszug") -> bool:
@@ -210,6 +219,7 @@ class KIKonfig:
         return any(e.anbieter == anbieter and e.umfang in gebraucht for e in self.einwilligungen())
 
     def einwilligung_geben(self, anbieter: str, umfang: str) -> None:
+        """Einwilligung für Anbieter und Umfang vermerken, mit Zeitpunkt."""
         import time
         rest = [e for e in self.einwilligungen() if not (e.anbieter == anbieter and e.umfang == umfang)]
         self._einwilligungen_setzen(rest + [Einwilligung(anbieter, umfang, time.strftime("%Y-%m-%d"))])
@@ -217,6 +227,7 @@ class KIKonfig:
     def einwilligung_widerrufen(self, anbieter: str | None = None, umfang: str | None = None) -> None:
         """Ohne Angaben: alle. Mit ``anbieter`` (und ``umfang``): nur diese."""
         def trifft(e: Einwilligung) -> bool:
+            """Wahr, wenn die Einwilligung zum Widerruf passt."""
             return anbieter is None or (e.anbieter == anbieter and (umfang is None or e.umfang == umfang))
         self._einwilligungen_setzen([e for e in self.einwilligungen() if not trifft(e)])
 
@@ -234,12 +245,14 @@ class KIKonfig:
         return None if e is None else _anbieter_von(e)
 
     def anbieter_hinzufuegen(self, name, url, schluessel, modell, verwendung=None) -> KiAnbieter:
+        """Eigenen KI-Anbieter anlegen; liefert seine Kennung."""
         import uuid
         e = {"id": "p" + uuid.uuid4().hex[:8]}
         self.d["anbieter"].append(e)
         return self.anbieter_aktualisieren(e["id"], name, url, schluessel, modell, verwendung)
 
     def anbieter_aktualisieren(self, id_, name, url, schluessel, modell, verwendung=None) -> KiAnbieter | None:
+        """Angaben eines eigenen KI-Anbieters ändern."""
         e = self._anbieter(id_)
         if e is None:
             return None
@@ -260,6 +273,7 @@ class KIKonfig:
         return ChatOptionen(**{f.name: werte[f.name] for f in dataclasses.fields(ChatOptionen)})
 
     def websuche_optionen(self) -> WebsucheOptionen:
+        """Einstellungen der Websuche mit Vorgaben für Fehlendes."""
         werte = {**WEBSUCHE_VORGABE, **(self.d.get("websuche") or {})}
         return WebsucheOptionen(**{f.name: werte[f.name] for f in dataclasses.fields(WebsucheOptionen)})
 
@@ -270,13 +284,16 @@ class KIKonfig:
                                      max(1, min(10, int(o.get("anzahl") or DOKUMENTENSUCHE_VORGABE["anzahl"]))))
 
     def dokumentsuche_setzen(self, **teile) -> None:
+        """Einstellungen der Dokumentsuche ändern und speichern."""
         self.d["dokumentsuche"] = {**(self.d.get("dokumentsuche") or {}), **teile}
         self.speichern()
 
     def dokumentindex_pfad(self) -> str:
+        """Pfad der Dokumentindex-Datei neben der Konfiguration."""
         return os.path.join(os.path.dirname(os.path.abspath(self.pfad)), "dokumentindex.sqlite")
 
     def websuche_setzen(self, **teile) -> None:
+        """Einstellungen der Websuche ändern und speichern."""
         self.d["websuche"] = {**(self.d.get("websuche") or {}), **teile}
         self.speichern()
 
@@ -309,14 +326,17 @@ class KIKonfig:
         return self.mcp_speichern(alt["id"] if alt else None, self.SUCHDIENST_NAME, befehl, True)
 
     def mcp_entfernen(self, id_: str) -> None:
+        """MCP-Server entfernen."""
         self.d["mcp"] = [m for m in self.d["mcp"] if m["id"] != id_]
         self.speichern()
 
     def chat_setzen(self, **teile) -> None:
+        """Chat-Einstellungen ändern und speichern."""
         self.d["chat"] = {**(self.d.get("chat") or {}), **teile}
         self.speichern()
 
     def aufgabe_setzen(self, aufgabe: str, modell: str) -> None:
+        """Modell für eine Aufgabe festlegen."""
         if modell:
             self.d["aufgaben"][aufgabe] = modell
         else:
@@ -358,10 +378,12 @@ class KIKonfig:
         return tuple(assistent_normiert(a) for a in self.d["assistenten"] if art is None or a.get("art", "aktion") == art)
 
     def assistent_entfernen(self, id_: str) -> None:
+        """Assistent entfernen."""
         self.d["assistenten"] = [a for a in self.d["assistenten"] if a["id"] != id_]
         self.speichern()
 
     def anbieter_entfernen(self, id_: str) -> None:
+        """Anbieter entfernen und Aufgaben, die ihn nutzten, zurücksetzen."""
         self.d["anbieter"] = [a for a in self.d["anbieter"] if a["id"] != id_]
         for aufgabe, m in list(self.d["aufgaben"].items()):      # eine Zuweisung auf den gelöschten Anbieter fällt auf „Standard“
             if m == EIGEN_MARKE + id_:

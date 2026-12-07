@@ -24,6 +24,7 @@ def weitere_farben_unter(parent, fertig, start=None, titel: str = "Farbe") -> No
     d = FarbenDialog(parent, start, titel)
 
     def ok() -> None:
+        """Gewählte Farbe übernehmen."""
         c = d.farbe()
         F.zuletzt_merken(c.name())
         fertig(c)
@@ -108,15 +109,18 @@ class FarbPalette(MenueListe):
 
     @staticmethod
     def _titel_zeile(text: str) -> QLabel:
+        """Überschrift in der Palette."""
         l = QLabel(text)
         hinweis_stil(l, zusatz="font-size: " f"{SCHRIFT_GRUPPENTITEL_PX}" "px; padding-top: " f"{PADDING_PALETTE_TITEL_OBEN}" ";")
         return l
 
     @staticmethod
     def _keine_symbol() -> QIcon:
+        """Symbol für „keine Farbe“."""
         return symbole.symbolbild("ban", ICON_KLEIN)
 
     def _raster(self, zeilen: list[list[str]]) -> QLayout:
+        """Farbraster aufbauen."""
         g = kachel_gitter((), 1, abstand=ABSTAND_ENG, oben_links=True)
         for z, zeile in enumerate(zeilen):
             for s, farbe in enumerate(zeile):
@@ -139,5 +143,6 @@ class FarbPalette(MenueListe):
             self.gewaehlt.emit(c)
 
     def _weitere(self) -> None:
+        """Dialog „Weitere Farben“ öffnen."""
         self.close()
         weitere_farben_unter(self.parentWidget(), self.gewaehlt.emit, self._start, self._titel)

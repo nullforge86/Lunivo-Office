@@ -41,6 +41,7 @@ def meta(art: str, name: str = "", platzhalter: str = "", beschriftung: str = ""
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
@@ -48,6 +49,7 @@ def _geschuetzt(aenderung):
     """Die Änderung für den Anschluss des Editors: ``True``, wenn sie ausgeführt ist; ``False``, wenn der Kern sie ablehnt."""
 
     def tat(sitzung) -> bool:
+        """Änderung ausführen; Wahr bei Erfolg."""
         try:
             aenderung(sitzung)
         except BearbeitungsFehler:

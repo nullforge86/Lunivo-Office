@@ -1,3 +1,4 @@
+"""Farbpalette und Farbsymbole."""
 from __future__ import annotations
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QIcon, QPixmap
@@ -16,6 +17,7 @@ def weitere_farben(parent, start=None, titel: str = "Farbe") -> QColor | None:
 
 
 def farb_symbol(farbe: str | None, groesse: int = 14) -> QIcon:
+    """Quadratisches Farbsymbol."""
     pm = QPixmap(groesse, groesse)
     pm.fill(QColor(farbe) if farbe else Qt.transparent)
     return QIcon(pm)

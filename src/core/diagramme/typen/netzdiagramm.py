@@ -10,6 +10,7 @@ from core.layout.drucklayout.ausgabe import Zeichenlauf, reihenfarbe
 
 # ---- Netz (Radar) -------------------------------------------------------------------------------------------------------------
 def netz_zeichnen(z: Zeichenlauf, f: Rect) -> None:
+    """Netz- und Radardiagramm in die Fläche zeichnen."""
     v, b = z.v, z.b
     kat, reihen = v["kat"], v["reihen"]
     namen = list(reihen)

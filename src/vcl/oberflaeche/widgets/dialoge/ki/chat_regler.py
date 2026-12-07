@@ -19,7 +19,9 @@ from writer.funktionen import ki as _ki
 
 
 class ChatReglerBlock(QWidget):
+    """Aufklappbare Regler für den Chat."""
     def __init__(self, konfig):
+        """Baut ChatReglerBlock auf."""
         super().__init__()
         self.k = konfig
         o = konfig.chat_optionen()
@@ -31,6 +33,7 @@ class ChatReglerBlock(QWidget):
         k = konfig
 
         def regler(titel: str, tipp: str, maximum: int, wert: int, anzeige, speichern):
+            """Regler mit Titel und Speicherung anlegen."""
             zeile = QWidget(); g = FormularGitter(zeile); g.setContentsMargins(*RAND_KEIN)
             zahl = QLabel(anzeige(wert)); zahl.setAlignment(Qt.AlignRight | Qt.AlignVCenter)
             g.zeile(text_label(titel, fett=True), zahl)
@@ -74,6 +77,7 @@ class ChatReglerBlock(QWidget):
         self.umschalten(False)
 
     def umschalten(self, an: bool) -> None:
+        """Regler ein- oder ausblenden."""
         self.inhalt.setVisible(an)
         self.mehr.setText("Chat-Einstellungen ausblenden" if an else "Chat-Einstellungen anzeigen")
         self.mehr.setIcon(symbole.symbolbild("chevron-up" if an else "chevron-down", ICON_NORMAL))

@@ -19,10 +19,12 @@ _naechste = [1]
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _merken(dokument) -> int:
+    """Dokument als Ergebnis merken und seine Nummer vergeben."""
     nummer = _naechste[0]
     _naechste[0] += 1
     _ERGEBNISSE[nummer] = dokument
@@ -35,6 +37,7 @@ def fassung_laden(pfad: str) -> int:
 
 
 def ergebnis_verwerfen(nummer: int) -> None:
+    """Gemerktes Ergebnis freigeben."""
     _ERGEBNISSE.pop(nummer, None)
 
 

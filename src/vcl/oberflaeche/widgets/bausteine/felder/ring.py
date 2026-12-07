@@ -16,6 +16,7 @@ class _Ring(QWidget):
     AUSSEN, INNEN = 112.0, 90.0
 
     def __init__(self, modell: Modell):
+        """Baut _Ring auf."""
         super().__init__()
         self.m = modell
         self.setFixedSize(*GROESSE_FARBRING)
@@ -31,12 +32,16 @@ class _Ring(QWidget):
         self.update()
 
     def _ecken(self) -> tuple[QPointF, QPointF, QPointF]:
+        """Ecken des Farbdreiecks."""
         r = self.INNEN - 4
         t0 = self.m.h * 2 * math.pi
-        def punkt(t): return QPointF(self.mitte.x() + r * math.sin(t), self.mitte.y() - r * math.cos(t))
+        def punkt(t):
+            """Punkt auf dem Kreis."""
+            return QPointF(self.mitte.x() + r * math.sin(t), self.mitte.y() - r * math.cos(t))
         return punkt(t0), punkt(t0 + 2 * math.pi / 3), punkt(t0 + 4 * math.pi / 3)     # Farbe, Weiß, Schwarz
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         g = QConicalGradient(self.mitte, 90)
@@ -59,7 +64,9 @@ class _Ring(QWidget):
             for x in range(bild.width()):
                 a, b, c = self._schwerpunkt(QPointF(x + links, y + oben), fa, fw, fk)
                 if a >= -0.01 and b >= -0.01 and c >= -0.01:
-                    def kanal(wert: float) -> int: return min(255, max(0, round(255 * wert)))
+                    def kanal(wert: float) -> int:
+                        """Farbanteil auf 0 bis 255 begrenzen."""
+                        return min(255, max(0, round(255 * wert)))
                     bild.setPixelColor(x, y, QColor(kanal(a * reine.redF() + b), kanal(a * reine.greenF() + b), kanal(a * reine.blueF() + b)))
         spitze = QPainterPath(); spitze.addPolygon(QPolygonF([fa, fw, fk])); spitze.closeSubpath()
         p.setClipPath(spitze); p.drawImage(links, oben, bild); p.setClipping(False)
@@ -72,12 +79,14 @@ class _Ring(QWidget):
 
     @staticmethod
     def _schwerpunkt(q: QPointF, a: QPointF, b: QPointF, c: QPointF) -> tuple[float, float, float]:
+        """Baryzentrische Koordinaten im Dreieck."""
         d = (b.y() - c.y()) * (a.x() - c.x()) + (c.x() - b.x()) * (a.y() - c.y())
         u = ((b.y() - c.y()) * (q.x() - c.x()) + (c.x() - b.x()) * (q.y() - c.y())) / d
         v = ((c.y() - a.y()) * (q.x() - c.x()) + (a.x() - c.x()) * (q.y() - c.y())) / d
         return u, v, 1 - u - v
 
     def _wirke(self, pos) -> None:
+        """Farbe aus der Mausposition setzen."""
         dx, dy = pos.x() - self.mitte.x(), pos.y() - self.mitte.y()
         if self._ziehen == "ring":
             self.m.setze_hsv(h=(math.atan2(dx, -dy) / (2 * math.pi)) % 1.0)
@@ -90,12 +99,15 @@ class _Ring(QWidget):
             self.m.setze_hsv(s=(a / v) if v > 0 else self.m.s, v=v)
 
     def mousePressEvent(self, e):
+        """Reagiert auf das Drücken einer Maustaste."""
         d = math.hypot(e.position().x() - self.mitte.x(), e.position().y() - self.mitte.y())
         self._ziehen = "ring" if self.INNEN - 2 <= d <= self.AUSSEN + 2 else "dreieck" if d < self.INNEN - 2 else None
         self._wirke(e.position())
 
     def mouseMoveEvent(self, e):
+        """Reagiert auf Mausbewegungen."""
         self._wirke(e.position())
 
     def mouseReleaseEvent(self, _e):
+        """Reagiert auf das Loslassen einer Maustaste."""
         self._ziehen = None

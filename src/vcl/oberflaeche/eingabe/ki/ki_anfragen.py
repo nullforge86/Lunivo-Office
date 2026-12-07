@@ -24,6 +24,7 @@ class KIAnfragenMixin:
         return self._werkzeug_ok
 
     def _werkzeug_fragen(self, name: str, argumente: str, server_art: str) -> None:
+        """Beim Benutzer nachfragen, ob ein Werkzeug der KI ausgeführt werden darf."""
         server, _s, art = server_art.partition("\x1f")
         if name == "\x00start":
             k = QMessageBox(QMessageBox.Warning, "KI-Werkzeug starten?",
@@ -59,6 +60,7 @@ class KIAnfragenMixin:
         QMessageBox.information(self.w, titel, text)
 
     def merke_ergebnis(self, titel: str, text: str, vorlage: str = "") -> None:
+        """Ergebnis mit Titel und Zeit für die Ergebnisliste merken."""
         import time
         self.ergebnisse.append({"titel": titel, "text": text, "vorlage": vorlage[:300], "zeit": time.strftime("%H:%M")})
         del self.ergebnisse[:-50]
@@ -67,6 +69,7 @@ class KIAnfragenMixin:
 
     @property
     def beschaeftigt(self) -> bool:
+        """Wahr, solange eine Anfrage läuft."""
         return self._arbeit_laeuft
 
     @property
@@ -102,10 +105,12 @@ class KIAnfragenMixin:
         return auswahl, leer, verbunden, name
 
     def verfuegbar(self) -> bool:
+        """Wahr, wenn die KI nutzbar ist."""
         self.konfig.d["empfaenger"] = self.assistant.thema
         return self.ki.verfuegbar()
 
     def zettel(self, text: str) -> None:
+        """Notizzettel für die KI speichern, auf die erlaubte Länge gekürzt."""
         self.konfig.d["zettel"] = (text or "")[:Z.zettel_grenze()]
 
     def _einwilligung(self, modell: str | None = None, umfang: str = "auszug", zeichen: int = 0) -> bool:
@@ -128,6 +133,7 @@ class KIAnfragenMixin:
     # ---- Ablauf -------------------------------------------------------------------------
 
     def _eingabe(self):
+        """Aktuellen Text oder die Auswahl als Eingabe für die KI erfassen."""
         ed = self.w.current_editor()
         if ed is None:
             return None
@@ -207,6 +213,7 @@ class KIAnfragenMixin:
         self._bild_fertig(r, eing)
 
     def _fertig_chat(self, r, eing: dict) -> None:
+        """Antwort einer Chat-Anfrage übernehmen."""
         kennung = eing["anfrage"]
         if r.fehler is not None:
             angenommen = self.chat_modell.fehler(kennung, r.fehler)
@@ -220,6 +227,7 @@ class KIAnfragenMixin:
             self.merke_ergebnis("KI-Chat", r.text)
 
     def _fertig_text(self, danach, r, eing: dict) -> None:
+        """Ergebnis weiterverarbeiten, sofern das Dokument unverändert ist."""
         if not self._eingabe_gueltig(eing):
             self.status.emit("Das Dokument wurde gewechselt oder geändert, während die KI gelesen hat. "
                              "Die Antwort wurde verworfen.")
@@ -278,6 +286,7 @@ class KIAnfragenMixin:
         self._pool.start(_Lauf(("bild", eing), lambda: self.ki.bild_erzeugen(text), self._sig))
 
     def _bild_fertig(self, r, eing) -> None:
+        """Erzeugtes Bild in das Dokument einfügen."""
         if r.fehler is not None:
             self.status.emit(r.fehler)
             return
@@ -295,9 +304,11 @@ class KIAnfragenMixin:
     # ---- Anwenden ---------------------------------------------------------------------------
 
     def _preis(self, cent) -> str:
+        """Kosten als Anhang für Meldungen."""
         return (" · " + KD.als_geld(cent)) if cent is not None else ""
 
     def _einsetzen(self, r, eing, ganz_text, markiert_text) -> None:
+        """Antwort an die Stelle des Textes setzen."""
         if r.text.strip() == eing["text"].strip():
             self.status.emit("Die KI hat nichts zu ändern gefunden." + self._preis(r.cent))
             return

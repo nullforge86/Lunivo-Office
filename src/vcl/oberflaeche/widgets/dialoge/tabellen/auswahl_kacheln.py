@@ -11,6 +11,7 @@ class AuswahlKacheln(QWidget):
     """``eintraege``: (Wert, Text, Symbolname). ``wert()`` / ``setze()``; ``bei_wahl(wert)`` läuft nach jedem Klick."""
 
     def __init__(self, eintraege, bei_wahl=None):
+        """Baut AuswahlKacheln auf."""
         super().__init__()
         self._werte = [w for w, _t, _s in eintraege]
         self._gruppe = QButtonGroup(self)
@@ -24,7 +25,9 @@ class AuswahlKacheln(QWidget):
             self._gruppe.idClicked.connect(lambda _i: bei_wahl(self.wert()))
 
     def wert(self):
+        """Gewählter Wert."""
         return self._werte[max(0, self._gruppe.checkedId())]
 
     def setze(self, wert) -> None:
+        """Wert auswählen."""
         self._gruppe.button(self._werte.index(wert) if wert in self._werte else 0).setChecked(True)

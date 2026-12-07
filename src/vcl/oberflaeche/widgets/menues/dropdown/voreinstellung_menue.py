@@ -23,9 +23,11 @@ from vcl.oberflaeche.widgets.menues.dropdown.menue_liste import MenueListe
 
 
 class VoreinstellungMenue(MenueListe):
+    """Menü mit Kacheln für Voreinstellungen."""
     gewaehlt = Signal(str)
 
     def __init__(self, parent=None, *, keine: tuple[str, QIcon | None] | None = ("Keine", None), kachel: QSize = QSize(*GROESSE_VORGABEMENUE_KACHEL)):
+        """Baut VoreinstellungMenue auf."""
         super().__init__(parent)
         self._kachel = kachel
         self._koerper = QWidget(); self._v = _spalte("panel", self._koerper)
@@ -37,10 +39,12 @@ class VoreinstellungMenue(MenueListe):
                 self._gitter([("", keine[1], keine[0])], 1)
 
     def _kopf(self, text: str) -> None:
+        """Abschnittsüberschrift."""
         l = QLabel(text); l.setProperty("dropdownTitel", "kopfzeile")
         self._v.addWidget(l)
 
     def _gitter(self, eintraege: list[tuple[str, QIcon, str]], spalten: int) -> None:
+        """Kachelgitter einfügen."""
         w = QWidget(); kacheln = []
         for i, (schl, icon, tipp) in enumerate(eintraege):
             k = werkzeugknopf("standard"); k.setIcon(icon); k.setIconSize(self._kachel); k.setToolTip(tipp)
@@ -52,9 +56,11 @@ class VoreinstellungMenue(MenueListe):
         self._v.addWidget(w)
 
     def abschnitt(self, titel: str, eintraege: list[tuple[str, QIcon, str]], spalten: int = 3) -> None:
+        """Abschnitt mit Kacheln einfügen."""
         self._kopf(titel)
         self._gitter(eintraege, spalten)
 
     def _waehle(self, schluessel: str) -> None:
+        """Wahl melden und schließen."""
         self.gewaehlt.emit(schluessel)
         self.close()

@@ -23,11 +23,13 @@ from vcl.oberflaeche.widgets.menues.dropdown import PopupVerhalten
 
 
 class LayoutOptionen(PopupVerhalten, QFrame):
+    """Popup der Layoutoptionen eines Objekts."""
     gewaehlt = Signal(str)
     verschieben = Signal(bool)
     mehr = Signal()
 
     def __init__(self, parent=None, art: str = "textfluss", mit_text: bool = False):
+        """Baut LayoutOptionen auf."""
         super().__init__(parent, Qt.Popup)
         self.setObjectName("layoutOptionen")
         self.setProperty("dropdownFenster", True)
@@ -57,15 +59,19 @@ class LayoutOptionen(PopupVerhalten, QFrame):
 
     @staticmethod
     def _titel(text: str) -> QLabel:
+        """Abschnittstitel."""
         t = QLabel(text); t.setProperty("dropdownTitel", "abschnitt")
         return t
 
     def _klick(self, art: str) -> None:
+        """Umbruchart wählen."""
         self.setze(art); self.gewaehlt.emit(art)
 
     def setze(self, art: str) -> None:
+        """Aktuelle Umbruchart markieren."""
         self.zeile.setze(art if art == "textfluss" else None)
         self.umbruch.setze(art if art != "textfluss" else None)
 
     def zeigen_bei(self, pos: QPoint) -> None:
+        """Popup an der Position zeigen."""
         self.adjustSize(); self.move(pos); self.show()

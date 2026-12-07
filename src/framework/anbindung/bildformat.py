@@ -12,11 +12,13 @@ from core.layout.drucklayout.ausgabe import svg_masse as masse
 
 @cache
 def formate() -> Mapping[str, tuple[str, str]]:
+    """Bildformate mit Endung und Namen."""
     return fest(_k.FORMATE)
 
 
 @cache
 def max_entpackt_bytes() -> int:
+    """Höchstgröße entpackter Bilddaten in Byte."""
     return fest(_k.MAX_ENTPACKT_BYTES)
 
 

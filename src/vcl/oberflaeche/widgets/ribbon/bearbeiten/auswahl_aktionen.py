@@ -6,17 +6,21 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import ausfuehren
 
 
 class AuswahlAktionen:
+    """Bedienaktionen des Reiters „Bearbeiten“."""
     def allesMarkieren(self, k=None):
+        """Bedienaktion »alles Markieren«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.alles_markieren()
 
     def tabelleOhneRahmen(self, k=None):
+        """Bedienaktion »tabelle Ohne Rahmen«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.tabelle_ohne_rahmen_waehlen()
 
     def aehnlicheFormatierung(self, k=None):
+        """Bedienaktion »aehnliche Formatierung«."""
         fw = self._bearbeiten()
         if fw is not None:
             fw.aehnliche_formatierung()

@@ -9,9 +9,11 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def aufzaehlungen() -> tuple[str, str, str, str]:
+    """Zeichen der Aufzählungsebenen."""
     return fest(_k.AUFZAEHLUNGEN)
 
 
 @cache
 def listen_ebenen() -> int:
+    """Anzahl der Listenebenen."""
     return fest(_k.LISTEN_EBENEN)

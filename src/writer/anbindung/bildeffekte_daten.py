@@ -10,10 +10,12 @@ from writer.werte import eigene_kopie
 
 @cache
 def px_pt():
+    """Liefert px pt als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(px_pt_aus_bildeffekte_daten())
 
 
 def hat_abschluss(fx: Mapping | None) -> bool:
+    """Liefert hat abschluss als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_hat_abschluss(fx))
 
 

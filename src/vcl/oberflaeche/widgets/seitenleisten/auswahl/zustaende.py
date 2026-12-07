@@ -10,6 +10,7 @@ from .anschluss import objekte, versteckte
 
 
 def fuellen(a) -> None:
+    """Objektliste aufbauen."""
     liste = a.teile["liste"]
     liste.blockSignals(True)                    # das Setzen der Häkchen ist keine Änderung
     liste.clear()
@@ -38,6 +39,7 @@ def freie(a) -> tuple[int, ...]:
 
 
 def knoepfe_nachziehen(a) -> None:
+    """Knöpfe freigeben."""
     eintrag = a.teile["liste"].currentItem()
     frei = eintrag is not None and eintrag.data(Qt.UserRole)[0] == "frei"          # nur frei positionierte Objekte haben eine Stapelreihenfolge
     for name in ("vor", "zurueck"):

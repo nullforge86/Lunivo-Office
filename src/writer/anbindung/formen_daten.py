@@ -12,20 +12,24 @@ from writer.werte import eigene_kopie
 
 @cache
 def gruppen_abstand():
+    """Liefert gruppen abstand als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_gruppen_abstand())
 
 
 @cache
 def standard():
+    """Liefert standard als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_standard())
 
 
 @cache
 def vorlagen():
+    """Liefert vorlagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(vorlagen_aus_formen_daten())
 
 
 def form_daten(o: Mapping, breite: float, hoehe: float) -> Mapping:
+    """Formdaten aus Angaben und Maßen."""
     return eigene_kopie(_fw_form_daten(o, breite, hoehe))
 
 

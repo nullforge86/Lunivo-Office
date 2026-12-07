@@ -3,7 +3,9 @@ from __future__ import annotations
 
 
 class AnzeigeAktionen:
+    """Bedienaktionen für die Anzeige der Änderungen."""
     def _anzeige_index(self) -> int:
+        """Index der gewählten Anzeige."""
         return self._anzeige().index()
 
     def ueberpruefenAnzeige(self, k=None, index: int = 0):

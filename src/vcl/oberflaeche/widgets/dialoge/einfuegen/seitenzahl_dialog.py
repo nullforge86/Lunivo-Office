@@ -24,6 +24,7 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
     BEREICHE = (("dokument", "Gesamtes &Dokument"), ("seite", "Von aktueller Seite (&p)"), ("abschnitt", "Aktueller Abschnit&t"))
 
     def __init__(self, parent=None, page=None):
+        """Baut SeitenzahlDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Seitenzahl einfügen")
         v = _spalte("standard", self)
@@ -84,6 +85,7 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
         self._zustand()
 
     def _zustand(self, *_a) -> None:
+        """Felder je nach Wahl freigeben."""
         for w in self._kapitel_teile:
             w.setEnabled(self.kapitel.isChecked())
         tr = self.trenner.currentData()
@@ -91,6 +93,7 @@ class SeitenzahlDialog(PanelFaehig, QDialog):
         self.start.setEnabled(self.beginnen.isChecked())
 
     def werte(self) -> dict:
+        """Angaben zur Seitenzahl."""
         muster, fmt = self.muster.currentData()
         ort, ausr = self.position.currentData()
         return {"ort": ort, "ausrichtung": ausr, "muster": muster, "format": fmt,

@@ -33,6 +33,7 @@ class _Seite(QWidget):
     unten angeheftet die Knopfzeile des Fensters — „Abbrechen“ und „OK“ sind immer zu sehen."""
 
     def __init__(self, d: QDialog):
+        """Baut _Seite auf."""
         super().__init__()
         self.dialog = d
         v = _spalte("kein", self)
@@ -119,6 +120,7 @@ class ZusatzPanel(QWidget):
 
     # ---- Seiten
     def oeffne(self, d: QDialog, fertig: Callable | None = None) -> None:
+        """Dialog als Seite öffnen."""
         d.setWindowFlags(Qt.Widget); d.setModal(False)
         innen = self.verfuegbar - (PANEL_INHALT_RAND[0] + PANEL_INHALT_RAND[2])            # Breite für das Fenster selbst: ohne den Innenrand des Panels
         if hasattr(d, "kompakt_machen"):
@@ -146,6 +148,7 @@ class ZusatzPanel(QWidget):
         d.focusNextChild()
 
     def _beendet(self, d: QDialog, ergebnis: int) -> None:
+        """Beendete Seite entfernen."""
         i = next((k for k, s in enumerate(self._seiten) if s[0] is d), None)
         if i is None or i == 0:
             return                                                                      # die unterste Seite beendet der Aufrufer (zusatz_ausfuehren)
@@ -170,10 +173,12 @@ class ZusatzPanel(QWidget):
         return bool(ergebnis) and ergebnis[0] == QDialog.Accepted
 
     def _zurueck(self) -> None:
+        """Eine Seite zurück."""
         if len(self._seiten) > 1:
             self._seiten[-1][0].reject()
 
     def _schliessen(self) -> None:
+        """Panel schließen."""
         if self._seiten:
             self._seiten[-1][0].reject()
 
@@ -186,6 +191,7 @@ class ZusatzPanel(QWidget):
         return len(self._seiten) == 1
 
     def _kopf_neu(self) -> None:
+        """Kopfzeile nachführen."""
         self.zurueck.setVisible(len(self._seiten) > 1)
         self.titel.setText(self._seiten[-1][0].windowTitle() if self._seiten else "")
         self.setAccessibleName(self.titel.text())
@@ -198,6 +204,7 @@ class ZusatzPanel(QWidget):
         self.titel.setVisible(self._titelknopf is None or len(self._seiten) > 1)
 
     def raeumen(self) -> None:
+        """Alle Seiten entfernen."""
         while self.stapel.count():
             w = self.stapel.widget(0)
             self.stapel.removeWidget(w)
@@ -234,6 +241,7 @@ def ausfuehren_im_stapel(stapel: QStackedWidget, d: QDialog, breite: int, hoehe:
     stapel._zusatz_seite = seite
 
     def zurueck() -> None:
+        """Zur vorigen Seite zurückkehren."""
         if vorher is not None:
             stapel.setCurrentWidget(vorher)
         stapel.removeWidget(seite); seite.deleteLater()

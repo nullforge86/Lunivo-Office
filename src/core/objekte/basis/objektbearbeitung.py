@@ -15,6 +15,7 @@ _FELDER_FREI = {f.name for f in dataclasses.fields(FreiesObjekt)} - {"id"}
 
 class ObjektTeil:
     # ---- Ressourcen (Bilddaten) ------------------------------------------------------------------------------------------
+    """Objekte der Sitzung: Bilder, Formen und Rahmen einfügen, ändern, verschieben und entfernen."""
     @schritt("Bilddaten", "objekt")
     def ressource_setzen(self, schluessel: str, daten: bytes | None) -> None:
         """Legt Bilddaten unter einem Schlüssel ab; ``None`` entfernt sie."""
@@ -41,6 +42,7 @@ class ObjektTeil:
         return len(ueber)
 
     def _pruefe_objekt(self, art: str, breite: float, hoehe: float, ressource: str) -> None:
+        """Prüft Objektart, Maße und Bildverweis."""
         if art not in OBJEKT_ARTEN:
             raise BearbeitungsFehler(f"Unbekannte Objektart: {art}")
         if breite < 0 or hoehe < 0:
@@ -49,6 +51,7 @@ class ObjektTeil:
             raise BearbeitungsFehler(f"Keine Bilddaten unter „{ressource}“")
 
     def _ablegen(self, objekt_id: int, bilddaten) -> str:
+        """Bilddaten des Objekts unter einem Schlüssel in den Ressourcen ablegen."""
         schluessel = f"objekt-{objekt_id}"
         self._dict(self.dokument.ressourcen, schluessel, bytes(bilddaten))
         return schluessel
@@ -88,6 +91,7 @@ class ObjektTeil:
         return Position(f[0].id, f[1]) if f else None
 
     def _inline(self, objekt_id: int):
+        """Absatz und Versatz eines Inline-Objekts suchen; ``None``, wenn es keins gibt."""
         for a in self.dokument.absaetze():
             versatz = 0
             for x in a.inhalte:
@@ -137,6 +141,7 @@ class ObjektTeil:
 
     @schritt("Objekt entfernen", "objekt")
     def objekt_entfernen(self, objekt_id: int) -> None:
+        """Objekt aus dem Dokument entfernen."""
         if objekt_id in self.dokument.objekte:
             self._beruehrt(self.dokument.objekte[objekt_id].anker)
             self._dict(self.dokument.objekte, objekt_id)
@@ -226,6 +231,7 @@ class ObjektTeil:
 
     # ---- Textrahmen im Fluss ------------------------------------------------------------------------------------------------
     def _rahmen(self, rahmen_id: int) -> Rahmen:
+        """Rahmen mit dieser Id holen; fehlt er, wird ein Bearbeitungsfehler gemeldet."""
         f = self.dokument.finde(rahmen_id)
         if f is None or not isinstance(f[3], Rahmen):
             raise BearbeitungsFehler(f"Kein Rahmen mit der Id {rahmen_id}")
@@ -258,6 +264,7 @@ class ObjektTeil:
 
     @schritt("Rahmenformat", "tabelle")
     def rahmenformat_anwenden(self, rahmen_id: int, aenderung: dict, ersetzen: bool = False) -> None:
+        """Rahmenformat ändern oder ersetzen."""
         r = self._rahmen(rahmen_id)
         self._attr(r, "format", verschmelze({} if ersetzen else r.format, pruefe("rahmen", aenderung, leer_erlaubt=True)))
         self._beruehrt(r.id)

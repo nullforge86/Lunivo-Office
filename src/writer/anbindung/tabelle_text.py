@@ -10,6 +10,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def trenner():
+    """Liefert trenner als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(trenner_aus_tabelle_text())
 
 

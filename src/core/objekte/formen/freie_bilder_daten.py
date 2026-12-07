@@ -7,6 +7,7 @@ EMU_PX = 9525.0                                              # 1 px bei 96 dpi
 
 
 def emu_zu_px(emu) -> float:
+    """Länge in EMU (Office-Einheit) in Pixel umrechnen."""
     try:
         return float(emu) / EMU_PX
     except (TypeError, ValueError):
@@ -29,8 +30,10 @@ def text_gerade(dreh: float, fx: dict | None) -> bool:
 
 
 def ohne_hilfsangaben(a: dict) -> dict:
+    """Angaben ohne die mit Unterstrich beginnenden Hilfsschlüssel."""
     return {k: v for k, v in a.items() if not k.startswith("_")}
 
 
 def vorne_hinten(objekte, hinter: bool):
+    """Objekte, die hinter (oder vor) dem Text liegen."""
     return [o for o in objekte if bool(o[0].get("hinter")) == hinter]

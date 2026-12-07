@@ -16,6 +16,7 @@ BLEIBT_BEI_VORLAGE = ("seitenumbruch_vor", "spaltenumbruch_vor", "toc", "verzeic
 
 class FormatTeil:
     # ---- Zeichenformat -------------------------------------------------------------------------------------------------
+    """Formatierung in der Bearbeitungssitzung: Zeichen-, Absatz- und Listenformat sowie Formatvorlagen."""
     @schritt("Zeichenformat", "format")
     def zeichenformat_anwenden(self, aenderung: dict, auswahl: Auswahl | None = None, ersetzen: bool = False) -> None:
         """Setzt Eigenschaften im Bereich (``None`` als Wert entfernt eine). Ohne markierten Text gilt das Format für den Text, der
@@ -23,6 +24,7 @@ class FormatTeil:
         aenderung = pruefe("zeichen", aenderung, leer_erlaubt=True)
 
         def neu(fmt: dict) -> dict:
+            """Neues Zeichenformat aus dem alten und der Änderung."""
             return verschmelze({}, aenderung) if ersetzen else verschmelze(fmt, aenderung)
 
         start, ende = self._bereich(auswahl)
@@ -58,6 +60,7 @@ class FormatTeil:
     # ---- Absatzformat --------------------------------------------------------------------------------------------------
     @schritt("Absatzformat", "format")
     def absatzformat_anwenden(self, aenderung: dict, auswahl: Auswahl | None = None, absatz_ids=None, ersetzen: bool = False) -> None:
+        """Absatzformat der Zielabsätze ändern oder ersetzen."""
         aenderung = pruefe("absatz", aenderung, leer_erlaubt=True)
         for a in self._ziel_absaetze(auswahl, absatz_ids):
             self._attr(a, "format", verschmelze({} if ersetzen else a.format, aenderung))
@@ -105,6 +108,7 @@ class FormatTeil:
 
     @schritt("Formatvorlage umbenennen", "vorlage")
     def vorlage_umbenennen(self, alt: str, neu: str) -> None:
+        """Formatvorlage umbenennen und alle Verweise anpassen."""
         if alt not in self.dokument.vorlagen:
             raise BearbeitungsFehler(f"Keine Formatvorlage „{alt}“")
         if not neu.strip() or neu in self.dokument.vorlagen:
@@ -118,12 +122,14 @@ class FormatTeil:
         self._vorlage_umhaengen(alt, neu)
 
     def _absaetze_mit_vorlage(self, name: str) -> list:
+        """Ids aller Absätze, die die Vorlage selbst oder über ihre Kette verwenden."""
         return [a.id for a in self.dokument.absaetze()
                 if any(v.name == name for v in vorlagenkette(self.dokument, a.format.get("vorlage", "")))
                 or any(any(v.name == name for v in vorlagenkette(self.dokument, x.format.get("vorlage", "")))
                        for x in a.inhalte)]
 
     def _vorlage_umhaengen(self, alt: str, neu: str | None) -> None:
+        """Absätze von der alten auf die neue Vorlage umstellen."""
         for a in self.dokument.absaetze():
             if a.format.get("vorlage") == alt:
                 self._attr(a, "format", verschmelze(a.format, {"vorlage": neu}))
@@ -169,6 +175,7 @@ class FormatTeil:
         return definition.id
 
     def _ebenen(self, ebenen) -> list:
+        """Listenebenen aus einer Stilangabe oder einer fertigen Liste bilden."""
         if isinstance(ebenen, str):
             ebenen = [ListenEbene(stil=ebenen, einzug=6.3 * (i + 1), ausr=6.3 * i) for i in range(LISTEN_EBENEN)]
         ebenen = list(ebenen)
@@ -181,17 +188,20 @@ class FormatTeil:
 
     @schritt("Liste ändern", "liste")
     def liste_aendern(self, liste_id: int, ebenen, name: str | None = None) -> None:
+        """Ebenen und Name einer Liste ändern."""
         alt = self._liste_holen(liste_id)
         self._dict(self.dokument.listen, liste_id, ListenDefinition(liste_id, self._ebenen(ebenen), alt.name if name is None else name))
         self._beruehrt(*(a.id for a in self.dokument.absaetze() if a.liste_id == liste_id))
 
     def _liste_holen(self, liste_id: int) -> ListenDefinition:
+        """Listendefinition holen; fehlt sie, wird ein Bearbeitungsfehler gemeldet."""
         if liste_id not in self.dokument.listen:
             raise BearbeitungsFehler(f"Keine Liste mit der Id {liste_id}")
         return self.dokument.listen[liste_id]
 
     @schritt("Liste", "liste")
     def liste_anwenden(self, liste_id: int, auswahl: Auswahl | None = None, absatz_ids=None, ebene: int | None = None) -> None:
+        """Zielabsätze der Liste zuordnen, optional auf einer Ebene."""
         definition = self._liste_holen(liste_id)
         for a in self._ziel_absaetze(auswahl, absatz_ids):
             self._attr(a, "liste_id", liste_id)
@@ -200,6 +210,7 @@ class FormatTeil:
 
     @schritt("Liste entfernen", "liste")
     def liste_entfernen(self, auswahl: Auswahl | None = None, absatz_ids=None) -> None:
+        """Zielabsätze aus ihrer Liste nehmen."""
         for a in self._ziel_absaetze(auswahl, absatz_ids):
             self._attr(a, "liste_id", None); self._attr(a, "ebene", 0)
             if "liste_start" in a.format:
@@ -226,4 +237,5 @@ class FormatTeil:
         self._beruehrt(a.id)
 
     def listenmarken(self) -> dict:
+        """Nummern und Zeichen aller Listenabsätze des Dokuments."""
         return listenmarken(self.dokument)

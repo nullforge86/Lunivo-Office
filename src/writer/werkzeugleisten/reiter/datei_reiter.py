@@ -35,4 +35,5 @@ DATEI = {"name": "Datei", "gruppen": [
 
 
 def datei_reiter_bauen(register: dict) -> dict:
+    """Reiter Datei; seine Definition ist fest."""
     return DATEI

@@ -5,6 +5,7 @@ from PySide6.QtWidgets import QAbstractButton
 
 
 def beschriften(option: QAbstractButton, text: str = "", tooltip: str = "", name: str = "") -> QAbstractButton:
+    """Text, Hinweis und Name setzen."""
     if text:
         option.setText(text)
     if tooltip:

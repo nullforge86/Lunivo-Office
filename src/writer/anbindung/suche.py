@@ -9,9 +9,11 @@ from writer.werte import eigene_kopie
 
 @cache
 def spezial():
+    """Liefert spezial als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_spezial())
 
 
 @cache
 def spezial_ersetzen():
+    """Liefert spezial ersetzen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_spezial_ersetzen())

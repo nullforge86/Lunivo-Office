@@ -159,15 +159,18 @@ def text_aus_knoten(kn: list[dict]) -> str:
 
 
 def knotentext(k: dict) -> str:
+    """Text eines Knotens mit seinen Aufzählungspunkten."""
     return k["text"] + "".join("\n" + BULLET + b for b in k["bullets"])
 
 
 def _neue_id(kn: list[dict]) -> str:
+    """Nächste freie Knotenkennung."""
     nummern = [int(m.group(1)) for k in kn if (m := re.fullmatch(r"k(\d+)", k["id"]))]
     return f"k{max(nummern, default=0) + 1}"
 
 
 def knoten_index(kn: list[dict], ident) -> int | None:
+    """Index des Knotens mit dieser Kennung; ``None``, wenn es ihn nicht gibt."""
     return next((i for i, k in enumerate(kn) if k["id"] == ident), None)
 
 
@@ -255,6 +258,7 @@ def level(kn: list[dict], ident, richtung: str) -> list[dict] | None:
 
 
 def kann_verschieben(kn: list[dict], ident, richtung: str) -> bool:
+    """Wahr, wenn der Knoten in die Richtung verschoben werden kann."""
     i = knoten_index(kn, ident)
     return i is not None and _geschwister(kn, i, 1 if richtung == "zurueck" else -1) is not None
 
@@ -290,6 +294,7 @@ def aufzaehlung(kn: list[dict], ident, text: str = "Text") -> list[dict] | None:
 
 # ---- Katalog und Einfügen ----------------------------------------------------------------------------------------------------------------
 def katalogeintrag(schluessel: str) -> dict:
+    """Katalogeintrag zum Layoutschlüssel; unbekannte Schlüssel ergeben den ersten."""
     return next((e for e in LAYOUT_KATALOG if e["schluessel"] == schluessel), LAYOUT_KATALOG[0])
 
 

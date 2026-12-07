@@ -36,6 +36,7 @@ RECHTE = [("aendern", _t("pdf.aendern_erlauben")), ("kopieren", _t("pdf.kopieren
 
 
 def _abschnitt(titel: str, hilfe: str, layout=None) -> QWidget:
+    """Abschnitt mit Titel und Hilfetext."""
     w = QWidget()
     v = _spalte("abschnitt", w)
     kopf = abschnittstitel(titel)
@@ -47,6 +48,7 @@ def _abschnitt(titel: str, hilfe: str, layout=None) -> QWidget:
 
 
 def _einklappen(titel: str, beschreibung: str, inhalt: QWidget, offen: bool = False) -> tuple[QWidget, QToolButton]:
+    """Einklappbarer Abschnitt."""
     w = QWidget(); v = _spalte("zeile", w)
     knopf = werkzeugknopf("standard", titel, umschaltbar=True, an=offen, flach=False)
     knopf.setToolButtonStyle(Qt.ToolButtonTextBesideIcon); knopf.setArrowType(Qt.DownArrow if offen else Qt.RightArrow)
@@ -60,6 +62,7 @@ def _einklappen(titel: str, beschreibung: str, inhalt: QWidget, offen: bool = Fa
 
 
 def _kennwort() -> QLineEdit:
+    """Kennwortfeld."""
     f = zeilenfeld("frei", passwort=True); f.setMinimumHeight(FELD_H)
     return f
 
@@ -69,6 +72,7 @@ class PdfExportAnsicht(QWidget):
 
     def __init__(self, parent, start, seiten: int, aktuelle: int, markierung: bool,
                  exportieren: Callable[..., bool], zurueck: Callable[[], None]):
+        """Baut PdfExportAnsicht auf."""
         super().__init__(parent)
         self._exportieren = exportieren
         self._zurueck = zurueck
@@ -163,6 +167,7 @@ class PdfExportAnsicht(QWidget):
         root.addLayout(fuss)
 
     def _schutz(self, s) -> QWidget:
+        """Bereich für den Kennwortschutz."""
         bereich = QWidget()
         v = _spalte("abschnitt", bereich)
         self.verschluesseln = haken("standard", _t("pdf.pdf_mit_kennwort_schuetzen"))
@@ -202,15 +207,18 @@ class PdfExportAnsicht(QWidget):
         return bereich
 
     def _seiten_schalten(self, an: bool) -> None:
+        """Seitenfelder freigeben oder sperren."""
         for feld in (self.von, self.bis, self.l_von, self.l_bis):
             feld.setEnabled(an)
 
     def _durchsuchen(self) -> None:
+        """Zieldatei wählen."""
         neu = datei_speichern(self, _t("pdf.pdf_datei_exportieren"), self.pfad.text().strip(), _t("pdf.pdf_dokument_pdf"))
         if neu:
             self.pfad.setText(neu); self._ersetzen_ok = neu
 
     def ergebnis(self):
+        """Gewählte Exportoptionen."""
         bereich = next(key for key, button in self._bereiche.items() if button.isChecked())
         w = pdf_wahl(pfad=os.path.expanduser(self.pfad.text().strip()), bereich=bereich, von=self.von.value(), bis=self.bis.value(),
                     verschluesseln=self.verschluesseln.isChecked(), kennwort_rechte=self.rechte_kw.text(),
@@ -218,6 +226,7 @@ class PdfExportAnsicht(QWidget):
         return pdf_wahl_mit(w, **{key: box.isChecked() for key, box in {**self.optionen, **self.rechte}.items()})
 
     def _ok(self) -> None:
+        """Eingaben prüfen und übernehmen."""
         w = self.ergebnis()
         fehler = ""
         if not w.pfad:
@@ -253,4 +262,5 @@ class PdfExportAnsicht(QWidget):
             self.meldung.show()
 
     def wahl(self):
+        """Übernommene Wahl."""
         return self._wahl

@@ -19,6 +19,7 @@ _PARAGRAPHEN = re.compile(r"\n[ \t]*\n")
 
 
 def _ohne_marke(text: str) -> str:
+    """Text ohne Anfangs- und Endmarke."""
     return text.replace(MARKE_ANFANG, "").replace(MARKE_ENDE, "")
 
 

@@ -40,14 +40,17 @@ class KippSchalter(QAbstractButton):
     """Kleiner Kippschalter (Schiene mit rundem Knopf), gezeichnet in Paletten­farben: an = Akzent, aus = Rand. Maße aus ``mass.py``; ``toggled(bool)`` wie beim Ankreuzfeld."""
 
     def __init__(self, an: bool = False, parent=None):
+        """Baut KippSchalter auf."""
         super().__init__(parent)
         self.setCheckable(True); self.setChecked(an); self.setCursor(Qt.PointingHandCursor)
         self.setFixedSize(KIPP_BREITE, KIPP_HOEHE)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(KIPP_BREITE, KIPP_HOEHE)
 
     def paintEvent(self, _e) -> None:
+        """Zeichnet das Widget."""
         pal, p = self.palette(), QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         gruppe = QPalette.Normal if self.isEnabled() else QPalette.Disabled

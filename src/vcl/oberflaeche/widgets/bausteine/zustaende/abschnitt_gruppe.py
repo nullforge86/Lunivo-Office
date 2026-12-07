@@ -10,17 +10,21 @@ from __future__ import annotations
 
 
 class EinzelOffen:
+    """Sorgt dafür, dass nur ein Abschnitt der Gruppe offen ist."""
     def __init__(self, *abschnitte) -> None:
+        """Baut EinzelOffen auf."""
         self._abschnitte = list(abschnitte)
         for a in self._abschnitte:
             a.knopf.toggled.connect(lambda an, a=a: self._geoeffnet(a) if an else None)
 
     def _geoeffnet(self, offen) -> None:
+        """Andere Abschnitte schließen."""
         for a in self._abschnitte:
             if a is not offen and a.knopf.isChecked():
                 a.knopf.setChecked(False)
 
     def schliesse_alle(self) -> None:
+        """Alle Abschnitte schließen."""
         for a in self._abschnitte:
             if a.knopf.isChecked():
                 a.knopf.setChecked(False)

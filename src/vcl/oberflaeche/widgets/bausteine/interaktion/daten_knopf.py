@@ -14,6 +14,7 @@ from .knopf import knopf, werkzeugknopf
 
 
 def knopf_aus_daten(daten: dict, aktion: Callable[[], object] | None = None) -> QAbstractButton:
+    """Knopf aus der Datenbeschreibung."""
     text = _t(daten["text"])
     hinweis = _t(daten["hinweis"]) if daten.get("hinweis") else ""
     if daten.get("nur_symbol"):

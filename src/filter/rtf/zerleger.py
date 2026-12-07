@@ -30,12 +30,15 @@ def _ersatzpaar(g: dict, wert: int) -> str:
 
 
 def _unicode_zeichen(g: dict, zahl: int) -> str:
+    """Zeichen zu einer RTF-Unicode-Zahl; Ersatzpaare werden zusammengesetzt."""
     wert = zahl + 65536 if zahl < 0 else zahl
     return chr(wert) if wert < 0xD800 or wert > 0xDFFF else _ersatzpaar(g, wert)
 
 
 class Zerleger:
+    """Zerlegt RTF-Daten in Gruppen, Steuerwörter und Text und füllt die Ziele (Haupttext, Kopf- und Fußzeilen, Noten)."""
     def __init__(self, daten: bytes, modell: bool = False):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.daten = daten
         self.modell = modell
         self.report = IOReport()
@@ -72,6 +75,7 @@ class Zerleger:
         self.komm_ref: int | None = None
 
     def run(self) -> None:
+        """Daten durchlaufen und die Ziele füllen."""
         self._g = {"z": {"f": None, "fs": 24}, "a": self._absatz, "uc": 1, "ziel": self.haupt, "dest": None,
                    "puffer": None, "feld": None}
         n = len(self.daten)
@@ -102,6 +106,7 @@ class Zerleger:
 
     # ---- Gruppen --------------------------------------------------------------------------------------------------------
     def _gruppe_auf(self) -> None:
+        """Neue Gruppe beginnen; sie erbt den Zustand der umgebenden."""
         g = self._g
         self._stapel.append(g)
         self._g = dict(g, z=dict(g["z"]), a=g["a"])
@@ -112,6 +117,7 @@ class Zerleger:
             raise DocumentIOError("Die RTF-Datei ist zu tief verschachtelt und wird nicht geöffnet.")
 
     def _gruppe_zu(self) -> bool:
+        """Gruppe beenden; Wahr, wenn das Dokument zu Ende ist."""
         alt = self._g
         gruppe_ende(self, alt)
         if not self._stapel:
@@ -144,6 +150,7 @@ class Zerleger:
 
     # ---- Text und Symbole -----------------------------------------------------------------------------------------------
     def _textzeichen(self, hexwert, text) -> None:
+        """Zeichen aus einem Hexwert oder Text in das Ziel schreiben."""
         g = self._g
         g.pop("neu", None)
         if hexwert is not None:
@@ -167,6 +174,7 @@ class Zerleger:
         return _CHARSET_CP.get(cs, self.codepage)
 
     def _symbol(self, sym: str) -> None:
+        """Steuersymbol wie Sonderzeichen oder Zeilenumbruch verarbeiten."""
         g = self._g
         neu = g.pop("neu", False)
         if sym == "*":
@@ -180,6 +188,7 @@ class Zerleger:
 
     # ---- Steuerwörter ---------------------------------------------------------------------------------------------------
     def _wort(self, w: str, z: int | None) -> None:
+        """Steuerwort mit optionalem Zahlenwert verarbeiten."""
         g = self._g
         neu = g.pop("neu", False)
         dest = g["dest"]
@@ -222,6 +231,7 @@ class Zerleger:
             steuerwort(self, g, w, z)
 
     def _unicode_wort(self, g: dict, w: str, z: int | None) -> bool:
+        """Unicode-Steuerwörter behandeln; Wahr, wenn das Wort verbraucht wurde."""
         if z is None or w not in ("u", "uc"):
             return False
         if w == "uc":
@@ -232,6 +242,7 @@ class Zerleger:
         return True
 
     def _tabellen_wort(self, g: dict, w: str, z: int | None) -> bool:
+        """Tabellen-Steuerwörter behandeln; Wahr, wenn das Wort verbraucht wurde."""
         if w == "cellx" and z is not None:
             self._cellx.append(z)
             self._merken.append(self._marke)

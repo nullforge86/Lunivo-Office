@@ -80,6 +80,7 @@ class ChatOptionen:
 
 @dataclass(frozen=True)
 class WebsucheOptionen:
+    """Einstellungen der Websuche der KI."""
     an: bool = False
     anbieter: str = "searxng"
     url: str = ""

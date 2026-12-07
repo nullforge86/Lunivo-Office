@@ -15,7 +15,9 @@ TWIP_JE_ZOLL = 1440
 
 
 class LeserAbsatz:
+    """Liest Absätze mit Läufen, Feldern und Rahmen aus einem DOCX."""
     def _laeufe(self, absatz_el, stil_id: str | None, aus: list) -> None:
+        """Läufe und Unterelemente des Absatzes einlesen."""
         for kind in absatz_el:
             n = _name(kind)
             if n == "pPr" or n == "proofErr":
@@ -95,6 +97,7 @@ class LeserAbsatz:
         aus.extend(innen)
 
     def _lauf(self, r, stil_id: str | None, aus: list, link: str | None, marke: dict | None = None) -> None:
+        """Lauf mit Format einlesen."""
         rpr = r.find(_W + "rPr")
         f = self._zeichenformat(stil_id, _val(rpr.find(_W + "rStyle")) if rpr is not None else None, rpr)
         if marke:
@@ -173,10 +176,12 @@ class LeserAbsatz:
 
     @staticmethod
     def _laenge(aus: list) -> int:
+        """Länge der bisherigen Inhalte; ein Objekt zählt als ein Zeichen."""
         return sum(len(x.text) if isinstance(x, Lauf) else 1 for x in aus)
 
     @staticmethod
     def _text(text: str, f: dict, aus: list) -> None:
+        """Textlänge der bisherigen Inhalte."""
         if not text:
             return
         if aus and isinstance(aus[-1], Lauf) and aus[-1].format == f:
@@ -207,6 +212,7 @@ class LeserAbsatz:
         return {"art": "rand" if art == "margin" else "text", "zeilen": max(2, min(10, zeilen)), "schrift": schrift, "abstand_mm": abstand, "text": text}
 
     def absatz(self, p, ende_ok: bool = False) -> Absatz:
+        """Absatz mit Format und Inhalten einlesen."""
         ppr = p.find(_W + "pPr")
         if ppr is not None and ppr.find(_W + "sectPr") is not None and not ende_ok:
             self.report.warn("Ein Abschnittswechsel innerhalb einer Tabelle oder eines Rahmens wurde nicht übernommen.")

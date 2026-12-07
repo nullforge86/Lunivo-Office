@@ -1,3 +1,4 @@
+"""Zeichnet die SmartArt-Layouts."""
 from __future__ import annotations
 import math
 from PySide6.QtCore import QPointF, QRectF, Qt
@@ -16,12 +17,14 @@ _ZU: dict = {"stil": 1, "rtl": False, "b": 520, "reg": {}, "ids": [], "hier": "s
 
 
 def _alle(n: dict):
+    """Knoten und alle Nachkommen."""
     yield n
     for k in n["k"]:
         yield from _alle(k)
 
 
 def _spiegel(r: QRectF) -> QRectF:
+    """Rechteck bei Schreibrichtung von rechts spiegeln."""
     return QRectF(_ZU["b"] - r.right(), r.top(), r.width(), r.height()) if _ZU["rtl"] else QRectF(r)
 
 
@@ -32,6 +35,7 @@ def _merke(i, r: QRectF) -> None:
 
 
 def _farbe(daten: dict, ebene: int) -> QColor:
+    """Farbe der Ebene aus dem Farbschema."""
     farben = katalog().farben
     f = farben.get(daten.get("farben", "Blau"), farben["Blau"])
     return QColor(f[min(ebene, 2)] if daten.get("farben") != "Bunt" else f[ebene % 3])
@@ -44,6 +48,7 @@ def _stilfarbe(c: QColor) -> QColor:
 
 
 def _text_farbe(c: QColor) -> QColor:
+    """Weiße oder dunkle Schrift je nach Hintergrund."""
     return QColor(Farbe.WEISS) if c.lightness() < 150 else QColor(Farbe.TINTE_DUNKEL)
 
 
@@ -72,6 +77,7 @@ def _text_zeichnen(p: QPainter, r: QRectF, flags, t: str) -> None:
     umbruch = bool(flags & Qt.TextWordWrap)
 
     def malen(rr: QRectF) -> None:
+        """Text in das Rechteck zeichnen."""
         raster_malen(p, rr, lambda f: smartart_text(f, t, (rr.x(), rr.y(), rr.width(), rr.height()), farbe, ausr, umbruch), 2.0, 1.0)
     if _ZU["rtl"]:
         p.save(); p.resetTransform(); malen(_spiegel(r)); p.restore()
@@ -80,10 +86,12 @@ def _text_zeichnen(p: QPainter, r: QRectF, flags, t: str) -> None:
 
 
 def _schrift(p: QPainter, text: str, groesse: float) -> None:
+    """Schrift passend zum Text setzen."""
     smartart_schrift(groesse if "\n" not in text else min(groesse, 9.0))
 
 
 def _kasten(p: QPainter, r: QRectF, text: str, c: QColor, rund: float = 8, nr=None) -> None:
+    """Kasten mit Text zeichnen."""
     fm = smartart_format_von(nr)
     _fuellen(p, c, r)
     if fm:                                                                   # eigenes Format (Füllung, Linie, Effekte, Text) über dem Formenstil
@@ -117,6 +125,7 @@ def _kasten_format(p: QPainter, r: QRectF, c: QColor, fm: dict) -> None:
 
 
 def _pinsel_setzen(p: QPainter, r: QRectF, fu) -> None:
+    """Füllung als Pinsel setzen."""
     br, opaz = F.pinsel(fu, r)
     if br is None:
         p.setBrush(Qt.NoBrush)
@@ -127,6 +136,7 @@ def _pinsel_setzen(p: QPainter, r: QRectF, fu) -> None:
 
 
 def _pfeil(p: QPainter, a: QPointF, b: QPointF, c: QColor) -> None:
+    """Pfeil von a nach b zeichnen."""
     p.setPen(QPen(c, STIFT_BETONT)); p.drawLine(a, b)
     w = math.atan2(b.y() - a.y(), b.x() - a.x())
     for d in (0.45, -0.45):
@@ -134,6 +144,7 @@ def _pfeil(p: QPainter, a: QPointF, b: QPointF, c: QColor) -> None:
 
 
 def _bild(b: float, h: float) -> tuple[QImage, QPainter]:
+    """Durchsichtiges Bild mit Zeichner."""
     img = QImage(int(b), int(h), QImage.Format_ARGB32); img.fill(Qt.transparent)
     p = QPainter(img); p.setRenderHint(QPainter.Antialiasing)
     if _ZU["rtl"]:
@@ -142,15 +153,18 @@ def _bild(b: float, h: float) -> tuple[QImage, QPainter]:
 
 
 def _text(p: QPainter, r: QRectF, t: str, c: QColor, groesse: float = 11) -> None:
+    """Text im Rechteck zeichnen."""
     p.setPen(_text_farbe(_stilfarbe(c))); _schrift(p, t, groesse)
     _text_zeichnen(p, r, Qt.AlignCenter | Qt.TextWordWrap, t)
 
 
 def _bunt(daten: dict, i: int) -> QColor:
+    """Farbe je Eintrag beim bunten Schema."""
     return _farbe(daten, i if daten.get("farben") == "Bunt" else 0)
 
 
 def _spalten(daten: dict, pts, b: int) -> QImage:
+    """Layout Spalten zeichnen."""
     g = smartart_gruppen(pts)
     n = len(g)
     bw = (b - 16 - (n - 1) * 10) / n
@@ -170,6 +184,7 @@ def _spalten(daten: dict, pts, b: int) -> QImage:
 
 
 def _gruppenliste(daten: dict, pts, b: int) -> QImage:
+    """Layout Gruppenliste zeichnen."""
     g = smartart_gruppen(pts)
     img, p = _bild(b, 16 + len(g) * 62)
     for i, (ni, t, kinder) in enumerate(g):
@@ -185,6 +200,7 @@ def _gruppenliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _matrix(daten: dict, pts, b: int) -> QImage:
+    """Layout Matrix zeichnen."""
     n = len(pts)
     sp = 2 if n > 1 else 1
     zl = -(-n // sp)
@@ -199,6 +215,7 @@ def _matrix(daten: dict, pts, b: int) -> QImage:
 
 
 def _chevron(daten: dict, pts, b: int) -> QImage:
+    """Layout Chevron zeichnen."""
     je = 4
     zeilen = -(-len(pts) // je)
     n = min(len(pts), je)
@@ -219,6 +236,7 @@ def _chevron(daten: dict, pts, b: int) -> QImage:
 
 
 def _radial(daten: dict, pts, b: int) -> QImage:
+    """Radiales Layout zeichnen."""
     h = 380
     img, p = _bild(b, h)
     mx, my = b / 2, h / 2
@@ -228,6 +246,7 @@ def _radial(daten: dict, pts, b: int) -> QImage:
     for q in pos:                                                    # Pfeile vom Kern zu den Kästen, jeweils am Rand der Kästen
         dx, dy = q.x() - mx, q.y() - my
         def rand(hb, hh):
+            """Abstand vom Mittelpunkt zum Rand des Kastens."""
             return min(hb / abs(dx) if dx else 1e9, hh / abs(dy) if dy else 1e9)
         t0, t1 = rand(62 + 4, 40 + 4), 1 - rand(56 + 4, 24 + 4)
         if t1 > t0:
@@ -240,6 +259,7 @@ def _radial(daten: dict, pts, b: int) -> QImage:
 
 
 def _zielscheibe(daten: dict, pts, b: int) -> QImage:
+    """Layout Zielscheibe zeichnen."""
     n = len(pts)
     band = 34.0
     rad = max(150.0, band * n + 20)
@@ -256,6 +276,7 @@ def _zielscheibe(daten: dict, pts, b: int) -> QImage:
 
 
 def _trichter(daten: dict, pts, b: int) -> QImage:
+    """Layout Trichter zeichnen."""
     n = len(pts)
     zh = 54
     img, p = _bild(b, 16 + n * zh)
@@ -273,6 +294,7 @@ def _trichter(daten: dict, pts, b: int) -> QImage:
 
 
 def _zeitachse(daten: dict, pts, b: int) -> QImage:
+    """Layout Zeitachse zeichnen."""
     n = len(pts)
     img, p = _bild(b, 220)
     y = 110.0
@@ -290,6 +312,7 @@ def _zeitachse(daten: dict, pts, b: int) -> QImage:
 
 
 def _stufen(daten: dict, pts, b: int) -> QImage:
+    """Layout Stufen zeichnen."""
     n = len(pts)
     sh = 44
     h = 16 + n * sh + 20
@@ -309,6 +332,7 @@ def _standard_baum(daten: dict, wurzeln, b: int) -> QImage:
     maxz = [0]
 
     def zeilen(n, z):
+        """Baumebenen zählen."""
         n["z"] = z; maxz[0] = max(maxz[0], z)
         ass = [c for c in n["k"] if c["a"]]
         for c in ass:
@@ -317,6 +341,7 @@ def _standard_baum(daten: dict, wurzeln, b: int) -> QImage:
             zeilen(c, z + 1 + (1 if ass else 0))
 
     def setze(n):
+        """Waagrechte Lage der Knoten festlegen."""
         if not n["k"]:
             n["x"] = blaetter[0]; blaetter[0] += 1
         else:
@@ -332,9 +357,11 @@ def _standard_baum(daten: dict, wurzeln, b: int) -> QImage:
     raster = (b - 16) / spalten
 
     def box(n):
+        """Rechteck eines Knotens."""
         return QRectF(8 + n["x"] * raster + (raster - bw) / 2, 8 + n["z"] * 78, bw, 50)
 
     def mal(n):
+        """Knoten samt Verbindungen zeichnen."""
         r = box(n)
         for k in n["k"]:
             kr = box(k)
@@ -385,9 +412,11 @@ def _haengend_baum(daten: dict, wurzeln, b: int, variante: str) -> QImage:
     img, p = _bild(b, 16 + zeile * zh + 4)
 
     def box(n):
+        """Rechteck eines Knotens."""
         return QRectF(n["x"] + ox, 8 + n["z"] * zh, bw, zh - 8)
 
     def mal(n):
+        """Knoten samt Verbindungen zeichnen."""
         r = box(n)
         if n["k"]:
             tx = r.center().x() if n["seite"] == "beide" else r.left() + versatz / 2 if n["seite"] == "rechts" else r.right() - versatz / 2
@@ -406,12 +435,14 @@ def _haengend_baum(daten: dict, wurzeln, b: int, variante: str) -> QImage:
 
 
 def _organigramm(daten: dict, pts, b: int) -> QImage:
+    """Layout Organigramm zeichnen."""
     wurzeln = smartart_baum(pts)
     v = _ZU["hier"]
     return _haengend_baum(daten, wurzeln, b, v) if v in ("beide", "haengend_links", "haengend_rechts") else _standard_baum(daten, wurzeln, b)
 
 
 def _liste(daten: dict, pts, b: int) -> QImage:
+    """Layout Liste zeichnen."""
     img, p = _bild(b, 16 + len(pts) * 46)
     for i, (e, t) in enumerate(pts):
         _kasten(p, QRectF(8 + e * 36, 8 + i * 46, b - 16 - e * 36, 38), t, _farbe(daten, e), nr=i)
@@ -420,6 +451,7 @@ def _liste(daten: dict, pts, b: int) -> QImage:
 
 
 def _prozess(daten: dict, pts, b: int) -> QImage:
+    """Layout Prozess zeichnen."""
     je_zeile = 4
     zeilen = -(-len(pts) // je_zeile)
     bw = (b - 16 - (min(len(pts), je_zeile) - 1) * 34) / min(len(pts), je_zeile)
@@ -435,6 +467,7 @@ def _prozess(daten: dict, pts, b: int) -> QImage:
 
 
 def _zyklus(daten: dict, pts, b: int) -> QImage:
+    """Layout Zyklus zeichnen."""
     n = len(pts)
     durchm = 380
     img, p = _bild(b, durchm + 16)
@@ -454,6 +487,7 @@ def _zyklus(daten: dict, pts, b: int) -> QImage:
 
 
 def _pyramide(daten: dict, pts, b: int) -> QImage:
+    """Layout Pyramide zeichnen."""
     n = len(pts)
     zh = 54
     img, p = _bild(b, 16 + n * zh)
@@ -486,6 +520,7 @@ def _eintraege(pts) -> list[tuple[int, str, list[str], list[int]]]:
 
 
 def _merke_mehrere(nummern, r: QRectF) -> None:
+    """Dasselbe Rechteck für mehrere Knoten merken."""
     for nj in nummern:
         _merke(nj, r)
 
@@ -499,6 +534,7 @@ def _zeilen(p: QPainter, r: QRectF, zeilen: list[str], grund: QColor, kopf: str 
 
 
 def _blockraster(daten: dict, pts, b: int) -> QImage:
+    """Layout Blockraster zeichnen."""
     n = len(pts)
     kw, kh = (b - 16 - 10) / 2, 64
     zl = -(-n // 2)
@@ -513,6 +549,7 @@ def _blockraster(daten: dict, pts, b: int) -> QImage:
 
 
 def _punktliste(daten: dict, pts, b: int) -> QImage:
+    """Layout Punktliste zeichnen."""
     es = _eintraege(pts)
     hoehen = [44 + 6 + max(1, len(z)) * 17 for _ni, _k, z, _c in es]
     img, p = _bild(b, 16 + sum(hoehen) + (len(es) - 1) * 12)
@@ -528,6 +565,7 @@ def _punktliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _balkenliste(daten: dict, pts, b: int) -> QImage:
+    """Layout Balkenliste zeichnen."""
     es = _eintraege(pts)
     zh = 60
     img, p = _bild(b, 16 + len(es) * zh)
@@ -544,6 +582,7 @@ def _balkenliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _beschreibungsliste(daten: dict, pts, b: int) -> QImage:
+    """Layout Beschreibungsliste zeichnen."""
     es = _eintraege(pts)
     zh = 66
     img, p = _bild(b, 16 + len(es) * zh)
@@ -560,6 +599,7 @@ def _beschreibungsliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _spaltenrahmen(daten: dict, pts, b: int) -> QImage:
+    """Layout Spaltenrahmen zeichnen."""
     g = smartart_gruppen(pts)
     spalten = g[0][2] if g else []
     fuss = g[-1] if len(g) > 1 else None
@@ -614,6 +654,7 @@ def _knotenbild_zeichnen(p: QPainter, i, r: QRectF) -> bool:
 
 
 def _bildliste(daten: dict, pts, b: int) -> QImage:
+    """Layout Bildliste zeichnen."""
     es = _eintraege(pts)
     zh = 80
     img, p = _bild(b, 16 + len(es) * zh)
@@ -637,6 +678,7 @@ def _bildliste(daten: dict, pts, b: int) -> QImage:
 
 
 def _perspektive(daten: dict, pts, b: int) -> QImage:
+    """Layout Perspektive zeichnen."""
     es = _eintraege(pts)
     n = len(es)
     h = 300
@@ -655,6 +697,7 @@ def _perspektive(daten: dict, pts, b: int) -> QImage:
 
 
 def _konvergenz(daten: dict, pts, b: int) -> QImage:
+    """Layout Konvergenz zeichnen."""
     quellen, ziel = (pts[:-1], pts[-1]) if len(pts) > 1 else ([], pts[0])
     h = 320
     img, p = _bild(b, h)
@@ -676,6 +719,7 @@ def _konvergenz(daten: dict, pts, b: int) -> QImage:
 
 
 def _kartenprozess(daten: dict, pts, b: int) -> QImage:
+    """Layout Kartenprozess zeichnen."""
     je = 3
     zeilen = -(-len(pts) // je)
     n = min(len(pts), je)
@@ -696,6 +740,7 @@ def _kartenprozess(daten: dict, pts, b: int) -> QImage:
 
 
 def _kreisbeziehung(daten: dict, pts, b: int) -> QImage:
+    """Layout Kreisbeziehung zeichnen."""
     h = 400
     img, p = _bild(b, h)
     mx, my, rad = b / 2, h / 2, 120.0
@@ -716,6 +761,7 @@ def _kreisbeziehung(daten: dict, pts, b: int) -> QImage:
 
 
 def _segmentzyklus(daten: dict, pts, b: int) -> QImage:
+    """Layout Segmentzyklus zeichnen."""
     n = len(pts)
     h = 360
     img, p = _bild(b, h)

@@ -10,10 +10,12 @@ _LESBAR = ("pngblip", "jpegblip", "emfblip", "wmetafile", None)
 
 
 def neues_bild() -> dict:
+    """Leerer Zustand für ein Bild in RTF."""
     return {"hex": [], "art": None, "w": None, "h": None, "gw": None, "gh": None, "sx": 100, "sy": 100}
 
 
 def bild_wort(b: dict, w: str, z: int | None) -> None:
+    """Steuerwort für ein Bild übernehmen."""
     if w in _ARTEN:
         b["art"] = w
     elif w in _MASSE and z is not None:
@@ -21,6 +23,7 @@ def bild_wort(b: dict, w: str, z: int | None) -> None:
 
 
 def _bilddaten(b: dict) -> bytes:
+    """Bilddaten aus Binär- oder Hexteil."""
     if "bin" in b:
         return b["bin"]
     roh = re.sub(rb"[^0-9a-fA-F]", b"", b"".join(b["hex"]))
@@ -79,6 +82,7 @@ def dib_zu_png(daten: bytes) -> bytes | None:
         reihen.append(b"\x00" + bytes(aus))
 
     def chunk(art: bytes, inhalt: bytes) -> bytes:
+        """PNG-Block mit Länge und Prüfsumme."""
         return struct.pack(">I", len(inhalt)) + art + inhalt + struct.pack(">I", zlib.crc32(art + inhalt) & 0xFFFFFFFF)
     return (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", breite, hoehe, 8, 2, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(b"".join(reihen))) + chunk(b"IEND", b""))
 

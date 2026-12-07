@@ -21,26 +21,33 @@ KEINE_NAECHSTE = "Es gibt keine nächste Kopfzeile."
 
 
 class KopfFussBefehle:
+    """Befehle für Kopf- und Fußzeilen: Bearbeiten, Optionen, Linien, Abstände und Verknüpfung."""
     def __init__(self, editor: SeitenPort, melder: Melder):
+        """Befehle über dem Seiten-Port des Editors und dem Melder anlegen."""
         self._editor = editor
         self._melder = melder
 
     # ---- Bearbeiter (Bearbeiten direkt auf der Seite) ------------------------------------------------------------------------------
     def _bearbeiter(self):
+        """Aktiver Kopf-/Fußzeilen-Bearbeiter; ``None``, wenn nicht in Bearbeitung."""
         b = self._editor.kopffuss()
         return b if b is not None and b.aktiv else None
 
     def bearbeitung_aktiv(self) -> bool:
+        """Wahr, wenn gerade eine Kopf- oder Fußzeile bearbeitet wird."""
         return self._bearbeiter() is not None
 
     def _melden(self, text: str) -> None:
+        """Meldung für die Oberfläche senden."""
         self._melder.melden(Ereignis(Art.MELDUNG, text, {"dauer_ms": 4000}))
 
     def _oeffnen(self, was: str, **daten) -> None:
+        """Öffnen-Ereignis für die Oberfläche senden."""
         self._melder.melden(Ereignis(Art.OEFFNEN, was, daten))
 
     # ---- Menüs als Daten -----------------------------------------------------------------------------------------------------------
     def menue_zone(self, zone: str) -> tuple[MenueEintrag, ...]:
+        """Menüeinträge für Kopf- oder Fußzeile."""
         return menues.zone(zone)
 
     def ausfuehren(self, aktion: str) -> None:
@@ -65,9 +72,11 @@ class KopfFussBefehle:
 
     # ---- Befehle -------------------------------------------------------------------------------------------------------------------
     def bearbeiten_starten(self, zone: str) -> None:
+        """Bearbeitung der Kopf- oder Fußzeile starten."""
         self._oeffnen("bearbeiten", zone=zone)
 
     def ausrichten(self, zone: str, ausrichtung: str) -> None:
+        """Text der Zone links, mittig oder rechts ausrichten."""
         b = self._bearbeiter()
         if b is None:
             self.bearbeiten_starten(zone)
@@ -78,6 +87,7 @@ class KopfFussBefehle:
             b.ausrichtung_setzen(ausrichtung)
 
     def leeren(self, felder: tuple[str, ...]) -> None:
+        """Genannte Felder leeren."""
         b = self._bearbeiter()
         if b is not None:
             b.speichern()
@@ -98,16 +108,19 @@ class KopfFussBefehle:
             b._laden()
 
     def schliessen(self) -> None:
+        """Kopf- und Fußzeilenbearbeitung beenden."""
         b = self._bearbeiter()
         if b is not None:
             b.beende()
 
     def wechseln(self) -> None:
+        """Zwischen Kopf- und Fußzeile wechseln."""
         b = self._bearbeiter()
         if b is not None:
             b.wechseln()
 
     def springen(self, richtung: int) -> None:
+        """Zum vorigen oder nächsten Abschnitt springen; ohne Ziel kommt eine Meldung."""
         b = self._bearbeiter()
         if b is not None and not b.abschnitt_springen(richtung):
             self._melden(KEINE_VORIGE if richtung < 0 else KEINE_NAECHSTE)
@@ -120,6 +133,7 @@ class KopfFussBefehle:
 
     # ---- Optionen: erste Seite anders, gerade/ungerade, Abstand ---------------------------------------------------------------
     def optionen(self) -> KopfFussOptionen:
+        """Optionen des Abschnitts (erste Seite anders, gerade/ungerade, Linien)."""
         seite = self._editor.abschnitt_seite()
         return KopfFussOptionen(bool(seite.diff_first), bool(seite.diff_even), kern_optionen.abstand_mm(seite, "kopf"),
                                 kern_optionen.abstand_mm(seite, "fuss"), self.verknuepft("kopf"), self.verknuepft("fuss"),
@@ -128,17 +142,21 @@ class KopfFussBefehle:
                                 kern_optionen.zeilen_seitenzahl(seite, "fuss"))
 
     def erste_seite_anders(self) -> bool:
+        """Wahr, wenn die erste Seite eine eigene Kopf- und Fußzeile hat."""
         return bool(self._editor.abschnitt_seite().diff_first)
 
     def gerade_ungerade(self) -> bool:
+        """Wahr, wenn gerade und ungerade Seiten verschiedene Kopf- und Fußzeilen haben."""
         return bool(self._editor.abschnitt_seite().diff_even)
 
     def erste_seite_anders_umschalten(self) -> None:
+        """Andere erste Seite ein- oder ausschalten."""
         seite = self._editor.abschnitt_seite()
         kern_optionen.erste_seite_anders_umschalten(seite)
         self._editor.seiteneinrichtung_geaendert(seite)
 
     def gerade_ungerade_umschalten(self) -> None:
+        """Verschiedene gerade und ungerade Seiten ein- oder ausschalten."""
         seite = self._editor.abschnitt_seite()
         kern_optionen.gerade_ungerade_umschalten(seite)
         self._editor.seiteneinrichtung_geaendert(seite)
@@ -154,6 +172,7 @@ class KopfFussBefehle:
         self.optionen_setzen(neu.erste_seite_anders, neu.gerade_ungerade)
 
         def aendern(seite) -> None:
+            """Optionen in die Seiteneinstellungen übertragen."""
             for gilt, feld, an in ((True, "header", neu.linie_ungerade), (neu.gerade_ungerade, "even_header", neu.linie_gerade),
                                    (neu.erste_seite_anders, "first_header", neu.linie_erste)):
                 zeile = getattr(seite, feld)
@@ -187,6 +206,7 @@ class KopfFussBefehle:
     def kopflinie_setzen(self, art: str) -> None:
         """Linienart für alle Kopfzeilen des Abschnitts; ``""``: keine Linie."""
         def aendern(seite) -> None:
+            """Linienart in alle Kopfzeilen setzen."""
             for feld in KOPFZEILEN:
                 getattr(seite, feld).linie = art
         self._seite_aendern(aendern)
@@ -194,6 +214,7 @@ class KopfFussBefehle:
     def kopflinie_farbe_setzen(self, farbe: str) -> None:
         """Farbe der Linie (``""``: automatisch); ohne Linie entsteht dabei die einfache."""
         def aendern(seite) -> None:
+            """Linienfarbe in alle Kopfzeilen setzen."""
             for feld in KOPFZEILEN:
                 zeile = getattr(seite, feld)
                 zeile.linie_farbe = farbe
@@ -212,6 +233,7 @@ class KopfFussBefehle:
             b._laden()
 
     def abstand_setzen(self, zone: str, mm: float) -> None:
+        """Abstand der Kopf- oder Fußzeile zum Rand in mm setzen."""
         seite = self._editor.abschnitt_seite()
         kern_optionen.abstand_setzen(seite, zone, mm)
         self._editor.seiteneinrichtung_geaendert(seite)
@@ -222,6 +244,7 @@ class KopfFussBefehle:
         return self._editor.abschnitt_nr() > 0
 
     def verknuepft(self, was: str) -> bool:
+        """Wahr, wenn der Teil mit dem vorigen Abschnitt verknüpft ist."""
         return self.verknuepfung_moeglich() and kern_optionen.verknuepft(self._editor.abschnitt_seite(), was)
 
     def verknuepfung_umschalten(self, was: str) -> bool:
@@ -243,5 +266,6 @@ class KopfFussBefehle:
         b._laden()
 
     def bearbeiter_verknuepft(self) -> bool:
+        """Wahr, wenn die gerade bearbeitete Zeile mit dem vorigen Abschnitt verknüpft ist."""
         b = self._bearbeiter()
         return bool(b is not None and self.verknuepft("kopf" if b.zone == "kopf" else "fuss"))

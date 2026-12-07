@@ -12,10 +12,12 @@ from framework.schnittstellen.datentypen import Daten
 
 
 def _zellzahl(tabelle, zeile: int, spalte: int) -> float | None:
+    """Zahl aus dem Text der Zelle; ``None``, wenn dort keine steht."""
     return zahl("".join(a.text() for a in alle_absaetze(tabelle.zellen[zeile][spalte].bloecke)))
 
 
 def _werte(tabelle, stellen) -> list:
+    """Zahlen aus den Zellen der Stellen, verdeckte Zellen ausgenommen."""
     return [w for z, s in stellen if tabelle.zellen[z][s].verdeckt_von is None and (w := _zellzahl(tabelle, z, s)) is not None]
 
 
@@ -23,6 +25,7 @@ def eigenschaften_anwenden(kennung: int, tabellen_id: int, tabellenformat: Mappi
                            spaltenbreiten: Mapping[int, float], zellformat: Mapping[str, Daten], zellen: Sequence[tuple[int, int]]) -> bool:
     """Die im Fenster „Tabelleneigenschaften“ geänderten Werte; leere Zuordnungen bleiben unberührt."""
     def tat(s):
+        """Tabellen- und Zelleigenschaften in der Sitzung anwenden."""
         with s.gruppe("Tabelleneigenschaften"):
             if tabellenformat:
                 s.tabellenformat_anwenden(tabellen_id, dict(tabellenformat))
@@ -37,6 +40,7 @@ def eigenschaften_anwenden(kennung: int, tabellen_id: int, tabellenformat: Mappi
 
 
 def spalten_teilen(kennung: int, tabellen_id: int, ab_spalte: int) -> bool:
+    """Spalten der Tabelle ab der Spalte teilen."""
     return bool(ausfuehren(kennung, lambda s: tabelle_spalten_teilen(s, tabellen_id, ab_spalte) or True))
 
 
@@ -48,6 +52,7 @@ def formel_einfuegen(kennung: int, tabellen_id: int, zeile: int, spalte: int, fo
     funktion, richtung = gelesen
 
     def tat(s):
+        """Formelergebnis in die Zelle einsetzen."""
         t = s.dokument.tabelle(tabellen_id)
         werte = _werte(t, stellen_in_richtung(t.zeilen, t.spalten, zeile, spalte, richtung))
         s.feld_einfuegen(f"={funktion}({richtung})", ergebnis_text(rechne(funktion, werte), stellen))
@@ -56,6 +61,7 @@ def formel_einfuegen(kennung: int, tabellen_id: int, zeile: int, spalte: int, fo
 
 
 def _zelltext_setzen(s, tabellen_id: int, zeile: int, spalte: int, text: str) -> None:
+    """Text der Zelle ersetzen."""
     t = s.dokument.tabelle(tabellen_id)
     absaetze = alle_absaetze(t.zellen[zeile][spalte].bloecke)
     start = s.zelle_anfang(tabellen_id, zeile, spalte)
@@ -65,6 +71,7 @@ def _zelltext_setzen(s, tabellen_id: int, zeile: int, spalte: int, text: str) ->
 
 
 def _belegt(tabelle, stellen) -> bool:
+    """Wahr, wenn eine Zelle belegt oder verbunden ist."""
     return any(tabelle.zellen[z][s].verdeckt_von is not None or any(a.laenge for a in alle_absaetze(tabelle.zellen[z][s].bloecke)) for z, s in stellen)
 
 
@@ -77,6 +84,7 @@ def schnell_rechnen(kennung: int, tabellen_id: int, zellen: Sequence[tuple[int, 
     s1, s2 = min(s for _z, s in zellen), max(s for _z, s in zellen)
 
     def tat(s):
+        """Schnelle Kalkulation (zum Beispiel Summe) in der Sitzung ausführen."""
         with s.gruppe("Schnelle Kalkulation"):
             t = s.dokument.tabelle(tabellen_id)
             if z2 > z1:

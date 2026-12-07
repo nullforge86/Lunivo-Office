@@ -24,6 +24,7 @@ KANTE = 6.0                                                   # so nah trifft si
 
 # ---- Zustand ---------------------------------------------------------------------------------------------------------------------
 def aktiv(ed) -> bool:
+    """Wahr, wenn die Punktbearbeitung läuft."""
     k = ed.__dict__.get("_fp_key")
     return k is not None and k == getattr(ed, "_frei_sel", None)
 
@@ -56,6 +57,7 @@ def _aus_form(d: dict, b: float, h: float) -> list:
 
 
 def beenden(ed) -> None:
+    """Punktbearbeitung beenden."""
     for k in ("_fp_key", "_fp_sel", "_fp_zug", "_fp_arbeit"):
         ed.__dict__[k] = None
     ed._frei_vorlaeufig.clear() if hasattr(ed, "_frei_vorlaeufig") else None
@@ -64,6 +66,7 @@ def beenden(ed) -> None:
 
 # ---- Abbildung -------------------------------------------------------------------------------------------------------------------
 def _eintrag(ed):
+    """Eintrag der bearbeiteten Freiform."""
     k = ed.__dict__.get("_fp_key")
     for key, a, r, hinten, n in getattr(ed, "_frei_treffer", []):
         if key == k and (a.get("daten") or {}).get("punkte"):                      # wurde die Form getauscht, ist der Modus vorbei
@@ -72,6 +75,7 @@ def _eintrag(ed):
 
 
 def _punkte(ed, a) -> list:
+    """Aktuelle Punkte der Freiform."""
     return ed.__dict__.get("_fp_arbeit") or (a.get("daten") or {}).get("punkte") or []
 
 
@@ -79,6 +83,7 @@ class _Abb:
     """Anteil (0..1) im Zeichenrechteck der Form ↔ Bildschirm (Editorkoordinaten) für ein Objekt (Zoom, Lage, Drehung)."""
 
     def __init__(self, a: dict, r: QRectF):
+        """Baut _Abb auf."""
         b, h = float(a["b"]), float(a["h"])
         ix, iy, iw, ih = freiform_innen(float((a.get("daten") or {}).get("strich", 2.0) or 0.0), b, h)
         sx, sy = r.width() / max(1.0, b), r.height() / max(1.0, h)
@@ -88,9 +93,11 @@ class _Abb:
         self.rueck = self.vor.inverted()[0]
 
     def zu_schirm(self, x: float, y: float) -> QPointF:
+        """Anteilswerte in Bildschirmkoordinaten."""
         return self.vor.map(QPointF(self.rect.left() + x * self.rect.width(), self.rect.top() + y * self.rect.height()))
 
     def zu_anteil(self, pos: QPointF) -> tuple[float, float]:
+        """Bildschirmposition in Anteilswerte."""
         q = self.rueck.map(pos)
         return (q.x() - self.rect.left()) / max(1e-9, self.rect.width()), (q.y() - self.rect.top()) / max(1e-9, self.rect.height())
 
@@ -142,6 +149,7 @@ def zeichnen(ed, p, r: QRectF, a: dict) -> None:
 
 # ---- Maus und Tasten -------------------------------------------------------------------------------------------------------------
 def _speichern(ed, punkte: list) -> None:
+    """Punkte in das Dokument übernehmen."""
     ed._frei_vorlaeufig.clear()
     ed.__dict__["_fp_arbeit"] = None
     aendern_aus_frei_objekt(ed, "form", punkte=punkte)
@@ -158,6 +166,7 @@ def _vorschau(ed, key, a, punkte) -> None:
 
 
 def _maus_press(ed, e, punkte, abb, pos) -> bool:
+    """Mausdruck bei der Punktbearbeitung."""
     i = _punkt_bei(punkte, abb, pos)
     if e.button() == Qt.RightButton:
         if i is None:
@@ -186,6 +195,7 @@ def _maus_press(ed, e, punkte, abb, pos) -> bool:
 
 
 def _maus_move(ed, e, key, a, abb, pos) -> bool:
+    """Punkt ziehen."""
     zug = ed.__dict__.get("_fp_zug")
     if zug is None or not (e.buttons() & Qt.LeftButton):
         return False
@@ -198,6 +208,7 @@ def _maus_move(ed, e, key, a, abb, pos) -> bool:
 
 
 def _maus_release(ed, a) -> bool:
+    """Ziehen abschließen."""
     if ed.__dict__.get("_fp_zug") is None:
         return False
     arbeit = ed.__dict__["_fp_arbeit"]
@@ -210,6 +221,7 @@ def _maus_release(ed, a) -> bool:
 
 
 def _maus_doppel(ed, punkte, abb, pos) -> bool:
+    """Doppelklick: Punkt einfügen."""
     x, y = abb.zu_anteil(pos)
     if _punkt_bei(punkte, abb, pos) is not None:
         return True

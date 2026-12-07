@@ -108,6 +108,7 @@ def thema_raster() -> list[list[str]]:
 
 
 def zuletzt_laden() -> list[str]:
+    """Zuletzt benutzte Farben."""
     try:
         wert = _einstellungen().get(ZULETZT_SCHLUESSEL, [])
     except Exception:
@@ -118,6 +119,7 @@ def zuletzt_laden() -> list[str]:
 
 
 def zuletzt_merken(farbe: str) -> None:
+    """Farbe an den Anfang der zuletzt benutzten setzen."""
     f = QColor(farbe).name()
     liste = [f] + [x for x in zuletzt_laden() if x != f]
     try:

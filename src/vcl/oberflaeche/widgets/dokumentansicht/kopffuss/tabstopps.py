@@ -32,6 +32,7 @@ class TabstoppTeil:
         return gefunden
 
     def ausrichtung_zeigen(self, flagge, eigenschaft: int) -> None:
+        """Ausrichtung anzeigen und Tabstopps anwenden."""
         self._flagge = flagge
         self.stopps_anwenden(eigenschaft)
 
@@ -84,5 +85,6 @@ class TabstoppTeil:
                        zeichen * anzahl)
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self.stopps_anwenden()

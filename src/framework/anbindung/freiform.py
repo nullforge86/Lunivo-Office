@@ -11,11 +11,13 @@ from core.geometrie import Rect
 
 
 def _fest(punkte: Sequence[Sequence[float]]) -> tuple[tuple[float, ...], ...]:
+    """Punkte als unveränderliche Tupel."""
     return tuple(tuple(e) for e in punkte)
 
 
 @cache
 def freiform_name() -> str:
+    """Name der Freiform."""
     return str(_k.FREIFORM)
 
 
@@ -42,14 +44,17 @@ def freiform_geschlossen(punkte: Sequence[Sequence[float]]) -> bool:
 
 
 def freiform_rollen(punkte: Sequence[Sequence[float]]) -> tuple[str, ...]:
+    """Rollen der Punkte (Knoten oder Kurvenpunkt)."""
     return tuple(_k.rollen(punkte))
 
 
 def freiform_verschieben(punkte: Sequence[Sequence[float]], index: int, x: float, y: float) -> tuple[tuple[float, ...], ...]:
+    """Punkt verschieben."""
     return _fest(_k.verschieben(punkte, index, x, y))
 
 
 def freiform_loeschen(punkte: Sequence[Sequence[float]], index: int) -> tuple[tuple[float, ...], ...] | None:
+    """Punkt löschen; ``None``, wenn das nicht geht."""
     neu = _k.loeschen(punkte, index)
     return None if neu is None else _fest(neu)
 
@@ -62,6 +67,7 @@ def freiform_kantenabstand(punkte: Sequence[Sequence[float]], x: float, y: float
 
 def freiform_punkt_einfuegen(punkte: Sequence[Sequence[float]], x: float, y: float, breite: float, hoehe: float,
                              toleranz: float) -> tuple[tuple[tuple[float, ...], ...], int] | None:
+    """Punkt an der Stelle einfügen; ``None``, wenn dort keine Kante liegt."""
     neu = _k.punkt_einfuegen(punkte, x, y, breite, hoehe, toleranz)
     return None if neu is None else (_fest(neu[0]), int(neu[1]))
 

@@ -9,9 +9,11 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def spezial() -> tuple[tuple[str, str], ...]:
+    """Sonderzeichen für die Suche."""
     return fest(_k.SPEZIAL)
 
 
 @cache
 def spezial_ersetzen() -> tuple[tuple[str, str], ...]:
+    """Sonderzeichen für das Ersetzen."""
     return fest(_k.SPEZIAL_ERSETZEN)

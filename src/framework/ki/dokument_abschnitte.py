@@ -19,6 +19,7 @@ def _aus_modell(dokument) -> list[tuple[str, str, str]]:
 
 
 def _aus_pdf(pfad: str) -> list[tuple[str, str, str]]:
+    """Abschnitte (Datei, Ort, Text) aus einer PDF-Datei."""
     from pypdf import PdfReader
     r = PdfReader(pfad)
     if r.is_encrypted:
@@ -35,6 +36,7 @@ def _aus_pdf(pfad: str) -> list[tuple[str, str, str]]:
 
 
 def _aus_txt(pfad: str) -> list[tuple[str, str, str]]:
+    """Abschnitte aus einer Textdatei."""
     with open(pfad, "rb") as fh:
         roh = fh.read()
     for kodierung in ("utf-8-sig", "cp1252"):
@@ -50,6 +52,7 @@ def _aus_txt(pfad: str) -> list[tuple[str, str, str]]:
 
 
 def lesen(pfad: str) -> tuple[tuple[str, str, str], ...]:
+    """Abschnitte der Datei je nach Format lesen."""
     e = os.path.splitext(pfad)[1].lower()
     if e == ".pdf":
         return tuple(_aus_pdf(pfad))

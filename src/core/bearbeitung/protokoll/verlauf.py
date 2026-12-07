@@ -32,6 +32,7 @@ class Aenderung:
 
 @dataclass
 class _Schritt:
+    """Ein Verlaufsschritt: Auswahl vorher/nachher, Änderungseinträge und berührte Bereiche und Blöcke."""
     name: str
     vor: Auswahl
     nach: Auswahl | None = None
@@ -49,8 +50,10 @@ class _Schritt:
 def schritt(name: str, bereich: str):
     """Macht aus einer Methode eine Operation: ein Schritt im Verlauf, bei Fehler alles zurück."""
     def deko(fn):
+        """Umhüllt die Methode ``fn`` als Operation."""
         @functools.wraps(fn)
         def huelle(self, *a, **k):
+            """Führt ``fn`` innerhalb einer Schrittgruppe aus und meldet den berührten Bereich."""
             self._vor_operation(name)
             with self.gruppe(name):
                 self._offen.bereiche.add(bereich)
@@ -67,6 +70,7 @@ class Verlauf:
     VERLAUF_GRENZE = 1000
 
     def __init__(self):
+        """Leeren Verlauf mit Rückgängig-, Wiederholen- und Beobachterlisten anlegen."""
         self.tippformat: dict | None = None          # Zeichenformat für den nächsten getippten Text, solange die Schreibmarke steht
         self._rueck: list = []
         self._vor: list = []
@@ -82,10 +86,12 @@ class Verlauf:
 
     # ---- Beobachter ----------------------------------------------------------------------------------------------
     def beobachte(self, ruf) -> None:
+        """Rückruf anmelden, der nach jedem abgeschlossenen Schritt eine Änderung erhält."""
         if ruf not in self._beobachter:
             self._beobachter.append(ruf)
 
     def vergiss(self, ruf) -> None:
+        """Mit ``beobachte`` angemeldeten Rückruf wieder abmelden."""
         if ruf in self._beobachter:
             self._beobachter.remove(ruf)
 
@@ -96,16 +102,19 @@ class Verlauf:
             self._zwischen.append(ruf)
 
     def vergiss_zwischen(self, ruf) -> None:
+        """Mit ``beobachte_zwischen`` angemeldeten Rückruf wieder abmelden."""
         if ruf in self._zwischen:
             self._zwischen.remove(ruf)
 
     def _nach_op(self) -> None:
+        """Nach einer Operation im äußeren Block Struktur ordnen und Zwischenmeldung senden."""
         if self._aussen and self._tiefe == 1 + self._aussen:
             if self._offen.neu_struktur:
                 self._struktur_ordnen()
             self._zwischenmeldung()
 
     def _zwischenmeldung(self) -> None:
+        """Seit der letzten Meldung Geändertes an die Zwischen-Beobachter melden."""
         s = self._offen
         if s is None or not self._zwischen or not (s.neu_bloecke or s.neu_bereiche or s.neu_struktur):
             return
@@ -126,6 +135,7 @@ class Verlauf:
             self._offen.anhaengen = True
 
     def block_beenden(self) -> None:
+        """Beendet einen mit ``block_beginnen`` geöffneten Block; der äußerste schließt den Schritt ab."""
         if self._block_tiefe == 0:
             return
         self._block_tiefe -= 1
@@ -143,6 +153,7 @@ class Verlauf:
             cm.__exit__(type(fehler), fehler, fehler.__traceback__)
 
     def block_offen(self) -> bool:
+        """Wahr, solange ein von außen geöffneter Block läuft."""
         return self._block_tiefe > 0
 
     def block_schliessen(self) -> None:
@@ -152,6 +163,7 @@ class Verlauf:
             self.block_beenden()
 
     def _melde(self, s: _Schritt, herkunft: str) -> None:
+        """Den Schritt als Änderung an alle Beobachter melden."""
         a = Aenderung(s.name, herkunft, frozenset(s.bereiche), frozenset(s.bloecke), s.struktur)
         for ruf in list(self._beobachter):
             ruf(a)
@@ -220,6 +232,7 @@ class Verlauf:
                 self._liste(bloecke, len(bloecke), 0, [neu]); self._beruehrt(neu.id)
 
     def _abschliessen(self, s: _Schritt) -> None:
+        """Schritt in den Verlauf übernehmen (oder an den vorigen anhängen) und melden."""
         if s.anhaengen and self._rueck:                 # Automatik: gehört zum vorigen Schritt, kein eigenes Rückgängig
             letzter = self._rueck[-1]
             letzter.eintraege.extend(s.eintraege)
@@ -240,13 +253,16 @@ class Verlauf:
 
     @property
     def kann_rueckgaengig(self) -> bool:
+        """Wahr, wenn es einen Schritt zum Rückgängigmachen gibt."""
         return bool(self._rueck)
 
     @property
     def kann_wiederholen(self) -> bool:
+        """Wahr, wenn es einen rückgängig gemachten Schritt zum Wiederholen gibt."""
         return bool(self._vor)
 
     def rueckgaengig(self) -> bool:
+        """Letzten Schritt zurücknehmen; wahr, wenn etwas zurückgenommen wurde."""
         if self._tiefe or not self._rueck:
             return False
         s = self._rueck.pop()
@@ -260,6 +276,7 @@ class Verlauf:
         return True
 
     def wiederholen(self) -> bool:
+        """Zuletzt zurückgenommenen Schritt erneut anwenden; wahr, wenn etwas angewendet wurde."""
         if self._tiefe or not self._vor:
             return False
         s = self._vor.pop()
@@ -274,6 +291,7 @@ class Verlauf:
 
     @property
     def verlauf_laenge(self) -> int:
+        """Anzahl der Schritte, die sich rückgängig machen lassen."""
         return len(self._rueck)
 
     def verlauf_zurueck_auf(self, laenge: int) -> None:
@@ -283,14 +301,17 @@ class Verlauf:
         self._vor.clear()
 
     def verlauf_leeren(self) -> None:
+        """Rückgängig- und Wiederholen-Verlauf verwerfen."""
         self._rueck.clear(); self._vor.clear()
         self._gespeichert = -1 if self.geaendert else self._zaehler
 
     @property
     def geaendert(self) -> bool:
+        """Wahr, wenn sich das Dokument seit dem letzten Speichern verändert hat."""
         return self._zaehler != self._gespeichert
 
     def als_gespeichert_merken(self) -> None:
+        """Aktuellen Stand als gespeichert vermerken."""
         self._gespeichert = self._zaehler
 
     def schrittnamen(self) -> tuple:
@@ -299,11 +320,13 @@ class Verlauf:
 
     # ---- Grundbausteine der Änderung -------------------------------------------------------------------------------
     def _muss_offen(self) -> _Schritt:
+        """Den offenen Schritt liefern; ohne einen ist eine Änderung ein Fehler."""
         if self._offen is None:
             raise RuntimeError("Änderung außerhalb eines Schritts")
         return self._offen
 
     def _attr(self, obj, name: str, neu) -> None:
+        """Attribut setzen und die Änderung für Rückgängig im Schritt festhalten."""
         alt = getattr(obj, name)
         if alt is neu or (isinstance(alt, _EINFACH) and type(alt) is type(neu) and alt == neu):
             return
@@ -333,17 +356,20 @@ class Verlauf:
         s.eintraege.append(("d", d, schluessel, alt, neu))
 
     def _id(self) -> int:
+        """Neue Block-Id vergeben; der Zähler ist rückgängig-fähig."""
         n = self.dokument.naechste_id
         self._attr(self.dokument, "naechste_id", n + 1)
         return n
 
     def _beruehrt(self, *block_ids) -> None:
+        """Blöcke als vom aktuellen Schritt berührt vermerken."""
         s = self._muss_offen()
         s.bloecke.update(block_ids)
         s.neu_bloecke.update(block_ids)
 
 
 def _zurueck(e) -> None:
+    """Einen Änderungseintrag (Attribut, Liste oder Wörterbuch) auf den alten Wert zurücksetzen."""
     art = e[0]
     if art == "a":
         setattr(e[1], e[2], e[3])
@@ -359,6 +385,7 @@ def _zurueck(e) -> None:
 
 
 def _vorwaerts(e) -> None:
+    """Einen Änderungseintrag erneut auf den neuen Wert setzen."""
     art = e[0]
     if art == "a":
         setattr(e[1], e[2], e[4])

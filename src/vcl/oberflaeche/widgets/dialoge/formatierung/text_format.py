@@ -62,14 +62,17 @@ def ausrichtung_knoepfe() -> dict[str, QToolButton]:
 
 
 def _zeilen_symbol(abstand: float) -> QIcon:
+    """Symbol des Zeilenabstands."""
     return symbole.symbolbild({1.0: "list-start", 1.5: "list", 2.0: "list-chevrons-up-down"}.get(abstand, "list"), ICON_TEXTFORMATLEISTE)
 
 
 def _abstand_symbol(mehr: bool) -> QIcon:
+    """Symbol für den Absatzabstand."""
     return symbole.symbolbild("list-plus" if mehr else "list-minus", ICON_TEXTFORMATLEISTE)
 
 
 def _einzug_symbol(mehr: bool) -> QIcon:
+    """Symbol für den Einzug."""
     return symbole.symbolbild("list-indent-increase" if mehr else "list-indent-decrease", ICON_TEXTFORMATLEISTE)
 
 
@@ -82,6 +85,7 @@ class TextFormatLeiste(QWidget):
     SCHRITT_EINZUG = 10.0        # mm je Klick auf „Einzug“
 
     def __init__(self, parent=None, *, absatz: bool = True):
+        """Baut TextFormatLeiste auf."""
         super().__init__(parent)
         self.vor = self.nach = self.einzug = 0.0
         self.zeilen = 0.0
@@ -121,40 +125,48 @@ class TextFormatLeiste(QWidget):
 
     @staticmethod
     def _trenner() -> QFrame:
+        """Senkrechte Trennlinie."""
         t = trennlinie(senkrecht=True, tief=True)
         return t
 
     @staticmethod
     def _aktion(name: str, symbol: QIcon, fn) -> QToolButton:
+        """Werkzeugknopf mit Aktion."""
         k = werkzeugknopf("standard"); k.setToolTip(name); k.setIcon(symbol); k.setIconSize(QSize(ICON_TEXTFORMATLEISTE, ICON_TEXTFORMATLEISTE))
         k.clicked.connect(lambda _c=False: fn())
         return k
 
     # ---- Bedienung
     def _ausrichtung(self, schl: str, an: bool) -> None:
+        """Ausrichtung wählen."""
         for s, k in self.ausr.items():
             k.setChecked(s == schl and an)
         self.geaendert.emit()
 
     def _zeilenabstand(self, f: float, an: bool) -> None:
+        """Zeilenabstand wählen."""
         self.zeilen = f if an else 0.0
         self._zeige_zeilen()
         self.geaendert.emit()
 
     def _zeige_zeilen(self) -> None:
+        """Zeilenabstandsknöpfe nachführen."""
         for f, k in self.zeilen_knoepfe.items():
             k.setChecked(abs(f - self.zeilen) < 0.01)
 
     def _abstand(self, delta: float) -> None:
+        """Absatzabstand ändern."""
         self.vor, self.nach = max(0.0, self.vor + delta), max(0.0, self.nach + delta)
         self.geaendert.emit()
 
     def _einzug(self, delta: float) -> None:
+        """Einzug ändern."""
         self.einzug = max(0.0, self.einzug + delta)
         self.geaendert.emit()
 
     # ---- Werte
     def werte(self) -> dict:
+        """Gewählte Formatwerte."""
         try:
             gr = float(self.groesse.currentText().replace(",", "."))
         except ValueError:

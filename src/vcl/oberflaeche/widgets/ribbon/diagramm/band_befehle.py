@@ -11,4 +11,5 @@ from writer.werkzeugleisten.diagramm import DiagrammAnschluss, DiagrammEreigniss
 
 
 class DiagrammBandBefehle(DiagrammAktionen, DiagrammKlappen, DiagrammTabelle, DiagrammEreignisse, DiagrammAnschluss):
+    """Alle Befehle des Reiters „Diagramm“."""
     pass

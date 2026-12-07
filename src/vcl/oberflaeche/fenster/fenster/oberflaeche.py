@@ -14,10 +14,12 @@ class OberflaecheBaustein:
 
     # ---- Oberfläche: Register oder Symbolleisten, angepasst ----------------------------------------------------
     def _symbole_anwenden(self):
+        """Vom Benutzer getauschte Symbole anwenden."""
         symbole.uebersteuern(lade_json(self.settings, "ui/symbol_tausch", {}))
 
 
     def _band_erzeugen(self):
+        """Band nach der gewählten Oberfläche erzeugen."""
         daten = lade_register()
         if self.settings.get("ui/oberflaeche", "register") == "symbolleisten":
             sym = Symbolleisten(self.befehle)
@@ -32,6 +34,7 @@ class OberflaecheBaustein:
 
 
     def oberflaeche_aendern(self, art: str, menueleiste: bool):
+        """Oberflächenart und Menüleiste ändern."""
         self.settings.set("ui/oberflaeche", art)
         if menueleiste != self.menubar_wanted:
             self.toggle_menubar()
@@ -39,6 +42,7 @@ class OberflaecheBaustein:
 
 
     def neu_bauen_band(self):
+        """Band neu aufbauen und den Zustand erhalten."""
         optionen_offen = self.backstage.isVisible() and self.backstage.stapel.currentWidget() is self.backstage.seiten.get("optionen")
         unter = self.backstage.optionen_seite() if optionen_offen else None
         self._band_neu_bauen()
@@ -51,6 +55,7 @@ class OberflaecheBaustein:
 
 
     def _band_neu_bauen(self):
+        """Altes Band durch ein neues ersetzen."""
         alt = self.band
         idx = self.band_lay.indexOf(alt)
         self.band = self._band_erzeugen()

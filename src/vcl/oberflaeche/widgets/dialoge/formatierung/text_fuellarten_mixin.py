@@ -31,7 +31,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 
 
 class TextFuellartenMixin:
+    """Ergänzt Bild- und Texturfüllung für Text."""
     def _text_fuellarten_bauen(self) -> None:
+        """Zusätzliche Füllarten anlegen."""
         a = self.a_fuell
         self._p_art, self._p_bild = "textur", ""
         self.r_bild, self.r_muster = option("standard", "Bild- oder Texturfüllung"), option("standard", "Musterfüllung")
@@ -75,6 +77,7 @@ class TextFuellartenMixin:
         self._neu()
 
     def _bild_waehlen(self) -> None:
+        """Bilddatei wählen."""
         pfad, _ = Dateifenster.getOpenFileName(self, "Bilddatei wählen", "", BILD_FILTER)
         if not pfad:
             return
@@ -86,12 +89,14 @@ class TextFuellartenMixin:
         self._neu()
 
     def _sichtbar(self) -> None:
+        """Sichtbarkeit der Felder anpassen."""
         super()._sichtbar()
         if hasattr(self, "f_bild"):
             self.f_bild.setVisible(self.r_bild.isChecked()); self.f_muster.setVisible(self.r_muster.isChecked())
             self.a_fuell.gitter.invalidate(); self.a_fuell.updateGeometry()          # die Höhe folgt den eben ein-/ausgeblendeten Feldern
 
     def _setze_fuellung(self, w: dict) -> None:
+        """Füllung in die Felder laden."""
         super()._setze_fuellung(w)
         if not hasattr(self, "r_bild"):
             return
@@ -111,6 +116,7 @@ class TextFuellartenMixin:
             x.blockSignals(False)
 
     def werte(self) -> dict:
+        """Werte mit Bildfüllung."""
         w = super().werte()
         if not hasattr(self, "r_bild"):
             return w

@@ -8,6 +8,7 @@ from .anschluss import bibliothek
 
 
 def nachziehen(seite) -> None:
+    """Anzeige an das Dokument angleichen."""
     eigen = seite.daten["seite"]
     ed = seite.fenster.current_editor()
     seite.teile["oeffnen"].setEnabled(ed is not None)

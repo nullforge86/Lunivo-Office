@@ -17,11 +17,13 @@ _einheit = "Millimeter"
 
 
 def set_einheit(name: str) -> None:
+    """Anzeigeeinheit für Maße setzen."""
     global _einheit
     _einheit = name if name in EINHEITEN else "Millimeter"
 
 
 def einheit() -> tuple[float, str]:
+    """Faktor und Kürzel der Einheit."""
     return EINHEITEN[_einheit]
 
 
@@ -29,10 +31,12 @@ class MassSpin(QDoubleSpinBox):
     """Wert in mm, Anzeige in der gewählten Maßeinheit; wer „mm“ eingibt oder „2 cm“ tippt, wird verstanden."""
 
     def textFromValue(self, v: float) -> str:
+        """Wert in der Einheit anzeigen."""
         f, kurz = einheit()
         return f"{v * f:.{2 if f != 1.0 else self.decimals()}f}".replace(".", ",") + " " + kurz
 
     def valueFromText(self, text: str) -> float:
+        """Eingabe mit Einheit in mm umrechnen."""
         import re
         m = re.match(r"\s*(-?\d+(?:[.,]\d+)?)\s*([a-zA-Z]*)", text)
         if not m:
@@ -44,12 +48,14 @@ class MassSpin(QDoubleSpinBox):
         return zahl / fak
 
     def validate(self, text, pos):
+        """Eingabe prüfen."""
         from PySide6.QtGui import QValidator
         import re
         return (QValidator.Acceptable if re.match(r"^\s*-?\d*[.,]?\d*\s*[a-zA-Z]*\s*$", text) else QValidator.Invalid), text, pos
 
 
 def spin(value: float, lo=0.0, hi=500.0, suffix=" mm", step=1.0, decimals=1) -> QDoubleSpinBox:
+    """Zahlenfeld mit Bereich und Einheit."""
     s = MassSpin() if suffix == " mm" else QDoubleSpinBox()
     s.setRange(lo, hi); s.setSingleStep(step); s.setDecimals(decimals); s.setValue(value)
     if suffix != " mm":
@@ -71,6 +77,7 @@ class EinheitFeld(QWidget):
 
     def __init__(self, wert_mm: float = 0.0, lo: float = 0.0, hi: float = 500.0, einheiten=("mm", "cm", "in", "pt", "Zeichen"), start: str | None = None,
                  leer_bei_null: bool = False):
+        """Baut EinheitFeld auf."""
         super().__init__()
         self._mm = wert_mm
         self._lo, self._hi = lo, hi
@@ -90,22 +97,27 @@ class EinheitFeld(QWidget):
         self.einheit.currentIndexChanged.connect(lambda *_: self._zeige())
 
     def _faktor(self) -> float:
+        """Umrechnungsfaktor der gewählten Einheit."""
         return FELD_EINHEITEN[self.einheit.currentData()][0]
 
     def _zeige(self) -> None:
+        """Wert in der Einheit anzeigen."""
         f, _k, nk = FELD_EINHEITEN[self.einheit.currentData()]
         self.zahl.blockSignals(True)
         self.zahl.setDecimals(nk); self.zahl.setRange(self._lo * f, self._hi * f); self.zahl.setValue(self._mm * f)
         self.zahl.blockSignals(False)
 
     def _gelesen(self, v: float) -> None:
+        """Eingabe übernehmen und melden."""
         self._mm = v / self._faktor()
         self.valueChanged.emit(self._mm)
 
     def value(self) -> float:
+        """Wert in mm."""
         return self._mm
 
     def setValue(self, mm: float) -> None:
+        """Wert in mm setzen."""
         if abs(mm - self._mm) < 1e-9:
             return
         self._mm = mm; self._zeige()

@@ -6,5 +6,6 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Geoeffnet:
+    """Ergebnis des Öffnens: Dokumentkennung und Hinweise."""
     kennung: int
     hinweise: tuple[str, ...] = ()

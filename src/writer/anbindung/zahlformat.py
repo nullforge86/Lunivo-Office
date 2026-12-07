@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def typen():
+    """Liefert typen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(typen_aus_zahlformat())
 
 

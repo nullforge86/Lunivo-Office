@@ -10,7 +10,9 @@ from writer.anbindung import tabelle_lesen
 
 
 class PruefenSendungen:
+    """Befehle für Umschläge, Etiketten und Seriendruck."""
     def _neues_blatt(self, titel: str):
+        """Neues Dokument mit dem Titel anlegen."""
         self.w.new_document()
         t = self.w.current_tab()
         t.title = titel
@@ -18,6 +20,7 @@ class PruefenSendungen:
         return t
 
     def umschlag(self, k=None):
+        """Bedienaktion »umschlag«."""
         b = self.w.benutzerdaten()
         absender = "\n".join(x for x in (b["name"], b["strasse"], b["plz_ort"]) if x)
         d = UmschlagDialog(self.w, absender)
@@ -33,6 +36,7 @@ class PruefenSendungen:
         self.w.sidebar.zeige_umschlag()
 
     def etiketten(self, k=None):
+        """Bedienaktion »etiketten«."""
         d = EtikettenDialog(self.w)
         if d.exec():
             t = self._neues_blatt("Etiketten")
@@ -40,12 +44,14 @@ class PruefenSendungen:
             self.w.statusBar().showMessage("Bogen angelegt.", 5000)
 
     def seriendruckfeld(self, k=None):
+        """Bedienaktion »seriendruckfeld«."""
         if self.ed:
             n, ok = EingabeFenster.getText(self.w, "Seriendruckfeld", "Feldname (muss in der Kopfzeile der Empfängerliste stehen):", text="Name")
             if ok and n.strip():
                 sendungen.seriendruckfeld_einfuegen(self.ed.kennung, n.strip().replace("{", "").replace("}", ""))
 
     def adressblock(self, k=None):
+        """Bedienaktion »adressblock«."""
         if self.ed:
             namen = {"Adressblock (Name, Straße, Ort)": "adresse", "Grußzeile (Anrede + Name)": "gruss", "Adressblock und Grußzeile": "beides"}
             n, ok = EingabeFenster.getItem(self.w, "Adressblock und Grußzeile", "Einfügen:", list(namen), 0, False)
@@ -53,12 +59,14 @@ class PruefenSendungen:
                 sendungen.adressblock_einfuegen(self.ed.kennung, namen[n])
 
     def seriendruckregel(self, k=None):
+        """Bedienaktion »seriendruckregel«."""
         if self.ed:
             d = RegelDialog(self.w)
             if d.exec() and d.feld.text().strip():
                 sendungen.seriendruckregel_einfuegen(self.ed.kennung, d.feld.text().strip(), d.wert.text().strip(), d.dann.text(), d.sonst.text())
 
     def seriendruck(self, k=None):
+        """Bedienaktion »seriendruck«."""
         if not self.ed:
             return
         d = SeriendruckDialog(self.w, list(sendungen.seriendruckfelder_im_text(self.ed.kennung)), self.w.settings.get("serien/liste", ""))

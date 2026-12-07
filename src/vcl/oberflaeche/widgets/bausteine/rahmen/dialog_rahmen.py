@@ -26,39 +26,48 @@ class _KnopfLayout(PlanRaster):
     KNOPF_B, ABSTAND, ZEILE_H = 120, 10, 34
 
     def __init__(self):
+        """Baut _KnopfLayout auf."""
         self._extras: list = []
         self._haupt: list = []
         super().__init__()
         self.setContentsMargins(*RAND_KEIN)                                   # Außenrand kommt vom Fenster (Rolle „fenster“), nicht von der Knopfzeile
 
     def extra(self, widget) -> None:
+        """Zusatzknopf aufnehmen."""
         self._extras.append(self.element_widget(widget)); self.invalidate()
 
     def haupt(self, widget) -> None:
+        """Hauptknopf aufnehmen."""
         self._haupt.append(self.element_widget(widget)); self.invalidate()
 
     def _neu_aufnehmen(self, item) -> None:
+        """Neues Element zu den Zusatzknöpfen nehmen."""
         self._extras.append(item); self.invalidate()
 
     def _vergessen(self, it) -> None:
+        """Entferntes Element vergessen."""
         s = self._schluessel(it)
         self._extras = [i for i in self._extras if self._schluessel(i) is not s]
         self._haupt = [i for i in self._haupt if self._schluessel(i) is not s]
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(self.minimumSize().width(), self.heightForWidth(10000))
 
     def minimumSize(self) -> QSize:
+        """Kleinste Größe der Knopfzeile."""
         b = len(self._haupt) * self.KNOPF_B + max(0, len(self._haupt) - 1) * self.ABSTAND
         e = max((i.minimumSize().width() for i in self._extras), default=0)
         m = self.contentsMargins()
         return QSize(max(b, e) + m.left() + m.right(), self.ZEILE_H + m.top() + m.bottom())
 
     def _anordnung(self, w: int) -> Anordnung:
+        """Plätze der Knöpfe."""
         plaetze, hoehe = self._plan(w)
         return kanten_anordnung([(it, x, y, bw, self.ZEILE_H) for it, x, y, bw in plaetze], w, hoehe)
 
     def _plan(self, w: int):
+        """Knöpfe je nach Breite verteilen."""
         a = self.ABSTAND
         breiten = [max(i.sizeHint().width(), i.minimumSize().width()) for i in self._extras]
         eb = sum(breiten) + a * max(0, len(breiten) - 1)
@@ -92,6 +101,7 @@ class Knopfzeile(QWidget):
 
     def __init__(self, dialog: QDialog, *links: QPushButton, bei_ok: Callable | None = None, ok_text: str = "OK",
                  abbrechen_text: str = "Abbrechen", nur_ok: bool = False, schliessen: bool = False):
+        """Baut Knopfzeile auf."""
         super().__init__()
         self.dialog = dialog
         self.zeile = _KnopfLayout(); self.setLayout(self.zeile)
@@ -111,6 +121,7 @@ class Knopfzeile(QWidget):
         felder_angleichen(self)                                              # Knöpfe in FELDHOEHE wie die Felder
 
     def zusatz_knopf(self, k: QPushButton) -> QPushButton:
+        """Vorhandenen Knopf als Zusatzknopf aufnehmen."""
         self.zeile.extra(k)
         return k
 
@@ -118,6 +129,7 @@ class Knopfzeile(QWidget):
         """Knopf neben OK/Abbrechen (z. B. „Entfernen“); ``schliesst`` beendet das Fenster mit OK."""
         k = knopf("standard", text)
         def klick():
+            """Aktion ausführen und gegebenenfalls schließen."""
             if aktion:
                 aktion()
             if schliesst:
@@ -155,6 +167,7 @@ class VorschauFlaeche(QWidget):
         self.setMinimumHeight(hoehe)
 
     def paintEvent(self, e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         if self._flaeche:
@@ -167,6 +180,7 @@ class DialogRahmen(QDialog):
     """Unterklassen füllen ``self.form`` (``zeile(...)``) und liefern ``ergebnis()``. Wer sich ändert, ruft ``aktualisieren()``."""
 
     def __init__(self, parent=None, titel: str = "", vorschau: Callable[[QPainter, QRect], None] | None = None):
+        """Baut DialogRahmen auf."""
         super().__init__(parent)
         self.setWindowTitle(titel)
         v = spalte("fenster", self)
@@ -179,6 +193,7 @@ class DialogRahmen(QDialog):
         v.addWidget(self.knoepfe, 1)                                   # überzählige Höhe bekommt die Knopfzeile (wie beim früheren Formular), nicht das Formular
 
     def zeile(self, beschriftung: str, widget) -> None:
+        """Beschriftete Zeile hinzufügen."""
         self.form.zeile(beschriftung, widget)
 
     def zusatzknopf(self, text: str, aktion: Callable | None = None, *, schliesst: bool = True) -> QPushButton:
@@ -186,10 +201,12 @@ class DialogRahmen(QDialog):
         return self.knoepfe.zusatz(text, aktion, schliesst=schliesst)
 
     def aktualisieren(self, *_) -> None:
+        """Vorschau neu aufbauen."""
         if self.vorschau:
             self.vorschau.update()
 
     def ergebnis(self):
+        """Eingaben des Dialogs; von Unterklassen zu liefern."""
         raise NotImplementedError
 
     def showEvent(self, e) -> None:

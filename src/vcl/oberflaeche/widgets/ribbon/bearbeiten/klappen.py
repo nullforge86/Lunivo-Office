@@ -6,6 +6,7 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class BearbeitenKlappen:
+    """Aufklappmenüs des Reiters „Bearbeiten“."""
     def menue_einfuegenKlappe(self):
         """Wie in der Vorlage: mit Formatierung, passend zum Ziel formatiert, als unformatierter Text, „Inhalte einfügen …“ und
         „Standard zum Einfügen festlegen …“ (Optionen ▸ Schreiben ▸ Bearbeiten und Einfügen)."""

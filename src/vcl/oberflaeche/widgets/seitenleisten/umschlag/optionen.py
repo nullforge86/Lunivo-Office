@@ -23,7 +23,9 @@ ANSCHRIFTEN = (("empfaenger", "Empfänger(adresse)"), ("absender", "Absenderadre
 
 
 class UmschlagOptionenDialog(PanelFaehig, QDialog):
+    """Dialog der Umschlagoptionen."""
     def __init__(self, parent, fenster, eingaben: UmschlagEingaben, merker: dict):
+        """Baut UmschlagOptionenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(w.OPTIONEN_TITEL)
         self.fenster, self.merker = fenster, dict(merker)
@@ -36,6 +38,7 @@ class UmschlagOptionenDialog(PanelFaehig, QDialog):
         v.addWidget(knopfzeile(self))
 
     def _umschlagseite(self) -> QWidget:
+        """Reiter Umschlag."""
         seite = QWidget(); f = FormularGitter(seite)
         self.format = Auswahlfeld(); self.format.addItems(list(umschlagaktionen.formate())); self.format.setCurrentText(self.e.format_name)
         f.reihe(("Umschlagformat:", self.format))
@@ -55,12 +58,15 @@ class UmschlagOptionenDialog(PanelFaehig, QDialog):
         return seite
 
     def _setzen(self, name: str, wert) -> None:
+        """Wert setzen und Vorschau erneuern."""
         setattr(self.e, name, wert)
         self.vorschau.update()
 
     def _schrift(self, wer: str) -> None:
+        """Schrift wählen."""
         schrift_waehlen(self, self.fenster, self.e, self.merker, wer)
 
     def ergebnis(self) -> UmschlagEingaben:
+        """Eingestellte Werte."""
         self.druck.uebernehmen()
         return self.e

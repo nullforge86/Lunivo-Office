@@ -7,7 +7,9 @@ from writer.funktionen.objekte import textfeld_standard
 
 
 class EinfuegenTextfelder:
+    """Befehle „Textfelder“ des Reiters „Einfügen“."""
     def menue_textfeldKlappe(self):
+        """Klappe „Textfeld“."""
         m = MenueListe()
         m.eintrag("Horizontal", self.textfeld, symbol=self._sym("textrahmen"))
         m.eintrag("Vertikal", self.textfeldVertikal, symbol=self._sym("textrichtung"))
@@ -21,6 +23,7 @@ class EinfuegenTextfelder:
             einfuegen(self.ed, "textfeld", {**asdict(textfeld_standard()), "richtung": "senkrecht_rl"}, 70, 180)
 
     def textfeldMehrzeilig(self, k=None):
+        """Bedienaktion »textfeld Mehrzeilig«."""
         if self.ed:
             from dataclasses import asdict
             einfuegen(self.ed, "textfeld", {**asdict(textfeld_standard()), "text": "Text hier eingeben\n\n"}, 400, 110)

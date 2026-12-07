@@ -19,6 +19,7 @@ HELL, MITTEL = 0.8, 0.4                                          # Anteil Weiß 
 
 @dataclass(frozen=True)
 class Zellplan:
+    """Geplantes Format einer Zelle: Lage, Formatwerte und ob Textformat (Fett, Schriftfarbe) gilt."""
     zeile: int
     spalte: int
     format: tuple                                                # ((Schlüssel, Wert oder None), …)
@@ -29,11 +30,13 @@ class Zellplan:
 
 @dataclass(frozen=True)
 class Stilplan:
+    """Geplantes Format einer ganzen Tabelle: Tabellenwerte und Zellpläne."""
     tabelle: tuple                                               # ((Schlüssel, Wert oder None), …)
     zellen: tuple
 
 
 def stilname(schluessel: str, farbe: str) -> str:
+    """Name einer Tabellenvorlage aus Schlüssel und Farbe."""
     return f"{schluessel}|{farbe}"
 
 
@@ -44,10 +47,12 @@ def zerlege(vorlage: str) -> tuple[str, str]:
 
 
 def stil(schluessel: str) -> Tabellenstil | None:
+    """Tabellenstil mit diesem Schlüssel; ``None``, wenn es keinen gibt."""
     return next((s for s in STILE if s.schluessel == schluessel), None)
 
 
 def bekannt(vorlage: str) -> bool:
+    """Wahr, wenn die Vorlage eine Farbvorlage oder ein bekannter Stil ist."""
     return vorlage in VORLAGEN or stil(zerlege(vorlage)[0]) is not None
 
 
@@ -58,6 +63,7 @@ def toenung(farbe: str, weiss: float) -> str:
 
 
 def _tabellenwerte(vorlage: str, optionen: int, rahmen: bool, rahmenfarbe: str) -> tuple:
+    """Formatwerte der Tabelle selbst: Vorlage, Optionen, Kopfzeilen und Rahmen."""
     return (("vorlage", vorlage), ("optionen", optionen or None), ("kopfzeilen", 1 if optionen & KOPF else None),
             ("rahmen_breite", 1.0 if rahmen else None), ("rahmen_farbe", rahmenfarbe if rahmen else None),
             ("rahmen_art", "einfach" if rahmen else None))
@@ -70,19 +76,23 @@ def _lage(optionen: int, z: int, s: int, zs: int, ss: int, zeilen: int, spalten:
 
 
 def _gebaendert(optionen: int, z: int, s: int) -> bool:
+    """Wahr, wenn die Zelle laut Optionen in einer Streifenzeile oder -spalte liegt."""
     zeile = bool(optionen & STREIFEN) and (z - (1 if optionen & KOPF else 0)) % 2 == 0
     spalte = bool(optionen & STREIFEN_SPALTEN) and (s - (1 if optionen & ERSTE_SPALTE else 0)) % 2 == 0
     return zeile or spalte
 
 
 def _linie(farbe: str, breite: float, art: str = "einfach") -> str:
+    """Linienbeschreibung aus Farbe, Breite und Art; ohne Breite keine Linie."""
     return f"{farbe}|{breite:g}|{art}" if breite > 0 else KEINE_LINIE
 
 
 def _kanten(st: Tabellenstil, farbe: str, z: int, s: int, zs: int, ss: int, zeilen: int, spalten: int) -> tuple:
+    """Die vier Kantenlinien einer Zelle nach Stil und Lage in der Tabelle."""
     linie = Farbe.WEISS if st.flaeche else farbe
 
     def waagrecht(grenze: int) -> str:
+        """Waagrechte Linie an der Gitterlinie ``grenze``."""
         if grenze == 0:
             return _linie(linie, st.oben, st.aussen_art)
         if grenze == zeilen:
@@ -90,6 +100,7 @@ def _kanten(st: Tabellenstil, farbe: str, z: int, s: int, zs: int, ss: int, zeil
         return _linie(linie, st.kopflinie if grenze == 1 and st.kopflinie else st.innen_h)
 
     def senkrecht(grenze: int) -> str:
+        """Senkrechte Linie an der Gitterlinie ``grenze``."""
         if grenze == 0:
             return _linie(linie, st.links, st.aussen_art)
         if grenze == spalten:
@@ -102,6 +113,7 @@ def _kanten(st: Tabellenstil, farbe: str, z: int, s: int, zs: int, ss: int, zeil
 
 
 def _voreinstellung(st: Tabellenstil, vorlage: str, farbe: str, optionen: int, zellen: Sequence, zeilen: int, spalten: int) -> Stilplan:
+    """Plan für einen Stil: Zellformate nach Kopfzeile, Streifen, Spalten- und Zeilenbetonung."""
     plaene = []
     for z, s, zs, ss in zellen:
         betont = any(_lage(optionen, z, s, zs, ss, zeilen, spalten))
@@ -118,6 +130,7 @@ def _voreinstellung(st: Tabellenstil, vorlage: str, farbe: str, optionen: int, z
 
 
 def _farbvorlage(name: str, optionen: int, zellen: Sequence, zeilen: int, spalten: int, rahmenfarbe: str) -> Stilplan:
+    """Plan für eine Farbvorlage mit Kopf-, Streifen- und Rahmenfarben."""
     kopf_fill, kopf_schrift, streifen_fill, rahmen = VORLAGEN[name]
     kopf = bool(optionen & KOPF)
     plaene = []

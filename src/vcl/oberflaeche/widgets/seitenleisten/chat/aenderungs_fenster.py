@@ -36,6 +36,7 @@ class AenderungsFenster(PanelFaehig, QDialog):
     ``self.index()`` ist None, sobald die Antwort nicht mehr im Gespräch ist."""
 
     def __init__(self, dienst, nr: int, parent=None):
+        """Baut AenderungsFenster auf."""
         super().__init__(parent)
         self.setWindowTitle(TITEL_AENDERUNG)
         self.d, self.nr = dienst, nr
@@ -77,9 +78,11 @@ class AenderungsFenster(PanelFaehig, QDialog):
         self.setMinimumHeight(hoehe - PANEL_HOEHE_ABZUG)
 
     def index(self) -> int | None:
+        """Index der Antwort."""
         return self.d.antwort_index(self.nr)
 
     def lage(self) -> dict:
+        """Stand der Antwort zum Dokument."""
         i = self.index()
         return self.d.antwort_lage(i if i is not None else -1)
 
@@ -113,9 +116,11 @@ class AenderungsFenster(PanelFaehig, QDialog):
         self._hinweis("\n".join(gruende))
 
     def _hinweis(self, text: str) -> None:
+        """Hinweis anzeigen."""
         self.hinweis.setText(text); self.hinweis.setVisible(bool(text))
 
     def _trennen(self, *_) -> None:
+        """Signale trennen."""
         for signal in (self.d.chatGeaendert, self.d.kontextGeaendert):
             try:
                 signal.disconnect(self.neu_lesen)
@@ -124,15 +129,19 @@ class AenderungsFenster(PanelFaehig, QDialog):
 
     # ---- Aktionen
     def _einfuegen(self) -> None:
+        """Antwort einfügen."""
         self._anwenden(self.d.antwort_einfuegen)
 
     def _ersetzen(self) -> None:
+        """Auswahl durch die Antwort ersetzen."""
         self._anwenden(self.d.antwort_ersetzen)
 
     def _rezension(self) -> None:
+        """Antwort als nachverfolgte Änderung übernehmen."""
         self._anwenden(self.d.antwort_rezension)
 
     def _anwenden(self, aktion) -> None:
+        """Aktion auf die Antwort ausführen."""
         i = self.index()
         if i is None:
             self.neu_lesen()

@@ -8,6 +8,7 @@ from framework.schnittstellen.datentypen import fest
 
 
 def muster() -> Sequence[Mapping]:
+    """Muster der Vorlagen."""
     return fest(_k.vorlagen_muster())
 
 

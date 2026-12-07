@@ -10,10 +10,12 @@ _GENAU = 1e-6
 
 
 def laengenfeld(px: float = 0.0) -> EinheitFeld:
+    """Längenfeld aus einem Pixelwert."""
     return EinheitFeld(px_zu_mm(px), 0.0, _HOECHSTENS_MM, _EINHEITEN)
 
 
 def setze_px(feld: EinheitFeld, px: float) -> None:
+    """Pixelwert in das Feld setzen."""
     feld.setValue(px_zu_mm(px))
 
 

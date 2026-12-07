@@ -15,20 +15,24 @@ from .zustaende import fuellen, melden, vorlage_zeigen
 
 
 def aktionen(d) -> dict[str, Callable]:
+    """Zuordnung der Knöpfe zu ihren Aktionen."""
     return {"vorlage_waehlen": partial(_vorlage_waehlen, d), "hinzufuegen": partial(_schema_hinzufuegen, d), "bibliothek": partial(_bibliothek, d)}
 
 
 def _waehlen(d, datei: dict) -> list:
+    """Eine Datei auswählen."""
     return datei_waehlen(d, _t(datei["titel"]), "", _t(datei["filter"]))[:1]
 
 
 def _vorlage_waehlen(d) -> None:
+    """Dokumentvorlage wählen."""
     for pfad in _waehlen(d, d.daten["addins"]["vorlage_datei"]):
         d.vorlage_neu = pfad
         vorlage_zeigen(d, pfad)
 
 
 def _schema_hinzufuegen(d) -> None:
+    """XML-Schema hinzufügen."""
     for pfad in _waehlen(d, d.daten["schema_datei"]):
         d.bibliothek, uri, grund = schemabibliothek.hinzufuegen(d.bibliothek, pfad)
         if grund:
@@ -39,6 +43,7 @@ def _schema_hinzufuegen(d) -> None:
 
 
 def _bibliothek(d) -> None:
+    """Schemabibliothek öffnen."""
     fenster = SchemabibliothekDialog(d, d.bibliothek)
     if fenster.exec() == QDialog.Accepted:
         weg = {s.uri for s in d.bibliothek} - {s.uri for s in fenster.bibliothek}

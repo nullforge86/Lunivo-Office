@@ -42,6 +42,7 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
     Dieselbe Konfiguration (``KIKonfig``) wie in der Seitenleiste der Schreibhilfe, im KI-Chat und in den Optionen. """
 
     def __init__(self, fenster, start: int = 0):
+        """Baut KIEinstellungenDialog auf."""
         super().__init__(fenster)
         from PySide6.QtWidgets import QStackedWidget
         self.fenster = fenster
@@ -106,6 +107,7 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
         self.sprache.kompakt_machen()
 
         def hoehe_der_seite(i: int) -> None:                                  # nur die gewählte Seite bestimmt die Höhe, die anderen zählen nicht mit
+            """Höhe an die gewählte Seite anpassen."""
             for k in range(self.stapel.count()):
                 w = self.stapel.widget(k); sp = w.sizePolicy()
                 sp.setVerticalPolicy(QSizePolicy.Preferred if k == i else QSizePolicy.Ignored); w.setSizePolicy(sp)
@@ -126,7 +128,9 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
             self.reiter.setTabToolTip(i, "")
 
     def neues_modell(self) -> None:
+        """Neues Modell anlegen."""
         def fertig():
+            """Listen nach dem Anlegen aktualisieren."""
             self.liste._fuellen()
             self.zuweisung.aufbauen()
             self.fenster.ki.geaendert.emit()
@@ -134,6 +138,7 @@ class KIEinstellungenDialog(PanelFaehig, QDialog):
         zeige_unter(self, AnbieterDialog(self.fenster, self.k), fertig)
 
     def _ok(self) -> None:
+        """Einstellungen übernehmen."""
         self.zuweisung.uebernehmen()
         self.sprache.uebernehmen()
         self.websuche.uebernehmen()

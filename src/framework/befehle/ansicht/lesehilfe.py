@@ -8,6 +8,7 @@ SILBEN_AN = "lesehilfe/silben/an"
 
 
 def silben_an(e: Einstellungen) -> bool:
+    """Wahr, wenn die Silbenfarben eingeschaltet sind."""
     return silbenfarben_modell.silben_an(e)
 
 

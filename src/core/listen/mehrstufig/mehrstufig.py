@@ -44,6 +44,7 @@ EXTRA = {"tab": None, "ausr_art": "links", "danach": "tab", "neu": None, "norm":
 
 def ebene(stil: str = "dezimal", format: str = "①.", start: int = 1, ausr: float = 0.0, einzug: float = 8.0, zeichen: dict | None = None,
           **mehr) -> dict:
+    """Beschreibung einer Listenebene (Stil, Format, Start, Ausrichtung, Einzug) als Wörterbuch."""
     d = {"stil": stil, "format": format, "start": max(1, int(start)), "ausr": float(ausr), "einzug": float(einzug)}
     z = zeichen_filtern(zeichen)
     if z:
@@ -93,6 +94,7 @@ def gliederung(stile: list[str], formate: list[str]) -> dict:
 def _alle(zahlenart: str, formate: tuple[str, str, str]) -> dict:
     """Ebene n zeigt die Nummern aller Ebenen davor (``①.②.``); ``formate`` bestimmt, ob Ebene 1, 2 und tiefer mit Punkt enden (``"."``) oder nicht (``""``)."""
     def fmt(i: int) -> str:
+        """Zahlenformat der Ebene ``i`` aus den Platzhaltern der Ebenen bis ``i``."""
         ende = formate[min(i, 2)]
         return ".".join(PLATZHALTER[k] for k in range(i + 1)) + ende
     return gliederung([zahlenart], [fmt(i) for i in range(EBENEN)])
@@ -114,10 +116,12 @@ VORLAGEN = (
 
 
 def als_text(defn: dict) -> str:
+    """Listendefinition als Text für die Speicherung."""
     return "g:" + json.dumps(defn, ensure_ascii=False, separators=(",", ":"))
 
 
 def aus_text(text: str | None) -> dict | None:
+    """Listendefinition aus Text; ``None``, wenn es keine ist."""
     if not text or not text.startswith("g:"):
         return None
     try:
@@ -156,10 +160,12 @@ def liste_aus_text(text: str | None) -> dict | None:
 
 
 def block_wert(ebene_nr: int, defn: dict) -> str:
+    """Wert für einen Block: Ebene und Definition."""
     return f"{ebene_nr}|{json.dumps(defn, ensure_ascii=False, separators=(',', ':'))}"
 
 
 def aus_block(text: str) -> tuple[int, dict] | None:
+    """Ebene und Definition aus einem Blockwert; ``None`` bei Fehler."""
     try:
         n, rest = text.split("|", 1)
         d = aus_text("g:" + rest)

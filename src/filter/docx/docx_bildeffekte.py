@@ -9,6 +9,7 @@ EMU_PT = 12700
 
 
 def _farbe(hexwert: str, transparenz: float = 0.0) -> str:
+    """Farbe mit Deckkraft als XML."""
     wert = (hexwert or "#000000").lstrip("#").upper()[:6]
     alpha = round((100.0 - float(transparenz)) * 1000)
     return f'<a:srgbClr val="{wert}">' + (f'<a:alpha val="{alpha}"/>' if alpha < 100000 else "") + "</a:srgbClr>"
@@ -38,11 +39,13 @@ def effekte_zu_xml(fx: dict | None) -> str | None:
 
 
 def _alpha_prozent(elem) -> float:
+    """Transparenz in Prozent."""
     a = elem.find(f"{{{A}}}srgbClr/{{{A}}}alpha")
     return 0.0 if a is None else 100.0 - float(a.get("val", "100000")) / 1000.0
 
 
 def _wert(elem, name: str, vorgabe: float = 0.0) -> float:
+    """Zahlenattribut; bei Fehlern die Vorgabe."""
     try:
         return float(elem.get(name))
     except (TypeError, ValueError):

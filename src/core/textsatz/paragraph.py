@@ -40,6 +40,7 @@ class SatzZeile:
 
     @property
     def ende(self) -> int:
+        """Textposition hinter dem letzten Zeichen der Zeile."""
         return self.box.start + self.box.length
 
 
@@ -65,6 +66,7 @@ class Initialensatz:
 
 @dataclass
 class Absatzsatz(TextPositionen):
+    """Gesetzter Absatz: Text und Zeilen mit Maßen."""
     text: str
     zeilen: list[SatzZeile]
     vorschuebe: list[float]
@@ -77,6 +79,7 @@ class Absatzsatz(TextPositionen):
 
     @property
     def hoehe(self) -> float:
+        """Gesamthöhe des Absatzes."""
         return self.zeilen[-1].y + self.zeilen[-1].hoehe if self.zeilen else 0.0
 
 
@@ -150,10 +153,12 @@ def absatz_setzen(engine: TextLayoutEngine, laeufe: list, breite: float, ausrich
     erste_b = max(1.0, verf - einzug_erste)
 
     def zeilen_ab(start: int, b: float) -> list[LineBox]:
+        """Zeilen ab der Textstelle ``start`` in der Breite ``b`` umbrechen."""
         res = zeilen_umbrechen(text[start:], adv[start:], b, 0.0, 0.0, frozenset(s - start for s in silben if s > start), strich)
         return [LineBox(z.start + start, z.length, z.width, 0.0, 0.0, z.trennstrich) for z in res]
 
     def hoehe_von(b: LineBox) -> tuple[float, float]:
+        """Steighöhe und Gesamthöhe der Zeile aus den Höhen ihrer Zeichen."""
         stuecke = hoehen[b.start:b.start + b.length] or hoehen[-1:]
         steig = max(s[0] for s in stuecke)
         return steig, max(max(s[1] - s[0] for s in stuecke) + steig, max(s[1] for s in stuecke))

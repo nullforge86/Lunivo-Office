@@ -30,6 +30,7 @@ PFEILE = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1), Qt.Key
 
 class EingabeTeil:
     # ---- Bearbeiten ------------------------------------------------------------------------------------------------------------
+    """Tastatur- und Zwischenablagebedienung der Dokumentansicht."""
     def _befehl(self, befehl) -> bool:
         """Einen Befehl des Frameworks als eine Änderung ausführen: ``befehl()`` → ``False``, wenn der Kern ablehnt (das Dokument bleibt unverändert)."""
         if self.nur_lesen:
@@ -43,6 +44,7 @@ class EingabeTeil:
         return True
 
     def einfuegen(self, text: str) -> bool:
+        """Text einfügen."""
         return bool(text) and self._befehl(lambda: _bearbeiten.aenderung_text_einfuegen(self.kennung, text))
 
     def entfernen(self, rueckwaerts: bool, wort: bool = False) -> bool:
@@ -61,11 +63,13 @@ class EingabeTeil:
         return self._befehl(lambda: _bearbeiten.aenderung_zeichen_loeschen(self.kennung, vorwaerts=not rueckwaerts))
 
     def rueckgaengig(self) -> None:
+        """Rückgängig."""
         if not self.nur_lesen and _bearbeiten.rueckgaengig(self.kennung):
             self._x = None
             self.nach_aenderung()
 
     def wiederholen(self) -> None:
+        """Wiederholen."""
         if not self.nur_lesen and _bearbeiten.wiederholen(self.kennung):
             self._x = None
             self.nach_aenderung()
@@ -79,6 +83,7 @@ class EingabeTeil:
 
     # ---- Zwischenablage ----------------------------------------------------------------------------------------------------------
     def kopieren(self) -> None:
+        """Auswahl kopieren."""
         ausschnitt = ST.ausschnitt_kopieren(self.kennung)
         if ausschnitt is None:
             return
@@ -88,11 +93,13 @@ class EingabeTeil:
         QGuiApplication.clipboard().setMimeData(daten)
 
     def ausschneiden(self) -> None:
+        """Auswahl ausschneiden."""
         if not ST.auswahl(self.kennung).leer and not self.nur_lesen:
             self.kopieren()
             self._befehl(lambda: _bearbeiten.aenderung_loeschen(self.kennung))
 
     def einsetzen(self) -> None:
+        """Aus der Zwischenablage einfügen."""
         if self.nur_lesen:
             return
         daten = QGuiApplication.clipboard().mimeData()
@@ -108,11 +115,13 @@ class EingabeTeil:
             self.einfuegen(daten.text().replace("\r\n", "\n").replace("\r", "\n"))
 
     def alles_auswaehlen(self) -> None:
+        """Alles auswählen."""
         ST.alles_auswaehlen(self.kennung)
         self.nach_bewegung()
 
     # ---- Schreibmarke und Auswahl ----------------------------------------------------------------------------------------------
     def _gehen(self, ziel: Stelle, auswaehlen: bool) -> None:
+        """Schreibmarke bewegen."""
         ST.gehen(self.kennung, ziel, auswaehlen)
         self.nach_bewegung()
 
@@ -150,6 +159,7 @@ class EingabeTeil:
 
     # ---- Tastatur ----------------------------------------------------------------------------------------------------------------
     def keyPressEvent(self, ev) -> None:
+        """Reagiert auf Tastendrücke."""
         taste, mod = ev.key(), ev.modifiers()
         if self.gliederung_hook is not None and taste in (Qt.Key_Left, Qt.Key_Right) and mod & Qt.AltModifier and mod & Qt.ShiftModifier:
             self.gliederung_hook(-1 if taste == Qt.Key_Left else 1)
@@ -206,21 +216,25 @@ class EingabeTeil:
         ev.accept()
 
     def inputMethodEvent(self, ev) -> None:
+        """Verarbeitet Eingaben der Eingabemethode."""
         if ev.commitString():
             self.einfuegen(ev.commitString())
         ev.accept()
 
     def inputMethodQuery(self, frage):
+        """Liefert der Eingabemethode die benötigten Angaben."""
         if frage == Qt.ImCursorRectangle:
             r = self.cursor_flaeche()
             return r.toAlignedRect() if r is not None else None
         return super().inputMethodQuery(frage)
 
     def focusNextPrevChild(self, _weiter: bool) -> bool:
+        """Tabulator nicht zum Fokuswechsel verwenden."""
         return False                                                           # die Tabulatortaste gehört dem Text
 
     # ---- Maus --------------------------------------------------------------------------------------------------------------------
     def mousePressEvent(self, ev) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         if ev.button() != Qt.LeftButton:
             return super().mousePressEvent(ev)
         self.setFocus()
@@ -289,6 +303,7 @@ class EingabeTeil:
         self.kontextGewuenscht.emit(ev.globalPos())
 
     def mouseMoveEvent(self, ev) -> None:
+        """Reagiert auf Mausbewegungen."""
         if self.freiform_hook is not None and self.freiform_hook("move", ev):
             return
         if self.tabellen_maus_bewegen(ev) or self.objekt_maus_bewegen(ev):
@@ -299,6 +314,7 @@ class EingabeTeil:
                 self._gehen(ziel, True)
 
     def mouseReleaseEvent(self, ev) -> None:
+        """Reagiert auf das Loslassen einer Maustaste."""
         if self.freiform_hook is not None and self.freiform_hook("release", ev):
             return
         if self.tabellen_maus_loslassen(ev) or self.objekt_maus_loslassen(ev):
@@ -309,6 +325,7 @@ class EingabeTeil:
         super().mouseReleaseEvent(ev)
 
     def mouseDoubleClickEvent(self, ev) -> None:
+        """Reagiert auf einen Doppelklick."""
         if self.freiform_hook is not None and self.freiform_hook("doppel", ev):
             return
         if self.blasen_doppelklick(ev):
@@ -327,6 +344,7 @@ class EingabeTeil:
             self.nach_bewegung()
 
     def wheelEvent(self, ev) -> None:
+        """Reagiert auf das Mausrad."""
         if ev.modifiers() & Qt.ControlModifier:                                # Strg + Rad: Zoom
             self.zoom_setzen(self.zoom * (1.1 if ev.angleDelta().y() > 0 else 1 / 1.1))
             ev.accept()

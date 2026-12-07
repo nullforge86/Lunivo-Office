@@ -15,6 +15,7 @@ from vcl.oberflaeche.widgets.dialoge.dokument.speichern_leiste import symbol
 
 
 def ordner_von(art) -> str:
+    """Standardordner der Art, falls vorhanden."""
     p = QStandardPaths.writableLocation(art)
     return p if p and os.path.isdir(p) else ""
 
@@ -61,6 +62,7 @@ class Seitenleiste:
         lv.addWidget(self.orte, 1)
 
     def _ort(self, text: str, pfad, ic: QIcon) -> None:
+        """Ort in die Seitenleiste eintragen."""
         it = QListWidgetItem(ic, "  " + text)
         it.setSizeHint(QSize(0, HOEHE_KNOPF_GROSS))                           # feste Zeilenhöhe: nichts überlappt, egal welches Thema
         it.setData(Qt.UserRole, pfad)
@@ -69,6 +71,7 @@ class Seitenleiste:
         self.orte.addItem(it)
 
     def markieren(self, pfad) -> None:
+        """Ort des Pfads markieren."""
         for i in range(self.orte.count()):
             it = self.orte.item(i)
             it.setSelected(it.data(Qt.UserRole) == pfad)

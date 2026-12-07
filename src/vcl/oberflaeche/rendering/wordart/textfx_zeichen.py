@@ -1,3 +1,4 @@
+"""Zeichnet einzelne Zeichen mit Texteffekten."""
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QPainter
@@ -7,6 +8,7 @@ from writer.anbindung import unterstrich, doppelt_durch, betonung, umschlossen, 
 
 
 def _rgba(farbe) -> tuple:
+    """Farbe als RGBA-Tupel."""
     c = QColor(farbe)
     return c.red(), c.green(), c.blue(), c.alpha()
 

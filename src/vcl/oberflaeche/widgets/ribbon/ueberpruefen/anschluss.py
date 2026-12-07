@@ -10,15 +10,18 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class UeberpruefenAnschluss:
+    """Anbindung des Reiters „Überprüfen“."""
     @staticmethod
     def _sym(name):
         """Das Symbol eines Menüeintrags (auch von anderen Bausteinen der Befehle genutzt)."""
         return symbole.symbolbild(name, 18)
 
     def _markup(self):
+        """Befehle für Markierungen."""
         return markup_befehle(self._kennung(), self.w.settings, self._ue_melder()) if self.ed is not None else None
 
     def _anzeige(self):
+        """Befehle der Anzeige."""
         return anzeige_befehle(self.ed.kennung if self.ed is not None else None, VorschauAdapter(self.w.current_tab()))
 
     def _kennung(self) -> int:
@@ -27,20 +30,25 @@ class UeberpruefenAnschluss:
         return self.ed.kennung
 
     def _ue_melder(self):
+        """Empfänger der Meldungen."""
         if getattr(self, "_ue_melder_objekt", None) is None:
             self._ue_melder_objekt = meldungen_an(self._ue_meldung)
         return self._ue_melder_objekt
 
     def _ue_meldung(self, text: str, dauer_ms: int) -> None:
+        """Meldung in der Statusleiste."""
         self.w.statusBar().showMessage(text, dauer_ms)
 
     def _kommentare(self):
+        """Befehle für Kommentare."""
         return kommentare_befehle(self._kennung(), self._ue_melder()) if self.ed is not None else None
 
     def _aenderungen(self):
+        """Befehle für Änderungen."""
         return aenderungen_befehle(self._kennung(), self._ue_melder()) if self.ed is not None else None
 
     def _noten(self):
+        """Befehle für Noten."""
         return noten_befehle(self._kennung()) if self.ed is not None else None
 
     def _schutz_wert(self) -> str | None:

@@ -23,6 +23,7 @@ class HyperlinkDialog(FensterHuelle, Ordnernavigation, QDialog):
     """
 
     def __init__(self, parent=None, *, text: str = "", ziele=None, anfang=None, ordner: str = "", adressen: list[str] | None = None):
+        """Baut HyperlinkDialog auf."""
         super().__init__(parent)
         import os
         from PySide6.QtCore import QDir
@@ -69,10 +70,12 @@ class HyperlinkDialog(FensterHuelle, Ordnernavigation, QDialog):
 
     # ---- Dateiansicht --------------------------------------------------------------------------------------------------------
     def _angeklickt(self, i) -> None:
+        """Angeklickte Datei als Adresse übernehmen."""
         if not self.ansichten.modell.isDir(i):
             self.adresse.setText(self.ansichten.modell.filePath(i))
 
     def _doppelklick(self, i) -> None:
+        """Ordner betreten oder Datei übernehmen."""
         pfad = self.ansichten.modell.filePath(i)
         if self.ansichten.modell.isDir(i):
             self.gehe_zu(pfad)
@@ -83,23 +86,28 @@ class HyperlinkDialog(FensterHuelle, Ordnernavigation, QDialog):
 
     # ---- Auswahl und Prüfung -------------------------------------------------------------------------------------------------
     def _quickinfo(self) -> None:
+        """QuickInfo eingeben."""
         t, ok = QInputDialog.getText(self, _t("hyperlink.quickinfo_titel"), _t("hyperlink.quickinfo_frage"), text=self.tipp)
         if ok:
             self.tipp = t.strip()
 
     def art_waehlen(self, i: int) -> None:
+        """Art des Verweises wählen."""
         self._art = i
         self.seiten.setCurrentIndex(i); self.seitenleiste.markieren(i); self._pruefen()
 
     def _pruefen(self) -> None:
+        """OK nur bei gültiger Eingabe erlauben."""
         self.ok.setEnabled(self.seiten.currentWidget().gut())
 
     # ---- Ergebnis ------------------------------------------------------------------------------------------------------------
     @staticmethod
     def adresse_zu_href(adresse: str) -> str:
+        """Eingabe in eine Verweisadresse wandeln."""
         return adresse_zu_href(adresse)
 
     def ergebnis(self) -> dict:
+        """Angaben des Verweises."""
         r = self.seiten.currentWidget().werte()
         vorgabe = r.pop("standardtext")
         r.update(text=self.text.text().strip() or vorgabe, tipp=self.tipp)

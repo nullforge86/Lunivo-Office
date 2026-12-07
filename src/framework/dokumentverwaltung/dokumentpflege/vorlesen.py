@@ -27,10 +27,12 @@ _lauf: dict = {"ton": None, "rechner": None}
 
 
 class VorlesenFehler(Exception):
+    """Fehler beim Vorlesen."""
     pass
 
 
 def piper_programm():
+    """Pfad des Piper-Programms und seines Ordners; leer, wenn nicht installiert."""
     for ort in pfade.piper_dirs():
         p = os.path.join(ort, "piper", sprachausgabe.programmname("piper"))
         if os.path.isfile(p) and os.access(p, os.X_OK):
@@ -39,6 +41,7 @@ def piper_programm():
 
 
 def piper_stimmen() -> tuple[Stimme, ...]:
+    """Installierte Piper-Stimmen."""
     programm, ort = piper_programm()
     if not programm:
         return ()
@@ -53,18 +56,22 @@ def piper_stimmen() -> tuple[Stimme, ...]:
 
 
 def _abspieler():
+    """Programm zum Abspielen von Ton."""
     return sprachausgabe.abspieler()
 
 
 def piper_da() -> bool:
+    """Wahr, wenn Piper samt Stimme und Abspieler bereitsteht."""
     return bool(piper_programm()[0] and piper_stimmen() and _abspieler())
 
 
 def spd_da() -> bool:
+    """Wahr, wenn die Sprachausgabe des Systems verfügbar ist."""
     return sprachausgabe.system_da()
 
 
 def verfuegbar() -> bool:
+    """Wahr, wenn Vorlesen möglich ist."""
     return piper_da() or spd_da()
 
 
@@ -74,10 +81,12 @@ TEMPO_MIN, TEMPO_MAX, TEMPO_SCHRITT = -100, 100, 10      # Tempo in Prozent: 0 =
 
 
 def tempo_begrenzen(tempo: int) -> int:
+    """Tempo auf den erlaubten Bereich beschränken."""
     return max(TEMPO_MIN, min(TEMPO_MAX, int(tempo or 0)))
 
 
 def tempo_piper(tempo: int) -> float:
+    """Tempo als Piper-Längenfaktor."""
     t = tempo_begrenzen(tempo)
     return 1.0 - t * ((0.4 if t > 0 else 0.5) / TEMPO_MAX)
 
@@ -90,6 +99,7 @@ def stimmen() -> tuple[Stimme, ...]:
 
 
 def beenden() -> None:
+    """Laufendes Vorlesen beenden."""
     for k in ("ton", "rechner"):
         p = _lauf.get(k)
         _lauf[k] = None
@@ -107,6 +117,7 @@ def vorlesetext(dok, von: int = 0, bis: int | None = None) -> str:
     („Bild: …“), dekorative Bilder und Bilder ohne Beschreibung übersprungen. Frei positionierte Bilder stehen vor dem Absatz, an dem sie verankert sind."""
 
     def ansage(o) -> str:
+        """Ansage für ein Bild aus seinem Alternativtext; dekorative Bilder bleiben stumm."""
         alt = str(o.alt_text or "").strip()
         return f"Bild: {alt}. " if alt and not o.daten.get("dekor") else ""
 
@@ -136,6 +147,7 @@ def vorlesetext(dok, von: int = 0, bis: int | None = None) -> str:
 
 
 def lies_vor(text: str, stimme: str = "", tempo: int = 0) -> bool:
+    """Text vorlesen, mit Stimme und Tempo; wahr, wenn das Vorlesen gestartet wurde."""
     beenden()
     text = text.strip()[:MAX_ZEICHEN]
     if not text:
@@ -155,6 +167,7 @@ def lies_vor(text: str, stimme: str = "", tempo: int = 0) -> bool:
         sprechen.stdout.close()
 
         def fuettern():
+            """Text an die Sprachausgabe übergeben."""
             try:
                 sprechen.stdin.write(text.encode("utf-8"))
                 sprechen.stdin.close()

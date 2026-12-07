@@ -13,9 +13,11 @@ from vcl.oberflaeche.widgets.dialoge.dokument.speichern_leiste import symbol, we
 
 
 class FensterHuelle:
+    """Gemeinsamer Fensterrahmen der Dateidialoge."""
     OBJEKTNAME = "speichernFenster"
 
     def huelle_einrichten(self, titel: str) -> None:
+        """Titel und Schrift einrichten."""
         grundschrift(self)
         self.setWindowTitle(titel)
         self.setObjectName(self.OBJEKTNAME)
@@ -33,6 +35,7 @@ class FensterHuelle:
         return kopf
 
     def _maximieren(self) -> None:
+        """Fenster maximieren oder wiederherstellen."""
         self.showNormal() if self.isMaximized() else self.showMaximized()
 
     def _rand_an(self, pos) -> Qt.Edges:
@@ -45,6 +48,7 @@ class FensterHuelle:
         return k
 
     def mousePressEvent(self, e) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         if e.button() == Qt.LeftButton and self.windowHandle() is not None and not self.isMaximized():
             kanten = self._rand_an(e.position().toPoint())
             if kanten:

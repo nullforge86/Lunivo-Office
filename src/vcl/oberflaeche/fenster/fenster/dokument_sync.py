@@ -16,11 +16,13 @@ class DokumentSyncMixin:
     """Hält UI-Felder und Statusanzeige mit dem aktiven Dokument synchron."""
 
     def _regler_bewegt(self, v: int):
+        """Zoom nach dem Regler setzen."""
         e = self.current_editor()
         if e and abs(e.zoom * 100 - v) > 0.5:
             e.zoom_setzen(v / 100)
 
     def _zoom_anzeigen(self, f: float | None = None):
+        """Zoomwert in der Statusleiste anzeigen."""
         e = self.current_editor()
         f = f if f is not None else (e.zoom if e else 1.0)
         self.statusleiste.zoom_zeigen(f)
@@ -35,9 +37,11 @@ class DokumentSyncMixin:
         self.statusleiste.ansicht_zeigen(self.befehle.ansichtJetzt(), self.isFullScreen(), self.befehle.an_augenschutz())
 
     def _sync_later(self):
+        """Abgleich der Oberfläche verzögert anstoßen."""
         self._sync_timer.start()
 
     def _sync_format(self):
+        """Bedienelemente an das Format an der Schreibmarke anpassen."""
         self.ansicht_anzeigen()
         e = self.current_editor()
         self.band.aktualisieren(e is not None)
@@ -78,6 +82,7 @@ class DokumentSyncMixin:
     def schutz_meldungen_verbinden(self) -> None:
         """Weist der Dokumentschutz eine Änderung ab, steht der Grund in der Statusleiste."""
         def zeigen(text: str, dauer_ms: int, kennung: int) -> None:
+            """Schutzmeldung des aktiven Dokuments anzeigen."""
             e = self.current_editor()
             if e is not None and e.kennung == kennung:
                 self.statusBar().showMessage(text, dauer_ms)
@@ -113,6 +118,7 @@ class DokumentSyncMixin:
                 _feld_setzen(sp, "setValue", wert)
 
     def _sync_status(self):
+        """Statusleiste an das Dokument anpassen."""
         e = self.current_editor()
         if e is None:
             self.statusleiste.seite(None, None); self.statusleiste.zaehler(0, 0)

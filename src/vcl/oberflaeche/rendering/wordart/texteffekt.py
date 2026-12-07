@@ -80,6 +80,7 @@ def texteffekt_als_text(w: dict | None) -> str:
 
 
 def texteffekt_aus_text(text: str | None, farbe: str = "") -> dict | None:
+    """Texteffekt aus gespeichertem Text."""
     t = (text or "").split("|", 4)
     if len(t) not in (4, 5):
         return None

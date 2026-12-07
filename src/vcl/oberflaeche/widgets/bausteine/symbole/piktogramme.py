@@ -29,6 +29,7 @@ def katalog() -> dict:
 
 
 def katalog_bild(name: str, px: int = 96, farbe: str | None = None, strich: float = STRICH) -> QImage:
+    """Piktogramm als Bild."""
     farbe = farbe or Farbe.SYMBOL
     img = QImage(px, px, QImage.Format_ARGB32)
     img.fill(Qt.transparent)

@@ -21,6 +21,7 @@ class FeldDialog(PanelFaehig, QDialog):
     einfuegen = Signal(str)
 
     def __init__(self, parent=None, spalten: list[str] | None = None):
+        """Baut FeldDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Seriendruckfeld einfügen")
         v = _spalte("standard", self)
@@ -41,6 +42,7 @@ class FeldDialog(PanelFaehig, QDialog):
         self.zeile.ok.setEnabled(bool(self.name.text().strip()))
 
     def _melden(self) -> None:
+        """Feldnamen bereinigen und melden."""
         n = " ".join(self.name.text().replace("{", "").replace("}", "").split())
         if n:
             self.einfuegen.emit(n)

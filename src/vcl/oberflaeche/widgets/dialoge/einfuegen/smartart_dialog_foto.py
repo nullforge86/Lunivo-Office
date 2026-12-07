@@ -19,6 +19,7 @@ ABSTAND = 4
 
 
 def _weg(w) -> None:
+    """Widget entfernen."""
     w.hide(); w.setParent(None); w.deleteLater()
 
 
@@ -26,10 +27,12 @@ class _GrosseGalerie(_LayoutGalerie):
     """Die Layout-Galerie mit Kacheln im Seitenverhältnis des Fotos."""
 
     def __init__(self, namen, zeichner, aktuell):
+        """Baut _GrosseGalerie auf."""
         super().__init__(namen, zeichner, aktuell)
         self._bauen(2)                                # Start schmal (Seitenleiste 300 px); breiter wird beim Anpassen der Breite
 
     def _bauen(self, spalten: int) -> None:
+        """Große Galerie aufbauen."""
         if self.feld is not None:
             self._v.removeWidget(self.feld); _weg(self.feld)
         self._spalten = spalten
@@ -45,6 +48,7 @@ class _GrosseGalerie(_LayoutGalerie):
         self.updateGeometry()
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super(_LayoutGalerie, self).resizeEvent(ev)
         s = max(1, min(len(self._namen), (self.width() + ABSTAND) // (KACHEL_B + ABSTAND)))
         if s != self._spalten:
@@ -52,7 +56,9 @@ class _GrosseGalerie(_LayoutGalerie):
 
 
 class SmartArtDialogFoto(SmartArtDialog):
+    """SmartArt-Dialog mit großer Galerie."""
     def __init__(self, parent, daten: dict | None = None):
+        """Baut SmartArtDialogFoto auf."""
         super().__init__(parent, daten)
         v: RasterSpalte = self.layout()
         # Reiter „Alle“ statt der Überschrift „Layout“

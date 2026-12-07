@@ -34,10 +34,12 @@ def einfuegen_daten(daten: Mapping | str | None) -> Daten:
 
 
 def knoten_von(daten: Mapping) -> tuple[Daten, ...]:
+    """Knoten aus den Daten eines SmartArt-Objekts."""
     return einfrieren(modell.knoten_von(auftauen(daten)))
 
 
 def text_aus_knoten(knoten: Sequence[Mapping]) -> str:
+    """Text aller Knoten."""
     return modell.text_aus_knoten(auftauen(knoten))
 
 
@@ -47,18 +49,22 @@ def knotentext(knoten: Mapping) -> str:
 
 
 def knoten_index(knoten: Sequence[Mapping], ident: str | None) -> int | None:
+    """Index des Knotens; ``None``, wenn es ihn nicht gibt."""
     return modell.knoten_index(auftauen(knoten), ident)
 
 
 def knoten_gewaehlt(daten: Mapping | None) -> str | None:
+    """Kennung des gewählten Knotens."""
     return modell.knoten_gewaehlt(auftauen(daten) if daten is not None else None)
 
 
 def knoten_waehlbar(daten: Mapping | None, ident: str | None) -> bool:
+    """Wahr, wenn der Knoten gewählt werden kann."""
     return modell.knoten_waehlbar(auftauen(daten) if daten is not None else None, ident)
 
 
 def knoten_text(daten: Mapping | None, ident: str | None) -> str | None:
+    """Text des Knotens."""
     return modell.knoten_text(auftauen(daten) if daten is not None else None, ident)
 
 
@@ -70,33 +76,40 @@ def text_gegen_knoten(daten: Mapping | None, neu: Mapping) -> Daten:
 
 
 def format_mischen(fmt: Mapping, angaben: Mapping) -> Daten:
+    """Formatangaben in das Format mischen."""
     return einfrieren(modell.format_mischen(auftauen(fmt), auftauen(angaben)))
 
 
 def format_lesen(daten: Mapping | None) -> Daten | None:
+    """Format aus den Daten des Objekts."""
     erg = modell.format_lesen(auftauen(daten) if daten is not None else None)
     return einfrieren(erg) if erg is not None else None
 
 
 def kann(daten: Mapping | None, was: str, richtung: str = "") -> bool:
+    """Wahr, wenn die Aktion (hinzufügen, verschieben, …) möglich ist."""
     return modell.kann(auftauen(daten) if daten is not None else None, was, richtung)
 
 
 def form_einfuegen(knoten: Sequence[Mapping], ident: str | None, wie: str) -> tuple[tuple[Daten, ...], str] | None:
+    """Form einfügen; liefert neue Knoten und die Kennung der neuen Form."""
     erg = modell.form_einfuegen(auftauen(knoten), ident, wie)
     return None if erg is None else (einfrieren(erg[0]), erg[1])
 
 
 def level(knoten: Sequence[Mapping], ident: str | None, richtung: str) -> tuple[Daten, ...] | None:
+    """Knoten um eine Ebene herauf- oder herabstufen."""
     erg = modell.level(auftauen(knoten), ident, richtung)
     return None if erg is None else einfrieren(erg)
 
 
 def verschieben(knoten: Sequence[Mapping], ident: str | None, richtung: str) -> tuple[Daten, ...] | None:
+    """Knoten verschieben."""
     erg = modell.verschieben(auftauen(knoten), ident, richtung)
     return None if erg is None else einfrieren(erg)
 
 
 def aufzaehlung(knoten: Sequence[Mapping], ident: str | None) -> tuple[Daten, ...] | None:
+    """Aufzählung des Knotens umschalten."""
     erg = modell.aufzaehlung(auftauen(knoten), ident)
     return None if erg is None else einfrieren(erg)

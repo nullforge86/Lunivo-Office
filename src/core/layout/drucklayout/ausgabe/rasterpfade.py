@@ -16,11 +16,14 @@ _STRICH = {"dot": (1, 1), "dash": (4, 2), "dashdot": (4, 2, 1, 2), "dashdotdot":
 
 class RasterPfade:
     # ---- Pfade ----
+    """Pfad-, Rechteck-, Ellipsen- und Linienzeichnen für das Rasterziel (Glättung, Füllung, Strich, Strichelung)."""
     def _flach(self, ops: list) -> list:
+        """Pfadbefehle in Linienzüge umwandeln; Kurven werden entsprechend dem Maßstab unterteilt."""
         sc = math.sqrt(abs(self._m[0] * self._m[3] - self._m[1] * self._m[2])) or 1.0
         teile, akt, ax, ay = [], None, 0.0, 0.0
 
         def neu(punkt):
+            """Neuen Teilpfad am Punkt beginnen."""
             nonlocal akt
             akt = [punkt]
             teile.append([akt, False])
@@ -61,6 +64,7 @@ class RasterPfade:
         return teile
 
     def _paint(self, teile: list, style: Style, rechteck: bool = False, gerade: bool = True) -> None:
+        """Linienzüge nach dem Stil füllen und mit Strich zeichnen."""
         fuell, linie = bool(style.filled), style.width > 0
         if fuell:
             polys = [[_pt(self._m, x, y) for x, y in pts] for pts, _g in teile if len(pts) >= 3]
@@ -82,6 +86,7 @@ class RasterPfade:
             self._fuellen(polys, False, farbe=style.outline or style.color)
 
     def draw_path(self, ops: list, style: Style, antialias: bool | None = True, union: bool = False) -> None:
+        """Pfad zeichnen; das Ergebnis der Linienumwandlung wird für wiederholte Pfade gemerkt."""
         if ops:
             schluessel = (id(ops), self._m)
             gemerkt = _FLACH.get(schluessel)
@@ -92,6 +97,7 @@ class RasterPfade:
             self._paint(gemerkt[1], style, gerade=not union)
 
     def draw_rect(self, rect: Rect, style: Style) -> None:
+        """Rechteck zeichnen; achsenparallele Füllungen laufen auf einem schnellen Weg."""
         m, x, y, w, h = self._m, rect.x, rect.y, rect.width, rect.height
         a = style.color[3] / 255.0 * self._deckkraft
         if (style.filled and style.width <= 0 and style.fill is None and abs(m[1]) < 1e-9 and abs(m[2]) < 1e-9 and self._clip[4] is None and a >= 0.004 and w > 0 and h > 0):
@@ -118,9 +124,11 @@ class RasterPfade:
         self._paint([[[(x, y), (x + w, y), (x + w, y + h), (x, y + h)], True]], style)
 
     def draw_ellipse(self, center: Point, rx: float, ry: float, style: Style) -> None:
+        """Ellipse mit der Stützpunktzahl nach ihrer Größe zeichnen."""
         self._paint([[_ellipse(center.x, center.y, rx, ry, max(24, min(96, int(max(rx, ry) * math.sqrt(abs(self._m[0] * self._m[3])) / 2)))), True]], style)
 
     def draw_line(self, start: Point, end: Point, style: Style) -> None:
+        """Linie zwischen zwei Punkten zeichnen."""
         self._paint([[[(start.x, start.y), (end.x, end.y)], False]], Style(color=style.color, width=style.width, filled=False, dashed=style.dashed, dash=style.dash,
                                                                           cap=style.cap, join=style.join, outline=style.outline))
 
@@ -197,6 +205,7 @@ class RasterPfade:
 
     # ---- Strichgeometrie ----
     def _strich(self, teile: list, breite: float, kappe: str, ecke: str, muster) -> list:
+        """Linienzüge zu Strichpolygonen der Breite ``breite`` mit Kappen, Ecken und optionaler Strichelung umrechnen."""
         hw = breite / 2.0
         aus = []
         for pts, geschl in teile:
@@ -215,6 +224,7 @@ class RasterPfade:
 
     @staticmethod
     def _gestrichelt(pts: list, muster: list, geschlossen: bool) -> list:
+        """Linienzug nach dem Strichmuster in einzelne Stücke teilen."""
         aus, i, rest, an = [], 0, muster[0], True
         akt = [pts[0]]
         for a, b in zip(pts, pts[1:]):
@@ -243,6 +253,7 @@ class RasterPfade:
 
     @staticmethod
     def _linie(pts: list, hw: float, kappe: str, ecke: str, geschlossen: bool) -> list:
+        """Strichpolygone für einen Linienzug mit Kappen und Ecken berechnen."""
         polys = []
         n = len(pts) - 1
         richt = []
@@ -251,6 +262,7 @@ class RasterPfade:
             richt.append(((b[0] - a[0]) / l, (b[1] - a[1]) / l))
 
         def ccw(poly):
+            """Polygon gegen den Uhrzeigersinn ausrichten."""
             return poly if _flaeche(poly) >= 0 else poly[::-1]
 
         for i in range(n):
@@ -296,12 +308,14 @@ class RasterPfade:
             return lambda x, y: kachel[0]
 
         def schatten(x, y):
+            """Farbe der Kachel am Punkt (x, y), die Kachel wiederholt sich."""
             ux, uy = _pt(inv, x, y)
             return kachel[(int(math.floor(uy)) % th) * tw + int(math.floor(ux)) % tw]
         return schatten
 
     # ---- Verläufe ----
     def _verlauf(self, f):
+        """Verlaufsfüllung als Farbtabelle mit 256 Stufen aufbauen und den passenden Farbgeber liefern."""
         stops = sorted(f.stops, key=lambda s: s[0]) or [(0.0, (0, 0, 0, 255)), (1.0, (255, 255, 255, 255))]
         tabelle = []
         for k in range(256):
@@ -324,11 +338,13 @@ class RasterPfade:
             q = (ex * ex + ey * ey) or 1.0
 
             def schatten(x, y):
+                """Farbe des linearen Verlaufs am Punkt (x, y)."""
                 ux, uy = _pt(inv, x, y)
                 t = ((ux - f.start.x) * ex + (uy - f.start.y) * ey) / q
                 return tabelle[int(255 * (0.0 if t < 0 else 1.0 if t > 1 else t))]
         else:
             def schatten(x, y):
+                """Farbe des runden Verlaufs am Punkt (x, y)."""
                 ux, uy = _pt(inv, x, y)
                 t = math.hypot(ux - f.center.x, uy - f.center.y) / (f.radius or 1.0)
                 return tabelle[int(255 * (1.0 if t > 1 else t))]

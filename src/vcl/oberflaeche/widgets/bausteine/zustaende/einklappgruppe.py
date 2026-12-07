@@ -17,6 +17,7 @@ class EinklappGruppe(QWidget):
     """Knopf plus Inhalt. Der Inhalt kommt in ``innen`` (ein ``RasterSpalte``)."""
 
     def __init__(self, titel: str = "Weitere Einstellungen", parent: QWidget | None = None):
+        """Baut EinklappGruppe auf."""
         super().__init__(parent)
         self.titel = titel
         v = _spalte("zeile", self)
@@ -34,12 +35,15 @@ class EinklappGruppe(QWidget):
         self._zeigen(False)
 
     def _zeigen(self, offen: bool) -> None:
+        """Inhalt ein- oder ausblenden."""
         self.inhalt.setVisible(offen)
         self.knopf.setArrowType(Qt.DownArrow if offen else Qt.RightArrow)
         self.knopf.setAccessibleName(f"{self.titel}, {'ausgeklappt' if offen else 'eingeklappt'}")
 
     def ausklappen(self, offen: bool = True) -> None:
+        """Gruppe öffnen oder schließen."""
         self.knopf.setChecked(offen)
 
     def ist_offen(self) -> bool:
+        """Wahr, wenn die Gruppe offen ist."""
         return self.knopf.isChecked()

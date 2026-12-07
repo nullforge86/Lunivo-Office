@@ -9,23 +9,28 @@ from vcl.oberflaeche.widgets.dialoge.tabellen import MultidiagonaleDialog
 
 
 class TabellenStilAktionen:
+    """Bedienaktionen des Reiters „Tabellenstil“."""
     def _ts_tun(self, befehl) -> bool:
         """``befehl(kennung, tabellen_id)`` als Änderung an der Tabelle der Schreibmarke."""
         e, t = self._tab()
         return bool(t) and e.ansicht._befehl(lambda: befehl(e.kennung, t.id))
 
     def ts_stil(self, vorlage: str) -> None:
+        """Tabellenstil anwenden."""
         self._ts_tun(lambda k, tid: TS.stil_anwenden(k, tid, vorlage, TABELLENRAND_SCHWARZ))
 
     def ts_option(self, bit: int) -> None:
+        """Stiloption umschalten."""
         farbe = self.ts_farbe()
         self._ts_tun(lambda k, tid: TS.option_umschalten(k, tid, bit, farbe, TABELLENRAND_SCHWARZ))
 
     def ts_themenfarbe(self, farbe: str) -> None:
+        """Themenfarbe setzen."""
         self._ts_farbe = farbe
         self._ts_tun(lambda k, tid: TS.themenfarbe_setzen(k, tid, farbe, TABELLENRAND_SCHWARZ))
 
     def ts_rahmen(self, schluessel: str) -> None:
+        """Rahmen auf den Zellbereich anwenden."""
         e, t = self._tab()
         bereich = e.zellen_im_bereich() if t else None
         if bereich is not None:
@@ -51,6 +56,7 @@ class TabellenStilAktionen:
             return
 
         def malen(tid, zelle, kante):
+            """Linie mit dem Stift an eine Zellkante malen."""
             linie = self.ts_stift().linie(Farbe.SCHWARZ)
             e.ansicht._befehl(lambda: TS.linie_malen(e.kennung, tid, zelle, kante, linie))
         e.ansicht.tabelle_linie_malen = malen
@@ -58,6 +64,7 @@ class TabellenStilAktionen:
         e.ansicht.tabellen_modus_gemeldet = lambda: self.w.band.aktualisieren()      # Knopf „Tabelle zeichnen“ folgt, auch bei Esc
 
     def _ts_neue_tabelle(self) -> None:
+        """Eigenen Stift auf die neue Tabelle anwenden."""
         e, t = self._tab()
         if not t or self.ts_stift() == neuer_stift():
             return
@@ -67,6 +74,7 @@ class TabellenStilAktionen:
         e.ansicht._befehl(lambda: TS.rahmen(e.kennung, t.id, zellen, alles, linie))
 
     def tsMultidiagonale(self, k=None):
+        """Bedienaktion »ts Multidiagonale«."""
         e, t = self._tab()
         bereich = e.zellen_im_bereich() if t else None
         if bereich is None:
@@ -80,4 +88,5 @@ class TabellenStilAktionen:
         e.ansicht._befehl(lambda: TS.diagonale(e.kennung, bereich[0], bereich[1], muster, stift.farbe or Farbe.SCHWARZ, stift.breite_pt, art, zusammen))
 
     def tsFormatLoeschen(self, k=None):
+        """Bedienaktion »ts Format Loeschen«."""
         self._ts_tun(lambda kennung, tid: TS.format_loeschen(kennung, tid, TABELLENRAND_SCHWARZ))

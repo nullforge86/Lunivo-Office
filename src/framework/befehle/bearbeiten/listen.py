@@ -18,6 +18,7 @@ ZAHLEN_TIEFER = ("dezimal", "klein", "roem_klein")
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 

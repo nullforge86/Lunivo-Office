@@ -7,7 +7,9 @@ from vcl.oberflaeche.widgets.dialoge.einfuegen import TrennerDialog
 
 
 class EinfuegenTabellen:
+    """Befehle „Tabellen“ des Reiters „Einfügen“."""
     def tabelleRaster(self, k=None):
+        """Bedienaktion »tabelle Raster«."""
         self.w.insert_table()
 
     def tabelleZeichnen(self, k=None):
@@ -34,6 +36,7 @@ class EinfuegenTabellen:
         zu_text = m.eintrag("Tabelle in Text konvertieren...", self.tabelleInText, symbol=self._sym("schnelltab"))
 
         def zustand():
+            """Menüeinträge freigeben."""
             ed = self.ed
             zu_tab.setEnabled(bool(ed and ed.hat_auswahl() and ed.tabelle_an_marke() is None))
             zu_text.setEnabled(bool(ed and ed.tabelle_an_marke() is not None))
@@ -41,6 +44,7 @@ class EinfuegenTabellen:
         return m
 
     def textInTabelle(self, k=None):
+        """Bedienaktion »text In Tabelle«."""
         if not self.ed:
             return
         texte = _bearbeiten.auswahl_text(self.ed.kennung).split("\n") if not _bearbeiten.auswahl(self.ed.kennung).leer else []
@@ -52,6 +56,7 @@ class EinfuegenTabellen:
             self.ed.ansicht._befehl(lambda: _bearbeiten.aenderung_text_zu_tabelle(self.ed.kennung, d.trenner(), d.spalten()))
 
     def tabelleInText(self, k=None):
+        """Bedienaktion »tabelle In Text«."""
         if not self.ed:
             return
         t = self.ed.tabelle_an_marke()

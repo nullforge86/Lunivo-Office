@@ -17,10 +17,12 @@ def einstellungen() -> Einstellungen:
 
 
 def organisation() -> str:
+    """Name der Organisation."""
     return ORGANISATION
 
 
 def programmname() -> str:
+    """Name des Programms."""
     return PROGRAMM
 
 

@@ -8,7 +8,9 @@ import filter.docx.docx_effekte as docx_effekte
 
 
 class SchreiberZeichen:
+    """Schreibt Zeichenformate in ein DOCX."""
     def _zeichen(self, run, f: dict) -> None:
+        """Zeichenformat auf den Lauf anwenden."""
         from docx.shared import Pt, RGBColor
         for k in f:
             if k not in _ZEICHEN and k not in _ERWEITERT and k not in self.nicht_gespeichert:

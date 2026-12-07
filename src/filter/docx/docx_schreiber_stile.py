@@ -7,6 +7,7 @@ from filter.docx.docx_schreiber_hilfen import PT_JE_PX, _STIL, _ZEICHEN, _Nicht,
 
 
 class SchreiberStile:
+    """Überträgt Formatvorlagen auf die Word-Stile."""
     def stile(self) -> None:
         """Die Eigenschaften der benutzten eingebauten Vorlagen aus dem Modell auf die Word-Stile übertragen."""
         from docx.shared import Pt, RGBColor

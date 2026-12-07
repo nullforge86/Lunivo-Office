@@ -38,6 +38,7 @@ _SATZZEICHEN = r"!\"#%&'()*,\-./:;?@\[\\\]_{}¡§«»¿‐‑‒–—―‘’�
 
 @dataclass
 class Suchauftrag:
+    """Suchauftrag: Suchtext, Optionen (Groß-/Kleinschreibung, ganze Wörter, Muster) und gesuchte Formate."""
     text: str = ""
     gross: bool = False                    # Groß-/Kleinschreibung beachten
     ganz: bool = False                     # Nur ganzes Wort suchen
@@ -51,10 +52,12 @@ class Suchauftrag:
 
     @property
     def hat_format(self) -> bool:
+        """Wahr, wenn nach Zeichen- oder Absatzformat gesucht wird."""
         return bool(self.zeichen or self.absatz)
 
     @property
     def leer(self) -> bool:
+        """Wahr, wenn weder Text noch Format gesucht wird."""
         return not self.text and not self.hat_format
 
 
@@ -181,6 +184,7 @@ def muster(a: Suchauftrag) -> re.Pattern | None:
 
 
 def gueltig(a: Suchauftrag) -> bool:
+    """Wahr, wenn der Suchtext (als Muster) gültig ist."""
     return not a.text or muster(a) is not None
 
 
@@ -217,6 +221,7 @@ def _stuecke_im_bereich(dok: Dokument, von: int, bis: int):
 
 
 def _zeichen_passen(dok: Dokument, von: int, bis: int, a: Suchauftrag) -> bool:
+    """Wahr, wenn der Bereich das gesuchte Zeichenformat hat."""
     if not a.hat_format:
         return True
     for absatz, s, e in _stuecke_im_bereich(dok, von, bis):
@@ -295,6 +300,7 @@ def naechster(dok: Dokument, a: Suchauftrag, ab: int, rueckwaerts: bool = False,
 
 
 class SuchTeil:
+    """Suchen und Ersetzen in der Sitzung."""
     @schritt("Ersetzen", "text")
     def ersetzen_durch(self, von: int, bis: int, neu: str, format: dict | None = None, absatzformat: dict | None = None) -> Position:
         """Ersetzt den Bereich [von, bis) des Rohtextes durch ``neu`` (Text mit Kennzeichen aus ``ersatz_text``). Die Formatierung des ersetzten Textes

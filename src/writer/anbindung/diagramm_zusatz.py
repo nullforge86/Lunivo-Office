@@ -12,21 +12,25 @@ from writer.werte import eigene_kopie
 
 @cache
 def elemente():
+    """Liefert elemente als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_elemente())
 
 
 @cache
 def element_namen():
+    """Liefert element namen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_element_namen())
 
 
 @cache
 def legenden_lagen():
+    """Liefert legenden lagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_legenden_lagen())
 
 
 @cache
 def standard_elemente():
+    """Liefert standard elemente als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_standard_elemente())
 
 

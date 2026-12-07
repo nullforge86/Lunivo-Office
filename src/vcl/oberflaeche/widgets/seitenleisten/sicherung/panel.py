@@ -15,7 +15,9 @@ from .aktionen import fassung_oeffnen, fassungen_loeschen, ordner_oeffnen
 
 
 class SicherungPanel(BereichSeite):
+    """Bereich mit den Sicherungskopien."""
     def __init__(self, fenster, leiste):
+        """Baut SicherungPanel auf."""
         super().__init__(leiste, bereichskatalog.SICHERUNG)
         self.fenster = fenster
         v = self.inhalt
@@ -36,22 +38,26 @@ class SicherungPanel(BereichSeite):
         self.liste.currentItemChanged.connect(lambda *_: self._knoepfe())
 
     def _knoepfe(self) -> None:
+        """Knöpfe freigeben."""
         gewaehlt = self.liste.currentItem() is not None
         self.oeffnen.setEnabled(gewaehlt)
         self.loeschen.setEnabled(gewaehlt)
         self.alle.setEnabled(self.liste.count() > 0)
 
     def _loeschen(self) -> None:
+        """Gewählte Fassung löschen."""
         it = self.liste.currentItem()
         if it is not None and fassungen_loeschen(self.fenster, (it.data(Qt.UserRole),), w.FRAGE_EINE.format(it.text())):
             self.aktualisieren()
 
     def _alle_loeschen(self) -> None:
+        """Alle Fassungen löschen."""
         kopien = tuple(self.liste.item(i).data(Qt.UserRole) for i in range(self.liste.count()))
         if fassungen_loeschen(self.fenster, kopien, w.FRAGE_ALLE.format(len(kopien))):
             self.aktualisieren()
 
     def aktualisieren(self) -> None:
+        """Liste der Fassungen füllen."""
         tab = self.fenster.current_tab()
         pfad = getattr(tab, "path", None)
         self.liste.clear()
@@ -62,10 +68,12 @@ class SicherungPanel(BereichSeite):
         self._knoepfe()
 
     def showEvent(self, e) -> None:
+        """Bereitet den Inhalt beim Anzeigen vor."""
         super().showEvent(e)
         self.aktualisieren()
 
     def _oeffnen(self) -> None:
+        """Gewählte Fassung öffnen."""
         it = self.liste.currentItem()
         if it is not None:
             fassung_oeffnen(self.fenster, it.data(Qt.UserRole))

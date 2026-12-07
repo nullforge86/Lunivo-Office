@@ -33,6 +33,7 @@ class LageTeil:
         return QRectF(b["x"] + b["ml"], y, b["cw"], hoehe)
 
     def _felder_legen(self) -> None:
+        """Felder an den Zoom anpassen."""
         groesse = max(KOPFFUSS_SCHRIFT_PX_MIN, round(KOPFFUSS_SCHRIFT_PX * self.ed.zoom))
         alt, self._laedt = self._laedt, True                    # Lage und Schrift sind keine Änderung des Textes
         for z in T.ZONEN:
@@ -50,6 +51,7 @@ class LageTeil:
         self._laedt = alt
 
     def _platzieren(self) -> None:
+        """Felder auf dem Blatt anordnen."""
         if not self.aktiv:
             return
         blatt = self.ed.ansicht.blatt(self.blatt)

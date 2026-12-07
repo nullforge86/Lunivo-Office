@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def wordart_vorlagen():
+    """Liefert wordart vorlagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_wordart_vorlagen())

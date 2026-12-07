@@ -6,6 +6,7 @@ from core.bearbeitung.protokoll import BearbeitungsFehler
 
 
 def verbund_anker(gitter: list):
+    """Führende Zelle eines Zellverbunds im Gitter finden."""
     for z, zeile in enumerate(gitter):
         for s, c in enumerate(zeile):
             if c is not None and c.verdeckt_von is None:
@@ -43,9 +44,11 @@ def verbinden(gitter: list, zeile: int, spalte: int, zeilen: int, spalten: int) 
 
 
 def ist_leer(zelle: Zelle) -> bool:
+    """Wahr, wenn die Zelle nur einen leeren Absatz enthält."""
     return len(zelle.bloecke) == 1 and isinstance(zelle.bloecke[0], Absatz) and zelle.bloecke[0].laenge == 0
 
 
 def verbund_aufteilung(gesamt: int, teile_: int) -> list:
+    """Gesamtzahl gleichmäßig auf ``teile_`` Teile verteilen."""
     grund, rest = divmod(gesamt, teile_)
     return [grund + (1 if i < rest else 0) for i in range(teile_)]

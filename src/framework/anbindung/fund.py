@@ -22,6 +22,7 @@ class Verdraengter:
 
 @dataclass(frozen=True)
 class Fund:
+    """Unveränderlicher Fund der Korrektur für die Oberfläche."""
     von: int                                   # Textposition (Zeichen), Anfang
     bis: int                                   # Ende (exklusiv)
     alt: str                                   # ursprünglicher Text
@@ -38,18 +39,22 @@ class Fund:
 
     @property
     def laenge(self) -> int:
+        """Länge des Fundbereichs."""
         return self.bis - self.von
 
     @property
     def zeige_alt(self) -> str:
+        """Fundtext mit sichtbar gemachten Leerzeichen."""
         return _k.zeige_leer(self.alt)
 
     @property
     def zeige_neu(self) -> str:
+        """Vorschlag mit sichtbar gemachten Leerzeichen."""
         return _k.zeige_leer(self.neu or "")
 
     @property
     def hat_vorschlag(self) -> bool:
+        """Wahr, wenn ein Ersatztext vorgeschlagen wird."""
         return bool(self.neu)
 
     def ersetzt(self, **felder: str | int | float | bool | tuple | None) -> "Fund":
@@ -57,6 +62,7 @@ class Fund:
         return replace(self, **felder)
 
     def verschoben(self, delta: int) -> "Fund":
+        """Kopie mit um ``delta`` verschobenem Bereich."""
         return replace(self, von=self.von + delta, bis=self.bis + delta)
 
     @property
@@ -66,6 +72,7 @@ class Fund:
 
 
 def _aus_kern(f) -> Fund:
+    """Fund aus dem Fund des Kerns."""
     return Fund(f.von, f.bis, f.alt, f.neu, f.grund, f.art, f.wort_ebene, f.quelle, f.konfidenz,
                 tuple(Verdraengter(v.quelle, v.neu, v.grund, v.konfidenz) for v in f.verdraengt), f.stelle, tuple(f.bestaetigt_von), tuple(f.weitere))
 
@@ -79,10 +86,12 @@ def _in_kern(f):
 
 
 def _hinaus(funde) -> tuple[Fund, ...]:
+    """Funde des Kerns als Funde für die Oberfläche."""
     return tuple(_aus_kern(f) for f in funde)
 
 
 def _hinein(funde):
+    """Funde der Oberfläche als Funde des Kerns."""
     return [_in_kern(f) for f in funde]
 
 

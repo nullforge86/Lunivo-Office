@@ -21,6 +21,7 @@ class BausteinDialog(PanelFaehig, QDialog):
     samt Formatierung, „Einfügen“ setzt den Baustein an die Schreibmarke. Das Kürzel plus F3 setzt ihn direkt ein."""
 
     def __init__(self, parent, ed):
+        """Baut BausteinDialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QLineEdit, QTextBrowser
         self.ed = ed
@@ -52,6 +53,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _fuellen(self, wahl: str | None = None) -> None:
+        """Liste der Textbausteine füllen."""
         self.liste.clear()
         gruppen = (("Standard", standard_aus_bausteine()), ("Eigene", laden()))
         for titel, eintraege in gruppen:
@@ -70,10 +72,12 @@ class BausteinDialog(PanelFaehig, QDialog):
         self._zeigen()
 
     def _aktuell(self):
+        """Gewählter Baustein."""
         it = self.liste.currentItem()
         return it.data(Qt.UserRole) if it else None
 
     def _zeigen(self) -> None:
+        """Vorschau des Bausteins."""
         b = self._aktuell()
         self.einfuegen_knopf.setEnabled(b is not None)
         self.loeschen.setEnabled(bool(b) and not b.standard)
@@ -84,6 +88,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self.vorschau.setPlainText(b.text)
 
     def _neu(self) -> None:
+        """Vorschaubild neu skalieren."""
         if self._bild is None:
             return
         pm = QPixmap.fromImage(self._bild)
@@ -93,6 +98,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self.setPixmap(pm)
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self._neu()
 
@@ -102,6 +108,7 @@ class BausteinDialog(PanelFaehig, QDialog):
     samt Formatierung, „Einfügen“ setzt den Baustein an die Schreibmarke. Das Kürzel plus F3 setzt ihn direkt ein."""
 
     def __init__(self, parent, ed):
+        """Baut den Dialog für Textbausteine auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QLineEdit, QTextBrowser
         self.ed = ed
@@ -133,6 +140,7 @@ class BausteinDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _fuellen(self, wahl: str | None = None) -> None:
+        """Liste der Textbausteine füllen."""
         self.liste.clear()
         gruppen = (("Standard", standard_aus_bausteine()), ("Eigene", laden()))
         for titel, eintraege in gruppen:
@@ -151,10 +159,12 @@ class BausteinDialog(PanelFaehig, QDialog):
         self._zeigen()
 
     def _aktuell(self):
+        """Gewählter Baustein."""
         it = self.liste.currentItem()
         return it.data(Qt.UserRole) if it else None
 
     def _zeigen(self) -> None:
+        """Vorschau des Bausteins."""
         b = self._aktuell()
         self.einfuegen_knopf.setEnabled(b is not None)
         self.loeschen.setEnabled(bool(b) and not b.standard)
@@ -191,6 +201,7 @@ class BausteinDialog(PanelFaehig, QDialog):
                 c.insertText(r.t, cf)
 
     def _neu(self) -> None:
+        """Auswahl als neuen Textbaustein speichern."""
         from PySide6.QtWidgets import QInputDialog
         if not self.ed.hat_auswahl():
             QMessageBox.information(self, "Textbaustein", "Bitte zuerst den Text markieren, der gemerkt werden soll.")
@@ -208,11 +219,13 @@ class BausteinDialog(PanelFaehig, QDialog):
         self._fuellen(n)
 
     def _weg(self) -> None:
+        """Eigenen Baustein löschen."""
         b = self._aktuell()
         if b and not b.standard:
             entfernen(b.name); self._fuellen()
 
     def _einfuegen(self) -> None:
+        """Baustein einfügen."""
         b = self._aktuell()
         if b:
             self.ed.ansicht._befehl(lambda: einfuegen(self.ed.kennung, b)); self.accept()

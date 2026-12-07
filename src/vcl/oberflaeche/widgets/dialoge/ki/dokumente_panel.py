@@ -17,12 +17,14 @@ from vcl.oberflaeche.widgets.dialoge.dokument import Dateifenster
 
 
 class DokumentePanel(QWidget):
+    """Einstellungen der Dokumentsuche."""
     werkzeug_eingetragen = Signal()                  # die Dokumentensuche steht jetzt in der Liste „KI-Werkzeuge“
 
     """Lokale Dokumentensuche für den KI-Chat: freigegebene Ordner, Zahl der Abschnitte, Index aufbauen. Der Text bleibt auf dem Rechner, solange das
     Chat-Modell lokal ist; bei einem Online-Modell fragt der Chat vorher nach der Zustimmung für Auszüge."""
 
     def __init__(self, konfig):
+        """Baut DokumentePanel auf."""
         super().__init__()
         from PySide6.QtWidgets import QCheckBox, QSpinBox
         self.k, self._Dateifenster = konfig, Dateifenster
@@ -58,31 +60,37 @@ class DokumentePanel(QWidget):
         self._stand_zeigen()
 
     def ordner(self) -> list[str]:
+        """Freigegebene Ordner."""
         return [self.liste.item(i).text() for i in range(self.liste.count())]
 
     def _stand_zeigen(self) -> None:
+        """Stand des Index anzeigen."""
         d, a = KD.dokumentindex_anzahl(self.k.dokumentindex_pfad())
         self.stand.setText(f"Im Index: {d} Dateien, {a} Abschnitte." if d else "Der Index ist noch leer.")
 
     def _neu(self) -> None:
+        """Ordner freigeben."""
         p = self._Dateifenster.getExistingDirectory(self, "Ordner freigeben", os.path.expanduser("~"))
         if p and p not in self.ordner():
             self.liste.addItem(os.path.abspath(p))
             self.leiste.knoepfe_pruefen()
 
     def _weg(self) -> None:
+        """Ordner entfernen."""
         r = self.liste.currentRow()
         if r >= 0:
             self.liste.takeItem(r)
             self.leiste.knoepfe_pruefen()
 
     def _indexieren(self) -> None:
+        """Dokumente im Hintergrund indizieren."""
         ordner = self.ordner()
         self.los.setEnabled(False); self.stand.setText("Die Dokumente werden gelesen … Das kann etwas dauern.")
         pfad = self.k.dokumentindex_pfad()
         self._pool.start(_NetzLauf(self._sender, lambda: {"bericht": KD.dokumentindex_aktualisieren(pfad, ordner)}))
 
     def _fertig(self, b: dict) -> None:
+        """Ergebnis der Indizierung anzeigen."""
         self.los.setEnabled(True)
         if "fehler" in b:
             self.stand.setText(f"Das hat nicht geklappt: {b['fehler']}")
@@ -93,6 +101,7 @@ class DokumentePanel(QWidget):
                            + (f", nicht lesbar: {b.fehler}" if b.fehler else "") + ".")
 
     def _werkzeug_eintragen(self) -> None:
+        """Suche als Werkzeug der KI eintragen."""
         self.uebernehmen()
         if not self.ordner():
             self.stand.setText("Zuerst mindestens einen Ordner freigeben.")
@@ -102,4 +111,5 @@ class DokumentePanel(QWidget):
         self.stand.setText("Eingetragen unter „KI-Werkzeuge“. Nach Änderungen der Ordner bitte erneut auf den Knopf drücken.")
 
     def uebernehmen(self) -> None:
+        """Einstellungen speichern."""
         self.k.dokumentsuche_setzen(an=self.an.isChecked(), ordner=self.ordner(), anzahl=self.anzahl.value())

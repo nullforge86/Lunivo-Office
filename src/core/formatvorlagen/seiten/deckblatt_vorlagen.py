@@ -27,17 +27,20 @@ class Feld:
 
 @dataclass
 class Gestaltung:
+    """Deckblatt-Gestaltung: Name, Gruppe und die Textfelder, die auf dem Deckblatt stehen."""
     name: str
     gruppe: str
     felder: list[Feld] = field(default_factory=list)
 
 
 def _kontakt(y: float, farbe: str = "#262626", x: float = 0.12, ausrichtung: str = "links", abstand: float = 0.022) -> list[Feld]:
+    """Vier Kontaktfelder (Name, Telefon, E-Mail, Adresse) untereinander ab der Höhe ``y``."""
     return [Feld(t, 9, y + i * abstand, ausrichtung, False, farbe, x=x) for i, t in
             enumerate(("Name: [Ihr Name]", "Telefon: [Telefonnummer]", "E-Mail: [E-Mail-Adresse]", "Adresse: [Straße, PLZ Ort]"))]
 
 
 def _arbeit(y: float, farbe: str = "#262626") -> list[Feld]:
+    """Felder für Abschlussarbeiten (Name, Matrikelnummer, Studiengang, Betreuer, Abgabedatum) ab der Höhe ``y``."""
     return [Feld(t, 10, y + i * 0.03, "mitte", False, farbe) for i, t in
             enumerate(("Name: [Ihr Name]", "Matrikelnummer: [Nummer]", "Studiengang: [Studiengang]", "Betreuer: [Name]",
                        "Abgabedatum: [Datum]"))]
@@ -95,15 +98,18 @@ _NACH_NAME = {g.name: g for g in GESTALTUNGEN}
 
 
 def gestaltung(name: str) -> Gestaltung:
+    """Gestaltung zum Namen liefern; ist der Name unbekannt, die erste."""
     return _NACH_NAME.get(name, GESTALTUNGEN[0])
 
 
 # ---- Grafik (über ``core.layout.drucklayout.ausgabe.RenderBackend``) ------------------------------------------------------------------------------
 def _stil(farbe: str, alpha: int = 255) -> Style:
+    """Füllstil ohne Linie in der angegebenen Farbe und Deckkraft."""
     return Style(color=rgba(farbe, alpha), width=0, filled=True)
 
 
 def _verlauf(r: Rect, farben, senkrecht: bool = True) -> LinearGradient:
+    """Linearen Farbverlauf über das Rechteck, senkrecht oder waagerecht, aus gleichmäßig verteilten Farben."""
     ende = Point(r.x, r.bottom) if senkrecht else Point(r.right, r.y)
     return LinearGradient(Point(r.x, r.y), ende, tuple((i / max(1, len(farben) - 1), rgba(f)) for i, f in enumerate(farben)))
 
@@ -117,6 +123,7 @@ def _flaeche(b: RenderBackend, r: Rect, fuellung) -> None:
 
 
 def _wolken(b: RenderBackend, r: Rect, y: float, farbe: str = "#ffffff", n: int = 5) -> None:
+    """Wolken als Reihe von Ellipsen in Höhe ``y`` (Anteil der Höhe) zeichnen."""
     stil = _stil(farbe)
     for i in range(n):
         cx = r.x + r.width * (0.1 + 0.2 * i)
@@ -126,10 +133,12 @@ def _wolken(b: RenderBackend, r: Rect, y: float, farbe: str = "#ffffff", n: int 
 
 
 def _dreieck(x1, y1, x2, y2, x3, y3) -> list:
+    """Pfadbefehle für ein Dreieck."""
     return [("M", x1, y1), ("L", x2, y2), ("L", x3, y3), ("Z",)]
 
 
 def _segelboot(b: RenderBackend, x: float, y: float, s: float) -> None:
+    """Segelboot aus Segeln und Rumpf zeichnen; ``s`` ist die Größe."""
     stil = _stil("#f2f2f2")
     b.draw_path(_dreieck(x, y, x, y - 2.2 * s, x + 1.1 * s, y), stil)
     b.draw_path(_dreieck(x - 0.1 * s, y, x - 0.1 * s, y - 1.8 * s, x - 0.9 * s, y), stil)
@@ -137,12 +146,14 @@ def _segelboot(b: RenderBackend, x: float, y: float, s: float) -> None:
 
 
 def _puzzle(b: RenderBackend, x: float, y: float, s: float, farbe: str) -> None:
+    """Puzzleteil aus Quadrat mit zwei Nasen zeichnen."""
     nase = s * 0.18
     b.draw_path([("R", x, y, s, s), ("E", x + s, y + s / 2, nase, nase), ("E", x + s / 2, y, nase, nase)],
                 Style(color=rgba(farbe), outline=rgba("#ffffff"), width=max(1.0, s * 0.04), filled=True), union=True)
 
 
 def _blume(b: RenderBackend, cx: float, cy: float, s: float) -> None:
+    """Blume mit vierzehn Blütenblättern um den Mittelpunkt zeichnen."""
     stil = _stil("#f5b400")
     for i in range(14):
         b.push_state(translate=Point(cx, cy), rotate=math.degrees(i * math.tau / 14))
@@ -152,6 +163,7 @@ def _blume(b: RenderBackend, cx: float, cy: float, s: float) -> None:
 
 
 def _g_mosaik(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Mosaik“: farbige Kacheln im oberen Teil."""
     farben = ("#e8175d", "#f05a28", "#f7b500", "#ff8c00", "#d4145a", "#ff4e50", "#fc913a", "#f9d423")
     n = 9
     for i in range(n):
@@ -163,11 +175,13 @@ def _g_mosaik(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: floa
 
 
 def _g_himmel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Himmel“: Farbverlauf mit Wolken."""
     _flaeche(b, R(0, 0, 1, 0.55), _verlauf(R(0, 0, 1, 0.55), ("#9fd3f2", "#e6f4fc", "#ffffff")))
     b.push_state(opacity=0.7); _wolken(b, r, 0.12, "#ffffff", 4); b.pop_state()
 
 
 def _g_sonne(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Sonne“: Farbverlauf mit leuchtender Sonne."""
     _flaeche(b, R(0, 0, 1, 0.68), _verlauf(R(0, 0, 1, 0.68), ("#f7a600", "#fbd34d", "#fff1b8")))
     mitte = Point(x0 + 0.7 * w, y0 + 0.36 * h)
     glanz = RadialGradient(mitte, 0.3 * w, ((0, rgba("#ffffff")), (0.25, rgba("#fff6c9")), (1, (255, 246, 201, 0))))
@@ -177,11 +191,13 @@ def _g_sonne(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float
 
 
 def _g_kopfbalken(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Kopfbalken“: blauer Balken am oberen Rand."""
     _flaeche(b, R(0.06, 0.04, 0.88, 0.14), _verlauf(R(0.06, 0.04, 0.88, 0.14), ("#2f6eba", "#8fc1ef"), False))
     _flaeche(b, R(0.06, 0.035, 0.88, 0.004), "#9dc3e6")
 
 
 def _g_wellen(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Wellen“: Rahmen für den Titel und geschwungene Linien."""
     b.draw_rect(R(0.15, 0.045, 0.28, 0.04), Style(color=rgba("#7b2f8f"), width=max(1.0, w * 0.004)))
     for i in range(7):
         ops = [("M", x0, y0 + (0.55 + i * 0.06) * h)]
@@ -191,12 +207,14 @@ def _g_wellen(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: floa
 
 
 def _g_blaurand(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Blaurand“: blaue Streifen links, rechts, oben und unten."""
     for x in (0.0, 0.94):
         _flaeche(b, R(x, 0, 0.06, 1), "#2f6eba")
     _flaeche(b, R(0, 0, 1, 0.012), "#2f6eba"); _flaeche(b, R(0, 0.988, 1, 0.012), "#2f6eba")
 
 
 def _g_stadt(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Stadt“: Häuserreihen am unteren Rand."""
     hoehen = (0.10, 0.16, 0.08, 0.20, 0.13, 0.18, 0.09, 0.15, 0.22, 0.11, 0.17, 0.12)
     for i, hh in enumerate(hoehen):
         b.draw_rect(R(i / len(hoehen), 1 - hh, 1 / len(hoehen) * 0.9, hh), _stil("#e3e3e3"))
@@ -205,6 +223,7 @@ def _g_stadt(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float
 
 
 def _g_notizzettel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Notizzettel“: blauer Grund mit Puzzleteilen und schräg stehendem Zettel."""
     _flaeche(b, r, "#5b8fd6")
     for i in range(9):
         _puzzle(b, x0 + (0.04 + 0.025 * i + 0.01 * (i % 2)) * w, y0 + (0.05 + 0.03 * i) * h, 0.05 * w, "#f6d32d")
@@ -215,6 +234,7 @@ def _g_notizzettel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0:
 
 
 def _g_sonnenblume(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Sonnenblume“: Himmel mit Wolken, Stängeln und Blume."""
     _flaeche(b, R(0, 0, 1, 0.7), _verlauf(R(0, 0, 1, 0.7), ("#5aa9e6", "#bfe1f7", "#ffffff")))
     b.push_state(opacity=0.9); _wolken(b, r, 0.42, "#ffffff", 5); b.pop_state()
     for cx in (0.2, 0.42):
@@ -223,6 +243,7 @@ def _g_sonnenblume(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0:
 
 
 def _g_gruen(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Grün“: Blätter am rechten Rand."""
     for i, (fx, fy, s, f) in enumerate(((0.86, 0.62, 0.22, "#c5e17a"), (0.95, 0.72, 0.18, "#9acd32"), (0.80, 0.80, 0.16, "#e2f0b8"))):
         b.push_state(translate=Point(x0 + fx * w, y0 + fy * h), rotate=30 + i * 40)
         b.draw_ellipse(Point(0, 0), s * w, s * w * 0.35, _stil(f))
@@ -230,6 +251,7 @@ def _g_gruen(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float
 
 
 def _g_puzzle(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Puzzle“: geschwungener Kopf mit bunten Puzzleteilen."""
     ops = [("M", x0, y0 + 0.02 * h), ("Q", x0 + 0.5 * w, y0 + 0.02 * h, x0 + w, y0 + 0.24 * h), ("L", x0 + w, y0), ("L", x0, y0), ("Z",)]
     b.draw_path(ops, Style(width=0, filled=True, fill=_verlauf(R(0, 0, 1, 0.24), ("#3a8dde", "#bfe0fb"), False)))
     for i, (fx, fy, f) in enumerate(((0.62, 0.10, "#2e86de"), (0.72, 0.08, "#20bf6b"), (0.66, 0.18, "#f7b731"), (0.78, 0.17, "#2e86de"),
@@ -238,6 +260,7 @@ def _g_puzzle(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: floa
 
 
 def _g_segel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Segel“: dunkler Verlauf mit Meer und Segelbooten."""
     _flaeche(b, r, _verlauf(r, ("#0b1f44", "#1b3f7a", "#5c86c4")))
     _flaeche(b, R(0, 0.82, 1, 0.18), _verlauf(R(0, 0.82, 1, 0.18), ("#2c5aa0", "#0b1f44")))
     _segelboot(b, x0 + 0.3 * w, y0 + 0.86 * h, 0.12 * w); _segelboot(b, x0 + 0.66 * w, y0 + 0.88 * h, 0.09 * w)
@@ -245,16 +268,19 @@ def _g_segel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float
 
 
 def _g_rahmen(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Rahmen“: Zierrahmen mit kleinem Feld oben."""
     b.draw_rect(R(0.07, 0.05, 0.86, 0.9), Style(color=rgba("#2f5597"), width=max(1.0, w * 0.004)))
     b.draw_rect(R(0.38, 0.08, 0.24, 0.04), Style(color=rgba("#9dc3e6"), width=max(1.0, w * 0.002)))
 
 
 def _g_linien(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Linien“: Streifen oben und unten mit kleinem Feld."""
     _flaeche(b, R(0, 0, 1, 0.012), "#2f5597"); _flaeche(b, R(0, 0.985, 1, 0.015), "#2f5597")
     b.draw_rect(R(0.38, 0.045, 0.24, 0.035), Style(color=rgba("#9dc3e6"), width=max(1.0, w * 0.002)))
 
 
 def _g_siegel(b: RenderBackend, r: Rect, w: float, h: float, x0: float, y0: float, R) -> None:
+    """Zeichnet den Hintergrund der Deckblatt-Gestaltung „Siegel“: Siegel aus Ringen."""
     stil = Style(color=rgba("#404040"), width=max(1.0, w * 0.006))
     b.draw_ellipse(Point(x0 + 0.2 * w, y0 + 0.1 * h), 0.06 * w, 0.06 * w, stil)
     b.draw_ellipse(Point(x0 + 0.2 * w, y0 + 0.1 * h), 0.035 * w, 0.035 * w, stil)
@@ -289,6 +315,7 @@ def _grafik(b: RenderBackend, name: str, r: Rect) -> None:
     w, h, x0, y0 = r.width, r.height, r.x, r.y
 
     def R(x, y, bb, hh) -> Rect:
+        """Rechteck in Anteilen von Breite und Höhe des Deckblatts in absolute Maße umrechnen."""
         return Rect(x0 + x * w, y0 + y * h, bb * w, hh * h)
     b.push_state(clip=r, antialias=True)
     zeichne = _GRAFIKEN.get(name)

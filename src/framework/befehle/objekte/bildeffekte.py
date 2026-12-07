@@ -9,6 +9,7 @@ ABSCHLUSS: tuple[tuple[str, str], ...] = tuple((art, name) for art, name in mode
 
 
 def _wert_aus_kern(w: object) -> EffektWert:
+    """Effektwert aus dem Wert des Kerns."""
     if isinstance(w, dict):
         return _aus_kern(w)
     if isinstance(w, (list, tuple)):

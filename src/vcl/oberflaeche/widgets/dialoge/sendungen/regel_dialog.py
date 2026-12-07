@@ -10,7 +10,9 @@ from vcl.oberflaeche.widgets.dialoge.sendungen.dialog_hilfen import hinweis, ok_
 
 
 class RegelDialog(PanelFaehig, QDialog):
+    """Dialog für Seriendruckregeln."""
     def __init__(self, parent):
+        """Baut RegelDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Regel")
         f = FormularGitter(self)

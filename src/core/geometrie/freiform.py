@@ -41,6 +41,7 @@ def rollen(punkte: Sequence[Sequence[float]]) -> list[str]:
 
 
 def knoten(punkte: Sequence[Sequence[float]]) -> list[int]:
+    """Indizes der Knotenpunkte unter den Punkten."""
     return [i for i, r in enumerate(rollen(punkte)) if r == "knoten"]
 
 
@@ -64,6 +65,7 @@ def _teil(punkte: Sequence[Sequence[float]], i: int) -> tuple[int, int]:
 def pfad_ops(punkte: Sequence[Sequence[float]], r: Rect) -> tuple[tuple, ...]:
     """Die Pfadanweisungen (``("M", x, y)``, ``("L", x, y)``, ``("C", …)``, ``("Z",)``) der Punktliste im Rechteck ``r``."""
     def pt(e):
+        """Anteilspunkt in Koordinaten des Rechtecks umrechnen."""
         return r.x + e[1] * r.width, r.y + e[2] * r.height
     ops: list[tuple] = []
     i = 0
@@ -88,6 +90,7 @@ def aus_ops(ops: Sequence[Sequence], r: Rect) -> list[list[float]]:
     w, h = max(1e-9, r.width), max(1e-9, r.height)
 
     def n(x: float, y: float) -> tuple[float, float]:
+        """Koordinaten in Anteile des Rechtecks umrechnen."""
         return (x - r.x) / w, (y - r.y) / h
     roh: list[list[float]] = []
     akt = (0.0, 0.0)
@@ -124,6 +127,7 @@ def aus_ops(ops: Sequence[Sequence], r: Rect) -> list[list[float]]:
     teil: list[list[float]] = []
 
     def abschliessen() -> None:
+        """Aktuellen Teilpfad abschließen und, wenn er sich schließt, als geschlossen vermerken."""
         if len(teil) >= 3:
             a, z = teil[0], teil[-1]
             if z[0] in (L, D) and abs(z[1] - a[1]) < 1e-6 and abs(z[2] - a[2]) < 1e-6:
@@ -186,6 +190,7 @@ def loeschen(punkte: Sequence[Sequence[float]], i: int) -> list[list[float]] | N
 
 
 def _kubisch(p0, p1, p2, p3, t):
+    """Punkt der kubischen Bézierkurve an der Stelle ``t``."""
     u = 1 - t
     return (u ** 3 * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t ** 3 * p3[0],
             u ** 3 * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t ** 3 * p3[1])

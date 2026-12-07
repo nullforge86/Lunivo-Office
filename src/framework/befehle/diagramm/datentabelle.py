@@ -45,6 +45,7 @@ def _zahl(wert: str | float | None) -> float:
 
 
 def _text(wert: str | float | None) -> str:
+    """Zellwert als Text; ganze Zahlen ohne Nachkommastellen."""
     if isinstance(wert, float) and wert.is_integer():
         return str(int(wert))
     return "" if wert is None else str(wert).strip()

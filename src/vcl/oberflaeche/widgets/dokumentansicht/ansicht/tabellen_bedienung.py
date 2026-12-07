@@ -30,7 +30,9 @@ GRIFF_SYMBOLE = {"move": "move", "spalte_plus": "plus", "zeile_plus": "plus", "a
 
 
 class TabellenBedienung:
+    """Mausbedienung der Tabellen: Griffe, Linien ziehen und Auswahl."""
     def _tabelle_init(self) -> None:
+        """Zustand der Tabellenbedienung anlegen."""
         self.tabelle_aktiv = lambda: None            # Rückruf: Id der Tabelle an der Schreibmarke (sonst ``None``)
         self.tabelle_aendern = None                  # Rückruf(Art, Tabellen-Id, Wert) nach dem Ziehen oder Klicken
         self.tabelle_waehlen = None                  # Rückruf(Tabellen-Id) beim Klick auf den Verschiebegriff
@@ -73,10 +75,12 @@ class TabellenBedienung:
         return seite, QRectF(x1, y1, x2 - x1, y2 - y1)
 
     def _v(self, seite: int, x: float, y: float) -> QPointF:
+        """Seitenpunkt in Ansichtskoordinaten."""
         b = self.blatt(seite)
         return QPointF(b.left() + x * self.zoom, b.top() + y * self.zoom)
 
     def _ansicht_rect(self, seite: int, r: QRectF) -> QRectF:
+        """Seitenrechteck in Ansichtskoordinaten."""
         return QRectF(self._v(seite, r.x(), r.y()), self._v(seite, r.x() + r.width(), r.y() + r.height()))
 
     def tabellen_griffe(self) -> dict:
@@ -95,6 +99,7 @@ class TabellenBedienung:
 
     @staticmethod
     def _spanne(zelle, breit: bool) -> int:
+        """Spalten- oder Zeilenspanne der Zelle."""
         return zelle.spaltenspanne if breit else zelle.zeilenspanne
 
     def _rand_bei(self, pos):
@@ -152,6 +157,7 @@ class TabellenBedienung:
 
     # ---- Maus ------------------------------------------------------------------------------------------------------------------------
     def tabellen_maus_druecken(self, ev) -> bool:
+        """Mausdruck an der Tabelle behandeln."""
         pos = ev.position()
         self._tab_per_griff = None
         if not self.nur_lesen and self._griff_druecken(pos):            # die Griffe gehen auch mit Stift oder Radiergummi in der Hand
@@ -201,6 +207,7 @@ class TabellenBedienung:
         return False
 
     def tabellen_maus_bewegen(self, ev) -> bool:
+        """Ziehen verfolgen."""
         z, pos = self._tab_zug, ev.position()
         if z is None:
             for name, rc in self.tabellen_griffe().items():
@@ -243,6 +250,7 @@ class TabellenBedienung:
         return True
 
     def tabellen_maus_loslassen(self, ev) -> bool:
+        """Ziehen abschließen."""
         z, self._tab_zug = self._tab_zug, None
         if z is None:
             return False

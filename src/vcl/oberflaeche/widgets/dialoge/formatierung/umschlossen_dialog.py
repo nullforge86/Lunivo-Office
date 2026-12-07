@@ -53,6 +53,7 @@ def form_bild(form: str, px: int = 18, gross: bool = False, text: str = "") -> Q
 
 
 def _vorlagenbild(vorlage: str) -> QIcon:
+    """Vorschaubild einer Vorlage."""
     pm = QPixmap(56, 40); pm.fill(QColor(Farbe.PAPIER))
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing); p.setPen(QColor(Farbe.TINTE_DUNKEL))
     f = QFont(SERIF); f.setPixelSize(SCHRIFT_RUBY_VORSCHAU_PX if vorlage == "ohne" else SCHRIFT_VORSCHAU); p.setFont(f)
@@ -66,7 +67,9 @@ def _vorlagenbild(vorlage: str) -> QIcon:
 
 
 class UmschlosseneZeichenDialog(PanelFaehig, QDialog):
+    """Dialog für umschlossene Zeichen."""
     def __init__(self, parent=None, text: str = "", form: str = "kreis", vorlage: str = "reduzieren"):
+        """Baut UmschlosseneZeichenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Eingeschlossene Zeichen")
         v = _spalte("panel", self)
@@ -95,5 +98,6 @@ class UmschlosseneZeichenDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def werte(self) -> dict:
+        """Eingaben des Dialogs."""
         it = self.formen.currentItem()
         return {"text": self.text.text(), "form": it.data(Qt.UserRole) if it else "kreis", "vorlage": vorlagen()[max(0, self._vorlage.checkedId())][0]}

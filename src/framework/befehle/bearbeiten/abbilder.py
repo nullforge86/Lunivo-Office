@@ -14,6 +14,7 @@ Stelle = tuple[int, int]
 
 @dataclass(frozen=True)
 class Absatzabbild:
+    """Unveränderliches Abbild eines Absatzes: Id, Formate, Liste und Text."""
     id: int
     format: Mapping[str, Daten]
     zeichenformat: Mapping[str, Daten]
@@ -23,11 +24,13 @@ class Absatzabbild:
     inhalt: str
 
     def text(self) -> str:
+        """Reiner Text des Absatzes."""
         return self.inhalt
 
 
 @dataclass(frozen=True)
 class Zellabbild:
+    """Unveränderliches Abbild einer Tabellenzelle."""
     absatz_ids: tuple[int, ...]              # Ids der Absätze direkt in der Zelle
     format: Mapping[str, Daten]
     zeilenspanne: int
@@ -38,6 +41,7 @@ class Zellabbild:
 
 @dataclass(frozen=True)
 class Tabellenabbild:
+    """Unveränderliches Abbild einer Tabelle."""
     id: int
     zellen: tuple[tuple[Zellabbild, ...], ...]
     spaltenbreiten: tuple[float, ...]
@@ -46,10 +50,12 @@ class Tabellenabbild:
 
     @property
     def zeilen(self) -> int:
+        """Anzahl der Zeilen."""
         return len(self.zellen)
 
     @property
     def spalten(self) -> int:
+        """Anzahl der Spalten."""
         return len(self.zellen[0]) if self.zellen else 0
 
     def anker(self, zeile: int, spalte: int) -> tuple[int, int]:
@@ -87,6 +93,7 @@ class Objektabbild:
 
 @dataclass(frozen=True)
 class Ebenenabbild:
+    """Unveränderliches Abbild einer Listenebene."""
     stil: str
     format: str
     start: int
@@ -98,20 +105,24 @@ class Ebenenabbild:
 
 @dataclass(frozen=True)
 class Listenabbild:
+    """Unveränderliches Abbild einer Liste mit ihren Ebenen."""
     id: int
     ebenen: tuple[Ebenenabbild, ...]
     name: str
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _absatz(a) -> Absatzabbild:
+    """Abbild eines Absatzes."""
     return Absatzabbild(a.id, fest(a.format), fest(a.zeichenformat), a.liste_id, a.ebene, a.laenge, a.text())
 
 
 def _tabelle(t) -> Tabellenabbild:
+    """Abbild einer Tabelle."""
     return Tabellenabbild(t.id, tuple(tuple(Zellabbild(tuple(b.id for b in z.bloecke if hasattr(b, "inhalte")), fest(z.format), z.zeilenspanne, z.spaltenspanne,
                                                        None if z.verdeckt_von is None else (z.verdeckt_von[0], z.verdeckt_von[1]),
                                                        "\n".join(b.text() for b in z.bloecke if hasattr(b, "inhalte"))) for z in zeile)
@@ -120,20 +131,24 @@ def _tabelle(t) -> Tabellenabbild:
 
 
 def _frei(o) -> Objektabbild:
+    """Abbild eines frei platzierten Objekts."""
     return Objektabbild(o.id, True, o.art, o.breite, o.hoehe, o.ressource, fest(o.daten), o.alt_text, o.anker, o.bezug_h, o.x, o.ausr_h, o.bezug_v, o.y,
                         o.ausr_v, o.umbruch, o.ebene)
 
 
 def _inline(o) -> Objektabbild:
+    """Abbild eines Objekts in der Textzeile."""
     return Objektabbild(o.id, False, o.art, o.breite, o.hoehe, o.ressource, fest(o.daten), o.alt_text, format=fest(o.format))
 
 
 # ---- Absätze ---------------------------------------------------------------------------------------------------------------------------------------
 def absatz(kennung: int, absatz_id: int) -> Absatzabbild:
+    """Abbild des Absatzes mit dieser Id."""
     return _absatz(_sitzung(kennung)._absatz(absatz_id))
 
 
 def absatz_an_marke(kennung: int) -> Absatzabbild:
+    """Abbild des Absatzes an der Schreibmarke."""
     s = _sitzung(kennung)
     return _absatz(s._absatz(s.auswahl.kopf.absatz_id))
 
@@ -182,6 +197,7 @@ def standardformat(kennung: int) -> Mapping[str, Daten]:
 
 
 def vorlage_vorhanden(kennung: int, name: str) -> bool:
+    """Wahr, wenn die Formatvorlage im Dokument vorhanden ist."""
     return name in _sitzung(kennung).dokument.vorlagen
 
 
@@ -203,6 +219,7 @@ def notenbereiche(kennung: int) -> tuple[tuple[Stelle, Stelle], ...]:
 
 # ---- Tabellen --------------------------------------------------------------------------------------------------------------------------------------
 def tabelle(kennung: int, tabellen_id: int) -> Tabellenabbild:
+    """Abbild der Tabelle mit dieser Id."""
     return _tabelle(_sitzung(kennung)._tabelle(tabellen_id))
 
 
@@ -249,6 +266,7 @@ def ressource(kennung: int, name: str) -> bytes | None:
 
 # ---- Listen, Noten, Kommentare, Quellen --------------------------------------------------------------------------------------------------------------
 def liste(kennung: int, liste_id: int | None) -> Listenabbild | None:
+    """Abbild der Liste; ``None``, wenn es sie nicht gibt."""
     d = _sitzung(kennung).dokument.listen.get(liste_id) if liste_id is not None else None
     if d is None:
         return None
@@ -267,6 +285,7 @@ def kommentare(kennung: int) -> Mapping[int, Mapping[str, Daten]]:
 
 
 def quellen(kennung: int) -> tuple[Mapping[str, Daten], ...]:
+    """Literaturquellen des Dokuments."""
     return tuple(fest(dict(q)) for q in _sitzung(kennung).dokument.quellen)
 
 
@@ -282,10 +301,12 @@ def abschnitt_index(kennung: int, block_id: int) -> int:
 
 
 def abschnitte_anzahl(kennung: int) -> int:
+    """Anzahl der Abschnitte."""
     return len(_sitzung(kennung).dokument.abschnitte)
 
 
 def abschnitt_beginn(kennung: int, index: int) -> str:
+    """Beginnart des Abschnitts."""
     return _sitzung(kennung).dokument.abschnitte[index].beginn
 
 

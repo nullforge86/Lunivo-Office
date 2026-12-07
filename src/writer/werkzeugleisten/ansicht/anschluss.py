@@ -8,6 +8,7 @@ from framework.ereignisse import Melder
 
 
 class AnsichtAnschluss:
+    """Anbindung der Ansicht-Leiste an die Befehle."""
     def _ansicht(self) -> AnsichtBefehle | None:
         """Die Befehle des Farmworks für den aktuellen Editor (``None`` ohne Dokument)."""
         if self.ed is None:
@@ -18,4 +19,5 @@ class AnsichtAnschluss:
         return AnsichtBefehle(self.ed, self._an_melder)
 
     def _an_meldung(self, e: Ereignis) -> None:
+        """Meldung in der Statuszeile zeigen."""
         self.w.statusBar().showMessage(e.text, e.daten.get("dauer_ms", 4000))

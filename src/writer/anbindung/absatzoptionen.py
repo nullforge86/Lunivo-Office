@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def vorgabe():
+    """Liefert vorgabe als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(vorgabe_aus_absatzoptionen())
 
 

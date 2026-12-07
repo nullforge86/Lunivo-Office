@@ -10,6 +10,7 @@ BESCHRIFTUNGEN = "verweise/beschriftungen"
 
 
 def eigene_beschriftungen(e: Einstellungen) -> tuple[str, ...]:
+    """Eigene Beschriftungsarten aus den Einstellungen."""
     try:
         return tuple(str(x) for x in json.loads(e.get(BESCHRIFTUNGEN, "[]") or "[]"))
     except (ValueError, TypeError):
@@ -17,4 +18,5 @@ def eigene_beschriftungen(e: Einstellungen) -> tuple[str, ...]:
 
 
 def eigene_beschriftungen_setzen(e: Einstellungen, eigene: Sequence[str]) -> None:
+    """Eigene Beschriftungsarten in den Einstellungen speichern."""
     e.set(BESCHRIFTUNGEN, json.dumps(list(eigene), ensure_ascii=False))

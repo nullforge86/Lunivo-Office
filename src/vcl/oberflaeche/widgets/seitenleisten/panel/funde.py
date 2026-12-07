@@ -11,7 +11,9 @@ LEERZUSTAND_DEHNUNG = 100                                # der Leerzustand nimmt
 
 
 class SchreibhilfeFunde:
+    """Anzeige der Funde und Vorschläge."""
     def zeige_vorschlaege(self, lst: list) -> None:
+        """Vorschläge anzeigen."""
         self._funde_zeigen()                                 # die Karten kommen als Funde (quelle „ki“) über fundeGeaendert
         if not lst:
             self._leer("Die KI findet nichts, was sich leichter sagen ließe.")
@@ -23,11 +25,13 @@ class SchreibhilfeFunde:
         self.zeige_reiter("Prüfen")
 
     def zeige_hinweis(self, titel: str, text: str, cent) -> None:
+        """Hinweiskarte anzeigen."""
         self._karten_leeren()
         self.liste.insertWidget(0, HinweisKarte(titel, text, cent, self.fenster, self))
         self._funde_zeigen()
 
     def _karten_leeren(self) -> None:
+        """Karten entfernen."""
         while self.liste.count() > 1:
             it = self.liste.takeAt(0)
             w_ = it.widget()
@@ -41,5 +45,6 @@ class SchreibhilfeFunde:
         self.liste.insertWidget(0, leer, LEERZUSTAND_DEHNUNG)
 
     def _leer(self, text: str) -> None:
+        """Text ohne Funde anzeigen."""
         m = hinweis_label(text, zusatz="padding: " f"{PADDING_HINWEIS}" ";")
         self.liste.insertWidget(0, m)

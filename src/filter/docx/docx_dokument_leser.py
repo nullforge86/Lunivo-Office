@@ -36,7 +36,9 @@ from filter.docx.import_grenzen import pruefe_paket
 
 
 class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, LeserTabelle, LeserSeite):
+    """Liest ein DOCX in das Dokumentmodell; die Teile stecken in den Basisklassen."""
     def __init__(self, pfad: str):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         import docx
         self.d = docx.Document(pfad)
         self._bezugsteil = self.d.part                    # der Teil, dessen Beziehungen gerade gelten (Dokument, Kopf- oder Fußzeile)
@@ -78,6 +80,7 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
         return ordnung
 
     def lesen(self):
+        """Dokument einlesen."""
         body = self.d.element.body
         teile: list[list] = []
         aktuell: list = []

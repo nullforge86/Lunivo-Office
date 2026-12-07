@@ -8,6 +8,7 @@ from framework.schnittstellen.datentypen import AnbieterAntwort, JsonObjekt, KiA
 
 
 def _optionen_uebernehmen(bitte: dict, o: dict) -> None:
+    """Optionen (Temperatur, Länge, …) in die Anfrage übernehmen."""
     if o.get("temperatur") is not None:
         bitte["temperature"] = float(o["temperatur"])
     if o.get("topP") is not None:
@@ -20,6 +21,7 @@ def _optionen_uebernehmen(bitte: dict, o: dict) -> None:
 
 
 def bitte_bauen(a: KiAnbieter, anweisung, text, bauplan, optionen: KiOptionen | None = None) -> JsonObjekt:
+    """Anfrage an einen eigenen Anbieter aufbauen."""
     bitte = {"model": a.modell, "messages": [{"role": "system", "content": anweisung}, *T.nachrichten(text, "openai")]}
     effort = T.stufe(optionen)["openai"]
     if effort is not None:
@@ -31,11 +33,13 @@ def bitte_bauen(a: KiAnbieter, anweisung, text, bauplan, optionen: KiOptionen | 
 
 
 def antwort_lesen(daten: JsonObjekt) -> AnbieterAntwort:
+    """Antwort eines eigenen Anbieters in eine Anbieterantwort umsetzen."""
     erg = T.erste_nachricht(daten).get("content")
     return AnbieterAntwort(ergebnis=erg) if isinstance(erg, str) and erg else AnbieterAntwort(fehler="Es kam keine Antwort zurück.")
 
 
 def _senden(a: KiAnbieter, bitte: JsonObjekt) -> AnbieterAntwort:
+    """Anfrage senden und Antwort lesen."""
     bitte = dict(bitte)                                        # eigene Kopie: die Denktiefe wird beim zweiten Versuch entfernt
     kopf = T.bearer_kopf(a.schluessel)
     for _versuch in (1, 2):
@@ -54,6 +58,7 @@ def _senden(a: KiAnbieter, bitte: JsonObjekt) -> AnbieterAntwort:
 
 
 def eigen_anfrage(a: KiAnbieter | None, anweisung, text, bauplan, optionen: KiOptionen | None = None) -> AnbieterAntwort:
+    """Anfrage an einen selbst eingerichteten Anbieter stellen."""
     if not a:
         return AnbieterAntwort(fehler="Der gewählte Anbieter ist nicht mehr da. In den Optionen neu wählen oder anlegen.")
     if not a.modell:

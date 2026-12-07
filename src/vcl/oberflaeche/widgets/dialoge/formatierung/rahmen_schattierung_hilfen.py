@@ -14,6 +14,7 @@ class _Vorschau(QWidget):
     kante = Signal(str)
 
     def __init__(self, kanten_klick: bool = True):
+        """Baut _Vorschau auf."""
         super().__init__()
         self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Preferred)      # wächst und schrumpft mit seinem Platz
         self.seiten = ""
@@ -24,16 +25,20 @@ class _Vorschau(QWidget):
         self.seitenrand: tuple[Linie, float] | None = None        # Rahmen um die Seite: (Linie, Abstand in mm)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(*GROESSE_RAHMENKANTEN_WUNSCH)
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(*GROESSE_RAHMENKANTEN_MIN)
 
     def _feld(self) -> QRectF:
+        """Fläche der Vorschau."""
         r = self.rect()
         return QRectF(r).adjusted(r.width() * 0.21, r.height() * 0.16, -r.width() * 0.21, -r.height() * 0.19)       # wie bei 220 × 160: 46 / 26 / 30 Bildpunkte
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         p.fillRect(self.rect(), QColor(Farbe.PAPIER))
@@ -60,9 +65,11 @@ class _Vorschau(QWidget):
 
     @staticmethod
     def _luecke(f: QRectF) -> float:
+        """Lage der inneren Trennlinie."""
         return f.top() + f.height() / 8 * 3.5
 
     def mousePressEvent(self, e):
+        """Reagiert auf das Drücken einer Maustaste."""
         if not self.klick:
             return
         f, pos, tol = self._feld(), e.position(), 9

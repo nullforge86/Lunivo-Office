@@ -29,12 +29,16 @@ class Abschnittswechsel:
 
 
 class Absatz:
+    """Absatz aus RTF mit Eigenschaften, Läufen und Listenart."""
     def __init__(self, props: dict, laeufe: list, liste: str | None):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.props, self.laeufe, self.liste = props, laeufe, liste
 
 
 class Tabelle:
+    """Tabelle aus RTF mit Zeilen und Zellen."""
     def __init__(self):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.zeilen: list[tuple[list[list[Absatz]], list[int]]] = []
         self.merken: list[list[set]] = []          # je Zeile die Verbundmarken (clmgf, clmrg, clvmgf, clvmrg) je Zelle
         self.hintergruende: list[list] = []        # je Zeile die Schattierung (Farbindex oder None) je Zelle
@@ -44,6 +48,7 @@ class Ziel:
     """Sammelt Absätze und Tabellen — für den Haupttext und je Kopf-/Fußzeile."""
 
     def __init__(self, haupt: bool):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.haupt = haupt
         self.teile: list = []
         self.laeufe: list = []
@@ -53,6 +58,7 @@ class Ziel:
         self.tabelle: Tabelle | None = None
 
     def text(self, s: str, zeichen: dict) -> None:
+        """Text mit Zeichenformat anfügen."""
         if not s:
             return
         schl = tuple(sorted(zeichen.items()))
@@ -62,6 +68,7 @@ class Ziel:
             self.laeufe.append(("t", s, schl))
 
     def absatz(self, absatz: dict) -> None:
+        """Absatz abschließen und dem Ziel hinzufügen."""
         a = Absatz(dict(absatz), self.laeufe, self.liste)
         self.laeufe, self.liste = [], None
         if self.haupt and absatz.get("intbl"):
@@ -71,12 +78,14 @@ class Ziel:
         self.teile.append(a)
 
     def zelle_ende(self, absatz: dict) -> None:
+        """Zelle beenden."""
         if self.laeufe or not self.zelle:
             self.absatz(dict(absatz, intbl=True))
         self.reihe.append(self.zelle)
         self.zelle = []
 
     def reihe_ende(self, cellx: list[int], merken: list | None = None, hintergruende: list | None = None) -> None:
+        """Tabellenzeile mit den Zellgrenzen beenden."""
         if self.zelle or self.laeufe:
             self.zelle_ende({"intbl": True})
         if self.tabelle is None:
@@ -88,6 +97,7 @@ class Ziel:
         self.reihe = []
 
     def abschliessen(self, absatz: dict) -> None:
+        """Offenen Absatz am Ende abschließen."""
         if self.laeufe:
             self.absatz(dict(absatz, intbl=False))
         if self.reihe or self.zelle:

@@ -11,7 +11,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class _Gitter(QWidget):
+    """Zellengitter zur Wahl der Tabellengröße."""
     def __init__(self, raster: "ZellenRaster", zeilen: int, spalten: int, zelle: int = DROPDOWN_RASTERZELLE):
+        """Baut _Gitter auf."""
         super().__init__()
         self._r, self.zeilen, self.spalten, self.zelle = raster, zeilen, spalten, zelle
         self.an = (0, 0)                                  # (Zeilen, Spalten) unter der Maus; (0, 0) = keine
@@ -19,26 +21,32 @@ class _Gitter(QWidget):
         self.setFixedSize(spalten * zelle + 1, zeilen * zelle + 1)
 
     def _zelle_bei(self, pos) -> tuple[int, int]:
+        """Zeile und Spalte an der Position."""
         s, z = int(pos.x() // self.zelle) + 1, int(pos.y() // self.zelle) + 1
         return (z, s) if 1 <= z <= self.zeilen and 1 <= s <= self.spalten else (0, 0)
 
     def setze(self, z: int, s: int) -> None:
+        """Markierte Größe setzen."""
         self.an = (z, s)
         self._r._beschriften(z, s)
         self.update()
 
     def mouseMoveEvent(self, e):
+        """Reagiert auf Mausbewegungen."""
         self.setze(*self._zelle_bei(e.position()))
 
     def leaveEvent(self, e):
+        """Reagiert, wenn die Maus das Widget verlässt."""
         self.setze(0, 0)
 
     def mouseReleaseEvent(self, e):
+        """Reagiert auf das Loslassen einer Maustaste."""
         z, s = self._zelle_bei(e.position())
         if z:
             self._r.waehle(z, s)
 
     def paintEvent(self, e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         pal = self.palette()
         for z in range(self.zeilen):
@@ -56,6 +64,7 @@ class ZellenRaster(MenueListe):
     gewaehlt = Signal(int, int)
 
     def __init__(self, parent=None, zeilen: int = 8, spalten: int = 10, *, leer_text: str = "Tabelle einfügen"):
+        """Baut ZellenRaster auf."""
         super().__init__(parent)
         self._leer = leer_text
         wid = QWidget()
@@ -66,12 +75,15 @@ class ZellenRaster(MenueListe):
         self.widget(wid)
 
     def _beschriften(self, z: int, s: int) -> None:
+        """Größe als Text anzeigen."""
         self.beschriftung.setText(f"{z} × {s} Tabelle" if z else self._leer)
 
     def waehle(self, zeilen: int, spalten: int) -> None:
+        """Größe melden und schließen."""
         self.gewaehlt.emit(zeilen, spalten)
         self.close()
 
     def fuss(self, text: str, aktion) -> None:
+        """Menüeintrag unter dem Gitter."""
         self.addSeparator()
         self.eintrag(text, aktion)

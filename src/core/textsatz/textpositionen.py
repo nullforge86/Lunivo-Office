@@ -10,6 +10,7 @@ class TextPositionen:
     """Abfragen auf den Zeilen eines gesetzten Absatzes; setzt ``zeilen``, ``text``, ``vorschuebe``, ``ebenen``, ``basis`` und ``_zeilenpos`` voraus."""
 
     def zeile_von(self, index: int) -> int:
+        """Index der Zeile, in der die Textstelle liegt."""
         for i, z in enumerate(self.zeilen):
             if index < z.ende or i == len(self.zeilen) - 1:
                 return i
@@ -80,6 +81,7 @@ class TextPositionen:
         return z.x + breite + luecken * z.wort_zuschlag
 
     def zeile_bei_y(self, y: float) -> int:
+        """Index der Zeile an der Höhe ``y``."""
         for i, z in enumerate(self.zeilen):
             if y < z.y + z.hoehe:
                 return i

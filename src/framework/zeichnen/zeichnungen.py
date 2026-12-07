@@ -99,6 +99,7 @@ def svg(flaeche: Flaeche, daten: bytes, r: Rechteck) -> tuple[Rasterbild, bool]:
     gelungen = [False]
 
     def los(z) -> None:
+        """SVG auf das Ziel zeichnen und den Erfolg merken."""
         gelungen[0] = svg_zeichnen(daten, z, _rect(r))
     bild = _malen(flaeche, los)
     return bild, gelungen[0]
@@ -112,6 +113,7 @@ def diagramm(flaeche: Flaeche, r: Rechteck, d: Mapping[str, Daten], mit_geo: boo
 
 
 def _seite_mit_raendern(raender_mm: tuple[float, float, float, float]):
+    """Einfache Seite mit den Rändern in mm für die Zeichnung."""
     from types import SimpleNamespace
     links, oben, rechts, unten = raender_mm
     return SimpleNamespace(margin_left_mm=links, margin_top_mm=oben, margin_right_mm=rechts, margin_bottom_mm=unten)

@@ -42,7 +42,9 @@ _FELDER = ("abschnitte", "vorlagen", "listen", "kommentare", "noten", "objekte",
 
 
 class Bearbeitungssitzung(SchutzTeil, TextTeil,SuchTeil, ZwischenablageTeil, FormatTeil, TabellenTeil, ObjektTeil, AbschnittTeil, ZusatzTeil, ErsatzTeil, AuswahlTeil, Verlauf):
+    """Bearbeitungssitzung eines Dokuments: bündelt Auswahl, Text, Format, Objekte, Tabellen, Suche, Schutz und Verlauf."""
     def __init__(self, dokument: Dokument | None = None):
+        """Sitzung für das Dokument anlegen; ohne Angabe ein neues leeres Dokument, die Schreibmarke steht am Anfang."""
         self.dokument = dokument or neues_dokument()
         anfang = self.dokument.anfang()
         self._auswahl = Auswahl(anfang, anfang)

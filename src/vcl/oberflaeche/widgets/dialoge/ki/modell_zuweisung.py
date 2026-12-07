@@ -41,6 +41,7 @@ class ModellZuweisung(QWidget):
     """Je Aufgabe ein Modell: Chatbot, Zusammenfassen, Übersetzung, Textanalyse, Bildgenerierung."""
 
     def __init__(self, fenster):
+        """Baut ModellZuweisung auf."""
         super().__init__()
         self.fenster = fenster
         self.k = fenster.ki.konfig
@@ -53,6 +54,7 @@ class ModellZuweisung(QWidget):
         self.aufbauen()
 
     def aufbauen(self) -> None:
+        """Auswahlfelder je Aufgabe aufbauen."""
         alt = {a: c.currentData() for a, c in self.felder.items()}
         if self.halter is not None:
             self._v.removeWidget(self.halter); self.halter.setParent(None); self.halter.deleteLater()
@@ -65,6 +67,7 @@ class ModellZuweisung(QWidget):
         self._v.insertWidget(1, self.halter)
 
     def uebernehmen(self) -> None:
+        """Zuordnung speichern."""
         for aufgabe, c in self.felder.items():
             self.k.aufgabe_setzen(aufgabe, c.currentData() or "")
         self.fenster.ki.geaendert.emit()

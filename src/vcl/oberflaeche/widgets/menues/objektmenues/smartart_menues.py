@@ -30,10 +30,12 @@ STIL_KACHEL = QSize(*GROESSE_SMARTART_STIL_MENUE)
 
 
 def _sa(b) -> dict:
+    """SmartArt-Daten der Auswahl."""
     return (daten_der_auswahl(b.ed) if getattr(b, "ed", None) else None) or {}
 
 
 def _sym(name: str) -> QIcon:
+    """Menüsymbol."""
     return symbole.symbolbild(name, ICON_NORMAL)
 
 
@@ -41,19 +43,23 @@ class _Auffrischend(MenueListe):
     """Ein Menü, das seine Zeilen bei jedem Öffnen neu bewertet (grau, Haken) — das Band baut ein Menü nur einmal."""
 
     def __init__(self, bau, parent=None):
+        """Baut _Auffrischend auf."""
         super().__init__(parent)
         self._bau = bau
         self.aboutToShow.connect(self._neu)
         self._neu()
 
     def _neu(self) -> None:
+        """Menü beim Öffnen neu aufbauen."""
         self.clear()
         self._bau(self)
 
 
 # ---- Form einfügen, Level, Hierarchie ----------------------------------------------------------------------------------------------
 def smartart_form_menue(b) -> MenueListe:
+    """Menü „Form hinzufügen“."""
     def bau(m: MenueListe) -> None:
+        """Einträge aufbauen."""
         geht = bool(b.kann_smartartFormEinfuegen())
         hier = geht and bool(b._sa_kann("hierarchie"))
         for wie, text, sym in (("unter", "Form einfügen unter", "arrow-down"), ("ueber", "Form einfügen über", "arrow-up"),
@@ -64,7 +70,9 @@ def smartart_form_menue(b) -> MenueListe:
 
 
 def smartart_level_menue(b) -> MenueListe:
+    """Menü der Gliederungsebene."""
     def bau(m: MenueListe) -> None:
+        """Einträge aufbauen."""
         m.eintrag("Level erhöhen", lambda: b.smartartLevelErhoehen(), symbol=_sym("arrow-left"), aktiv=bool(b.kann_smartartLevelErhoehen()))
         m.eintrag("Level reduzieren", lambda: b.smartartLevelReduzieren(), symbol=_sym("arrow-right"), aktiv=bool(b.kann_smartartLevelReduzieren()))
         m.eintrag("Vorwärts", lambda: b.smartartVorwaerts(), symbol=_sym("arrow-up"), aktiv=bool(b.kann_smartartVorwaerts()))
@@ -77,6 +85,7 @@ def smartart_hierarchie_menue(b, mit_rechts_links: bool = False) -> MenueListe:
     sym = {"standard": "network", "beide": "workflow", "haengend_links": "list-tree", "haengend_rechts": "list-tree"}
 
     def bau(m: MenueListe) -> None:
+        """Einträge aufbauen."""
         geht = bool(b.kann_smartartHierarchie())
         if mit_rechts_links:
             m.eintrag("Layout von rechts nach links", lambda: b.smartartRechtsLinks(), symbol=_sym("arrow-left-right"),
@@ -91,6 +100,7 @@ def smartart_layout_menue(b) -> MenueListe:
     """„Layout ändern“: die 15 Layouts des Katalogs mit ihren Anzeigenamen; das gewählte trägt einen Haken."""
 
     def bau(m: MenueListe) -> None:
+        """Einträge aufbauen."""
         aktuell, geht = _sa(b).get("layout"), bool(b.kann_smartartStil())
         for e in katalog().galerie:
             k = e.schluessel
@@ -125,6 +135,7 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL, blau: str | None = None) ->
 
 
 def stile_menue(b) -> RasterAuswahl:
+    """Menü der SmartArt-Stile."""
     stile = katalog().stile
     m = RasterAuswahl(b.w, spalten=len(stile), groesse=STIL_KACHEL)
     aktuell = _sa(b).get("stil", 1)
@@ -135,6 +146,7 @@ def stile_menue(b) -> RasterAuswahl:
 
 
 def stile_galerie(b) -> dict:
+    """Kacheln der SmartArt-Stile."""
     return {"kacheln": [(name, stil_bild(i, QSize(*GROESSE_SMARTART_STIL_GALERIE)), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(katalog().stile)],
             "menue": stile_menue(b), "name": "Formenstile"}
 
@@ -148,6 +160,7 @@ def _farben(grau: bool) -> tuple[QColor, QColor, QColor]:
 
 
 def _kasten(p: QPainter, r: QRectF, fl: QColor, rand: QColor, strich: QColor, text: bool = True, rund: float = 0) -> None:
+    """Kasten einer Miniatur zeichnen."""
     p.setBrush(fl); p.setPen(QPen(rand, 1))
     p.drawRoundedRect(r, rund, rund) if rund else p.drawRect(r)
     if text and r.width() > 8 and r.height() > 5:
@@ -156,6 +169,7 @@ def _kasten(p: QPainter, r: QRectF, fl: QColor, rand: QColor, strich: QColor, te
 
 
 def _pfeil(p: QPainter, a: QPointF, b: QPointF, col: QColor) -> None:
+    """Pfeil einer Miniatur zeichnen."""
     w = math.atan2(b.y() - a.y(), b.x() - a.x()); l = 4.0
     p.setPen(QPen(col, 1)); p.setBrush(Qt.NoBrush)
     p.drawLine(a, b)
@@ -165,6 +179,7 @@ def _pfeil(p: QPainter, a: QPointF, b: QPointF, col: QColor) -> None:
 
 
 def _m_organigramm(p, W, H, c):
+    """Miniatur „Organigramm“ zeichnen."""
     fl, ra, st = c
     kw, kh = W * 0.26, H * 0.2
     _kasten(p, QRectF(W * 0.37, H * 0.06, kw, kh), fl, ra, st)
@@ -180,6 +195,7 @@ def _m_organigramm(p, W, H, c):
 
 
 def _m_liste(p, W, H, c):
+    """Miniatur „Liste“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         y = H * (0.08 + i * 0.3)
@@ -187,6 +203,7 @@ def _m_liste(p, W, H, c):
 
 
 def _m_prozess(p, W, H, c):
+    """Miniatur „Prozess“ zeichnen."""
     fl, ra, st = c
     kw = W * 0.22
     for i in range(3):
@@ -197,6 +214,7 @@ def _m_prozess(p, W, H, c):
 
 
 def _m_zyklus(p, W, H, c):
+    """Miniatur „Zyklus“ zeichnen."""
     fl, ra, st = c
     mx, my, r = W / 2, H / 2, min(W, H) * 0.36
     for i in range(4):
@@ -207,6 +225,7 @@ def _m_zyklus(p, W, H, c):
 
 
 def _m_pyramide(p, W, H, c):
+    """Miniatur „Pyramide“ zeichnen."""
     fl, ra, st = c
     p.setPen(QPen(ra, 1)); p.setBrush(fl)
     p.drawPolygon(QPolygonF([QPointF(W * 0.5, H * 0.06), QPointF(W * 0.82, H * 0.9), QPointF(W * 0.18, H * 0.9)]))
@@ -217,6 +236,7 @@ def _m_pyramide(p, W, H, c):
 
 
 def _m_spalten(p, W, H, c):
+    """Miniatur „Spalten“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         x = W * (0.08 + i * 0.3)
@@ -229,6 +249,7 @@ def _m_spalten(p, W, H, c):
 
 
 def _m_gruppen(p, W, H, c):
+    """Miniatur „Gruppen“ zeichnen."""
     fl, ra, st = c
     p.setBrush(Qt.NoBrush); p.setPen(QPen(ra, 1))
     for i in range(2):
@@ -240,6 +261,7 @@ def _m_gruppen(p, W, H, c):
 
 
 def _m_matrix(p, W, H, c):
+    """Miniatur „Matrix“ zeichnen."""
     fl, ra, st = c
     for i in range(4):
         _kasten(p, QRectF(W * (0.18 + (i % 2) * 0.34), H * (0.06 + (i // 2) * 0.3), W * 0.3, H * 0.26), fl, ra, st)
@@ -247,6 +269,7 @@ def _m_matrix(p, W, H, c):
 
 
 def _m_chevron(p, W, H, c):
+    """Miniatur „Pfeilfolge“ zeichnen."""
     fl, ra, st = c
     p.setBrush(fl); p.setPen(QPen(ra, 1))
     for i in range(3):
@@ -256,6 +279,7 @@ def _m_chevron(p, W, H, c):
 
 
 def _m_radial(p, W, H, c):
+    """Miniatur „Radialdiagramm“ zeichnen."""
     fl, ra, st = c
     mx, my, d = W / 2, H / 2, min(W, H) * 0.3
     for dx, dy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
@@ -266,6 +290,7 @@ def _m_radial(p, W, H, c):
 
 
 def _m_zielscheibe(p, W, H, c):
+    """Miniatur „Zielscheibe“ zeichnen."""
     fl, ra, st = c
     mx, my = W / 2, H / 2
     for i, f in enumerate((0.44, 0.31, 0.18)):
@@ -275,6 +300,7 @@ def _m_zielscheibe(p, W, H, c):
 
 
 def _m_trichter(p, W, H, c):
+    """Miniatur „Trichter“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         w = W * (0.8 - i * 0.22); y = H * (0.1 + i * 0.28)
@@ -282,6 +308,7 @@ def _m_trichter(p, W, H, c):
 
 
 def _m_zeitachse(p, W, H, c):
+    """Miniatur „Zeitachse“ zeichnen."""
     fl, ra, st = c
     p.setPen(QPen(ra, STIFT_BETONT)); p.drawLine(QPointF(W * 0.06, H * 0.5), QPointF(W * 0.94, H * 0.5))
     for i in range(4):
@@ -291,6 +318,7 @@ def _m_zeitachse(p, W, H, c):
 
 
 def _m_stufen(p, W, H, c):
+    """Miniatur „Stufen“ zeichnen."""
     fl, ra, st = c
     for i in range(4):
         h = H * (0.22 + i * 0.2)
@@ -307,6 +335,7 @@ def _zeile(p: QPainter, x: float, y: float, w: float, col: QColor, punkt: bool =
 
 
 def _m_punktliste(p, W, H, c):
+    """Miniatur „Punktliste“ zeichnen."""
     fl, ra, st = c
     for i in range(2):
         y = H * (0.06 + i * 0.48)
@@ -316,6 +345,7 @@ def _m_punktliste(p, W, H, c):
 
 
 def _m_balkenliste(p, W, H, c):
+    """Miniatur „Balkenliste“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         y = H * (0.08 + i * 0.3)
@@ -324,6 +354,7 @@ def _m_balkenliste(p, W, H, c):
 
 
 def _m_beschreibungsliste(p, W, H, c):
+    """Miniatur „Beschreibungsliste“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         y = H * (0.08 + i * 0.3)
@@ -333,6 +364,7 @@ def _m_beschreibungsliste(p, W, H, c):
 
 
 def _m_spaltenrahmen(p, W, H, c):
+    """Miniatur „Spaltenrahmen“ zeichnen."""
     fl, ra, st = c
     p.setBrush(QColor(Farbe.WEISS)); p.setPen(QPen(ra, 1)); p.drawRect(QRectF(W * 0.08, H * 0.1, W * 0.84, H * 0.8))
     _kasten(p, QRectF(W * 0.08, H * 0.1, W * 0.84, H * 0.16), fl, ra, st)
@@ -343,6 +375,7 @@ def _m_spaltenrahmen(p, W, H, c):
 
 
 def _m_bildliste(p, W, H, c):
+    """Miniatur „Bildliste“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         y = H * (0.08 + i * 0.3)
@@ -352,6 +385,7 @@ def _m_bildliste(p, W, H, c):
 
 
 def _m_perspektive(p, W, H, c):
+    """Miniatur „Perspektive“ zeichnen."""
     fl, ra, st = c
     p.setBrush(fl); p.setPen(QPen(ra, 1))
     for i in range(3):
@@ -364,6 +398,7 @@ def _m_perspektive(p, W, H, c):
 
 
 def _m_konvergenz(p, W, H, c):
+    """Miniatur „Konvergenz“ zeichnen."""
     fl, ra, st = c
     for x, y in ((0.05, 0.22), (0.37, 0.06), (0.69, 0.22)):
         _kasten(p, QRectF(W * x, H * y, W * 0.26, H * 0.2), fl, ra, st)
@@ -373,6 +408,7 @@ def _m_konvergenz(p, W, H, c):
 
 
 def _m_kartenprozess(p, W, H, c):
+    """Miniatur „Kartenprozess“ zeichnen."""
     fl, ra, st = c
     for i in range(3):
         x = W * (0.12 + i * 0.3)
@@ -384,6 +420,7 @@ def _m_kartenprozess(p, W, H, c):
 
 
 def _m_kreisbeziehung(p, W, H, c):
+    """Miniatur „Kreisbeziehung“ zeichnen."""
     fl, ra, st = c
     mx, my, r = W / 2, H / 2, min(W, H) * 0.3
     p.setBrush(fl); p.setPen(QPen(ra, 1)); p.drawEllipse(QPointF(mx, my), r, r)
@@ -397,6 +434,7 @@ def _m_kreisbeziehung(p, W, H, c):
 
 
 def _m_segmentzyklus(p, W, H, c):
+    """Miniatur „Segmentzyklus“ zeichnen."""
     fl, ra, st = c
     mx, my, r = W / 2, H / 2, min(W, H) * 0.3
     p.setBrush(fl); p.setPen(QPen(ra, 1)); p.drawEllipse(QPointF(mx, my), r, r)
@@ -424,6 +462,7 @@ def zeichne_miniatur(p: QPainter, r: QRectF, schluessel: str, grau: bool = True)
 
 
 def miniatur(schluessel: str, grau: bool = True, groesse: QSize = QSize(*GROESSE_SMARTART_MINIATUR)) -> QPixmap:
+    """Miniaturbild eines SmartArt-Layouts."""
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
     p = QPainter(pm)
     zeichne_miniatur(p, QRectF(0, 0, groesse.width(), groesse.height()), schluessel, grau)

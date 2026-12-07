@@ -12,6 +12,7 @@ def point_from_qt(p) -> Punkt:
 
 
 def point_to_qt(p: Punkt) -> QPointF:
+    """Punkt in einen Qt-Punkt wandeln."""
     return QPointF(p.x, p.y)
 
 
@@ -21,6 +22,7 @@ def size_from_qt(s) -> Groesse:
 
 
 def size_to_qt(s: Groesse) -> QSizeF:
+    """Größe in eine Qt-Größe wandeln."""
     return QSizeF(s.width, s.height)
 
 
@@ -30,6 +32,7 @@ def rect_from_qt(r) -> Rechteck:
 
 
 def rect_to_qt(r: Rechteck) -> QRectF:
+    """Rechteck in ein Qt-Rechteck wandeln."""
     return QRectF(r.x, r.y, r.width, r.height)
 
 
@@ -39,4 +42,5 @@ def margins_from_qt(m) -> Raender:
 
 
 def margins_to_qt(m: Raender) -> QMarginsF:
+    """Ränder in Qt-Ränder wandeln."""
     return QMarginsF(m.left, m.top, m.right, m.bottom)

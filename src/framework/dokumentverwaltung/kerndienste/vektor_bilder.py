@@ -9,10 +9,12 @@ from core.layout.drucklayout.ausgabe import metafile_rgba as _metafile_rgba
 
 
 def ist_emf(blob: bytes) -> bool:
+    """Wahr, wenn die Daten ein EMF-Bild sind."""
     return bool(_mf.ist_emf(blob))
 
 
 def ist_wmf(blob: bytes) -> bool:
+    """Wahr, wenn die Daten ein WMF-Bild sind."""
     return bool(_mf.ist_wmf(blob))
 
 

@@ -89,6 +89,7 @@ class DateiSeiten:
 
 
     def _speichern(self, titel):
+        """Seite Speichern."""
         p = _Seite(self.w, titel)
         f = p.gruppe(_t("optionen.datei.speichern"))
         p.wahl(f, "speichern/standard", _t("optionen.datei.dateien_als_standard_speichern"), [(_t("optionen.datei.docx_dokument_docx"), ".docx"), (_t("optionen.datei.textdatei_txt"), ".txt")], ".docx")
@@ -100,6 +101,7 @@ class DateiSeiten:
         minuten.setValue(max(1, p.s.get_int("autosave_seconds", 60) // 60))
 
         def neu(m):
+            """Speicherabstand übernehmen."""
             p.s.set("autosave_seconds", m * 60)
             self.w.autosave.start(m * 60 * 1000)
         minuten.valueChanged.connect(neu)
@@ -131,6 +133,7 @@ class DateiSeiten:
 
 
     def _zwischenstaende_loeschen(self):
+        """Gespeicherte Zwischenstände löschen."""
         import shutil
         ordner = recovery_dir()
         if QMessageBox.question(self, _t("optionen.datei.zwischenstaende_loeschen"), _t("optionen.datei.alle_gesicherten_zwischenstaende_in_0_wi").format(ordner)) != QMessageBox.Yes:
@@ -147,6 +150,7 @@ class DateiSeiten:
 
 
     def _sicherungskopien_oeffnen(self):
+        """Ordner der Sicherungskopien öffnen."""
         from PySide6.QtCore import QUrl
         from PySide6.QtGui import QDesktopServices
         ordner = sicherungs_ordner()
@@ -155,6 +159,7 @@ class DateiSeiten:
 
 
     def _daten_sichern(self):
+        """Persönliche Daten in ein Archiv sichern."""
         import zipfile
         pfad, _ = Dateifenster.getSaveFileName(self, _t("optionen.datei.sichern_2"), "lunivo-sicherung.zip", _t("optionen.datei.zip_zip"))
         if not pfad:
@@ -168,6 +173,7 @@ class DateiSeiten:
 
 
     def _daten_zurueckholen(self):
+        """Persönliche Daten aus einem Archiv zurückholen."""
         import zipfile
         pfad, _ = Dateifenster.getOpenFileName(self, _t("optionen.datei.zurueckholen"), "", _t("optionen.datei.zip_zip"))
         if not pfad:

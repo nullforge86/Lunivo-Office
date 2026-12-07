@@ -28,5 +28,6 @@ def ordner_oeffnen() -> None:
 
 
 def fassung_oeffnen(fenster, pfad: str) -> None:
+    """Gesicherte Fassung öffnen."""
     if pfad:
         fenster.open_path(pfad)

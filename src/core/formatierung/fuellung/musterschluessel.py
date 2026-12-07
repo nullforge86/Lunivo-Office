@@ -15,6 +15,7 @@ LINIEN = (("dunkel_h", "Dunkle horizontale Linie", "horzStripe"), ("dunkel_v", "
 
 
 def _pct_name(p: float) -> str:
+    """Anzeigename eines Prozentmusters."""
     return f"{p:g}".replace(".", ",") + "%"
 
 
@@ -54,4 +55,5 @@ def patt_von_schluessel(schluessel: str) -> str:
 
 
 def schluessel_von_patt(prst: str | None) -> str:
+    """Mustername aus dem OOXML-Muster; Standard 50 %."""
     return OOXML_PATT.get(prst or "", "pct50")

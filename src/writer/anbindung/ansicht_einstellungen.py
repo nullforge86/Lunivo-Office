@@ -11,12 +11,15 @@ def oberflaeche_zuruecksetzen(e: Einstellungen) -> None:
 
 
 def symbolleisten_statt_register(e: Einstellungen) -> bool:
+    """Reicht ``symbolleisten_statt_register`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.symbolleisten_statt_register(e)
 
 
 def thema(e: Einstellungen) -> str:
+    """Reicht ``thema`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.thema(e)
 
 
 def weich(e: Einstellungen) -> bool:
+    """Reicht ``weich`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.weich(e)

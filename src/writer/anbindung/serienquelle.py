@@ -10,6 +10,7 @@ def quelle_lesen(pfad: str):
 
 
 def tabelle_lesen(roh: str):
+    """Reicht ``tabelle_lesen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.tabelle_lesen(roh)
 
 

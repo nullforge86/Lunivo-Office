@@ -22,7 +22,9 @@ _AUFZAEHLUNG = "•◦▪"
 
 
 class _RtfModell(RtfBasis):
+    """Schreibt das Dokumentmodell als RTF."""
     def __init__(self, dok: Dokument, page):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.dok, self.page = dok, page
         self.schriften: list[str] = []
         self.farben: list[str] = []
@@ -31,6 +33,7 @@ class _RtfModell(RtfBasis):
         self.marken = listenmarken(dok)
 
     def farbe_hex(self, hexwert: str) -> int:
+        """Nummer der Farbe in der Farbtabelle; neue Farben werden angefügt."""
         n = hexwert.lower()
         if n not in self.farben:
             self.farben.append(n)
@@ -38,6 +41,7 @@ class _RtfModell(RtfBasis):
 
     # ---- Zeichen ----
     def zeichen_modell(self, f: dict) -> str:
+        """RTF-Steuerwörter für das Zeichenformat."""
         teile = [r"\plain"]
         name = f.get("schrift")
         if isinstance(name, (list, tuple)):
@@ -74,6 +78,7 @@ class _RtfModell(RtfBasis):
         return f"{{\\pict\\{r.get('blip') or 'pngblip'}{maße}\n" + bytes(daten).hex() + "}"
 
     def bild_modell(self, x: InlineObjekt) -> str:
+        """RTF-Text für ein eingebettetes Objekt oder Bild."""
         if x.art == "roh" and x.daten.get("rtf_roh"):
             return self._roh_pict(x.daten["rtf_roh"])
         if x.art == "roh":
@@ -122,6 +127,7 @@ class _RtfModell(RtfBasis):
 
     # ---- Absätze ----
     def _listen_praefix_modell(self, a: Absatz) -> tuple[float, str]:
+        """Einzug und Aufzählungszeichen des Listenabsatzes."""
         text = self.marken.get(a.id, "")
         definition = self.dok.listen.get(a.liste_id)
         ebene = definition.ebenen[min(max(a.ebene, 0), len(definition.ebenen) - 1)] if definition and definition.ebenen else None
@@ -134,6 +140,7 @@ class _RtfModell(RtfBasis):
         return 36.0 * (a.ebene + 1), "{\\pntext " + _text(zeichen) + r"\tab}{\*\pn" + art + "}"
 
     def absatz_modell(self, a: Absatz, in_tabelle: bool = False) -> str:
+        """RTF-Text eines Absatzes."""
         f = a.format
         teile = [r"\pard\plain"]
         if in_tabelle:
@@ -203,12 +210,14 @@ class _RtfModell(RtfBasis):
         return ("{\\super\\chftn {\\footnote" + ("\\ftnalt" if art == "e" else "") + " \\pard\\plain {\\super\\chftn } " + _text(n.text) + "}}")
 
     def _kommentar_ende(self, kid) -> str:
+        """Endmarke eines Kommentars mit seinen Angaben."""
         k = self.dok.kommentare[int(kid)]
         return (f"{{\\*\\atrfend {int(kid)}}}{{\\super {{\\*\\atnid {_text(k.initialen or '')}}}{{\\*\\atnauthor {_text(k.autor or '')}}}\\chatn"
                 f"{{\\*\\annotation{{\\*\\atnref {int(kid)}}}\\pard\\plain \\chatn  {_text(k.text or '')}}}}}")
 
     # ---- Tabellen ----
     def _zeilenkopf_modell(self, t: Tabelle, r: int, breite: int) -> str:
+        """Kopf einer Tabellenzeile mit den Zellgrenzen."""
         kopf = [r"\trowd\trgaph108"]
         spalten = len(t.zellen[r])
         gesamt = sum(t.spaltenbreiten) if t.spaltenbreiten and sum(t.spaltenbreiten) > 0 else 0.0
@@ -224,6 +233,7 @@ class _RtfModell(RtfBasis):
         return "".join(kopf)
 
     def _zelle_modell(self, z) -> str:
+        """RTF-Text einer Tabellenzelle."""
         absaetze = []
         for b in z.bloecke:
             if isinstance(b, Absatz):
@@ -234,6 +244,7 @@ class _RtfModell(RtfBasis):
         return r"\par ".join(absaetze) + r"\cell "
 
     def tabelle_modell(self, t: Tabelle) -> str:
+        """RTF-Text einer Tabelle."""
         p = self.page
         breite = round(max(0.0, p.width_mm - p.margin_left_mm - p.margin_right_mm) * 1440 / 25.4)
         out = []
@@ -245,6 +256,7 @@ class _RtfModell(RtfBasis):
         return "\n".join(out)
 
     def run_modell(self) -> bytes:
+        """Gesamtes Dokument als RTF-Bytes."""
         teile = []
         for nr, ab in enumerate(self.dok.abschnitte):
             if nr:
@@ -270,6 +282,7 @@ class _RtfModell(RtfBasis):
 
 
 def _absaetze(block):
+    """Alle Absätze des Blocks."""
     return list(absaetze_in([block]))
 
 

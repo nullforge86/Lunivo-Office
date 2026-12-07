@@ -78,4 +78,5 @@ def raender(layout, rolle: str):
 
 
 def rand(rolle: str) -> tuple:
+    """Randangabe der Rolle."""
     return ROLLEN[rolle][0]

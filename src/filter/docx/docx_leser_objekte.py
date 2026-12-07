@@ -15,7 +15,9 @@ from filter.docx.docx_gruppen import _WPG, gruppe_elemente, GRUPPE_URI
 
 
 class LeserObjekte:
+    """Liest Bilder, Diagramme und Formen aus einem DOCX."""
     def _bild(self, drawing, inline) -> InlineObjekt:
+        """Bild, Diagramm oder Form der Zeichnung einlesen."""
         daten = drawing.find(f".//{{{_NS['a']}}}graphicData")
         if daten is not None and daten.get("uri", "").endswith("/chart"):
             return self._diagramm(daten, inline)
@@ -138,6 +140,7 @@ class LeserObjekte:
                                       versteckt=docpr is not None and docpr.get("hidden") in ("1", "true")))
 
     def _alternativinhalt(self, kind, aus: list) -> None:
+        """Alternativen Inhalt (Choice) einlesen."""
         wahl = kind.find("{http://schemas.openxmlformats.org/markup-compatibility/2006}Choice")
         zeichnung = wahl.find(_W + "drawing") if wahl is not None else None
         if zeichnung is None:

@@ -14,6 +14,7 @@ from vcl.oberflaeche.widgets.dialoge.formatierung.rahmen_schattierung_hilfen imp
 
 
 def _muster_symbol(schluessel: str, px: int = 16) -> QIcon:
+    """Symbol eines Musters."""
     pm = QPixmap(px, px); pm.fill(QColor(Farbe.WEISS))
     p = QPainter(pm)
     if schluessel != "loeschen":
@@ -28,6 +29,7 @@ class _SchattierungSeite(QWidget):
     geaendert = Signal()
 
     def __init__(self, fuell: str | None, muster: tuple[str, str] | None, fuer: list[str] | None):
+        """Baut _SchattierungSeite auf."""
         super().__init__()
         g = FormularGitter(self); g.setContentsMargins(*RAND_SCHATTIERUNG_SEITE)
         self.fuell = FarbFeld(fuell or "", "Füllfarbe", keine_text="Keine Farbe")
@@ -48,11 +50,13 @@ class _SchattierungSeite(QWidget):
         self._neu()
 
     def werte(self) -> tuple[str | None, tuple[str, str] | None]:
+        """Füllfarbe und Muster."""
         k = self.art.currentData()
         muster = None if k == "loeschen" else (k, self.farbe.farbe or Farbe.SCHWARZ)
         return (self.fuell.farbe or None), muster
 
     def _neu(self) -> None:
+        """Vorschau nachführen."""
         fuell, muster = self.werte()
         self.farbe.setEnabled(muster is not None)
         self.vorschau.pinsel = M.pinsel(muster[0], muster[1], fuell) if muster else (M.pinsel("", Farbe.SCHWARZ, fuell) if fuell else None)

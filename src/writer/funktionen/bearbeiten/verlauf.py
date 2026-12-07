@@ -22,10 +22,12 @@ def schritt(kennung: int, name: str):
 
 
 def rueckgaengig(kennung: int) -> bool:
+    """Reicht ``rueckgaengig`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.rueckgaengig(kennung)
 
 
 def wiederholen(kennung: int) -> bool:
+    """Reicht ``wiederholen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.wiederholen(kennung)
 
 
@@ -45,26 +47,32 @@ def vorschau_beenden(kennung: int, schritte: int) -> None:
 
 
 def nachverfolgen(kennung: int) -> bool:
+    """Reicht ``nachverfolgen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.nachverfolgen(kennung)
 
 
 def nachverfolgen_setzen(kennung: int, an: bool) -> None:
+    """Änderungsverfolgung ein- oder ausschalten."""
     _befehle.nachverfolgen_setzen(kennung, an)
 
 
 def dokument_geaendert(kennung: int) -> bool:
+    """Reicht ``dokument_geaendert`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.dokument_geaendert(kennung)
 
 
 def als_gespeichert_merken(kennung: int) -> None:
+    """Aktuellen Stand als gespeichert merken."""
     _befehle.als_gespeichert_merken(kennung)
 
 
 def auswahl_text(kennung: int) -> str:
+    """Reicht ``auswahl_text`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.auswahl_text(kennung)
 
 
 def textmarke_anspringen(kennung: int, name: str) -> bool:
+    """Reicht ``textmarke_anspringen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.textmarke_anspringen(kennung, name)
 
 

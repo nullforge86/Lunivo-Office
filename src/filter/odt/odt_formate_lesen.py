@@ -8,6 +8,7 @@ _AUSRICHTUNG = {"center": "mitte", "end": "rechts", "right": "rechts", "justify"
 
 
 def _zeichen(p: dict, stile) -> dict:
+    """Zeichenformat aus den Stileigenschaften."""
     f: dict = {}
     familie = stile.schriften.get(p.get("style:font-name", ""), "") or p.get("fo:font-family", "").strip("'\"")
     if familie:
@@ -33,6 +34,7 @@ def _zeichen(p: dict, stile) -> dict:
 
 
 def _absatz(p: dict) -> dict:
+    """Absatzformat aus den Stileigenschaften."""
     f: dict = {}
     if p.get("fo:text-align") in _AUSRICHTUNG:
         f["ausrichtung"] = _AUSRICHTUNG[p["fo:text-align"]]

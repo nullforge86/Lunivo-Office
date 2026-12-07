@@ -22,10 +22,13 @@ from vcl.oberflaeche.rendering.formen.bedienung import (
 
 
 class FormToolsBefehle:
+    """Befehle des Reiters Formtools."""
     def _form(self) -> dict | None:
+        """Daten der gewählten Form."""
         return daten_lesen(self.ed, "form") if self.ed else None
 
     def _form_hinweis(self) -> bool:
+        """Hinweis, zuerst eine Form zu wählen."""
         self.w.lbl_msg.setText("Bitte zuerst eine Form auswählen.")
         return False
 
@@ -57,6 +60,7 @@ class FormToolsBefehle:
         return anpass_setzen(self.ed, float(wert), int(index))
 
     def kann_formAnpassen(self) -> bool:
+        """Wahr, wenn »form Anpassen« derzeit möglich ist."""
         d = self._form()
         return bool(d) and bool(anpass_griffe(d.get("form", "Rechteck"), QRectF(0, 0, 1, 1)))
 
@@ -80,12 +84,15 @@ class FormToolsBefehle:
         return ok
 
     def kann_formPunkteBearbeiten(self) -> bool:
+        """Wahr, wenn »form Punkte Bearbeiten« derzeit möglich ist."""
         return self._form() is not None
 
     def kann_formText(self) -> bool:
+        """Wahr, wenn »form Text« derzeit möglich ist."""
         return self._form() is not None
 
     def kann_klappe_formVorlagen(self) -> bool:
+        """Wahr, wenn »klappe form Vorlagen« derzeit möglich ist."""
         return self._form() is not None
 
     # ---- Form-Menüs, Vorlagen, Text in der Form, Gruppieren (aus dem Kontext-Reiter) ---------------------------------------------------
@@ -93,20 +100,24 @@ class FormToolsBefehle:
     FARBEN = Farbe.FORMFARBEN
 
     def _form_farbe(self, feld: str, titel: str):
+        """Farbe wählen und der Form zuweisen."""
         c = weitere_farben(self.w, Farbe.AKZENT_DUNKEL, titel)
         if c is not None:
             self._form_aendern(**{feld: c.name()})
 
     def _form_aendern(self, **kw):
+        """Eigenschaften der gewählten Form ändern."""
         if not (self.ed and form_aendern(self.ed, **kw)):
             self.w.lbl_msg.setText("Bitte zuerst eine Form auswählen (Schreibmarke vor der Form oder Form markieren).")
 
     def menue_formFuellung(self):
+        """Farbpalette für die Füllung."""
         m = FarbPalette(self.w, keine_text="Keine Füllung", start=Farbe.AKZENT_DUNKEL, titel="Füllfarbe")
         m.gewaehlt.connect(lambda c: self._form_aendern(fuell=c.name() if c is not None else ""))
         return m
 
     def menue_formKontur(self):
+        """Farbpalette für die Kontur."""
         m = FarbPalette(self.w, keine_text=None, start=Farbe.AKZENT_DUNKEL, titel="Linienfarbe")
         m.gewaehlt.connect(lambda c: self._form_aendern(linie=c.name()))
         m.addSeparator()
@@ -116,16 +127,19 @@ class FormToolsBefehle:
         return m
 
     def menue_formVorlagen(self):
+        """Menü der Formvorlagen."""
         m = MenueListe()
         for n, fu, li, _st in vorlagen_aus_formen_daten():
             m.eintrag(n, lambda n=n: self._form_vorlage(n), symbol=farbfeld(fu or Farbe.WEISS))
         return m
 
     def _form_vorlage(self, name):
+        """Formvorlage anwenden."""
         if not (self.ed and vorlage(self.ed, name)):
             self.w.lbl_msg.setText("Bitte zuerst eine Form auswählen.")
 
     def formText(self, k=None):
+        """Bedienaktion »form Text«."""
         frei = frei_daten(self.ed) if self.ed else None            # als freies Objekt gewählte Form
         if frei is not None:
             akt = frei.get("text", "")
@@ -139,11 +153,13 @@ class FormToolsBefehle:
             self._form_aendern(text=t)
 
     def gruppieren(self, k=None):
+        """Bedienaktion »gruppieren«."""
         if self.ed:
             r = gruppieren_formen(self.ed)
             self.w.lbl_msg.setText(r or "Formen gruppiert.")
 
     def gruppeAufheben(self, k=None):
+        """Bedienaktion »gruppe Aufheben«."""
         if self.ed:
             r = gruppe_aufheben(self.ed)
             self.w.lbl_msg.setText(r or "Gruppierung aufgehoben.")

@@ -17,7 +17,9 @@ from .zustaende import fuellen, nachziehen
 
 
 class SchemabibliothekDialog(PanelFaehig, QDialog):
+    """Dialog der Schemabibliothek."""
     def __init__(self, parent=None, bibliothek: tuple = ()):
+        """Baut SchemabibliothekDialog auf."""
         super().__init__(parent)
         self.daten = lade("xml_struktur")
         eigen = self.daten["bibliothek"]

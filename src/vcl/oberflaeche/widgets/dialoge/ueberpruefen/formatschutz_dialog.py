@@ -18,13 +18,16 @@ from writer.funktionen.schutz import schutztexte as texte
 
 
 def _liste(name: str) -> QListWidget:
+    """Benannte Liste."""
     w = QListWidget(); w.setMinimumHeight(HOEHE_LISTE_KURZ); w.setAccessibleName(name)
     w.setSelectionMode(QAbstractItemView.ExtendedSelection)
     return w
 
 
 class FormatschutzDialog(PanelFaehig, QDialog):
+    """Dialog zum Beschränken der Formatvorlagen."""
     def __init__(self, parent=None, vorlagen: tuple = (), zulaessig: tuple[str, ...] | None = None):
+        """Baut FormatschutzDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(texte.VORLAGEN_TITEL)
         self.vorlagen = tuple(vorlagen)
@@ -60,9 +63,11 @@ class FormatschutzDialog(PanelFaehig, QDialog):
         self.fuellen()
 
     def _gezeigt(self) -> list:
+        """Laut Filter gezeigte Vorlagen."""
         return texte.gefiltert(self.vorlagen, self.einblenden.currentData())
 
     def fuellen(self) -> None:
+        """Beide Listen füllen."""
         self.offen.clear(); self.zu.clear()
         for vorlage in self._gezeigt():
             ziel = self.zu if vorlage.name in self.gesperrt else self.offen
@@ -71,6 +76,7 @@ class FormatschutzDialog(PanelFaehig, QDialog):
         self._zustand()
 
     def _verschieben(self, quelle: QListWidget, sperren: bool) -> None:
+        """Gewählte Vorlagen sperren oder freigeben."""
         for it in quelle.selectedItems():
             if not sperren:
                 self.gesperrt.discard(it.text())
@@ -79,15 +85,18 @@ class FormatschutzDialog(PanelFaehig, QDialog):
         self.fuellen()
 
     def _alle(self, sperren: bool) -> None:
+        """Alle sperren oder freigeben."""
         namen = {v.name for v in self._gezeigt() if v.sperrbar}
         self.gesperrt = self.gesperrt | namen if sperren else self.gesperrt - namen
         self.fuellen()
 
     def _zustand(self) -> None:
+        """Knöpfe freigeben."""
         self.begrenzen.setEnabled(any(i.data(Qt.UserRole) for i in self.offen.selectedItems()))
         self.zulassen.setEnabled(bool(self.zu.selectedItems()))
         self.alle_begrenzen.setEnabled(any(v.sperrbar and v.name not in self.gesperrt for v in self._gezeigt()))
         self.alle_zulassen.setEnabled(self.zu.count() > 0)
 
     def ergebnis(self) -> tuple[str, ...]:
+        """Erlaubte Vorlagen."""
         return tuple(v.name for v in self.vorlagen if v.name not in self.gesperrt)

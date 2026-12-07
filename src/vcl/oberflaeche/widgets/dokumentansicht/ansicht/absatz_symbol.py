@@ -30,7 +30,9 @@ OPTION = "ui/absatz_symbol"
 
 
 class AbsatzSymbol(QObject):
+    """Randsymbol zum aktuellen Absatz."""
     def __init__(self, ed):
+        """Baut AbsatzSymbol auf."""
         super().__init__(ed)
         self.ed = ed
         self.pausiert = False                 # während eines Tabellen-Ziehvorgangs ruht die Neuberechnung
@@ -49,6 +51,7 @@ class AbsatzSymbol(QObject):
             sig.connect(self._timer.start)
 
     def sichtbar_soll(self) -> bool:
+        """Wahr, wenn das Symbol gezeigt werden soll."""
         ed = self.ed
         a = _bearbeiten.auswahl(ed.kennung)
         if ed.nur_lesen() or not ed.opt(OPTION, True) or ed.tabelle_an_marke() is not None:
@@ -56,6 +59,7 @@ class AbsatzSymbol(QObject):
         return a.leer or a.anker.absatz_id == a.kopf.absatz_id
 
     def aktualisieren(self) -> None:
+        """Symbol ein- oder ausblenden und positionieren."""
         if self.pausiert:
             return
         if not self.sichtbar_soll():
@@ -71,10 +75,12 @@ class AbsatzSymbol(QObject):
         self.knopf.show(); self.knopf.raise_()
 
     def _zuruecksetzen(self) -> None:
+        """Absatzformat zurücksetzen."""
         self.ed.fenster.befehle.absatzFormatZuruecksetzen()
         self.ed.fokus_setzen()
 
     def _ausblenden(self) -> None:
+        """Symbol dauerhaft ausschalten."""
         self.ed.fenster.settings.set(OPTION, False)
         self.knopf.hide()
         self.ed.fokus_setzen()

@@ -49,6 +49,7 @@ class Platzangabe:
 
 @dataclass(frozen=True)
 class Seitenangabe:
+    """Angabe zu einer Seite: Index und Abschnitt."""
     index: int
     abschnitt: int
     einrichtung: Blattangabe | None
@@ -63,6 +64,7 @@ class _Layout:
     """Layoutrechner, Optionen und Ergebnis eines Dokuments; ``stand`` zählt die Berechnungen."""
 
     def __init__(self) -> None:
+        """Leeren Layoutstand mit Optionen anlegen."""
         self.optionen: dict = {}
         self.rechner = LayoutEngine(None, self.optionen)
         self.renderer = DokumentRenderer(self.rechner.engine)
@@ -75,6 +77,7 @@ class _Layout:
 
 
 def _layout(kennung: int) -> _Layout:
+    """Layoutstand des Dokuments; wird bei Bedarf angelegt."""
     satz = _steuerung._sitzungen[kennung]
     if satz.ansichtslayout is None:
         satz.ansichtslayout = _Layout()
@@ -82,10 +85,12 @@ def _layout(kennung: int) -> _Layout:
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _ergebnis(kennung: int):
+    """Layoutergebnis des Dokuments; wird bei Bedarf berechnet."""
     l = _layout(kennung)
     if l.erg is None:
         l.erg = l.rechner.berechnen(_sitzung(kennung).dokument)
@@ -94,10 +99,12 @@ def _ergebnis(kennung: int):
 
 
 def _kasten(r) -> Kasten:
+    """Rechteck als Tupel (x, y, Breite, Höhe)."""
     return r.x, r.y, r.width, r.height
 
 
 def _position(stelle: Stelle):
+    """Position aus einer Stelle."""
     return Position(int(stelle[0]), int(stelle[1]))
 
 
@@ -137,6 +144,7 @@ def layout_silben_setzen(kennung: int, einstellung: SilbenEinstellung | None) ->
 
 
 def layout_seitenzahl(kennung: int) -> int:
+    """Anzahl der Seiten laut Layout."""
     return len(_ergebnis(kennung).seiten)
 
 

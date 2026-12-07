@@ -103,6 +103,7 @@ class Ausgabe:
                     self._blasen_je_seite[i] = liste
 
     def anzahl(self) -> int:
+        """Anzahl der Druckseiten."""
         return self._anzahl
 
     def seite_mm(self, n: int) -> tuple:
@@ -176,10 +177,12 @@ class Zwischenseiten(Ausgabe):
     """Die Seiten der Druckvorschau."""
 
     def __init__(self, kennung: int, opt: dict | None = None):
+        """Baut Zwischenseiten auf."""
         super().__init__(kennung, optionen=opt)
 
 
 def seitenzahl(kennung: int) -> int:
+    """Seitenzahl des Dokuments in der Ausgabe."""
     return Ausgabe(kennung).anzahl()
 
 

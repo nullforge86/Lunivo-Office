@@ -9,6 +9,7 @@ from vcl.oberflaeche.widgets.dokumentansicht.ansicht.lineal_hilfen import HOEHE,
 
 
 class LinealV(_Lineal):
+    """Senkrechtes Lineal mit den Seitenrändern."""
     LINIE_SENKRECHT = False
     randGeaendert = Signal(str, float)            # "oben"|"unten"
 
@@ -32,6 +33,7 @@ class LinealV(_Lineal):
         return self._versatz().y() + self.e.blatt_oben(self._blatt())
 
     def paintEvent(self, ev):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         c = self.farben()
@@ -69,6 +71,7 @@ class LinealV(_Lineal):
         p.end()
 
     def _treffer(self, y):
+        """Getroffener Rand an der Position."""
         pg = self.e.page
         o = self._o()
         if abs(y - o - self.px(pg.margin_top_mm)) <= LINEAL_FANG:
@@ -78,6 +81,7 @@ class LinealV(_Lineal):
         return None
 
     def mouseMoveEvent(self, ev):
+        """Reagiert auf Mausbewegungen."""
         if self._zieh:
             pg = self.e.page
             mm = (ev.position().y() - self._o()) / (px_je_mm() * self.e.zoom)
@@ -91,6 +95,7 @@ class LinealV(_Lineal):
         self.setCursor(Qt.SizeVerCursor if self._treffer(ev.position().y()) else Qt.ArrowCursor)
 
     def mousePressEvent(self, ev):
+        """Reagiert auf das Drücken einer Maustaste."""
         if ev.button() == Qt.LeftButton:
             self._zieh = self._treffer(ev.position().y())
             self._wert = None
@@ -98,6 +103,7 @@ class LinealV(_Lineal):
                 self.hilfslinie.zeigen(self._zieh_y())
 
     def mouseReleaseEvent(self, ev):
+        """Reagiert auf das Loslassen einer Maustaste."""
         n, w = self._zieh, self._wert
         self._zieh = self._wert = None
         self.hilfslinie.weg()

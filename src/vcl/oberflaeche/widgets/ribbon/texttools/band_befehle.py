@@ -17,4 +17,5 @@ from writer.werkzeugleisten.texttools import TextToolsZustaende
 
 class TextToolsBandBefehle(TextToolsSchrift, TextToolsAbsatz, TextToolsStile, TextToolsForm, TextToolsVerknuepfung, TextToolsNavigation,
                            TextToolsZustaende, TextToolsAnschluss):
+    """Alle Befehle des Reiters „Textwerkzeuge“."""
     pass

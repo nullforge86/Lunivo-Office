@@ -20,6 +20,7 @@ class FelderDialog(PanelFaehig, QDialog):
     Feldfunktion nichts ergibt (z. B. eine Formel nur aus „=“)."""
 
     def __init__(self, parent=None, kontext: dict | None = None):
+        """Baut FelderDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Felder")
         self.kontext = kontext or {}
@@ -55,6 +56,7 @@ class FelderDialog(PanelFaehig, QDialog):
 
     # ---- Assistent je Feld ----------------------------------------------------------------------------------------------
     def _zeile(self, schl: str, text: str, w: QWidget, aktiv: bool = True) -> QWidget:
+        """Beschriftete Eingabezeile anlegen."""
         lab = _titel(text, w)
         w.setMinimumHeight(HOEHE_KNOPF_GROSS); w.setEnabled(aktiv); lab.setEnabled(aktiv)
         self._assistent.zeile(lab, w)
@@ -62,6 +64,7 @@ class FelderDialog(PanelFaehig, QDialog):
         return w
 
     def _box(self, eintraege, bearbeitbar: bool = False, daten=None) -> QComboBox:
+        """Auswahlfeld anlegen."""
         b = Auswahlfeld(); b.setEditable(bearbeitbar)
         for i, t in enumerate(eintraege):
             b.addItem(t, (daten[i] if daten else t))
@@ -75,6 +78,7 @@ class FelderDialog(PanelFaehig, QDialog):
                     "StyleRef": "_assistent_formatvorlage"}
 
     def _assistent_formel(self, name: str) -> None:
+        """Eingaben für ein Formelfeld."""
         k = self.kontext
         marken = list(k.get("textmarken", []))
         fmt = self._zeile("format", "&Zahlenformat:", self._box([""] + F.ZAHLENFORMATE, bearbeitbar=True))
@@ -86,43 +90,54 @@ class FelderDialog(PanelFaehig, QDialog):
             box.activated.connect(lambda _i, box=box: self._formel_einsetzen(box))
 
     def _assistent_adresse(self, name: str) -> None:
+        """Eingaben für ein Adressfeld."""
         self._zeile("text", "&Adresse:", zeilenfeld("frei"))
 
     def _assistent_zahlenformat(self, name: str) -> None:
+        """Eingaben für das Zahlenformat."""
         self._zeile("art", "&Zahlenformat:", self._box([t for _k, t in F.SCHREIBWEISEN], daten=[k_ for k_, _t in F.SCHREIBWEISEN]))
 
     def _assistent_seitenverweis(self, name: str) -> None:
+        """Eingaben für einen Seitenverweis."""
         marken = list(self.kontext.get("textmarken", []))
         self._zeile("text", "&Textmarke:", self._box(marken), bool(marken))
 
     def _assistent_seq(self, name: str) -> None:
+        """Eingaben für eine Nummernfolge."""
         self._zeile("text", "&Kategorie:", self._box(F.SEQ_KATEGORIEN, bearbeitbar=True))
         self._assistent_zahlenformat(name)
 
     def _assistent_tc(self, name: str) -> None:
+        """Eingaben für einen Verzeichniseintrag."""
         self._zeile("text", "&Eintragstext:", zeilenfeld("frei"))
         e = QSpinBox(); e.setRange(1, 9); self._zeile("ebene", "E&bene:", e)
 
     def _assistent_datum(self, name: str) -> None:
+        """Eingaben für Datum und Uhrzeit."""
         vorgabe = "HH:mm" if name == "Uhrzeit" else "dd.MM.yyyy"
         box = self._box(F.DATUMSFORMATE, bearbeitbar=True); box.setCurrentText(vorgabe)
         self._zeile("datum", "&Datumsformat:", box)
 
     def _assistent_toc(self, name: str) -> None:
+        """Eingaben für ein Inhaltsverzeichnis."""
         von, bis = QSpinBox(), QSpinBox(); von.setRange(1, 9); bis.setRange(1, 9); bis.setValue(3)
         self._zeile("von", "Ebenen &von:", von); self._zeile("bis", "Ebenen &bis:", bis)
 
     def _assistent_variable(self, name: str) -> None:
+        """Eingaben für eine Variable."""
         self._zeile("text", "&Name:", zeilenfeld("frei"))
 
     def _assistent_serienfeld(self, name: str) -> None:
+        """Eingaben für ein Seriendruckfeld."""
         self._zeile("text", "&Feldname:", self._box(list(self.kontext.get("serienfelder", [])), bearbeitbar=True))
 
     def _assistent_formatvorlage(self, name: str) -> None:
+        """Eingaben für einen Formatvorlagenverweis."""
         self._zeile("text", "&Formatvorlage:", self._box([f"Überschrift {i}" for i in range(1, 10)] + ["Titel", "Untertitel"],
                                                          bearbeitbar=True))
 
     def _zeigen(self, name: str) -> None:
+        """Eingaben zum gewählten Feldtyp zeigen."""
         if self._assistent_host is not None:
             self._assistent_platz.removeWidget(self._assistent_host); self._assistent_host.hide(); self._assistent_host.deleteLater()
         self._assistent_host = QWidget(); self._assistent = FormularGitter(self._assistent_host)
@@ -143,6 +158,7 @@ class FelderDialog(PanelFaehig, QDialog):
         self._bauen()
 
     def _wert(self, schl: str):
+        """Wert eines Eingabefelds."""
         w = self._felder.get(schl)
         if isinstance(w, QComboBox):
             return w.currentData() if not w.isEditable() and w.currentData() is not None else w.currentText()
@@ -170,11 +186,13 @@ class FelderDialog(PanelFaehig, QDialog):
         self._pruefen()
 
     def _formel_format(self, muster: str) -> None:
+        """Zahlenformat in die Anweisung setzen."""
         import re
         ohne = re.sub(r'\s*\\#\s*"[^"]*"', "", self.anweisung.text()).rstrip()
         self.anweisung.setText(ohne + (f' \\# "{muster}"' if muster.strip() else ""))
 
     def _formel_einsetzen(self, box: QComboBox) -> None:
+        """Funktion oder Textmarke in die Formel einsetzen."""
         t = box.currentText()
         if not t:
             return
@@ -187,6 +205,7 @@ class FelderDialog(PanelFaehig, QDialog):
         box.setCurrentIndex(0)
 
     def _gueltig(self) -> bool:
+        """Wahr, wenn die Anweisung gültig ist."""
         a = self.anweisung.text().strip()
         if not a:
             return False
@@ -200,6 +219,7 @@ class FelderDialog(PanelFaehig, QDialog):
         return not (wort in ("PAGEREF", "DOCVARIABLE", "MERGEFIELD") and len(a.split()) < 2) and a != 'HYPERLINK ""'
 
     def _pruefen(self, *_):
+        """OK nur bei gültiger Anweisung erlauben."""
         self.ok.setEnabled(self._gueltig())
 
     def feld(self) -> tuple[str, str]:

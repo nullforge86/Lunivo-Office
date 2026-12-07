@@ -8,12 +8,15 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import BREITE_FENSTERKANTE
 
 
 class KantenFilter(QObject):
+    """Erlaubt das Ziehen der Größe am Rand des rahmenlosen Fensters."""
     def __init__(self, fenster: QWidget):
+        """Baut KantenFilter auf."""
         super().__init__(fenster)
         self.fenster = fenster
         self._zeiger = False
 
     def _kanten(self, global_pos) -> Qt.Edges:
+        """Kanten des Fensters unter der Mausposition."""
         f = self.fenster
         if f.isMaximized() or f.isFullScreen() or not f.isVisible():
             return Qt.Edges()
@@ -31,6 +34,7 @@ class KantenFilter(QObject):
 
     @staticmethod
     def _zeigerform(k: Qt.Edges):
+        """Mauszeiger passend zu den Kanten setzen."""
         waag, senk = bool(k & (Qt.LeftEdge | Qt.RightEdge)), bool(k & (Qt.TopEdge | Qt.BottomEdge))
         if waag and senk:
             gleich = bool(k & Qt.LeftEdge) == bool(k & Qt.TopEdge)
@@ -42,11 +46,13 @@ class KantenFilter(QObject):
         return Qt.SizeVerCursor
 
     def _zeiger_ende(self) -> None:
+        """Mauszeiger zurücksetzen."""
         if self._zeiger:
             QApplication.restoreOverrideCursor()
             self._zeiger = False
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         t = ev.type()
         if t not in (QEvent.MouseMove, QEvent.MouseButtonPress) or not isinstance(obj, QWidget) or obj.window() is not self.fenster:
             return False

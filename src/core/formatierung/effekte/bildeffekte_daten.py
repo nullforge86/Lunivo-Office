@@ -32,6 +32,7 @@ def tiefe_richtung(dreh: dict | None) -> tuple[float, float]:
 
 # ---- 3D-Drehung: das Bild im Raum gedreht (Perspektive) ------------------------------------------------------------------------
 def dreht(dreh: dict | None) -> bool:
+    """Wahr, wenn die 3D-Drehung merklich von null abweicht."""
     return bool(dreh) and any(abs(float(dreh.get(k, 0.0))) > 0.01 for k in ("x", "y", "z"))
 
 
@@ -46,4 +47,5 @@ def hat_nachbearbeitung(fx: dict | None) -> bool:
 
 
 def hat_abschluss(fx: dict | None) -> bool:
+    """Wahr, wenn oben ein Abschluss (Fase) gesetzt ist."""
     return ((((fx or {}).get("d3") or {}).get("oben") or {}).get("art", "keine")) != "keine"

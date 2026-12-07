@@ -67,10 +67,12 @@ class _Absatzmarke(QStyledItemDelegate):
     """Zeile der Liste mit dem Zeichen ↵ rechts (Absatzvorlage), wie in der Vorlage; etwas Luft über und unter dem Namen."""
 
     def sizeHint(self, option, index):
+        """Bevorzugte Größe."""
         s = super().sizeHint(option, index)
         return s.expandedTo(QSize(0, s.height() + 12))
 
     def paint(self, p, option, index):
+        """Eintrag mit Absatzzeichen zeichnen."""
         super().paint(p, option, index)
         p.save(); p.setPen(option.palette.color(QPalette.Mid))
         p.drawText(option.rect.adjusted(0, 0, -8, 0), Qt.AlignRight | Qt.AlignVCenter, "↵")
@@ -78,9 +80,11 @@ class _Absatzmarke(QStyledItemDelegate):
 
 
 class FormatvorlagenBereich(PanelFaehig, QDialog):
+    """Bereich der Formatvorlagen."""
     def __init__(self, parent=None, get_editor: Callable | None = None, anwenden: Callable[[str], None] | None = None,
                  neu: Callable[[], None] | None = None, aktualisieren: Callable[[str], None] | None = None,
                  aendern: Callable[[str], None] | None = None):
+        """Baut FormatvorlagenBereich auf."""
         super().__init__(parent)
         self._aktualisieren, self._aendern = aktualisieren, aendern
         self.setWindowTitle("Formatvorlagen und Formatierung")
@@ -122,11 +126,13 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         self.fuellen()
 
     def _stil_jetzt(self) -> str:
+        """Vorlage an der Schreibmarke."""
         ed = self.get_editor()
         n = ed.aktuelle_formatvorlage() if ed is not None else "Standard"
         return "Standard" if n in ("Fließtext", "") else n
 
     def fuellen(self) -> None:
+        """Vorlagenliste füllen."""
         jetzt = self._stil_jetzt()
         namen = vorlagen_namen(self.anzeigen.currentData(), self.get_editor())
         self.liste.clear(); self.aktuell.clear()
@@ -143,11 +149,13 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         self.aktuell.setCurrentText(jetzt)
 
     def waehle(self, name: str) -> None:
+        """Vorlage anwenden."""
         if name and self._anwenden is not None:
             self._anwenden(name)
         self.aktuell.setCurrentText(name)
 
     def _stil_menue_fuellen(self) -> None:
+        """Menü der Vorlage füllen."""
         name = self._stil_jetzt()
         m = self.stil_menue
         m.clear()
@@ -170,20 +178,24 @@ class FormatvorlagenBereich(PanelFaehig, QDialog):
         ed.bereich_waehlen(*stellen[0])
 
     def _instanzen_entfernen(self, name: str) -> None:
+        """Direkte Formate der Vorlage entfernen."""
         ed = self.get_editor()
         ed.ansicht._befehl(lambda: vorlage_formate_entfernen(ed.kennung, name) > 0)
         self.fuellen()
 
     def _mit_stil(self, tat: Callable[[str], None], name: str) -> None:
+        """Aktion ausführen und Liste erneuern."""
         tat(name)
         self.fuellen()
 
     def _neu_vorlage(self) -> None:
+        """Neue Vorlage anlegen."""
         if self._neu is not None:
             self._neu()
         self.fuellen()
 
     def _formatierung_loeschen(self) -> None:
+        """Formatierung löschen."""
         ed = self.get_editor()
         if ed is not None:
             ed.formatierung_loeschen()

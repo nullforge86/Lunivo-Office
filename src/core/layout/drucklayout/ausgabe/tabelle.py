@@ -13,6 +13,7 @@ Anweisung = tuple
 
 
 def _farbe(b) -> tuple[int, int, int, int] | None:
+    """Farbe des Pinsels als RGBA; ``None``, wenn nicht gefüllt."""
     if not isinstance(b, Brush) or b.style == 0:
         return None
     c = b.color
@@ -20,6 +21,7 @@ def _farbe(b) -> tuple[int, int, int, int] | None:
 
 
 def _kante(name: str, r: Rect) -> tuple[Point, Point]:
+    """Anfangs- und Endpunkt einer Rechteckkante (Top, Left, Bottom, Right)."""
     return {"Top": (Point(r.x, r.y), Point(r.right, r.y)), "Left": (Point(r.x, r.y), Point(r.x, r.bottom)),
             "Bottom": (Point(r.x, r.bottom), Point(r.right, r.bottom)), "Right": (Point(r.right, r.y), Point(r.right, r.bottom))}[name]
 
@@ -59,6 +61,7 @@ def rahmen_anweisungen(rect: Rect, rahmen: dict) -> list[Anweisung]:
 
 
 def ausfuehren(backend: RenderTarget, anweisungen: list[Anweisung]) -> None:
+    """Zeichenanweisungen der Tabelle auf dem Ziel ausführen."""
     for a in anweisungen:
         if a[0] == "rect":
             backend.draw_rect(a[1], a[2])

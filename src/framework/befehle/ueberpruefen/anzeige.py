@@ -11,7 +11,9 @@ ORIGINAL = 3
 
 
 class AnzeigeBefehle:
+    """Befehle für die Anzeige von Änderungen und Kommentaren in der Vorschau."""
     def __init__(self, kennung: int | None, vorschau: VorschauPort):
+        """Befehle für das Dokument und die Vorschau anlegen."""
         self._kennung = kennung
         self._vorschau = vorschau
 

@@ -23,10 +23,12 @@ _EINS = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
 
 def ist_emf(blob: bytes) -> bool:
+    """Wahr, wenn die Daten die Kennung eines Enhanced Metafile (EMF) tragen."""
     return len(blob) >= 44 and blob[40:44] == _EMF_SIGNATUR
 
 
 def ist_wmf(blob: bytes) -> bool:
+    """Wahr, wenn die Daten ein Windows Metafile (WMF) sind, mit oder ohne Platzierungskopf."""
     if blob[:4] == _PLACEABLE:
         return True
     return len(blob) >= 18 and struct.unpack_from("<HH", blob, 0) in ((1, 9), (2, 9))
@@ -39,6 +41,7 @@ def _mal(m, a):
 
 
 def _pt(m, x, y):
+    """Punkt (x, y) mit der affinen Matrix ``m`` transformieren."""
     return (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])
 
 
@@ -54,21 +57,28 @@ def _basis(ziel: Rect, grenzen: Rect, spiegel=(False, False)):
 
 
 def _farbe(c: int) -> tuple:
+    """Windows-Farbwert (BGR als Zahl) in ein RGBA-Tupel umwandeln."""
     return (c & 0xFF, (c >> 8) & 0xFF, (c >> 16) & 0xFF, 255)
 
 
 class _Stift:
+    """Zeichenstift des Metafiles: Farbe, Breite und ob er unsichtbar ist."""
     def __init__(self, farbe=(0, 0, 0, 255), breite: float = 1.0, aus: bool = False):
+        """Stift mit Farbe und Breite anlegen; ``aus`` bedeutet kein Strich."""
         self.farbe, self.breite, self.aus = farbe, breite, aus
 
 
 class _Pinsel:
+    """Füllpinsel des Metafiles: Farbe und ob er unsichtbar ist."""
     def __init__(self, farbe=(255, 255, 255, 255), aus: bool = False):
+        """Pinsel mit Füllfarbe anlegen; ``aus`` bedeutet keine Füllung."""
         self.farbe, self.aus = farbe, aus
 
 
 class _Schrift:
+    """Schrift des Metafiles: Name, Pixelgröße und Auszeichnung."""
     def __init__(self, name="Liberation Sans", px=12.0, fett=False, kursiv=False):
+        """Schrift mit Name, Größe in Pixeln, fett und kursiv anlegen."""
         self.name, self.px, self.fett, self.kursiv = name, px, fett, kursiv
 
 
@@ -76,6 +86,7 @@ class _Zeichner:
     """Der Zustand des Zeichnens (Stift, Pinsel, Schrift, Matrix) und die Zeichenvorgänge auf der Fläche ``b``."""
 
     def __init__(self, b, engine, basis):
+        """Zeichner mit Ausgabeziel ``b``, Textmessung ``engine`` und Basismatrix ``basis`` anlegen."""
         self.b, self.engine, self.basis = b, engine, basis
         self.stift, self.pinsel, self.schrift = _Stift(), _Pinsel(), _Schrift()
         self.textfarbe = (0, 0, 0, 255)
@@ -85,9 +96,11 @@ class _Zeichner:
 
     # ---- Matrix und Ausgabe ----
     def m(self):
+        """Gesamte Matrix aus Basis, Seitenabbildung und Weltmatrix."""
         return _mal(self.basis, _mal(self.seite, self.welt))
 
     def _ops(self, ops: list) -> list:
+        """Pfadbefehle mit der Gesamtmatrix in Zielkoordinaten umrechnen."""
         m = self.m()
         aus = []
         for op in ops:
@@ -101,6 +114,7 @@ class _Zeichner:
         return aus
 
     def _stil(self, gefuellt: bool, gestrichelt: bool = True) -> Style | None:
+        """Zeichenstil aus Stift und Pinsel bilden; ``None``, wenn weder Strich noch Füllung sichtbar sind."""
         m = self.m()
         massstab = math.sqrt(abs(m[0] * m[3] - m[1] * m[2])) or 1.0
         strich = (not self.stift.aus) and gestrichelt
@@ -111,6 +125,7 @@ class _Zeichner:
                      outline=self.stift.farbe if (strich and fuell) else None, join="miter")
 
     def zeichne(self, ops: list, gefuellt: bool = True, gestrichelt: bool = True, oben: bool = False) -> None:
+        """Pfad mit aktuellem Stift und Pinsel auf das Ausgabeziel zeichnen."""
         stil = self._stil(gefuellt, gestrichelt)
         if stil is not None and ops:
             self.b.draw_path(self._ops(ops), stil, True, False)
@@ -124,9 +139,11 @@ class _Zeichner:
         self.klemmen += 1
 
     def sichern(self, extra=()) -> None:
+        """Zeichenzustand (Stift, Pinsel, Schrift, Matrizen) auf den Stapel legen."""
         self.stapel.append((self.stift, self.pinsel, self.schrift, self.textfarbe, self.klemmen, self.welt, self.seite) + tuple(extra))
 
     def wiederherstellen(self):
+        """Zuletzt gesicherten Zeichenzustand wiederherstellen und überzählige Ausschnitte zurücknehmen."""
         if not self.stapel:
             return None
         s = self.stapel.pop()
@@ -137,11 +154,13 @@ class _Zeichner:
         return s[7:]
 
     def abschliessen(self) -> None:
+        """Alle noch offenen Ausschnitte schließen."""
         while self.klemmen > 0:
             self.b.pop_state()
             self.klemmen -= 1
 
     def text(self, t: str, x: float, y: float, grundlinie_versatz: float = 0.0) -> None:
+        """Text ``t`` an der Position (x, y) mit der aktuellen Schrift und Textfarbe zeichnen."""
         if not t:
             return
         m = self.m()
@@ -154,6 +173,7 @@ class _Zeichner:
         self.b.draw_text(t, Point(ax, ay), font, Style(color=self.textfarbe))
 
     def bild(self, datei: bytes, x: float, y: float, breite: float, hoehe: float) -> None:
+        """Rasterbild in das angegebene Rechteck zeichnen; nicht dekodierbare Bilder werden übergangen."""
         erg = raster_dekodieren(datei)
         if erg is None:
             return
@@ -164,10 +184,12 @@ class _Zeichner:
 
 # ---- Pfade ----------------------------------------------------------------------------------------------------------------
 def _rechteck_ops(x, y, w, h):
+    """Pfadbefehle für ein Rechteck."""
     return [("M", x, y), ("L", x + w, y), ("L", x + w, y + h), ("L", x, y + h), ("Z",)]
 
 
 def _ellipse_ops(x, y, w, h):
+    """Pfadbefehle für eine Ellipse aus vier Bézierkurven."""
     cx, cy, rx, ry = x + w / 2, y + h / 2, w / 2, h / 2
     kx, ky = rx * _KAPPA, ry * _KAPPA
     return [("M", cx + rx, cy), ("C", cx + rx, cy + ky, cx + kx, cy + ry, cx, cy + ry), ("C", cx - kx, cy + ry, cx - rx, cy + ky, cx - rx, cy),
@@ -175,6 +197,7 @@ def _ellipse_ops(x, y, w, h):
 
 
 def _rund_ops(x, y, w, h, rx, ry):
+    """Pfadbefehle für ein Rechteck mit abgerundeten Ecken (Radien ``rx``, ``ry``)."""
     rx, ry = min(rx, w / 2), min(ry, h / 2)
     kx, ky = rx * _KAPPA, ry * _KAPPA
     r, b = x + w, y + h
@@ -183,22 +206,26 @@ def _rund_ops(x, y, w, h, rx, ry):
 
 
 def _poly_ops(punkte, geschlossen):
+    """Pfadbefehle für einen Linienzug, auf Wunsch geschlossen."""
     if not punkte:
         return []
     return [("M", *punkte[0])] + [("L", *q) for q in punkte[1:]] + ([("Z",)] if geschlossen else [])
 
 
 def _norm(l, t, r, u):
+    """Zwei Eckpunkte in (x, y, Breite, Höhe) mit nicht negativen Maßen umrechnen."""
     return min(l, r), min(t, u), abs(r - l), abs(u - t)
 
 
 # ---- EMF ------------------------------------------------------------------------------------------------------------------
 def _rechteck(b: bytes, off: int) -> Rect:
+    """Rechteck aus vier Ganzzahlen (links, oben, rechts, unten) ab ``off`` lesen."""
     l, t, r, u = struct.unpack_from("<iiii", b, off)
     return Rect(l, t, r - l, u - t)
 
 
 def emf_kopf(blob: bytes):
+    """Grenzen und Bildrahmen aus dem EMF-Kopf lesen; ``None``, wenn die Daten kein gültiges EMF sind."""
     if not ist_emf(blob) or len(blob) < _KOPF_BYTES:
         return None
     grenzen, rahmen = _rechteck(blob, 8), _rechteck(blob, 24)
@@ -219,6 +246,7 @@ def masse_px(blob: bytes):
 
 
 def begrenzt(breite: float, hoehe: float) -> tuple[int, int]:
+    """Pixelgröße so verkleinern, dass die längere Seite ``MAX_SEITE_PX`` nicht überschreitet."""
     f = min(1.0, MAX_SEITE_PX / max(breite, hoehe, 1.0))
     return max(1, round(breite * f)), max(1, round(hoehe * f))
 
@@ -247,6 +275,7 @@ class _EmfLauf:
     (offener Pfad, aktuelle Position, Abbildung Fenster → Ansicht, angelegte Objekte)."""
 
     def __init__(self, b: bytes, z: _Zeichner) -> None:
+        """EMF-Abspielzustand für die Daten ``b`` mit Zeichner ``z`` anlegen."""
         self.b, self.z = b, z
         self.pfad: list | None = None
         self.pos = (0.0, 0.0)
@@ -254,6 +283,7 @@ class _EmfLauf:
         self.objekte: dict = {}
 
     def abbilden(self) -> None:
+        """Seitenmatrix aus Abbildungsmodus, Fenster und Ansicht berechnen."""
         z, modus, fenster, ansicht = self.z, self.modus, self.fenster, self.ansicht
         z.seite = _EINS
         if modus in (7, 8) and fenster[2] and fenster[3] and ansicht[2] and ansicht[3]:
@@ -297,6 +327,7 @@ class _EmfLauf:
             self.bitmap(typ, d)
 
     def linie(self, typ: int, d: int) -> None:
+        """Linien- und Bewegungsdatensätze (MOVETO, LINETO) verarbeiten."""
         x, y = struct.unpack_from("<ii", self.b, d + 8)
         if typ == 27:
             if self.pfad is not None:
@@ -309,6 +340,7 @@ class _EmfLauf:
         self.pos = (float(x), float(y))
 
     def objekt_waehlen(self, typ: int, d: int) -> None:
+        """Gezeichnetes Objekt (Stift, Pinsel, Schrift) auswählen oder löschen."""
         z, objekte = self.z, self.objekte
         if typ == 40:                                         # DELETEOBJECT
             objekte.pop(struct.unpack_from("<I", self.b, d + 8)[0], None)
@@ -323,6 +355,7 @@ class _EmfLauf:
             z.schrift = obj
 
     def objekt_anlegen(self, typ: int, d: int) -> None:
+        """Stift, Pinsel oder Schrift aus einem Datensatz anlegen und unter seinem Handle ablegen."""
         b, objekte = self.b, self.objekte
         if typ == 38:                                         # CREATEPEN
             h, stil, breite, _x, farbe = struct.unpack_from("<IIiiI", b, d + 8)
@@ -342,6 +375,7 @@ class _EmfLauf:
             objekte[h] = _Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv))
 
     def form(self, typ: int, d: int) -> None:
+        """Rechteck, Ellipse und abgerundetes Rechteck zeichnen."""
         r = _rechteck(self.b, d + 8)
         if typ == 43:                                         # RECTANGLE
             self.aufnehmen(_rechteck_ops(r.x, r.y, r.width, r.height)) if self.pfad is None else None
@@ -352,6 +386,7 @@ class _EmfLauf:
             self.aufnehmen(_rund_ops(r.x, r.y, r.width, r.height, bw / 2 or 1, bh / 2 or 1)) if self.pfad is None else None
 
     def polygon(self, typ: int, d: int) -> None:
+        """Polygon, Linienzug und Bézierkurve aus einem Datensatz zeichnen oder in den offenen Pfad aufnehmen."""
         b, z, pfad = self.b, self.z, self.pfad
         wide = typ < 85
         n = struct.unpack_from("<I", b, d + 24)[0]
@@ -378,6 +413,7 @@ class _EmfLauf:
             self.pos = punkte[-1]
 
     def pfad_satz(self, typ: int) -> None:
+        """Pfadklammern (BEGINPATH, CLOSEFIGURE, ENDPATH, Füllen, Strichen) verarbeiten."""
         z = self.z
         if typ == 59:                                         # BEGINPATH
             self.pfad = [("M", *self.pos)]
@@ -393,6 +429,7 @@ class _EmfLauf:
             self.pfad = None
 
     def zustand(self, typ: int, d: int) -> None:
+        """Zustandsdatensätze (Ausschnitt, Sichern und Wiederherstellen, Farben, Weltmatrix) verarbeiten."""
         z = self.z
         if typ == 30:                                         # INTERSECTCLIPRECT
             r = _rechteck(self.b, d + 8)
@@ -405,6 +442,7 @@ class _EmfLauf:
                 self.pos = rest[0]
 
     def abbildung(self, typ: int, d: int) -> None:
+        """Abbildungsmodus, Fenster und Ansicht setzen und die Seitenmatrix neu berechnen."""
         b, z = self.b, self.z
         if typ == 17:                                         # SETMAPMODE
             self.modus = struct.unpack_from("<I", b, d + 8)[0]
@@ -423,6 +461,7 @@ class _EmfLauf:
         self.abbilden()
 
     def polypolygon(self, typ: int, d: int) -> None:
+        """Mehrteilige Polygone und Polylinien als einen Pfad zeichnen."""
         b = self.b
         geschl, breit = typ in (8, 91), typ < 90
         teile, gesamt = struct.unpack_from("<II", b, d + 24)
@@ -440,12 +479,14 @@ class _EmfLauf:
             self.z.zeichne(ops, geschl, True)
 
     def text(self, d: int) -> None:
+        """Unicode-Text eines EMF-Datensatzes zeichnen."""
         b = self.b
         refx, refy, zeichen, text_off = struct.unpack_from("<iiII", b, d + 36)
         if zeichen and text_off > 0:
             self.z.text(b[d + text_off:d + text_off + zeichen * 2].decode("utf-16-le", "ignore"), refx, refy)
 
     def bitmap(self, typ: int, d: int) -> None:
+        """Eingebettetes Rasterbild eines EMF-Datensatzes zeichnen."""
         b = self.b
         if typ == 81:
             x, y = struct.unpack_from("<ii", b, d + 24)
@@ -460,6 +501,7 @@ class _EmfLauf:
 
 
 def _emf(b: bytes, z: _Zeichner) -> None:
+    """Alle Datensätze eines EMF der Reihe nach abspielen."""
     lauf = _EmfLauf(b, z)
     off = 0
     while off + 8 <= len(b):
@@ -477,6 +519,7 @@ def _emf(b: bytes, z: _Zeichner) -> None:
 
 # ---- WMF ------------------------------------------------------------------------------------------------------------------
 def _wmf_fenster(b: bytes, off: int):
+    """Fensterursprung und -ausdehnung eines WMF aus seinen Datensätzen ermitteln."""
     org, ext = (0, 0), None
     while off + 6 <= len(b):
         groesse, fn = struct.unpack_from("<IH", b, off)
@@ -533,15 +576,18 @@ class _WmfLauf:
     (Objekttabelle, Textausrichtung, aktuelle Position)."""
 
     def __init__(self, b: bytes, z: _Zeichner) -> None:
+        """WMF-Abspielzustand für die Daten ``b`` mit Zeichner ``z`` anlegen."""
         self.b, self.z = b, z
         self.objekte: list = []
         self.ausrichtung = 0
         self.pos = (0.0, 0.0)
 
     def stock(self, idx: int):
+        """Vordefiniertes Standardobjekt (Pinsel oder Stift) zum Index liefern."""
         return {0: _Pinsel(), 4: _Pinsel(aus=True), 8: _Stift(), 6: _Stift(aus=True)}.get(idx)
 
     def ablegen(self, obj) -> None:
+        """Objekt im ersten freien Platz der Objekttabelle ablegen."""
         objekte = self.objekte
         for i, alt in enumerate(objekte):
             if alt is None:
@@ -550,6 +596,7 @@ class _WmfLauf:
         objekte.append(obj)
 
     def worte(self, o: int, n: int) -> list:
+        """``n`` vorzeichenbehaftete 16-Bit-Zahlen ab Offset ``o`` lesen."""
         return list(struct.unpack_from("<%dh" % n, self.b, o))
 
     def satz(self, fn: int, d: int) -> None:
@@ -574,6 +621,7 @@ class _WmfLauf:
             self.bitmap(d)
 
     def rechteckform(self, fn: int, d: int) -> None:
+        """Rechteck, Ellipse und abgerundetes Rechteck eines WMF zeichnen."""
         z = self.z
         if fn == 0x061D:                                      # ROUNDRECT
             eh, ew, u, r_, o, l = self.worte(d, 6)
@@ -590,6 +638,7 @@ class _WmfLauf:
             z.zeichne(_rechteck_ops(x, y, w, h))
 
     def polygon(self, fn: int, d: int) -> None:
+        """Polygon, Polylinie und mehrteilige Polygone eines WMF zeichnen."""
         b = self.b
         if fn == 0x0538:                                      # POLYPOLYGON
             n = self.worte(d, 1)[0]
@@ -606,12 +655,14 @@ class _WmfLauf:
             self.z.zeichne(_poly_ops(pts, fn == 0x0324), fn == 0x0324, True)
 
     def linie(self, fn: int, d: int) -> None:
+        """MOVETO und LINETO eines WMF verarbeiten."""
         y, x = self.worte(d, 2)                               # (y, x)
         if fn == 0x0213:                                      # LINETO
             self.z.zeichne([("M", *self.pos), ("L", x, y)], False, True)
         self.pos = (float(x), float(y))
 
     def objekt_waehlen(self, fn: int, d: int) -> None:
+        """Objekt aus der Tabelle auswählen oder löschen."""
         z, objekte = self.z, self.objekte
         idx = struct.unpack_from("<H", self.b, d)[0]
         if fn == 0x01F0:                                      # DELETEOBJECT
@@ -627,6 +678,7 @@ class _WmfLauf:
             z.schrift = obj
 
     def objekt_anlegen(self, fn: int, d: int) -> None:
+        """Stift, Pinsel oder Schrift eines WMF anlegen und in der Tabelle ablegen."""
         b = self.b
         if fn == 0x02FA:                                      # CREATEPENINDIRECT
             stil = struct.unpack_from("<H", b, d)[0]
@@ -644,6 +696,7 @@ class _WmfLauf:
             self.ablegen(_Schrift(name or "Liberation Sans", max(1, abs(hoehe)) if hoehe else 12.0, gewicht >= 600, bool(kursiv)))
 
     def zustand(self, fn: int, d: int) -> None:
+        """Zustandsdatensätze eines WMF (Textfarbe, Ausrichtung, Fenster, Sichern) verarbeiten."""
         z = self.z
         if fn == 0x0209:                                      # SETTEXTCOLOR
             z.textfarbe = _farbe(struct.unpack_from("<I", self.b, d)[0])
@@ -657,6 +710,7 @@ class _WmfLauf:
                 self.pos = rest[0]
 
     def text(self, fn: int, d: int) -> None:
+        """Text eines WMF-Datensatzes (Ansi-Zeichensatz) zeichnen."""
         b = self.b
         if fn == 0x0A32:                                      # EXTTEXTOUT
             y, x, laenge, optionen = self.worte(d, 4)
@@ -669,6 +723,7 @@ class _WmfLauf:
             self.z.text(text, x, y, 0.0 if (self.ausrichtung & 24) == 24 else 1.0)
 
     def bitmap(self, d: int) -> None:
+        """Eingebettetes Rasterbild eines WMF-Datensatzes zeichnen."""
         b = self.b
         _rop, _usage, _sh, _sb, _ys, _xs, zh, zb, yd, xd = struct.unpack_from("<IHhhhhhhhh", b, d)
         dib = d + 22
@@ -684,6 +739,7 @@ class _WmfLauf:
 
 
 def _wmf(b: bytes, off: int, z: _Zeichner) -> None:
+    """Alle Datensätze eines WMF ab ``off`` der Reihe nach abspielen."""
     lauf = _WmfLauf(b, z)
     while off + 6 <= len(b):
         groesse, fn = struct.unpack_from("<IH", b, off)

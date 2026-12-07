@@ -19,6 +19,7 @@ from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_label
 
 
 def groesse_text(n: int) -> str:
+    """Dateigröße als Text."""
     if n < 1024:
         return f"{n} B"
     return f"{n / 1024:.0f} KB" if n < 1024 * 1024 else f"{n / 1024 / 1024:.1f} MB"
@@ -39,6 +40,7 @@ class AnhangChip(QFrame):
     entfernt = Signal()
 
     def __init__(self, pfad: str, groesse: int):
+        """Baut AnhangChip auf."""
         super().__init__()
         als_karte(self, "anhang"); self.pfad = pfad
         h = _reihe("standard", self); h.setContentsMargins(ABSTAND_MITTEL, 0, 0, 0); h.setSpacing(ABSTAND_MITTEL)

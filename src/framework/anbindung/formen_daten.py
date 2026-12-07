@@ -11,20 +11,24 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def gruppen_abstand() -> int:
+    """Abstand zwischen Formgruppen."""
     return fest(_k.GRUPPEN_ABSTAND)
 
 
 @cache
 def standard() -> Mapping[str, float | str]:
+    """Standardwerte einer Form."""
     return fest(_k.FORMEN_STANDARD)
 
 
 @cache
 def vorlagen() -> Sequence[tuple[str, str, str, float]]:
+    """Formvorlagen."""
     return fest(_k.VORLAGEN)
 
 
 def form_daten(o: Mapping, breite: float, hoehe: float) -> Mapping:
+    """Formdaten aus Angaben und Maßen."""
     return fest(_k.form_daten(o, breite, hoehe))
 
 

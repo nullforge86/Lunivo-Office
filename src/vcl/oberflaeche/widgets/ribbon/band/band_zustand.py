@@ -8,6 +8,7 @@ class BandZustandBaustein:
     """Hält Knöpfe und Felder des Menübandes mit dem Dokumentzustand synchron."""
 
     def aktualisieren(self, hat_dokument: bool | None = None):
+        """Knopfzustände nachführen."""
         if hat_dokument is not None:
             self._hat_dok = hat_dokument
         self._wechsler_auffrischen()
@@ -44,6 +45,7 @@ class BandZustandBaustein:
                     k.setEnabled(bool(frei) and hat_dokument is not False)
 
     def _felder_auffrischen(self) -> None:
+        """Felder nachführen."""
         for f in self.felder.values():
             auf = getattr(f, "auffrischen", None)
             if callable(auf):

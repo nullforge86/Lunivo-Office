@@ -22,10 +22,12 @@ def _eigen(wert):
 
 
 def dok_absatz(kennung, absatz_id):
+    """Abbild des Absatzes mit der Kennung."""
     return _eigen(_befehle.abbild_absatz(kennung, absatz_id))
 
 
 def dok_absatz_an_marke(kennung):
+    """Abbild des Absatzes an der Schreibmarke."""
     return _eigen(_befehle.abbild_absatz_an_marke(kennung))
 
 
@@ -45,6 +47,7 @@ def dok_verwendete_vorlagen(kennung):
 
 
 def dok_sortierbare_absaetze(kennung):
+    """Abbild der sortierbaren Absätze der Auswahl."""
     return _eigen(_befehle.abbild_sortierbare_absaetze(kennung))
 
 
@@ -59,6 +62,7 @@ def dok_standardformat(kennung):
 
 
 def dok_vorlage_vorhanden(kennung, name):
+    """Wahr, wenn die Formatvorlage existiert."""
     return _eigen(_befehle.abbild_vorlage_vorhanden(kennung, name))
 
 
@@ -78,6 +82,7 @@ def dok_notenbereiche(kennung):
 
 
 def dok_tabelle(kennung, tabellen_id):
+    """Abbild der Tabelle."""
     return _eigen(_befehle.abbild_tabelle(kennung, tabellen_id))
 
 
@@ -118,6 +123,7 @@ def dok_ressource(kennung, name):
 
 
 def dok_liste(kennung, liste_id):
+    """Abbild der Liste."""
     return _eigen(_befehle.abbild_liste(kennung, liste_id))
 
 
@@ -132,6 +138,7 @@ def dok_kommentare(kennung):
 
 
 def dok_quellen(kennung):
+    """Abbild der Quellen des Dokuments."""
     return _eigen(_befehle.abbild_quellen(kennung))
 
 
@@ -146,10 +153,12 @@ def dok_abschnitt_index(kennung, block_id):
 
 
 def dok_abschnitte_anzahl(kennung):
+    """Anzahl der Abschnitte."""
     return _eigen(_befehle.abbild_abschnitte_anzahl(kennung))
 
 
 def dok_abschnitt_beginn(kennung, index):
+    """Beginn des Abschnitts mit dem Index."""
     return _eigen(_befehle.abbild_abschnitt_beginn(kennung, index))
 
 

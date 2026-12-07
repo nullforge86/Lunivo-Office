@@ -16,6 +16,7 @@ ARTEN = NUMMERN + LISTEN
 
 
 def _kurz(t: str, n: int = 60) -> str:
+    """Text auf eine Zeile verkürzen (Leerraum zusammengezogen, mit Auslassungszeichen)."""
     t = " ".join(t.split())
     return t if len(t) <= n else t[: n - 1] + "…"
 
@@ -30,6 +31,7 @@ def gehe_zu_stellen(dok) -> dict:
 
 
 def _seitenzahl(k) -> int:
+    """Anzahl der Seiten laut Layout, mindestens 1."""
     return max(1, len(k.layout().seiten))
 
 
@@ -50,23 +52,28 @@ def seitenstart(k, n: int) -> int:
 
 
 def zeilenstart(k, n: int) -> int:
+    """Textstelle am Anfang des ``n``-ten Absatzes (von 1 an gezählt)."""
     absaetze = list(k.sitzung.dokument.absaetze())
     return gehe_zu_stellen(k.sitzung.dokument)[absaetze[max(0, min(n, len(absaetze)) - 1)].id]
 
 
 def _ziele_ueberschrift(k):
+    """Sprungziele für Überschriften: (Text, Stelle)."""
     return [(z["text"], z["pos"]) for z in querverweis_ziele(k) if z["art"] == "Überschrift"]
 
 
 def _ziele_textmarke(k):
+    """Sprungziele für sichtbare Textmarken (Lesezeichen)."""
     return [(d["name"], d["von"]) for d in lesezeichen_liste(k, versteckte=False)]
 
 
 def _ziele_beschriftung(k):
+    """Sprungziele für Beschriftungen von Abbildungen und Tabellen."""
     return [(f"{b['label']}: {_kurz(b['text'])}", b["pos"]) for b in beschriftungen_liste(k)]
 
 
 def _ziele_kommentar(k):
+    """Sprungziele für Kommentare, je Kommentar eine Stelle."""
     gesehen: dict[int, int] = {}
     for b in k.kommentar_bereiche():
         gesehen.setdefault(int(b["wert"]), b["von"])
@@ -75,9 +82,11 @@ def _ziele_kommentar(k):
 
 
 def _ziele_note(art: str):
+    """Zielliste für Fuß- oder Endnoten."""
     kenn = "f" if art == "Fußnote" else "e"
 
     def _liste(k):
+        """Sprungziele der Noten der gewählten Art."""
         return [(f"{art} {i}", n["von"]) for i, n in enumerate((n for n in k.noten_stellen() if n["art"] == kenn), start=1)]
     return _liste
 
@@ -95,6 +104,7 @@ def gehe_zu_tabellen(bloecke, stellen):
 
 
 def _ziele_tabelle(k):
+    """Sprungziele für Tabellen."""
     dok = k.sitzung.dokument
     stellen = gehe_zu_stellen(dok)
     alle = sorted((p, t) for a in dok.abschnitte for t, p in gehe_zu_tabellen(a.bloecke, stellen))
@@ -119,10 +129,12 @@ def _objekte(k, nur_art: str | None = None) -> list:
 
 
 def _ziele_bild(k):
+    """Sprungziele für Bilder."""
     return [(f"Bild {i}", p) for i, (p, _a) in enumerate(_objekte(k, "bild"), start=1)]
 
 
 def _ziele_abschnitt(k):
+    """Sprungziele für Abschnitte."""
     dok = k.sitzung.dokument
     stellen = gehe_zu_stellen(dok)
     aus = []

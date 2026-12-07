@@ -28,6 +28,7 @@ _SCHLUESSEL = "listen/benutzer"
 
 
 def benutzerlisten() -> list[dict]:
+    """Gespeicherte eigene Listen."""
     try:
         d = json.loads(str(_einstellungen().get(_SCHLUESSEL, "[]") or "[]"))
         return [liste(x["stil"], x["praefix"], x["suffix"], x["start"]) for x in d if x.get("stil") in stile_aus_listen()]
@@ -36,10 +37,12 @@ def benutzerlisten() -> list[dict]:
 
 
 def _merke(listen: list[dict]) -> None:
+    """Eigene Listen speichern."""
     _einstellungen().set(_SCHLUESSEL, json.dumps(listen, ensure_ascii=False))
 
 
 def _raster(eintraege: list[dict | None], bild=None) -> QListWidget:
+    """Kachelraster der Listen."""
     w = QListWidget(); w.setViewMode(QListView.IconMode); w.setResizeMode(QListView.Adjust); w.setMovement(QListView.Static)
     w.setIconSize(_KACHEL); w.setGridSize(QSize(_KACHEL.width() + 12, _KACHEL.height() + 8)); w.setSpacing(0)
     w.setMinimumHeight(LISTE_KACHELN_REIHEN * (_KACHEL.height() + LISTE_KACHEL_ZUGABE) + LISTE_KACHEL_ZUGABE)
@@ -50,6 +53,7 @@ def _raster(eintraege: list[dict | None], bild=None) -> QListWidget:
 
 
 class ListenDialog(PanelFaehig, QDialog):
+    """Dialog Aufzählung und Nummerierung."""
     ALS_PANEL = True                                          # öffnet sich in der Seitenleiste (siehe zusatz_panel)
 
     def kompakt_machen(self) -> None:
@@ -68,6 +72,7 @@ class ListenDialog(PanelFaehig, QDialog):
             f.spalten = spalten; f._anpassen()
 
     def __init__(self, parent=None, aktuell: dict | None = None, *, seite: str = "aufzaehlung"):
+        """Baut ListenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Nummerierung und Aufzählungszeichen"); self.resize(*GROESSE_FENSTER_LISTE)
         self._benutzer = benutzerlisten()
@@ -125,6 +130,7 @@ class ListenDialog(PanelFaehig, QDialog):
 
     # ---- Benutzerdefiniert
     def _fuelle_benutzer(self) -> None:
+        """Eigene Listen anzeigen."""
         self.liste.clear()
         if not self._benutzer:
             self.liste.addItem("Keine Liste"); return
@@ -132,6 +138,7 @@ class ListenDialog(PanelFaehig, QDialog):
             it = QListWidgetItem(marke(s).replace("|", "  ")); it.setData(Qt.UserRole, s); self.liste.addItem(it)
 
     def _male(self, p, rect) -> None:
+        """Vorschau zeichnen."""
         it = self.liste.currentItem()
         s = it.data(Qt.UserRole) if it else None
         if s:
@@ -147,17 +154,21 @@ class ListenDialog(PanelFaehig, QDialog):
             self._benutzer.append(s); _merke(self._benutzer); self._fuelle_benutzer()
 
     def _eintragen_gl(self, d: dict, raster: QListWidget | None = None) -> None:
+        """Gliederung in ein Raster eintragen."""
         it = QListWidgetItem(_gl_bild(d), ""); it.setData(Qt.UserRole, d); (raster or self.r_gl).addItem(it)
 
     def _aktuell(self) -> QWidget:
+        """Aktueller Reiter."""
         return self.reiter.currentWidget()
 
     def _auswahl(self) -> dict | None:
+        """Gewählte Liste."""
         w = self._aktuell()
         it = w.currentItem() if isinstance(w, QListWidget) else self.liste.currentItem()
         return it.data(Qt.UserRole) if it else None
 
     def _knoepfe(self, *_) -> None:
+        """Knöpfe freigeben."""
         s = self._auswahl()
         self.anpassen.setEnabled(s is not None)
         self.loeschen.setVisible(self._aktuell() not in (self.r_punkte, self.r_zahlen, self.r_gl))
@@ -165,6 +176,7 @@ class ListenDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _anpassen(self) -> None:
+        """Anpassdialog öffnen."""
         s = self._auswahl()
         if s is not None and "ebenen" not in s and stile_aus_listen()[s["stil"]][1]:      # Punkt, Kreis, Quadrat: als eigenes Zeichen anpassen
             s = aufzaehlung({"disc": "●", "circle": "○", "square": "■"}[s["stil"]])
@@ -173,6 +185,7 @@ class ListenDialog(PanelFaehig, QDialog):
             g = GliederungAnpassenDialog(self, s, titel="Aufzählungszeichen anpassen" if bullets else "Gliederung anpassen")
 
             def fertig_gl() -> None:
+                """Angepasste Gliederung übernehmen."""
                 ziel = self.r_punkte if ist_aufzaehlung(g.defn()) else self.r_gl
                 self._eintragen_gl(g.defn(), ziel)
                 self.reiter.setCurrentWidget(ziel); ziel.setCurrentRow(ziel.count() - 1)
@@ -181,12 +194,14 @@ class ListenDialog(PanelFaehig, QDialog):
         d = NummerierungAnpassenDialog(self, s)
 
         def fertig_nr() -> None:
+            """Angepasste Nummerierung übernehmen."""
             if d.spec():
                 self._eintragen(d.spec())
                 self.reiter.setCurrentWidget(self.r_zahlen); self.r_zahlen.setCurrentRow(self.r_zahlen.count() - 1)
         zeige_unter(self, d, fertig_nr)
 
     def _loeschen(self) -> None:
+        """Eigene Liste löschen."""
         s = self._auswahl()
         if s in self._benutzer:
             self._benutzer.remove(s); _merke(self._benutzer); self._fuelle_benutzer()

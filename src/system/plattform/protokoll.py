@@ -38,6 +38,7 @@ _GEHEIM = re.compile(
 def schwaerzen(text: str) -> str:
     """Schlüssel, Tokens und Kennwörter in einem Text durch „***“ ersetzen."""
     def ersatz(m: re.Match) -> str:
+        """Geheimen Wert eines Treffers durch Sternchen ersetzen."""
         return (m.group(0).split(m.group(2))[0] + m.group(2) + "***") if m.group(2) else "***"
     return _GEHEIM.sub(ersatz, text)
 
@@ -46,6 +47,7 @@ class SchutzFilter(logging.Filter):
     """Schwärzt Meldung und Ablaufspur, bevor sie in die Logdatei geschrieben werden."""
 
     def filter(self, record: logging.LogRecord) -> bool:
+        """Geheimnisse in der Logmeldung schwärzen, bevor sie geschrieben wird."""
         try:
             record.msg, record.args = schwaerzen(record.getMessage()), ()
             if record.exc_info:
@@ -58,6 +60,7 @@ class SchutzFilter(logging.Filter):
 
 
 def umgebung() -> str:
+    """Kurzbeschreibung von Python und Betriebssystem für Fehlerberichte."""
     return f"Python {platform.python_version()}, {platform.system()} {platform.release()}"
 
 
@@ -78,6 +81,7 @@ def unerwartet(log: logging.Logger, kontext: str, fehler: BaseException) -> None
 
 
 def logdatei() -> str:
+    """Pfad der Logdatei im Cache-Ordner; der Ordner wird angelegt."""
     d = os.path.join(pfade.cache_dir(), "logs")
     os.makedirs(d, exist_ok=True)
     return os.path.join(d, DATEI)
@@ -101,10 +105,12 @@ def einrichten(stufe: int = logging.INFO) -> str | None:
     _alt = sys.excepthook
 
     def _haken(art, wert, spur):
+        """Nicht abgefangene Fehler protokollieren und an den bisherigen Haken weitergeben."""
         log.critical("Nicht abgefangener Fehler [%s]", umgebung(), exc_info=(art, wert, spur))
         _alt(art, wert, spur)
 
     def _faden_haken(args):
+        """Nicht abgefangene Fehler in Arbeitsfäden protokollieren."""
         log.critical("Nicht abgefangener Fehler im Arbeitsfaden „%s“ [%s]", getattr(args.thread, "name", "?"), umgebung(),
                      exc_info=(args.exc_type, args.exc_value, args.exc_traceback))
 

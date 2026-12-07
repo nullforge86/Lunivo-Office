@@ -13,11 +13,13 @@ class FlussLayout(PlanRaster):
     bleiben eine Einheit (Beschriftungs- und Feldspalte). ``zentriert``: die Spalten stehen mittig statt links."""
 
     def __init__(self, abstand: int = 6, zentriert: bool = False):
+        """Baut FlussLayout auf."""
         super().__init__()
         self._abstand = abstand
         self._zentriert = zentriert
 
     def _neu_aufnehmen(self, it) -> None:
+        """Nach neuem Element neu anordnen."""
         self.invalidate()
 
     def _einheiten(self) -> list[list]:
@@ -43,6 +45,7 @@ class FlussLayout(PlanRaster):
         return lb, fb, lb + (self._abstand if lb else 0) + fb
 
     def spalten(self, breite: int) -> int:
+        """Spaltenzahl bei der Breite."""
         einheiten = self._einheiten()
         if not einheiten:
             return 1
@@ -50,6 +53,7 @@ class FlussLayout(PlanRaster):
         return max(1, min(len(einheiten), (breite + self._abstand) // max(1, b + self._abstand)))
 
     def _anordnung(self, breite: int) -> Anordnung:
+        """Plätze der Elemente bei der Breite."""
         einheiten = self._einheiten()
         a = self._abstand
         an = Anordnung(waagerecht=a, senkrecht=a)
@@ -89,9 +93,11 @@ class FlussLayout(PlanRaster):
         super().setGeometry(r)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return self.minimumSize()
 
     def minimumSize(self) -> QSize:
+        """Kleinste Größe."""
         m = self.contentsMargins()
         einheiten = self._einheiten()
         b = self._masse(einheiten)[2] if einheiten else 0

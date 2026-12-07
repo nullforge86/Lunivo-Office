@@ -11,12 +11,14 @@ import vcl.oberflaeche.rendering.formen.bildbearbeitung as BL
 
 
 class SeitenlayoutKlappen:
+    """Aufklappmenüs des Reiters „Seitenlayout“."""
     @staticmethod
     def _haken_auffrischen(m, jetzt) -> None:
         """Vor dem Aufklappen die aktuelle Kachel markieren (die Menüs werden nur einmal gebaut)."""
         m.aboutToShow.connect(lambda: [k.setChecked(s == jetzt()) for s, k in m.knoepfe.items()])
 
     def menue_raenderKlappe(self):
+        """Klappe „Seitenränder“."""
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(320, 70))
         for art, (o, u, l, r) in self.RAND.items():
             m.kachel(art, self.RAND_NAMEN[art], zeilenkachel(raender_zeichner(o, u, l, r), self.RAND_NAMEN[art],
@@ -28,6 +30,7 @@ class SeitenlayoutKlappen:
         return m
 
     def menue_ausrichtungKlappe(self):
+        """Klappe „Ausrichtung“."""
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(170, 40))
         m.kachel("hoch", "Hochformat", zeilenkachel(format_zeichner(False), "Hochformat", bild_breite=34))
         m.kachel("quer", "Querformat", zeilenkachel(format_zeichner(True), "Querformat", bild_breite=34))
@@ -36,6 +39,7 @@ class SeitenlayoutKlappen:
         return m
 
     def menue_groesseKlappe(self):
+        """Klappe „Größe“."""
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(240, 48), hoehe_max=620)
         for art, (b, h) in self.PAPIER.items():
             m.kachel(art, self.PAPIER_NAMEN[art], zeilenkachel(papier_zeichner(), self.PAPIER_NAMEN[art], [f"{b} mm × {h} mm"], bild_breite=34))
@@ -46,6 +50,7 @@ class SeitenlayoutKlappen:
         return m
 
     def menue_spaltenKlappe(self):
+        """Klappe „Spalten“."""
         m = MenueListe()
         eintraege = [m.eintrag(t, lambda n=n: self.spaltenSetzen(None, n), symbol=symbolbild(f"spalte{n}", 18), haken=False)
                      for n, t in ((1, "Eins"), (2, "Zwei"), (3, "Drei"))]
@@ -65,6 +70,7 @@ class SeitenlayoutKlappen:
         return m
 
     def menue_zeilennummernKlappe(self):
+        """Klappe „Zeilennummern“."""
         m = MenueListe()
         keine = m.eintrag("Keine", lambda: self.zeilennummernArt(None, None), haken=False)
         fort = m.eintrag("Fortlaufend", lambda: self.zeilennummernArt(None, ""), haken=False)
@@ -77,6 +83,7 @@ class SeitenlayoutKlappen:
         m.eintrag("Zeilennummerierungs-Einstellungen …", aktiv=False)
 
         def auffrischen():
+            """Aktuelle Einstellung markieren."""
             pg = self.ed.page if self.ed else None
             an = bool(pg and pg.zeilennummern)
             keine.setChecked(not an); fort.setChecked(an and not pg.zeilennummern_neu); seite.setChecked(an and pg.zeilennummern_neu == "seite")
@@ -104,6 +111,7 @@ class SeitenlayoutKlappen:
         m.eintrag("Raster …", aktiv=False)
 
         def auffrischen():
+            """Einträge freigeben."""
             z = BL.bildlayout_ziel(self.ed) if self.ed else None
             for a in objekt:
                 a.setEnabled(z is not None and z[0] == "frei")

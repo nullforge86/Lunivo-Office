@@ -19,6 +19,7 @@ class _Sitzung:
     """Die gestarteten Werkzeug-Server und ihre Werkzeuge (``wo``: Name -> (Client, Werkzeugname, Servername, Art))."""
 
     def __init__(self):
+        """Leere Werkzeugsitzung ohne Server und Werkzeuge anlegen."""
         self.clients, self.tools, self.wo = [], [], {}
 
     def starten(self, ki, server: Sequence[McpServer]) -> KiAntwort | None:
@@ -37,6 +38,7 @@ class _Sitzung:
 
     @staticmethod
     def _erlaubnis(ki, sv: McpServer):
+        """Prüft, ob der MCP-Server gestartet werden darf; ``None``, wenn erlaubt."""
         if sv.befehl in ki._server_erlaubt:
             return None
         if not ki.server_frage(sv.name, sv.befehl):
@@ -45,6 +47,7 @@ class _Sitzung:
         return None
 
     def _werkzeuge_aufnehmen(self, c, servername: str) -> None:
+        """Werkzeuge des Clients aufnehmen; doppelte Namen erhalten den Servernamen als Vorsilbe."""
         for t in c.werkzeuge():
             n = t["name"] if t["name"] not in self.wo else f"{servername}_{t['name']}"
             self.wo[n] = (c, t["name"], servername, M.art_des_werkzeugs(t))
@@ -53,11 +56,13 @@ class _Sitzung:
                 "parameters": t.get("inputSchema") or {"type": "object", "properties": {}}}})
 
     def schliessen(self) -> None:
+        """Alle Clients schließen."""
         for c in self.clients:
             c.schliessen()
 
 
 def _bitte(name: str, nachrichten: list, tools: list, optionen: dict, effort) -> dict:
+    """Anfrage an das Modell mit Nachrichten, Werkzeugen und Optionen aufbauen."""
     bitte = {"model": name, "messages": nachrichten, "tools": tools, "temperature": float(optionen.get("temperatur", 0.2))}
     if optionen.get("topP") is not None:
         bitte["top_p"] = float(optionen["topP"])
@@ -82,11 +87,13 @@ def _senden(url: str, kopf: dict, bitte: dict, effort):
 
 
 def _aufrufe(msg: dict) -> list[dict]:
+    """Werkzeugaufrufe einer Modellantwort."""
     roh = msg.get("tool_calls")
     return [a for a in roh if isinstance(a, dict)] if isinstance(roh, list) else []
 
 
 def _argumente(f: dict) -> dict:
+    """Argumente eines Werkzeugaufrufs als Wörterbuch."""
     roh = f.get("arguments")
     if not isinstance(roh, str):
         return roh or {}
@@ -97,6 +104,7 @@ def _argumente(f: dict) -> dict:
 
 
 def _ausfuehren(ki, ziel, arg: dict, modus: str) -> str:
+    """Werkzeug mit den Argumenten ausführen; liefert den Ergebnistext."""
     if ziel is None:
         return "Dieses Werkzeug gibt es nicht."
     if not (MF.werkzeug_erlaubt(modus, ziel[3]) or ki.werkzeug_frage(ziel[1], arg, ziel[2], ziel[3])):
@@ -108,12 +116,14 @@ def _ausfuehren(ki, ziel, arg: dict, modus: str) -> str:
 
 
 def _tool_antwort(ki, wo: dict, aufruf: dict, modus: str) -> dict:
+    """Antwortnachricht für einen Werkzeugaufruf bilden."""
     f = aufruf.get("function") or {}
     ergebnis = _ausfuehren(ki, wo.get(f.get("name", "")), _argumente(f), modus)
     return {"role": "tool", "tool_call_id": aufruf.get("id", ""), "content": str(ergebnis)[:ERGEBNIS_GRENZE]}
 
 
 def _runden(ki, sitzung: _Sitzung, system: str, verlauf: Sequence[JsonObjekt], ziel: tuple, optionen: KiOptionen) -> KiAntwort:
+    """Modell und Werkzeuge in Runden abwechselnd aufrufen, bis eine Antwort ohne Werkzeugaufruf kommt."""
     url, name, kopf = ziel
     nachrichten = [{"role": "system", "content": system}, *T.nachrichten(verlauf, "openai")]
     effort = T.stufe(optionen)["openai"]
@@ -132,6 +142,7 @@ def _runden(ki, sitzung: _Sitzung, system: str, verlauf: Sequence[JsonObjekt], z
 
 
 def _fehler_http(e: urllib.error.HTTPError, verlauf: Sequence[JsonObjekt]) -> KiAntwort:
+    """Fehlerantwort zu einem HTTP-Fehler des Anbieters, mit Hinweis bei Bildern."""
     bild = any(z.get("bilder") for z in verlauf[-1:])
     return KiAntwort(fehler=f"Der Anbieter meldet Fehler {e.code} — unterstützt das Modell Werkzeuge" + (" und Bilder?" if bild else "?"))
 

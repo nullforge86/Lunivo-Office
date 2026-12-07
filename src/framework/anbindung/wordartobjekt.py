@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def zeichen_schluessel() -> tuple[str, ...]:
+    """Schlüssel der Zeichenformate."""
     return fest(_k.ZEICHEN_SCHLUESSEL)
 
 
@@ -19,6 +20,7 @@ def anzeige_laeufe(d: Mapping) -> Sequence[Mapping]:
 
 
 def laeufe_text(laeufe: Sequence[Mapping]) -> str:
+    """Gesamttext der Läufe."""
     return fest(_k.laeufe_text(laeufe))
 
 

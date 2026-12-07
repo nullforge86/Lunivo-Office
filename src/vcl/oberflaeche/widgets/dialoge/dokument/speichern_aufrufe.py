@@ -57,17 +57,21 @@ class Dateifenster:
 
     @staticmethod
     def getOpenFileName(parent, titel: str = "", start: str = "", filter_text: str = "Alle Dateien (*)", *_a, **_k):
+        """Eine Datei zum Öffnen wählen."""
         wahl = datei_waehlen(parent, titel or _t("speichern.oeffnen"), start, filter_text)
         return (wahl[0], "") if wahl else ("", "")
 
     @staticmethod
     def getOpenFileNames(parent, titel: str = "", start: str = "", filter_text: str = "Alle Dateien (*)", *_a, **_k):
+        """Mehrere Dateien zum Öffnen wählen."""
         return datei_waehlen(parent, titel or _t("speichern.oeffnen"), start, filter_text, mehrere=True), ""
 
     @staticmethod
     def getSaveFileName(parent, titel: str = "", start: str = "", filter_text: str = "Alle Dateien (*)", *_a, **_k):
+        """Dateinamen zum Speichern wählen."""
         return datei_speichern(parent, titel or _t("speichern.speichern_unter"), start, filter_text) or "", ""
 
     @staticmethod
     def getExistingDirectory(parent, titel: str = "", start: str = "", *_a, **_k):
+        """Ordner wählen."""
         return ordner_waehlen(parent, titel or _t("speichern.ordner_waehlen"), os.path.expanduser(start or "~")) or ""

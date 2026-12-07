@@ -20,7 +20,9 @@ from framework.sitzungen import sitzung as _steuerung
 
 
 class DocumentManager:
+    """Verwaltet zuletzt geöffnete Dateien und Wiederherstellungen."""
     def __init__(self, settings: Einstellungen):
+        """Verwaltung über den Einstellungen anlegen."""
         self.settings = settings
 
     # ---- Laden und Speichern -------------------------------------------------------------------------
@@ -54,13 +56,16 @@ class DocumentManager:
 
     # ---- Zuletzt benutzt -------------------------------------------------------------------------------
     def zuletzt(self) -> tuple[str, ...]:
+        """Zuletzt geöffnete Dateien."""
         return self.settings.recent()
 
     def gelesen(self, path: str) -> None:
+        """Datei als geöffnet vermerken und ihren Ordner merken."""
         datei_einstellungen.letzten_ordner_merken(self.settings, os.path.dirname(path))
         self.settings.add_recent(path)
 
     def vergessen(self, path: str) -> None:
+        """Datei aus den zuletzt geöffneten entfernen."""
         self.settings.remove_recent(path)
 
     # ---- Sicherung und Wiederherstellung ---------------------------------------------------------------
@@ -82,7 +87,9 @@ class DocumentManager:
                 pass
 
     def wiederherstellbar(self, offene_token: Collection[str]) -> tuple[wiederherstellung.RecoveryEntry, ...]:
+        """Wiederherstellbare Dokumente, ohne die gerade offenen."""
         return wiederherstellung.pending(exclude=offene_token)
 
     def verwerfen(self, token) -> None:
+        """Wiederherstellung verwerfen."""
         wiederherstellung.discard(token)

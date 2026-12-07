@@ -39,6 +39,7 @@ class SymbolKnopf(DropdownKnopf):
     """Flacher Symbolknopf (Chat): Symbol in Palettenfarbe, folgt dem Themenwechsel."""
 
     def __init__(self, symbol: str, tipp: str, funktion=None):
+        """Baut SymbolKnopf auf."""
         super().__init__()
         self._symbol, self._farbe = symbol, None
         self.setToolTip(tipp); self.setAccessibleName(tipp); self.setAutoRaise(True); self.setCursor(Qt.PointingHandCursor)
@@ -48,15 +49,18 @@ class SymbolKnopf(DropdownKnopf):
         self._zeichnen()
 
     def symbol_setzen(self, symbol: str, tipp: str | None = None, farbe: str | None = None) -> None:
+        """Symbol und Tooltip setzen."""
         self._symbol, self._farbe = symbol, farbe
         if tipp is not None:
             self.setToolTip(tipp); self.setAccessibleName(tipp)
         self._zeichnen()
 
     def _zeichnen(self) -> None:
+        """Symbol neu zeichnen."""
         self.setIcon(symbole.symbolbild(self._symbol, ICON_NORMAL, self._farbe))
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         if e.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "_symbol"):
             self._zeichnen()
         super().changeEvent(e)
@@ -74,6 +78,7 @@ def miniatur(pfad: str, seite: int = CHAT_MINIATUR):
 
 
 def _text(text: str):
+    """Markierbarer Text."""
     t = text_label(text)
     t.setTextInteractionFlags(Qt.TextSelectableByMouse)
     return t
@@ -94,6 +99,7 @@ class NutzerBlase(QWidget):
     inEingabe = Signal(str)
 
     def __init__(self, text: str, bilder: tuple = ()):
+        """Baut NutzerBlase auf."""
         super().__init__()
         v = _spalte("eng", self)
         v.addWidget(abschnittstitel(TITEL_NUTZER), 0, Qt.AlignRight)
@@ -129,6 +135,7 @@ class KiBlase(QWidget):
     vergleichOeffnen = Signal(int)          # Kennung (``nr``) der Antwort; ``ai_panel`` öffnet damit ``w.kiVergleich``
 
     def __init__(self, dienst, text: str, cent=None, index: int = -1, *, dokument: bool = True, titel: str = ""):
+        """Baut KiBlase auf."""
         super().__init__()
         self.d, self.text, self.index, self.dokument = dienst, text, index, dokument
         v = _spalte("eng", self)
@@ -201,6 +208,7 @@ class FehlerKarte(QWidget):
     einstellungen = Signal()
 
     def __init__(self, dienst, fehler):
+        """Baut FehlerKarte auf."""
         super().__init__()
         v = _spalte("standard", self)
         rahmen = rahmen_baustein("flach"); als_karte(rahmen, "fehler")

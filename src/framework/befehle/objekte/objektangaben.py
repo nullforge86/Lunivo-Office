@@ -13,6 +13,7 @@ from core.objekte.formen import textfelder as kern_textfelder
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 

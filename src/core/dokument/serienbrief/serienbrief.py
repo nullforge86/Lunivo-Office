@@ -62,6 +62,7 @@ def saetze_je_brief(vorlage: Dokument) -> int:
 
 
 def gruppen(vorlage: Dokument, saetze: list[dict]) -> list[list[dict]]:
+    """Datensätze in Gruppen je Brief aufteilen."""
     n = saetze_je_brief(vorlage)
     return [saetze[i:i + n] for i in range(0, len(saetze), n)]
 

@@ -7,6 +7,7 @@ from vcl.oberflaeche.widgets.bausteine.farben import als_karte
 
 
 def beschriften(rahmen: QFrame, name: str = "", karte: str = "") -> QFrame:
+    """Name und Karteneigenschaft setzen."""
     if name:
         rahmen.setObjectName(name)
     if karte:

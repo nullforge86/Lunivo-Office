@@ -50,10 +50,12 @@ class BildQuelle:
 
     @property
     def endung(self) -> str:
+        """Dateiendung zum Format."""
         return formate()[self.format][0]
 
     @property
     def medientyp(self) -> str:
+        """Medientyp zum Format."""
         return formate()[self.format][1]
 
 
@@ -110,6 +112,7 @@ ORIGINAL_DOCX_METAFILE = frozenset({"emf", "wmf"})           # DOCX: als eigener
 
 
 def png_bytes(img: QImage) -> bytes:
+    """Bild als PNG-Bytes."""
     puffer = QByteArray()
     geraet = QBuffer(puffer)
     geraet.open(QIODevice.WriteOnly)
@@ -157,6 +160,7 @@ def svg_bereinigen(svg: bytes) -> bytes:
 
 
 def _renderer(q: BildQuelle) -> QSvgRenderer | None:
+    """SVG-Renderer zur Quelle (zwischengespeichert)."""
     schluessel = id(q.daten)
     r = _RENDERER.get(schluessel)
     if r is not None and r.property("quelle") is q.daten:
@@ -173,6 +177,7 @@ def _renderer(q: BildQuelle) -> QSvgRenderer | None:
 
 
 def _svg_groesse(r: QSvgRenderer) -> QSizeF:
+    """Eigengröße der SVG-Grafik."""
     g = r.defaultSizeF() if hasattr(r, "defaultSizeF") else QSizeF(r.defaultSize())
     return g if g.width() > 0 and g.height() > 0 else QSizeF(300.0, 150.0)
 
@@ -206,6 +211,7 @@ def bild_aus_svg(svg: bytes, ersatz_png: bytes | None = None) -> QImage:
 
 
 def ist_svg(img: QImage | None) -> bool:
+    """Wahr, wenn das Bild aus einer SVG-Datei stammt."""
     q = quelle_zu(img)
     return q is not None and q.format == "svg"
 
@@ -240,6 +246,7 @@ def zeichnen(p: QPainter, r: QRectF, img: QImage) -> None:
         gelungen = [False]
 
         def los(f: tuple) -> tuple:
+            """SVG auf die Fläche zeichnen."""
             bild, gelungen[0] = ZW_svg(f, BD_svg_daten(q), (r.x(), r.y(), r.width(), r.height()))
             return bild
         raster_malen(p, r, los, rand=0.0)                       # der Kern zeichnet das SVG (scharf in jeder Zoomstufe), Qt legt das Bild auf

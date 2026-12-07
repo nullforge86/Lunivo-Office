@@ -117,10 +117,12 @@ def diagramm_teil_format_lesen(ed, teil: str | None = None) -> dict:
 
 
 def _ohne_leer(w: dict) -> dict:
+    """Einträge ohne leere Werte."""
     return {k: v for k, v in w.items() if v is not None}
 
 
 def _objekt_effekt_setzen(obj_fx: dict, k: str, v) -> None:
+    """Effekt am Objekt setzen oder entfernen."""
     if v is None or v is False:
         obj_fx.pop(k, None)
     else:
@@ -142,6 +144,7 @@ def _format_wert_setzen(fmt: dict, k: str, v) -> None:
 
 
 def _objekt_effekte_lesen(ed) -> dict:
+    """Effekte des gewählten Objekts."""
     z = ziel(ed)
     return dict(z[3].get("fx") or {}) if z else {}
 

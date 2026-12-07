@@ -18,11 +18,13 @@ AKZENT = QColor(Farbe.AKZENT_DUNKEL)
 
 
 class LinealH(LinealTabs, _Lineal):
+    """Waagrechtes Lineal mit Rändern, Einzügen und Tabstopps."""
     randGeaendert = Signal(str, float)             # "links"|"rechts", neuer Rand in mm
     einzugGeaendert = Signal(float, float, float)  # links, rechts, erste Zeile (mm)
     tabsGeaendert = Signal(list)                   # Tabstopps des Absatzes: [(mm ab der linken Textkante, Ausrichtung, Füllzeichen), …]
 
     def _einzuege(self):
+        """Einzüge in Millimetern."""
         links, rechts, erste = einzuege(self.e.absatzformat())
         return px_to_mm(links), px_to_mm(rechts), px_to_mm(erste)
 
@@ -47,6 +49,7 @@ class LinealH(LinealTabs, _Lineal):
                 "einzug_rechts": b - self.px(r), "blatt_links": x, "blatt_rechts": x + self.px(pg.width_mm), "pg": pg}
 
     def paintEvent(self, ev):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         c = self.farben()
@@ -98,6 +101,7 @@ class LinealH(LinealTabs, _Lineal):
         return None
 
     def mouseMoveEvent(self, ev):
+        """Reagiert auf Mausbewegungen."""
         if self._tab_zieh is not None:
             self.tab_ziehen(ev.position().x(), ev.position().y(), self._marken())
             return
@@ -110,6 +114,7 @@ class LinealH(LinealTabs, _Lineal):
         self.setCursor(Qt.SizeHorCursor if self._treffer(ev.position().x(), ev.position().y()) else Qt.ArrowCursor)
 
     def _mm(self, x, name):
+        """Millimeterwert zur Position."""
         pg = self.e.page
         mm = (x - self._x0()) / (px_je_mm() * self.e.zoom)
         l0 = pg.margin_left_mm
@@ -126,6 +131,7 @@ class LinealH(LinealTabs, _Lineal):
         return mm - l0 - l                  # erste Zeile relativ zum linken Einzug
 
     def mousePressEvent(self, ev):
+        """Reagiert auf das Drücken einer Maustaste."""
         if ev.button() == Qt.LeftButton:
             self._zieh = self._treffer(ev.position().x(), ev.position().y())
             self._wert = None
@@ -135,6 +141,7 @@ class LinealH(LinealTabs, _Lineal):
                 self.tab_druecken(ev.position().x(), ev.position().y(), self._marken())
 
     def mouseReleaseEvent(self, ev):
+        """Reagiert auf das Loslassen einer Maustaste."""
         if self._tab_zieh is not None:
             self.tabsGeaendert.emit(self.tab_loslassen())
             return

@@ -7,6 +7,7 @@ from filter.docx.docx_schreiber_hilfen import _Nicht
 
 
 class SchreiberNoten:
+    """Schreibt Fuß- und Endnoten sowie Kommentare in ein DOCX."""
     def _notenreferenz(self, para, marke: str, f: dict) -> None:
         """Das Notenzeichen im Text als Verweis auf die Fuß- oder Endnote (Text der Note steht in ``footnotes.xml`` bzw. ``endnotes.xml``)."""
         from docx.oxml import OxmlElement
@@ -48,6 +49,7 @@ class SchreiberNoten:
             self.d.part.relate_to(teil, rt)
 
     def _kommentare(self) -> None:
+        """Kommentare in den Kommentarteil schreiben."""
         geloest: list = []
         for kid, laeufe in self.kommentar_laeufe.items():
             k = self.dok.kommentare.get(kid)

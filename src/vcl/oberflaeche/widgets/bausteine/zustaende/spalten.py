@@ -26,6 +26,7 @@ class ZweiSpalter(QWidget):
     def __init__(self, links: QWidget, rechts: QWidget, *, breit_ab: int = BREITE_AB_ZWEISPALTER, links_breite: int | None = None,
                  oben: str = "links", breit_stretch: tuple[int, int] | None = None, gestapelt_stretch: tuple[int, int] = (0, 1),
                  raender_breit: tuple = RAND_KEIN, raender_gestapelt: tuple = RAND_KEIN, abstand: int = 0, parent: QWidget | None = None):
+        """Baut ZweiSpalter auf."""
         super().__init__(parent)
         if oben not in ("links", "rechts"):
             raise ValueError("oben: 'links' oder 'rechts'")
@@ -60,6 +61,7 @@ class ZweiSpalter(QWidget):
         self.angeordnet.emit(breit)
 
     def resizeEvent(self, e):
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         if self.breit_ab > 0:
             self.anordnen(self.width() >= self.breit_ab)

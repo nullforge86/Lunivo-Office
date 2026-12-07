@@ -10,21 +10,25 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def elemente() -> tuple[str, ...]:
+    """Zusatzelemente eines Diagramms."""
     return fest(_k.ELEMENTE)
 
 
 @cache
 def element_namen() -> Mapping[str, str]:
+    """Anzeigenamen der Zusatzelemente."""
     return fest(_k.ELEMENT_NAMEN)
 
 
 @cache
 def legenden_lagen() -> tuple[str, str, str, str]:
+    """Mögliche Lagen der Legende."""
     return fest(_k.LEGENDEN_LAGEN)
 
 
 @cache
 def standard_elemente() -> Mapping[str, bool]:
+    """Standardmäßig eingeschaltete Elemente."""
     return fest(_k.STANDARD_ELEMENTE)
 
 

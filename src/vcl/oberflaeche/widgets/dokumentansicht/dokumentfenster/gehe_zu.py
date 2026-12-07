@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import zeilenfeld
 
 class SuchenGeheZu:
     # ---- Aufbau: Gehe zu ---------------------------------------------------------------------------------------------------------
+    """Reiter „Gehe zu“."""
     def _bau_gehe_zu(self) -> QWidget:
+        """Reiter aufbauen."""
         w = QWidget(); v = _spalte("standard", w)
         self.elemente = QListWidget(); self.elemente.addItems(list(gehe_zu_elemente())); self.elemente.setCurrentRow(0)
         self.elemente.setAccessibleName("Gehe zu Element")
@@ -40,9 +42,11 @@ class SuchenGeheZu:
         return w
 
     def _element_gewaehlt(self, t: str) -> None:
+        """Beschriftung zum gewählten Element anpassen."""
         self.eingabe_titel.setText(gehe_zu_eingabe_titel(t)); self.gehe_meldung.clear()
 
     def gehe(self, richtung: int) -> None:
+        """Zum Ziel springen."""
         ed = self.get_editor()
         if ed is None:
             return

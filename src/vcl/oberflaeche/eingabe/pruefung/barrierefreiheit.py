@@ -8,18 +8,22 @@ from PySide6.QtGui import QColor
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
 def _hell(c: QColor) -> float:
+    """Relative Helligkeit einer Farbe."""
     def lin(v):
+        """Farbanteil linearisieren."""
         v /= 255
         return v / 12.92 if v <= 0.03928 else ((v + 0.055) / 1.055) ** 2.4
     return 0.2126 * lin(c.red()) + 0.7152 * lin(c.green()) + 0.0722 * lin(c.blue())
 
 
 def kontrast(vorne: QColor, hinten: QColor) -> float:
+    """Kontrastverhältnis zweier Farben."""
     a, b = _hell(vorne) + 0.05, _hell(hinten) + 0.05
     return max(a, b) / min(a, b)
 
 
 def _ueberschriften_funde(ebenen: list, woerter: int) -> list[str]:
+    """Befunde zur Überschriftengliederung."""
     funde: list[str] = []
     sprung = sum(1 for i in range(1, len(ebenen)) if ebenen[i] - ebenen[i - 1] > 1)
     if sprung:
@@ -31,12 +35,14 @@ def _ueberschriften_funde(ebenen: list, woerter: int) -> list[str]:
 
 
 def _link_fund(n: int) -> str:
+    """Befund zu wenig aussagekräftigen Verweistexten."""
     if n == 1:
         return "Ein Verweis heißt nur „hier“ oder „mehr“. Wer sich Verweise vorlesen lässt, hört das ohne Zusammenhang."
     return f"{n} Verweise heißen nur „hier“ oder „mehr“. Wer sich Verweise vorlesen lässt, hört das ohne Zusammenhang."
 
 
 def pruefe(editor) -> list[str]:
+    """Dokument auf Barrierefreiheit prüfen und Befunde liefern."""
     seite = QColor(editor.page.color or Farbe.WEISS)
     b = _bearbeiten.barrierefreiheit_befund(editor.kennung)                # das Dokument durchläuft das Framework; hier wird nur der Farbkontrast bewertet
     blass = sum(1 for farbe, marker in b.textfarben

@@ -13,6 +13,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class FormatInfo:
+    """Dateiformat: Endung, Name und ob Lesen und Schreiben möglich sind."""
     endung: str
     name: str
     lesen: bool
@@ -44,14 +45,17 @@ FORMATE: dict[str, FormatInfo] = {f.endung: f for f in (
 
 
 def finde(endung: str) -> FormatInfo | None:
+    """Format zur Endung; ``None``, wenn unbekannt."""
     return FORMATE.get((endung or "").lower())
 
 
 def lesbar() -> tuple[str, ...]:
+    """Endungen der lesbaren Formate."""
     return tuple(e for e, f in FORMATE.items() if f.lesen)
 
 
 def speicherbar() -> tuple[str, ...]:
+    """Endungen der speicherbaren Formate."""
     return tuple(e for e, f in FORMATE.items() if f.schreiben)
 
 

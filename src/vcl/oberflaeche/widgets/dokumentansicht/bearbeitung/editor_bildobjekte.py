@@ -10,6 +10,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import daten_lesen, dat
 
 
 class BildObjekteTeil:
+    """Bilder und Objekte im Editor."""
     @staticmethod
     def _png(img) -> bytes:
         """Die Bytes des Bildes fürs Dokument: ein Rasterbild aus einer Datei (JPEG, GIF …) bleibt im Original, sonst PNG."""
@@ -31,6 +32,7 @@ class BildObjekteTeil:
         png = self._png(bild)
 
         def f() -> bool:
+            """Freies Objekt einfügen und Kennung merken."""
             oid = _bearbeiten.aenderung_objekt_frei_einfuegen(self.kennung, art, breite, hoehe, png, dict(daten or {}), alt)
             if oid is not None:
                 ergebnis.append(oid)
@@ -110,6 +112,7 @@ class BildObjekteTeil:
         return oid is not None and self.ansicht._befehl(lambda: _bearbeiten.aenderung_objekt_ebene(self.kennung, oid, wohin))
 
     def objekt_loeschen(self) -> bool:
+        """Gewähltes Objekt löschen."""
         oid = self.ansicht.gewaehltes_objekt
         if oid is None:
             i = self.inline_gewaehlt()

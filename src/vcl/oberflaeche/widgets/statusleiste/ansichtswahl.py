@@ -10,9 +10,11 @@ from writer.statusleiste import ANSICHTSARTEN
 
 
 class Ansichtswahl(QObject):
+    """Knöpfe zur Wahl der Ansicht."""
     gewaehlt = Signal(str)                # Kennung der gewählten Ansicht
 
     def __init__(self, eltern: QObject | None = None):
+        """Baut Ansichtswahl auf."""
         super().__init__(eltern)
         self._gruppe = QButtonGroup(self)
         self._gruppe.setExclusive(True)

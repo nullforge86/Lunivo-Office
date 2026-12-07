@@ -10,7 +10,9 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import knopfzeile
 
 
 class BildGroesseDialog(PanelFaehig, QDialog):
+    """Dialog für die Bildgröße."""
     def __init__(self, breite_px: float, hoehe_px: float, parent=None):
+        """Baut BildGroesseDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Bildgröße")
         self.verh = (hoehe_px / breite_px) if breite_px else 1.0
@@ -26,12 +28,18 @@ class BildGroesseDialog(PanelFaehig, QDialog):
         lay = _spalte("standard", self); lay.addWidget(inhalt); lay.addWidget(bb)
 
     def _b(self, v):
+        """Höhe passend zur Breite nachführen."""
         if self.fest.isChecked() and not self._sperre:
             self._sperre = True; self.h.setValue(v * self.verh); self._sperre = False
 
     def _h(self, v):
+        """Breite passend zur Höhe nachführen."""
         if self.fest.isChecked() and not self._sperre and self.verh:
             self._sperre = True; self.b.setValue(v / self.verh); self._sperre = False
 
-    def breite_px(self): return self.b.value() * 96 / 25.4
-    def hoehe_px(self): return self.h.value() * 96 / 25.4
+    def breite_px(self):
+        """Gewählte Breite in Pixel."""
+        return self.b.value() * 96 / 25.4
+    def hoehe_px(self):
+        """Gewählte Höhe in Pixel."""
+        return self.h.value() * 96 / 25.4

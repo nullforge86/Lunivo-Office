@@ -11,6 +11,7 @@ from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
 
 
 def teile(daten: dict, aktionen: Mapping) -> dict[str, QWidget]:
+    """Bedienteile des Auswahlbereichs."""
     gebaut: dict[str, QWidget] = {name: _beschriftung(_t(stichwort)) for name, stichwort in daten["beschriftungen"].items()}
     gebaut["liste"] = QListWidget()
     gebaut["liste"].setMinimumHeight(HOEHE_LISTE_REITER)
@@ -19,6 +20,7 @@ def teile(daten: dict, aktionen: Mapping) -> dict[str, QWidget]:
 
 
 def _beschriftung(text: str) -> QLabel:
+    """Umbrechende Beschriftung."""
     zeile = QLabel(text)
     zeile.setWordWrap(True)
     return zeile

@@ -10,11 +10,13 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def nummerierungen() -> tuple[tuple[str, str, str], ...]:
+    """Nummerierungsarten."""
     return fest(_k.NUMMERIERUNGEN)
 
 
 @cache
 def stile() -> Mapping[str, tuple[str, bool, str, str]]:
+    """Listenstile mit Eigenschaften."""
     return fest(_k.STILE)
 
 

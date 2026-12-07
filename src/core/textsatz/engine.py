@@ -15,6 +15,7 @@ class FontSpec:
 
 @dataclass(frozen=True)
 class FontMetrics:
+    """Schriftmaße: Oberlänge, Unterlänge und Zeilenabstand."""
     ascent: float
     descent: float
     line_spacing: float
@@ -43,6 +44,7 @@ class TextLayoutEngine:
     """Schnittstelle. Umsetzungen überschreiben alle Methoden; die Basisklasse meldet das fehlende Stück, statt zu raten."""
 
     def font_metrics(self, font: FontSpec) -> FontMetrics:
+        """Schriftmaße der Schrift; jede Textmaschine setzt das um."""
         raise NotImplementedError
 
     def measure_text(self, text: str, font: FontSpec) -> float:

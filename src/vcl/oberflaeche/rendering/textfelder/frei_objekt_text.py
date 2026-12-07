@@ -1,3 +1,4 @@
+"""Textsatz in freien Objekten."""
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QImage, QLinearGradient, QPainter
 from vcl.oberflaeche.rendering.formen.bildbearbeitung import gespiegelt
@@ -82,12 +83,14 @@ class _Satz:
     hält den Satz unter einer Nummer, bis dieses Objekt endet. Hier stehen nur Maße und das fertige Bild."""
 
     def __init__(self, d: dict, laeufe: list[dict], b: float, h: float, farbe_ueber: str | None = None):
+        """Baut _Satz auf."""
         import weakref
         self._nummer = textfeld_setzen(d, laeufe, b, h, Farbe.TEXT_STANDARD, farbe_ueber)
         self._freigabe = weakref.finalize(self, textfeld_freigeben, self._nummer)
         self.farbe = textfeld_farbe(self._nummer)
 
     def zeilen_seite1(self) -> list:
+        """Zeilenrechtecke der ersten Seite."""
         return [Rechteck(*r) for r in textfeld_zeilen(self._nummer)]
 
     def text_hoehe(self) -> float:
@@ -95,6 +98,7 @@ class _Satz:
         return textfeld_hoehe(self._nummer)
 
     def malen(self, p: QPainter) -> None:
+        """Gesetzten Text zeichnen."""
         breite, hoehe = textfeld_blatt(self._nummer)
         seite_malen(p, breite, hoehe, lambda faktor: textfeld_bild(self._nummer, faktor))
 

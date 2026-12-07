@@ -17,6 +17,7 @@ DRUCK = [("Freier Druck", "frei"), ("Nur niedrige Auflösung", "niedrig"), ("Kei
 
 @dataclass
 class PdfWahl:
+    """Auswahl der Optionen für den PDF-Export."""
     pfad: str = ""
     bereich: str = "alles"            # alles · aktuell · markierung · seiten
     von: int = 1
@@ -52,6 +53,7 @@ def seiten(wahl: PdfWahl, aktuelle: int) -> tuple[int, int | None]:
 
 
 def lesezeichen(wahl: PdfWahl) -> dict | None:
+    """Gewählte Arten von Lesezeichen; ``None``, wenn keine."""
     was = {"ueberschriften": wahl.ueberschriften, "textmarken": wahl.textmarken, "andere": wahl.andere, "eigene": wahl.eigene}
     return was if any(was.values()) else None
 
@@ -66,6 +68,7 @@ def nur_markierung(dokument, auswahl):
         return kopie
 
     def ids(liste: list) -> None:
+        """Neue Kennungen für die Blöcke der Kopie vergeben."""
         for b in liste:
             b.id = kopie.neue_id()
             if isinstance(b, Absatz):

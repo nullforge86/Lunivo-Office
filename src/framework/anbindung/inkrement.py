@@ -7,6 +7,7 @@ from framework.schnittstellen.datentypen import fest
 
 
 def lohnt(laenge: int, von: int, bis: int) -> bool:
+    """Wahr, wenn sich eine schrittweise Verarbeitung des Bereichs lohnt."""
     return fest(_k.lohnt(laenge, von, bis))
 
 

@@ -23,6 +23,7 @@ from vcl.oberflaeche.widgets.bausteine.symbole import raster_symbol
 def textkachel(text: str, pixel: int = 17) -> Callable:
     """Zeichenfunktion für eine Kachel, die nur ein Zeichen oder kurzes Wort zeigt (Symbole, Einheiten)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Textkachel zeichnen."""
         schrift = p.font(); schrift.setPixelSize(pixel if len(text) == 1 else max(SCHRIFT_RASTER_TEXT_MIN_PX, pixel - SCHRIFT_RASTER_TEXT_ABZUG_PX)); p.setFont(schrift)
         p.setPen(QApplication.palette().text().color()); p.drawText(r, Qt.AlignCenter, text)
     return f
@@ -33,6 +34,7 @@ def zeilenkachel(bild, titel: str, angaben: list[str] = (), spalten: int = 1, bi
     auf Wunsch zweispaltig (Ränder: „Oben: 25 mm   Unten: 25 mm“). Für ``RasterAuswahl`` mit ``spalten=1``.
     ``titel_fett=False``: Zeilen ohne Angaben, deren Titel der ganze Text ist (Varianten eines Diagrammelements)."""
     def f(p: QPainter, r: QRectF) -> None:
+        """Zeilenkachel mit Bild zeichnen."""
         if bild is not None:
             bild(p, QRectF(r.left() + 2, r.top() + 4, bild_breite, r.height() - 8))
         x = r.left() + bild_breite + 12
@@ -81,6 +83,7 @@ class RasterAuswahl(MenueListe):
         self.widget(self._fuss_v.parentWidget() if self._rollen else self._wid)
 
     def _rollen_masse(self) -> None:
+        """Größe des Rollbereichs bestimmen."""
         inhalt = self._wid.sizeHint()
         fuss = sum(k.sizeHint().height() + self._fuss_v.spacing() for k in self._fuss_eingerechnet)      # eingerechnete Fußzeilen zählen zur Höhe der Galerie
         self._rollen.setFixedSize(inhalt.width() + self._rollen.verticalScrollBar().sizeHint().width() + RASTER_ROLLE_ZUGABE,
@@ -166,5 +169,6 @@ class RasterAuswahl(MenueListe):
         self.adjustSize()
 
     def _klick(self, schluessel: str) -> None:
+        """Wahl melden und schließen."""
         self.gewaehlt.emit(schluessel)
         self.close()

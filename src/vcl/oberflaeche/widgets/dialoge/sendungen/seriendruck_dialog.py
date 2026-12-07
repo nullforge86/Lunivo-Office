@@ -14,7 +14,9 @@ from vcl.oberflaeche.widgets.dialoge.sendungen.dialog_hilfen import ok_zeile
 
 
 class SeriendruckDialog(PanelFaehig, QDialog):
+    """Dialog Seriendruck."""
     def __init__(self, parent, felder: list[str], gespeichert: str):
+        """Baut SeriendruckDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Seriendruck")
         self.resize(*GROESSE_FENSTER_SENDUNG)
@@ -31,6 +33,7 @@ class SeriendruckDialog(PanelFaehig, QDialog):
         v.addWidget(ok_zeile(self, "Briefe erzeugen"))
 
     def _laden(self):
+        """Empfängerliste laden."""
         pfad, _ = Dateifenster.getOpenFileName(self, "Empfängerliste", "", "Tabellen (*.csv *.txt *.tsv);;Alle Dateien (*)")
         if pfad:
             for enc in ("utf-8-sig", "cp1252"):

@@ -11,7 +11,9 @@ from .titelmenue import bereichstitel
 
 
 class BereichSeite(QWidget):
+    """Basisklasse einer Bereichsseite."""
     def __init__(self, leiste, schluessel: str):
+        """Baut BereichSeite auf."""
         super().__init__()
         v = spalte("kein", self)
         stretch = QWidget(); stretch.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Preferred)

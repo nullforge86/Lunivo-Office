@@ -34,6 +34,7 @@ class BandSchnellzugriffBaustein:
         k.customContextMenuRequested.connect(lambda _p, s=sym: self.b.symbolTauschen(None, s))
 
     def _schnellzugriff(self):
+        """Schnellzugriffsleiste bauen."""
         liste = self.SCHNELL if self._schnell_wahl is None else [e for e in self.SCHNELL_ALLE if e[2] in self._schnell_wahl]
         for sym, name, aktion in liste:
             k = werkzeugknopf("standard", symbol=sym, symbolgroesse="mittel", symbolfarbe=kopf_symbolfarbe(), symbol_einpassen=True,

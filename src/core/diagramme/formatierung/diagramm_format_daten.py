@@ -41,6 +41,7 @@ def fuell_dict(f) -> dict | None:
 
 
 def ist_keine(f) -> bool:
+    """Wahr, wenn ausdrücklich keine Füllung gewählt ist."""
     return f == "" or (isinstance(f, dict) and f.get("art") == "keine")
 
 
@@ -73,6 +74,7 @@ def strich_schluessel(art: str | None) -> str:
 
 
 def linie_keine(linie) -> bool:
+    """Wahr, wenn ausdrücklich keine Linie gewählt ist."""
     return isinstance(linie, dict) and bool(linie.get("keine"))
 
 
@@ -92,6 +94,7 @@ def textwinkel(t: dict | None) -> float:
 
 
 def effekt_von(t: dict | None) -> dict:
+    """Effekte aus dem Textformat; leer, wenn keine gesetzt sind."""
     return (t or {}).get("effekt") or {}
 
 

@@ -18,6 +18,7 @@ from vcl.oberflaeche.widgets.seitenleisten.panel.zusatz_panel import zusatz_knop
 class SchreibhilfeFormat:
     # ---- Bereich „Formatierung“: ein Register für Texteffekte, Objekt (Bild, Form …) und Diagrammteil ---------------------------------
     # schluessel -> (Modul, Panel-Klasse, Menütext, Signale des Panels). Ein neues Panel = ein Eintrag hier.
+    """Formatpanels in der Seitenleiste."""
     FORMATE = {
         "texteffekte": (TexteffektPanel, "Texteffekte formatieren", ("geaendert",)),
         "objekt": (ObjektFormatPanel, "Objekt formatieren", ("geaendert", "bild_gewuenscht")),
@@ -27,9 +28,11 @@ class SchreibhilfeFormat:
     }
 
     def _format_zustand(self) -> dict:
+        """Gebaute Formatpanels."""
         return self.__dict__.setdefault("_format_zustand_", {})
 
     def format_panel(self, schluessel: str):
+        """Panel zum Schlüssel."""
         z = self._format_zustand().get(schluessel)
         return z[0] if z else None
 
@@ -79,6 +82,7 @@ class SchreibhilfeFormat:
         self.zeige_bereich(zustand[schluessel][2])
 
     def format_sichtbar(self, schluessel: str) -> bool:
+        """Wahr, wenn das Panel sichtbar ist."""
         z = self._format_zustand().get(schluessel)
         return z is not None and self.stapel.currentIndex() == z[2] and not self.isHidden()
 
@@ -93,12 +97,15 @@ class SchreibhilfeFormat:
 
     # Die bisherigen Namen bleiben als dünne Aufrufer.
     def zeige_texteffekte(self, werte: dict, anwenden) -> None:
+        """Texteffektpanel zeigen."""
         self.zeige_format("texteffekte", werte, geaendert=anwenden)
 
     def texteffekte_sichtbar(self) -> bool:
+        """Wahr, wenn die Texteffekte sichtbar sind."""
         return self.format_sichtbar("texteffekte")
 
     def aktualisiere_texteffekte(self, werte: dict) -> None:
+        """Texteffekte nachführen."""
         self.aktualisiere_format("texteffekte", werte)
 
     def zeige_objektformat(self, werte: dict, anwenden, reiter: int = 0, bild_wunsch=None) -> None:
@@ -111,22 +118,28 @@ class SchreibhilfeFormat:
         self.zeige_format("bildalt", werte, geaendert=anwenden)
 
     def objektformat_sichtbar(self) -> bool:
+        """Wahr, wenn das Objektformat sichtbar ist."""
         return self.format_sichtbar("objekt")
 
     def aktualisiere_objektformat(self, werte: dict) -> None:
+        """Objektformat nachführen."""
         self.aktualisiere_format("objekt", werte)
 
     def zeige_diagrammformat(self, werte: dict, anwenden, alt_anwenden, bild_wunsch=None, teil_wunsch=None, dekor_anwenden=None) -> None:
+        """Diagrammpanel zeigen."""
         self.zeige_format("diagramm", werte, geaendert=anwenden, alt_geaendert=alt_anwenden, dekorativ_geaendert=dekor_anwenden,
                           bild_gewuenscht=bild_wunsch, teil_gewaehlt=teil_wunsch)
 
     def diagrammformat_sichtbar(self) -> bool:
+        """Wahr, wenn das Diagrammformat sichtbar ist."""
         return self.format_sichtbar("diagramm")
 
     def aktualisiere_diagrammformat(self, werte: dict) -> None:
+        """Diagrammformat nachführen."""
         self.aktualisiere_format("diagramm", werte)
 
     def zeige_smartartformat(self, werte: dict, anwenden, bild_wunsch=None) -> None:
+        """SmartArt-Panel zeigen."""
         self.zeige_format("smartart", werte, geaendert=anwenden, bild_gewuenscht=bild_wunsch)
 
     def _format_schliessen(self) -> None:

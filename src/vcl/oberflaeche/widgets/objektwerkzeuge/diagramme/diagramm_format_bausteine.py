@@ -26,6 +26,7 @@ _OHNE = object()                                       # „Bildfüllung ohne Bi
 
 
 def _optionen_name(teil: str) -> str:
+    """Überschrift der Optionen zum Teil."""
     if teil.startswith("reihe_"):
         return "Reihe Optionen"
     if teil.startswith("legendeneintrag_"):
@@ -35,10 +36,12 @@ def _optionen_name(teil: str) -> str:
 
 
 def _text_teil(teil: str) -> bool:
+    """Wahr, wenn der Teil Text enthält."""
     return teil in TEXT_TEILE or teil.startswith("legendeneintrag_")
 
 
 def _combo(eintraege) -> QComboBox:
+    """Auswahlfeld aus Paaren."""
     c = Auswahlfeld()
     for k, n in eintraege:
         c.addItem(n, k)
@@ -48,6 +51,7 @@ def _combo(eintraege) -> QComboBox:
 def _strich_zeichner(art: str):
     """Zeichner für ``StrichAuswahl``: ein Strich der Strichart ``art`` über die Breite (schwarz)."""
     def z(p, r, farbe):
+        """Strichart zeichnen."""
         pen = F.stift({"art": art, "breite": 1.6, "farbe": farbe.name()}); pen.setColor(farbe); p.setPen(pen)
         p.drawLine(QPointF(r.left(), r.center().y()), QPointF(r.right(), r.center().y()))
     return z
@@ -56,6 +60,7 @@ def _strich_zeichner(art: str):
 def _kombi_zeichner(form: str):
     """Zeichner für ``StrichAuswahl``: eine Linie des kombinierten Typs ``form`` (Flächen aus ``textfx._kontur_pfade``)."""
     def z(p, r, farbe):
+        """Kombinationslinie zeichnen."""
         pf = QPainterPath(); pf.moveTo(r.left(), r.center().y()); pf.lineTo(r.right(), r.center().y())
         p.setPen(Qt.NoPen); p.setBrush(farbe)
         for fl in X.kontur_pfade(pf, 3.0, form):
@@ -64,6 +69,7 @@ def _kombi_zeichner(form: str):
 
 
 def _still(x, wert, setter: str = "setValue") -> None:
+    """Wert ohne Signale setzen."""
     x.blockSignals(True); getattr(x, setter)(wert); x.blockSignals(False)
 
 
@@ -72,6 +78,7 @@ class _AutoWert(QWidget):
     geaendert = Signal()
 
     def __init__(self, vorgabe: float = 0.0):
+        """Baut _AutoWert auf."""
         super().__init__()
         h = _reihe("standard", self)
         self.auto = haken("standard", "Auto", an=True)
@@ -82,9 +89,11 @@ class _AutoWert(QWidget):
         self.feld.valueChanged.connect(lambda *_: self.geaendert.emit())
 
     def wert(self) -> float | None:
+        """Wert; ``None`` bei Automatik."""
         return None if self.auto.isChecked() else self.feld.value()
 
     def setze(self, w: float | None) -> None:
+        """Wert setzen."""
         for x in (self.auto, self.feld):
             x.blockSignals(True)
         self.auto.setChecked(w is None); self.feld.setEnabled(w is not None)

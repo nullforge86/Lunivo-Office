@@ -17,6 +17,7 @@ KEIN = "keine"
 
 
 def _fuellung(text) -> tuple | None:
+    """Füllfarbe aus ``#``-Farbtext; ``None`` sonst."""
     return rgba(text) if isinstance(text, str) and text.startswith("#") else None
 
 
@@ -34,6 +35,7 @@ def _kante(angabe) -> tuple | None:
 
 
 def _linie(b: RenderTarget, k: str, r: Rect, farbe: str, breite: float, art: str) -> None:
+    """Rahmenlinie einer Kante (t, b, l, r) zeichnen."""
     x1, y1, x2, y2 = {"t": (r.x, r.y, r.right, r.y), "b": (r.x, r.bottom, r.right, r.bottom),
                       "l": (r.x, r.y, r.x, r.bottom), "r": (r.right, r.y, r.right, r.bottom)}[k]
     zeichne_linie(b, farbe, breite / PX_JE_PT, art, x1, y1, x2, y2, PX_JE_PT)

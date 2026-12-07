@@ -16,27 +16,33 @@ class ReiterZustandMixin:
 
     # ==== Hilfen ====================================================================
     def current_tab(self) -> DocumentTab | None:
+        """Aktueller Dokumentreiter."""
         w = self.tabs.currentWidget()
         return w if isinstance(w, DocumentTab) else None
 
     def current_editor(self) -> DocumentEditor | None:
+        """Editor des aktuellen Reiters."""
         t = self.current_tab()
         return t.editor if t else None
 
     def _ed(self, fn):
+        """Funktion auf den aktuellen Editor anwenden."""
         self.vorschau.ende()
         e = self.current_editor()
         if e is not None:
             fn(e)
 
     def _doc_tabs(self) -> list[DocumentTab]:
+        """Alle Dokumentreiter."""
         return [self.tabs.widget(i) for i in range(self.tabs.count())
                 if isinstance(self.tabs.widget(i), DocumentTab)]
 
     def _tab_title(self, tab: DocumentTab) -> str:
+        """Titel des Reiters."""
         return tab.title
 
     def _update_tab_titles(self):
+        """Reitertitel aktualisieren."""
         for i in range(self.tabs.count()):
             w = self.tabs.widget(i)
             if isinstance(w, DocumentTab):
@@ -46,10 +52,12 @@ class ReiterZustandMixin:
         self._update_window_title()
 
     def _update_window_title(self):
+        """Fenstertitel aktualisieren."""
         t = self.current_tab()
         self.setWindowTitle(f"{self._tab_title(t)} — Lunivo Writer" if t else "Lunivo Writer")
 
     def _tab_changed(self, _i):
+        """Oberfläche nach dem Reiterwechsel anpassen."""
         t = self.current_tab()
         self._refresh_ui()
         self.ki.kontext_pruefen()
@@ -58,6 +66,7 @@ class ReiterZustandMixin:
             t.editor._recount()
 
     def _refresh_ui(self):
+        """Oberfläche an den Zustand anpassen."""
         has = self.current_tab() is not None
         self.docs.stack.setCurrentWidget(self.current_tab() if has else self.leer)
         self.band.aktualisieren(has)
@@ -70,6 +79,7 @@ class ReiterZustandMixin:
         self.assistant.attach(self.current_editor())
 
     def _connect_tab(self, tab: DocumentTab):
+        """Signale des Editors verbinden."""
         e = tab.editor
         e.zoomChanged.connect(lambda f, ed=e: ed is self.current_editor() and self._zoom_anzeigen(f))
         e.formatChanged.connect(self._sync_later)
@@ -126,6 +136,7 @@ class ReiterZustandMixin:
             f["stil"].activated.connect(lambda _: self.stil_anwenden(f["stil"].currentText()))
 
     def stil_anwenden(self, name: str):
+        """Formatvorlage anwenden."""
         name = "Standard" if name == "Fließtext" else name
         self._ed(lambda e: e.formatvorlage_anwenden(name))
 
@@ -150,8 +161,10 @@ class ReiterZustandMixin:
         self._ed(lambda e: (e.schriftgroesse_setzen(pt), e.fokus_setzen()))
 
     def _schrift_gewaehlt(self, index: int = -1, name: str = "font"):
+        """Gewählte Schrift aus dem Feld anwenden."""
         feld = self.band.felder[name]
         self.schrift_anwenden(feld.itemText(index) if index >= 0 else feld.schrift())
 
     def _size_chosen(self, name: str = "groesse"):
+        """Gewählte Schriftgröße aus dem Feld anwenden."""
         self.groesse_anwenden(self.band.felder[name].currentText())

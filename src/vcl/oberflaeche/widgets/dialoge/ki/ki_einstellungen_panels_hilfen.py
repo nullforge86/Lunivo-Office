@@ -14,10 +14,12 @@ class _NetzLauf(QRunnable):
     """Ein Netzaufruf der Sprachpakete im Hintergrund; das Ergebnis kommt als Signal zurück."""
 
     def __init__(self, sender, funktion, *args):
+        """Baut _NetzLauf auf."""
         super().__init__()
         self.sender, self.funktion, self.args = sender, funktion, args
 
     def run(self) -> None:
+        """Netzabfrage ausführen und das Ergebnis melden."""
         try:
             erg = self.funktion(*self.args)
         except Exception as e:                     # nie den Thread mit Ausnahme beenden
@@ -29,6 +31,7 @@ class _NetzLauf(QRunnable):
 
 
 class _NetzSender(QObject):
+    """Signale der Netzabfragen."""
     fertig = Signal(object)
 
 
@@ -36,6 +39,7 @@ class OfflineSprachen(QWidget):
     """„Offline-Sprachen“: installierte Richtungen der lokalen Übersetzung und das Nachladen weiterer Sprachpakete (nur auf Klick, im Hintergrund)."""
 
     def __init__(self):
+        """Baut OfflineSprachen auf."""
         super().__init__()
         self._pool = QThreadPool(self)
         self._sender = _NetzSender(self)
@@ -55,21 +59,25 @@ class OfflineSprachen(QWidget):
         self.aktualisieren()
 
     def aktualisieren(self) -> None:
+        """Installierte Sprachpakete anzeigen."""
         r = argos.argos_installierte_richtungen()                       # lokal, kein Netz
         self.installiert.setText("Installiert: " + ", ".join(x.name for x in r) if r else
                                  "Keine Sprachpakete gefunden. Deutsch ↔ Englisch gehört zum Programm; weitere Sprachen laden Sie bei Bedarf.")
 
     def _sperren(self, an: bool) -> None:
+        """Bedienung während einer Abfrage sperren."""
         self.laden.setEnabled(not an)
         for b in self.auswahl.findChildren(QPushButton):
             b.setEnabled(not an)
 
     def _verfuegbare_holen(self) -> None:
+        """Verfügbare Sprachpakete abfragen."""
         self._modus = "liste"; self._sperren(True)
         self.stand.setText("Verfügbare Sprachen werden aus dem Internet abgefragt …")
         self._pool.start(_NetzLauf(self._sender, argos.argos_verfuegbare_richtungen))
 
     def _herunterladen(self, von: str, nach: str, name: str, mb) -> None:
+        """Sprachpaket nach Rückfrage laden."""
         gr = f" (ca. {mb} MB)" if mb else ""
         if QMessageBox.question(self, "Sprachpaket laden", f"„{name}“{gr} jetzt aus dem Internet herunterladen und installieren?") != QMessageBox.Yes:
             return

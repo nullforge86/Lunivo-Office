@@ -78,4 +78,5 @@ def absatz_freigeben(absatz_element, nummer: int) -> None:
 
 
 def ist_freigegeben(absatz_element) -> bool:
+    """Wahr, wenn der Absatz für alle Benutzer freigegeben ist."""
     return any(p.get(qn("w:edGrp")) == "everyone" for p in absatz_element.findall(qn("w:permStart")))

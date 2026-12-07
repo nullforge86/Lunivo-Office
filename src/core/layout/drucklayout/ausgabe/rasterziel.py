@@ -21,9 +21,11 @@ from core.layout.drucklayout.ausgabe.rasterbilder import RasterBilder
 
 
 class RasterZiel(RasterFlaeche, RasterPfade, RasterBilder, TextAusKern, RenderBackend):
+    """Zeichenziel, das auf eine Pixelfläche zeichnet (Pfade, Bilder, Text)."""
     glyphen_aus_kern = False                                                  # Text kommt als Glyphenpfade (``zeichne_text``)
 
     def __init__(self, engine, breite_px: float, hoehe_px: float, massstab: float = 1.0, papier: tuple = (255, 255, 255, 255)):
+        """Pixelfläche mit Maßstab und Papierfarbe anlegen."""
         self.engine = engine
         self.b, self.h = max(1, round(breite_px * massstab)), max(1, round(hoehe_px * massstab))
         self.px = bytearray(bytes(papier) * (self.b * self.h))
@@ -35,10 +37,12 @@ class RasterZiel(RasterFlaeche, RasterPfade, RasterBilder, TextAusKern, RenderBa
         self.hinweise: list[str] = []
 
     def als_rgba(self) -> tuple[int, int, bytes]:
+        """Breite, Höhe und RGBA-Bytes der Fläche."""
         return self.b, self.h, bytes(self.px)
 
     # ---- Bilder ----
     def _bild(self, daten: bytes, ziel_breite: float):
+        """Bild dekodieren, auf die Zielbreite abgestuft; Ergebnisse werden gemerkt."""
         gruppe = 0 if ziel_breite <= 0 else min(4, max(0, int(math.log2(max(1.0, ziel_breite / 64.0)))))
         schluessel = (hashlib.sha1(daten).hexdigest(), gruppe)
         if schluessel not in self._bilder:
@@ -70,6 +74,7 @@ def _vektor(daten: bytes, ziel_breite: float | None):
 
 
 def bild_dekodieren(daten: bytes, ziel_breite: float | None = None):
+    """Bild (PNG, JPEG, …) in Pixel dekodieren; ``None``, wenn es nicht lesbar ist."""
     if daten[:8] != b"\x89PNG\r\n\x1a\n" and daten[:2] != b"\xff\xd8":
         try:
             erg = _vektor(daten, ziel_breite)

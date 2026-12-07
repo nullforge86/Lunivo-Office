@@ -29,14 +29,17 @@ class ImageObject:
 
     @property
     def format(self) -> str | None:
+        """Bildformat der Daten; ``None`` ohne Daten."""
         return format_erkennen(self.data) if self.data else None
 
     @property
     def placeholder(self) -> bool:
+        """Wahr, wenn das Bild nur ein Platzhalter ohne Daten ist."""
         return not self.data
 
     @property
     def pixel_size(self) -> tuple[float, float] | None:
+        """Pixelmaße des Bildes; ``None`` ohne Daten."""
         return masse(self.data) if self.data else None
 
     def scaled_to_width(self, b: float) -> "ImageObject":

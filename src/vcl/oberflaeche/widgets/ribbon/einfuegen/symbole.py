@@ -5,6 +5,7 @@ from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl, textkachel
 
 
 class EinfuegenSymbole:
+    """Befehle „Symbole“ des Reiters „Einfügen“."""
     def sonderzeichen(self, k=None):
         """Fenster „Symbol“ (Weitere Symbole …) in der Seitenleiste; „Einfügen“ setzt das Zeichen an die Schreibmarke."""
         e = self.ed
@@ -46,6 +47,7 @@ class EinfuegenSymbole:
         belegt: dict[str, str] = {}
 
         def auffrischen():
+            """Zuletzt verwendete Symbole zeigen."""
             zuletzt = self._symbole_zuletzt()
             belegt.clear()
             for i in range(self.ZULETZT_ANZAHL):
@@ -61,20 +63,25 @@ class EinfuegenSymbole:
         return m
 
     def _symbole_zuletzt(self) -> list[str]:
+        """Zuletzt verwendete Symbole."""
         return self._symbol_daten().zuletzt()
 
     def _symbol_merken(self, z: str) -> None:
+        """Symbol als verwendet merken."""
         self._symbol_daten().merken(z)
 
     def _symbol_einfuegen(self, z: str) -> None:
+        """Symbol einfügen."""
         if self.ed:
             self.ed.klartext_einfuegen(z)
             self._symbol_merken(z)
 
     def symbol(self, k=None):
+        """Bedienaktion »symbol«."""
         self._popup(self.menue_symbolKlappe())
 
     def zahl(self, k=None):
+        """Bedienaktion »zahl«."""
         if not self.ed:
             return
         d = ZahlDialog(self.w)

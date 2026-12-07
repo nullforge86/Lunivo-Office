@@ -5,6 +5,7 @@ from .katalog import BEREICHE, Bereich
 
 
 def bereich(schluessel: str) -> Bereich:
+    """Bereich der Randleiste zum Schlüssel."""
     return next(b for b in BEREICHE if b.schluessel == schluessel)
 
 

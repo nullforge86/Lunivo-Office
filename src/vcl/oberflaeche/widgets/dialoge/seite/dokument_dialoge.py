@@ -1,3 +1,4 @@
+"""Dialoge zu Seite, Kopf- und Fußzeile."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.interaktion import haken_haken as haken
 from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf
@@ -12,7 +13,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 
 
 class PageSetupDialog(PanelFaehig, QDialog):
+    """Dialog Seite einrichten."""
     def __init__(self, page, parent=None):
+        """Baut PageSetupDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Seite einrichten")
         self.page = page.copy()
@@ -37,6 +40,7 @@ class PageSetupDialog(PanelFaehig, QDialog):
         lay = _spalte("standard", self); lay.addWidget(inhalt); lay.addWidget(bb)
 
     def result_page(self):
+        """Seiteneinstellung aus den Feldern."""
         p = self.page
         if self.paper.currentText() in paper_mm():
             p.width_mm, p.height_mm = sorted(paper_mm()[self.paper.currentText()])
@@ -49,6 +53,7 @@ class PageSetupDialog(PanelFaehig, QDialog):
         return p
 
     def accept(self) -> None:
+        """Ränder prüfen und übernehmen."""
         p = self.result_page()
         if p.margin_left_mm + p.margin_right_mm >= p.width_mm - 20 or \
                 p.margin_top_mm + p.margin_bottom_mm >= p.height_mm - 20:
@@ -59,7 +64,9 @@ class PageSetupDialog(PanelFaehig, QDialog):
 
 
 class HeaderFooterDialog(PanelFaehig, QDialog):
+    """Dialog für Kopf- und Fußzeile."""
     def __init__(self, title: str, hf, parent=None):
+        """Baut HeaderFooterDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(title)
         self.text = QPlainTextEdit(hf.text)
@@ -86,6 +93,7 @@ class BildZuschneidenDialog(PanelFaehig, QDialog):
     """„Bild zuschneiden“: wie viele Bildpunkte links, oben, rechts und unten abgeschnitten werden."""
 
     def __init__(self, parent):
+        """Baut BildZuschneidenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Bild zuschneiden")
         v = _spalte("standard", self)

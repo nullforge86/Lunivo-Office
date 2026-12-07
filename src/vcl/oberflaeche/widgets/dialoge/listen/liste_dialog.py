@@ -1,3 +1,4 @@
+"""Vorgaben für Aufzählungen und Nummerierungen."""
 from __future__ import annotations
 from PySide6.QtCore import QSize, Qt
 from PySide6.QtGui import QIcon
@@ -18,4 +19,5 @@ def aufzaehlungen() -> list:
 
 
 def nummerierungen() -> list:
+    """Vorgefertigte Nummerierungen."""
     return [liste(*n) for n in L_nummerierungen()]

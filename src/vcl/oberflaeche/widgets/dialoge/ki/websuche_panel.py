@@ -16,6 +16,7 @@ class WebsuchePanel(QWidget):
     """Websuche für den KI-Chat: Anbieter, Adresse oder Schlüssel, Zahl der Treffer. Ein: die Frage geht an den Suchanbieter."""
 
     def __init__(self, konfig):
+        """Baut WebsuchePanel auf."""
         super().__init__()
         from PySide6.QtWidgets import QCheckBox, QSpinBox
         self.k = konfig
@@ -43,10 +44,12 @@ class WebsuchePanel(QWidget):
         v.addWidget(t, 0, Qt.AlignLeft); v.addWidget(self.stand); v.addStretch(1)
 
     def werte(self) -> dict:
+        """Einstellungen der Websuche."""
         return {"an": self.an.isChecked(), "anbieter": self.anbieter.currentData(), "url": self.url.text().strip(),
                 "schluessel": self.schluessel.text().strip(), "anzahl": self.anzahl.value()}
 
     def _testen(self) -> None:
+        """Websuche testen."""
         try:
             t = W.websuche("Lunivo Writer", **self.werte())
             self.stand.setText(f"Verbunden — {len(t)} Treffer.")
@@ -54,4 +57,5 @@ class WebsuchePanel(QWidget):
             self.stand.setText(f"Nicht erreichbar: {getattr(e, 'reason', e)}")
 
     def uebernehmen(self) -> None:
+        """Einstellungen speichern."""
         self.k.websuche_setzen(**self.werte())

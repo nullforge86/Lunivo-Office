@@ -7,7 +7,9 @@ from writer.werte import unveraenderlich
 
 
 def bildeffekte_abschluesse() -> tuple[tuple[str, str], ...]:
+    """Liefert bildeffekte abschluesse als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(befehle.ABSCHLUSS)
 
 def vorgabe() -> EffektDaten:
+    """Reicht ``vorgabe`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return befehle.vorgabe()

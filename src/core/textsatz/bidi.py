@@ -14,10 +14,12 @@ NEUTRAL = ("B", "S", "WS", "ON", "LRE", "RLE", "LRO", "RLO", "PDF", "LRI", "RLI"
 
 
 def klassen(text: str) -> list:
+    """Bidi-Klassen der Zeichen."""
     return [unicodedata.bidirectional(c) or "L" for c in text]
 
 
 def hat_rechts_nach_links(text: str) -> bool:
+    """Wahr, wenn der Text Zeichen einer Rechts-nach-links-Schrift enthält."""
     return any(unicodedata.bidirectional(c) in STARK_RECHTS for c in text)
 
 
@@ -84,6 +86,7 @@ def ebenen(text: str, richtung: str | None = None):
             t[i] = "L"
     # N1/N2: neutrale Folgen zwischen gleichen Richtungen nehmen sie an, sonst die Basisrichtung
     def richtung_von(k: str) -> str:
+        """Grundrichtung zur Bidi-Klasse."""
         return "R" if k in ("R", "EN", "AN") else "L"
     i = 0
     while i < n:

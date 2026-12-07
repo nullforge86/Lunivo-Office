@@ -6,7 +6,9 @@ from vcl.oberflaeche.widgets.dialoge.einfuegen import WasserzeichenDialog
 
 
 class SeitenhintergrundAktionen:
+    """Bedienaktionen des Reiters „Seitenhintergrund“."""
     def _seite_aendern(self, **felder):
+        """Seiteneigenschaften ändern."""
         e = self.ed
         if not e:
             return
@@ -16,10 +18,12 @@ class SeitenhintergrundAktionen:
         e.seiteneinrichtung_geaendert(pg)
 
     def seitenfarbe(self, k=None):
+        """Bedienaktion »seitenfarbe«."""
         m = self.menue_seitenfarbe()
         self._popup(m)
 
     def wasserzeichen(self, k=None):
+        """Bedienaktion »wasserzeichen«."""
         if not self.ed:
             return
         e = self.ed
@@ -49,10 +53,12 @@ class SeitenhintergrundAktionen:
         e.ansicht.update()
 
     def seitenrahmen(self, k=None):
+        """Bedienaktion »seitenrahmen«."""
         if not self.ed:
             return
         self.absatzRahmen(seite="seitenrand")                       # dasselbe Fenster, Reiter Seitenrand
 
     def netzlinien(self, k=None):
+        """Bedienaktion »netzlinien«."""
         if self.ed:
             self.ed.gitter_setzen(not self.ed.gitter)

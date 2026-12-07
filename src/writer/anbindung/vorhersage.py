@@ -10,12 +10,15 @@ from writer.werte import eigene_kopie
 
 @cache
 def empfaenger():
+    """Liefert empfaenger als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_empfaenger())
 
 
 def faengt_an_mit(anfang: str, hoechstens: int = 8, gelernt: Mapping | None = None, thema: frozenset = frozenset()) -> Sequence[str]:
+    """Wörter für Eingabevorschläge, die mit dem Anfang beginnen."""
     return eigene_kopie(_fw_faengt_an_mit(anfang, hoechstens, gelernt, thema))
 
 
 def thema_woerter(name: str) -> frozenset:
+    """Liefert thema woerter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_thema_woerter(name))

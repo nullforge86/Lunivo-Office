@@ -9,9 +9,11 @@ from writer.werte import eigene_kopie
 
 @cache
 def aufzaehlungen():
+    """Liefert aufzaehlungen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_aufzaehlungen())
 
 
 @cache
 def listen_ebenen():
+    """Liefert listen ebenen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_listen_ebenen())

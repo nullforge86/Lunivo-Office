@@ -8,6 +8,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import verknuepfen, loe
 
 
 class TextToolsVerknuepfung:
+    """Befehle „Verknuepfung“ des Reiters „Textwerkzeuge“."""
     def ttFormatUebertragen(self, k=None):
         """Format des markierten WordArt/Textfelds (Schrift, Auszeichnungen, Farben, Effekte, Form) aufnehmen; beim nächsten markierten Objekt
         denselben Knopf noch einmal drücken, dann wird es übertragen."""
@@ -46,6 +47,7 @@ class TextToolsVerknuepfung:
         m = MenueListe()
 
         def fuellen():
+            """Menü der Textfeldverknüpfung füllen."""
             m.clear()
             ist = self.tt_art() == "textfeld"
             felder = self._tt_felder() if ist and not (ist_verknuepft(self.ed.kennung, self.ed._frei_sel) and
@@ -68,6 +70,7 @@ class TextToolsVerknuepfung:
         self.w._sync_format()
 
     def ttVerknuepfungLoesen(self, k=None):
+        """Bedienaktion »tt Verknuepfung Loesen«."""
         if self.tt_art() != "textfeld" or not loesen(self.ed, self.ed._frei_sel):
             self.w.lbl_msg.setText("Bitte zuerst ein verknüpftes Textfeld markieren.")
             return
@@ -83,6 +86,7 @@ class TextToolsVerknuepfung:
         return m
 
     def ttTextBearbeiten(self, k=None):
+        """Bedienaktion »tt Text Bearbeiten«."""
         art = self.tt_art()
         if art == "textfeld":
             self.textfeldBearbeiten()

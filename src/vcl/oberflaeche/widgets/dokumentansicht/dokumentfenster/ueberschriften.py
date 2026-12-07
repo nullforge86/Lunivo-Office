@@ -13,7 +13,9 @@ from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_label
 
 class NavigationUeberschriften:
     # ---- Überschriften -----------------------------------------------------------------------------------------------
+    """Seite Überschriften der Seitenleiste."""
     def _bau_ueberschriften(self) -> PanelRahmen:
+        """Seite aufbauen."""
         m = MenueListe(self)
         m.eintrag("Alle ausklappen", lambda: self.baum.expandAll())
         m.eintrag("Alle einklappen", lambda: self.baum.collapseAll())
@@ -40,19 +42,23 @@ class NavigationUeberschriften:
         return r
 
     def _einstellung(self, key: str, std):
+        """Gespeicherte Einstellung lesen."""
         return self.settings.get(key, std) if self.settings is not None else std
 
     def _merke(self, key: str, wert) -> None:
+        """Einstellung speichern."""
         if self.settings is not None:
             self.settings.set(key, wert)
 
     def _schrift(self, key: str, speichern: bool = True) -> None:
+        """Schriftgröße der Gliederung setzen."""
         pt = next((p for k, _t, p in SCHRIFT if k == key), 10.5)
         f = QFont(self.baum.font()); f.setPointSizeF(pt); self.baum.setFont(f)
         if speichern:
             self._merke("navigation/schrift", key)
 
     def _umbrechen(self, an: bool, speichern: bool = True) -> None:
+        """Zeilenumbruch schalten."""
         self.baum.setWordWrap(bool(an))
         self.baum.setTextElideMode(Qt.ElideNone if an else Qt.ElideRight)
         self.baum.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff if an else Qt.ScrollBarAsNeeded)
@@ -62,6 +68,7 @@ class NavigationUeberschriften:
     def _ebene(self, n: int) -> None:
         """Alles bis zur Ebene ``n`` aufklappen, tiefere Ebenen zuklappen."""
         def lauf(it, tiefe):
+            """Einträge bis zur Ebene aufklappen."""
             for i in range(it.childCount()):
                 kind = it.child(i)
                 kind.setExpanded(tiefe + 1 < n)
@@ -71,6 +78,7 @@ class NavigationUeberschriften:
             top = wurzel.child(i); top.setExpanded(n > 1); lauf(top, 1)
 
     def _ueberschriften(self) -> None:
+        """Gliederung neu aufbauen."""
         self.baum.clear()
         ed = self.get_editor()
         if ed is None:
@@ -91,6 +99,7 @@ class NavigationUeberschriften:
         self.leer.setVisible(n == 0)
 
     def _klick(self, item, _col) -> None:
+        """Zur angeklickten Überschrift springen."""
         ed = self.get_editor()
         if ed is not None:
             pos = item.data(0, Qt.UserRole)

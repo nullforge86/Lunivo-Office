@@ -8,6 +8,7 @@ from vcl.oberflaeche.widgets.dokumentansicht.kopffuss import KopfFussBearbeiter
 
 
 class KopfFussTeil:
+    """Kopf- und Fußzeile im Editor."""
     def _kf(self):
         """Der Kopf-/Fußzeilen-Bearbeiter, solange die Schreibmarke dort steht (dann wirken die Start-Werkzeuge auf die Zeile), sonst ``None``."""
         kf = self._kopffuss

@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Eintrag:
+    """Übersetzungseintrag mit Quell- und Zielsprache."""
     quelle: str                          # leer: die Ausgangssprache wird erkannt
     ziel: str
     text: str

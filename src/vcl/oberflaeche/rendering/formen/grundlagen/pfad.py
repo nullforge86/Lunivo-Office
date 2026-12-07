@@ -9,6 +9,7 @@ from writer.werte import Vektorpfad
 
 
 def pfad_zu_vektor(pfad: QPainterPath) -> Vektorpfad:
+    """Qt-Pfad in Zeichenoperationen wandeln."""
     ops: list[tuple] = []
     i, n = 0, pfad.elementCount()
     while i < n:

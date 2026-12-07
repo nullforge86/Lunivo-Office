@@ -18,6 +18,7 @@ from filter.docx import lese_docx_dokument
 
 @dataclass
 class ModellGeladen:
+    """Geladenes Dokument mit den Seiteneinstellungen des ersten Abschnitts."""
     document: Dokument
     page: object            # ``PageSettings`` des ersten Abschnitts
     meta: dict

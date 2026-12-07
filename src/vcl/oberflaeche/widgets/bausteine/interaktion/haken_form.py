@@ -12,6 +12,7 @@ FORMEN: dict[str, int | None] = {
 
 
 def formen(haken: QAbstractButton, form: str) -> QAbstractButton:
+    """Größe des Kontrollkästchens nach der Form."""
     hoehe = FORMEN[form]
     if hoehe is not None:
         haken.setMinimumHeight(hoehe)

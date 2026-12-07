@@ -29,18 +29,22 @@ def _kontur(s: Schrift, glyphe: int) -> list:
             offen = [False]
 
             def anfang(a, _):
+                """Neuen Teilpfad beginnen und den alten schließen."""
                 if offen[0]:
                     ops.append(("Z",))
                 ops.append(("M", a.x, a.y))
                 offen[0] = True
 
             def linie(a, _):
+                """Linie zum Punkt."""
                 ops.append(("L", a.x, a.y))
 
             def kegel(c, a, _):
+                """Quadratische Kurve zum Punkt."""
                 ops.append(("Q", c.x, c.y, a.x, a.y))
 
             def kubisch(c1, c2, a, _):
+                """Kubische Kurve zum Punkt."""
                 ops.append(("C", c1.x, c1.y, c2.x, c2.y, a.x, a.y))
 
             umriss.decompose(None, move_to=anfang, line_to=linie, conic_to=kegel, cubic_to=kubisch)
@@ -68,6 +72,7 @@ def text_pfad(s: Schrift, text: str, x: float, grundlinie: float) -> list:
 
 
 def _text_pfad(s: Schrift, text: str, x: float, grundlinie: float) -> list:
+    """Pfadbefehle der Glyphenumrisse des Textes an der Grundlinie."""
     k = s.px / s.upem
     stelle = 0
     pfad: list = []

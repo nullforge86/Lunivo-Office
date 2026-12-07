@@ -43,10 +43,12 @@ WERKZEUGE = [
 
 
 def _text(t: str, fehler: bool = False) -> dict:
+    """Antwort mit Text, bei Fehlern gekennzeichnet."""
     return {"content": [{"type": "text", "text": t[:MAX_ANTWORT]}], "isError": fehler}
 
 
 def aufrufen(name: str, argumente: JsonObjekt, index: DS.Index, ordner: Sequence[str]) -> JsonObjekt:
+    """Werkzeug des Suchdienstes mit Argumenten aufrufen."""
     if name == "ordner_auflisten":
         d, a = index.anzahl()
         return _text("Freigegebene Ordner:\n" + "\n".join(ordner) + f"\n\nIm Index: {d} Dateien, {a} Abschnitte.")
@@ -84,6 +86,7 @@ def behandle(nachricht: JsonObjekt, index: DS.Index, ordner: Sequence[str]) -> J
 
 
 def main(argv: Sequence[str] | None = None) -> int:
+    """Startet den Suchdienst (MCP-Server) für die Dokumentensuche."""
     a = argparse.ArgumentParser(description="Lunivo Dokumentensuche (MCP-Server)")
     a.add_argument("--index", required=True)
     a.add_argument("--ordner", action="append", default=[])

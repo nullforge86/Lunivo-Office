@@ -26,6 +26,7 @@ ZEILENABSTAND = {"einfach": "single", "vielfach": "proportional", "genau": "fixe
 
 
 def _zahl(v, standard: float = 0.0) -> float:
+    """Wert als Zahl; Nichtzahlen und Wahrheitswerte ergeben den Standard."""
     return float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else standard
 
 
@@ -50,6 +51,7 @@ def zeichenformat(dok: Dokument, absatz: Absatz, fmt: dict) -> dict:
 
 
 def absatzformat(dok: Dokument, absatz: Absatz) -> dict:
+    """Wirksames Absatzformat: das gespeicherte, wenn es schon aufgelöst ist, sonst aus Vorlagen berechnet."""
     return dict(absatz.format) if absatz.format_aufgeloest else wirksames_absatzformat(dok, absatz)
 
 
@@ -70,6 +72,7 @@ def schrift(z: dict) -> FontSpec:
 
 
 def kapitaelchen(z: dict) -> bool:
+    """Wahr, wenn Kapitälchen gesetzt sind."""
     return bool(z.get("kapitaelchen"))
 
 
@@ -130,10 +133,12 @@ def stil(z: dict) -> dict:
 
 # ---- Absatz --------------------------------------------------------------------------------------------------------
 def ausrichtung(a: dict) -> str:
+    """Ausrichtung des Absatzes für das Layout (left, right, center, justify)."""
     return AUSRICHTUNG.get(a.get("ausrichtung", "links"), "left")
 
 
 def abstaende(a: dict) -> tuple[float, float]:
+    """Abstand vor und nach dem Absatz."""
     return _zahl(a.get("abstand_vor")), _zahl(a.get("abstand_nach"))
 
 
@@ -143,6 +148,7 @@ def einzuege(a: dict) -> tuple[float, float, float]:
 
 
 def zeilenabstand(a: dict) -> tuple[str, float]:
+    """Zeilenabstand als (Art, Wert)."""
     art = ZEILENABSTAND.get(a.get("zeilenabstand_art", "einfach"), "single")
     wert = _zahl(a.get("zeilenabstand"), 100.0 if art == "proportional" else 0.0)
     if art == "proportional" and wert <= 10.0:                  # Faktor (1,5) statt Prozent (150)
@@ -157,14 +163,17 @@ def richtung(a: dict) -> str | None:
 
 
 def umbruch_vor(a: dict) -> bool:
+    """Wahr, wenn vor dem Absatz ein Seitenumbruch steht."""
     return bool(a.get("seitenumbruch_vor"))
 
 
 def umbruch_nach(a: dict) -> bool:
+    """Wahr, wenn nach dem Absatz ein Seitenumbruch steht."""
     return bool(a.get("seitenumbruch_nach"))
 
 
 def spaltenumbruch_vor(a: dict) -> bool:
+    """Wahr, wenn vor dem Absatz ein Spaltenumbruch steht."""
     return bool(a.get("spaltenumbruch_vor"))
 
 
@@ -186,6 +195,7 @@ def regeln(a: dict) -> dict:
 
 
 def option(a: dict, name: str) -> bool:
+    """Wert der Absatzoption ``name``; Optionen fehlen = nicht gesetzt."""
     opt = a.get("optionen")
     if isinstance(opt, dict):
         return bool(opt.get(name))
@@ -219,10 +229,12 @@ def tabfuellung(a: dict) -> dict[float, str]:
 
 
 def hintergrund(a: dict) -> tuple[int, int, int, int] | None:
+    """Hintergrundfarbe des Absatzes als RGBA; ``None``, wenn keine gesetzt ist."""
     return farbwert(a.get("hintergrund"))
 
 
 def absatzrahmen(a: dict) -> str | None:
+    """Rahmenbeschreibung des Absatzes; ``None``, wenn keiner gesetzt ist."""
     text = a.get("rahmen")
     return text if isinstance(text, str) and text else None
 

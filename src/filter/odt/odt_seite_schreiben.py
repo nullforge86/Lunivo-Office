@@ -27,6 +27,7 @@ _PUFFER_MM = 5                                 # Abstand zwischen Kopf-/Fußzeil
 
 
 def _mit_tabs(text: str) -> str:
+    """Text mit Tabulatoren als ODF-Tabulator-Elemente."""
     return "<text:tab/>".join(escape(stueck) for stueck in text.split("\t"))
 
 
@@ -75,6 +76,7 @@ def _bilder_rahmen(page: PageSettings, bilder: dict[str, bytes]) -> tuple[dict[s
 
 
 def _hat_inhalt(hf: HeaderFooter, ort: str, rahmen: dict[str, str]) -> bool:
+    """Wahr, wenn Kopf- oder Fußzeile Inhalt hat."""
     return hf.hat_inhalt() or ort in rahmen
 
 
@@ -110,6 +112,7 @@ def _ausrichtungs_stile(page: PageSettings) -> list[str]:
 
 
 def _gespiegelt(hf: HeaderFooter) -> bool:
+    """Wahr, wenn die Zeile für gerade und ungerade Seiten gespiegelt ist."""
     return hf.align in ("aussen", "innen") and not hf.is_empty()
 
 
@@ -130,6 +133,7 @@ def _master_teile(page: PageSettings, rahmen: dict[str, str], art: tuple, aktiv:
 
 
 def _seitenlayout(page: PageSettings, rand_oben: float, rand_unten: float, kopf_stil: str, fuss_stil: str) -> str:
+    """Seitenlayout (Maße, Ränder, Hintergrund) als XML."""
     hintergrund = f' fo:background-color="{escape(page.color)}"' if page.color else ""
     return (f'<style:page-layout style:name="LunivoSeite">'
             f'<style:page-layout-properties fo:page-width="{_mm(page.width_mm)}" fo:page-height="{_mm(page.height_mm)}" '
@@ -141,6 +145,7 @@ def _seitenlayout(page: PageSettings, rand_oben: float, rand_unten: float, kopf_
 
 
 def _styles_xml(page: PageSettings, schrift: str = "Liberation Sans", groesse: float = 11.0, bilder: dict[str, bytes] | None = None, zeichen_vorlagen: str = "") -> str:
+    """Gesamte Formatvorlagen-Datei als XML."""
     bilder = {} if bilder is None else bilder
     rahmen, rahmen_stile = _bilder_rahmen(page, bilder)
     kopf, fuss = (_aktiv(page, rahmen, art) for art in _KOPF_FUSS)

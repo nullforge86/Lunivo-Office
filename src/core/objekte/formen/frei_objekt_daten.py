@@ -53,6 +53,7 @@ def verknuepfbar(felder: dict, von_key: tuple, nach_key: tuple):
 
 
 def ist_verknuepft(dok, key: tuple) -> bool:
+    """Wahr, wenn das Textfeld mit einem anderen verknüpft ist."""
     d = dict(textfelder(dok)).get(key, {}).get("daten", {})
     return bool(d.get("weiter") or d.get("von"))
 

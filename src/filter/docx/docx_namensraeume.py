@@ -38,4 +38,5 @@ GEOMETRIE_UMGEKEHRT = {v: k for k, v in GEOMETRIE.items()}
 
 
 def _x(el, pfad: str):
+    """XPath im Word-Namensraum auswerten."""
     return el.xpath(pfad, namespaces=NS)

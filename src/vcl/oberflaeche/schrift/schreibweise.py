@@ -9,6 +9,7 @@ SCHREIBWEISEN = (("satz", "Ersten Buchstaben im Satz groß schreiben"), ("lower"
 
 
 def umwandeln(text: str, art: str) -> str:
+    """Groß- und Kleinschreibung des Textes ändern."""
     if art == "upper":
         return text.upper()
     if art == "lower":
@@ -29,6 +30,7 @@ def _zahl(t: str) -> float:
 
 
 def _datum(t: str) -> tuple:
+    """Datum aus dem Text zum Sortieren."""
     m = re.search(r"(\d{1,2})\.(\d{1,2})\.(\d{2,4})", t)
     return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else (0, 0, 0)
 
@@ -51,6 +53,7 @@ def felder(text: str, trenner: str) -> list[str]:
 
 
 def feldzahl(texte: list[str], trenner: str) -> int:
+    """Höchste Zahl der Felder je Zeile."""
     return max((len(felder(t, trenner)) for t in texte), default=1)
 
 
@@ -65,6 +68,7 @@ def reihenfolge(texte: list[str], schluessel: list[tuple[int | None, str, bool]]
     col.setNumericMode(False)
 
     def wert(i: int, feld: int | None) -> str:
+        """Sortierschlüssel einer Zeile."""
         t = texte[i]
         if feld is None:
             return t

@@ -19,6 +19,7 @@ WARTEZEIT_S = 120
 
 
 def drucker_namen() -> list[str]:
+    """Namen der verfügbaren Drucker."""
     return list(QPrinterInfo.availablePrinterNames())
 
 
@@ -37,6 +38,7 @@ def einzugsschaechte(drucker: str) -> list[str]:
 
 
 def _blatt(printer: QPrinter, ausgabe: Ausgabe, anteil: float, einzug_mm: float, oben: bool) -> bool:
+    """Umschlag passend zum Einzug auf das Druckerblatt zeichnen."""
     lang, kurz = ausgabe.seite_mm(1)
     breite = max(einzug_mm, kurz)
     printer.setFullPage(True)

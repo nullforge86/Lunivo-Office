@@ -14,6 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import DIAGRAMMTABELLE_RUHE_MS
 
 
 class Tabellenverbindung(QObject):
+    """Beobachtet die Datendatei und übernimmt Änderungen ins Diagramm."""
     def __init__(self, eltern: QObject, editor, objekt_id: int, pfad: str, gespeichert: Callable[["Tabellenverbindung"], None]):
         """``gespeichert(verbindung)`` läuft nach jedem Speichern der Tabelle im Tabellenprogramm."""
         super().__init__(eltern)
@@ -29,6 +30,7 @@ class Tabellenverbindung(QObject):
         self._waechter.directoryChanged.connect(self._geaendert)
 
     def _dateistand(self) -> tuple[int, int] | None:
+        """Änderungszeit und Größe der Datei."""
         try:
             s = os.stat(self.pfad)
         except OSError:
@@ -36,11 +38,13 @@ class Tabellenverbindung(QObject):
         return s.st_mtime_ns, s.st_size
 
     def _geaendert(self, _pfad: str = "") -> None:
+        """Auf Dateiänderung reagieren."""
         if self.pfad not in self._waechter.files() and os.path.exists(self.pfad):       # ersetzt statt überschrieben: wieder anmelden
             self._waechter.addPath(self.pfad)
         self._ruhe.start()
 
     def _pruefen(self) -> None:
+        """Geänderte Daten übernehmen."""
         stand = self._dateistand()
         if stand is None or stand == self._stand:
             return

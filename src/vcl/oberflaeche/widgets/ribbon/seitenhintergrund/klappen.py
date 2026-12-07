@@ -5,7 +5,9 @@ from vcl.oberflaeche.widgets.bausteine.symbole import symbolbild
 
 
 class SeitenhintergrundKlappen:
+    """Aufklappmenüs des Reiters „Seitenhintergrund“."""
     def menue_seitenfarbe(self):
+        """Klappe „Seitenfarbe“."""
         m = self._farbmenue(lambda c: self._seite_aendern(color=c.name() if c else ""), "Keine Farbe")
         return m
 

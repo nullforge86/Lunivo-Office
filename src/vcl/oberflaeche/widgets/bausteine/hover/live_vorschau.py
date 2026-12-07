@@ -11,7 +11,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import Schriftauswahl
 
 
 class LiveVorschau:
+    """Zeigt eine Formatierung beim Überfahren probeweise an."""
     def __init__(self, fenster):
+        """Baut LiveVorschau auf."""
         self.w = fenster
         self._ed = None
         self._schritte = 0
@@ -21,6 +23,7 @@ class LiveVorschau:
 
     @property
     def aktiv(self) -> bool:
+        """Wahr, solange eine Vorschau läuft."""
         return self._ed is not None
 
     def zeigen(self, anwenden) -> None:
@@ -42,6 +45,7 @@ class LiveVorschau:
         self._schritte = _bearbeiten.vorschau_schritte(ed.kennung)
 
     def ende(self) -> None:
+        """Vorschau zurücknehmen."""
         ed, self._ed = self._ed, None
         if ed is None:
             return
@@ -61,10 +65,12 @@ class Ueberfahren(QObject):
     """Event-Filter: Zeiger über dem Knopf → Vorschau, Zeiger weg oder Klick → Vorschau beenden."""
 
     def __init__(self, vorschau: LiveVorschau, anwenden):
+        """Baut Ueberfahren auf."""
         super().__init__()
         self.v, self.f = vorschau, anwenden
 
     def eventFilter(self, o, e):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         t = e.type()
         if t == QEvent.Enter:
             self.v.zeigen(self.f)
@@ -77,33 +83,40 @@ class VorschauCombo(Auswahlfeld):
     """Auswahlfeld, dessen Einträge beim Überfahren (highlighted) als Vorschau gezeigt werden."""
 
     def __init__(self, vorschau_fn, ende_fn, parent=None):
+        """Baut VorschauCombo auf."""
         super().__init__(parent)
         self._ende = ende_fn
         self._schliesst = False                      # beim Schließen der Liste meldet Qt noch ein „highlighted“: das darf keine Vorschau mehr starten
         self.highlighted.connect(lambda i: None if self._schliesst else vorschau_fn(self.itemText(i)))
 
     def showPopup(self) -> None:
+        """Liste öffnen und Vorschau erlauben."""
         self._schliesst = False
         super().showPopup()
 
     def hidePopup(self) -> None:
+        """Liste schließen und Vorschau beenden."""
         self._schliesst = True
         self._ende()
         super().hidePopup()
 
 
 class VorschauFontCombo(Schriftauswahl):
+    """Schriftauswahl mit Live-Vorschau."""
     def __init__(self, vorschau_fn, ende_fn, parent=None):
+        """Baut VorschauFontCombo auf."""
         super().__init__(parent)
         self._ende = ende_fn
         self._schliesst = False
         self.highlighted.connect(lambda i: None if self._schliesst else vorschau_fn(self.itemText(i)))
 
     def showPopup(self) -> None:
+        """Liste öffnen und Vorschau erlauben."""
         self._schliesst = False
         super().showPopup()
 
     def hidePopup(self) -> None:
+        """Liste schließen und Vorschau beenden."""
         self._schliesst = True
         self._ende()
         super().hidePopup()

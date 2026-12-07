@@ -8,6 +8,7 @@ def _tabelle(aendern, zeilen: list[list[str]], kopf: bool = True, breit: bool = 
     spalten = max(len(z) for z in zeilen)
 
     def f(sitz):
+        """Tabelle als einen Schritt einfügen."""
         with sitz.gruppe("Tabelle einfügen"):
             fmt = {"rahmen_breite": 1.0, "rahmen_farbe": "#333333", "rahmen_art": "einfach", "zellpolster": 4.0, "breite_art": "prozent", "breite": 100.0 if breit else 60.0}
             if kopf:
@@ -27,6 +28,7 @@ SCHNELLTABELLEN = ("Tabelle mit Kopfzeile (3 × 4)", "Zwei Spalten", "Kalender (
 
 
 def schnelltabelle(aendern, name: str) -> None:
+    """Vorgefertigte Tabelle nach Namen einfügen."""
     if name.startswith("Tabelle mit Kopfzeile"):
         _tabelle(aendern, [["Spalte 1", "Spalte 2", "Spalte 3"]] + [["", "", ""] for _ in range(3)])
     elif name == "Zwei Spalten":

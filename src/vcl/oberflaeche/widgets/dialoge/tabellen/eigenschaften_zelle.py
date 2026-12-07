@@ -11,6 +11,7 @@ from vcl.oberflaeche.widgets.dialoge.tabellen.zellenoptionen_dialog import Zelle
 
 
 class ZellenSeite(QWidget):
+    """Reiter Zelle."""
     def __init__(self, fenster, stand, breiten: list, gemessen, polster):
         """``polster()``: die aktuelle Zellenbegrenzung der ganzen Tabelle (Reiter „Tabelle“ ▸ Optionen)."""
         super().__init__()
@@ -28,14 +29,18 @@ class ZellenSeite(QWidget):
         self.zeigen()
 
     def zeigen(self) -> None:
+        """Breite der Zelle anzeigen."""
         self.feld.zeigen(self.spalte)
 
     def _optionen(self) -> None:
+        """Zellenoptionen öffnen."""
         d = ZellenoptionenDialog(self.fenster, self._raender, self._polster())
 
         def fertig():
+            """Zellränder übernehmen."""
             self._raender = d.werte()
         zeige_unter(self.fenster, d, fertig)
 
     def werte(self) -> dict:
+        """Ausrichtung und Zellränder."""
         return {"vertikal": self.vertikal.wert(), "zellraender": self._raender}

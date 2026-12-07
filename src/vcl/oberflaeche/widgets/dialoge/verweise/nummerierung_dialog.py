@@ -17,6 +17,7 @@ class NummerierungDialog(PanelFaehig, QDialog):
     """„Beschriftungsnummerierung“: Schreibweise der Nummer. Kapitelnummern kennt Lunivo noch nicht (grau)."""
 
     def __init__(self, parent=None, zahl: str = "arabisch"):
+        """Baut NummerierungDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Beschriftungsnummerierung")
         v = _spalte("standard", self)
@@ -30,4 +31,5 @@ class NummerierungDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def zahl(self) -> str:
+        """Gewähltes Zahlenformat."""
         return self.format.currentData()

@@ -11,6 +11,7 @@ _empfaenger: list[Callable[..., None]] = []
 
 
 def anmelden(empfaenger: Callable[..., None]) -> None:
+    """Empfänger für Meldungen anmelden; nur der erlaubte Baustein darf das."""
     modul = getattr(empfaenger, "__module__", "") or ""
     if not (modul == _ERLAUBTES_MODUL or modul.startswith(_ERLAUBTES_MODUL + ".")):
         raise PermissionError(f"Der Kern nimmt nur Empfänger aus {_ERLAUBTES_MODUL} an, nicht aus {modul or '?'}")
@@ -19,5 +20,6 @@ def anmelden(empfaenger: Callable[..., None]) -> None:
 
 
 def melden(art: str, daten: dict | None = None) -> None:
+    """Meldung mit Art und Daten an alle Empfänger senden."""
     for empfaenger in list(_empfaenger):
         empfaenger(art, daten or {})

@@ -13,6 +13,7 @@ _ZWISCHENSPEICHER: dict[str, dict] = {}
 
 
 def lade(name: str) -> dict:
+    """JSON-Daten der Oberfläche laden (zwischengespeichert)."""
     if name not in _ZWISCHENSPEICHER:
         try:
             with open(os.path.join(pfade.RESSOURCEN, "daten", f"{name}.json"), encoding="utf-8") as fh:

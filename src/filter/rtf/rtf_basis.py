@@ -15,10 +15,12 @@ _FUELLUNG = {"dot": r"\tldot", "hyphen": r"\tlhyph", "underscore": r"\tlul", "mi
 
 
 def _mm(wert: float) -> int:
+    """Millimeter in Twips."""
     return round(max(0.0, float(wert)) * TWIP_PRO_MM)
 
 
 def _px(wert: float) -> int:
+    """Pixel in Twips."""
     return round(float(wert) * TWIP_PRO_PX)
 
 
@@ -71,11 +73,13 @@ class RtfBasis:
     page: PageSettings
 
     def _warn(self, text: str) -> None:
+        """Warnung nur einmal melden."""
         if text not in self._gemeldet:
             self._gemeldet.add(text)
             self.report.warn(text)
 
     def schrift(self, name: str) -> int:
+        """Nummer der Schrift in der Schrifttabelle; neue werden angefügt."""
         name = name or "Liberation Sans"
         if name not in self.schriften:
             self.schriften.append(name)

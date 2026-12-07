@@ -19,6 +19,7 @@ def ist_geschuetzt(schutz: str | None, *arten: str) -> bool:
 
 
 def zustand(kennung: int) -> Schutzzustand:
+    """Schutzzustand des Dokuments."""
     satz = _steuerung._sitzungen.get(kennung)
     if satz is None:
         return Schutzzustand()
@@ -34,6 +35,7 @@ def zustand(kennung: int) -> Schutzzustand:
 
 
 def _tun(kennung: int, tat) -> str:
+    """Schutzänderung ausführen; liefert die Fehlermeldung oder leer."""
     satz = _steuerung._sitzungen.get(kennung)
     if satz is None:
         return FEHLT
@@ -47,14 +49,17 @@ def _tun(kennung: int, tat) -> str:
 
 
 def starten(kennung: int, art: str, kennwort: str = "", formate: bool = False, vorlagen: tuple[str, ...] = ()) -> str:
+    """Dokumentschutz starten."""
     return _tun(kennung, lambda s: s.schutz_starten(art, kennwort, formate, tuple(vorlagen)))
 
 
 def beenden(kennung: int, kennwort: str = "") -> str:
+    """Dokumentschutz mit Kennwort beenden."""
     return _tun(kennung, lambda s: s.schutz_beenden(kennwort))
 
 
 def formate_beschraenken(kennung: int, an: bool, vorlagen: tuple[str, ...] = ()) -> str:
+    """Formatierung auf erlaubte Vorlagen beschränken oder freigeben."""
     return _tun(kennung, lambda s: s.formatschutz_setzen(an, tuple(vorlagen)))
 
 
@@ -64,4 +69,5 @@ def bereich_freigeben(kennung: int, an: bool) -> str:
 
 
 def freigaben_entfernen(kennung: int) -> str:
+    """Alle Freigaben für bearbeitbare Bereiche entfernen."""
     return _tun(kennung, lambda s: s.freigaben_entfernen())

@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def schalter() -> Mapping[str, tuple[bool, str]]:
+    """Schalter der Autokorrektur mit Vorgabe und Beschreibung."""
     return fest(_k.SCHALTER)

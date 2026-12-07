@@ -4,7 +4,9 @@ from vcl.oberflaeche.widgets.kontextmenues import menue_bauen, objektmenue_bauen
 
 
 class MenueTeil:
+    """Kontextmenüs des Editors."""
     def kann_einsetzen(self) -> bool:
+        """Wahr, wenn »einsetzen« derzeit möglich ist."""
         from PySide6.QtGui import QGuiApplication
         m = QGuiApplication.clipboard().mimeData()
         return m is not None and (m.hasText() or m.hasImage() or m.hasFormat("application/x-lunivo-ausschnitt") or m.hasHtml())

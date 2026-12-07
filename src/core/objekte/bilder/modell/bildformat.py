@@ -62,6 +62,7 @@ def entpacken(blob: bytes, grenze: int = MAX_ENTPACKT_BYTES) -> bytes:
 
 
 def _jpeg(b: bytes):
+    """Pixelmaße eines JPEG aus den Kopfdaten."""
     i = 2
     while i + 9 < len(b):
         if b[i] != 0xFF:
@@ -80,6 +81,7 @@ def _jpeg(b: bytes):
 
 
 def _tiff(b: bytes):
+    """Pixelmaße eines TIFF aus den Kopfdaten."""
     le = b[:2] == b"II"
     e = "<" if le else ">"
     try:
@@ -100,6 +102,7 @@ def _tiff(b: bytes):
 
 
 def _webp(b: bytes):
+    """Pixelmaße eines WebP aus den Kopfdaten."""
     art = b[12:16]
     try:
         if art == b"VP8X":
@@ -116,6 +119,7 @@ def _webp(b: bytes):
 
 
 def _zahl(text: str | None):
+    """Zahl aus einem Größenattribut; ``None``, wenn keine lesbar ist."""
     if not text:
         return None
     m = re.match(r"\s*([0-9.]+)\s*(px|pt|mm|cm|in)?\s*$", text)
@@ -126,6 +130,7 @@ def _zahl(text: str | None):
 
 
 def _svg(b: bytes):
+    """Maße einer SVG-Datei aus dem Kopf."""
     kopf = b[:4096].decode("utf-8", "ignore")
     tag = re.search(r"<svg\b[^>]*>", kopf, re.S)
     if not tag:

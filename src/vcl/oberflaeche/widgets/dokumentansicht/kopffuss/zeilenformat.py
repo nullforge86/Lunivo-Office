@@ -38,11 +38,13 @@ class ZeilenformatTeil:
     """Baustein des ``KopfFussBearbeiter``: Ausrichtung und Schrift der Zeile im Feld."""
 
     def _ausrichten(self, zone: str, ausrichtung: str) -> None:
+        """Feld ausrichten."""
         alt, self._laedt = self._laedt, True                    # die Ausrichtung ist kein Schritt des Textes
         self.felder[zone].ausrichtung_zeigen(AUSRICHTUNG.get(ausrichtung, Qt.AlignLeft), FELD_EIGENSCHAFT)
         self._laedt = alt
 
     def _basis_anwenden(self, zone: str, zeile=None) -> None:
+        """Grundformat der Zeile anwenden."""
         feld = self.felder[zone]
         zeile = zeile or self.hf(None, zone)
         alt, self._laedt = self._laedt, True
@@ -57,10 +59,12 @@ class ZeilenformatTeil:
         self._ausrichten(self.zone, kopf_ausrichtung if self._feldname() == kopf else fuss_ausrichtung)
 
     def ausrichtung_setzen(self, ausrichtung: str) -> None:
+        """Ausrichtung ändern."""
         feldname = self._feldname()
         vorher = self._stand()
 
         def setze(seite) -> None:
+            """Ausrichtung in die Seite schreiben."""
             setattr(seite, feldname, getattr(seite, feldname).kopie(align=ausrichtung))
         self.aendern(setze, neu_laden=False)
         self._zeile_ausrichten()
@@ -73,6 +77,7 @@ class ZeilenformatTeil:
         vorher = self._stand()
 
         def setze(seite) -> None:
+            """Format in die Seite schreiben."""
             zeile = getattr(seite, feldname).kopie()
             zeile.fmt, zeile.runs = dict(fmt), []               # das Format gilt für die ganze Zeile
             setattr(seite, feldname, zeile)

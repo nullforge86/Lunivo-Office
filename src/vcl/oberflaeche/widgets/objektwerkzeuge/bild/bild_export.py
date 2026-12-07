@@ -41,6 +41,7 @@ class _Karte(QAbstractButton):
     """Eine wählbare Karte mit Bildchen und Beschriftung; gewählt mit blauem Rand und Haken in der Ecke."""
 
     def __init__(self, text: str, lang: bool):
+        """Baut _Karte auf."""
         super().__init__()
         self.setText(text)
         self.lang = lang
@@ -50,9 +51,11 @@ class _Karte(QAbstractButton):
         self.setAccessibleName(text)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(*GROESSE_EXPORTKARTE)
 
     def paintEvent(self, _e) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         pal = self.palette()
@@ -79,12 +82,14 @@ class _Karte(QAbstractButton):
                             QPointF(r.right() - 5, r.bottom() - 13)])
 
     def _bildchen(self, p: QPainter, dunkel: bool) -> None:
+        """Sinnbild der Karte zeichnen."""
         blatt = QColor(Farbe.WEISS) if not dunkel else QColor(BILDCHEN_BLATT_DUNKEL)
         linie = QColor(Farbe.GRAU_HELL)
         block = QColor(Farbe.AKZENT).lighter(170) if not dunkel else QColor(Farbe.AKZENT_DUNKEL).darker(130)
         p.setPen(QPen(QColor(Farbe.GRAU_HELL), 1))
 
         def seite(x: float, y: float, b: float, h: float, zeilen: int) -> None:
+            """Eine Seite zeichnen."""
             p.setBrush(blatt)
             p.drawRoundedRect(QRectF(x, y, b, h), RADIUS_ZEICHNUNG, RADIUS_ZEICHNUNG)
             p.fillRect(QRectF(x + 7, y + 8, b * 0.18, b * 0.16), block)
@@ -118,6 +123,7 @@ class BildExportAnsicht(QWidget):
     """Bildexport als Seite in der zweiten Spalte des Datei-Menüs."""
 
     def __init__(self, parent, startordner: str, dpi: int, exportieren: Callable[[BildWahl], list[str]], zurueck: Callable[[], None]):
+        """Baut BildExportAnsicht auf."""
         super().__init__(parent)
         self._exportieren_cb = exportieren
         self._zurueck = zurueck
@@ -188,11 +194,13 @@ class BildExportAnsicht(QWidget):
         v.addLayout(fuss)
 
     def _ordner_waehlen(self) -> None:
+        """Zielordner wählen."""
         neu = ordner_waehlen(self, _t("bild.ordner_fuer_die_bilder"), self.ordner.text() or _bilder_ordner())
         if neu:
             self.ordner.setText(neu)
 
     def _exportieren(self) -> None:
+        """Seiten als Bilder exportieren."""
         ordner = os.path.expanduser(self.ordner.text().strip())
         if not os.path.isdir(ordner):
             self.meldung.setText(_t("bild.der_gewaehlte_ordner_0_ist_nicht_vorhand").format(ordner))
@@ -229,15 +237,18 @@ class BildExportAnsicht(QWidget):
         self._datei_oeffnen.show(); self._ordner_oeffnen.show()
 
     def _erstes_bild_oeffnen(self) -> None:
+        """Erstes Bild öffnen."""
         if self._dateien:
             QDesktopServices.openUrl(QUrl.fromLocalFile(self._dateien[0]))
 
     def _zielordner_oeffnen(self) -> None:
+        """Zielordner öffnen."""
         if self._dateien:
             QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(self._dateien[0])))
 
 
 def _abschnitt(titel: str, hilfe: str, layout: QLayout) -> QWidget:
+    """Abschnitt mit Titel und Hilfe."""
     w = QWidget(); v = _spalte("zeile", w)
     t = abschnittstitel(titel)
     h = QLabel(hilfe); h.setObjectName("bsHinweis"); h.setWordWrap(True)
@@ -246,4 +257,5 @@ def _abschnitt(titel: str, hilfe: str, layout: QLayout) -> QWidget:
 
 
 def _bilder_ordner() -> str:
+    """Bilderordner des Benutzers."""
     return QStandardPaths.writableLocation(QStandardPaths.PicturesLocation) or os.path.expanduser("~")

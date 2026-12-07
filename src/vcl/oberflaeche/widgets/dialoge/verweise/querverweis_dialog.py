@@ -18,12 +18,14 @@ from vcl.oberflaeche.widgets.dialoge.verweise.dialog_hilfen import titel as _tit
 
 
 class QuerverweisDialog(PanelFaehig, QDialog):
+    """Dialog Querverweis."""
     einfuegen = Signal(object, str, bool, bool)          # (Ziel aus ``querverweis_ziele``, wie, als Hyperlink, oben/unten)
 
     _FUER = {"Nummeriertes Element": "Für welches nummerierte Element:", "Überschrift": "Für welche Überschrift:",
              "Textmarke": "Für welche Textmarke:", "Fußnote": "Für welche Fußnote:", "Endnote": "Für welche Endnote:"}
 
     def __init__(self, parent=None, ziele=None):
+        """Baut QuerverweisDialog auf."""
         super().__init__(parent)
         self.ziele = list(ziele or [])
         self.setWindowTitle("Querverweis")
@@ -49,6 +51,7 @@ class QuerverweisDialog(PanelFaehig, QDialog):
         self._art_gewaehlt(self.art.currentText())
 
     def _art_gewaehlt(self, art: str) -> None:
+        """Auswahlmöglichkeiten zur Verweisart laden."""
         self.auf.clear()
         for k, t in verweisen_auf(art):
             self.auf.addItem(t, k)
@@ -60,14 +63,17 @@ class QuerverweisDialog(PanelFaehig, QDialog):
         self._auffrischen()
 
     def _auffrischen(self) -> None:
+        """Optionen freigeben."""
         self.oben_unten.setEnabled(self.auf.currentData() in ("seite", "nummer"))
         self.zeile.ok.setEnabled(self.liste.currentItem() is not None)
 
     def ergebnis(self):
+        """Ziel und Art des Verweises."""
         it = self.liste.currentItem()
         return (it.data(Qt.UserRole) if it else None), self.auf.currentData()
 
     def _melden(self) -> None:
+        """Einfügen melden."""
         ziel, wie = self.ergebnis()
         if ziel is None:
             return

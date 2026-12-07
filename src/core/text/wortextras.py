@@ -40,12 +40,15 @@ def _schritt(s, arbeit) -> int:
 
 
 def _auswahl(a, von: int, bis: int):
+    """Auswahl innerhalb eines Absatzes von ``von`` bis ``bis``."""
     return Auswahl(Position(a.id, von), Position(a.id, bis))
 
 
 def leere_loeschen(s) -> int:
 
+    """Leere Absätze löschen (als ein Schritt); liefert die Zahl der gelöschten."""
     def arbeit(s, bloecke):
+        """Leere Absätze von hinten nach vorn löschen; liefert die Zahl der Löschungen."""
         n = 0
         for a in reversed(bloecke):
             nxt = _nachbar(s, a, 1)
@@ -57,7 +60,9 @@ def leere_loeschen(s) -> int:
 
 def leere_einfuegen(s) -> int:
 
+    """Zwischen zwei aufeinanderfolgende Textabsätze je einen leeren Absatz einfügen (als ein Schritt)."""
     def arbeit(s, bloecke):
+        """Nach jedem Textabsatz, auf den wieder Text folgt, einen leeren Absatz einfügen; liefert die Anzahl."""
         n = 0
         for a in reversed(bloecke):
             nxt = _nachbar(s, a, 1)
@@ -68,7 +73,9 @@ def leere_einfuegen(s) -> int:
 
 
 def zeilenumbruch_in_return(s) -> int:
+    """Manuelle Zeilenumbrüche in Absatzwechsel verwandeln (als ein Schritt)."""
     def arbeit(s, bloecke):
+        """An jedem manuellen Zeilenumbruch den Absatz teilen; liefert die Zahl der Umwandlungen."""
         n = 0
         for a in reversed(bloecke):
             while (i := s._absatz(a.id).text().rfind(ZEILENUMBRUCH)) >= 0:
@@ -81,6 +88,7 @@ def absaetze_neu_anordnen(s) -> int:
     """Absätze, die mitten im Satz enden (hartes Return in einem Satz, etwa aus PDF-Text), werden zu einem Absatz."""
 
     def arbeit(s, bloecke):
+        """Absätze zusammenführen, die mitten im Satz enden; liefert die Zahl der Verbindungen."""
         n = 0
         for a in reversed(bloecke):
             nxt = _nachbar(s, a, 1)
@@ -97,6 +105,7 @@ def leerzeichen_bereinigen(s) -> int:
     import re
 
     def arbeit(s, bloecke):
+        """Doppelte und überstehende Leerzeichen entfernen; liefert die Zahl der Änderungen."""
         n = 0
         for a in reversed(bloecke):
             t = a.text()
@@ -110,12 +119,14 @@ def leerzeichen_bereinigen(s) -> int:
 
 
 def _punkte(s, a) -> float:
+    """Schriftgröße des Absatzes in Punkt (Standard 11)."""
     return float(F.zeichenformat(s.dokument, a, {}).get("groesse_pt") or 11.0)
 
 
 def einzug_zwei_zeichen(s) -> int:
     """Erstzeileneinzug um zwei Zeichen der Schriftgröße des Absatzes."""
     def arbeit(s, bloecke):
+        """Erstzeileneinzug auf zwei Zeichen der Absatzschrift setzen; liefert die Zahl der Änderungen."""
         n = 0
         for a in bloecke:
             if _leer(a) or a.liste_id is not None:
@@ -134,6 +145,7 @@ def smart_anordnen(s) -> int:
 def fuehrende_leerzeichen_loeschen(s) -> int:
     """Leerzeichen und Tabs am Anfang der Absätze entfernen."""
     def arbeit(s, bloecke):
+        """Leerzeichen und Tabs am Absatzanfang löschen; liefert die Zahl der Änderungen."""
         n = 0
         for a in reversed(bloecke):
             t = a.text()
@@ -147,6 +159,7 @@ def fuehrende_leerzeichen_loeschen(s) -> int:
 def zeilenumbrueche_loeschen(s) -> int:
     """Manuelle Zeilenumbrüche (Umschalt+Enter) entfernen; die Zeilen laufen zusammen, zwischen zwei Wörtern bleibt ein Leerzeichen."""
     def arbeit(s, bloecke):
+        """Manuelle Zeilenumbrüche entfernen; liefert die Zahl der Änderungen."""
         n = 0
         for a in reversed(bloecke):
             while (i := s._absatz(a.id).text().rfind(ZEILENUMBRUCH)) >= 0:
@@ -170,6 +183,7 @@ def einzug_in_leerzeichen(s) -> int:
     """Den Erstzeileneinzug eines Absatzes in Leerzeichen am Absatzanfang umwandeln (gleich breit), der Einzug selbst wird 0."""
 
     def arbeit(s, bloecke):
+        """Erstzeileneinzug in Leerzeichen umsetzen und den Einzug auf 0 setzen; liefert die Zahl der Änderungen."""
         n = 0
         for a in bloecke:
             erste = F.einzuege(F.absatzformat(s.dokument, a))[2]

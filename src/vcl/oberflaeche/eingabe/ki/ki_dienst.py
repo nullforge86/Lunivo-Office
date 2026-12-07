@@ -17,6 +17,7 @@ from vcl.oberflaeche.eingabe.ki.arbeitslauf import ArbeitsSignale
 
 
 class KIDienst(KIAnfragenMixin, KIAktionenMixin, KIDauerbetriebMixin, KIChatMixin, QObject):
+    """Qt-Dienst, der die KI-Funktionen mit dem Hauptfenster verbindet."""
     werkzeugFrage = Signal(str, str, str)     # Werkzeug, Argumente, Server — die Rückfrage läuft im Hauptthread
     status = Signal(str)
     laeuft = Signal(bool)
@@ -29,6 +30,7 @@ class KIDienst(KIAnfragenMixin, KIAktionenMixin, KIDauerbetriebMixin, KIChatMixi
     kontextGeaendert = Signal()               # Markierung oder Dokumentinhalt (leer/nicht leer) haben sich geändert — ``kontext()`` neu lesen
 
     def __init__(self, assistant, fenster, parent=None):
+        """Baut KIDienst auf."""
         super().__init__(parent)
         self.w = fenster
         self.assistant = assistant

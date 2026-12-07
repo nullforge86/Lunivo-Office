@@ -10,14 +10,18 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import kann, aendern, k
 
 
 class SmartArtToolsBefehle:
+    """Befehle des Reiters SmartArt-Tools."""
     def _sa(self) -> dict | None:
+        """Daten des gewählten SmartArt-Objekts."""
         return daten_der_auswahl(self.ed) if self.ed else None
 
     def _sa_hinweis(self) -> bool:
+        """Hinweis, zuerst ein SmartArt-Objekt zu wählen."""
         self.w.lbl_msg.setText("Bitte zuerst ein SmartArt-Objekt auswählen.")
         return False
 
     def _sa_tun(self, f, *args) -> bool:
+        """SmartArt-Funktion auf das gewählte Objekt anwenden."""
         if self._sa() is None:
             return self._sa_hinweis()
         ok = getattr(SW, f)(self.ed, *args)
@@ -43,17 +47,25 @@ class SmartArtToolsBefehle:
         """„Level erhöhen“ (``erhoehen``) / „Level reduzieren“ (``reduzieren``): der gewählte Knoten samt Unterknoten."""
         return self._sa_tun("befehl_level", richtung)
 
-    def smartartLevelErhoehen(self, k=None): return self.smartartLevel(k, "erhoehen")
+    def smartartLevelErhoehen(self, k=None):
+        """Bedienaktion »smartart Level Erhoehen«."""
+        return self.smartartLevel(k, "erhoehen")
 
-    def smartartLevelReduzieren(self, k=None): return self.smartartLevel(k, "reduzieren")
+    def smartartLevelReduzieren(self, k=None):
+        """Bedienaktion »smartart Level Reduzieren«."""
+        return self.smartartLevel(k, "reduzieren")
 
     def smartartVerschieben(self, k=None, richtung="vor"):
         """„Vorwärts“ (``vor``) / „Rückwärts“ (``zurueck``): den Knoten unter seinen Geschwistern verschieben."""
         return self._sa_tun("befehl_verschieben", richtung)
 
-    def smartartVorwaerts(self, k=None): return self.smartartVerschieben(k, "vor")
+    def smartartVorwaerts(self, k=None):
+        """Bedienaktion »smartart Vorwaerts«."""
+        return self.smartartVerschieben(k, "vor")
 
-    def smartartRueckwaerts(self, k=None): return self.smartartVerschieben(k, "zurueck")
+    def smartartRueckwaerts(self, k=None):
+        """Bedienaktion »smartart Rueckwaerts«."""
+        return self.smartartVerschieben(k, "zurueck")
 
     def smartartAufzaehlung(self, k=None):
         """„Aufzählungszeichen einfügen“: ein Aufzählungspunkt „Text“ unter dem gewählten Knoten."""
@@ -69,6 +81,7 @@ class SmartArtToolsBefehle:
         return ok
 
     def an_smartartRechtsLinks(self) -> bool:
+        """Schaltzustand von »smartart Rechts Links«: Wahr, wenn eingeschaltet."""
         return bool((self._sa() or {}).get("rtl"))
 
     def smartartHierarchie(self, k=None, art="standard"):
@@ -101,24 +114,45 @@ class SmartArtToolsBefehle:
 
     # ---- Zustände zum Ausgrauen -------------------------------------------------------------------------------------------------------------
     def _sa_kann(self, was, richtung="") -> bool:
+        """Wahr, wenn die Aktion in der Richtung möglich ist."""
         return bool(self.ed) and kann(self.ed, was, richtung)
 
-    def kann_smartartKnotenWaehlen(self) -> bool: return self._sa() is not None
+    def kann_smartartKnotenWaehlen(self) -> bool:
+        """Wahr, wenn »smartart Knoten Waehlen« derzeit möglich ist."""
+        return self._sa() is not None
 
-    def kann_smartartFormEinfuegen(self) -> bool: return self._sa() is not None
+    def kann_smartartFormEinfuegen(self) -> bool:
+        """Wahr, wenn »smartart Form Einfuegen« derzeit möglich ist."""
+        return self._sa() is not None
 
-    def kann_smartartAufzaehlung(self) -> bool: return self._sa_kann("knoten")
+    def kann_smartartAufzaehlung(self) -> bool:
+        """Wahr, wenn »smartart Aufzaehlung« derzeit möglich ist."""
+        return self._sa_kann("knoten")
 
-    def kann_smartartLevelErhoehen(self) -> bool: return self._sa_kann("level", "erhoehen")
+    def kann_smartartLevelErhoehen(self) -> bool:
+        """Wahr, wenn »smartart Level Erhoehen« derzeit möglich ist."""
+        return self._sa_kann("level", "erhoehen")
 
-    def kann_smartartLevelReduzieren(self) -> bool: return self._sa_kann("level", "reduzieren")
+    def kann_smartartLevelReduzieren(self) -> bool:
+        """Wahr, wenn »smartart Level Reduzieren« derzeit möglich ist."""
+        return self._sa_kann("level", "reduzieren")
 
-    def kann_smartartVorwaerts(self) -> bool: return self._sa_kann("verschieben", "vor")
+    def kann_smartartVorwaerts(self) -> bool:
+        """Wahr, wenn »smartart Vorwaerts« derzeit möglich ist."""
+        return self._sa_kann("verschieben", "vor")
 
-    def kann_smartartRueckwaerts(self) -> bool: return self._sa_kann("verschieben", "zurueck")
+    def kann_smartartRueckwaerts(self) -> bool:
+        """Wahr, wenn »smartart Rueckwaerts« derzeit möglich ist."""
+        return self._sa_kann("verschieben", "zurueck")
 
-    def kann_smartartHierarchie(self) -> bool: return self._sa_kann("hierarchie")
+    def kann_smartartHierarchie(self) -> bool:
+        """Wahr, wenn »smartart Hierarchie« derzeit möglich ist."""
+        return self._sa_kann("hierarchie")
 
-    def kann_smartartRechtsLinks(self) -> bool: return self._sa() is not None
+    def kann_smartartRechtsLinks(self) -> bool:
+        """Wahr, wenn »smartart Rechts Links« derzeit möglich ist."""
+        return self._sa() is not None
 
-    def kann_smartartStil(self) -> bool: return self._sa() is not None
+    def kann_smartartStil(self) -> bool:
+        """Wahr, wenn »smartart Stil« derzeit möglich ist."""
+        return self._sa() is not None

@@ -5,6 +5,7 @@ import math
 
 # ---- Wertachse ----------------------------------------------------------------------------------------------------------------
 def _schritt(spanne: float) -> float:
+    """Schrittweite einer Achse für den Wertebereich ``spanne``."""
     roh = spanne / 10.0 if spanne > 0 else 1.0
     exp = math.floor(math.log10(roh))
     for faktor in (1, 2, 5, 10):
@@ -28,12 +29,14 @@ def achsenskala(w: dict, werte: list, prozent: bool) -> tuple[float, float, floa
 
 
 def zahl_text(wert: float, stellen: int = 0) -> str:
+    """Zahl mit Dezimalkomma und der Zahl der Nachkommastellen."""
     if stellen:
         return f"{wert:.{stellen}f}".replace(".", ",")
     return str(int(round(wert))) if abs(wert - round(wert)) < 1e-9 else f"{wert:g}".replace(".", ",")
 
 
 def printf_format(muster: str, wert: float) -> str:
+    """Zahl nach einem Formatmuster, Dezimalkomma."""
     try:
         return (muster % wert).replace(".", ",")
     except (TypeError, ValueError):

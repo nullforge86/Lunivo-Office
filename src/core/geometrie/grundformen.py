@@ -11,11 +11,13 @@ from core.geometrie.rect import Rect
 
 
 def _vieleck(punkte, r: Rect) -> tuple:
+    """Pfadbefehle für ein Vieleck aus Anteilspunkten im Rechteck."""
     p = [(r.x + x * r.width, r.y + y * r.height) for x, y in punkte]
     return (("M", *p[0]),) + tuple(("L", *q) for q in p[1:]) + (("Z",),)
 
 
 def _stern(zacken: int, r: Rect, innen: float = 0.382) -> tuple:
+    """Pfadbefehle für einen Stern mit ``zacken`` Spitzen."""
     mx, my = r.x + r.width / 2, r.y + r.height / 2
     pts = []
     for i in range(zacken * 2):
@@ -36,6 +38,7 @@ def _gedreht(ops: tuple, r: Rect, viertel: int) -> tuple:
     mx, my = r.x + r.width / 2, r.y + r.height / 2
 
     def d(x, y):
+        """Punkt um den Mittelpunkt in Vierteldrehungen drehen."""
         dx, dy = x - mx, y - my
         for _ in range(viertel % 4):
             dx, dy = -dy, dx
@@ -52,6 +55,7 @@ def _gedreht(ops: tuple, r: Rect, viertel: int) -> tuple:
 
 
 def _herz(r: Rect) -> tuple:
+    """Pfadbefehle für ein Herz."""
     x, y, b, h = r.x, r.y, r.width, r.height
     return (("M", x + b / 2, y + h),
             ("C", x + b * 0.05, y + h * 0.62, x - b * 0.12, y + h * 0.22, x + b * 0.25, y + h * 0.1),
@@ -79,6 +83,7 @@ def _wolke(r: Rect) -> tuple:
 
 
 def _zylinder(r: Rect) -> tuple:
+    """Pfadbefehle für einen Zylinder."""
     x, y, b, h = r.x, r.y, r.width, r.height
     e = min(h * 0.2, b * 0.5)
     k = 0.5522847498

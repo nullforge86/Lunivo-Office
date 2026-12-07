@@ -10,6 +10,7 @@ OHNE_LINIE = "keine"
 
 @dataclass(frozen=True)
 class Stift:
+    """Rahmenstift mit Breite, Art und Farbe."""
     breite_pt: float
     art: str = "einfach"
     farbe: str = ""                                     # leer: „Automatisch“
@@ -21,16 +22,20 @@ class Stift:
         return f"{self.farbe or automatisch}|{self.breite_pt:g}|{self.art}"
 
     def mit(self, **werte) -> "Stift":
+        """Kopie des Stifts mit geänderten Werten."""
         return replace(self, **werte)
 
 
 def neuer_stift() -> Stift:
+    """Stift mit der Standardbreite."""
     return Stift(standardbreite())
 
 
 def breiten() -> tuple[float, ...]:
+    """Wählbare Stiftbreiten."""
     return stiftbreiten()
 
 
 def breitentext(breite_pt: float) -> str:
+    """Breite als Text mit Einheit."""
     return f"{breite_pt:g}".replace(".", ",") + " pt"

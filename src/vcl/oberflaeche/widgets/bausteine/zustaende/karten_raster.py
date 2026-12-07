@@ -109,25 +109,30 @@ class KartenRaster(PlanRaster):
 
     # ---- Aufbau -----------------------------------------------------------------------------------------
     def addWidget(self, w: QWidget, spanne: object = None) -> None:                    # type: ignore[override]
+        """Karte mit Spaltenspanne hinzufügen."""
         self.element_widget(w)
         self._spannen[w] = spanne_von(spanne if spanne is not None else w.property("raster_spanne"))
         self.invalidate()
 
     def _neu_aufnehmen(self, it: QLayoutItem) -> None:
+        """Spanne eines neuen Elements merken."""
         w = it.widget()
         self._spannen.setdefault(self._schluessel(it), spanne_von(w.property("raster_spanne") if w is not None else None))
         self.invalidate()
 
     def _vergessen(self, it: QLayoutItem) -> None:
+        """Entferntes Element vergessen."""
         self._spannen.pop(self._schluessel(it), None)
 
     def setSpanne(self, w: QWidget, spanne: object) -> None:
+        """Spaltenspanne einer Karte ändern."""
         if w in self._spannen:
             self._spannen[w] = spanne_von(spanne)
         self.invalidate()
 
     # ---- Maße -------------------------------------------------------------------------------------------
     def spalten(self, breite: int) -> int:
+        """Spaltenzahl bei der Breite."""
         if self._fest:
             return self._fest
         a = self._abstand
@@ -135,6 +140,7 @@ class KartenRaster(PlanRaster):
         return max(1, min(n, len(self._sichtbar()))) if self._hoechstens else n
 
     def _sichtbar(self) -> list[QLayoutItem]:
+        """Sichtbare Elemente."""
         return [i for i in self.elemente() if i.widget() is None or not i.widget().isHidden()]
 
     def _anordnung(self, breite: int) -> Anordnung:
@@ -145,6 +151,7 @@ class KartenRaster(PlanRaster):
         stellen = _platzieren([self._spanne(it, n, zb, a) for it in items], n)
 
         def noetig(it, c):
+            """Benötigte Höhe bei der Spanne."""
             bw = c * zb + (c - 1) * a
             hfw = it.heightForWidth(bw) if it.hasHeightForWidth() else it.sizeHint().height()
             return max(hfw, it.minimumSize().height())
@@ -173,10 +180,12 @@ class KartenRaster(PlanRaster):
         return min(n, max(1, math.ceil((nat + a) / (zb + a)))), 1
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         m = self.contentsMargins()
         return QSize(self._min_b + m.left() + m.right(), self.heightForWidth(self._min_b + m.left() + m.right()) if self.count() else 0)
 
     def minimumSize(self) -> QSize:
+        """Kleinste Größe."""
         m = self.contentsMargins()
         return QSize(60 + m.left() + m.right(), m.top() + m.bottom())
 

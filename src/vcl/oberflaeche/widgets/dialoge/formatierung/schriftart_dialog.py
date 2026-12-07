@@ -55,6 +55,7 @@ def _schrift_combo(thema: tuple[str, ...] = ()) -> QFontComboBox:
 
 
 def _schnitt_combo() -> QComboBox:
+    """Auswahlfeld der Schriftschnitte."""
     c = Auswahlfeld(); c.setEditable(True); c.addItems(SCHNITTE)
     c.zeichen(DROPDOWN_ZEICHEN_MITTEL)
     return c
@@ -66,11 +67,14 @@ from vcl.oberflaeche.widgets.bausteine.felder import AngepassteReiter
 from vcl.oberflaeche.widgets.bausteine.zustaende import FlussLayout
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 def _ueberschrift(text: str) -> QLabel:
+    """Abschnittsüberschrift."""
     return abschnittstitel(text)
 
 
 class SchriftartDialog(PanelFaehig, QDialog):
+    """Dialog Schriftart."""
     def __init__(self, parent=None, werte: dict | None = None, *, umfang: str = "text"):
+        """Baut SchriftartDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Schriftart"); self.resize(*GROESSE_FENSTER_SCHRIFTART)
         self.umfang = umfang
@@ -155,15 +159,18 @@ class SchriftartDialog(PanelFaehig, QDialog):
     # ---- Werte
     @staticmethod
     def _schnitt_setzen(c: QComboBox, fett: bool, kursiv: bool) -> None:
+        """Schriftschnitt anzeigen."""
         c.setCurrentText("Fett Kursiv" if fett and kursiv else "Fett" if fett else "Kursiv" if kursiv else "Regulär")
 
     @staticmethod
     def _schnitt_lesen(t: str) -> tuple[bool, bool]:
+        """Fett und kursiv aus dem Schnittnamen."""
         t = t.lower()
         return "fett" in t, "kursiv" in t
 
     @staticmethod
     def _groesse_lesen(t: str) -> float:
+        """Schriftgröße aus dem Text."""
         try:
             return float(t.replace(",", "."))
         except ValueError:
@@ -171,9 +178,11 @@ class SchriftartDialog(PanelFaehig, QDialog):
 
     @staticmethod
     def _groesse_setzen(c: QComboBox, g: float) -> None:
+        """Schriftgröße anzeigen."""
         c.setCurrentText(f"{g:g}".replace(".", ",") if g else "")
 
     def setze(self, w: dict) -> None:
+        """Felder mit den Werten füllen."""
         self._schrift_gesetzt = bool(w["schrift"])
         self.schrift.setCurrentText(w["schrift"] or "+Textkörper")
         self.asien.setCurrentText(w["schrift_asien"] or "+Textkörper asiatisch"); self.komplex.setCurrentText(w["schrift_komplex"] or "+Textkörper komplex")
@@ -195,6 +204,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
         self.farbe.setFarbe(w["farbe"]); self.unterfarbe.setFarbe(w["unterfarbe"])
 
     def werte(self) -> dict:
+        """Eingaben des Dialogs."""
         fett, kursiv = self._schnitt_lesen(self.schnitt.currentText())
         a = {0: 0.0, 1: 1.0, 2: -1.0}[self.abstand_art.currentIndex()] * self.abstand_wert.value() / PT_MM
         pos = {0: 0.0, 1: 1.0, 2: -1.0}[self.pos_art.currentIndex()] * self.pos_wert.value() / PT_MM
@@ -219,9 +229,11 @@ class SchriftartDialog(PanelFaehig, QDialog):
     _schrift_gesetzt = False
 
     def _texteffekte(self) -> None:
+        """Texteffektdialog öffnen."""
         d = TexteffektDialog(self, {**(self._effekt or {}), "farbe": self.farbe.farbe})
 
         def fertig() -> None:
+            """Effekte übernehmen."""
             self._effekt = d.werte()
             self.farbe.setFarbe(self._effekt["farbe"]); self._neu()
         zeige_unter(self, d, fertig)
@@ -234,6 +246,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
             self.accept()
 
     def _neu(self) -> None:
+        """Vorschau nachführen."""
         self._schrift_gesetzt = True
         self.unterfarbe.setEnabled(bool(self.unter.currentData()))
         self.abstand_wert.setEnabled(self.abstand_art.currentIndex() != 0); self.pos_wert.setEnabled(self.pos_art.currentIndex() != 0)
@@ -247,6 +260,7 @@ class SchriftartDialog(PanelFaehig, QDialog):
         self.vorschau.update()
 
     def _male(self, p, rect) -> None:
+        """Schriftvorschau zeichnen."""
         w = self._w
         f = {k: v for k, v in zu_zeichen(w).items() if v is not None}
         f["groesse_pt"] = min(26.0, max(7.0, w.get("groesse") or 12.0))

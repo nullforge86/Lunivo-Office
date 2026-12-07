@@ -1,3 +1,4 @@
+"""Linienarten und ihr Zeichnen."""
 from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -36,12 +37,14 @@ def docx_wert(art: str) -> str:
 
 
 def art_aus_docx(wert: str | None) -> str:
+    """Linienart zum DOCX-Wert."""
     return _VON_DOCX.get(wert or "", "einfach")
 
 
 def strich_zeichner(art: str, breite_pt: float = 1.0) -> Callable:
     """Zeichner ``zeichnen(painter, rechteck, farbe=None)`` für das Strichbild einer Linienart in Auswahlen; ohne ``farbe`` die Textfarbe des Themas."""
     def zeichnen(p: QPainter, r: QRectF, farbe: QColor | None = None) -> None:
+        """Vorschau der Strichart zeichnen."""
         farbe = farbe or QApplication.palette().text().color()
         mitte = r.center().y()
         Linie(farbe.name(), breite_pt, art).zeichne(p, r.left(), mitte, r.right(), mitte, BILDPUNKTE_JE_PUNKT)
@@ -50,6 +53,7 @@ def strich_zeichner(art: str, breite_pt: float = 1.0) -> Callable:
 
 @dataclass
 class Linie:
+    """Linie mit Farbe, Breite, Art und Seiten."""
     farbe: str = Farbe.SCHWARZ
     breite_pt: float = 1.0
     art: str = "einfach"
@@ -57,6 +61,7 @@ class Linie:
     abstand: str = ""                    # Abstand zum Text in pt: "oben,unten,links,rechts" (leer = Vorgabe), nur beim Absatzrahmen
 
     def text(self) -> str:
+        """Linie als Text zum Speichern."""
         basis = f"{self.farbe}|{self.breite_pt:g}|{self.art}"
         if self.abstand:
             return f"{basis}|{self.seiten}|{self.abstand}"
@@ -72,6 +77,7 @@ class Linie:
 
     @classmethod
     def aus_text(cls, text: str | None) -> "Linie | None":
+        """Linie aus gespeichertem Text."""
         if not text:
             return None
         t = text.split("|")
@@ -82,6 +88,7 @@ class Linie:
             return None
 
     def mit_seiten(self, seiten: str) -> "Linie":
+        """Kopie für bestimmte Seiten."""
         return Linie(self.farbe, self.breite_pt, self.art, "".join(s for s in "tblrh" if s in seiten), self.abstand)
 
     def stift(self, massstab: float = 1.0) -> QPen:
@@ -91,6 +98,7 @@ class Linie:
         return p
 
     def _bahn_stift(self, w: float, dicke: float, strich) -> QPen:
+        """Zeichenstift für eine Linienbahn."""
         p = QPen(QColor(self.farbe), max(STIFT_LINIE_MIN, w * dicke))
         if isinstance(strich, tuple):
             p.setDashPattern(list(strich))

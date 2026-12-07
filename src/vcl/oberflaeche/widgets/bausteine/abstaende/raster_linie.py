@@ -19,22 +19,27 @@ class RasterLinie(RasterLayout):
     Gitterfeld hat keine Größe und keinen Abstand, die Anordnung ändert sich also nicht."""
 
     def __init__(self, senkrecht: bool = True, eltern: QWidget | None = None):
+        """Baut RasterLinie auf."""
         self._senkrecht, self._umgekehrt = senkrecht, False
         self._soll: dict[int, int] = {}                                           # gewünschte Dehnung je Zelle (wirkt nur, solange die Zelle belegt und sichtbar ist)
         super().__init__(eltern) if eltern is not None else super().__init__()
 
     # ---- Lage im Gitter --------------------------------------------------------------------------------
     def senkrecht(self) -> bool:
+        """Wahr bei senkrechter Anordnung."""
         return self._senkrecht
 
     def _lage(self, k: int) -> tuple[int, int]:
+        """Gitterzelle zur Stelle."""
         return (k, 0) if self._senkrecht else (0, k)
 
     def _stelle(self, i: int) -> int:
+        """Stelle des Elements in der Linie."""
         r, c, _rs, _cs = self.getItemPosition(i)
         return r if self._senkrecht else c
 
     def _naechste(self) -> int:
+        """Nächste freie Stelle."""
         if self.count() == 0:                                                     # leer: alte Dehnungen gelten nicht mehr
             self._soll.clear()
             for k in range(max(self.rowCount(), self.columnCount()) + 1):
@@ -43,10 +48,12 @@ class RasterLinie(RasterLayout):
         return max((self._stelle(i) for i in range(self.count())), default=-1) + 1
 
     def _dehnung_setzen(self, k: int, d: int) -> None:
+        """Dehnfaktor einer Stelle setzen."""
         self._soll[k] = max(0, int(d))
         (self.setRowStretch if self._senkrecht else self.setColumnStretch)(k, self._soll[k])
 
     def _dehnung_lesen(self, k: int) -> int:
+        """Dehnfaktor einer Stelle."""
         return self._soll.get(k, 0)
 
     def _dehnungen_abgleichen(self) -> None:
@@ -64,6 +71,7 @@ class RasterLinie(RasterLayout):
                 setzen(k, soll)
 
     def setGeometry(self, r) -> None:
+        """Dehnungen abgleichen und anordnen."""
         self._dehnungen_abgleichen()
         super().setGeometry(r)
 
@@ -83,6 +91,7 @@ class RasterLinie(RasterLayout):
         self._belegen([it for it, *_ in alt], dehn)
 
     def _belegen(self, items: list, dehn: list) -> None:
+        """Elemente neu in die Linie legen."""
         self._soll.clear()
         for k in range(max(self.rowCount(), self.columnCount()) + 1):
             self.setRowStretch(k, 0); self.setColumnStretch(k, 0)
@@ -93,6 +102,7 @@ class RasterLinie(RasterLayout):
             self._dehnung_setzen(pos, d)
 
     def _anhaengen(self, setzen, i: int | None, dehnung: int) -> None:
+        """Element an der Stelle einfügen."""
         stelle = self._platz(i)
         k = self._naechste()
         setzen(*self._lage(k))
@@ -102,50 +112,63 @@ class RasterLinie(RasterLayout):
 
     # ---- Aufbau (gewohnte Befehle) -----------------------------------------------------------------------
     def addWidget(self, w: QWidget, dehnung: int = 0, ausrichtung=_KEINE, **kw) -> None:       # type: ignore[override]
+        """Widget anhängen."""
         self.insertWidget(-1, w, kw.get("stretch", dehnung), kw.get("alignment", ausrichtung))
 
     def insertWidget(self, i: int, w: QWidget, dehnung: int = 0, ausrichtung=_KEINE, **kw) -> None:
+        """Widget an der Stelle einfügen."""
         a = _ausrichtung(kw.get("alignment", ausrichtung))
         self._anhaengen(lambda r, c: QGridLayout.addWidget(self, w, r, c, 1, 1, a), i, kw.get("stretch", dehnung))
 
     def addLayout(self, l: QLayout, dehnung: int = 0, **kw) -> None:                            # type: ignore[override]
+        """Unterlayout anhängen."""
         self.insertLayout(-1, l, kw.get("stretch", dehnung))
 
     def insertLayout(self, i: int, l: QLayout, dehnung: int = 0, **kw) -> None:
+        """Unterlayout an der Stelle einfügen."""
         self._anhaengen(lambda r, c: QGridLayout.addLayout(self, l, r, c), i, kw.get("stretch", dehnung))
 
     def addItem(self, it: QLayoutItem, *gitter) -> None:                                         # type: ignore[override]
+        """Layoutelement aufnehmen."""
         if gitter:                                                                                # Gitterform (Zeile, Spalte …): unverändert
             QGridLayout.addItem(self, it, *gitter)
             return
         self.insertItem(-1, it)
 
     def insertItem(self, i: int, it: QLayoutItem) -> None:
+        """Layoutelement an der Stelle einfügen."""
         self._anhaengen(lambda r, c: QGridLayout.addItem(self, it, r, c), i, 0)
 
     def addSpacerItem(self, s: QSpacerItem) -> None:
+        """Abstandselement anhängen."""
         self.insertItem(-1, s)
 
     def insertSpacerItem(self, i: int, s: QSpacerItem) -> None:
+        """Abstandselement an der Stelle einfügen."""
         self.insertItem(i, s)
 
     def _abstandhalter(self, groesse: int, dehnbar: bool) -> QSpacerItem:
+        """Abstandselement erzeugen."""
         pol = QSizePolicy.Expanding if dehnbar else QSizePolicy.Fixed
         if self._senkrecht:
             return QSpacerItem(0, groesse, QSizePolicy.Minimum, pol)
         return QSpacerItem(groesse, 0, pol, QSizePolicy.Minimum)
 
     def addStretch(self, dehnung: int = 0) -> None:
+        """Dehnbaren Freiraum anhängen."""
         self.insertStretch(-1, dehnung)
 
     def insertStretch(self, i: int, dehnung: int = 0) -> None:
+        """Dehnbaren Freiraum einfügen."""
         s = self._abstandhalter(0, True)
         self._anhaengen(lambda r, c: QGridLayout.addItem(self, s, r, c), i, dehnung)
 
     def addSpacing(self, groesse: int) -> None:
+        """Festen Abstand anhängen."""
         self.insertSpacing(-1, groesse)
 
     def insertSpacing(self, i: int, groesse: int) -> None:
+        """Festen Abstand einfügen."""
         s = self._abstandhalter(groesse, False)
         self._anhaengen(lambda r, c: QGridLayout.addItem(self, s, r, c), i, 0)
 
@@ -154,13 +177,16 @@ class RasterLinie(RasterLayout):
         (self.setColumnMinimumWidth if self._senkrecht else self.setRowMinimumHeight)(0, groesse)
 
     def setStretch(self, i: int, dehnung: int) -> None:
+        """Dehnfaktor am Index setzen."""
         if 0 <= i < self.count():
             self._dehnung_setzen(self._stelle(i), dehnung)
 
     def stretch(self, i: int) -> int:
+        """Dehnfaktor am Index."""
         return self._dehnung_lesen(self._stelle(i)) if 0 <= i < self.count() else 0
 
     def setStretchFactor(self, ziel, dehnung: int) -> bool:                                       # Widget oder Layout
+        """Dehnfaktor eines Elements setzen."""
         for i in range(self.count()):
             it = self.itemAt(i)
             if it is not None and (it.widget() is ziel or it.layout() is ziel):
@@ -169,10 +195,12 @@ class RasterLinie(RasterLayout):
         return False
 
     def spacing(self) -> int:
+        """Abstand in Linienrichtung."""
         return self.verticalSpacing() if self._senkrecht else self.horizontalSpacing()
 
     # ---- Richtung ------------------------------------------------------------------------------------------
     def direction(self):
+        """Richtung der Anordnung."""
         if self._senkrecht:
             return QBoxLayout.BottomToTop if self._umgekehrt else QBoxLayout.TopToBottom
         return QBoxLayout.RightToLeft if self._umgekehrt else QBoxLayout.LeftToRight
@@ -182,9 +210,11 @@ class RasterLinie(RasterLayout):
         self.setDirection(QBoxLayout.TopToBottom)
 
     def waagerecht_stellen(self) -> None:
+        """Auf waagrechte Anordnung umstellen."""
         self.setDirection(QBoxLayout.LeftToRight)
 
     def setDirection(self, richtung) -> None:
+        """Richtung der Anordnung ändern."""
         senkrecht = richtung in (QBoxLayout.TopToBottom, QBoxLayout.BottomToTop)
         umgekehrt = richtung in (QBoxLayout.BottomToTop, QBoxLayout.RightToLeft)
         if (senkrecht, umgekehrt) == (self._senkrecht, self._umgekehrt):

@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def vorgabe() -> Mapping[str, bool | float | str]:
+    """Vorgabewerte der Tabelleneigenschaften."""
     return fest(_k.VORGABE)

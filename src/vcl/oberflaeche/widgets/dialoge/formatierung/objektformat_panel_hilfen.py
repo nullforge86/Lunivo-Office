@@ -18,13 +18,16 @@ class _Felder(QWidget):
     """Eine Gruppe von Feldern im ``FormularGitter`` (Beschriftung über dem Feld), die nur bei passender Füllungs- oder Linienart zu sehen ist."""
 
     def __init__(self):
+        """Baut _Felder auf."""
         super().__init__()
         self.gitter = seitengitter(self)
 
     def zeile(self, text: str, widget: QWidget) -> None:
+        """Beschriftete Zeile hinzufügen."""
         self.gitter.zeile(text, widget)
 
     def breit(self, widget: QWidget) -> None:
+        """Element über die ganze Breite hinzufügen."""
         self.gitter.breit(widget)
 
 
@@ -34,11 +37,13 @@ class _DreiDUntereinander:
 
     @staticmethod
     def _schritt_feld(lo: float, hi: float, suffix: str, schritt: float, nk: int) -> QWidget:
+        """Schiebefeld für einen Zahlenwert."""
         return SchiebeFeld(lo, hi, suffix, schritt, nk)
 
     MIT_ABSCHLUSS = False                      # Oberer/Unterer Abschluss gibt es nur für Objekte (der Text-Effekt kennt sie nicht)
 
     def _seite_effekte(self, w: dict) -> QWidget:
+        """3D-Felder untereinander anordnen."""
         seite = super()._seite_effekte(w)
         # 3D-Format neu ordnen: die Felder untereinander im FormularGitter (die Zweierreihen des Text-Panels sind für 300 px zu breit)
         alt = self.a_3d
@@ -65,12 +70,14 @@ class _DreiDUntereinander:
 
     # ---- Oberer / Unterer Abschluss: Auswahl der Art (Bildchen), Breite und Höhe
     def _abschluss_menue(self, k: str) -> None:
+        """Menü der Abschlusskanten."""
         m = VoreinstellungMenue(self, keine=("Kein Abschluss", QIcon(BE.abschluss_symbol("keine"))), kachel=QSize(*GROESSE_ABSCHLUSS_KACHEL))
         m.abschnitt("Abschluss", [(a, QIcon(BE.abschluss_symbol(a)), n) for a, n in BEW.bildeffekte_abschluesse()], 3)
         m.gewaehlt.connect(lambda a: self._abschluss_setzen(k, a or "keine"))
         m.exec(self.ab_knopf[k].mapToGlobal(self.ab_knopf[k].rect().bottomLeft()))
 
     def _abschluss_setzen(self, k: str, art: str) -> None:
+        """Abschlusskante wählen."""
         self.ab_art[k] = art
         self.ab_knopf[k].setText("Keine" if art == "keine" else dict(BEW.bildeffekte_abschluesse())[art])
         self._neu()
@@ -85,6 +92,7 @@ class _DreiDUntereinander:
             self._neu()
 
     def _setze_effekte(self, w: dict) -> None:
+        """Effekte in die Felder laden."""
         super()._setze_effekte(w)
         if self.MIT_ABSCHLUSS:
             self._ab_stumm = True
@@ -97,6 +105,7 @@ class _DreiDUntereinander:
             self._ab_stumm = False
 
     def _werte_effekte(self) -> dict:
+        """Effekte aus den Feldern."""
         fx = super()._werte_effekte()
         if self.MIT_ABSCHLUSS and any(a != "keine" for a in self.ab_art.values()):
             d3 = fx.get("d3") or {"tiefe": 0.0, "tiefe_farbe": self.d_tiefe_f.farbe or Farbe.GRAU, "kontur": 0.0, "kontur_farbe": self.d_kontur_f.farbe or Farbe.TINTE,

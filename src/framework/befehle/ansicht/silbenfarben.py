@@ -13,6 +13,7 @@ _FARBE = re.compile(r"^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
 
 
 def _einstellung(k: dict) -> SilbenEinstellung:
+    """Einstellung der Silbenfarben aus gespeicherten Werten."""
     return SilbenEinstellung(an=bool(k["an"]), palette=k["palette"], eigene=tuple(k["eigene"]), anzahl_eigene=int(k["anzahl_eigene"]),
                              darstellung=k["darstellung"], fett=bool(k["fett"]), einsilbig=bool(k["einsilbig"]), neu_pro_wort=bool(k["neu_pro_wort"]),
                              mindestens=int(k["mindestens"]), nur_absatz=bool(k["nur_absatz"]), drucken=bool(k["drucken"]), sprache=k["sprache"])
@@ -44,6 +45,7 @@ def einstellung_lesen(e: Einstellungen) -> SilbenEinstellung:
 
 
 def einstellung_speichern(e: Einstellungen, k: SilbenEinstellung) -> None:
+    """Einstellung der Silbenfarben speichern."""
     for n, v in vars(k).items():
         e.set(_SCHLUESSEL + n, ",".join(v) if n == "eigene" else v)
 

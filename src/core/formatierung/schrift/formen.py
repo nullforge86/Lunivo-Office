@@ -13,6 +13,7 @@ _gemerkt: dict[tuple, tuple] = {}
 
 
 class Glyphe(NamedTuple):
+    """Geformtes Zeichen: Glyphennummer, Textstelle und Vorschub."""
     nummer: int           # Glyphennummer in der Schrift
     cluster: int          # Stelle des ersten Zeichens im Text
     vorschub: int         # Schrifteinheiten

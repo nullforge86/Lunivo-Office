@@ -11,12 +11,14 @@ from writer.statusleiste import ZOOM_PROZENT_MAX, ZOOM_PROZENT_MIN, ZOOMWAHLEN, 
 
 
 class ZoomKlappe(MenueListe):
+    """Menü der Zoomstufen."""
     prozent_gewaehlt = Signal(int)        # fester Wert oder Prozentfeld
     breite_gewaehlt = Signal()            # Seitenbreite
     text_gewaehlt = Signal()              # Textbreite
     seite_gewaehlt = Signal()             # ganze Seite
 
     def __init__(self, eltern: QWidget | None = None):
+        """Baut ZoomKlappe auf."""
         super().__init__(eltern)
         self.eintrag("Zoomfaktor", aktiv=False)
         self._gruppe = QActionGroup(self)
@@ -36,6 +38,7 @@ class ZoomKlappe(MenueListe):
         self.widget(self.feld)
 
     def _waehlen(self, wahl: Zoomwahl) -> None:
+        """Zoomwahl anwenden."""
         if wahl.art == "breite":
             self.breite_gewaehlt.emit()
         elif wahl.art == "text":

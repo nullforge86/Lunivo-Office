@@ -14,6 +14,7 @@ KONGRUENZ_MUSTER = [
 
 
 def pruefe_kongruenz(text, funde):
+    """Übereinstimmung von Artikel und Hauptwort prüfen und Funde ergänzen."""
     for muster, nr_fuerwort, nr_form in KONGRUENZ_MUSTER:
         for m in muster.finditer(text):
             fuerwort = m.group(nr_fuerwort)
@@ -36,6 +37,7 @@ def pruefe_kongruenz(text, funde):
 
 
 def pruefe_satzende(text, funde):
+    """Prüfen, dass der Text mit einem Satzzeichen endet."""
     bis_ende = re.sub(r'\s+$', '', text)
     if not bis_ende or re.search(r'[.!?:…»"\'\)\]]$', bis_ende):
         return
@@ -51,10 +53,12 @@ def pruefe_satzende(text, funde):
 
 
 def mach_hinweis(von, bis, grund, stelle) -> ProofingIssue:
+    """Hinweis (Fund ohne Vorschlag) bilden."""
     return ProofingIssue(von=von, bis=bis, alt='', neu='', grund=grund, art='hinweis', stelle=stelle)
 
 
 def pruefe_satzbau(text, hinweise):
+    """Sätze auf Satzbau prüfen und Hinweise ergänzen."""
     for m in re.finditer(r'[^.!?\n]+', text):
         roh = m.group(0)
         satz = roh.strip()

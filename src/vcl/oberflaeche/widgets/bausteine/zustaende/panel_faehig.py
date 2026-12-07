@@ -46,6 +46,7 @@ class PanelFaehig:
     ALS_PANEL = True
 
     def exec(self):
+        """Als Seite in der Seitenleiste statt als Fenster zeigen, wenn möglich."""
         leiste = leiste_fuer(self)
         if leiste is None:
             return super().exec()

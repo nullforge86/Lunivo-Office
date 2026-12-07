@@ -11,20 +11,24 @@ from writer.werte import eigene_kopie
 
 @cache
 def fx_nur_hinter():
+    """Liefert fx nur hinter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_fx_nur_hinter())
 
 
 @cache
 def fx_schluessel():
+    """Liefert fx schluessel als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_fx_schluessel())
 
 
 @cache
 def px_pt():
+    """Liefert px pt als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(px_pt_aus_diagramm_format_daten())
 
 
 def effekt_von(t: Mapping | None) -> Mapping:
+    """Liefert effekt von als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_effekt_von(t))
 
 
@@ -39,4 +43,5 @@ def fuell_dict(f):
 
 
 def linie_keine(linie) -> bool:
+    """Wahr, wenn ausdrücklich keine Linie gewählt ist."""
     return _fw_linie_keine(linie)

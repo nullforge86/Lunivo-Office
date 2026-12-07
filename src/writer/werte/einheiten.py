@@ -10,8 +10,10 @@ def px_je_mm() -> float:
 
 
 def mm_zu_px(mm: float) -> float:
+    """Millimeter in Pixel umrechnen."""
     return _mm_zu_px(mm)
 
 
 def px_zu_mm(px: float) -> float:
+    """Pixel in Millimeter umrechnen."""
     return _px_zu_mm(px)

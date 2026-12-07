@@ -9,23 +9,29 @@ from writer.werte import mm_zu_px as mm_to_px
 
 class SeiteTeil:
     # ---- Zustand --------------------------------------------------------------------------------------------------------------------------
+    """Seitenfunktionen des Editors."""
     def aktuelle_seite(self) -> int:
+        """Seite der Schreibmarke."""
         erg = self.ansicht.ergebnis()
         s = erg.seite_von(_bearbeiten.auswahl(self.kennung).kopf.absatz_id)
         return (s if s is not None else 0) + 1
 
     @property
     def seitenanzahl(self) -> int:
+        """Anzahl der Seiten."""
         return self.ansicht.seitenzahl()
 
     def _seite_melden(self) -> None:
+        """Seitenstand melden."""
         self.pageInfoChanged.emit(self.aktuelle_seite(), self.seitenanzahl)
 
     def _recount(self) -> None:
+        """Seitenstand neu melden."""
         self._seite_melden()
 
     # ---- Seiteneinrichtung ------------------------------------------------------------------------------------------------------------------------
     def abschnitt_nr(self) -> int:
+        """Abschnitt der Schreibmarke."""
         return _bearbeiten.dok_abschnitt_index(self.kennung, _bearbeiten.auswahl(self.kennung).kopf.absatz_id)
 
     def abschnitt_seite(self, nr: int | None = None):
@@ -47,22 +53,27 @@ class SeiteTeil:
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_ersetzen(self.kennung, index, seite.als_felder()))
 
     def seiteneinrichtung_geaendert(self, seite) -> None:
+        """Seite des aktuellen Abschnitts ersetzen."""
         index = self.abschnitt_nr()
         self._seite_ersetzen(index, seite)
         self.pageApplied.emit()
 
     def seite_anwenden(self, seite) -> None:
+        """Seiteneinstellung anwenden."""
         self._seite_ersetzen(0, seite)
         self.pageApplied.emit()
 
     def zeilennummern_setzen(self, an: bool, neu: str = "") -> None:
+        """Zeilennummern einstellen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_setzen(self.kennung, self.abschnitt_nr(), zeilennummern=bool(an), zeilennummern_neu=neu))
 
     # ---- Umbrüche -----------------------------------------------------------------------------------------------------------------------------
     def seitenumbruch_einfuegen(self) -> None:
+        """Seitenumbruch einfügen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_umbruch_einfuegen(self.kennung, "seite"))
 
     def spaltenumbruch_einfuegen(self) -> None:
+        """Spaltenumbruch einfügen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_umbruch_einfuegen(self.kennung, "spalte"))
 
     # ---- Seitenzahlen von Stellen ------------------------------------------------------------------------------------------------------------
@@ -85,12 +96,15 @@ class SeiteTeil:
                 "cw": e.content_width_px * z if e is not None else r.width()}
 
     def blatt_oben(self, i: int) -> float:
+        """Oberkante eines Blatts."""
         return self.ansicht.blatt(max(0, min(i, len(self.ansicht.ergebnis().seiten) - 1))).top()
 
     def _blatt_bei_y(self, y: float) -> int:
+        """Blatt an der Höhe."""
         from PySide6.QtCore import QPointF
         return self.ansicht._naechstes_blatt(QPointF(0.0, y))
 
     def marken_rechteck(self):
+        """Rechteck der Schreibmarke."""
         r = self.ansicht.cursor_flaeche()
         return r.toRect() if r is not None else self.ansicht.rect()

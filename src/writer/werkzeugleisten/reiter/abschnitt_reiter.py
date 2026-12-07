@@ -10,6 +10,7 @@ from writer.werkzeugleisten.reiter.baustein import alle, k as _k
 
 
 def abschnitt_reiter_bauen(register: dict) -> dict:
+    """Reiter Abschnitt aus Knöpfen von Seitenlayout und Einfügen aufbauen."""
     layout = alle(next(t for t in register["register"] if t["name"] == "Seitenlayout"))
     einfuegen = alle(next(t for t in register["register"] if t["name"] == "Einfügen"))
     umbrueche = layout["Umbrüche"]

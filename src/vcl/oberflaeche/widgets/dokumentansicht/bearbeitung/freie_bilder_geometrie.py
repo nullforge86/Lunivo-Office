@@ -66,6 +66,7 @@ def drehwinkel(mitte: QPointF, pos: QPointF, raster: bool) -> float:
 
 
 def _kanten_verschieben(r: QRectF, griff: str, dx: float, dy: float) -> tuple[float, float, float, float]:
+    """Rechteckkanten je nach Griff verschieben."""
     l, t, rr, b = r.left(), r.top(), r.right(), r.bottom()
     if "w" in griff:
         l = min(l + dx, rr - MIN_GROESSE)

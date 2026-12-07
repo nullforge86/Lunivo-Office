@@ -11,6 +11,7 @@ TASTEN = {"Strg": "Ctrl", "Umschalt": "Shift", "Alt": "Alt"}
 
 
 def _taste(t: str) -> str:
+    """Deutsche Tastennamen in Qt-Schreibweise übersetzen."""
     for de, en in TASTEN.items():
         t = t.replace(de, en)
     return t.replace("−", "-")
@@ -21,6 +22,7 @@ def baue_menueleiste(mb: QMenuBar, menues: list, befehle) -> int:
     fehlend = 0
 
     def fuellen(menu: MenueListe, punkte: list):
+        """Menü mit seinen Punkten füllen."""
         nonlocal fehlend
         for p in punkte:
             if p.get("trenner"):
@@ -48,6 +50,7 @@ def baue_menueleiste(mb: QMenuBar, menues: list, befehle) -> int:
 
 
 def _fenster_menue(m: QMenu, befehle) -> None:
+    """Menü „Fenster“ füllen."""
     m.clear()
     w = befehle.w
     for i, t in enumerate(w._doc_tabs()):

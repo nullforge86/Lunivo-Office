@@ -10,8 +10,10 @@ BALLON_WERTE = (("Sprechblasen für Überarbeitungen verwenden", "Immer"), ("All
 
 
 def ballons(e: Einstellungen) -> str:
+    """Einstellung, wann Sprechblasen verwendet werden."""
     return e.get(BALLONS, sprechblasen.STANDARD["verwenden"])
 
 
 def ballons_setzen(e: Einstellungen, wert: str) -> None:
+    """Einstellung der Sprechblasen speichern."""
     e.set(BALLONS, wert)

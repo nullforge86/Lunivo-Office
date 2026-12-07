@@ -26,26 +26,32 @@ def tempo_grenzen() -> tuple[int, int, int]:
 
 
 def piper_programm():
+    """Reicht ``piper_programm`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.piper_programm()
 
 
 def piper_stimmen() -> tuple[Stimme, ...]:
+    """Reicht ``piper_stimmen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.piper_stimmen()
 
 
 def piper_da() -> bool:
+    """Reicht ``piper_da`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.piper_da()
 
 
 def verfuegbar() -> bool:
+    """Reicht ``verfuegbar`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.verfuegbar()
 
 
 def stimmen() -> tuple[Stimme, ...]:
+    """Reicht ``stimmen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.stimmen()
 
 
 def beenden() -> None:
+    """Vorlesen beenden."""
     _fw.beenden()
 
 
@@ -55,6 +61,7 @@ def vorlesetext(kennung: int, von: int = 0, bis: int | None = None) -> str:
 
 
 def lies_vor(text: str, stimme: str = "", tempo: int = 0) -> bool:
+    """Text mit Stimme und Tempo vorlesen; Wahr bei Erfolg."""
     try:
         return _fw.lies_vor(text, stimme, tempo)
     except _fw.VorlesenFehler as e:

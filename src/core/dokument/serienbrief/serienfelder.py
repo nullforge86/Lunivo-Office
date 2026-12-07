@@ -19,11 +19,14 @@ def feld_einfuegen(s, name: str) -> None:
 
 
 def adressblock_einfuegen(s, was: str) -> None:
+    """Adressblock mit Serienfeldern einfügen."""
     with s.gruppe("Adressblock"):
         def feld(n):
+            """Serienfeld mit Markierung einfügen."""
             s.text_einfuegen("{{" + n + "}}", format={"marker": FELD_FARBE})
 
         def text(t):
+            """Festen Text einfügen."""
             s.text_einfuegen(t, format={})
         if was in ("adresse", "beides"):
             feld("Name"); text(" "); feld("Straße"); text(" "); feld("PLZ"); text(" "); feld("Ort")
@@ -34,6 +37,7 @@ def adressblock_einfuegen(s, was: str) -> None:
 
 
 def regel_einfuegen(s, feld: str, wert: str, dann: str, sonst: str) -> None:
+    """Wenn-Regel (Feld, Wert, dann, sonst) als Text mit Regelmarkierung einfügen."""
     regel = "|".join(x.replace("|", "/") for x in (feld, wert, dann, sonst))
     s.text_einfuegen(dann, format={"marker": REGEL_FARBE, "regel": regel})
 

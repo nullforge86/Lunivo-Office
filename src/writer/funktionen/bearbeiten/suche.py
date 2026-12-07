@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 
 class Suchabsatz(NamedTuple):
+    """Absatz in der Suche mit Kennung und Vorlage."""
     id: int
     vorlage: str
 
@@ -31,6 +32,7 @@ def suche_absaetze(kennung: int) -> list[Suchabsatz]:
 
 
 def suche_gueltig(angabe: _befehle.Suchangabe) -> bool:
+    """Wahr, wenn die Suchangabe gültig ist."""
     return _befehle.suchtext_gueltig(angabe)
 
 
@@ -41,10 +43,12 @@ def suche_treffer(kennung: int, angabe: _befehle.Suchangabe, von: int = 0, bis: 
 
 def suche_naechster(kennung: int, angabe: _befehle.Suchangabe, ab: int, rueckwaerts: bool = False, von: int = 0, bis: int | None = None,
                     umlauf: bool = True) -> tuple[int, int] | None:
+    """Nächsten Treffer ab der Stelle suchen."""
     return _befehle.naechster_treffer(kennung, angabe, ab, rueckwaerts, von, bis, umlauf)
 
 
 def suche_ersatz_text(angabe: _befehle.Suchangabe, ersatz: str, gefunden: str, zwischenablage: str = "") -> str:
+    """Ersatztext für einen Fund bilden."""
     return _befehle.ersatz_text(angabe, ersatz, gefunden, zwischenablage)
 
 

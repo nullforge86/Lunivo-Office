@@ -4,6 +4,7 @@ from __future__ import annotations
 
 
 class AnsichtswahlAktionen:
+    """Bedienaktionen zur Wahl der Ansicht (Blatt, Gliederung, Lesen, Web)."""
     def ansichtWaehlen(self, k=None, art="blatt"):
         """``art``: ``blatt`` | ``gliederung`` | ``lesen`` | ``web`` (Kennungen aus ``writer.funktionen.ansicht.ANSICHTSARTEN``)."""
         if art == "lesen":

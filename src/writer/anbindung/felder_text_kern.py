@@ -7,4 +7,5 @@ from writer.werte import eigene_kopie
 
 
 def ohne_schalter(anweisung: str) -> str:
+    """Liefert ohne schalter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_ohne_schalter(anweisung))

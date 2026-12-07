@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.dialoge.sendungen.dialog_hilfen import hinweis, ok_
 
 
 class UmschlagDialog(PanelFaehig, QDialog):
+    """Dialog für Briefumschläge."""
     def __init__(self, parent, absender: str = ""):
+        """Baut UmschlagDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Umschlag")
         f = FormularGitter(self)

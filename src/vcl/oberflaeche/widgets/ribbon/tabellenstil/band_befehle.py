@@ -10,4 +10,5 @@ from vcl.oberflaeche.widgets.ribbon.tabellenstil.zustaende import TabellenStilZu
 
 
 class TabellenStilBandBefehle(TabellenStilAktionen, TabellenStilZustaende, TabellenStilKlappen, TabellenStilFelder):
+    """Alle Befehle des Reiters „Tabellenstil“."""
     pass

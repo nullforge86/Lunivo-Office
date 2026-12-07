@@ -17,6 +17,7 @@ PROGRAMM = "Lunivo Writer"
 
 
 def _heim() -> str:
+    """Heimordner des Benutzers."""
     return os.path.expanduser("~")
 
 

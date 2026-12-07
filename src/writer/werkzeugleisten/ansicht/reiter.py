@@ -6,6 +6,7 @@ from writer.werkzeugleisten.reiter import alle, k as _k, uebrige
 
 
 def bauen(register: dict) -> dict:
+    """Reiter Ansicht aus dem Register aufbauen."""
     tab = dict(next(t for t in register["register"] if t["name"] == "Ansicht"))
     tab["gruppen"] = [dict(g) for g in tab["gruppen"]]
     anz = next(g for g in tab["gruppen"] if g["name"] == "Anzeigen")
@@ -15,6 +16,7 @@ def bauen(register: dict) -> dict:
     benutzt: set = set()
 
     def nimm(name, **kw):
+        """Knopf nach Namen übernehmen und als benutzt merken."""
         benutzt.add(name)
         return dict(kn[name], **kw)
 
@@ -28,6 +30,7 @@ def bauen(register: dict) -> dict:
         return [{"name": n, "tun": kn[n]["tun"], **({"haken": True} if kn[n].get("haken") else {})} for n in namen]
 
     def klein(name):                                                  # nur Symbol; der Hinweistext nennt die Funktion
+        """Knopf nur mit Symbol."""
         return nimm(name, gross=False, text=False)
 
     fenster_menue = list(kn["Anordnen"]["menue"]) + [{"trenner": True}] + eintraege("Fensterliste")

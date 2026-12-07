@@ -20,6 +20,7 @@ def loesen(a, wo: QPoint | None = None) -> None:
 
 
 def andocken(a) -> None:
+    """Schwebende Leiste wieder andocken."""
     schwebend = a.fenster_schwebend
     if schwebend is None:
         return
@@ -44,6 +45,7 @@ def versetzen(a, wo: QPoint) -> None:
 
 
 def losgelassen(a, wo: QPoint, gezogen: bool) -> None:
+    """Ende des Ziehens behandeln."""
     if not a.schwebt:
         loesen(a, wo if gezogen else None)
     elif not gezogen or _am_rechten_rand(a, wo):
@@ -51,11 +53,13 @@ def losgelassen(a, wo: QPoint, gezogen: bool) -> None:
 
 
 def zuklappen(a) -> None:
+    """Angedockte Leiste zuklappen."""
     if not a.feld.isHidden():
         a.fenster.toggle_sidebar()
 
 
 def _am_rechten_rand(a, wo: QPoint) -> bool:
+    """Wahr, wenn über dem rechten Rand losgelassen."""
     ziel = a.fenster.arbeit
     rechts = ziel.mapToGlobal(ziel.rect().topRight())
     return abs(wo.x() - rechts.x()) <= a.rand.width() and rechts.y() <= wo.y() <= rechts.y() + ziel.height()

@@ -14,7 +14,9 @@ from .aktionen import beenden, naechster_bereich
 
 
 class GeschuetztAnsicht(QWidget):
+    """Ansicht bei aktivem Schutz."""
     def __init__(self, panel):
+        """Baut GeschuetztAnsicht auf."""
         super().__init__()
         self.panel = panel
         v = spalte("standard", self)
@@ -34,6 +36,7 @@ class GeschuetztAnsicht(QWidget):
         v.addStretch(1)
 
     def zeigen(self, z) -> None:
+        """Erklärung zum Schutz anzeigen."""
         saetze = [texte.ERKLAERUNG[z.art]] + ([texte.FORMATE_AKTIV] if z.formate else [])
         self.erklaerung.setText("\n".join(saetze))
         self.bereiche.setVisible(z.art in texte.MIT_AUSNAHMEN)

@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def trenner() -> Sequence[tuple[str, str]]:
+    """Trenner für die Umwandlung von Text in Tabellen."""
     return fest(_k.TRENNER)
 
 

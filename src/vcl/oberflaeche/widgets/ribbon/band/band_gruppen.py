@@ -53,6 +53,7 @@ class BandGruppenBaustein:
     """Erzeugt die Gruppeninhalte und deren Schaltflächen-Anordnungen."""
 
     def _gruppe(self, g: dict) -> QWidget:
+        """Eine Gruppe des Bands bauen."""
         rahmen = QWidget()
         v = RasterSpalte(rahmen)
         seite = BANDGRUPPE_RAND_KOMPAKT if self.kompakt else BANDGRUPPE_RAND_NORMAL
@@ -114,11 +115,13 @@ class BandGruppenBaustein:
             inhalt.addWidget(host, 0, Qt.AlignTop)
 
         def feldspalte():
+            """Gesammelte Felder als Spalte einfügen."""
             if felder:
                 rasterspalte(list(felder))
                 felder.clear()
 
         def spalte(felder_behalten=False):
+            """Kleine Knöpfe in Spalten anordnen."""
             if not felder_behalten:
                 feldspalte()
             for i in range(0, len(lauf), 2):                    # je Spalte zwei Zeilen
@@ -145,6 +148,7 @@ class BandGruppenBaustein:
         vs = self.b.w.vorschau
 
         def _zu_pt(t):
+            """Text in eine Schriftgröße wandeln."""
             try:
                 return float(t.replace(",", "."))
             except ValueError:
@@ -199,6 +203,7 @@ class BandGruppenBaustein:
         vs = self.b.w.vorschau
 
         def _zu_pt(t):
+            """Text in eine Schriftgröße wandeln."""
             try:
                 return float(t.replace(",", "."))
             except ValueError:
@@ -340,11 +345,13 @@ class BandGruppenBaustein:
         verhaeltnis = [1.0]
 
         def gesperrt() -> bool:
+            """Wahr bei gesperrtem Seitenverhältnis."""
             if not verh:
                 return False
             return bool(self.b.an_bildSeitenverhaeltnis()) if bild else sperre.isChecked()
 
         def geaendert(wer: str):
+            """Breite und Höhe übernehmen."""
             b, h = spins["breite"].value(), spins["hoehe"].value()
             if not verh:
                 getattr(self.b, befehl)(**{("breite_mm" if wer == "breite" else "hoehe_mm"): b if wer == "breite" else h})
@@ -370,6 +377,7 @@ class BandGruppenBaustein:
                      "tab_zeile": "_knoepfe_tab_schrift"}
 
     def _knoepfe(self, g: dict, inhalt: RasterZeile):
+        """Inhalt der Gruppe füllen."""
         art = g.get("felder")
         if art in self._FELDER_BAUER:
             return getattr(self, self._FELDER_BAUER[art])(g, inhalt)
@@ -394,6 +402,7 @@ class BandGruppenBaustein:
         vs = self.b.w.vorschau
 
         def _zu_pt(t):
+            """Text in eine Schriftgröße wandeln."""
             try:
                 return float(t.replace(",", "."))
             except ValueError:

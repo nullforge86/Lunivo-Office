@@ -48,6 +48,7 @@ NICHTS_GEFUNDEN_HINWEIS = LEER.partition(". ")[2]        # dieselbe Aussage wie 
 NOCH_NICHT = "Noch nicht geprüft."
 NOCH_NICHT_HINWEIS = "„Prüfen“ sucht die Fehler, die ein Rechtschreibprüfer nicht finden kann."
 class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, SchreibhilfeUnterfunktionen, SeitenleisteUmschlag, SeitenleisteBereiche, QWidget):
+    """Rechte Seitenleiste mit Schreibhilfe, Chat und Formatpanels."""
     _ollama_gefunden = Signal(list)
     bereich_geaendert = Signal(int)
     anheftung = None                                       # Anheften und Lösen (setzt das Hauptfenster, sobald die Randleiste steht)
@@ -56,10 +57,12 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
     BREITE = BREITE_SEITENLEISTE_PANEL                                   # die Seitenleiste ist immer so breit (innerhalb 300–420); der Inhalt passt sich an, nie umgekehrt
 
     def sizeHint(self):
+        """Bevorzugte Größe."""
         from PySide6.QtCore import QSize
         return QSize(self.BREITE + karten_luft("rechts"), super().sizeHint().height())
 
     def __init__(self, assistent, parent=None):
+        """Baut SchreibhilfePanel auf."""
         super().__init__(parent)
         self.setAttribute(Qt.WA_StyledBackground, True)     # Rahmen und Fläche aus dem Thema (Mint) sichtbar
         self.a = assistent
@@ -165,11 +168,13 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self.a.schalterGeaendert.connect(lambda *_: self.werkbank_aktualisieren())
 
     def werkbank_aktualisieren(self) -> None:
+        """Werkbankseiten nachführen."""
         for w in getattr(self, "werk", {}).values():
             w.aktualisieren()
 
     @property
     def aktueller_reiter(self) -> str:
+        """Name des gezeigten Reiters."""
         return self._werk_namen[self.werk_stapel.currentIndex()]
 
     def zeige_reiter(self, name: str) -> None:
@@ -181,6 +186,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
 
     # ---- Übersetzung (innerhalb der KI-Seite) ------------------------------------------------------
     def uebersetzung_zeigen(self) -> None:
+        """Übersetzung anzeigen."""
         if self._uebersetzung is None:
             self._uebersetzung = UebersetzungAnsicht(self.fenster, lambda: self._ki_seiten.setCurrentIndex(0))
             self._ki_seiten.addWidget(self._uebersetzung)
@@ -191,6 +197,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self._uebersetzung.oeffnen()
 
     def bereich_nachziehen(self) -> None:
+        """Gezeigten Bereich nachführen."""
         super().bereich_nachziehen()
         if self._uebersetzung is not None and self._uebersetzung.isVisible():
             self._uebersetzung.nachziehen()
@@ -211,6 +218,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self._seite_ki.setWidget(host)
 
     def zeige(self, funde: list) -> None:
+        """Funde anzeigen."""
         while self.liste.count() > 1:
             it = self.liste.takeAt(0)
             w_ = it.widget()                                  # einmal holen: nach setParent(None) kennt der Eintrag sein Widget nicht mehr
@@ -228,8 +236,10 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
             w.setVisible(not funde)
 
     def _alle(self):
+        """Alle Korrekturen übernehmen."""
         n = self.a.alle_aendern()
         self.a.status.emit(f"{n} Korrektur(en) übernommen.")
 
     def welche_hilfe(self):
+        """Erklärung der Schreibhilfen öffnen."""
         HilfeWannDialog(self.fenster).exec()

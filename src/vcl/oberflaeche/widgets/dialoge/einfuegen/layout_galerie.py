@@ -14,6 +14,7 @@ class _LayoutGalerie(QWidget):
     KACHEL = BREITE_KACHEL_VORSCHAU
 
     def __init__(self, namen, zeichner, aktuell):
+        """Baut _LayoutGalerie auf."""
         super().__init__()
         self._namen, self._zeichner, self._aktuell, self._spalten = list(namen), zeichner, aktuell, 0
         self._v = _spalte("standard", self)
@@ -21,6 +22,7 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
+        """Galerie mit der Spaltenzahl aufbauen."""
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten
@@ -36,16 +38,20 @@ class _LayoutGalerie(QWidget):
         self.updateGeometry()
 
     def _klick(self, name: str) -> None:
+        """Layout wählen."""
         self._aktuell = name
         self.gewaehlt.emit(name)
 
     def setze(self, name: str) -> None:
+        """Auswahl setzen."""
         self._aktuell = name; self.feld.setze(name)
 
     def aktuell(self) -> str:
+        """Gewähltes Layout."""
         return self._aktuell
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         s = max(1, min(len(self._namen), (self.width() + 4) // (self.KACHEL + 14)))
         if s != self._spalten:
@@ -58,6 +64,7 @@ class _LayoutGalerie(QWidget):
     KACHEL = BREITE_KACHEL_VORSCHAU
 
     def __init__(self, namen, zeichner, aktuell):
+        """Baut die Layoutgalerie auf."""
         super().__init__()
         self._namen, self._zeichner, self._aktuell, self._spalten = list(namen), zeichner, aktuell, 0
         self._v = _spalte("standard", self)
@@ -65,6 +72,7 @@ class _LayoutGalerie(QWidget):
         self._bauen(3)
 
     def _bauen(self, spalten: int) -> None:
+        """Galerie mit der Spaltenzahl aufbauen."""
         if self.feld is not None:
             self._v.removeWidget(self.feld); self.feld.deleteLater()
         self._spalten = spalten
@@ -80,16 +88,20 @@ class _LayoutGalerie(QWidget):
         self.updateGeometry()
 
     def _klick(self, name: str) -> None:
+        """Layout wählen."""
         self._aktuell = name
         self.gewaehlt.emit(name)
 
     def setze(self, name: str) -> None:
+        """Auswahl setzen."""
         self._aktuell = name; self.feld.setze(name)
 
     def aktuell(self) -> str:
+        """Gewähltes Layout."""
         return self._aktuell
 
     def resizeEvent(self, ev) -> None:
+        """Spaltenzahl an die Breite anpassen."""
         super().resizeEvent(ev)
         s = max(1, min(len(self._namen), (self.width() + 4) // (self.KACHEL + 14)))
         if s != self._spalten:

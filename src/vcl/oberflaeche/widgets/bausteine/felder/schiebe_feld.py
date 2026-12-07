@@ -21,14 +21,17 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_SC
 
 
 def _knopf(text: str) -> QToolButton:
+    """Kleiner Knopf für Schritte."""
     k = werkzeugknopf("fest", text, groesse=(FELDHOEHE, FELDHOEHE), flach=False); k.setAutoRepeat(True)
     return k
 
 
 class SchrittFeld(QWidget):
+    """Zahlenfeld mit Knöpfen zum Erhöhen und Verringern."""
     valueChanged = Signal(float)
 
     def __init__(self, lo: float = 0.0, hi: float = 100.0, suffix: str = "", schritt: float = 1.0, nachkomma: int = 0, wert: float = 0.0):
+        """Baut SchrittFeld auf."""
         super().__init__()
         h = _reihe("kein", self)
         self.feld = QDoubleSpinBox(); self.feld.setRange(lo, hi); self.feld.setDecimals(nachkomma); self.feld.setSingleStep(schritt)
@@ -43,16 +46,20 @@ class SchrittFeld(QWidget):
         self.feld.valueChanged.connect(self.valueChanged)
 
     def value(self) -> float:
+        """Aktueller Wert."""
         return self.feld.value()
 
     def setValue(self, v: float) -> None:
+        """Wert setzen."""
         self.feld.setValue(v)
 
 
 class SchiebeFeld(QWidget):
+    """Schieberegler mit Wertanzeige."""
     valueChanged = Signal(float)
 
     def __init__(self, lo: float = 0.0, hi: float = 100.0, suffix: str = "", schritt: float = 1.0, nachkomma: int = 0, wert: float = 0.0):
+        """Baut SchiebeFeld auf."""
         super().__init__()
         self._f = 10 ** nachkomma; self._suffix = suffix; self._nk = nachkomma; self._schritt = schritt
         v = _spalte("kein", self)
@@ -67,13 +74,16 @@ class SchiebeFeld(QWidget):
         self.regler.valueChanged.connect(lambda x: self._zeige(x / self._f, True))
 
     def _zeige(self, w: float, melden: bool) -> None:
+        """Wert anzeigen."""
         self.anzeige.setText(f"{w:.{self._nk}f}".replace(".", ",") + self._suffix)
         if melden:
             self.valueChanged.emit(w)
 
     def value(self) -> float:
+        """Aktueller Wert."""
         return self.regler.value() / self._f
 
     def setValue(self, v: float, melden: bool = False) -> None:
+        """Wert setzen."""
         self.regler.blockSignals(True); self.regler.setValue(int(round(v * self._f))); self.regler.blockSignals(False)
         self._zeige(self.value(), melden)

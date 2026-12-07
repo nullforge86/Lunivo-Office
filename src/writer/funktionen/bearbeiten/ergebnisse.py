@@ -12,6 +12,7 @@ def fassung_laden(pfad: str) -> int:
 
 
 def ergebnis_verwerfen(nummer: int) -> None:
+    """Gemerktes Ergebnis freigeben."""
     _befehle.ergebnis_verwerfen(nummer)
 
 

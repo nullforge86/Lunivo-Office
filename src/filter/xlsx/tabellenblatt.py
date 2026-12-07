@@ -68,6 +68,7 @@ def _spaltenname(nummer: int) -> str:
 
 
 def _zelle_xml(bezug: str, wert: Zelle) -> str:
+    """Zelle als XML; leere Zellen entfallen."""
     if wert is None or wert == "":
         return ""
     if isinstance(wert, bool) or not isinstance(wert, (int, float)):
@@ -97,6 +98,7 @@ def tabelle_schreiben(pfad: str, zeilen: Sequence[Sequence[Zelle]], blattname: s
 
 # ---- Lesen -------------------------------------------------------------------------------------------------------------------------
 def _spaltennummer(name: str) -> int:
+    """Spaltennummer zum Buchstabennamen (A = 1)."""
     nummer = 0
     for zeichen in name.upper():
         nummer = nummer * 26 + ord(zeichen) - ord("A") + 1
@@ -104,6 +106,7 @@ def _spaltennummer(name: str) -> int:
 
 
 def _teil(z: zipfile.ZipFile, name: str) -> ElementTree.Element:
+    """XML-Teil aus dem Paket lesen."""
     return ElementTree.fromstring(z.read(name))
 
 
@@ -129,6 +132,7 @@ def _zeichenketten(z: zipfile.ZipFile) -> list[str]:
 
 
 def _zellwert(zelle: ElementTree.Element, zeichenketten: list[str]) -> Zelle:
+    """Wert einer Zelle mit Auflösung gemeinsamer Zeichenketten."""
     art = zelle.get("t", "n")
     if art == "inlineStr":
         return "".join(t.text or "" for t in zelle.iter(f"{{{_HAUPT}}}t"))

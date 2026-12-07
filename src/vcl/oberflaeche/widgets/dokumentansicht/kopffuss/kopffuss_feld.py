@@ -32,6 +32,7 @@ class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
     fokus = Signal(str)
 
     def __init__(self, eltern: QWidget, zone: str):
+        """Baut KopfFussFeld auf."""
         super().__init__(eltern)
         self.zone = zone
         self.setFrameShape(QPlainTextEdit.NoFrame)
@@ -49,6 +50,7 @@ class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
         self.viewport().update()
 
     def _linie_zeichnen(self, p: QPainter) -> None:
+        """Trennlinie zeichnen."""
         art, farbe = self._linie
         if not art:
             return
@@ -61,6 +63,7 @@ class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
     # ---- Felder für Seitennummer und Seitenanzahl ----------------------------------------------------------------------------------------
     @staticmethod
     def _feld_format(art: str) -> QTextCharFormat:
+        """Zeichenformat eines Felds."""
         f = QTextCharFormat()
         f.setProperty(FELD_EIGENSCHAFT, art)
         if not art.startswith(MARKE_BEGINN):                  # ein Tabstopp ist Zwischenraum, keine Zahl
@@ -161,10 +164,12 @@ class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
         return gefunden
 
     def focusInEvent(self, ev) -> None:
+        """Reagiert auf den Erhalt des Fokus."""
         super().focusInEvent(ev)
         self.fokus.emit(self.zone)
 
     def keyPressEvent(self, ev) -> None:
+        """Reagiert auf Tastendrücke."""
         if ev.key() == Qt.Key_Escape:
             self.schliessen.emit()
             return
@@ -186,6 +191,7 @@ class KopfFussFeld(TabstoppTeil, QPlainTextEdit):
         super().keyPressEvent(ev)
 
     def paintEvent(self, ev) -> None:
+        """Zeichnet das Widget."""
         super().paintEvent(ev)
         p = QPainter(self.viewport())
         self._linie_zeichnen(p)

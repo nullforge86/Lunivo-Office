@@ -63,6 +63,7 @@ def fuellstil(f: FillStyle | None, r: Rect, bild: bytes | None = None) -> Style 
 
 
 def kontur_stil(s: StrokeStyle) -> Style:
+    """Zeichenstil aus der Kontur eines Objekts."""
     return Style(color=rgba(s.color), width=s.width, dash=STRICH.get(s.dash))
 
 
@@ -134,6 +135,7 @@ def _spitze(x0: float, y0: float, x1: float, y1: float, laenge: float) -> tuple:
 
 
 def _linie_pfad(s: ShapeObject, r: Rect) -> VectorPath:
+    """Pfad für eine Linie (mit Pfeilspitzen) im Rechteck."""
     ops = [("M", r.x, r.y), ("L", r.right, r.bottom)]
     laenge = max(8.0, 4.0 * (s.stroke.width if s.stroke else 1.0))
     pfeil = s.extra.get("pfeil")

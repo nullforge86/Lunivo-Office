@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def pruefer_namen():
+    """Liefert pruefer namen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_pruefer_namen())

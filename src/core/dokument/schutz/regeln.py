@@ -28,6 +28,7 @@ def operation_verboten(s: Schutz, name: str) -> str:
 
 
 def _frei(block) -> bool:
+    """Wahr, wenn der Block als frei bearbeitbar markiert ist."""
     return isinstance(block, Absatz) and bool(block.format.get(FREI))
 
 
@@ -48,6 +49,7 @@ def _nur_in_freien_absaetzen(dokument, schritt) -> bool:
 
 
 def _fremde_vorlage(s: Schutz, schritt) -> bool:
+    """Wahr, wenn der Schritt eine nicht erlaubte Vorlage verwendet."""
     for e in schritt.eintraege:
         if e[0] == "a" and e[2] == "format" and isinstance(e[1], Absatz):
             neu = e[4].get("vorlage", "")

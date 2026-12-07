@@ -21,5 +21,6 @@ def starten(fenster, pool, sender, frage: str, felder) -> str:
 
 
 def fundstelle_oeffnen(fenster, pfad: str) -> None:
+    """Gefundene Datei öffnen."""
     if pfad:
         fenster.open_path(pfad)

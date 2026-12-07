@@ -8,6 +8,7 @@ from writer.formatierungswerkzeuge.formatvorlagen import namen, definition
 
 
 class FormatvorlagenTeil:
+    """Formatvorlagen im Editor."""
     def stil_aus_auswahl(self) -> dict:
         """Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor)."""
         werte = dict(formatvorlage_aus_auswahl(self.kennung))
@@ -21,6 +22,7 @@ class FormatvorlagenTeil:
         formatvorlage_abgleichen(self.kennung, name)
 
     def stil_entfernen(self, name: str) -> None:
+        """Formatvorlage entfernen."""
         if _bearbeiten.dok_vorlage_vorhanden(self.kennung, name):
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_vorlage_loeschen(self.kennung, name))
 

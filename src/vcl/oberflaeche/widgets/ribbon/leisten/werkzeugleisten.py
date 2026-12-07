@@ -72,7 +72,9 @@ _KONTEXT_PLAENE = {"tabelle": TABELLENTOOLS, "bild": BILDTOOLS, "smartart": SMAR
 
 
 class Symbolleisten(QWidget):
+    """Klassische Symbolleisten als Alternative zum Menüband."""
     def __init__(self, befehle):
+        """Baut Symbolleisten auf."""
         super().__init__()
         self.b = befehle
         self.knoepfe: list[tuple[QToolButton, str | None, bool]] = []
@@ -117,15 +119,18 @@ class Symbolleisten(QWidget):
         v.addWidget(linie)
 
     def _zeile(self, v) -> RasterZeile:
+        """Neue Leistenzeile."""
         h = reihe("kein")
         v.addLayout(h)
         return h
 
     def _trenner(self, h):
+        """Trennlinie einfügen."""
         s = trennlinie(senkrecht=True, tief=True)
         h.addWidget(s)
 
     def _fuellen(self, h: RasterZeile, liste):
+        """Zeile mit Elementen füllen."""
         for e in liste:
             if e == T:
                 self._trenner(h)
@@ -134,6 +139,7 @@ class Symbolleisten(QWidget):
             h.addWidget(self._knopf(sym, tip, akt))
 
     def _knopf(self, sym: str, tip: str, akt: str, haken: bool = False) -> QToolButton:
+        """Werkzeugknopf mit Aktion."""
         k = werkzeugknopf("standard")
         a = QAction(k)
         if symbole.hat(sym):
@@ -170,6 +176,7 @@ class Symbolleisten(QWidget):
         return k
 
     def _abstand(self, box: QComboBox):
+        """Zeilenabstand anwenden."""
         w = box.currentData()
         if w == "mehr":
             self.b.w.paragraph_dialog()
@@ -178,6 +185,7 @@ class Symbolleisten(QWidget):
 
     # ---- gleiche Schnittstelle wie RegisterBand ----------------------------------------------
     def kontext(self, name: str, sichtbar: bool, aktivieren: bool = False) -> None:
+        """Kontextleiste ein- oder ausblenden."""
         if name not in _KONTEXT_PLAENE:
             return
         if sichtbar and self._kontext_name != name:
@@ -217,6 +225,7 @@ class Symbolleisten(QWidget):
         return kn
 
     def aktualisieren(self, hat_dokument: bool | None = None) -> None:
+        """Knopfzustände nachführen."""
         import shiboken6
         self.schalter = [e for e in self.schalter if shiboken6.isValid(e[0])]              # abgebaute Knöpfe der Kontext-Leiste
         for k, name in self.schalter:

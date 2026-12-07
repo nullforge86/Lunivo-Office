@@ -5,6 +5,7 @@ from writer.anbindung import text_arten
 
 
 class TextToolsNavigation:
+    """Befehle „Navigation“ des Reiters „Textwerkzeuge“."""
     def _tt_gehe(self, richtung: int) -> None:
         """Das vorige/nächste WordArt oder Textfeld des Dokuments markieren (am Ende springt es an den Anfang)."""
         e = self.ed
@@ -20,6 +21,10 @@ class TextToolsNavigation:
         e.ansicht.update()
         self.w._sync_format()
 
-    def ttVoriges(self, k=None): self._tt_gehe(-1)
+    def ttVoriges(self, k=None):
+        """Bedienaktion »tt Voriges«."""
+        self._tt_gehe(-1)
 
-    def ttNaechstes(self, k=None): self._tt_gehe(1)
+    def ttNaechstes(self, k=None):
+        """Bedienaktion »tt Naechstes«."""
+        self._tt_gehe(1)

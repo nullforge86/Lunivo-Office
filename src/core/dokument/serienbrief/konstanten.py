@@ -13,4 +13,5 @@ FELD = re.compile(r"\{\{\s*([^{}]+?)\s*\}\}")
 
 
 def einzeilig(text: str) -> str:
+    """Text auf eine Zeile zusammenziehen."""
     return " ".join(z.strip() for z in text.splitlines() if z.strip())

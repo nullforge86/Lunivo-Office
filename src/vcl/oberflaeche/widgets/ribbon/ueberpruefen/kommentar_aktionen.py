@@ -7,7 +7,9 @@ from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster
 
 
 class KommentarAktionen:
+    """Bedienaktionen des Reiters „Überprüfen“."""
     def _text_abfragen(self, titel, frage, vorgabe=""):
+        """Mehrzeiligen Text erfragen."""
         t, ok = EingabeFenster.getMultiLineText(self.w, titel, frage, vorgabe)
         return t.strip() if ok and t.strip() else None
 
@@ -19,16 +21,19 @@ class KommentarAktionen:
             self.w.navigation._neu_zeigen()
 
     def kommentarWeiter(self, k=None):
+        """Bedienaktion »kommentar Weiter«."""
         fw = self._kommentare()
         if fw is not None:
             fw.springen(1)
 
     def kommentarZurueck(self, k=None):
+        """Bedienaktion »kommentar Zurueck«."""
         fw = self._kommentare()
         if fw is not None:
             fw.springen(-1)
 
     def kommentarWeg(self, k=None):
+        """Bedienaktion »kommentar Weg«."""
         fw = self._kommentare()
         if fw is not None:
             fw.am_zeiger_loeschen()
@@ -36,6 +41,7 @@ class KommentarAktionen:
             self.w.statusBar().showMessage("Der Zeiger steht in keinem Kommentar.", 4000)
 
     def kommentareAlleWeg(self, k=None):
+        """Bedienaktion »kommentare Alle Weg«."""
         fw = self._kommentare()
         if fw is not None and fw.vorhanden() and QMessageBox.question(
                 self.w, "Kommentare", "Alle Kommentare im Dokument löschen?") == QMessageBox.Yes:

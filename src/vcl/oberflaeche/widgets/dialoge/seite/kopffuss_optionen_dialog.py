@@ -13,10 +13,12 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, PanelFae
 
 
 class _Fenster(PanelFaehig, QDialog):
+    """Fenster der Kopf- und Fußzeilenoptionen."""
     pass
 
 
 def _haken(text: str, an: bool, aktiv: bool = True) -> UmbruchSchalter:
+    """Haken mit Umbruch."""
     h = UmbruchSchalter(text)
     h.setChecked(an)
     h.setEnabled(aktiv)
@@ -24,6 +26,7 @@ def _haken(text: str, an: bool, aktiv: bool = True) -> UmbruchSchalter:
 
 
 def _seitenzahl_wahl(zeile: str, ausrichtung: str) -> QComboBox:
+    """Auswahlfeld der Seitenzahlposition."""
     wahl = QComboBox()
     wahl.addItem(T.OPTIONEN_SEITENZAHL_KEINE, "")
     for wert, name in T.OPTIONEN_LAGEN:

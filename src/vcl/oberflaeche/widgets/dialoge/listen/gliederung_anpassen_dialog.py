@@ -25,6 +25,7 @@ class GliederungAnpassenDialog(PanelFaehig, QDialog):
     dazu Nummerieren nach Norm, Verbinden mit Formatvorlage, Text danach und Neu nummerieren nach."""
 
     def __init__(self, parent=None, defn: dict | None = None, *, titel: str = "Gliederung anpassen"):
+        """Baut GliederungAnpassenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(titel); self.resize(*GROESSE_FENSTER_GLIEDERUNG_ANPASSEN)
         self._e = copy.deepcopy((defn or vorlagen_aus_mehrstufig()[0][1])["ebenen"])
@@ -74,10 +75,12 @@ class GliederungAnpassenDialog(PanelFaehig, QDialog):
         self.ebenen.setCurrentRow(0)
 
     def _erweitern(self, an: bool) -> None:
+        """Erweiterte Optionen zeigen."""
         self.mehr.setText("Reduzieren" if an else "Erweitern"); self.unten.setVisible(an)
         self.adjustSize()
 
     def _wechsel(self, i: int) -> None:
+        """Ebene wechseln."""
         if i < 0:
             return
         self._ebene = i
@@ -105,6 +108,7 @@ class GliederungAnpassenDialog(PanelFaehig, QDialog):
         self._pruefen()
 
     def _lesen(self) -> None:
+        """Werte der Ebene übernehmen."""
         e = self._e[self._ebene]
         p = self.position.werte()
         e.update(format=self.format.text(), stil=self.art.currentData(), start=self.start.value(), ausr=p["ausr"], einzug=p["einzug"])
@@ -123,6 +127,7 @@ class GliederungAnpassenDialog(PanelFaehig, QDialog):
         self._pruefen()
 
     def _vorher_gewaehlt(self, _i: int) -> None:
+        """Nummer einer höheren Ebene einfügen."""
         k = self.vorher.currentData()
         if k is None:
             return
@@ -131,12 +136,14 @@ class GliederungAnpassenDialog(PanelFaehig, QDialog):
             self.format.setText(zeichen + "." + self.format.text()); self._lesen()
 
     def _pruefen(self) -> None:
+        """Zahlenformate prüfen."""
         schlecht = [i + 1 for i, e in enumerate(self._e) if not e["format"]]
         self.hinweis.setText("" if not schlecht else f"Das Zahlenformat der Ebene {schlecht[0]} darf nicht leer sein.")
         self.ok.setEnabled(not schlecht)
         self.vorschau.update()
 
     def defn(self) -> dict:
+        """Definition der Gliederung."""
         return {"ebenen": [ebene_aus(e) for e in self._e]}
 
     def _male(self, p, rect) -> None:

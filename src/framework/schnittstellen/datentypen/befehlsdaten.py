@@ -6,12 +6,14 @@ from dataclasses import dataclass, field
 
 @dataclass(frozen=True)
 class Befehl:
+    """Benannter Befehl mit Parametern."""
     name: str                                   # z. B. "text.fett"
     parameter: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
 class Ergebnis:
+    """Ergebnis einer Befehlsausführung."""
     ok: bool = True
     text: str = ""
     daten: dict = field(default_factory=dict)

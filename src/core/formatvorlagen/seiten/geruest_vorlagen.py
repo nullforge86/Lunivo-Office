@@ -18,12 +18,14 @@ LUECKE_FARBE = "#fff3bf"
 
 
 def vorlagen_muster() -> list[dict]:
+    """Muster für Vorlagen aus der mitgelieferten JSON-Datei."""
     pfad = os.path.join(orte.ressourcen(), "vorlagenmuster.json")
     with open(pfad, encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def _benutzer_zeilen(b: dict, mit_name: bool) -> list[str]:
+    """Zeilen mit den Angaben des Benutzers für das Gerüst."""
     z = []
     if mit_name:
         z.append(b.get("name") or "«Dein Name»")
@@ -33,6 +35,7 @@ def _benutzer_zeilen(b: dict, mit_name: bool) -> list[str]:
 
 
 def _ersetze(text: str, b: dict) -> str:
+    """Platzhalter (@mail, @name) im Text durch Angaben des Benutzers ersetzen."""
     return text.replace("@mail", b.get("mail") or "«E-Mail»").replace("@name", b.get("name") or "«Dein Name»")
 
 
@@ -43,6 +46,7 @@ def geruest_schreiben(s, zeilen: list[str], benutzer: dict, heute: str) -> None:
     puffer: list = []
 
     def leeren():
+        """Gesammelte Zeilen als Absatz ausgeben und den Puffer leeren."""
         nonlocal puffer
         if puffer:
             absaetze.append(("text", puffer)); puffer = []
@@ -80,6 +84,7 @@ ENDUNGEN = (".docx", ".dotx", ".odt", ".ott", ".txt")
 
 
 def vorlagenordner(settings) -> str:
+    """Ordner für Vorlagen laut Einstellung, sonst der Standardordner."""
     return settings.get("vorlagen/ordner", "") or orte.vorlagen_dir()
 
 
@@ -97,6 +102,7 @@ def vorlagen_rubriken(ordner: str) -> tuple[dict[str, list[str]], list[str]]:
 
 
 def eigene_vorlagen(ordner: str) -> list[str]:
+    """Vorlagendateien im Ordner, sortiert."""
     try:
         return sorted(os.path.join(ordner, f) for f in os.listdir(ordner) if f.lower().endswith(ENDUNGEN))
     except OSError:

@@ -22,6 +22,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import (knoten_text_set
 
 
 class FreieBilderKnotenMixin:
+    """Bearbeiten der Knoten und Punkttexte von Schaubildern."""
     def _frei_sa_geo(self, a: dict) -> dict:
         """Rechtecke der SmartArt-Knoten (logisch), zwischengemerkt, bis sich Knoten oder Größe ändern."""
         d, b, h = a.get("daten") or {}, float(a["b"]), float(a["h"])
@@ -133,13 +134,16 @@ class FreieBilderKnotenMixin:
         editor = self
 
         class Feld(QPlainTextEdit):
+            """Eingabefeld für die Punkte."""
             def keyPressEvent(self, e):
+                """Reagiert auf Tastendrücke."""
                 if e.key() == Qt.Key_Escape:
                     editor._frei_knoten_edit_ende(True)
                     return
                 super().keyPressEvent(e)
 
             def focusOutEvent(self, e):
+                """Reagiert auf den Verlust des Fokus."""
                 super().focusOutEvent(e)
                 editor._frei_knoten_edit_ende(False)
 

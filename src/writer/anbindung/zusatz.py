@@ -9,12 +9,15 @@ from writer.werte import eigene_kopie
 
 @cache
 def ki_autor():
+    """Liefert ki autor als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_ki_autor())
 
 
 def kommentar_farbe(geloest: bool = False) -> str:
+    """Liefert kommentar farbe als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_kommentar_farbe(geloest))
 
 
 def roemisch(n: int) -> str:
+    """Liefert roemisch als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_roemisch(n))

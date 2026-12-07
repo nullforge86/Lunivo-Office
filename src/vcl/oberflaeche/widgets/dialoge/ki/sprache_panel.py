@@ -16,6 +16,7 @@ class SprachePanel(QWidget):
     Das Modell für die Übersetzung steht in der Modellzuweisung."""
 
     def __init__(self, fenster):
+        """Baut SprachePanel auf."""
         super().__init__()
         self.fenster = fenster
         b = fenster.befehle
@@ -45,6 +46,7 @@ class SprachePanel(QWidget):
         """Die zwei Listen stehen schon untereinander (je sechs sichtbare Zeilen, der Rest rollt); nichts mehr umzubauen."""
 
     def uebernehmen(self) -> None:
+        """Gewählte Sprache speichern."""
         if self.sprache.currentItem() is not None:
             self.fenster.ki.konfig.setze("sprache", self.sprache.currentText())
         if self.pruefung.isEnabled() and self.pruefung.currentData() and self.pruefung.currentData() != self.fenster.befehle.pruefsprache_aktuell():

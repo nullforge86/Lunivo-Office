@@ -22,6 +22,7 @@ from filter.docx.docx_namensraeume import _WP, _A, _WPS, EMU_JE_PX, FORM_URI, GE
 # Formen und Textfelder (wps:wsp in w:drawing)
 # --------------------------------------------------------------------------------------------------------------------------------------------------------------
 def ist_form(drawing) -> bool:
+    """Wahr, wenn die Zeichnung eine Form ist."""
     gd = drawing.find(f".//{_A}graphicData")
     return gd is not None and gd.get("uri", "") == FORM_URI
 
@@ -39,9 +40,11 @@ def _absaetze_reich(txbx, fmt: dict, stile=None) -> list:
     (Bildpunkte). Wirksam sind die Standardwerte der Datei, die Absatzvorlage (``stile``: Objekt mit ``kette``, ``rpr0``, ``ppr0``, ``standard``) und die direkten Angaben;
     was nirgends steht, nimmt ein Lauf vom ersten Lauf des Textfelds (``fmt``); Fett und Kursiv nur aus der Datei."""
     def an(e):
+        """Wahr, wenn die Eigenschaft eingeschaltet ist."""
         return e is not None and e.get(W + "val") not in ("0", "false", "off")
 
     def lauf_angaben(f: dict, rpr) -> None:
+        """Zeichenangaben des Laufs übernehmen."""
         if rpr is None:
             return
         fonts = rpr.find(W + "rFonts")
@@ -65,6 +68,7 @@ def _absaetze_reich(txbx, fmt: dict, stile=None) -> list:
                 pass
 
     def zahl(w: dict, name):
+        """Zahl in Punkt aus dem Wert; 0 ohne Wert."""
         try:
             return float(w[name]) / 15.0 if w.get(name) not in (None, "") else 0.0
         except ValueError:

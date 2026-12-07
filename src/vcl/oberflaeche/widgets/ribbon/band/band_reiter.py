@@ -16,11 +16,13 @@ class BandReiterBaustein:
     """Verwaltet Menüband-Reiter, Seitenaufbau und Kontextregister."""
 
     def _reiter_gewaehlt(self, i: int) -> None:
+        """Gewählte Seite bauen und zeigen."""
         self._seite_bauen(i)
         self.gruppe_zeigen(i, None)                        # ein Reiter beginnt immer mit seiner Gruppenübersicht
         self.stapel.setCurrentIndex(i)
 
     def _seite_bauen(self, i: int) -> None:
+        """Seite beim ersten Öffnen bauen."""
         eintrag = self._offen.pop(i, None)
         if eintrag is None:
             return
@@ -47,6 +49,7 @@ class BandReiterBaustein:
         self.seiteGebaut.emit()                            # aufrufendes Fenster gleicht neu verfügbare Felder ab
 
     def _alle_bauen(self) -> None:
+        """Alle noch offenen Seiten bauen."""
         for i in list(self._offen):
             self._seite_bauen(i)
 
@@ -61,11 +64,13 @@ class BandReiterBaustein:
             pass
 
     def _reiter_geklickt(self, _i):
+        """Eingeklapptes Band aufklappen."""
         if self._eingeklappt:
             self._eingeklappt = False
             self.stapel.setVisible(True)
 
     def einklappen_umschalten(self):
+        """Band ein- oder ausklappen."""
         if not self.einklappbar:
             return
         self._eingeklappt = not self._eingeklappt
@@ -82,6 +87,7 @@ class BandReiterBaustein:
         return [r for r in haupt if r["name"] not in versteckt] + kontext
 
     def _reiter(self, r: dict):
+        """Reiterseite anlegen."""
         scroll = _BandSeite()
         scroll.setObjectName("bandSeite")
         scroll.setWidgetResizable(True)
@@ -117,6 +123,7 @@ class BandReiterBaustein:
             self.reiter.setCurrentIndex(self._start_index())
 
     def _start_index(self) -> int:
+        """Index des Reiters „Start“."""
         for i in range(self.reiter.count()):
             if self.reiter.tabText(i) == "Start":
                 return i

@@ -8,8 +8,10 @@ class _QuickInfo(QObject):
     """Schluckt die Hinweistexte (QuickInfo) an Knöpfen und Feldern, wenn sie ausgeschaltet sind (Optionen ▸ Ansicht)."""
 
     def __init__(self):
+        """Baut _QuickInfo auf."""
         super().__init__()
         self.an = True
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         return (not self.an) and ev.type() == QEvent.ToolTip

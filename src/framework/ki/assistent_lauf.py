@@ -15,6 +15,7 @@ BEGRUENDUNG_TRENNER = "###BEGRUENDUNG###"
 
 
 def verzoegerung_begrenzen(wert) -> float:
+    """Verzögerung auf den erlaubten Bereich beschränken."""
     try:
         w = float(wert)
     except (TypeError, ValueError):
@@ -29,6 +30,7 @@ def absatz_geaendert(zuletzt: str | None, jetzt: str) -> bool:
 
 
 def eingabe_kuerzen(text: str) -> str:
+    """Eingabe auf die höchste Zeichenzahl kürzen."""
     return (text or "")[:MAX_ZEICHEN]
 
 
@@ -48,6 +50,7 @@ class Drossel:
     """Mindestabstand und Höchstzahl je Stunde; die Uhr ist austauschbar (Tests)."""
 
     def __init__(self, abstand: float = MINDESTABSTAND, je_stunde: int = HOECHSTZAHL_STUNDE, uhr=time.monotonic):
+        """Drossel mit Mindestabstand und Höchstzahl je Stunde anlegen."""
         self.abstand, self.je_stunde, self.uhr = abstand, je_stunde, uhr
         self._zeiten: list[float] = []
 
@@ -62,10 +65,13 @@ class Drossel:
         return 0.0
 
     def erlaubt(self) -> bool:
+        """Wahr, wenn jetzt gesendet werden darf."""
         return self.warten_noch() == 0.0
 
     def gesendet(self) -> None:
+        """Sendezeitpunkt vermerken."""
         self._zeiten.append(self.uhr())
 
     def stundengrenze(self) -> bool:
+        """Wahr, wenn die Stundengrenze erreicht ist."""
         return self.warten_noch() == float("inf")

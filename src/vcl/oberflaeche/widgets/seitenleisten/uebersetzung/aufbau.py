@@ -16,11 +16,13 @@ from .felder import auswahlfeld, textfeld
 
 
 def rahmen(daten: dict, menue: MenueListe, aktionen: Mapping) -> PanelRahmen:
+    """Rahmen mit Kopfknöpfen."""
     kopf = tuple((k["symbol"], _t(k["text"]), aktionen[k["aktion"]]) for k in daten["kopf"])
     return PanelRahmen(_t(daten["titel"]), menue=menue, knoepfe=kopf, schliessbar=False)
 
 
 def teile(daten: dict, aktionen: Mapping) -> dict[str, QWidget]:
+    """Bedienteile der Übersetzung."""
     gebaut: dict[str, QWidget] = {name: auswahlfeld(d, sprachen()) for name, d in daten["auswahlfelder"].items()}
     gebaut.update({name: textfeld(d) for name, d in daten["textfelder"].items()})
     gebaut.update({name: knopf_aus_daten(d, aktionen[d["aktion"]]) for name, d in daten["knoepfe"].items()})

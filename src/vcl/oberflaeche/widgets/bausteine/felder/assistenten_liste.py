@@ -26,7 +26,9 @@ TEXT_LEER = "Noch keiner angelegt."
 
 
 class AssistentenListe(QWidget):
+    """Liste der KI-Assistenten mit Schaltern."""
     def __init__(self, fenster, parent=None):
+        """Baut AssistentenListe auf."""
         super().__init__(parent)
         self.fenster = fenster
         v = _spalte("standard", self)
@@ -49,10 +51,12 @@ class AssistentenListe(QWidget):
         self.neu_lesen()
 
     def _haupt_geklickt(self, an: bool) -> None:
+        """Dauerbetrieb insgesamt ein- oder ausschalten."""
         self.fenster.ki.dauerbetrieb_setzen(an)
         self.neu_lesen()                                                  # lehnt der Dienst ab (z. B. keine Einwilligung), zeigt der Haken den echten Stand
 
     def neu_lesen(self) -> None:
+        """Liste neu aufbauen."""
         ki = self.fenster.ki
         self.haupt.setChecked(ki.dauerbetrieb())
         while self._zeilen.count():

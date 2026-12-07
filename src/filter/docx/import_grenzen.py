@@ -27,6 +27,7 @@ MB = 1024 * 1024
 
 @dataclass
 class Grenzen:
+    """Größenlimits beim Öffnen fremder Dateien."""
     paket_bytes: int = 256 * MB              # Größe der Datei selbst (ZIP-Formate)
     text_bytes: int = 512 * MB               # RTF, FODT, TXT
     eintraege: int = 5000                    # Dateien im Paket
@@ -45,6 +46,7 @@ _VERBOTEN = (b"<!ENTITY", b"<!DOCTYPE")      # DOCX und OpenDocument brauchen ke
 
 
 def _mb(n: int) -> str:
+    """Größe in Megabyte als Text."""
     return f"{n // MB} MB"
 
 
@@ -62,6 +64,7 @@ def pruefe_dateigroesse(pfad: str, art: str, grenze: int | None = None) -> int:
 
 
 def _zu_gross(art: str, was: str) -> DocumentIOError:
+    """Fehler für eine zu große Datei."""
     return DocumentIOError(f"Die {art}-Datei ist {was} und wird aus Sicherheitsgründen nicht geöffnet.")
 
 
@@ -134,6 +137,7 @@ def _entpacken_zaehlen(z: zipfile.ZipFile, info: zipfile.ZipInfo, art: str, gren
 
 
 def _tiefe_pruefen(daten: bytes) -> ET.Element:
+    """XML auf zu tiefe Verschachtelung prüfen."""
     it = ET.iterparse(io.BytesIO(daten), events=("start", "end"))
     tiefe = 0
     for ereignis, _el in it:

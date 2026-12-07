@@ -25,19 +25,23 @@ MAX_BYTES = 8_000_000
 
 
 def _mal(m, a):
+    """Zwei affine Matrizen multiplizieren."""
     return (m[0] * a[0] + m[2] * a[1], m[1] * a[0] + m[3] * a[1], m[0] * a[2] + m[2] * a[3], m[1] * a[2] + m[3] * a[3],
             m[0] * a[4] + m[2] * a[5] + m[4], m[1] * a[4] + m[3] * a[5] + m[5])
 
 
 def _pt(m, x, y):
+    """Punkt mit der affinen Matrix ``m`` transformieren."""
     return (m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5])
 
 
 def _name(tag: str) -> str:
+    """Elementname ohne Namensraum."""
     return tag.rsplit("}", 1)[-1]
 
 
 def _zahl(text, standard: float = 0.0) -> float:
+    """Zahl mit optionaler Einheit aus einem SVG-Attributtext lesen; ``standard``, wenn nichts lesbar ist."""
     if text is None:
         return standard
     m = re.match(r"\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(px|pt|mm|cm|in|pc|%|em)?", str(text))
@@ -48,6 +52,7 @@ def _zahl(text, standard: float = 0.0) -> float:
 
 
 def _farbe(text, deckkraft: float = 1.0):
+    """SVG-Farbangabe in RGBA wandeln; ``None`` bei „none“ oder fehlender Angabe."""
     if text is None:
         return None
     t = str(text).strip().lower()
@@ -73,6 +78,7 @@ def _farbe(text, deckkraft: float = 1.0):
 
 
 def _transform(text) -> tuple:
+    """SVG-``transform``-Text (matrix, translate, scale, rotate, skew) in eine Matrix umrechnen."""
     m = _EINS
     for name, args in re.findall(r"(\w+)\s*\(([^)]*)\)", text or ""):
         a = [float(x) for x in re.split(r"[\s,]+", args.strip()) if x]
@@ -98,6 +104,7 @@ def _transform(text) -> tuple:
 
 
 def _stil_attribute(e: ET.Element) -> dict:
+    """Darstellungsattribute eines Elements einschließlich des ``style``-Attributs als Wörterbuch."""
     d = dict(e.attrib)
     for teil in (e.get("style") or "").split(";"):
         if ":" in teil:
@@ -195,6 +202,7 @@ def _bogen(x1, y1, rx, ry, winkel, gross, links, x2, y2) -> list:
     cx, cy = c * cxs - s * cys + (x1 + x2) / 2, s * cxs + c * cys + (y1 + y2) / 2
 
     def winkel_(ux, uy, vx, vy):
+        """Winkel zwischen zwei Vektoren."""
         w = math.atan2(ux * vy - uy * vx, ux * vx + uy * vy)
         return w
     t1 = winkel_(1, 0, (x1s - cxs) / rx, (y1s - cys) / ry)
@@ -211,6 +219,7 @@ def _bogen(x1, y1, rx, ry, winkel, gross, links, x2, y2) -> list:
         t = 4 / 3 * math.tan((a1 - a0) / 4)
 
         def punkt(w, dxw=0.0, dyw=0.0):
+            """Punkt auf dem Ellipsenbogen beim Winkel ``w`` im Bildraum."""
             px, py = rx * (math.cos(w) + dxw), ry * (math.sin(w) + dyw)
             return c * px - s * py + cx, s * px + c * py + cy
         p1 = punkt(a0, -t * math.sin(a0), t * math.cos(a0))
@@ -221,13 +230,16 @@ def _bogen(x1, y1, rx, ry, winkel, gross, links, x2, y2) -> list:
 
 
 class _Svg:
+    """Zeichnet ein SVG-Dokument auf ein Zeichenziel (Formen, Pfade, Verläufe und Text)."""
     def __init__(self, wurzel: ET.Element, b, engine):
+        """SVG-Zeichner für die Wurzel anlegen und alle Elemente mit Kennung merken."""
         self.b, self.engine, self.ids = b, engine, {}
         for e in wurzel.iter():
             if e.get("id"):
                 self.ids[e.get("id")] = e
 
     def verlauf(self, ref: str, bbox, m, deckkraft: float):
+        """Verlauf, auf den ``ref`` (``url(#…)``) verweist, als Füllung liefern; ``None``, wenn es keinen gibt."""
         e = self.ids.get(ref.strip()[5:-1].strip("'\"#")) if ref.strip().startswith("url(") else None
         if e is None:
             return None
@@ -251,11 +263,13 @@ class _Svg:
         x0, y0, bw, bh = bbox
 
         def pkt(x, y, prozent_von=None):
+            """Punkt des Verlaufs in Bildkoordinaten umrechnen."""
             if bb:
                 x, y = x0 + x * bw, y0 + y * bh
             return _pt(m, *_pt(gm, x, y))
 
         def wert(name, standard, achse):
+            """Längenwert eines Verlaufsattributs lesen, je nach Einheit relativ zur Umgebung."""
             t = e.get(name)
             if t is None:
                 return standard
@@ -272,6 +286,7 @@ class _Svg:
         return None
 
     def zeichne(self, e: ET.Element, m, erbe: dict) -> None:
+        """Ein Element und seine Kinder mit der Matrix und den vererbten Eigenschaften zeichnen."""
         tag = _name(e.tag)
         if tag in ("defs", "title", "desc", "metadata", "style", "linearGradient", "radialGradient", "clipPath", "mask", "filter", "symbol"):
             if tag in ("filter", "mask", "clipPath") and hasattr(self.b, "hinweise"):
@@ -308,6 +323,7 @@ class _Svg:
         self.b.pop_state()
 
     def ops(self, e, tag, st):
+        """Pfadbefehle einer Grundform (Rechteck, Kreis, Ellipse, Linie, Polygon, Pfad) liefern."""
         if tag == "rect":
             x, y, w, h = _zahl(e.get("x")), _zahl(e.get("y")), _zahl(e.get("width")), _zahl(e.get("height"))
             rx, ry = _zahl(e.get("rx"), -1), _zahl(e.get("ry"), -1)
@@ -341,6 +357,7 @@ class _Svg:
         return []
 
     def malen(self, ops: list, m, st: dict) -> None:
+        """Pfadbefehle mit Füllung und Strich laut Stileigenschaften zeichnen."""
         xs = [op[i] for op in ops if op[0] != "Z" for i in range(1, len(op), 2)]
         ys = [op[i] for op in ops if op[0] != "Z" for i in range(2, len(op), 2)]
         bbox = (min(xs), min(ys), (max(xs) - min(xs)) or 1.0, (max(ys) - min(ys)) or 1.0) if xs else (0, 0, 1, 1)
@@ -377,6 +394,7 @@ class _Svg:
                                          join={"round": "round", "bevel": "bevel"}.get(st.get("stroke-linejoin"), "miter")), True, True)
 
     def text(self, e, m, st) -> None:
+        """Text eines Elements an seiner Position zeichnen."""
         inhalt = "".join(e.itertext()).strip()
         if not inhalt:
             return
@@ -399,6 +417,7 @@ _EIGEN = {"opacity", "display"}
 
 
 def _parsen(daten: bytes):
+    """SVG-Daten sicher einlesen; zu große Daten und Entitätsdefinitionen werden abgewiesen."""
     if len(daten) > MAX_BYTES or b"<!ENTITY" in daten:                          # keine Entitäten (Entitätsexplosion) und keine übergroßen Dateien
         return None
     try:
@@ -408,6 +427,7 @@ def _parsen(daten: bytes):
 
 
 def ist_svg(daten: bytes) -> bool:
+    """Wahr, wenn die Daten wie ein SVG-Dokument aussehen."""
     kopf = daten[:2048].lstrip(b"\xef\xbb\xbf \t\r\n")
     return b"<svg" in daten[:4096] or (kopf.startswith(b"<?xml") and b"<svg" in daten[:8192])
 

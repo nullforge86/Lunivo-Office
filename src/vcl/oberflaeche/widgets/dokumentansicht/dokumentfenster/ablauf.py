@@ -6,7 +6,9 @@ from PySide6.QtWidgets import QApplication, QComboBox
 
 
 class SuchenAblauf:
+    """Ablauf von Suchen und Ersetzen."""
     def zaehlen(self) -> list[tuple[int, int]]:
+        """Treffer zählen."""
         ed = self.get_editor()
         a = self.auftrag()
         if ed is None or a.leer:
@@ -55,15 +57,18 @@ class SuchenAblauf:
 
     @staticmethod
     def _waehle(ed, t) -> None:
+        """Treffer auswählen."""
         ed.bereich_waehlen(t[0], t[1])
 
     def _merken(self, combo: QComboBox) -> None:
+        """Suchbegriff in die Liste aufnehmen."""
         t = combo.currentText()
         if t and combo.findText(t) < 0:
             combo.insertItem(0, t)
             combo.setCurrentIndex(0)
 
     def ersetzen_eins(self) -> None:
+        """Aktuellen Treffer ersetzen."""
         ed = self.get_editor()
         a = self.auftrag()
         if ed is None or a.leer:
@@ -79,6 +84,7 @@ class SuchenAblauf:
         self.weitersuchen(False)
 
     def ersetzen_alle(self) -> int:
+        """Alle Treffer ersetzen."""
         ed = self.get_editor()
         a = self.auftrag()
         if ed is None or a.leer or not G.suche_gueltig(a):
@@ -92,10 +98,12 @@ class SuchenAblauf:
         return n
 
     def _hervorheben(self, an: bool) -> None:
+        """Hervorhebung der Treffer schalten."""
         self.hervorheben = an
         self.zaehlen()
 
     def _suchen_in_fuellen(self) -> None:
+        """Menü „Suchen in“ füllen."""
         m = self.suchen_in; m.clear()
         ed = self.get_editor()
         auswahl = ed is not None and ed.hat_auswahl() and self.bereich is None

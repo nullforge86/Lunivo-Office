@@ -121,6 +121,7 @@ class MenueListe(PopupVerhalten, QMenu):
         return m
 
     def trenner(self):
+        """Trennlinie einfügen."""
         return self.addSeparator()
 
     @classmethod
@@ -132,6 +133,7 @@ class MenueListe(PopupVerhalten, QMenu):
         return m
 
     def _fuellen(self, zeilen) -> None:
+        """Menü aus Zeilen füllen."""
         for z in zeilen:
             if z == "-":
                 self.trenner(); continue

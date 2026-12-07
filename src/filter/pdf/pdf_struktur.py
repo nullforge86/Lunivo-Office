@@ -20,11 +20,13 @@ class PdfStruktur:
     """Die gesammelten Stellen, alle Seitenangaben 0-basiert in der geschriebenen PDF, y und x in Bildpunkten auf dem Blatt."""
 
     def __init__(self) -> None:
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.lesezeichen: list = []        # (Ebene, Titel, Seite, y)
         self.notizen: list = []            # (Seite, x, y, Text)
         self.verweise: list = []           # (Seite, Rechteck (x, y, b, h), Ziel) — Ziel: ("uri", Adresse) | ("seite", Seite, y)
 
     def leer(self) -> bool:
+        """Wahr, wenn weder Lesezeichen noch Notizen noch Verweise vorhanden sind."""
         return not (self.lesezeichen or self.notizen or self.verweise)
 
 
@@ -56,6 +58,7 @@ def struktur_sammeln(dokument, erg, optionen: dict, erste: int = 1, letzte: int 
     letzte = len(erg.seiten) if letzte is None else min(len(erg.seiten), letzte)
 
     def pdf_seite(index: int) -> int | None:
+        """Seitennummer im PDF zum Seitenindex; ``None`` außerhalb des Bereichs."""
         return index - (max(1, erste) - 1) if max(1, erste) - 1 <= index < letzte else None
 
     was = optionen.get("lesezeichen") or {}
@@ -121,6 +124,7 @@ def struktur_sammeln(dokument, erg, optionen: dict, erste: int = 1, letzte: int 
 
 
 def _gliederung_anfuegen(w, eintraege: list) -> None:
+    """Lesezeichen als Gliederung ins PDF schreiben."""
     eltern: dict = {}
     for ebene, titel, seite, _y in eintraege:
         stufe = max(1, ebene)                             # Textmarken (Ebene 0) stehen auf oberster Ebene
@@ -131,6 +135,7 @@ def _gliederung_anfuegen(w, eintraege: list) -> None:
 
 
 def _verweise_anfuegen(w, verweise: list) -> None:
+    """Verweise als Links ins PDF schreiben."""
     from pypdf.annotations import Link
     from pypdf.generic import Fit
     for seite, (x, y, b, h), ziel in verweise:
@@ -153,6 +158,7 @@ def _verweise_anfuegen(w, verweise: list) -> None:
 
 
 def _notizen_anfuegen(w, notizen: list) -> None:
+    """Notizen als Textanmerkungen ins PDF schreiben."""
     from pypdf.annotations import Text
     for seite, _x, y, text in notizen:
         if seite >= len(w.pages):

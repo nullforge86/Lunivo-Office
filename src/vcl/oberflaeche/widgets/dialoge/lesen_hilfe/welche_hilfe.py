@@ -34,6 +34,7 @@ STUFEN = [
     (6, "KI-Korrektur", "F8", "Versteht das jemand? Passt der Ton?", "Internet und Guthaben", ("tun", "kiKorrektur")),
 ]
 def _etiketten() -> list:
+    """Stufen der Markierungen mit Farben."""
     return [("SICHER FALSCH", Farbe.WARNUNG, Farbe.AUF_AKZENT, "Da ist kein Zweifel.", "blind übernehmen"),
                 ("KOMMT DRAUF AN", Farbe.AKZENT, Farbe.AUF_AKZENT, "Hängt vom Satz ab.", "kurz hinschauen"),
                 ("ZUM NACHDENKEN", Farbe.GRAU, Farbe.AUF_AKZENT, "Nur ein Anstoß, keine Regel.", "oft übergehen"),
@@ -46,6 +47,7 @@ class _Umbruch(QLabel):
     """Text, der umbricht und dabei immer die Höhe bekommt, die er braucht (verschachtelte Layouts reichen „Höhe bei Breite“ nicht sicher weiter)."""
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         h = self.heightForWidth(self.width())
         if h > 0 and h != self.minimumHeight():
@@ -53,12 +55,15 @@ class _Umbruch(QLabel):
 
 
 def _text(text: str) -> QLabel:
+    """Umbrechender Text."""
     t = _Umbruch(text); t.setWordWrap(True)
     return t
 
 
 class HilfeWannDialog(PanelFaehig, QDialog):
+    """Erklärt die Schreibhilfen und erlaubt sie zu schalten."""
     def __init__(self, fenster):
+        """Baut HilfeWannDialog auf."""
         super().__init__(fenster)
         self.fenster = fenster
         self.schalter: dict[str, QPushButton] = {}
@@ -103,6 +108,7 @@ class HilfeWannDialog(PanelFaehig, QDialog):
 
     @staticmethod
     def _mit_trenner(z: QWidget, trenner: bool) -> QWidget:
+        """Zeile mit Trennlinie."""
         if not trenner:
             return z
         w = QWidget(); wv = _spalte("kein", w)
@@ -142,6 +148,7 @@ class HilfeWannDialog(PanelFaehig, QDialog):
         return self._mit_trenner(z, trenner)
 
     def _nachziehen(self, name: str, an: bool) -> None:
+        """Schalter an die Einstellung angleichen."""
         b = self.schalter.get(name)
         if b is not None and b.isChecked() != an:
             b.blockSignals(True); b.setChecked(an); b.setText("an" if an else "aus"); b.blockSignals(False)

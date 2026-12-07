@@ -23,6 +23,7 @@ def bild_aus_datei(pfad: str, still: bool = False) -> QImage:
 
 
 def _aus_datei(pfad: str) -> QImage:
+    """Bild aus der Datei lesen; leer bei Fehlern."""
     try:
         groesse = os.path.getsize(pfad)
     except OSError:

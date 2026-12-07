@@ -21,6 +21,7 @@ def auswahlfeld(daten: dict, eintraege: tuple) -> Auswahlfeld:
 
 
 def textfeld(daten: dict) -> QPlainTextEdit:
+    """Benanntes Textfeld."""
     feld = QPlainTextEdit()
     feld.setAccessibleName(_t(daten["name"]))
     feld.setPlaceholderText(_t(daten["platzhalter"]))

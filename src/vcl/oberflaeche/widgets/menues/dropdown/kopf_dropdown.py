@@ -42,10 +42,12 @@ def keine_zeile(menue: VoreinstellungMenue, text: str) -> None:
 
 
 class KopfDropdown(QPushButton):
+    """Großer Aufklappknopf mit Symbol."""
     gewaehlt = Signal(str)
     SYMBOL = QSize(*GROESSE_KOPFDROPDOWN_SYMBOL)                           # so groß sind die Pixmaps, die ``setSymbol`` erwartet
 
     def __init__(self, fabrik: Callable[[QWidget], QMenu], symbol: QIcon | None = None, parent: QWidget | None = None):
+        """Baut KopfDropdown auf."""
         super().__init__(parent)
         self._fabrik = fabrik
         self._symbol = symbol or QIcon()
@@ -54,9 +56,11 @@ class KopfDropdown(QPushButton):
         self.clicked.connect(self._popup)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(*GROESSE_KOPFDROPDOWN_WUNSCH)                                        # Symbol + Pfeil; schrumpft bis zum Mindestmaß, wächst nie über den Kopf hinaus
 
     def setSymbol(self, symbol: QIcon) -> None:
+        """Symbol setzen."""
         self._symbol = symbol or QIcon()
         self.update()
 
@@ -65,6 +69,7 @@ class KopfDropdown(QPushButton):
         abschnitt.kopffeld(self)                                    # rechts im Kopf, so breit wie die Felder darunter
 
     def _popup(self) -> None:
+        """Menü öffnen."""
         m = self._fabrik(self)
         getattr(m, "schluessel_gewaehlt", m.gewaehlt).connect(self.gewaehlt)      # die Farbpalette meldet über ``schluessel_gewaehlt``
         ziel = self.mapToGlobal(QPoint(self.width(), self.height()))

@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def vorlagen():
+    """Liefert vorlagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(vorlagen_aus_tabellenstil())
 
 

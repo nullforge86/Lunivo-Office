@@ -15,6 +15,7 @@ class ZoomDialog(PanelFaehig, QDialog):
     STUFEN = (200, 150, 100, 75, 50, 25)
 
     def __init__(self, parent, aktuell: float):
+        """Baut ZoomDialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QButtonGroup, QRadioButton, QSpinBox
         self.setWindowTitle("Zoom")
@@ -45,6 +46,7 @@ class ZoomDialog(PanelFaehig, QDialog):
         lay.addWidget(bb)
 
     def ergebnis(self) -> tuple[str, float]:
+        """Gewählter Zoom."""
         i = self.gruppe.checkedId()
         if i == 100 or i not in self._art:
             return "wert", self.spin.value() / 100

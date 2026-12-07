@@ -13,6 +13,7 @@ from vcl.oberflaeche.rendering import wordart as texteffekt
 
 
 class TextZeichenDialoge:
+    """Befehle, die Dialoge zur Zeichenformatierung öffnen."""
     def texteffekte(self, k=None):
         """„Texteffekte formatieren“ in der rechten Seitenleiste: die Änderungen wirken sofort an der Markierung, solange der Bereich offen ist."""
         if not self.ed:
@@ -40,6 +41,7 @@ class TextZeichenDialoge:
             self.ed._zf(texteffekt.zu_zeichen(d.werte()))
 
     def effekt(self, k=None):
+        """Bedienaktion »effekt«."""
         if not self.ed:
             return
         m = MenueListe()
@@ -98,6 +100,7 @@ class TextZeichenDialoge:
 
     # ---- Fenster „Schriftart“ ---------------------------------------------------------------------------
     def schriftartMehr(self, k=None):
+        """Bedienaktion »schriftart Mehr«."""
         if not self.ed:
             return
         """Fenster „Schriftart“ (Baukasten): Schrift, Schnitt, Größe, Farbe, Unterstreichung, Effekte, Zeichenabstand."""

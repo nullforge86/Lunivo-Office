@@ -9,20 +9,25 @@ from vcl.oberflaeche.widgets.bausteine.zustaende.formular_gitter import tabellen
 
 
 class Kachelraster(QWidget):
+    """Kacheln in Spalten je nach Breite."""
     def __init__(self, parent: QWidget | None = None):
+        """Baut Kachelraster auf."""
         super().__init__(parent)
         self._kacheln: list[tuple[QWidget, bool]] = []
         self._spalten = 0
         self._gitter = tabellen_gitter(self, rand=RAND_KEIN, abstand=ABSTAND_BLOCK)
 
     def hinzu(self, kachel: QWidget, ganze_breite: bool = False) -> None:
+        """Kachel hinzufügen."""
         self._kacheln.append((kachel, ganze_breite))
         self._ordnen(force=True)
 
     def _spaltenzahl(self) -> int:
+        """Passende Spaltenzahl."""
         return max(1, min(SPALTEN_KACHELN_MAX, self.width() // BREITE_KACHEL_MIN))
 
     def _ordnen(self, force: bool = False) -> None:
+        """Kacheln neu anordnen."""
         n = self._spaltenzahl()
         if n == self._spalten and not force:
             return
@@ -44,5 +49,6 @@ class Kachelraster(QWidget):
         self._gitter.setRowStretch(zeile + 1, 1)
 
     def resizeEvent(self, e):
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self._ordnen()

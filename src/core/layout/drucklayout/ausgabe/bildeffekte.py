@@ -162,6 +162,7 @@ def png_bytes(w: int, h: int, rgba) -> bytes:
     import zlib
 
     def chunk(art: bytes, d: bytes) -> bytes:
+        """PNG-Block mit Länge, Art, Daten und Prüfsumme."""
         return struct.pack(">I", len(d)) + art + d + struct.pack(">I", zlib.crc32(art + d) & 0xFFFFFFFF)
     roh = b"".join(b"\x00" + bytes(rgba[y * w * 4:(y + 1) * w * 4]) for y in range(h))
     return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(roh)) + chunk(b"IEND", b"")

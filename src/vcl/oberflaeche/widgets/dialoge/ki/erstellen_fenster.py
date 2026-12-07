@@ -24,7 +24,9 @@ TITEL_VORLAGEN = "Mit einer Vorlage beginnen"
 
 
 class ErstellenFenster(PanelFaehig, QDialog):
+    """Basisdialog zum Anlegen von Aktionen und Assistenten."""
     def __init__(self, fenster, titel: str, hinweis: str, vorlagen_namen, *, meldung: str, ok_text: str = "Erstellen"):
+        """Baut ErstellenFenster auf."""
         super().__init__(fenster)
         self.fenster, self._meldung, self._ok_text = fenster, meldung, ok_text
         self.setWindowTitle(titel)
@@ -48,10 +50,12 @@ class ErstellenFenster(PanelFaehig, QDialog):
             self.gitter.reihe(("Symbol", symbol), (beschriftung, self.name), gewichte=GEWICHT_SYMBOL_NAME)
 
     def prompt_zeile(self, beschriftung: str, platzhalter: str) -> None:
+        """Zeile für die Anweisung."""
         self.prompt.setPlaceholderText(platzhalter)
         self.gitter.zeile(beschriftung, self.prompt)
 
     def abschliessen(self) -> None:
+        """Aufbau mit Knöpfen abschließen."""
         self._wurzel.addWidget(self._inhalt)
         z = knopfzeile(self, bei_ok=self._ok, ok_text=self._ok_text)
         self.ok = z.ok
@@ -61,6 +65,7 @@ class ErstellenFenster(PanelFaehig, QDialog):
         """Hier füllt die Unterklasse die Felder aus der Vorlage Nr. ``i``."""
 
     def _ok(self) -> None:
+        """Eingaben prüfen und übernehmen."""
         if not self.name.text().strip() or not self.prompt.toPlainText().strip():
             QMessageBox.information(self, self.windowTitle(), self._meldung)
             return

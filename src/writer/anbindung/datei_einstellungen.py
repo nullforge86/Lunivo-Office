@@ -6,4 +6,5 @@ from framework.schnittstellen.programm import Einstellungen
 
 
 def letztes_dokument_oeffnen(e: Einstellungen) -> bool:
+    """Reicht ``letztes_dokument_oeffnen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.letztes_dokument_oeffnen(e)

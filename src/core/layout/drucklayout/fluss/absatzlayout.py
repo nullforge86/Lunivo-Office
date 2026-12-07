@@ -126,6 +126,7 @@ class AbsatzLayout:
         grenze = (zeilen - 0.5) * hn
 
         def mit_initiale(y: float, h: float):
+            """Freie Ränder in der Höhe ``h``, mit Einzug neben dem Anfangsbuchstaben."""
             links, rechts, unter = ausschluss(y, h)
             return (links + einzug if y < grenze else links), rechts, unter
         return mit_initiale, daten, 0, 0.0
@@ -194,7 +195,9 @@ class AbsatzLayout:
         return stil
 
     def umbruch_stelle(self, hs: list, w: dict, folge: list):
+        """Stelle für den Umbruch zwischen Blöcken bestimmen, mit Rücksicht auf Zusammenhalt."""
         def naechste():
+            """Nächster Absatz in der Folge, der Text enthält."""
             for b in folge:
                 if not isinstance(b, Absatz):
                     return
@@ -223,6 +226,7 @@ class AbsatzLayout:
                 self.ausschluesse.append((self.seite.index, self.spalte, zone, art))
 
     def absatz(self, a: Absatz, folge: list = ()) -> None:
+        """Absatz setzen: Zeilen umbrechen, auf Spalten und Seiten verteilen."""
         af = F.absatzformat(self.dok, a)
         web = bool(self.opt.get("web"))
         if F.umbruch_vor(af) and not self.leer and not web:

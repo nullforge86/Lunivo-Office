@@ -8,6 +8,7 @@ from writer.werte import eigene_kopie
 
 
 def kopflinien() -> tuple[str, ...]:
+    """Linien für Kopfzeilen."""
     return _fw_kopflinien()
 
 
@@ -18,4 +19,5 @@ def kopflinie_masse(art: str) -> tuple[float, float]:
 
 @cache
 def stile():
+    """Liefert stile als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(stile_aus_linien())

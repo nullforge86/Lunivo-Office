@@ -49,6 +49,7 @@ GLEICHE = "(dieselbe Vorlage)"
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter, abschnittstitel
 class FormatvorlageDialog(PanelFaehig, QDialog):
+    """Dialog zum Anlegen und Ändern einer Formatvorlage."""
     def __init__(self, parent=None, *, start: dict | None = None, vorlagen: list[str] | None = None, name: str = "Formatvorlage1",
                  basis: str = "Standard", aendern: str | None = None, belegt=None, standard_tab_mm: float | None = None):
         """``aendern``: Name einer vorhandenen Vorlage — dann ist es das Fenster „Formatvorlage ändern“ (Name fest)."""
@@ -78,6 +79,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         self._neu(); self._pruefen()
 
     def _bauen_eigenschaften(self, v, name: str, namen: list[str]) -> None:
+        """Abschnitt Eigenschaften."""
         eig = QWidget(); f = FormularGitter(eig)                    # flach: Abschnittstitel statt Rahmen im Rahmen
         self.name = zeilenfeld("frei", self.aendern or self._freier_name(name))
         self.name.setReadOnly(bool(self.aendern))
@@ -132,6 +134,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
 
     @staticmethod
     def _freier_name(wunsch: str) -> str:
+        """Unbenutzter Vorlagenname."""
         n, i = wunsch, 1
         base = wunsch.rstrip("0123456789") or "Formatvorlage"
         while pruefe_name(n):
@@ -143,9 +146,11 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
 
     # ---- Verhalten
     def _felder(self) -> dict:
+        """Formatwerte der Felder."""
         return {**self.leiste.werte(), "farbe": self._farbe, **self._rs}
 
     def _neu(self, *_) -> None:
+        """Vorschau nachführen."""
         self._w = self._felder()
         self.vorschau.update()
 
@@ -177,6 +182,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         self._neu()
 
     def _pruefen(self, *_) -> None:
+        """Namen prüfen."""
         grund = None if self.aendern else pruefe_name(self.name.text())
         self.hinweis.setText(grund or "")
         self.ok.setEnabled(grund is None)
@@ -188,6 +194,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
                                     "kursiv": w["kursiv"], "farbe": self._farbe}, umfang="vorlage")
 
         def fertig() -> None:
+            """Schriftformat übernehmen."""
             n = d.werte()
             self._farbe = n["farbe"]
             self._rs.update({k: n[k] for k in ZEICHEN_ZUSATZ})
@@ -204,6 +211,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
                         umfang="vorlage")
 
         def fertig() -> None:
+            """Absatzformat übernehmen."""
             n = d.werte()
             self.leiste.setze({**w, "ausr": "" if n["ausr"] == "links" else n["ausr"], "einzug": n["einzug"], "vor": n["vor"], "nach": n["nach"], "zeilen": n["zeilen"]})
             self._rs.update({"rechts": n["rechts"], "erste": n["erste"], "rtl": n["rtl"], "umbruch": n["umbruch"], "zeilen_art": n["zeilen_art"],
@@ -219,6 +227,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
                                      mit_seitenrand=False, fuer=["Absatz"])
 
         def fertig() -> None:
+            """Rahmen übernehmen."""
             linie = d.rahmen()
             fuell, muster = d.schattierung()
             self._rs.update({"rahmen": linie.text() if linie is not None else "", "fuell": fuell or "",
@@ -231,6 +240,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         d = ListenDialog(self, liste_aus_text(self._rs["liste"]))
 
         def fertig() -> None:
+            """Liste übernehmen."""
             self._rs["liste"] = liste_als_text(d.ergebnis())
             self._neu()
         zeige_unter(self, d, fertig)
@@ -243,6 +253,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         d = TexteffektDialog(self, w)
 
         def fertig() -> None:
+            """Texteffekte übernehmen."""
             n = d.werte()
             if n["fuell"] == "keine":
                 n["transparenz"] = 100
@@ -256,6 +267,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         d = TabstoppDialog(self, aus_text(self._rs["tabs"]), self._tab_std if self._tab_std is not None else 12.7)
 
         def fertig() -> None:
+            """Tabstopps übernehmen."""
             self._rs["tabs"] = als_text(d.stopps())
             if d.standard_abstand():
                 self._tab_std_neu = d.standard_abstand()
@@ -269,6 +281,7 @@ class FormatvorlageDialog(PanelFaehig, QDialog):
         zeige_unter(self, d, lambda: setattr(self, "_taste", d.taste()))
 
     def _ok(self) -> None:
+        """Bei gültigem Namen schließen."""
         if self.aendern or pruefe_name(self.name.text()) is None:
             self.accept()
 

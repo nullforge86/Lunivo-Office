@@ -54,6 +54,7 @@ def pruefbereich(text: str, a: int, b: int, absaetze: int = SICHERHEIT_ABSAETZE)
 
 
 def lohnt(laenge: int, von: int, bis: int) -> bool:
+    """Wahr, wenn es sich lohnt, nur den geänderten Teil neu zu prüfen."""
     return laenge >= MIN_ZEICHEN and (bis - von) < laenge * MAX_ANTEIL
 
 

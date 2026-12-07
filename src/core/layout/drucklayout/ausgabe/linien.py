@@ -11,6 +11,7 @@ from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style, rgba
 
 
 def _bauen() -> dict:
+    """Tabelle der Linienarten mit Anzeigenamen und Strichmustern aufbauen."""
     a = {"einfach": ("Einfach", None, "single", [(0, 1.0)], False),
          "gepunktet": ("Gepunktet", "dot", "dotted", [(0, 1.0)], False),
          "fein_gestrichelt": ("Fein gestrichelt", (3.0, 2.0), "dashSmallGap", [(0, 1.0)], False),

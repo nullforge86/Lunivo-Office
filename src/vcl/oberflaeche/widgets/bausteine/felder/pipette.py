@@ -19,9 +19,11 @@ AKTIV = True                                    # False: der Eintrag „Pipette�
 
 
 class _Pipette(QWidget):
+    """Vollbildfläche zum Aufnehmen einer Farbe vom Bildschirm."""
     fertig = Signal(object)
 
     def __init__(self, bild: QPixmap, geometrie: QRect):
+        """Baut _Pipette auf."""
         super().__init__(None, Qt.FramelessWindowHint | Qt.Tool)
         self._bild = bild
         self._img = bild.toImage()
@@ -40,23 +42,28 @@ class _Pipette(QWidget):
 
     # ---- Sicherungen
     def _tick(self) -> None:
+        """Wartezeit herunterzählen."""
         self._rest -= 1
         self.update()
         if self._rest <= 0:
             self._ende(None)
 
     def _fokus_pruefen(self) -> None:
+        """Abbrechen, wenn der Fokus verloren geht."""
         if self._offen and not (self.isActiveWindow() or self.hasFocus()):
             self._ende(None)
 
     def _zustand(self, zustand) -> None:
+        """Auf den Wechsel der Anwendung reagieren."""
         if zustand != Qt.ApplicationActive:
             self._ende(None)
 
     def focusOutEvent(self, e):
+        """Reagiert auf den Verlust des Fokus."""
         self._ende(None)
 
     def _ende(self, farbe) -> None:
+        """Pipette schließen und die Farbe melden."""
         if not self._offen:
             return
         self._offen = False
@@ -68,11 +75,13 @@ class _Pipette(QWidget):
 
     # ---- Anzeige und Eingabe
     def _farbe_bei(self, p: QPoint) -> QColor:
+        """Farbe an der Bildschirmposition."""
         f = self._bild.devicePixelRatio()
         x, y = int(p.x() * f), int(p.y() * f)
         return QColor(self._img.pixel(x, y)) if self._img.rect().contains(x, y) else QColor(Farbe.SCHWARZ)
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.drawPixmap(0, 0, self._bild)
         c = self._farbe_bei(self._pos)
@@ -84,12 +93,15 @@ class _Pipette(QWidget):
         p.drawText(QRect(r.left() + 6, r.top() + 40, 240, 22), Qt.AlignVCenter, f"Klick: aufnehmen · Esc oder Rechtsklick: abbrechen ({self._rest} s)")
 
     def mouseMoveEvent(self, e):
+        """Reagiert auf Mausbewegungen."""
         self._pos = e.position().toPoint(); self.update()
 
     def mouseReleaseEvent(self, e):
+        """Reagiert auf das Loslassen einer Maustaste."""
         self._ende(self._farbe_bei(e.position().toPoint()) if e.button() == Qt.LeftButton else None)
 
     def keyPressEvent(self, e):                       # jede Taste bricht ab, nicht nur Esc
+        """Reagiert auf Tastendrücke."""
         self._ende(None)
 
 

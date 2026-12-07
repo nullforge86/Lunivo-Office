@@ -7,6 +7,7 @@ from __future__ import annotations
 
 
 class Farbe:
+    """Benannte Farben des Kerns."""
     SCHWARZ = "#000000"
     WEISS = "#ffffff"
     PIKTOGRAMM = "#1f2328"          # Standardfarbe eines eingefügten Piktogramms

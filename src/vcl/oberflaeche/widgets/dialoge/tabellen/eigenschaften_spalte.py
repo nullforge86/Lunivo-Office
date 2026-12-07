@@ -12,6 +12,7 @@ class SpaltenBreite(QWidget):
     """Haken „Bevorzugte Breite“ mit Längenfeld für eine Spalte aus ``breiten`` (gemeinsam für die Reiter „Spalte“ und „Zelle“)."""
 
     def __init__(self, breiten: list, gemessen):
+        """Baut SpaltenBreite auf."""
         super().__init__()
         self.breiten, self.gemessen, self.spalte = breiten, list(gemessen), 0
         g = FormularGitter(self)
@@ -21,12 +22,14 @@ class SpaltenBreite(QWidget):
         g.zeile("Breite", self.breite)
 
     def _umgeschaltet(self) -> None:
+        """Breitenfeld freigeben und vorbelegen."""
         an = self.fest.isChecked()
         if an and self.breite.value() <= 0:
             setze_px(self.breite, self.gemessen[self.spalte])
         self.breite.setEnabled(an)
 
     def zeigen(self, spalte: int) -> None:
+        """Breite der Spalte anzeigen."""
         self.spalte = spalte
         wert = self.breiten[spalte]
         self.fest.setChecked(wert > 0)
@@ -34,11 +37,14 @@ class SpaltenBreite(QWidget):
         self.breite.setEnabled(wert > 0)
 
     def merken(self) -> None:
+        """Eingegebene Breite merken."""
         self.breiten[self.spalte] = lies_px(self.breite, self.breiten[self.spalte]) if self.fest.isChecked() else 0.0
 
 
 class SpaltenSeite(QWidget):
+    """Reiter Spalte."""
     def __init__(self, stand, breiten: list, gemessen):
+        """Baut SpaltenSeite auf."""
         super().__init__()
         self.anzahl, self.spalte = len(breiten), stand.spalte
         g = FormularGitter(self)
@@ -52,11 +58,13 @@ class SpaltenSeite(QWidget):
         self.zeigen()
 
     def zeigen(self) -> None:
+        """Aktuelle Spalte anzeigen."""
         self.titel.setText(f"Spalte {self.spalte + 1}")
         self.feld.zeigen(self.spalte)
         self.zurueck.setEnabled(self.spalte > 0); self.weiter.setEnabled(self.spalte + 1 < self.anzahl)
 
     def _blaettern(self, schritt: int) -> None:
+        """Zur Nachbarspalte wechseln."""
         self.feld.merken()
         self.spalte = max(0, min(self.anzahl - 1, self.spalte + schritt))
         self.zeigen()

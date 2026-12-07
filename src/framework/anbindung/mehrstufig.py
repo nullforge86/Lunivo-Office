@@ -10,21 +10,25 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def ebenen() -> int:
+    """Anzahl der Listenebenen."""
     return fest(_k.EBENEN)
 
 
 @cache
 def glyphen() -> tuple[str, ...]:
+    """Zeichen für Aufzählungen."""
     return fest(_k.GLYPHEN)
 
 
 @cache
 def platzhalter() -> str:
+    """Platzhalter für Ebenennummern."""
     return fest(_k.PLATZHALTER)
 
 
 @cache
 def vorlagen() -> tuple[tuple[str, Mapping[str, Sequence[Mapping[Collection | Hashable, Collection | Hashable]]]], ...]:
+    """Vorlagen für mehrstufige Listen."""
     return fest(_k.VORLAGEN)
 
 

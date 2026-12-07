@@ -21,7 +21,9 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_KLEIN, RAND_PANE
 
 
 class SchreibweiseDialog(PanelFaehig, QDialog):
+    """Dialog zur Groß- und Kleinschreibung."""
     def __init__(self, parent=None, art: str = "satz"):
+        """Baut SchreibweiseDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Groß-/Kleinschreibung")
         v = _spalte("panel", self)
@@ -33,4 +35,5 @@ class SchreibweiseDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def art(self) -> str:
+        """Gewählte Schreibweise."""
         return SCHREIBWEISEN[max(0, self._gruppe.checkedId())][0]

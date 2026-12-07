@@ -18,7 +18,9 @@ STANDARD_SCHACHT = "Vorgabe des Druckers"
 
 
 class DruckoptionenSeite(QWidget):
+    """Reiter der Druckoptionen."""
     def __init__(self, eingaben: UmschlagEingaben):
+        """Baut DruckoptionenSeite auf."""
         super().__init__()
         self.e = eingaben
         f = FormularGitter(self)
@@ -47,6 +49,7 @@ class DruckoptionenSeite(QWidget):
         self._anzeigen()
 
     def _schaechte_laden(self) -> None:
+        """Papierschächte des Druckers laden."""
         self.schacht.clear()
         self.schacht.addItem(STANDARD_SCHACHT, "")
         for name in einzugsschaechte(self.drucker.currentText()):
@@ -54,15 +57,18 @@ class DruckoptionenSeite(QWidget):
         self.schacht.setCurrentIndex(max(0, self.schacht.findData(self.e.schacht)))
 
     def _anzeigen(self) -> None:
+        """Werte anzeigen."""
         self.zufuhr.button(self.e.zufuhr).setChecked(True)
         (self.oben if self.e.oben_bedrucken else self.unten).setChecked(True)
         self._schaechte_laden()
 
     def _zuruecksetzen(self) -> None:
+        """Einzug auf Standard setzen."""
         self.e.einzug_zuruecksetzen()
         self._anzeigen()
 
     def uebernehmen(self) -> None:
+        """Werte übernehmen."""
         self.e.drucker = self.drucker.currentText()
         self.e.zufuhr = self.zufuhr.checkedId()
         self.e.oben_bedrucken = self.oben.isChecked()

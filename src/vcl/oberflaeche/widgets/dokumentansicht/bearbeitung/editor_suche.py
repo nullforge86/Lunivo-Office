@@ -8,6 +8,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 
 
 class SucheTeil:
+    """Suchen und Ersetzen im Editor."""
     def position_im_text(self, pos) -> int:
         """Die Zeichenstelle im Gesamttext (Absätze durch je ein Zeichen getrennt)."""
         n = 0
@@ -37,9 +38,11 @@ class SucheTeil:
 
     def alle_ersetzen_roh(self, auftrag, ersatz: str, von: int = 0, bis: int | None = None, zeichen: dict | None = None, absatz: dict | None = None,
                           vorlage: str | None = None, zwischenablage: str = "") -> int:
+        """Alle Treffer ersetzen und Anzahl liefern."""
         zaehler = [0]
 
         def f() -> bool:
+            """Ersetzung ausführen und zählen."""
             n = _bearbeiten.suche_alle_ersetzen(self.kennung, auftrag, ersatz, von, bis, zeichen, absatz, zwischenablage)
             zaehler[0] = max(n, 0)
             return n >= 0
@@ -63,6 +66,7 @@ class SucheTeil:
         return True
 
     def _markdown_ersetzen(self, von: int, bis: int, neu: str) -> bool:
+        """Bereich durch Markdown-Inhalt ersetzen."""
         bloecke = markdown_bloecke(neu)
         anfang = _bearbeiten.stelle_von(self.kennung, von)
         for b in bloecke:

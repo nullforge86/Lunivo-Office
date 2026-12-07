@@ -19,4 +19,5 @@ def schreiben(dokument, einstellungen) -> None:
 
 
 def lesen(einstellungen) -> list[str]:
+    """Angehängte XML-Schemas aus den Einstellungen."""
     return [u for u in (el.get(qn("w:val")) for el in einstellungen.findall(qn("w:attachedSchema"))) if u]

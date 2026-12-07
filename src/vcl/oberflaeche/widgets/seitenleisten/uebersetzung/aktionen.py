@@ -11,6 +11,7 @@ from .zustaende import fertig, meldung, schrift_setzen
 
 
 def aktionen(a, zurueck: Callable[[], None]) -> dict[str, Callable]:
+    """Zuordnung der Knöpfe zu ihren Aktionen."""
     return {
         "zurueck": zurueck,
         "tauschen": partial(_tauschen, a),
@@ -26,6 +27,7 @@ def aktionen(a, zurueck: Callable[[], None]) -> dict[str, Callable]:
 
 
 def _tauschen(a) -> None:
+    """Quell- und Zielsprache tauschen."""
     quelle, ziel = a.teile["quelle"], a.teile["ziel"]
     neu = s.tauschen(quelle.currentData(), ziel.currentData())
     if neu is None:
@@ -39,6 +41,7 @@ def _tauschen(a) -> None:
 
 
 def _uebersetzen(a) -> None:
+    """Text übersetzen."""
     text, quelle, ziel = a.teile["eingabe"].toPlainText(), a.teile["quelle"].currentData(), a.teile["ziel"].currentData()
     a.teile["ergebnis"].clear()
     meldung(a)
@@ -51,6 +54,7 @@ def _uebersetzen(a) -> None:
 
 
 def _ersetzen(a) -> None:
+    """Markierung durch die Übersetzung ersetzen."""
     if not markierter_text(a.fenster):
         meldung(a, "uebersetzung.ohne_markierung")
         return
@@ -59,11 +63,13 @@ def _ersetzen(a) -> None:
 
 
 def _beim_markieren(a, an: bool) -> None:
+    """Übersetzen beim Markieren schalten."""
     a.beim_markieren = an
     merken(a.fenster, "beim_markieren", an)
 
 
 def _eintrag_zeigen(a, eintrag) -> None:
+    """Verlaufseintrag anzeigen."""
     for name, wert in (("quelle", eintrag.quelle), ("ziel", eintrag.ziel)):
         a.teile[name].setCurrentIndex(max(0, a.teile[name].findData(wert)))
     a.teile["eingabe"].setPlainText(eintrag.text)
@@ -72,4 +78,5 @@ def _eintrag_zeigen(a, eintrag) -> None:
 
 
 def _verlauf_loeschen(a) -> None:
+    """Verlauf leeren."""
     a.verlauf = ()

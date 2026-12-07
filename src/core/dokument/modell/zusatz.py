@@ -16,6 +16,7 @@ ROEMISCH = [(1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, 
 
 
 def roemisch(n: int) -> str:
+    """Zahl als römische Zahl."""
     s = ""
     for w, r in ROEMISCH:
         while n >= w:
@@ -24,10 +25,12 @@ def roemisch(n: int) -> str:
 
 
 def neue_id(vorhanden) -> int:
+    """Nächste freie Kennung."""
     return max([int(k) for k in vorhanden] + [0]) + 1
 
 
 def leere_meta() -> dict:
+    """Leere Zusatzdaten (Kommentare, Noten, Quellen, Zitierweise)."""
     return {"kommentare": {}, "noten": {"f": {}, "e": {}}, "quellen": [], "zitierweise": "APA"}
 
 
@@ -42,4 +45,5 @@ KOMMENTAR_GELOEST = Farbe.GRAU_HELL
 
 
 def kommentar_farbe(geloest: bool = False) -> str:
+    """Farbe eines Kommentars, gelöst oder offen."""
     return KOMMENTAR_GELOEST if geloest else KOMMENTAR_FARBE

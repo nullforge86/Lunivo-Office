@@ -11,6 +11,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_GROSS_BREITE_MI
 
 
 class _DropdownBasis:
+    """Gemeinsame Basis der Knöpfe mit Klappmenü."""
     def groesse_rolle(self, rolle: str, variante: str) -> None:
         """Die Größe des Knopfes aus der zentralen Tabelle ``DROPDOWN_KNOPF`` (Rolle × Layoutvariante: band, mini, kopf, dokument)."""
         b, h, fest = DROPDOWN_KNOPF[(rolle, variante)]
@@ -55,5 +56,6 @@ class DropdownTaste(_DropdownBasis, QPushButton):
     """Taste mit Text, die ein Menü öffnet."""
 
     def __init__(self, *args, **kw):
+        """Baut DropdownTaste auf."""
         super().__init__(*args, **kw)
         self.setMinimumHeight(DROPDOWN_HOEHE); self.setProperty("dropdownFeld", True)

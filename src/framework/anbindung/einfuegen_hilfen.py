@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def wordart_vorlagen() -> Sequence[tuple[None | float | str, ...] | tuple[None | int | str, ...] | tuple[float | str, ...]]:
+    """Vorlagen für WordArt."""
     return fest(_k.WORDART_VORLAGEN)

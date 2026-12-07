@@ -10,4 +10,5 @@ from vcl.oberflaeche.widgets.ribbon.kopffuss.klappen import KopfFussKlappen
 
 
 class KopfFussBandBefehle(KopfFussAktionen, KopfFussZustaende, KopfFussKlappen, KopfFussFelder, KopfFussEreignisse, KopfFussAnschluss):
+    """Alle Befehle des Reiters „Kopf- und Fußzeile“."""
     pass

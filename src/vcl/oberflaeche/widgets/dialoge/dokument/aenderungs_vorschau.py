@@ -16,12 +16,15 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import AENDERUNG_DECKKRAFT, CHA
 
 
 def _hinterlegt(farbe: str) -> QBrush:
+    """Durchscheinende Hinterlegungsfarbe."""
     c = QColor(farbe); c.setAlpha(AENDERUNG_DECKKRAFT)
     return QBrush(c)
 
 
 class AenderungsVorschau(QTextEdit):
+    """Zeigt alten und neuen Text mit markierten Änderungen."""
     def __init__(self, stuecke: list | None = None, *, frei: bool = False):
+        """Baut AenderungsVorschau auf."""
         super().__init__()
         self._frei = frei
         self._stuecke: list = []
@@ -38,6 +41,7 @@ class AenderungsVorschau(QTextEdit):
         self._zeichnen()
 
     def _format(self, art: str) -> QTextCharFormat:
+        """Zeichenformat für entfernte oder neue Stellen."""
         f = QTextCharFormat()
         if art == "entfernt":
             f.setFontStrikeOut(True); f.setBackground(_hinterlegt(Farbe.ENTFERNT))
@@ -53,6 +57,7 @@ class AenderungsVorschau(QTextEdit):
         return d
 
     def _zeichnen(self) -> None:
+        """Vorschau neu aufbauen."""
         doc = self.document(); doc.clear()
         c = QTextCursor(doc)
         for art, text in self._stuecke:
@@ -68,6 +73,7 @@ class AenderungsVorschau(QTextEdit):
         self._hoehe()
 
     def _hoehe(self) -> None:
+        """Höhe an den Inhalt anpassen."""
         if self._frei:
             return
         doc = self.document()
@@ -76,10 +82,12 @@ class AenderungsVorschau(QTextEdit):
         self.setFixedHeight(min(CHAT_VORSCHAU_MAX, int(doc.size().height()) + BEIDSEITIG * self.frameWidth()))
 
     def resizeEvent(self, e) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self._hoehe()
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         if e.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "_stuecke"):
             self._zeichnen()
         super().changeEvent(e)

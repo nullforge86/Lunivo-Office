@@ -14,6 +14,7 @@ STANDARD = {("eigen", True): 0.9, ("eigen", False): 0.8, ("languagetool", True):
 
 
 def klemmen(wert, vorgabe: float = 0.5) -> float:
+    """Wert auf 0 bis 1 begrenzen; bei Fehler der Vorgabewert."""
     try:
         return max(0.0, min(1.0, float(wert)))
     except (TypeError, ValueError):
@@ -32,6 +33,7 @@ def markieren(funde: list, quelle: str, text_laenge: int | None = None) -> list[
 
 
 def _rang(f: ProofingIssue):
+    """Sortierschlüssel eines Fundes: Zuverlässigkeit, Art, Quelle, Lage."""
     return (-(f.konfidenz if f.konfidenz is not None else 0.5), ART_RANG.get(f.art, 3), QUELLE_RANG.get(f.quelle or "eigen", 3),
             f.von, -(f.bis - f.von))
 

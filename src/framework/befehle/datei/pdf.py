@@ -35,6 +35,7 @@ class Pdfangabe:
 
 
 def _filterwahl(wahl: Pdfangabe):
+    """PDF-Auswahl in die Angaben des Filters übertragen."""
     return PdfWahl(**asdict(wahl))
 
 
@@ -69,6 +70,7 @@ def pdf_schreiben(kennung: int, pfad: str, wahl: Pdfangabe, titel: str, autor: s
         dokument = nur_markierung(dokument, sitzung.auswahl)
 
     def erzeugen(tmp):
+        """PDF in die Zieldatei schreiben."""
         struktur = {"lesezeichen": lesezeichen(wahl), "kommentare": wahl.kommentare, "hyperlinks": wahl.hyperlinks, "notenlinks": wahl.notenlinks}
         n = dokument_als_pdf(dokument, tmp, titel, autor=autor, erste=erste, letzte=letzte, struktur=struktur)
         verschluesseln(tmp, wahl)

@@ -10,9 +10,11 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def platzhalter() -> str:
+    """Platzhalter der Nummerierung."""
     return fest(_k.PLATZHALTER)
 
 
 @cache
 def zeichen_der_aufzaehlung() -> Mapping[str, str]:
+    """Zeichen der Aufzählungsarten."""
     return fest(_k.ZEICHEN_DER_AUFZAEHLUNG)

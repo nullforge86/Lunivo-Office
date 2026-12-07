@@ -20,6 +20,7 @@ class DocTabs(QObject):
     kontextGewuenscht = Signal(int, object)      # (Reiter, globale Position)
 
     def __init__(self):
+        """Baut DocTabs auf."""
         super().__init__()
         self.bar = UeberlaufLeiste()
         self.bar.setObjectName("dokReiter")
@@ -47,19 +48,23 @@ class DocTabs(QObject):
             lambda p: self.kontextGewuenscht.emit(self.bar.tabAt(p), self.bar.mapToGlobal(p)))
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if obj is self.leiste and ev.type() == QEvent.Resize:
             self.bar.neu_verteilen()
         return False
 
     def _moved(self, von, nach):
+        """Reihenfolge nach dem Verschieben nachführen."""
         self._w.insert(nach, self._w.pop(von))
 
     def _bar_changed(self, i):
+        """Zum gewählten Dokument wechseln."""
         if 0 <= i < len(self._w):
             self.stack.setCurrentWidget(self._w[i])
         self.currentChanged.emit(i)
 
     def addTab(self, w: QWidget, title: str) -> int:
+        """Dokumentreiter hinzufügen."""
         self._w.append(w)
         self.stack.addWidget(w)
         i = self.bar.addTab(title)
@@ -69,18 +74,39 @@ class DocTabs(QObject):
                 k.setToolTip("Dokument schließen"); k.setAccessibleName("Dokument schließen")
         return i
 
-    def count(self): return len(self._w)
-    def widget(self, i): return self._w[i] if 0 <= i < len(self._w) else None
-    def currentIndex(self): return self.bar.currentIndex()
-    def currentWidget(self): return self.widget(self.bar.currentIndex())
-    def setCurrentIndex(self, i): self.bar.setCurrentIndex(i)
-    def setCurrentWidget(self, w): self.bar.setCurrentIndex(self._w.index(w))
-    def setTabText(self, i, t): self.bar.setTabText(i, t)
-    def setTabIcon(self, i, icon): self.bar.setTabIcon(i, icon)
-    def tabText(self, i): return self.bar.tabText(i)
-    def setTabToolTip(self, i, t): self.bar.setTabToolTip(i, t)
+    def count(self):
+        """Anzahl der Reiter."""
+        return len(self._w)
+    def widget(self, i):
+        """Inhalt des Reiters."""
+        return self._w[i] if 0 <= i < len(self._w) else None
+    def currentIndex(self):
+        """Index des aktiven Reiters."""
+        return self.bar.currentIndex()
+    def currentWidget(self):
+        """Inhalt des aktiven Reiters."""
+        return self.widget(self.bar.currentIndex())
+    def setCurrentIndex(self, i):
+        """Reiter nach Index aktivieren."""
+        self.bar.setCurrentIndex(i)
+    def setCurrentWidget(self, w):
+        """Reiter nach Inhalt aktivieren."""
+        self.bar.setCurrentIndex(self._w.index(w))
+    def setTabText(self, i, t):
+        """Beschriftung setzen."""
+        self.bar.setTabText(i, t)
+    def setTabIcon(self, i, icon):
+        """Symbol setzen."""
+        self.bar.setTabIcon(i, icon)
+    def tabText(self, i):
+        """Beschriftung des Reiters."""
+        return self.bar.tabText(i)
+    def setTabToolTip(self, i, t):
+        """Tooltip setzen."""
+        self.bar.setTabToolTip(i, t)
 
     def removeTab(self, i: int) -> None:
+        """Reiter entfernen."""
         w = self._w.pop(i)
         self.bar.removeTab(i)
         self.stack.removeWidget(w)

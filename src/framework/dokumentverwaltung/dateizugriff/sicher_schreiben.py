@@ -104,6 +104,7 @@ def fehlertext(e: BaseException, path: str, vorhanden: bool) -> str:
 
 
 def _umask() -> int:
+    """Dateierstellungsmaske des Prozesses."""
     try:
         with open("/proc/self/status", encoding="ascii") as fh:
             for zeile in fh:
@@ -115,6 +116,7 @@ def _umask() -> int:
 
 
 def _fsync_datei(path: str) -> None:
+    """Datei auf den Datenträger schreiben (fsync)."""
     fd = dateisystem.fsync_oeffnen(path)
     try:
         os.fsync(fd)
@@ -123,6 +125,7 @@ def _fsync_datei(path: str) -> None:
 
 
 def _fsync_ordner(ordner: str) -> None:
+    """Ordnereinträge auf den Datenträger schreiben (fsync)."""
     try:
         fd = dateisystem.ordner_oeffnen(ordner)
     except OSError:
@@ -136,6 +139,7 @@ def _fsync_ordner(ordner: str) -> None:
 
 
 def _rest_muster(real: str) -> str:
+    """Suchmuster für übrig gebliebene temporäre Dateien zur Zieldatei."""
     return os.path.join(os.path.dirname(real), "." + glob.escape(os.path.basename(real)[:100]) + ".lunivo-*.tmp")
 
 
@@ -180,10 +184,12 @@ def sperre(path: str):
 
 # ---- Sicherungskopien ------------------------------------------------------------------------------------------------------------
 def sicherungs_ordner() -> str:
+    """Ordner für Sicherungskopien."""
     return os.path.join(dateisystem.datenordner(), "sicherungen")
 
 
 def _dokument_ordner(real: str) -> str:
+    """Sicherungsordner eines einzelnen Dokuments."""
     return os.path.join(sicherungs_ordner(), hashlib.sha256(real.encode("utf-8", "surrogateescape")).hexdigest()[:16])
 
 
@@ -256,10 +262,12 @@ def sicherungen_aufraeumen(nur_ordner: str | None = None) -> None:
 
 # ---- Strukturprüfung -------------------------------------------------------------------------------------------------------------
 def _defekt(grund: str) -> DocumentIOError:
+    """Fehler für eine unvollständig geschriebene Datei."""
     return DocumentIOError(f"Die geschriebene Datei ist unvollständig oder beschädigt ({grund}).")
 
 
 def _zip_pruefen(path: str, pflicht: tuple[str, ...]) -> zipfile.ZipFile:
+    """Prüft, dass die Datei ein gültiges ZIP mit allen Pflichtteilen ist."""
     try:
         z = zipfile.ZipFile(path)
     except (zipfile.BadZipFile, OSError) as e:
@@ -287,6 +295,7 @@ def _zip_pruefen(path: str, pflicht: tuple[str, ...]) -> zipfile.ZipFile:
 
 
 def _txt_pruefen(path: str) -> None:
+    """Prüft, dass die Textdatei lesbar ist."""
     try:
         with open(path, "rb") as fh:
             fh.read().decode("utf-8")
@@ -295,6 +304,7 @@ def _txt_pruefen(path: str) -> None:
 
 
 def _odt_pruefen(path: str) -> None:
+    """Prüft den Aufbau einer ODT-Datei."""
     z = _zip_pruefen(path, ("content.xml", "META-INF/manifest.xml"))
     try:
         erster = z.infolist()[0]
@@ -306,6 +316,7 @@ def _odt_pruefen(path: str) -> None:
 
 
 def _rtf_pruefen(path: str) -> None:
+    """Prüft den Aufbau einer RTF-Datei."""
     with open(path, "rb") as fh:
         daten = fh.read()
     if not daten.startswith(b"{\\rtf"):
@@ -328,6 +339,7 @@ def _rtf_pruefen(path: str) -> None:
 
 
 def _pdf_pruefen(kopf: bytes, ende: bytes) -> None:
+    """Prüft Anfang und Ende einer PDF-Datei."""
     if not kopf.startswith(b"%PDF-"):
         raise _defekt("PDF-Kopf fehlt")
     if b"%%EOF" not in ende:
@@ -335,6 +347,7 @@ def _pdf_pruefen(kopf: bytes, ende: bytes) -> None:
 
 
 def _docx_pruefen(path: str, kopf: bytes) -> None:
+    """Prüft den Aufbau einer DOCX-Datei; verschlüsselte Dateien werden nicht geöffnet."""
     if kopf == OLE_KOPF:                             # mit Kennwort verschlüsselt: OLE-Container statt ZIP
         return
     _zip_pruefen(path, ("[Content_Types].xml", "word/document.xml")).close()
@@ -402,6 +415,7 @@ def _stand_pruefen(real: str, erwartet) -> os.stat_result | None:
 
 
 def _tmp_entfernen(tmp: str | None) -> None:
+    """Temporäre Datei entfernen, falls vorhanden."""
     if tmp is not None:
         try:
             os.remove(tmp)
@@ -453,7 +467,9 @@ def schreiben(path: str, erzeugen: Callable[[str], T], *, endung: str | None = N
 
 
 def bytes_schreiben(path: str, daten: bytes, *, endung: str | None = None, sicherung: bool = True, erwartet=UNGEPRUEFT) -> None:
+    """Daten sicher schreiben: erst in eine temporäre Datei, prüfen, dann ersetzen, optional mit Sicherung."""
     def erzeugen(tmp: str) -> None:
+        """Daten in die temporäre Datei schreiben."""
         with open(tmp, "wb") as fh:
             fh.write(daten)
     schreiben(path, erzeugen, endung=endung, sicherung=sicherung, erwartet=erwartet)

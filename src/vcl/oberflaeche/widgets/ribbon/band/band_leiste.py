@@ -45,6 +45,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
     GROSS_ICON = {False: 28, True: 24}
 
     def __init__(self, befehle, daten: dict | None = None, cfg: dict | None = None, schnell: list | None = None, kompakt: bool = True):
+        """Baut RegisterBand auf."""
         super().__init__()
         self.setObjectName("bandKopf"); self.setAttribute(Qt.WA_StyledBackground, True)      # Thema Mint: Kopfzeile in einem Farbton
         self.kompakt = kompakt
@@ -97,6 +98,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
 
     @property
     def bandfehler(self) -> list[str]:
+        """Fehlende Befehle aller Seiten."""
         self._alle_bauen()
         return sorted(set(self.fehlend))
 
@@ -104,6 +106,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
     _eingeklappt = False
 
     def _trenner(self):
+        """Trennlinie im Kopf."""
         self.kopf.addWidget(trennlinie(senkrecht=True, tief=True))
 
     # ---- Reiter und Gruppen -------------------------------------------------------------------------------

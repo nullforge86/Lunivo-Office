@@ -21,6 +21,7 @@ class SerienBefehle:
 
     # ---- Zustand -----------------------------------------------------------------------------------------------
     def _serie(self) -> dict | None:
+        """Seriendruckdaten des aktuellen Dokuments."""
         t = self.w.current_tab()
         if t is None:
             return None
@@ -29,6 +30,7 @@ class SerienBefehle:
         return t.serie
 
     def _hat_quelle(self) -> bool:
+        """Wahr, wenn eine Datenquelle mit Datensätzen verbunden ist."""
         s = self._serie()
         return bool(s and s["saetze"])
 
@@ -42,10 +44,12 @@ class SerienBefehle:
     kann_serienNeuesDokument = kann_serienEinzeln = kann_serienDrucker = _hat_quelle
 
     def an_serienVorschau(self) -> bool:
+        """Schaltzustand von »serien Vorschau«: Wahr, wenn eingeschaltet."""
         t = self.w.current_tab()
         return bool(t) and vorschau_ansicht.aktiv(t, "serien")
 
     def an_serienHervorheben(self) -> bool:
+        """Schaltzustand von »serien Hervorheben«: Wahr, wenn eingeschaltet."""
         s = self._serie()
         return bool(s and s["hervorheben"])
 
@@ -60,6 +64,7 @@ class SerienBefehle:
         self._datensatz_anzeigen()
 
     def serienSchliessen(self, k=None):
+        """Bedienaktion »serien Schliessen«."""
         t = self.w.current_tab()
         if t is not None:
             vorschau_ansicht.beenden(t)
@@ -82,12 +87,14 @@ class SerienBefehle:
         self._quelle_setzen(pfade[0], *tab)
 
     def _quelle_setzen(self, pfad: str, spalten: list[str], saetze: list[dict]) -> None:
+        """Datenquelle für den Seriendruck übernehmen."""
         s = self._serie()
         s.update(pfad=pfad, spalten=spalten, saetze=saetze, aktiv=[True] * len(saetze), nr=0)
         self.w.statusBar().showMessage(f"Datenquelle „{os.path.basename(pfad)}“: {len(saetze)} Empfänger.", 5000)
         self._vorschau_auffrischen()
 
     def serienQuelleSchliessen(self, k=None):
+        """Bedienaktion »serien Quelle Schliessen«."""
         s = self._serie()
         if s is None:
             return
@@ -97,6 +104,7 @@ class SerienBefehle:
         self._datensatz_anzeigen()
 
     def menue_serienQuelleKlappe(self):
+        """Menü zur Datenquelle."""
         from PySide6.QtWidgets import QMenu
         m = MenueListe(self.w)
         m.eintrag("Datenquelle &öffnen…", lambda: (self.serienQuelle(), self.w.band.aktualisieren()))
@@ -105,6 +113,7 @@ class SerienBefehle:
         return m
 
     def serienEmpfaenger(self, k=None):
+        """Bedienaktion »serien Empfaenger«."""
         s = self._serie()
         if not self._hat_quelle():
             return
@@ -116,6 +125,7 @@ class SerienBefehle:
 
     # ---- Felder -------------------------------------------------------------------------------------------------
     def serienFeld(self, k=None):
+        """Bedienaktion »serien Feld«."""
         e = self.ed
         if not e:
             return
@@ -126,6 +136,7 @@ class SerienBefehle:
         self._vorschau_auffrischen()
 
     def serienNaechster(self, k=None):
+        """Bedienaktion »serien Naechster«."""
         if self.ed:
             sendungen.naechster_datensatz_einfuegen(self.ed.kennung)
             self._vorschau_auffrischen()
@@ -139,6 +150,7 @@ class SerienBefehle:
         sendungen.seriendruckfelder_hervorheben(self.ed.kennung, s["hervorheben"])
 
     def serienZuordnen(self, k=None):
+        """Bedienaktion »serien Zuordnen«."""
         s = self._serie()
         if not self._hat_quelle() or not self.ed:
             return
@@ -150,9 +162,11 @@ class SerienBefehle:
 
     # ---- Vorschau ------------------------------------------------------------------------------------------------
     def _briefe(self) -> list[list[dict]]:
+        """Gruppen der Serienbriefe für die gewählten Datensätze."""
         return _bearbeiten.serienbrief_gruppen(self.ed.kennung, self._gewaehlte()) if self.ed else []
 
     def _vorschau_auffrischen(self) -> None:
+        """Seriendruckvorschau neu aufbauen."""
         t = self.w.current_tab()
         if t is not None and vorschau_ansicht.aktiv(t, "serien"):
             briefe = self._briefe()
@@ -180,6 +194,7 @@ class SerienBefehle:
         self._vorschau_auffrischen()
 
     def _gehe_satz(self, wohin) -> None:
+        """Zu einem anderen Datensatz wechseln."""
         s = self._serie()
         n = len(self._briefe())
         if not s or not n:
@@ -191,10 +206,18 @@ class SerienBefehle:
         else:
             self._vorschau_auffrischen()
 
-    def serienErster(self, k=None): self._gehe_satz(lambda _i, _n: 0)
-    def serienVorheriger(self, k=None): self._gehe_satz(lambda i, _n: i - 1)
-    def serienNaechsterSatz(self, k=None): self._gehe_satz(lambda i, _n: i + 1)
-    def serienLetzter(self, k=None): self._gehe_satz(lambda _i, n: n - 1)
+    def serienErster(self, k=None):
+        """Bedienaktion »serien Erster«."""
+        self._gehe_satz(lambda _i, _n: 0)
+    def serienVorheriger(self, k=None):
+        """Bedienaktion »serien Vorheriger«."""
+        self._gehe_satz(lambda i, _n: i - 1)
+    def serienNaechsterSatz(self, k=None):
+        """Bedienaktion »serien Naechster Satz«."""
+        self._gehe_satz(lambda i, _n: i + 1)
+    def serienLetzter(self, k=None):
+        """Bedienaktion »serien Letzter«."""
+        self._gehe_satz(lambda _i, n: n - 1)
 
     def feld_datensatz(self):
         """Das Feld zwischen „Vorheriger“ und „Nächster Datensatz“: Nummer des gezeigten Datensatzes (Eingabe springt dorthin)."""
@@ -206,6 +229,7 @@ class SerienBefehle:
         return f
 
     def _datensatz_anzeigen(self) -> None:
+        """Nummer des Datensatzes im Feld anzeigen."""
         f = getattr(self.w.band, "felder", {}).get("datensatz")
         if f is None:
             return

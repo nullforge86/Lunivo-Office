@@ -57,12 +57,15 @@ class LinealTabs:
                 for pos, art, _zeichen in tabstopps(af)]
 
     def _tab_stand(self) -> list[list]:
+        """Gerade gültige Tabstopps."""
         return self._tab_liste if self._tab_liste is not None else self.tabs()
 
     def _tab_fuss(self) -> float:
+        """Unterkante der Tabmarken."""
         return self.height() - LINEAL_MARKE_RAND
 
     def _wahlfeld(self) -> QRectF:
+        """Feld zur Wahl der Tabart."""
         return QRectF(0, 0, self.height(), self.height())
 
     # ---- Zeichnen ---------------------------------------------------------------------------------------------------------------------
@@ -92,6 +95,7 @@ class LinealTabs:
         return None
 
     def tab_hinweis(self, x: float, y: float) -> str:
+        """Tooltip zur Position."""
         return ART_NAMEN[self._tab_art] + " – Klick wählt die nächste Art" if self._wahlfeld().contains(x, y) else ""
 
     def tab_druecken(self, x: float, y: float, m: dict) -> bool:

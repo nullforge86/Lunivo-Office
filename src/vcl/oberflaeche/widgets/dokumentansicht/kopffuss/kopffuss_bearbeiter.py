@@ -31,10 +31,12 @@ from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.zeilenformat import Zeilen
 
 
 class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, BildAktionenTeil, VerlaufTeil, QObject):
+    """Bearbeiten der Kopf- und Fußzeile direkt auf der Seite."""
     gestartet = Signal()
     beendet = Signal()
 
     def __init__(self, editor):
+        """Baut KopfFussBearbeiter auf."""
         super().__init__(editor)
         self.ed = editor
         self.aktiv = False
@@ -59,10 +61,12 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         return self.felder.get(self.zone)
 
     def _teile(self) -> list:
+        """Alle Bedienteile."""
         teile = [w for z in T.ZONEN for w in (self.linien.get(z), self.felder.get(z), self.etiketten.get(z))] + [self.leiste, self.absatz]
         return [w for w in teile if w is not None]
 
     def _teile_bauen(self) -> None:
+        """Felder und Linien anlegen."""
         flaeche = self.ed.ansicht
         for z in T.ZONEN:
             f = self.felder[z] = KopfFussFeld(flaeche, z)
@@ -77,6 +81,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
 
     # ---- Start und Ende -------------------------------------------------------------------------------------------------------------------
     def starte(self, zone: str = T.ZONE_VORGABE, blatt: int | None = None) -> bool:
+        """Bearbeitung beginnen."""
         ed = self.ed
         if ed.web:                                              # die Webansicht hat keine Blätter und damit keinen Kopf- und Fußbereich
             return False
@@ -103,6 +108,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         return True
 
     def beende(self) -> None:
+        """Bearbeitung speichern und beenden."""
         if not self.aktiv:
             return
         self.speichern()
@@ -149,6 +155,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
 
     # ---- Seite und Text -------------------------------------------------------------------------------------------------------------------
     def _cursor_blatt(self) -> int:
+        """Blatt der Schreibmarke."""
         try:
             return max(0, int(self.ed._blatt_bei_y(self.ed.marken_rechteck().center().y())))
         except (AttributeError, IndexError, ValueError):
@@ -159,6 +166,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         return _bearbeiten.kopffuss_blatt(self.ed.kennung, self.ed.abschnitt_nr(), self.blatt)
 
     def _feldname(self, zone: str | None = None) -> str:
+        """Dokumentfeld zur Zone."""
         kopf, fuss, _nummer, _ak, _af = self._blatt_zeilen()
         return dict(zip(T.ZONEN, (kopf, fuss)))[zone or self.zone]
 
@@ -189,6 +197,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         self.leiste.zahl_zeigen(T.MARKE_SEITENZAHL in self.hf(seite).text)
 
     def _geaendert(self) -> None:
+        """Eingabe vormerken."""
         if not self._laedt and self.aktiv:
             self._zeit.start()
 
@@ -245,6 +254,7 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
 
     # ---- Maus in der Ansicht ----------------------------------------------------------------------------------------------------------------
     def eventFilter(self, o, e) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         try:
             if o is not self.ed.ansicht:
                 return False

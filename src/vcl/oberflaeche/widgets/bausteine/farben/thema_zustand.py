@@ -5,9 +5,11 @@ _MINT = False                                                      # Thema „Mi
 
 
 def mint_aktiv() -> bool:
+    """Wahr, wenn das Mint-Farbschema aktiv ist."""
     return _MINT
 
 
 def mint_setzen(wert: bool) -> None:
+    """Mint-Farbschema ein- oder ausschalten."""
     global _MINT
     _MINT = bool(wert)

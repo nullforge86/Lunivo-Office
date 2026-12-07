@@ -38,6 +38,7 @@ from vcl.oberflaeche.rendering.formen.bildbearbeitung import STANDARD  # noqa: E
 
 
 def _combo(eintraege, aktuell) -> QComboBox:
+    """Auswahlfeld mit Einträgen."""
     c = Auswahlfeld()
     for schl, text in eintraege:
         c.addItem(text, schl)
@@ -57,7 +58,9 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import gruppe, FormularGitter, 
 from vcl.oberflaeche.widgets.bausteine.felder import AngepassteReiter
 from vcl.oberflaeche.widgets.bausteine.zustaende import FlussLayout
 class LayoutDialog(PanelFaehig, QDialog):
+    """Dialog für Position, Textumbruch und Größe eines Objekts."""
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut LayoutDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Layout")
         w = copy.deepcopy(STANDARD)
@@ -75,6 +78,7 @@ class LayoutDialog(PanelFaehig, QDialog):
 
     # ---- Reiter Position ---------------------------------------------------------------------------------------------------
     def _achse(self, titel: str, w: dict, waagerecht: bool) -> dict:
+        """Eingaben für eine Achse der Position."""
         box = gruppe(titel); g = FormularGitter(box); g.setContentsMargins(*RAND_DIALOG_GRUPPE)
         grp = QButtonGroup(self)
         ausr_liste, bezug = (AUSR_H, BEZUG_H) if waagerecht else (AUSR_V, BEZUG_V)
@@ -118,6 +122,7 @@ class LayoutDialog(PanelFaehig, QDialog):
                     f[k].setEnabled(f[radio].isChecked())
 
     def _position(self, w: dict) -> None:
+        """Reiter Position."""
         seite = QWidget(); v = _spalte("standard", seite)
         self.h = self._achse("Horizontal", w["h"], True); self.v = self._achse("Vertikal", w["v"], False)
         v.addWidget(self.h["box"]); v.addWidget(self.v["box"])
@@ -133,6 +138,7 @@ class LayoutDialog(PanelFaehig, QDialog):
 
     # ---- Reiter Textumbruch ------------------------------------------------------------------------------------------------
     def _umbruch(self, w: dict) -> None:
+        """Reiter Textumbruch."""
         seite = QWidget(); v = _spalte("standard", seite)
         box = gruppe("Umbruchart"); bv = _spalte("standard", box)
         self.kacheln = KachelFeld(spalten=4, groesse=QSize(*GROESSE_KACHELFELD_STANDARD), fliessend=True)
@@ -157,6 +163,7 @@ class LayoutDialog(PanelFaehig, QDialog):
 
     # ---- Reiter Größe ------------------------------------------------------------------------------------------------------
     def _mass(self, titel: str, w: dict) -> dict:
+        """Eingaben für ein Maß, absolut oder relativ."""
         box = gruppe(titel); g = FormularGitter(box); g.setContentsMargins(*RAND_DIALOG_GRUPPE)
         f = {"r_abs": option("standard", "Absolut"), "mm": EinheitFeld(w["mm"], 1.0, 3000.0, ("mm", "cm", "in", "pt")),
              "r_rel": option("standard", "Relativ"), "proz": QDoubleSpinBox(), "bezug": _combo([("seite", "Seite"), ("rand", "Seitenrand")], w["bezug"])}
@@ -166,12 +173,14 @@ class LayoutDialog(PanelFaehig, QDialog):
         _zeile(g, 0, f["r_abs"], f["mm"]); _zeile(g, 1, f["r_rel"], f["proz"], QLabel("relativ zu"), f["bezug"])
 
         def ein(_=False, f=f):
+            """Felder je nach Art freigeben."""
             f["mm"].setEnabled(f["r_abs"].isChecked()); f["proz"].setEnabled(f["r_rel"].isChecked()); f["bezug"].setEnabled(f["r_rel"].isChecked())
         f["r_abs"].toggled.connect(ein); ein()
         f["box"] = box
         return f
 
     def _groesse(self, w: dict) -> None:
+        """Reiter Größe."""
         seite = QWidget(); v = _spalte("standard", seite)
         self.hoehe = self._mass("Höhe", w["hoehe"]); self.breite = self._mass("Breite", w["breite"])
         v.addWidget(self.hoehe["box"]); v.addWidget(self.breite["box"])
@@ -201,6 +210,7 @@ class LayoutDialog(PanelFaehig, QDialog):
         self.skal_h.valueChanged.connect(lambda _=0: self._skal_geaendert(True)); self.skal_b.valueChanged.connect(lambda _=0: self._skal_geaendert(False))
 
     def _orig_anzeigen(self) -> None:
+        """Originalgröße anzeigen."""
         f = self.hoehe["mm"]._faktor()
         kurz = self.hoehe["mm"].einheit.currentText()
         self.orig_text.setText(f"Höhe: {self._orig_h * f:.2f} {kurz}      Breite: {self._orig_b * f:.2f} {kurz}")
@@ -231,6 +241,7 @@ class LayoutDialog(PanelFaehig, QDialog):
         self._skal_nachziehen()
 
     def _skal_geaendert(self, hoehe: bool) -> None:
+        """Maße nach geänderter Skalierung nachführen."""
         if self._block:
             return
         self._block = True
@@ -241,6 +252,7 @@ class LayoutDialog(PanelFaehig, QDialog):
         self._block = False
 
     def _zuruecksetzen(self) -> None:
+        """Größe auf das Original zurücksetzen."""
         self._block = True
         self.hoehe["mm"].setValue(self._orig_h); self.breite["mm"].setValue(self._orig_b); self.drehung.setValue(0)
         self._block = False
@@ -256,6 +268,7 @@ class LayoutDialog(PanelFaehig, QDialog):
     # ---- Ergebnis ----------------------------------------------------------------------------------------------------------
     @staticmethod
     def _achse_lesen(f: dict) -> dict:
+        """Angaben einer Achse auslesen."""
         modus = "ausr" if f["r_ausr"].isChecked() else "buch" if f.get("r_buch") is not None and f["r_buch"].isChecked() else \
             "rel" if f["r_rel"].isChecked() else "abs"
         out = {"modus": modus, "ausr": f["ausr"].currentData(), "bezug_ausr": f["bezug_ausr"].currentData(), "mm": f["mm"].value(),
@@ -266,9 +279,11 @@ class LayoutDialog(PanelFaehig, QDialog):
 
     @staticmethod
     def _mass_lesen(f: dict) -> dict:
+        """Angaben eines Maßes auslesen."""
         return {"modus": "rel" if f["r_rel"].isChecked() else "abs", "mm": f["mm"].value(), "proz": f["proz"].value(), "bezug": f["bezug"].currentData()}
 
     def werte(self) -> dict:
+        """Alle Eingaben des Dialogs."""
         return {"umbruch": self.kacheln.aktuell() or "textfluss", "zeilen": next((k for k, r in self.zeilen.items() if r.isChecked()), "beide"),
                 "abstand": {k: f.value() for k, f in self.abstand.items()}, "h": self._achse_lesen(self.h), "v": self._achse_lesen(self.v),
                 "mit_text": self.mit_text.isChecked(), "ueberlappen": self.ueberlappen.isChecked(), "verankern": self.verankern.isChecked(),

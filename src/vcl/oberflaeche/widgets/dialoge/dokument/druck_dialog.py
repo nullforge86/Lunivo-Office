@@ -47,10 +47,12 @@ ZUSTAND = {0: _t("druck.bereit"), 1: _t("druck.druckt"), 2: _t("druck.fehler"), 
 
 
 def _kopf(text: str) -> QLabel:
+    """Abschnittsüberschrift."""
     return abschnittstitel(text)
 
 
 def _drucker_liste() -> list:
+    """Verfügbare Drucker."""
     try:
         from PySide6.QtPrintSupport import QPrinterInfo
         return list(QPrinterInfo.availablePrinters())
@@ -59,6 +61,7 @@ def _drucker_liste() -> list:
 
 
 def _combo(eintraege, aktuell) -> QComboBox:
+    """Auswahlfeld mit Einträgen."""
     c = Auswahlfeld()
     for text, wert in eintraege:
         c.addItem(text, wert)
@@ -73,9 +76,11 @@ class _Reiter(AngepassteReiter):
     gestapelt = True                                          # nur gestapelt (schmal) geht die Höhe mit der Breite mit; nebeneinander bestimmt das Fenster die Höhe
 
     def hasHeightForWidth(self) -> bool:
+        """Die Höhe hängt von der Breite ab."""
         return self.gestapelt
 
     def heightForWidth(self, w: int) -> int:
+        """Höhe, die bei dieser Breite benötigt wird."""
         kopf = self.tabBar().sizeHint().height() + 4
         hoehen = []
         for i in range(self.count()):
@@ -92,6 +97,7 @@ class DruckAnsicht(QWidget):
 
     def __init__(self, seiten: int, papier_mm: tuple[float, float] = (210, 297), quer: bool = False, start: dict | None = None, *,
                  auswahl: bool = False, vorschau: Callable[[list[int], dict], list[QImage]] | None = None, parent=None):
+        """Baut DruckAnsicht auf."""
         super().__init__(parent)
         s = start or {}
         self._seiten, self._vorschau, self._blatt = max(1, seiten), vorschau, 0
@@ -143,11 +149,13 @@ class DruckAnsicht(QWidget):
     BREIT_AB = BREITE_AB_ZWEISPALTER                              # ab dieser Breite stehen Blatt und Auswahl nebeneinander (Datei-Ansicht)
 
     def _angeordnet(self, breit: bool) -> None:
+        """Reiter je nach Breite stapeln."""
         self.reiter.gestapelt = not breit
         self.reiter.updateGeometry()
 
     # ---- Reiter „Standard“ ----------------------------------------------------------------------------------------------
     def _standard(self, s, hoch, quer, auswahl):
+        """Reiter mit den wichtigsten Druckoptionen."""
         w = QWidget(); f = _spalte("fenster", w)
         f.addWidget(_kopf(_t("druck.drucker")))
         g = FormularGitter(); f.addLayout(g)
@@ -190,6 +198,7 @@ class DruckAnsicht(QWidget):
 
     @staticmethod
     def _papier_combo(aktuell: str) -> QComboBox:
+        """Auswahlfeld der Papierformate."""
         c = Auswahlfeld()
         for n in PAPIER:
             c.addItem(n, n)
@@ -200,10 +209,12 @@ class DruckAnsicht(QWidget):
 
     # ---- Reiter „Lunivo-Office“ ------------------------------------------------------------------------------------------
     def _programm(self, s):
+        """Reiter mit Optionen des Programms."""
         w = QWidget(); f = _spalte("fenster", w)
         f.addWidget(_kopf(_t("druck.inhalt")))
 
         def haken(text, schl, vorgabe):
+            """Kontrollkästchen mit gespeichertem Wert."""
             c = haken_baustein("standard", text, an=bool(s.get(schl, vorgabe))); f.addWidget(c); return c
         self.hintergrund = haken(_t("druck.seitenhintergrund"), "hintergrund", True)
         self.zeichnungen = haken(_t("druck.bilder_und_andere_grafikobjekte"), "zeichnungen", True)
@@ -220,6 +231,7 @@ class DruckAnsicht(QWidget):
 
     # ---- Reiter „Drucker“ ------------------------------------------------------------------------------------------------
     def _druckerseite(self, s):
+        """Reiter mit Druckeroptionen."""
         w = QWidget(); f = _spalte("fenster", w)
         f.addWidget(_kopf(_t("druck.drucker")))
         g = FormularGitter(); f.addLayout(g)
@@ -240,6 +252,7 @@ class DruckAnsicht(QWidget):
 
     # ---- Verdrahtung ---------------------------------------------------------------------------------------------------
     def _verdrahten(self):
+        """Doppelte Felder und Signale verbinden."""
         for a, b in ((self.papier, self.papier2), (self.lage, self.lage2)):      # dieselbe Wahl auf beiden Reitern
             a.currentIndexChanged.connect(lambda _=0, a=a, b=b: self._gleich(a, b))
             b.currentIndexChanged.connect(lambda _=0, a=a, b=b: self._gleich(b, a))
@@ -257,6 +270,7 @@ class DruckAnsicht(QWidget):
         self._drucker_gewaehlt()
 
     def _gleich(self, von: QComboBox, nach: QComboBox):
+        """Wert eines Feldes auf sein Gegenstück übertragen."""
         if self._sync:
             return
         self._sync = True
@@ -265,6 +279,7 @@ class DruckAnsicht(QWidget):
         self._aenderung()
 
     def _drucker_gewaehlt(self, *_):
+        """Angaben zum gewählten Drucker anzeigen."""
         p = next((p for p in self._drucker if p.printerName() == self.name.currentData()), None)
         if p is None:
             self.status.setText(KEIN_DRUCKER_HINWEIS)
@@ -289,6 +304,7 @@ class DruckAnsicht(QWidget):
 
     # ---- Wahl lesen ------------------------------------------------------------------------------------------------------
     def ergebnis(self) -> dict:
+        """Gewählte Druckeinstellungen."""
         b = PAPIER.get(self.papier.currentData())
         return {"drucker": self.name.currentData() or "", "bereich": "seiten" if self.seiten.isChecked() else ("auswahl" if self.auswahl.isChecked() else "alle"),
                 "seiten_text": self.text.text().strip(), "kopien": self.kopien.value(), "sortieren": self.sortieren.isChecked(),
@@ -304,16 +320,19 @@ class DruckAnsicht(QWidget):
 
     # ---- Vorschau --------------------------------------------------------------------------------------------------------
     def _blatt_mm(self) -> tuple[float, float]:
+        """Blattmaße in mm mit Ausrichtung."""
         b, h = PAPIER.get(self.papier.currentData(), (210, 297))
         return (h, b) if self.lage.currentData() else (b, h)
 
     def _blaetter(self) -> list[list[int]]:
+        """Zu druckende Blätter."""
         e = self.ergebnis()
         nummern = seiten_nach_wahl(e, self._seiten)
         k = int(e["pro_blatt"])
         return [nummern[i:i + k] for i in range(0, len(nummern), k)] or [[]]
 
     def _aenderung(self):
+        """Vorschau nach einer Änderung nachführen."""
         n = len(self._blaetter())
         self._blatt = min(self._blatt, n - 1)
         self.nr.blockSignals(True); self.nr.setMaximum(n); self.nr.setValue(self._blatt + 1); self.nr.blockSignals(False)
@@ -324,11 +343,13 @@ class DruckAnsicht(QWidget):
         self.geaendert.emit()
 
     def _gehe(self, i: int):
+        """Vorschaublatt wechseln."""
         self._blatt = max(0, min(i, len(self._blaetter()) - 1))
         self.nr.blockSignals(True); self.nr.setValue(self._blatt + 1); self.nr.blockSignals(False)
         self._neu_laden()
 
     def _neu_laden(self):
+        """Vorschaubilder neu erzeugen."""
         if not (self._vorschau and self.zeigen.isChecked()):
             return
         nummern = self._blaetter()[self._blatt]
@@ -342,6 +363,7 @@ class DruckAnsicht(QWidget):
         self.flaeche.update()
 
     def _zeichnen(self, p: QPainter, r) -> None:
+        """Vorschaublatt zeichnen."""
         b, h = self._blatt_mm()
         rand_oben, rand_links = 24, 30                                  # Platz für die Maße über und links vom Blatt
         f = min((r.width() - rand_links - 10) / b, (r.height() - rand_oben - 10) / h)
@@ -362,6 +384,7 @@ class DruckDialog(PanelFaehig, QDialog):
 
     def __init__(self, parent, seiten: int, papier_mm: tuple[float, float] = (210, 297), quer: bool = False, start: dict | None = None, *,
                  auswahl: bool = False, vorschau=None, hilfe: Callable | None = None):
+        """Baut DruckDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(_t("druck.drucken")); self.setModal(True); self.resize(*GROESSE_FENSTER_DRUCKEN)
         v = _spalte("aussen", self)
@@ -377,7 +400,9 @@ class DruckDialog(PanelFaehig, QDialog):
         self._pruefen()
 
     def _pruefen(self):
+        """Drucken nur bei gültiger Eingabe erlauben."""
         self.ok.setEnabled(self.ansicht.gueltig())
 
     def ergebnis(self) -> dict:
+        """Gewählte Druckeinstellungen."""
         return self.ansicht.ergebnis()

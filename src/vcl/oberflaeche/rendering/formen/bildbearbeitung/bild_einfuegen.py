@@ -17,6 +17,7 @@ def qimage_einfuegen(ed, img: QImage, alt: str = "", art: str | None = None, dat
 
 # ---- Piktogramm -------------------------------------------------------------------------------------------------------
 def piktogramm_bild(name: str, px: int = 96, farbe: str = Farbe.PIKTOGRAMM) -> QImage:
+    """Piktogramm als Bild in Größe und Farbe."""
     return katalog_bild(name, px, farbe, 1.7 if px < 128 else 1.5)
 
 
@@ -46,6 +47,7 @@ def bild_ersetzen(ed, wandle) -> bool:
 
 
 def bild_original(ed) -> bool:
+    """Gewähltes Bild auf das Original zurücksetzen."""
     o = ed.inline_gewaehlt()
     if o is None or not o.daten.get("orig"):
         return False
@@ -58,6 +60,7 @@ def bild_original(ed) -> bool:
 
 
 def farbe_anwenden(img: QImage, modus: str) -> QImage:
+    """Farbmodus (Graustufen, Sepia, Schwarzweiß) auf das Bild anwenden."""
     if modus in ("Graustufen", "Sepia", "Schwarzweiß"):
         g = img.convertToFormat(QImage.Format_Grayscale8).convertToFormat(QImage.Format_ARGB32)
         if modus == "Sepia":
@@ -81,11 +84,13 @@ def farbe_anwenden(img: QImage, modus: str) -> QImage:
 
 
 def zuschneiden(img: QImage, links: int, oben: int, rechts: int, unten: int) -> QImage:
+    """Bild an den Rändern beschneiden."""
     r = QRectF(links, oben, img.width() - links - rechts, img.height() - oben - unten).toRect()
     return img.copy(r) if r.width() > 0 and r.height() > 0 else img
 
 
 def bild_drehen(img: QImage, art: str) -> QImage:
+    """Bild drehen oder spiegeln."""
     from PySide6.QtGui import QTransform
     if art == "rechts":
         return img.transformed(QTransform().rotate(90))

@@ -12,6 +12,7 @@ from writer.ueberpruefung.korrektur import pruefsprache, pruefsprache_setzen
 
 class PruefenAktionen:
     # ---- Überprüfen / Schreibhilfe --------------------------------------------------------------------------------------------
+    """Aktionen des Reiters Überprüfen."""
     def woerterZaehlen(self, k=None):
         """Wörter zählen wie in der Vorlage: Statistiken des Dokuments, auf Wunsch samt Fuß- und Endnoten."""
         if not self.ed:
@@ -29,12 +30,15 @@ class PruefenAktionen:
         self.w.assistant.pruefen(True)
 
     def rechtschreibung(self, k=None):
+        """Bedienaktion »rechtschreibung«."""
         self._jetzt_pruefen()
 
     def w_pruefen(self, k=None):
+        """Bedienaktion »w pruefen«."""
         self._jetzt_pruefen()
 
     def gruendlichPruefen(self, k=None):
+        """Bedienaktion »gruendlich Pruefen«."""
         self.w.assistant.gruendlich()
 
     def wellen(self, k=None):
@@ -42,42 +46,55 @@ class PruefenAktionen:
         self.w.assistant.setze("wellen", not self.w.assistant.an("wellen"))
 
     def vorhersage(self, k=None):
+        """Bedienaktion »vorhersage«."""
         self.w.assistant.setze("vorhersage", not self.w.assistant.an("vorhersage"))
 
     def autokorrektur(self, k=None):
+        """Bedienaktion »autokorrektur«."""
         self.w.assistant.setze("autokorr", not self.w.assistant.an("autokorr"))
 
     def tafelZeigen(self, k=None):
+        """Bedienaktion »tafel Zeigen«."""
         self.w.toggle_sidebar()
 
     def welcheHilfe(self, k=None):
+        """Bedienaktion »welche Hilfe«."""
         self.w.sidebar.welche_hilfe()
 
     def w_optionenOeffnen(self, k=None, seite=None):
+        """Bedienaktion »w optionen Oeffnen«."""
         self.w.show_options(seite) if seite else self.w.show_options()
 
     # ==== Schreibhilfe: Lesen =====================================================================================================
     def zeilenfokus(self, k=None):
+        """Bedienaktion »zeilenfokus«."""
         if self.ed:
             self.ed.zeilenfokus_setzen(not self.ed.zeilenfokus)
 
     def bearbeitungSperren(self, k=None):
+        """Bedienaktion »bearbeitung Sperren«."""
         self.w.toggle_sperre()
 
     def lesemodus(self, k=None):
+        """Bedienaktion »lesemodus«."""
         self.w.toggle_lesemodus()
 
-    def tabstopps(self, k=None): self.w.tabstopp_dialog()
+    def tabstopps(self, k=None):
+        """Bedienaktion »tabstopps«."""
+        self.w.tabstopp_dialog()
 
     def geheZu(self, k=None, art="Seite"):
         """„Gehe zu“ (Strg+G): der Reiter im Feld „Suchen und ersetzen“ der linken Seitenleiste."""
         if self.ed:
             self.w.find_dialog_show("Gehe zu", art)
 
-    def vollbild(self, k=None): self.w.a_fullscreen.trigger()
+    def vollbild(self, k=None):
+        """Bedienaktion »vollbild«."""
+        self.w.a_fullscreen.trigger()
 
     # ---- Überprüfen: Thesaurus, Barrierefreiheit, Korrektursprache ------------------------------------------
     def thesaurus(self, k=None):
+        """Bedienaktion »thesaurus«."""
         ki = getattr(self.w, "ki", None)
         ed = self.ed
         if ed is None or ki is None:
@@ -91,6 +108,7 @@ class PruefenAktionen:
         def danach(wort, lst, von, bis):
             # Die Antwort darf nur auf den Editor angewendet werden, von dem
             # aus die Anfrage gestartet wurde – niemals auf den inzwischen aktiven Tab.
+            """Synonyme anbieten, wenn Dokument und Stelle noch passen."""
             try:
                 if (self.w.current_editor() is not ed or ed.kennung != dokument
                         or ed.revision != revision):
@@ -110,9 +128,11 @@ class PruefenAktionen:
 
     @staticmethod
     def _wie_geschrieben(alt: str, neu: str) -> str:
+        """Großschreibung des alten Wortes auf das neue übertragen."""
         return neu[:1].upper() + neu[1:] if alt[:1].isupper() else neu[:1].lower() + neu[1:]
 
     def barrierefrei(self, k=None):
+        """Bedienaktion »barrierefrei«."""
         if not self.ed:
             return
         funde = pruefe(self.ed)
@@ -125,9 +145,11 @@ class PruefenAktionen:
                 ("nl-NL", "Niederländisch"), ("pl-PL", "Polnisch"), ("ru-RU", "Russisch"), ("tr-TR", "Türkisch")]
 
     def pruefsprache(self, k=None):
+        """Bedienaktion »pruefsprache«."""
         self.w_kiSprache()                  # ein Fenster für die Sprache: „KI-Einstellungen → Sprache“ (Prüfsprache und Übersetzungssprache)
 
     def pruefsprache_aktuell(self) -> str:
+        """Prüfsprache des aktuellen Dokuments."""
         t = self.w.current_tab()
         return (t.meta.get("sprache") if t is not None else "") or pruefsprache(self.w.settings)
 

@@ -26,6 +26,7 @@ class Fussbereich:
     """``formular`` (Name, Typ) und ``knoepfe`` sind Layouts für die rechte Seite."""
 
     def __init__(self, name: str, vorwahl: str, typen: list[tuple], oeffnen: bool):
+        """Baut Fussbereich auf."""
         self.formular = FormularGitter(); self.formular.einspaltig = True; self.formular.beschriftung_voll = True
         self.formular.beschriftungsabstand = ABSTAND_GROSS; self.formular.zeilenabstand = ABSTAND_GROSS
         self.name = Auswahlfeld(); self.name.setEditable(True); self.name.setInsertPolicy(QComboBox.NoInsert)
@@ -43,6 +44,7 @@ class Fussbereich:
         self.formular.zeile(self.beschriftung_typ, self.typ)
 
     def modus(self, oeffnen: bool, nur_ordner: bool) -> None:
+        """Beschriftung für Öffnen, Speichern oder Ordnerwahl."""
         if oeffnen:
             self.k_speichern.setText(_t("speichern.oe_ffnen"))
         if nur_ordner:                                               # Ordner wählen: kein Dateityp, der Ordner steht im Namensfeld

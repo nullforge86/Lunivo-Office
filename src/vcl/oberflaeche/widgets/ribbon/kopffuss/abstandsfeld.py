@@ -14,9 +14,11 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class _Zeile(QWidget):
+    """Zeile mit Symbol und Zahlenfeld."""
     neu_laden = None
 
     def showEvent(self, ev):                       # beim Einblenden den aktuellen Wert des Abschnitts holen
+        """Bereitet den Inhalt beim Anzeigen vor."""
         if self.neu_laden:
             self.neu_laden()
         super().showEvent(ev)
@@ -43,6 +45,7 @@ def abstandsfeld(name: str, symbol: str, lesen: Callable[[], float | None], schr
     h.addWidget(f)
 
     def laden():
+        """Aktuellen Wert anzeigen."""
         wert = lesen()
         if wert is not None:
             f.feld.blockSignals(True)

@@ -1,3 +1,4 @@
+"""Stile für Formen."""
 from __future__ import annotations
 from PySide6.QtGui import QColor
 from writer.anbindung import spalten

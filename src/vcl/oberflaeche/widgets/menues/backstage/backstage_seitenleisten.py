@@ -66,6 +66,7 @@ class BackstageSeitenleistenBaustein:
                     b.setToolButtonStyle(Qt.ToolButtonIconOnly); b.setFixedSize(*GROESSE_KNOPF_SCHIENE)
 
     def _links_klick(self, key: str):
+        """Linke Seitenleiste umschalten."""
         if self.navigation.isVisible() and self.navigation.aktuelle_seite == key:
             self.navigation.hide()
         else:
@@ -78,6 +79,7 @@ class BackstageSeitenleistenBaustein:
 
 
     def _links_sync(self):
+        """Linke Knöpfe nachführen."""
         sicht = self.navigation.isVisible()
         for key, b in self._links.items():
             b.setChecked(sicht and self.navigation.aktuelle_seite == key)
@@ -116,6 +118,7 @@ class BackstageSeitenleistenBaustein:
 
     @staticmethod
     def _bereichsschluessel() -> tuple:
+        """Schlüssel der Seitenbereiche."""
         return tuple(b.schluessel for b in bereichskatalog.BEREICHE)
 
 
@@ -147,6 +150,7 @@ class BackstageSeitenleistenBaustein:
 
 
     def _rechts_sync(self):
+        """Rechte Knöpfe nachführen."""
         sicht = not self.sidebar.isHidden()
         i = self.sidebar.stapel.currentIndex()
         unter = self.sidebar.unterfunktion_titel()

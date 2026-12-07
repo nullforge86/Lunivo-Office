@@ -30,9 +30,11 @@ ANSICHTEN = [(_t("druckvorschau.eine_seite"), 1), (_t("druckvorschau.zwei_seiten
 
 
 class DruckVorschau(QDialog):
+    """Fenster mit der Druckvorschau."""
     drucken = Signal()
 
     def __init__(self, parent, quelle):
+        """Baut DruckVorschau auf."""
         super().__init__(parent)
         self.setWindowTitle(_t("druckvorschau.lunivo_office"))
         self._q, self._zoom, self._n = quelle, 1.0, 1
@@ -43,6 +45,7 @@ class DruckVorschau(QDialog):
         druck.clicked.connect(lambda: (self.accept(), self.drucken.emit()))
         leiste.addWidget(druck); leiste.addSpacing(_A_BLOCK)
         def knopf(sym, tip, f):
+            """Symbolknopf der Werkzeugleiste."""
             k = knopf_baustein("standard", symbol=sym, symbolgroesse="gross", tooltip=tip, ohne_rand=True, rolle="symbol", aktion=f)
             leiste.addWidget(k); return k
         knopf("chevron-first", _t("druckvorschau.erste_seite"), lambda: self._gehe(1))
@@ -72,14 +75,17 @@ class DruckVorschau(QDialog):
         self.resize(*GROESSE_FENSTER_DRUCKVORSCHAU)
 
     def _zoomknopf(self, text, tip, faktor):
+        """Knopf zum Zoomen."""
         k = knopf_baustein("standard", text, ohne_rand=True, rolle="symbol", tooltip=tip, name=text)
         k.clicked.connect(lambda: self._zoom_setzen(self._zoom * faktor))
         return k
 
     def _schritt(self) -> int:
+        """Seiten je Blätterschritt."""
         return max(1, int(self.ansicht.currentData() or 1))
 
     def showEvent(self, e):
+        """Bereitet den Inhalt beim Anzeigen vor."""
         super().showEvent(e)
         if not getattr(self, "_erst", False):
             self._erst = True
@@ -93,11 +99,13 @@ class DruckVorschau(QDialog):
         self._zoom_setzen(max(0.1, min((vp.width() - 40) / (b * k + 16 * (k - 1)), (vp.height() - 60) / h if self.ansicht.currentData() else 9)))
 
     def _zoom_setzen(self, z: float) -> None:
+        """Zoom der Vorschau setzen."""
         self._zoom = max(0.1, min(4.0, z))
         self.prozent.setText(f"{round(self._zoom * 100)} %")
         self._aufbauen()
 
     def _gehe(self, n: int) -> None:
+        """Zur Seite wechseln."""
         n = max(1, min(self._gesamt, n))
         if n == self._n and self._seiten:
             return
@@ -108,6 +116,7 @@ class DruckVorschau(QDialog):
     _seiten: list = []
 
     def _aufbauen(self) -> None:
+        """Seitenansicht aufbauen."""
         modus = self.ansicht.currentData()
         zeigen = list(range(1, self._gesamt + 1)) if modus == 0 else list(range(self._n, min(self._gesamt, self._n + modus - 1) + 1))
         inhalt = QWidget(); h = _spalte("standard", inhalt) if modus == 0 else _reihe("standard", inhalt)

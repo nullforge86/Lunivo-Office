@@ -13,6 +13,7 @@ from PySide6.QtGui import QPainterPath, QPolygonF
 
 
 def _poly_pfad(punkte: list[tuple[float, float]], r: QRectF) -> QPainterPath:
+    """Vieleck aus Anteilen des Rechtecks."""
     p = QPainterPath()
     p.addPolygon(QPolygonF([QPointF(r.left() + x * r.width(), r.top() + y * r.height()) for x, y in punkte]))
     p.closeSubpath()
@@ -20,16 +21,20 @@ def _poly_pfad(punkte: list[tuple[float, float]], r: QRectF) -> QPainterPath:
 
 
 def _pt(r: QRectF, x: float, y: float) -> QPointF:
+    """Punkt aus Anteilen des Rechtecks."""
     return QPointF(r.left() + x * r.width(), r.top() + y * r.height())
 
 
 def _anteil(r: QRectF, p: QPointF) -> tuple[float, float]:
+    """Punkt als Anteile des Rechtecks."""
     return (p.x() - r.left()) / max(1e-9, r.width()), (p.y() - r.top()) / max(1e-9, r.height())
 
 
 # ---- Rundrechtecke: [Radius] als Anteil der kürzeren Seite (0 … 0.5) --------------------------------------------------------------
 def _rund(standard: float) -> dict:
+    """Abgerundete Form mit einstellbarem Radius."""
     def pfad(r, a):
+        """Pfad des abgerundeten Rechtecks."""
         p = QPainterPath(); rr = min(r.width(), r.height()) * a[0]; p.addRoundedRect(r, rr, rr)
         return p
     return {"standard": [standard], "grenzen": [(0.0, 0.5)], "pfad": pfad,
@@ -39,7 +44,9 @@ def _rund(standard: float) -> dict:
 
 # ---- Sterne: [Spitzentiefe] = Innenradius als Anteil des Außenradius -------------------------------------------------------------
 def _stern(zacken: int, innen: float) -> dict:
+    """Stern mit einstellbarem Innenradius."""
     def pfad(r, a):
+        """Pfad des Sterns."""
         pkt = []
         for i in range(zacken * 2):
             rad = 0.5 if i % 2 == 0 else 0.5 * a[0]
@@ -61,14 +68,17 @@ def _pfeil(richtung: str, schaft: float, kopf: float) -> dict:
     f, rf = _RICHTUNG[richtung], _RUECK[richtung]
 
     def pfad(r, a):
+        """Pfad des Pfeils."""
         s, k = a
         u0 = 1 - k
         return _poly_pfad([f(0, 0.5 - s / 2), f(u0, 0.5 - s / 2), f(u0, 0), f(1, 0.5), f(u0, 1), f(u0, 0.5 + s / 2), f(0, 0.5 + s / 2)], r)
 
     def griffe(r, a):
+        """Anpassgriffe des Pfeils."""
         return [_pt(r, *f(0.5 * (1 - a[1]), 0.5 - a[0] / 2)), _pt(r, *f(1 - a[1], 0))]
 
     def wert(r, i, p):
+        """Neuer Anpasswert aus der Griffposition."""
         x, y = _anteil(r, p)
         u, v = rf(x, y)
         return (1 - 2 * v) if i == 0 else 1 - u
@@ -78,17 +88,21 @@ def _pfeil(richtung: str, schaft: float, kopf: float) -> dict:
 def _doppelpfeil(waagrecht: bool, schaft: float, kopf: float) -> dict:
     """[Schaft, Kopf (je Seite, Anteil der Längsmaße 0 … 0.5)]."""
     def f(u, v):
+        """Koordinaten je nach Ausrichtung tauschen."""
         return (u, v) if waagrecht else (v, u)
 
     def pfad(r, a):
+        """Pfad des Doppelpfeils."""
         s, k = a
         return _poly_pfad([f(0, 0.5), f(k, 0), f(k, 0.5 - s / 2), f(1 - k, 0.5 - s / 2), f(1 - k, 0), f(1, 0.5), f(1 - k, 1),
                            f(1 - k, 0.5 + s / 2), f(k, 0.5 + s / 2), f(k, 1)], r)
 
     def griffe(r, a):
+        """Anpassgriffe des Doppelpfeils."""
         return [_pt(r, *f(0.5, 0.5 - a[0] / 2)), _pt(r, *f(a[1], 0))]
 
     def wert(r, i, p):
+        """Neuer Anpasswert aus der Griffposition."""
         x, y = _anteil(r, p)
         u, v = (x, y) if waagrecht else (y, x)
         return (1 - 2 * v) if i == 0 else u
@@ -96,6 +110,7 @@ def _doppelpfeil(waagrecht: bool, schaft: float, kopf: float) -> dict:
 
 
 def _fuenfeckpfeil(kopf: float) -> dict:
+    """Beschreibung des Fünfeckpfeils."""
     return {"standard": [kopf], "grenzen": [(0.05, 0.95)],
             "pfad": lambda r, a: _poly_pfad([(0, 0), (1 - a[0], 0), (1, 0.5), (1 - a[0], 1), (0, 1)], r),
             "griffe": lambda r, a: [_pt(r, 1 - a[0], 0)], "wert": lambda r, i, p: 1 - _anteil(r, p)[0]}
@@ -105,6 +120,7 @@ def _fuenfeckpfeil(kopf: float) -> dict:
 def _kreuz(arm: float) -> dict:
     """[Armdicke] als Anteil von Breite und Höhe."""
     def pfad(r, a):
+        """Pfad des Kreuzes."""
         o, u = 0.5 - a[0] / 2, 0.5 + a[0] / 2
         return _poly_pfad([(o, 0), (u, 0), (u, o), (1, o), (1, u), (u, u), (u, 1), (o, 1), (o, u), (0, u), (0, o), (o, o)], r)
     return {"standard": [arm], "grenzen": [(0.05, 1.0)], "pfad": pfad,
@@ -119,6 +135,7 @@ def _trapez(neigung: float) -> dict:
 
 
 def _parallelogramm(neigung: float) -> dict:
+    """Beschreibung des Parallelogramms."""
     return {"standard": [neigung], "grenzen": [(0.0, 0.9)],
             "pfad": lambda r, a: _poly_pfad([(a[0], 0), (1, 0), (1 - a[0], 1), (0, 1)], r),
             "griffe": lambda r, a: [_pt(r, a[0], 0)], "wert": lambda r, i, p: _anteil(r, p)[0]}
@@ -134,6 +151,7 @@ def _dreieck(spitze: float) -> dict:
 def _ring(dicke: float) -> dict:
     """[Dicke] des Rings als Anteil der kürzeren Seite (0.05 … 0.5)."""
     def pfad(r, a):
+        """Pfad des Rings."""
         p = QPainterPath(); p.addEllipse(r)
         d = min(r.width(), r.height()) * a[0]
         innen = QPainterPath(); innen.addEllipse(r.adjusted(d, d, -d, -d))
@@ -157,10 +175,12 @@ ANPASS: dict[str, dict] = {
 
 
 def anpassbar(name: str) -> bool:
+    """Wahr, wenn die Form Anpassgriffe hat."""
     return name in ANPASS
 
 
 def standard(name: str) -> list[float]:
+    """Standard-Anpasswerte der Form."""
     return list(ANPASS[name]["standard"]) if name in ANPASS else []
 
 
@@ -172,6 +192,7 @@ def _voll(name: str, adj) -> list[float]:
 
 
 def pfad(name: str, r: QRectF, adj=None) -> QPainterPath:
+    """Pfad der Form mit den Anpasswerten."""
     return ANPASS[name]["pfad"](r, _voll(name, adj))
 
 

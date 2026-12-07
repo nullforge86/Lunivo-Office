@@ -9,19 +9,23 @@ from writer.werte import eigene_kopie
 
 @cache
 def muster():
+    """Liefert muster als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(muster_aus_seitenzahl())
 
 
 @cache
 def positionen():
+    """Liefert positionen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_positionen())
 
 
 @cache
 def trenner():
+    """Liefert trenner als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(trenner_aus_seitenzahl())
 
 
 @cache
 def vorgaben():
+    """Liefert vorgaben als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_vorgaben())

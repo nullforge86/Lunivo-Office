@@ -8,4 +8,5 @@ from vcl.oberflaeche.widgets.ribbon.bearbeiten.zwischenablage_aktionen import Zw
 
 
 class BearbeitenBandBefehle(ZwischenablageAktionen, AuswahlAktionen, SuchAktionen, BearbeitenKlappen, BearbeitenAnschluss):
+    """Alle Befehle des Reiters „Bearbeiten“."""
     pass

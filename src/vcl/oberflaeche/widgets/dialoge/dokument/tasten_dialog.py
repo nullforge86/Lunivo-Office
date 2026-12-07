@@ -22,7 +22,9 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, abschnit
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_FENSTER_TASTENKOMBINATION
 class TastenDialog(QDialog):
+    """Dialog zum Festlegen einer Tastenkombination."""
     def __init__(self, parent=None, aktuell: str = "", *, belegt=None):
+        """Baut TastenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Tastenkombination"); self.resize(*GROESSE_FENSTER_TASTENKOMBINATION)
         self._belegt = belegt
@@ -39,9 +41,11 @@ class TastenDialog(QDialog):
         self._pruefen()
 
     def taste(self) -> str:
+        """Eingegebene Tastenkombination."""
         return self.feld.keySequence().toString(QKeySequence.PortableText)
 
     def _pruefen(self, *_) -> None:
+        """Auf Doppelbelegung prüfen."""
         t = self.taste()
         wer = self._belegt(t) if (t and self._belegt) else None
         self.hinweis.setText(f"Diese Tastenkombination hat schon: {wer}" if wer else "")

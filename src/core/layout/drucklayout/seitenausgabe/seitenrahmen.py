@@ -38,6 +38,7 @@ def rechteck(b: dict, page, seite: Rect) -> Rect:
 
 
 def _vieleck(punkte: list[tuple[float, float]]) -> list:
+    """Pfadbefehle für ein geschlossenes Vieleck."""
     return [("M", *punkte[0])] + [("L", *pt) for pt in punkte[1:]] + [("L", *punkte[0])]
 
 

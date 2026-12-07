@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class KopfFussOptionen:
+    """Optionen für Kopf- und Fußzeilen."""
     erste_seite_anders: bool
     gerade_ungerade: bool
     kopf_abstand_mm: float
@@ -44,6 +45,7 @@ class MenueEintrag:
 
     @property
     def ist_trenner(self) -> bool:
+        """Wahr, wenn der Eintrag nur ein Trenner ist."""
         return not self.text
 
 

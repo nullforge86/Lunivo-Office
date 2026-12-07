@@ -16,6 +16,7 @@ _DASH = KONTUR_DASH
 
 
 def _q(name: str) -> str:
+    """Name im Namensraum der Word-2010-Texteffekte (w14)."""
     return f"{{{W14}}}{name}"
 
 
@@ -25,6 +26,7 @@ _EMU_PT = 12700
 
 
 def _farbelement(eltern, hexwert: str, alpha_pct: float | None = None):
+    """Farbelement mit optionaler Deckkraft anlegen."""
     from lxml import etree
     c = etree.SubElement(eltern, _q("srgbClr")); c.set(_q("val"), (hexwert or SCHWARZ)[1:].upper())
     if alpha_pct is not None and alpha_pct < 100:
@@ -33,6 +35,7 @@ def _farbelement(eltern, hexwert: str, alpha_pct: float | None = None):
 
 
 def _verlauf_element(eltern, v: dict) -> None:
+    """Verlaufsfüllung als Element anlegen."""
     from lxml import etree
     g = etree.SubElement(eltern, _q("gradFill"))
     lst = etree.SubElement(g, _q("gsLst"))
@@ -42,6 +45,7 @@ def _verlauf_element(eltern, v: dict) -> None:
 
 
 def _rpr_leuchten(rpr, g: dict | None) -> None:
+    """Leuchteffekt in die Zeicheneigenschaften schreiben."""
     from lxml import etree
     if g and g.get("groesse", 0) > 0:
         e = etree.SubElement(rpr, _q("glow")); e.set(_q("rad"), str(int(g["groesse"] * _EMU_PT)))
@@ -49,6 +53,7 @@ def _rpr_leuchten(rpr, g: dict | None) -> None:
 
 
 def _rpr_schatten(rpr, s: dict | None) -> None:
+    """Schatten in die Zeicheneigenschaften schreiben; Innenschatten kennt DOCX nicht."""
     from lxml import etree
     if not s or s.get("art") == "innen":                                    # Innenschatten kennt DOCX nicht
         return
@@ -62,6 +67,7 @@ def _rpr_schatten(rpr, s: dict | None) -> None:
 
 
 def _rpr_reflektion(rpr, r: dict | None) -> None:
+    """Spiegelung in die Zeicheneigenschaften schreiben."""
     from lxml import etree
     if not r:
         return
@@ -73,6 +79,7 @@ def _rpr_reflektion(rpr, r: dict | None) -> None:
 
 
 def _rpr_kontur(rpr, w: dict) -> None:
+    """Textkontur in die Zeicheneigenschaften schreiben."""
     from lxml import etree
     if not w["kontur"]:
         return
@@ -99,6 +106,7 @@ def _rpr_fuellung(rpr, w: dict) -> None:
 
 
 def _rpr_3d(rpr, d: dict | None) -> None:
+    """3D-Effekt in die Zeicheneigenschaften schreiben."""
     from lxml import etree
     if d and d.get("tiefe", 0) > 0:
         e = etree.SubElement(rpr, _q("props3d")); e.set(_q("extrusionH"), str(int(d["tiefe"] * _EMU_PT)))
@@ -118,6 +126,7 @@ def in_rpr(rpr, w: dict) -> None:
 
 
 def _wert(e, name: str, vorgabe: float = 0.0) -> float:
+    """Zahlenattribut des Elements; bei Fehlern die Vorgabe."""
     try:
         return float(e.get(_q(name)))
     except (TypeError, ValueError):
@@ -134,6 +143,7 @@ def _farbe_aus(e) -> tuple[str, float]:
 
 
 def _verlauf_aus(g) -> dict:
+    """Verlauf aus dem Element lesen."""
     stopps = [(_wert(gs, "pos"), "#" + ((gs.find(_q("srgbClr")).get(_q("val"))) if gs.find(_q("srgbClr")) is not None else "000000")) for gs in g.iter(_q("gs"))]
     stopps.sort()
     lin = g.find(_q("lin"))
@@ -142,6 +152,7 @@ def _verlauf_aus(g) -> dict:
 
 
 def _kontur_aus(rpr, w: dict) -> None:
+    """Textkontur aus den Zeicheneigenschaften lesen."""
     o = rpr.find(_q("textOutline"))
     if o is None:
         return
@@ -160,6 +171,7 @@ def _kontur_aus(rpr, w: dict) -> None:
 
 
 def _fuellung_aus(rpr, w: dict) -> None:
+    """Textfüllung aus den Zeicheneigenschaften lesen."""
     f = rpr.find(_q("textFill"))
     if f is None:
         return
@@ -173,6 +185,7 @@ def _fuellung_aus(rpr, w: dict) -> None:
 
 
 def _leuchten_schatten_aus(rpr, w: dict) -> None:
+    """Leuchten und Schatten aus den Zeicheneigenschaften lesen."""
     g = rpr.find(_q("glow"))
     if g is not None:
         farbe, trans = _farbe_aus(g)
@@ -186,6 +199,7 @@ def _leuchten_schatten_aus(rpr, w: dict) -> None:
 
 
 def _reflektion_3d_aus(rpr, w: dict) -> None:
+    """Spiegelung und 3D-Effekt aus den Zeicheneigenschaften lesen."""
     r = rpr.find(_q("reflection"))
     if r is not None:
         w["reflektion"] = {"groesse": _wert(r, "endPos", 50000) / 1000, "transparenz": 100 - _wert(r, "stA", 50000) / 1000, "weich": _wert(r, "blurRad") / _EMU_PT,

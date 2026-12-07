@@ -16,6 +16,7 @@ HILFSGITTER_TEILE = 5               # Hilfsgitter der Wertachse: so viele Teile 
 
 
 def _marke(z: Zeichenlauf, x: float, y: float, farbe: tuple, r: float = 3.5) -> None:
+    """Runde Datenmarke mit weißem Rand zeichnen."""
     z.b.draw_ellipse(Point(x, y), r, r, Style(color=farbe, width=1, filled=True, outline=(255, 255, 255, 255)))
 
 
@@ -61,6 +62,7 @@ class _Stand:
     """Zwischenstand einer kartesischen Zeichnung: Eingaben, Optionen der Achsen und die Ergebnisse der einzelnen Schritte."""
 
     def __init__(self, z: Zeichenlauf, flaeche: Rect) -> None:
+        """Zeichenstand aus den aufbereiteten Diagrammdaten und der Diagrammfläche anlegen."""
         v = z.v
         self.z, self.b, self.v, self.flaeche = z, z.b, v, flaeche
         self.art, self.kat, self.reihen = v["art"], v["kat"], v["reihen"]
@@ -79,29 +81,36 @@ class _Stand:
         self.w_labels, self.k_labels = self.wo.get("beschriftung") != "keine", self.ko.get("beschriftung") != "keine"
 
     def nr(self, i: int) -> int:
+        """Ursprüngliche Reihennummer zur Anzeigenummer ``i`` (nach Ausblenden von Reihen)."""
         return self.v["nummern"][i] if i < len(self.v["nummern"]) else i
 
     def rf(self, i: int) -> dict:
+        """Formatwerte der Reihe ``i``."""
         return self.z.tf.get(f"reihe_{self.nr(i)}") or {}
 
     def reihe(self, i: int) -> list:
+        """Werte der Reihe ``i``, fehlende Werte als 0."""
         w = self.reihen[self.namen[i]]
         return [(w[j] if j < len(w) else 0.0) for j in range(self.n)]
 
     def beschr(self, m: float, k: int) -> str:
+        """Beschriftungstext zum Wert ``m`` auf der Achse ``k`` (Zahlenmuster, Prozent oder Zahl)."""
         if self.muster and k == 0 and not self.prozent:
             return printf_format(self.muster, m)
         return (zahl_text(m * 100) + " %") if self.prozent else zahl_text(m, self.stellen if k == 0 else 0)
 
     def pos(self, w: float, k: int = 0) -> float:
+        """Relative Lage des Wertes ``w`` auf der Achse ``k`` (0 bis 1), bei umgekehrter Achse gespiegelt."""
         l_, h_, _s = self.skalen[k]
         a = (w - l_) / (h_ - l_)
         return 1.0 - a if (self.w_umkehr and k == 0) else a
 
     def y_von(self, w: float, k: int = 0) -> float:
+        """y-Koordinate des Wertes ``w`` auf der Achse ``k`` in der Zeichenfläche."""
         return self.p.bottom - self.pos(w, k) * self.p.height
 
     def idx(self, j: int) -> int:
+        """Rubrikenindex ``j``, bei umgekehrter Rubrikenachse von hinten gezählt."""
         return self.n - 1 - j if self.k_umkehr else j
 
 
@@ -244,6 +253,7 @@ def _wertmarken(s: _Stand, gitter_wert, gstile: list) -> list:
 
 
 def _sekundaerachse(s: _Stand) -> None:
+    """Sekundärachse mit Teilstrichen und Beschriftung zeichnen, sofern vorhanden."""
     z, b, p = s.z, s.b, s.p
     if s.sek:
         s0, s1, ss = s.skalen[1]
@@ -306,6 +316,7 @@ def _reihen(s: _Stand) -> None:
 
 
 def _saeulen_reihe(s: _Stand, i: int, k: int, gest: bool, sk: bool, fmt: dict, farbe: tuple) -> None:
+    """Säulen oder Balken einer Reihe zeichnen, gruppiert oder gestapelt."""
     z, b, p, gruppe, breite = s.z, s.b, s.p, s.gruppe, s.breite
     spalte = s.gruppierte.index(i) if not gest else len(s.gruppierte) + s.stapel_achsen.index(sk)
     versatz = (gruppe - breite * s.spalten) / 2 + spalte * breite
@@ -364,6 +375,7 @@ def _punkt_reihe(s: _Stand, i: int, k: int, merkmale: tuple, fmt: dict, farbe: t
 
 
 def _flaeche(s: _Stand, i: int, k: int, gest: bool, fmt: dict, farbe: tuple, pts: list, pts_sortiert: list, strich: tuple) -> None:
+    """Flächendiagramm einer Reihe zeichnen, mit Randlinie."""
     lf, _lstil, lfarbe, lbreite = strich
     b, p, lo = s.b, s.p, s.lo
     ops = [("M", pts_sortiert[0][0], s.y_von(s.unten[i][0] if gest else max(lo, 0.0), k))] + [("L", q[0], q[1]) for q in pts_sortiert]
@@ -377,6 +389,7 @@ def _flaeche(s: _Stand, i: int, k: int, gest: bool, fmt: dict, farbe: tuple, pts
 
 
 def _linie(s: _Stand, fmt: dict, farbe: tuple, pts: list, pts_sortiert: list, glatt: bool, blase: bool, strich: tuple) -> None:
+    """Linienzug einer Reihe zeichnen, gerade oder geglättet."""
     lf, lstil, lfarbe, lbreite = strich
     b = s.b
     ops = _glatt(pts_sortiert) if glatt else [("M", pts_sortiert[0][0], pts_sortiert[0][1])] + [("L", q[0], q[1]) for q in pts_sortiert[1:]]
@@ -412,6 +425,7 @@ def _linien_effekte(s: _Stand, fmt: dict, ops: list, pts: list) -> None:
 
 
 def _trendlinien(s: _Stand) -> None:
+    """Trendlinien der Reihen zeichnen, sofern eingeschaltet."""
     p = s.p
     if s.el.get("trendlinie") and not s.waagrecht:
         for i in range(len(s.namen)):
@@ -423,6 +437,7 @@ def _trendlinien(s: _Stand) -> None:
 
 
 def _fehlerindikatoren(s: _Stand) -> None:
+    """Fehlerindikatoren an den Datenpunkten zeichnen, sofern eingeschaltet."""
     b = s.b
     if s.el.get("fehlerindikatoren"):
         for i in range(len(s.namen)):
@@ -438,6 +453,7 @@ def _fehlerindikatoren(s: _Stand) -> None:
 
 
 def _datenbeschriftungen(s: _Stand) -> None:
+    """Datenbeschriftungen an den Datenpunkten zeichnen, sofern eingeschaltet."""
     z = s.z
     if s.v["labels"]:
         felder = []
@@ -479,6 +495,7 @@ def _datentabelle(s: _Stand) -> None:
 
 
 def kartesisch_zeichnen(z: Zeichenlauf, flaeche: Rect) -> None:
+    """Diagramm mit Rubriken- und Wertachse (Säulen, Balken, Linien, Flächen, Punkte, Blasen) in die Fläche zeichnen."""
     s = _Stand(z, flaeche)
     _stapeln(s)
     _skalen_setzen(s)
@@ -497,5 +514,6 @@ def kartesisch_zeichnen(z: Zeichenlauf, flaeche: Rect) -> None:
 
 
 def dataclasses_ersetzen(st: Style, **kw) -> Style:
+    """Kopie des Stils mit geänderten Feldern."""
     import dataclasses
     return dataclasses.replace(st, **kw)

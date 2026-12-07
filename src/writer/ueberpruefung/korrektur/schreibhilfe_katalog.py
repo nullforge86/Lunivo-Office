@@ -12,6 +12,7 @@ VORLESEN = frozenset({"vorlesen", "vorlesenAbSatz", "vorlesenStopp", "stimmeWaeh
 
 @dataclass(frozen=True)
 class Funktion:
+    """Funktion der Schreibhilfe mit Name, Symbol und Zuordnung."""
     name: str
     symbol: str
     tun: str = ""                  # Befehl (siehe kern/befehlsliste.py)
@@ -65,8 +66,10 @@ KATALOG: tuple[Funktion, ...] = (
 
 
 def fuer_reiter(reiter: str) -> list[Funktion]:
+    """Funktionen des Reiters."""
     return [f for f in KATALOG if f.reiter == reiter]
 
 
 def fuer_gruppe(gruppe: str) -> list[Funktion]:
+    """Funktionen der Gruppe."""
     return [f for f in KATALOG if f.gruppe == gruppe]

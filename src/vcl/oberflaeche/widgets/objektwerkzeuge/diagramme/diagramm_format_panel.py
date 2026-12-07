@@ -47,6 +47,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.diagramme.diagramm_text_panel impor
 
 # ---- das Panel ------------------------------------------------------------------------------------------------------------------------
 class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffekteMixin, AutoFelderMixin, ObjektFormatPanel):
+    """Panel zum Formatieren von Diagrammteilen."""
     TEXT_KLASSE = DiagrammTextPanel
     _bild_modus = False
     alt_geaendert = Signal(str, str)
@@ -54,6 +55,7 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
     teil_gewaehlt = Signal(str)                     # Wahl in der Teilliste am Hauptreiter (Pfeil neben „DIAGRAMM OPTIONEN“)
 
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut DiagrammFormatPanel auf."""
         self._teil = "diagrammbereich"
         self._bild_b64 = ""
         self._fertig = False
@@ -88,6 +90,7 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
 
     # ---- Erweiterungen der Seite „Füllung und Linie“ ----------------------------------------------------------------------------
     def _zusatz_radios(self, abschnitt: str) -> list:
+        """Zusätzliche Optionen „automatisch“."""
         if abschnitt == "fuell":
             self.r_auto = option("standard", "Automatische Füllung")
             r = [self.r_auto]
@@ -99,6 +102,7 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         return r
 
     def _zusatz_felder(self, abschnitt: str, a: Abschnitt) -> None:
+        """Zusätzliche Felder anlegen."""
         if abschnitt == "fuell":
             self.textur.currentIndexChanged.connect(lambda *_: setattr(self, "_bild_modus", False))      # vor dem Verbinden der Basis: die Struktur gilt dann
             self.f_trans = SchiebeFeld(0, 100, " %")
@@ -149,15 +153,18 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         self._pfeile_freigeben(False)
 
     def _pfeile_freigeben(self, an: bool) -> None:
+        """Pfeilfelder freigeben."""
         self._linienreihe = an
         for x in (self.p_anfang, self.p_ende, self.p_groesse_anfang, self.p_groesse_ende, self.l_pfeil_anfang, self.l_pfeil_ende):
             x.setEnabled(an)
 
     def _bild_waehlen(self) -> None:
+        """Bildfüllung wählen."""
         self._bild_modus = True
         self.r_textur.setChecked(True)
 
     def fuellung_waehlen(self, art: str) -> None:
+        """Füllart wählen."""
         if art == "bild":
             self._bild_modus = True; art = "textur"
         elif art == "textur":
@@ -165,20 +172,25 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         super().fuellung_waehlen(art)
 
     def _farbe_waehlen(self) -> None:
+        """Beim Farbwählen auf Füllfarbe umstellen."""
         if self.r_auto.isChecked() or self.r_keine.isChecked():
             self.r_farbe.setChecked(True)
 
     def _k_breite(self) -> float:
+        """Linienbreite."""
         return float(self.s_breite.value())
 
     def _k_breite_setzen(self, pt: float) -> None:
+        """Linienbreite setzen."""
         _still(self.s_breite, float(pt))
 
     def _linie_waehlen(self) -> None:
+        """Beim Ändern auf eigene Linie umstellen."""
         if self.k_auto.isChecked() or self.k_keine.isChecked():
             self.k_linie.setChecked(True)
 
     def _seite_fuellung(self, w: dict) -> QWidget:
+        """Reiter Füllung und Linie."""
         seite = super()._seite_fuellung(w)
         self.r_textur.setText("Bild- oder Texturfüllung"); self.r_bild.setVisible(False)       # ein Feld mit Unterwahl (Struktur oder Bild)
         self._bild_modus = False
@@ -188,6 +200,7 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
 
     # ---- Seite „Optionen“ (Legende, Achse, Reihe) ---------------------------------------------------------------------------------
     def _seite_optionen(self) -> QWidget:
+        """Reiter Optionen."""
         seite = QWidget(); v = _spalte("abschnitt", seite)
         self.a_legende = Abschnitt("Legendenoptionen")
         self.o_lage = _combo(LEGENDEN_LAGEN)
@@ -221,12 +234,14 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
         return seite
 
     def _achse_melden(self) -> None:
+        """Achseneinstellungen melden."""
         self._melde(achse={"min": self.o_min.wert(), "max": self.o_max.wert(), "intervall": self.o_intervall.wert(),
                            "neben": self.o_neben.wert(), "format": self.o_format.text().strip() or None,
                            "umkehren": True if self.o_umkehren.isChecked() else None,
                            "beschriftung": self.o_beschr.currentData() if self.o_beschr.currentData() != "neben" else None})
 
     def _reihe_melden(self) -> None:
+        """Reiheneinstellungen melden."""
         self._melde(reihe={"luecke": self.o_luecke.value() if self._luecke_an else None, "glatt": True if self.o_glatt.isChecked() else None,
                            "punkte": True if self.o_punkte.isChecked() else None})
 
@@ -244,10 +259,12 @@ class DiagrammFormatPanel(DiagrammFormatWerteMixin, KopfMenueMixin, NurDreiEffek
 
     # ---- Melden --------------------------------------------------------------------------------------------------------------------------
     def _melde(self, **kw) -> None:
+        """Änderung melden."""
         if not self._stumm and self._fertig:
             self.geaendert.emit(kw)
 
     def _melden(self) -> None:                                              # Füllung, Linie und Effekte (Seiten 1 und 2): alles, was dort steht
+        """Format melden."""
         try:
             if not self._stumm and self._fertig:
                 self.geaendert.emit(self.werte())

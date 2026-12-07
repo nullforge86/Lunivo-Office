@@ -13,6 +13,7 @@ def vorlagen_ordner_pfad(e: Einstellungen) -> str:
 
 
 def vorlagen_ordner(e: Einstellungen) -> str:
+    """Vorlagenordner; wird bei Bedarf angelegt."""
     ordner = vorlagen.vorlagenordner(e)
     os.makedirs(ordner, exist_ok=True)
     return ordner

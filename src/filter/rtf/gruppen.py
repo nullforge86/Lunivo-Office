@@ -40,6 +40,7 @@ def ziel_beginnen(z, g: dict, w: str, zahl: int | None) -> bool:
 
 
 def _tabellen_ziel(z, g, w) -> bool | None:
+    """Steuerwort für Tabellen als Ziel behandeln; ``None``, wenn nicht zuständig."""
     if w not in _TABELLEN:
         return None
     g["dest"] = w
@@ -50,6 +51,7 @@ def _tabellen_ziel(z, g, w) -> bool | None:
 
 
 def _info_ziel(z, g, w) -> bool | None:
+    """Titel und Autor aus der Info-Gruppe behandeln."""
     dest = g["dest"]
     if dest == "info" and w in ("title", "author"):
         g["dest"] = "info-" + w
@@ -63,6 +65,7 @@ def _info_ziel(z, g, w) -> bool | None:
 
 
 def _kopf_fuss_ziel(z, g, w) -> bool | None:
+    """Kopf- und Fußzeilen als neues Ziel anlegen."""
     if w not in KOPF_FUSS:
         return None
     ziel = Ziel(False)
@@ -109,6 +112,7 @@ def _inhalts_ziel(z, g, w) -> bool | None:
 
 
 def _feld_ziel(z, g, w) -> bool | None:
+    """Feldgruppe beginnen."""
     if w == "field":
         g["feld"] = {"inst": []}
     elif w == "fldinst":
@@ -146,6 +150,7 @@ def _notiz_ziel(z, g, w, zahl=None) -> bool | None:
 
 
 def _verworfenes_ziel(z, g, w) -> bool | None:
+    """Nicht unterstützte Ziele verwerfen und warnen."""
     if w in _WARNUNGEN:
         z.report.warn(_WARNUNGEN[w])
     elif w not in UEBERSPRINGEN or w in ("title", "author"):
@@ -155,6 +160,7 @@ def _verworfenes_ziel(z, g, w) -> bool | None:
 
 
 def gruppe_ende(z, g: dict) -> None:
+    """Aufräumen am Ende einer Gruppe, etwa Schrift- und Stiltabellen übernehmen."""
     dest = g["dest"]
     if dest in ("fonttbl", "stylesheet") and g.get("puffer") is not None and "eintrag" in g:
         name = "".join(g["puffer"]).split(";")[0].strip()

@@ -10,6 +10,7 @@ from core.layout.drucklayout.seitenausgabe.seitenrenderer import SeitenRenderer
 
 
 class DokumentRenderer(SeitenRenderer):
+    """Zeichnet ein Dokument mit Seiten und Hintergründen auf ein Zeichenziel."""
     def zeichne_seiten(self, b: RenderTarget, dok: Dokument, erg: Ergebnis, indizes, zeilennummern_schrift: FontSpec | None = None) -> None:
         """Mehrere Seiten nacheinander auf dasselbe Ziel (der Ursprung liegt für jede Seite an ihrer linken oberen Ecke; das Ziel richtet das der Aufrufer ein)."""
         for i in indizes:

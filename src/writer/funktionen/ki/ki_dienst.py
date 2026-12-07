@@ -46,10 +46,12 @@ def mindestabstand() -> float:
 
 
 def denkstufen() -> Mapping[str, Mapping[str, str]]:
+    """Liefert denkstufen als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(_anbieter.DENKSTUFEN)
 
 
 def werkzeug_modi() -> tuple[str, ...]:
+    """Liefert werkzeug modi als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(_anbieter.WERKZEUG_MODI)
 
 
@@ -92,6 +94,7 @@ def ki_fehler(meldung: str) -> KiAntwort:
 
 # ---- Geld, Ersetzen ------------------------------------------------------------------------------------------------------------------
 def als_geld(cent) -> str:
+    """Reicht ``als_geld`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _dienst.als_geld(cent)
 
 
@@ -102,34 +105,42 @@ def ersetze_ergebnis(alt: str, neu: str):
 
 # ---- Chat-Bezug: Antwort und Stelle im Text ----------------------------------------------------------------------------------------------
 def bezug_bauen(von: int, bis: int, markiert: bool, revision: int, alt: str, kennung: int, ganz: str = "") -> ChatBezug:
+    """Reicht ``bezug_bauen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.bezug_bauen(von, bis, markiert, revision, alt, kennung, ganz)
 
 
 def bezug_angewendet() -> ChatBezug:
+    """Reicht ``bezug_angewendet`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.bezug_angewendet()
 
 
 def bezug_pruefen(bezug: ChatBezug | None, revision_jetzt: int | None, kennung_jetzt: int | None) -> tuple[bool, str]:
+    """Reicht ``bezug_pruefen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.bezug_pruefen(bezug, revision_jetzt, kennung_jetzt)
 
 
 def ersetz_schritte(alt: str, neu: str) -> tuple[tuple[int, int, str], ...] | None:
+    """Reicht ``ersetz_schritte`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.ersetz_schritte(alt, neu)
 
 
 def vorher_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> str:
+    """Reicht ``vorher_der_nachricht`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.vorher_der_nachricht(nachricht, bezug)
 
 
 def vorschau_der_nachricht(nachricht: ChatNachricht, bezug: ChatBezug | None) -> tuple[tuple[str, str], ...] | None:
+    """Reicht ``vorschau_der_nachricht`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.vorschau_der_nachricht(nachricht, bezug)
 
 
 def vorschau_einfuegen(neu: str) -> tuple[tuple[str, str], ...]:
+    """Reicht ``vorschau_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.vorschau_einfuegen(neu)
 
 
 def vorschau_stuecke(alt: str, neu: str) -> tuple[tuple[str, str], ...]:
+    """Reicht ``vorschau_stuecke`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _chat.vorschau_stuecke(alt, neu)
 
 
@@ -139,34 +150,42 @@ def kern_von(nachricht: ChatNachricht) -> str:
 
 
 def chat_vorschlaege(auswahl: bool, leer: bool, konfig=None) -> tuple[ChatVorschlag, ...]:
+    """Vorschläge für den Chat je nach Auswahl und Dokumentinhalt."""
     return _chat.vorschlaege_fuer_chat(auswahl, leer, konfig)
 
 
 # ---- Modellfähigkeiten ---------------------------------------------------------------------------------------------------------------
 def bild_pruefen(pfad) -> ChatBild:
+    """Reicht ``bild_pruefen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _anbieter.bild_pruefen(pfad)
 
 
 def denkstufe(schluessel) -> str:
+    """Reicht ``denkstufe`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _anbieter.denkstufe(schluessel)
 
 
 # ---- Fortlaufende Assistenten -------------------------------------------------------------------------------------------------------------
 def verzoegerung_begrenzen(wert) -> float:
+    """Verzögerung des Assistenten auf den erlaubten Bereich begrenzen."""
     return _assistent_verzoegerung_begrenzen(wert)
 
 
 def absatz_geaendert(zuletzt: str | None, jetzt: str) -> bool:
+    """Wahr, wenn sich der Absatz gegenüber dem letzten Stand geändert hat."""
     return _assistent_absatz_geaendert(zuletzt, jetzt)
 
 
 def eingabe_kuerzen(text: str) -> str:
+    """Eingabetext auf die erlaubte Länge kürzen."""
     return _assistent_eingabe_kuerzen(text)
 
 
 def ergebnis_wirkt(alt: str, neu: str) -> bool:
+    """Wahr, wenn das Ergebnis sich vom alten Text unterscheidet."""
     return _assistent_ergebnis_wirkt(alt, neu)
 
 
 def trenne_begruendung(text: str) -> tuple[str, str]:
+    """Antwort in Text und Begründung trennen."""
     return _assistent_trenne_begruendung(text)

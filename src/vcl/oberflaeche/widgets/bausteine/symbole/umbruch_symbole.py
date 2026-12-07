@@ -21,18 +21,22 @@ ZEILEN = 7
 
 
 def umbruch_zeichner(art: str) -> Callable[[QPainter, QRectF], None]:
+    """Zeichenfunktion für ein Umbruchsymbol."""
     def zeichne(p: QPainter, r: QRectF) -> None:
+        """Symbol des Textumbruchs zeichnen."""
         p.save()
         pal = QColor(*UMBRUCH_LINIE)
         z_h = r.height() / (ZEILEN * 2 - 1)                          # Zeilenhöhe = Lücke
         bild = QRectF(r.left() + r.width() * 0.3, r.top() + r.height() * 0.28, r.width() * 0.32, r.height() * 0.42)
 
         def zeile(i: int, von: float = 0.0, bis: float = 1.0, farbe: QColor = pal) -> None:
+            """Eine Textzeile im Symbol zeichnen."""
             y = r.top() + z_h * (2 * i) + z_h / 2
             p.setPen(QPen(farbe, max(STIFT_UMBRUCHZEILE_MIN, z_h * ANTEIL_STIFT_UMBRUCHZEILE), Qt.SolidLine, Qt.RoundCap))
             p.drawLine(int(r.left() + r.width() * (0.08 + 0.84 * von)), int(y), int(r.left() + r.width() * (0.08 + 0.84 * bis)), int(y))
 
         def feld(farbe: QColor = BILD) -> None:
+            """Das Bildfeld im Symbol zeichnen."""
             p.setPen(Qt.NoPen); p.setBrush(farbe); p.drawRoundedRect(bild, RADIUS_ZEICHNUNG_KLEIN, RADIUS_ZEICHNUNG_KLEIN)
 
         for i in range(ZEILEN):

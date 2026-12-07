@@ -5,14 +5,17 @@ from typing import NamedTuple
 
 
 class Punkt(NamedTuple):
+    """Punkt mit x und y."""
     x: float = 0.0
     y: float = 0.0
 
     def translated(self, dx: float, dy: float) -> "Punkt":
+        """Um dx und dy verschobener Punkt."""
         return Punkt(self.x + dx, self.y + dy)
 
 
 class Rechteck(NamedTuple):
+    """Rechteck aus Position und Größe."""
     x: float = 0.0
     y: float = 0.0
     width: float = 0.0
@@ -20,18 +23,22 @@ class Rechteck(NamedTuple):
 
     @property
     def left(self) -> float:
+        """Linke Kante."""
         return self.x
 
     @property
     def top(self) -> float:
+        """Obere Kante."""
         return self.y
 
     @property
     def right(self) -> float:
+        """Rechte Kante."""
         return self.x + self.width
 
     @property
     def bottom(self) -> float:
+        """Untere Kante."""
         return self.y + self.height
 
     def contains(self, punkt) -> bool:
@@ -39,6 +46,7 @@ class Rechteck(NamedTuple):
         return self.x <= punkt.x < self.right and self.y <= punkt.y < self.bottom
 
     def translated(self, dx: float, dy: float) -> "Rechteck":
+        """Um dx und dy verschobenes Rechteck."""
         return Rechteck(self.x + dx, self.y + dy, self.width, self.height)
 
     def adjusted(self, left: float, top: float, right: float, bottom: float) -> "Rechteck":
@@ -48,11 +56,13 @@ class Rechteck(NamedTuple):
 
 
 class Groesse(NamedTuple):
+    """Breite und Höhe."""
     width: float = 0.0
     height: float = 0.0
 
 
 class Raender(NamedTuple):
+    """Ränder links, oben, rechts und unten."""
     left: float = 0.0
     top: float = 0.0
     right: float = 0.0

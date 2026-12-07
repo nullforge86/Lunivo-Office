@@ -28,7 +28,9 @@ def _block(titel: str, inhalt: QWidget) -> QWidget:
 
 
 class UmschlagPanel(PanelRahmen):
+    """Bereich zum Erstellen eines Umschlags."""
     def __init__(self, fenster):
+        """Baut UmschlagPanel auf."""
         super().__init__(w.TITEL)
         self.fenster = fenster
         b = fenster.benutzerdaten()
@@ -47,6 +49,7 @@ class UmschlagPanel(PanelRahmen):
         self.absender.textChanged.connect(self._texte)
 
     def _absenderblock(self) -> QWidget:
+        """Block des Absenders."""
         block = QWidget(); v = spalte("eng", block)
         kopf = reihe("eng")
         kopf.addWidget(abschnittstitel("Absenderadresse"))
@@ -59,6 +62,7 @@ class UmschlagPanel(PanelRahmen):
         return block
 
     def _bilderzeile(self) -> QWidget:
+        """Zeile mit den Vorschauen."""
         zeile = QWidget(); h = reihe("inhalt", zeile)
         self.vorschau = umschlag_vorschau(lambda: self.e, HOEHE_UMSCHLAG_VORSCHAU)
         self.einzug = einzug_vorschau(lambda: self.e, HOEHE_UMSCHLAG_VORSCHAU)
@@ -67,6 +71,7 @@ class UmschlagPanel(PanelRahmen):
         return zeile
 
     def _knopfblock(self) -> QWidget:
+        """Block der Knöpfe."""
         block = QWidget(); v = spalte("standard", block)
         zeile = reihe("standard")
         zeile.addWidget(knopf("gross", "Drucken", aktion=lambda: drucken(self.fenster, self.e)), 1)
@@ -76,15 +81,18 @@ class UmschlagPanel(PanelRahmen):
         return block
 
     def _texte(self) -> None:
+        """Anschriften übernehmen."""
         self.e = dataclasses.replace(self.e, empfaenger=self.empfaenger.toPlainText(), absender=self.absender.toPlainText())
         self.vorschau.update()
 
     def _weglassen(self, an: bool) -> None:
+        """Absender weglassen."""
         self.e.weglassen = an
         self.absender.setEnabled(not an)
         self.vorschau.update()
 
     def _optionen(self) -> None:
+        """Optionen öffnen."""
         self.e = optionen(self, self.fenster, self.e, self.merker)
         self.vorschau.update()
         self.einzug.update()

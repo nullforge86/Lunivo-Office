@@ -8,12 +8,15 @@ _WAEHLEN = (("Zelle", "zelle"), ("Spalte", "spalte"), ("Zeile", "zeile"), ("Tabe
 
 
 class TabellenToolsKlappen:
+    """Aufklappmenüs des Reiters „Tabellenlayout“."""
     def menue_tabelleTeilenArten(self):
+        """Klappe „Tabelle teilen“."""
         m = MenueListe()
         zeilen = m.eintrag("Tabelle nach Zeilen teilen", lambda: self.tun("tabelleTabelleTeilen"))
         spalten = m.eintrag("Tabelle nach Spalten teilen", lambda: self.tun("tabelleSpaltenTeilen"))
 
         def zustand():
+            """Einträge freigeben."""
             e, t = self._tab()
             zeilen.setEnabled(bool(t) and t.zeile > 0)
             spalten.setEnabled(bool(t) and self._spalten_teilbar(e, t))
@@ -21,12 +24,14 @@ class TabellenToolsKlappen:
         return m
 
     def menue_tabelleSchnellrechnen(self):
+        """Klappe „Rechnen“."""
         m = MenueListe()
         for name, funktion in _RECHNEN:
             m.eintrag(name, lambda f=funktion: self.tabelle_schnell_rechnen(f))
         return m
 
     def menue_tabelleAuswaehlen(self):
+        """Klappe „Auswählen“."""
         m = MenueListe()
         for name, was in _WAEHLEN:
             m.eintrag(name, lambda w=was: self.tabelle_waehlen(w))

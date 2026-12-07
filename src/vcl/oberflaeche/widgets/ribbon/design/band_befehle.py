@@ -6,4 +6,5 @@ from vcl.oberflaeche.widgets.ribbon.design.klappen import DesignKlappen
 
 
 class DesignBandBefehle(DesignAktionen, DesignKlappen):
+    """Alle Befehle des Reiters „Entwurf“."""
     pass

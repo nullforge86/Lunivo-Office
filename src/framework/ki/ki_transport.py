@@ -29,6 +29,7 @@ def post(url: str, kopf: Kopfzeilen, body: JsonObjekt, timeout: float):
 
 
 def post_roh(url: str, kopf: Kopfzeilen, body: JsonObjekt, timeout: float):
+    """JSON-Anfrage senden; liefert die offene Antwort."""
     req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"),
                                  headers={"content-type": "application/json", **kopf}, method="POST")
     return urllib.request.urlopen(req, timeout=timeout)
@@ -45,6 +46,7 @@ def stufe(optionen) -> Mapping[str, str | bool | None]:
 
 
 def stopp_liste(optionen) -> tuple[str, ...]:
+    """Stoppwörter aus den Optionen."""
     return tuple(t.strip() for t in str((optionen or {}).get("stopp", "")).split(",") if t.strip())
 
 
@@ -62,6 +64,7 @@ def json_nach_marken(roh: str):
 
 
 def ohne_gruebeln(roh: str) -> str:
+    """Antwort ohne ``think``-Abschnitte des Modells."""
     ohne = re.sub(r"<think>[\s\S]*?</think>", "", str(roh), flags=re.I)
     return ohne[ohne.rfind("</think>") + 8:] if "</think>" in ohne else ohne
 
@@ -75,6 +78,7 @@ def bild_block(b: JsonObjekt, anbieter: str):
 
 
 def _bild_inhalt(text: str, bilder: list[dict], anbieter: str) -> dict:
+    """Nachrichteninhalt mit Bildern im Format des Anbieters."""
     if anbieter == "ollama":
         return {"content": text, "images": [b["b64"] for b in bilder]}
     bloecke = [bild_block(b, anbieter) for b in bilder]
@@ -83,6 +87,7 @@ def _bild_inhalt(text: str, bilder: list[dict], anbieter: str) -> dict:
 
 
 def nachricht(z: JsonObjekt, anbieter: str, letzte: bool) -> JsonObjekt:
+    """Nachricht im Format des Anbieters aus einem Chat-Eintrag."""
     rolle = "assistant" if z.get("rolle") == "ki" else "user"
     text, bilder = z["text"], z.get("bilder") or []
     if not bilder:
@@ -93,6 +98,7 @@ def nachricht(z: JsonObjekt, anbieter: str, letzte: bool) -> JsonObjekt:
 
 
 def nachrichten(text, anbieter: str = "claude") -> JsonFolge:
+    """Nachrichtenfolge im Format des Anbieters aus Text oder Verlauf."""
     if isinstance(text, (list, tuple)):
         return tuple(nachricht(z, anbieter, i == len(text) - 1) for i, z in enumerate(text))
     return ({"role": "user", "content": text},)

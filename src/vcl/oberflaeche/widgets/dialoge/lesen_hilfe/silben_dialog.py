@@ -31,7 +31,9 @@ _WORT = re.compile(W.katalog().wortmuster, re.UNICODE)                          
 
 
 class SilbenDialog(PanelFaehig, QDialog):
+    """Dialog für Silbenfarben."""
     def __init__(self, fenster):
+        """Baut SilbenDialog auf."""
         super().__init__(fenster)
         self.w = fenster
         self.setWindowTitle("Silben farbig — Einstellungen")
@@ -116,6 +118,7 @@ class SilbenDialog(PanelFaehig, QDialog):
         self._zustand()
 
     def _farbe_waehlen(self, i: int) -> None:
+        """Eigene Silbenfarbe wählen."""
         c = weitere_farben(self, self.eigene[i], "Farbe für Silbe " + str(i + 1))
         if c is not None:
             self.eigene[i] = c.name()
@@ -123,15 +126,18 @@ class SilbenDialog(PanelFaehig, QDialog):
             self.anwenden()
 
     def _knoepfe_faerben(self) -> None:
+        """Farbknöpfe einfärben."""
         for b, c in zip(self.eigene_knoepfe, self.eigene):
             farbknopf(b, c)
 
     def _zustand(self) -> None:
+        """Felder freigeben und Vorschau nachführen."""
         eigene = self.palette.currentText() == "Eigene Farben"
         self.eigene_box.setEnabled(eigene)
         self.eigene_knoepfe[2].setEnabled(eigene and self.anzahl.value() == 3)
 
     def konfig(self):
+        """Einstellung aus den Feldern."""
         return W.neue_einstellung(an=self.an.isChecked(), palette=self.palette.currentText(), eigene=tuple(self.eigene),
                                   anzahl_eigene=self.anzahl.value(), darstellung=self.darstellung.currentText(), fett=self.fett.isChecked(),
                                   einsilbig=self.einsilbig.isChecked(), neu_pro_wort=self.neu.isChecked(), mindestens=self.mindestens.value(),
@@ -146,6 +152,7 @@ class SilbenDialog(PanelFaehig, QDialog):
         self.w.silbenfarben_anwenden()
 
     def _standard(self) -> None:
+        """Standardwerte setzen."""
         d = replace(W.katalog().standard, an=self.an.isChecked())
         self.palette.setCurrentText(d.palette); self.eigene = list(d.eigene); self.anzahl.setValue(d.anzahl_eigene)
         self.darstellung.setCurrentText(d.darstellung); self.fett.setChecked(d.fett); self.mindestens.setValue(d.mindestens)
@@ -155,6 +162,7 @@ class SilbenDialog(PanelFaehig, QDialog):
         self.anwenden()
 
     def reject(self) -> None:
+        """Beim Abbrechen den alten Stand wiederherstellen."""
         W.einstellung_speichern(self.w.settings, self._alt)
         self.w.silbenfarben_anwenden()
         super().reject()
@@ -162,6 +170,7 @@ class SilbenDialog(PanelFaehig, QDialog):
 
 # ---- Anzeige der Silbenfarben im Vorschaufeld dieses Fensters (eigenes Qt-Textfeld, kein Dokument) ----------------------------------------
 def _silbenformate(k) -> list[QTextCharFormat]:
+    """Zeichenformate je Silbenfarbe."""
     out = []
     for hexfarbe in W.farben(k):
         f = QTextCharFormat()
@@ -182,6 +191,7 @@ class SilbenFarben(QSyntaxHighlighter):
     """Färbt die Silben im Anzeige-Layout des Dokuments ein; verändert weder Text noch Formatierung."""
 
     def __init__(self, doc, konfig, aktueller_block=None):
+        """Baut SilbenFarben auf."""
         super().__init__(doc)
         self.k = konfig
         self._aktuell = aktueller_block or (lambda: -1)
@@ -189,6 +199,7 @@ class SilbenFarben(QSyntaxHighlighter):
         self.rehighlight()
 
     def highlightBlock(self, text: str) -> None:
+        """Silben eines Absatzes einfärben."""
         k = self.k
         if k.nur_absatz and self.currentBlock().blockNumber() != self._aktuell():
             return
@@ -208,6 +219,7 @@ class SilbenFarben(QSyntaxHighlighter):
                 z += 1
 
     def neu_konfigurieren(self, konfig) -> None:
+        """Neue Einstellung anwenden."""
         self.k = konfig
         self._f = _silbenformate(self.k)
         self.rehighlight()

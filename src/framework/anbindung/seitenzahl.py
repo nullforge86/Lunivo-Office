@@ -10,19 +10,23 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def muster() -> Sequence[tuple[str, str, str]]:
+    """Muster für Seitenzahlen."""
     return fest(_k.MUSTER)
 
 
 @cache
 def positionen() -> Sequence[tuple[str, str, str]]:
+    """Positionen der Seitenzahl."""
     return fest(_k.POSITIONEN)
 
 
 @cache
 def trenner() -> Sequence[tuple[str, str, str]]:
+    """Trenner der Seitenzahl."""
     return fest(_k.TRENNER)
 
 
 @cache
 def vorgaben() -> Sequence[tuple[str, str, str, str]]:
+    """Vorgaben für die Seitenzahl."""
     return fest(_k.VORGABEN)

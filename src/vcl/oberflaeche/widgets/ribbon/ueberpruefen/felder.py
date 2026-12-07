@@ -13,6 +13,7 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import spalte
 
 
 class UeberpruefenFelder:
+    """Eingabefelder des Reiters „Überprüfen“."""
     def feld_anzeige(self):
         """Die Auswahl über „Markup anzeigen“ wie in der Vorlage: die Fassung, darunter das Markup-Menü."""
         halter = QWidget()
@@ -33,6 +34,7 @@ class UeberpruefenFelder:
         halter.anzeige, halter.markup = cb, markup
 
         def auffrischen():
+            """Anzeigeauswahl nachführen."""
             cb.blockSignals(True); cb.setCurrentIndex(self._anzeige_index()); cb.blockSignals(False)
             cb.setEnabled(self.ed is not None); markup.setEnabled(self.ed is not None)
         halter.auffrischen = auffrischen

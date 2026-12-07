@@ -13,6 +13,7 @@ from filter.docx.docx_formen_schreiben import zeichnung_neu, groesse_setzen
 
 
 class SchreiberObjekte:
+    """Schreibt Bilder und Formen in ein DOCX."""
     def _frei(self, para, o) -> None:
         """Ein frei verankertes Bild als ``wp:anchor`` (Lage, Größe, Textumbruch) im Absatz."""
         from docx.oxml import OxmlElement
@@ -120,6 +121,7 @@ class SchreiberObjekte:
         return rid
 
     def _form_frei(self, para, o) -> None:
+        """Frei verankerte Form schreiben."""
         self._form_lauf(para, o.art, o.breite, o.hoehe, {**o.daten, "alt": o.alt_text or o.daten.get("alt", "")}, o)
 
     def _verankern(self, zeichnung, o) -> None:
@@ -136,6 +138,7 @@ class SchreiberObjekte:
                 docpr.attrib.pop("hidden", None)
 
         def lage(tag, bezug, bezuege, ausr, versatz):
+            """Lage-Element für die Verankerung."""
             pos = OxmlElement(tag)
             pos.set("relativeFrom", bezuege.get(bezug, "column" if tag.endswith("H") else "paragraph"))
             if ausr:
@@ -293,6 +296,7 @@ class SchreiberObjekte:
             self.report.warn("Ein aufbewahrtes Objekt (" + str(x.daten.get("grund", "")) + ") konnte nicht in die DOCX-Datei geschrieben werden.")
 
     def _bild(self, para, x: InlineObjekt) -> None:
+        """Bild im Text schreiben."""
         from docx.shared import Emu
         if x.art == "roh" or (x.art == "gruppe" and x.daten.get("xml")):
             self._roh_lauf(para, x)

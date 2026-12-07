@@ -45,6 +45,7 @@ GROSS_ANFANG = re.compile(r'^[A-ZÄÖÜ]')
 
 
 def uebernimm_schreibweise(original, verbesserung):
+    """Groß- oder Kleinschreibung der Verbesserung an das Original anpassen."""
     if GROSS_ANFANG.match(verbesserung):
         return verbesserung                                   # Hauptwort
     if original == original.upper() and len(original) > 1:
@@ -55,6 +56,7 @@ def uebernimm_schreibweise(original, verbesserung):
 
 
 def mach_fund(von, bis, alt, neu, grund, art, wort_ebene=False) -> ProofingIssue:
+    """Fund der Korrektur aus Bereich, Texten und Begründung bilden."""
     return ProofingIssue(von=von, bis=bis, alt=alt, neu=neu, grund=grund, art=art, wort_ebene=wort_ebene)
 
 
@@ -69,6 +71,7 @@ ADR_C = re.compile(r'\.(de|com|org|net|eu|git|io|dev)\b', re.I)
 
 
 def wort_um(text, stelle):
+    """Bereich des Wortes um die Textstelle."""
     a = b = stelle
     while a > 0 and not text[a - 1].isspace():
         a -= 1
@@ -78,6 +81,7 @@ def wort_um(text, stelle):
 
 
 def ist_adresse(text, stelle):
+    """Wahr, wenn das Wort an der Stelle wie Internet- oder Mailadresse aussieht."""
     wort = wort_um(text, stelle)
     return bool(ADR_A.search(wort) or ADR_B.search(wort) or ADR_C.search(wort))
 
@@ -137,6 +141,7 @@ SCHALTER_STANDARD = {'rsGrossIgnorieren': True, 'rsZahlenIgnorieren': True, 'rsP
 
 
 def uebergehen(wort, text, stelle, schalter):
+    """Wahr, wenn das Wort nach den Einstellungen nicht geprüft wird (zum Beispiel Großbuchstaben, Zahlen)."""
     if schalter.get('rsGrossIgnorieren', True) and len(wort) > 1 and wort == wort.upper() \
             and re.search(r'[A-ZÄÖÜ]', wort):
         return True

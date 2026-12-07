@@ -12,7 +12,9 @@ from core.layout.drucklayout.grundlagen import absatzformat
 
 
 class Kontext:
+    """Lese- und Auswahlzugriff auf die Bearbeitungssitzung in Textpositionen (Zeichenversätze) für Funktionen wie Suche, Korrektur und Verzeichnisse."""
     def __init__(self, sitzung, layout_optionen: dict | None = None) -> None:
+        """Kontext über der Sitzung mit den Layout-Optionen der Ansicht anlegen."""
         self.sitzung = sitzung
         self._optionen = dict(layout_optionen or {})       # Layout-Optionen der Ansicht: Seitenzahlen wie auf dem Bildschirm
         self._layout = None
@@ -28,6 +30,7 @@ class Kontext:
         return True
 
     def auswaehlen(self, von: int, bis: int) -> None:
+        """Bereich von ``von`` bis ``bis`` (Zeichenversätze) markieren."""
         d = self.sitzung.dokument
         self.sitzung.setze_auswahl(offset_zu_position(d, von), offset_zu_position(d, bis))
         self.bewegt = True
@@ -51,6 +54,7 @@ class Kontext:
         return position_zu_offset(self.sitzung.dokument, self.sitzung.auswahl.kopf)
 
     def auswahl_stellen(self) -> tuple[int, int]:
+        """Anker und Kopf der Auswahl als Zeichenversätze."""
         d = self.sitzung.dokument
         a, k = position_zu_offset(d, self.sitzung.auswahl.anker), position_zu_offset(d, self.sitzung.auswahl.kopf)
         return min(a, k), max(a, k)
@@ -82,27 +86,33 @@ class Kontext:
         return absatzformat(s.dokument, s._absatz(s.auswahl.kopf.absatz_id))
 
     def auswahl_text(self) -> str:
+        """Markierten Text; leer, wenn nichts markiert ist."""
         s = self.sitzung
         return "" if s.auswahl.leer else s.text(s.auswahl)
 
     @property
     def quellen(self) -> list:
+        """Kopie der Literaturquellen des Dokuments."""
         return [dict(q) for q in self.sitzung.dokument.quellen]
 
     @property
     def zitierweise(self) -> str:
+        """Zitierweise des Dokuments; Standard APA."""
         return str(self.sitzung.dokument.eigenschaften.get("zitierweise") or "APA")
 
     @property
     def noten(self) -> dict:
+        """Texte der Fuß- und Endnoten: Art → Id → Text."""
         return {art: {n.id: n.text for n in noten.values()} for art, noten in self.sitzung.dokument.noten.items()}
 
     @property
     def kommentare(self) -> dict:
+        """Kommentare des Dokuments: Id → Autor, Initialen, Datum, Text, gelöst."""
         return {k.id: {"autor": k.autor, "initialen": k.initialen, "datum": k.datum, "text": k.text, "geloest": k.geloest}
                 for k in self.sitzung.dokument.kommentare.values()}
 
     def _format_bei(self, pos) -> dict:
+        """Zeichenformat an der Position."""
         rest = teile(self.sitzung._absatz(pos.absatz_id).inhalte, pos.versatz)[1]
         return rest[0].format if rest else {}
 
@@ -138,6 +148,7 @@ class Kontext:
         return Auswahl(offset_zu_position(d, von), offset_zu_position(d, bis))
 
     def noten_stellen(self) -> list:
+        """Stellen aller Fuß- und Endnoten im Text."""
         d = self.sitzung.dokument
         aus = []
         for b in self.sitzung.bereiche(lambda f: "note" in f):

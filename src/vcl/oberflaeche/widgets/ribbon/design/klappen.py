@@ -9,7 +9,9 @@ from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
 
 
 class DesignKlappen:
+    """Aufklappmenüs des Reiters „Entwurf“."""
     def menue_designsKlappe(self):
+        """Klappe der Designs."""
         m = RasterAuswahl(self.w, spalten=4, groesse=QSize(72, 50), hoehe_max=620)
         for name, (schema, paar) in designs().items():
             m.kachel(name, name, design_zeichner(farbschemen()[schema], schriftpaare()[paar][0]))
@@ -17,6 +19,7 @@ class DesignKlappen:
         return m
 
     def menue_farbenKlappe(self):
+        """Klappe der Farbschemata."""
         m = RasterAuswahl(self.w, titel="Farbschemen", spalten=1, groesse=QSize(310, 24), hoehe_max=620)
         for name, farben in farbschemen().items():
             m.kachel(name, name, farbreihe_zeichner(farben, name))
@@ -26,6 +29,7 @@ class DesignKlappen:
         return m
 
     def menue_schriftartenKlappe(self):
+        """Klappe der Schriftartenpaare."""
         m = RasterAuswahl(self.w, spalten=1, groesse=QSize(290, 70), hoehe_max=640)
         for name, (kopf, text) in schriftpaare().items():
             m.kachel(name, f"{name}: Überschriften {kopf}, Text {text}", schriftpaar_zeichner(name, kopf, text))
@@ -33,6 +37,7 @@ class DesignKlappen:
         return m
 
     def menue_effekteKlappe(self):
+        """Klappe der Effekte."""
         m = RasterAuswahl(self.w, spalten=4, groesse=QSize(112, 60), beschriftet=True, hoehe_max=640)
         for name, fx in effekte().items():
             m.kachel(name, name, effekt_zeichner(fx))

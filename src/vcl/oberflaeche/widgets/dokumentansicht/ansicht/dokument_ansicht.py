@@ -39,6 +39,7 @@ LAYOUT_OPTIONEN = ("buchstaben", "wort", "zeilenluft", "versteckt", "web")      
 
 
 class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBedienung, QWidget):
+    """Seitenansicht des Dokuments: Darstellung, Eingabe und Bedienung der Objekte."""
     freiAuswahlGeaendert = Signal()                # ein Objekt wurde gewählt oder die Wahl aufgehoben
     objektKnopf = Signal(str, object)              # Klick auf eine Schaltfläche neben dem Objekt: Name und globale Stelle
     zoomChanged = Signal(float)
@@ -108,10 +109,12 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         return self._erg
 
     def _layout_verwerfen(self) -> None:
+        """Berechnetes Layout verwerfen."""
         self._erg = None
         AN.layout_verwerfen(self.kennung)
 
     def _modell_geaendert(self, _aenderung) -> None:
+        """Auf Dokumentänderungen reagieren."""
         self._layout_verwerfen()
         if self.gewaehltes_objekt is not None and not ST.objekt_vorhanden(self.kennung, self.gewaehltes_objekt):
             self.gewaehltes_objekt = None
@@ -127,6 +130,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         self.cursorBewegt.emit()
 
     def nach_bewegung(self) -> None:
+        """Nach Cursorbewegung nachführen."""
         self._an = True
         self._sichtbar_machen()
         self.update()
@@ -154,32 +158,40 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         self.update()
 
     def markup_setzen(self, an: bool) -> None:
+        """Anzeige der Änderungen schalten."""
         self.markup = bool(an)
         self.update()
 
     def wellen_setzen(self, funde: list) -> None:
+        """Wellenlinien setzen."""
         self.wellen = list(funde)
         self.update()
 
     def suchtreffer_setzen(self, treffer: list) -> None:
+        """Suchtreffer hervorheben."""
         self.suchtreffer = list(treffer)
         self.update()
 
     def formatzeichen_setzen(self, absatz: bool, leer: bool) -> None:
+        """Formatierungszeichen schalten."""
         self.formatzeichen = (bool(absatz), bool(leer))
         self.update()
 
     def setReadOnly(self, an: bool) -> None:
+        """Nur-Lesen schalten."""
         self.nur_lesen = bool(an)
 
     def isReadOnly(self) -> bool:
+        """Wahr bei Nur-Lesen."""
         return self.nur_lesen
 
     def seitenzahl(self) -> int:
+        """Anzahl der Seiten."""
         return len(self.ergebnis().seiten)
 
     # ---- Geometrie ---------------------------------------------------------------------------------------------------------------
     def zoom_setzen(self, faktor: float) -> None:
+        """Zoom in den Grenzen setzen."""
         faktor = max(self.ZOOM_MIN, min(self.ZOOM_MAX, round(faktor, 3)))
         if abs(faktor - self.zoom) < 1e-6:
             return
@@ -189,6 +201,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         self.zoomChanged.emit(faktor)
 
     def _blattmass(self, i: int) -> tuple:
+        """Maße eines Blatts."""
         breite_px, hoehe_px, breite_mm, hoehe_mm, _oben = self._erg.blattmasse[i]
         if breite_px:                                                  # Weblayout
             return breite_px, hoehe_px
@@ -204,6 +217,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         self.update()
 
     def _web_breite(self) -> float:
+        """Breite für das Weblayout."""
         w = self.parentWidget()
         breite = w.width() if w is not None else self.width()
         return max(300.0, (breite - 24) / self.zoom)
@@ -223,6 +237,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         return aus
 
     def _groesse_setzen(self) -> None:
+        """Widgetgröße an die Blätter anpassen."""
         if self._erg is None or not self._erg.seiten:
             return
         a = self._anordnung()
@@ -239,6 +254,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         return QRectF(max(0.0, (self.width() - gesamt) / 2) + x * self.zoom, y * self.zoom, b * self.zoom, h * self.zoom)
 
     def _naechstes_blatt(self, pos) -> int:
+        """Der Position nächstes Blatt."""
         erg = self.ergebnis()
         return min(range(len(erg.seiten)), key=lambda k: max(self.blatt(k).top() - pos.y(), 0.0, pos.y() - self.blatt(k).bottom()))
 
@@ -271,6 +287,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         return QRectF(blatt.left() + r.x * self.zoom, blatt.top() + r.y * self.zoom, max(1.0, r.width * self.zoom), r.height * self.zoom)
 
     def _sichtbar_machen(self) -> None:
+        """Zur Schreibmarke rollen."""
         if not self.marke_folgen:
             return
         r = self.cursor_flaeche() if self._erg is not None else None
@@ -333,6 +350,7 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
                 p.fillRect(QRectF(x, y, breite, hoehe), QColor(BEREICH_FREI))
 
     def paintEvent(self, ev) -> None:
+        """Zeichnet das Widget."""
         erg = self.ergebnis()
         if self._ueberlagerungscache_erg is not erg:
             self._ueberlagerungscache, self._ueberlagerungscache_erg = {}, erg
@@ -377,16 +395,19 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
         p.end()
 
     def _blinken(self) -> None:
+        """Schreibmarke blinken lassen."""
         self._an = not self._an
         r = self.cursor_flaeche() if self._erg is not None else None
         if r is not None:
             self.update(r.adjusted(-2, -2, 2, 2).toAlignedRect())
 
     def focusInEvent(self, ev) -> None:
+        """Reagiert auf den Erhalt des Fokus."""
         super().focusInEvent(ev)
         self._an = True
         self.update()
 
     def focusOutEvent(self, ev) -> None:
+        """Reagiert auf den Verlust des Fokus."""
         super().focusOutEvent(ev)
         self.update()

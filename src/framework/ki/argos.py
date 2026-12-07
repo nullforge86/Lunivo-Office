@@ -33,6 +33,7 @@ _installiert = False
 
 
 def code_fuer(sprache: str) -> str | None:
+    """Sprachcode zum Sprachnamen; ``None``, wenn die Sprache unbekannt ist."""
     s = (sprache or "").strip()
     if s in CODES:
         return CODES[s]
@@ -67,6 +68,7 @@ def erkenne_sprache(text: str) -> str:
 
 
 def _fehler(text: str) -> Sprachpakete:
+    """Ergebnis der Paketsuche mit Fehlertext."""
     return Sprachpakete(fehler=text)
 
 
@@ -114,6 +116,7 @@ def _suche(translate, von: str, nach: str):
         return None
 
     def paar(a, b):
+        """Übersetzung von Sprache ``a`` nach ``b``."""
         return sprachen[a].get_translation(sprachen[b])
     direkt = paar(von, nach)
     if direkt is not None:
@@ -151,6 +154,7 @@ def uebersetze(text: str, sprache: str, quelle: str | None = None) -> KiAntwort:
 
 # ---------------------------------------------------------------- optionale Sprachpakete
 def _name(code: str) -> str:
+    """Sprachname zum Code."""
     return next((n for n, c in CODES.items() if c == code), code)
 
 
@@ -209,6 +213,7 @@ def richtung_installieren(von: str, nach: str) -> Sprachpakete:
 
 
 def _netzfehler(e: Exception) -> str:
+    """Verständlicher Text zu einem Netzwerkfehler."""
     import urllib.error
     if isinstance(e, (urllib.error.URLError, OSError, TimeoutError)) or type(e).__module__.startswith(("requests", "urllib3")):
         return f"Das Sprachpaket konnte nicht geladen werden — keine Verbindung zum Argos-Verzeichnis ({e}). Prüfen Sie die Internetverbindung."

@@ -19,6 +19,7 @@ KUNST = (("", "(keine)"), ("stars", "Sterne"), ("hearts", "Herzen"), ("triangles
 
 
 def _raender_mm(page) -> tuple[float, float, float, float]:
+    """Seitenränder in mm."""
     return page.margin_left_mm, page.margin_top_mm, page.margin_right_mm, page.margin_bottom_mm
 
 

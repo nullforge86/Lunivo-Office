@@ -22,10 +22,12 @@ _KACHEL = QSize(*GROESSE_LISTENSTIL_KACHEL) # die Kacheln füllen das Raster wie
 
 
 def _rahmen(p: QPainter, groesse: QSize) -> None:
+    """Rahmen einer Vorschaukachel."""
     p.setPen(QColor(Farbe.GRAU_HELL)); p.setBrush(Qt.NoBrush); p.drawRect(0, 0, groesse.width() - 1, groesse.height() - 1)
 
 
 def _bild(spec: dict | None, groesse: QSize = _KACHEL) -> QIcon:
+    """Vorschaubild einer Liste."""
     pm = QPixmap(groesse); pm.fill(QColor(Farbe.PAPIER))
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
     r = QRectF(0, 0, groesse.width(), groesse.height())
@@ -71,6 +73,7 @@ class _Zahlenformat(QWidget):
         self.start.valueChanged.connect(lambda *_: self.geaendert.emit())
 
     def setze(self, format: str, stil: str, start: int, zeichen: dict | None) -> None:
+        """Felder des Zahlenformats füllen."""
         for w in (self.format, self.art, self.start):
             w.blockSignals(True)
         self.format.setText(format); self.art.setCurrentIndex(max(0, self.art.findData(stil))); self.start.setValue(start)
@@ -79,9 +82,11 @@ class _Zahlenformat(QWidget):
         self.zeichen = dict(zeichen or {})
 
     def _schriftart(self) -> None:
+        """Schriftart der Nummer wählen."""
         d = SchriftartDialog(self, {**ZEICHEN, **(self.zeichen or {})}, umfang="vorlage")
 
         def fertig() -> None:
+            """Schriftart übernehmen."""
             self.zeichen = zeichen_filtern(d.werte())
             self.geaendert.emit()
         zeige_unter(self, d, fertig)

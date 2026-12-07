@@ -9,14 +9,17 @@ from writer.werte import eigene_kopie
 
 @cache
 def alle_seiten():
+    """Liefert alle seiten als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_alle_seiten())
 
 
 @cache
 def linienbreiten():
+    """Liefert linienbreiten als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_linienbreiten())
 
 
 @cache
 def objekt_striche():
+    """Liefert objekt striche als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_objekt_striche())

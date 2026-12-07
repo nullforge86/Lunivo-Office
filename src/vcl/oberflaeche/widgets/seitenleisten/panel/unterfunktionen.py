@@ -9,6 +9,7 @@ from writer.funktionen.seitenbereiche import bereichszuordnung
 
 
 class SchreibhilfeUnterfunktionen:
+    """Dialoge als Unterseiten der Seitenleiste."""
     def zusatz_ausfuehren(self, d) -> bool:
         """Ein Zusatzfenster als Seite hier in der Seitenleiste zeigen, solange man es bearbeitet (wie ``d.exec()``). Die Breite bleibt."""
         if getattr(self, "_zusatz", None) is not None:                       # es ist schon eines offen: das neue legt sich als Seite darüber
@@ -21,6 +22,7 @@ class SchreibhilfeUnterfunktionen:
         vorher = (self.stapel.currentIndex(), self.isHidden())
 
         def zeigen() -> None:
+            """Unterseite zeigen."""
             if self.isHidden():
                 self.show()
             seite.setAccessibleName(d.windowTitle())                # der Titel steht sofort fest: die Randleiste zeigt ihn am Knopf der Unterfunktion
@@ -28,6 +30,7 @@ class SchreibhilfeUnterfunktionen:
             self.bereich_geaendert.emit(i)
 
         def zurueck() -> None:
+            """Zur vorigen Seite zurückkehren."""
             self.stapel.setCurrentIndex(vorher[0])
             self.stapel.removeWidget(seite); seite.deleteLater()
             self._zusatz = None

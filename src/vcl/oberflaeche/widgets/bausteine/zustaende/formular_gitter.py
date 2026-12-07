@@ -1,3 +1,4 @@
+"""Formulargitter mit Beschriftungen, das sich der Breite anpasst."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.farben import eigenschaft
 from PySide6.QtCore import QRect, QSize, Qt
@@ -39,6 +40,7 @@ class UmbruchSchalter(QCheckBox):
     """Ankreuzfeld, dessen Text bei Platzmangel umbricht (``QCheckBox`` selbst kann das nicht)."""
 
     def __init__(self, text: str = "", parent: QWidget | None = None):
+        """Baut UmbruchSchalter auf."""
         super().__init__(text, parent)
         sp = QSizePolicy(QSizePolicy.Ignored, QSizePolicy.Minimum)
         sp.setHeightForWidth(True)
@@ -50,24 +52,30 @@ class UmbruchSchalter(QCheckBox):
         return QFontMetrics(self.font()).horizontalAdvance(self.text().replace("&", "")) + self._indikator()
 
     def _indikator(self) -> int:
+        """Größe des Kästchens."""
         o = QStyleOptionButton(); self.initStyleOption(o)
         return self.style().subElementRect(QStyle.SE_CheckBoxIndicator, o, self).right() + 8
 
     def hasHeightForWidth(self) -> bool:
+        """Die Höhe hängt von der Breite ab."""
         return True
 
     def heightForWidth(self, breite: int) -> int:
+        """Höhe, die bei dieser Breite benötigt wird."""
         rand = self._indikator()
         r = self.fontMetrics().boundingRect(QRect(0, 0, max(40, breite - rand), 10000), Qt.TextWordWrap | Qt.TextShowMnemonic, self.text())
         return max(self.fontMetrics().height() + 6, r.height() + 6)
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         return QSize(self._indikator() + self.fontMetrics().horizontalAdvance(self.text().replace("&", "")), self.heightForWidth(10000))
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(self._indikator() + 60, self.heightForWidth(self._indikator() + 60))
 
     def paintEvent(self, ev) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         o = QStyleOptionButton(); self.initStyleOption(o)
         o.text = ""
@@ -113,11 +121,13 @@ class _Einheit:
     """Ein Paar (Beschriftung + Feld) oder ein breites Element."""
 
     def __init__(self, beschriftung: QLayoutItem | None, feld: QLayoutItem, reihe: list | None = None, gewichte: tuple | None = None):
+        """Baut _Einheit auf."""
         self.b, self.f = beschriftung, feld
         self.reihe, self.gewichte = reihe, gewichte                       # Felder mit der Beschriftung darüber: [(Beschriftung, Feld), …]
 
 
 def _hoehe_bei(item: QLayoutItem, breite: int) -> int:
+    """Höhe eines Elements bei der Breite."""
     if item.hasHeightForWidth():
         return item.heightForWidth(max(1, breite))
     return item.sizeHint().height()
@@ -136,6 +146,7 @@ def ist_dropdown(w: QWidget | None) -> bool:
 
 
 def einzeilig(item: QLayoutItem) -> bool:
+    """Wahr, wenn das Element einzeilig ist."""
     w = item.widget()
     return w is not None and any(c.__name__ in _EINZEILIG for c in type(w).__mro__)
 
@@ -166,12 +177,14 @@ class FormularGitter(PlanRaster):
     feldbreite = 0                                            # > 0: Felder in fester Breite rechtsbündig, Beschriftungen links (Seitenleiste „Formatierung“); 0: Feld füllt den Rest
 
     def __init__(self, parent: QWidget | None = None):
+        """Baut FormularGitter auf."""
         self._einheiten: list[_Einheit] = []
         super().__init__(parent)
         self.setContentsMargins(*RAND_KEIN)
 
     # ---- Aufbau ----------------------------------------------------------------------------------------
     def _nimm(self, objekt) -> QLayoutItem:
+        """Objekt in ein Layoutelement wandeln."""
         if isinstance(objekt, str):
             objekt = QLabel(objekt)
         if isinstance(objekt, QWidget):
@@ -191,6 +204,7 @@ class FormularGitter(PlanRaster):
         self.invalidate()
 
     def breit(self, objekt) -> None:
+        """Element über die ganze Breite hinzufügen."""
         self._einheiten.append(_Einheit(None, self._nimm(objekt)))
         self.invalidate()
 
@@ -218,15 +232,18 @@ class FormularGitter(PlanRaster):
 
     # ---- Elemente ------------------------------------------------------------------------------------
     def _neu_aufnehmen(self, item: QLayoutItem) -> None:            # ``addWidget``/``addItem`` von QLayout: wie ``breit``
+        """Neues Element merken."""
         self._einheiten.append(_Einheit(None, item))
         self.invalidate()
 
     def _vergessen(self, it: QLayoutItem) -> None:
+        """Entferntes Element vergessen."""
         s = self._schluessel(it)
         k = lambda x: x is not None and self._schluessel(x) is s
         self._einheiten = [e for e in self._einheiten if not k(e.f) and not k(e.b)]
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         m = self.contentsMargins()
         paare = [e for e in self._einheiten if e.b is not None and e.reihe is None]
         bw = max((_natuerlich(e.b) for e in paare), default=0)                    # alle Felder beginnen in EINER Spalte: längste Beschriftung + breitestes Feld
@@ -235,6 +252,7 @@ class FormularGitter(PlanRaster):
         return QSize(breit + m.left() + m.right(), self.heightForWidth(max(breit, 1) + m.left() + m.right()))
 
     def minimumSize(self) -> QSize:
+        """Kleinste Größe."""
         m = self.contentsMargins()
         schmal = max((max(e.f.minimumSize().width(), e.b.minimumSize().width() if e.b is not None else 0) for e in self._einheiten if e.reihe is None), default=0)
         for e in self._einheiten:
@@ -243,10 +261,12 @@ class FormularGitter(PlanRaster):
         return QSize(schmal + m.left() + m.right(), self.heightForWidth(self.sizeHint().width()))   # so hoch wie bei natürlicher Breite: nichts wird gequetscht
 
     def _anordnung(self, breite: int) -> Anordnung:
+        """Plätze der Elemente."""
         plaetze, hoehe = self._plan(breite)
         return kanten_anordnung(plaetze, breite, hoehe)
 
     def setGeometry(self, rect: QRect) -> None:
+        """Anordnen und Beschriftungen nachführen."""
         super().setGeometry(rect)
         self._beschriftungen_nachfuehren()
 
@@ -265,6 +285,7 @@ class FormularGitter(PlanRaster):
 
     # ---- die Anordnung ---------------------------------------------------------------------------------
     def _reihe_legen(self, e: _Einheit, breite: int, y: int, out: list) -> int:
+        """Reihe von Feldern anordnen."""
         felder = e.reihe
         gew = list(e.gewichte or (1,) * len(felder))
         nat = [max(_natuerlich(b), min(_natuerlich(f), 260)) for b, f in felder]
@@ -305,6 +326,7 @@ class FormularGitter(PlanRaster):
         ws: list[QWidget] = []
 
         def sammle(item) -> None:
+            """Widgets für gleiche Höhe sammeln."""
             if item is None:
                 return
             if item.widget() is not None:

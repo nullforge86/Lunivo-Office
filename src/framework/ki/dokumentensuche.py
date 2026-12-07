@@ -38,6 +38,7 @@ def frage_zu_fts(frage: str) -> str:
 
 
 def _ohne_versteckte(namen: list[str]) -> list[str]:
+    """Namen ohne versteckte Einträge."""
     return [n for n in namen if not n.startswith(".")]
 
 
@@ -93,9 +94,11 @@ class Index:
     sie darf aus jedem Arbeitsfaden gerufen werden."""
 
     def __init__(self, pfad: str):
+        """Index über der Datenbankdatei anlegen."""
         self.pfad = pfad
 
     def _db(self) -> sqlite3.Connection:
+        """Datenbankverbindung öffnen; Tabellen werden bei Bedarf angelegt."""
         db = sqlite3.connect(self.pfad, timeout=10)
         db.execute("create table if not exists dateien(pfad text primary key, mtime real, groesse integer)")
         db.execute("create virtual table if not exists abschnitte using fts5(pfad unindexed, ort unindexed, titel, text, "
@@ -164,6 +167,7 @@ class Index:
 
 
 def fundstelle(t: Fundstelle) -> str:
+    """Fundstelle als Text aus Datei und Ort."""
     return f"{t.datei} — {t.ort}"
 
 

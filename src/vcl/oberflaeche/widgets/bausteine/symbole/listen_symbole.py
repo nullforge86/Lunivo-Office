@@ -10,6 +10,7 @@ from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 def liste_zeichner(marke: str | None):
     """``marke``: 'disc', 'circle', 'square' oder die Zeichenfolge der ersten drei Nummern (z. B. '1.|2.|3.'); None = Keine."""
     def zeichne(p: QPainter, r: QRectF) -> None:
+        """Vorschau eines Listenzeichens zeichnen."""
         dunkel, grau = QColor(Farbe.TINTE), QColor(Farbe.GRAU_HELL)
         h = r.height() / 3
         for i in range(3):

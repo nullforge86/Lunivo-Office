@@ -1,6 +1,7 @@
 """Qt-freie Indexverarbeitung."""
 
 def index_zeilen_bilden(eintraege, seiten, marken) -> list:
+    """Zeilen des Stichwortverzeichnisses aus Einträgen und Seitenzahlen bilden."""
     baum: dict[tuple, dict] = {}
     for e, _p in eintraege:
         s = next(seiten)
@@ -17,6 +18,7 @@ def index_zeilen_bilden(eintraege, seiten, marken) -> list:
             fk[0] |= e.fett; fk[1] |= e.kursiv
 
     def angabe(knoten) -> list:
+        """Seitenangaben eines Eintrags als Text."""
         stuecke = []
         for s in sorted(knoten["seiten"], key=lambda x: x if isinstance(x, tuple) else (x, x)):
             if stuecke:

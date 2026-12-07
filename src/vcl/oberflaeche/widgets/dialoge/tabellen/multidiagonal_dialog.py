@@ -14,6 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig, kachel_gitt
 
 
 def _bild(linien) -> QIcon:
+    """Vorschaubild eines Diagonalmusters."""
     pm = QPixmap(QSize(*GROESSE_DIAGONALE_KACHEL))
     pm.fill(QColor(Farbe.WEISS))
     p = QPainter(pm)
@@ -32,6 +33,7 @@ class MultidiagonaleDialog(PanelFaehig, QDialog):
     """``muster_liste``: Beschreibungen mit ``schluessel`` und ``linien``; ``mehrere``: ob mehrere Zellen markiert sind."""
 
     def __init__(self, parent, muster_liste, mehrere: bool):
+        """Baut MultidiagonaleDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Multidiagonale Zellenformatvorlage")
         lay = spalte("fenster", self)
@@ -50,7 +52,9 @@ class MultidiagonaleDialog(PanelFaehig, QDialog):
         lay.addWidget(knopfzeile(self, ok_text="Bestätigen"))
 
     def muster(self) -> str:
+        """Gewähltes Muster."""
         return self._schluessel[max(0, self._gruppe.checkedId())]
 
     def zusammenfuehren(self) -> bool:
+        """Wahr, wenn die Zellen verbunden werden sollen."""
         return self._zusammen.isEnabled() and self._zusammen.isChecked()

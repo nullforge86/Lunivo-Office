@@ -10,6 +10,7 @@ from writer.anbindung import vorlagen_aus_tabellenstil
 
 
 class TabellenformatTeil:
+    """Tabellen- und Zellformatierung im Editor."""
     def _zellen_der_auswahl(self):
         """(Tabelle, [(Zeile, Spalte)]) der Zellen der Auswahl (sonst der Zelle der Schreibmarke); ``None`` außerhalb einer Tabelle."""
         r = self.zellen_im_bereich()
@@ -20,10 +21,12 @@ class TabellenformatTeil:
 
     @staticmethod
     def _absaetze_der_zelle(zelle) -> list:
+        """Absätze der Zelle."""
         return list(zelle.absatz_ids)
 
     # ---- Rahmen und Lage ---------------------------------------------------------------------------------------------------------------
     def tabelle_rahmen_umschalten(self) -> bool:
+        """Tabellenrahmen ein- oder ausschalten."""
         t = self.tabelle_an_marke()
         if t is None:
             return False
@@ -31,6 +34,7 @@ class TabellenformatTeil:
         return self.tabellenformat({"rahmen_breite": None if an else 1.0, "rahmen_farbe": None if an else TABELLENRAND_STANDARD, "rahmen_art": None if an else "einfach"})
 
     def tabelle_rahmen_an(self) -> bool:
+        """Wahr, wenn die Tabelle einen Rahmen hat."""
         t = self.tabelle_an_marke()
         return t is not None and float(t.tabelle.format.get("rahmen_breite") or 0) > 0
 
@@ -50,6 +54,7 @@ class TabellenformatTeil:
         return self.tabellenformat({"rahmen_breite": max(1.0, linie.breite_pt / 0.75), "rahmen_farbe": linie.farbe, "rahmen_art": linie.art})
 
     def tabelle_rahmen_lesen(self):
+        """Rahmenangaben der Tabelle."""
         t = self.tabelle_an_marke()
         f = t.tabelle.format if t is not None else {}
         if float(f.get("rahmen_breite") or 0) <= 0:
@@ -57,6 +62,7 @@ class TabellenformatTeil:
         return Linie(f.get("rahmen_farbe") or TABELLENRAND_STANDARD, round(f["rahmen_breite"] * 0.75, 2), f.get("rahmen_art") or "einfach", "tblr")
 
     def zell_fuellung(self):
+        """Füllung der ersten gewählten Zelle."""
         r = self._zellen_der_auswahl()
         return r[0].zellen[r[1][0][0]][r[1][0][1]].format.get("hintergrund") if r and r[1] else None
 
@@ -77,6 +83,7 @@ class TabellenformatTeil:
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_tabellenvorlage_anwenden(self.kennung, tid, name, kopf, streifen, spalte, TABELLENRAND_STANDARD))
 
     def tabelle_option_umschalten(self, schluessel: str) -> None:
+        """Tabellenstiloption umschalten."""
         o = self.tabelle_optionen()
         o[schluessel] = not o[schluessel]
         if o["vorlage"]:
@@ -87,9 +94,11 @@ class TabellenformatTeil:
 
     # ---- Ausrichtung in der Zelle --------------------------------------------------------------------------------------------------------
     def zell_senkrecht(self, wo: str) -> bool:
+        """Senkrechte Ausrichtung setzen."""
         return self.zellformat({"vertikal": wo})
 
     def zell_waagrecht(self, ausrichtung: str) -> bool:
+        """Waagrechte Ausrichtung setzen."""
         r = self._zellen_der_auswahl()
         if r is None:
             return False
@@ -97,6 +106,7 @@ class TabellenformatTeil:
         return bool(ids) and self.ansicht._befehl(lambda: _bearbeiten.aenderung_absatzformat_anwenden(self.kennung, {"ausrichtung": ausrichtung}, absatz_ids=ids))
 
     def zell_richtung(self, richtung: str) -> bool:
+        """Textrichtung der Zellen setzen."""
         r = self._zellen_der_auswahl()
         if r is None:
             return False
@@ -106,10 +116,12 @@ class TabellenformatTeil:
 
     # ---- Gitternetz --------------------------------------------------------------------------------------------------------------------
     def tabelle_gitternetz_an(self) -> bool:
+        """Wahr, wenn Gitternetzlinien gezeigt werden."""
         t = self.tabelle_an_marke()
         return t is not None and str(t.tabelle.zellen[0][0].format.get("rahmen_oben", "")).startswith(GITTER_FARBE)
 
     def tabelle_gitternetz(self) -> bool:
+        """Gitternetzlinien umschalten."""
         t = self.tabelle_an_marke()
         if t is None:
             return False
@@ -131,6 +143,7 @@ class TabellenformatTeil:
         return None
 
     def spalte_breite_setzen(self, mm: float) -> bool:
+        """Spaltenbreite setzen."""
         t = self.tabelle_an_marke()
         if t is None or mm <= 0:
             return False
@@ -140,6 +153,7 @@ class TabellenformatTeil:
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_spaltenbreiten_setzen(self.kennung, t.id, breiten))
 
     def zeile_hoehe_setzen(self, mm: float) -> bool:
+        """Zeilenhöhe setzen."""
         t = self.tabelle_an_marke()
         if t is None or mm <= 0:
             return False

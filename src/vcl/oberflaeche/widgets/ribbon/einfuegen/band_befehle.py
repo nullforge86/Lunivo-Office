@@ -21,4 +21,5 @@ from writer.werkzeugleisten.reiter import EinfuegenWerte
 class EinfuegenBandBefehle(EinfuegenSeiten, EinfuegenTabellen, EinfuegenDateien, EinfuegenSeitenzahlen, EinfuegenWasserzeichen, EinfuegenSymbole,
                            EinfuegenTextfelder, EinfuegenBausteine, EinfuegenVerzeichnisse, EinfuegenSymbolbild, EinfuegenWerte,
                            EinfuegenObjektBefehle):
+    """Alle Befehle des Reiters „Einfügen“."""
     pass

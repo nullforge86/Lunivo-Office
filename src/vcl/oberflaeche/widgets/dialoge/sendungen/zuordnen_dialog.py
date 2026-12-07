@@ -18,6 +18,7 @@ class ZuordnenDialog(PanelFaehig, QDialog):
     """„Übereinstimmende Felder festlegen“: zu jedem Feld im Text die Spalte der Datenquelle, aus der es seinen Wert bekommt."""
 
     def __init__(self, parent=None, felder: list[str] | None = None, spalten: list[str] | None = None, zuordnung: dict | None = None):
+        """Baut ZuordnenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Übereinstimmende Felder festlegen")
         zuordnung = dict(zuordnung or {})
@@ -43,4 +44,5 @@ class ZuordnenDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def ergebnis(self) -> dict:
+        """Zugeordnete Spalten je Feld."""
         return {f: cb.currentData() for f, cb in self.wahl.items() if cb.currentData()}

@@ -21,6 +21,7 @@ class FarbenDialog(PanelFaehig, QDialog):
     """Das Fenster „Farben“ (öffnet sich in der Seitenleiste). ``farbe()`` gibt nach OK die gewählte Farbe zurück."""
 
     def __init__(self, parent=None, start=None, titel: str = "Farben"):
+        """Baut FarbenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle(titel if titel not in ("", "Farbe") else "Farben")
         ausgang = QColor(start) if start is not None and QColor(start).isValid() else QColor(Farbe.SCHWARZ)
@@ -31,6 +32,7 @@ class FarbenDialog(PanelFaehig, QDialog):
         v.addWidget(self.reiter, 1)
 
         def seite(inhalt: QWidget, regler: bool) -> QWidget:
+            """Reiterseite aus Inhalt und Regler."""
             w = QWidget(); sv = _spalte("panel", w)
             sv.addWidget(inhalt, 0, Qt.AlignHCenter)
             if regler:
@@ -62,6 +64,7 @@ class FarbenDialog(PanelFaehig, QDialog):
         return z
 
     def _deckkraft_zeigen(self) -> None:
+        """Deckkraftregler ein- oder ausblenden."""
         for w in (self.schieber, self.prozent):
             if w.value() != self.m.deckkraft:
                 w.blockSignals(True); w.setValue(self.m.deckkraft); w.blockSignals(False)
@@ -81,4 +84,5 @@ class FarbenDialog(PanelFaehig, QDialog):
         return c
 
     def deckkraft(self) -> int:
+        """Gewählte Deckkraft."""
         return self.m.deckkraft

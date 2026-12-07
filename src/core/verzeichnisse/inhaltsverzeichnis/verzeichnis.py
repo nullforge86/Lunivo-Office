@@ -30,11 +30,13 @@ ARTEN = {
 
 
 def toc_opt_text(opt: dict) -> str:
+    """Optionen des Inhaltsverzeichnisses als Text für die Speicherung."""
     o = {**TOC_VORGABE, **opt}
     return f"{o['fuell']}|{int(o['ebenen'])}|{int(bool(o['seitenzahlen']))}|{int(bool(o['rechts']))}|{int(bool(o['links']))}"
 
 
 def toc_opt_lesen(text: str | None) -> dict:
+    """Optionen des Inhaltsverzeichnisses aus dem Text; Fehlendes aus der Vorgabe."""
     o = dict(TOC_VORGABE)
     teile = (text or "").split("|")
     if len(teile) == 5:
@@ -60,6 +62,7 @@ def toc_optionen(doc) -> dict | None:
 
 
 def vorhanden(doc, art: str) -> bool:
+    """Wahr, wenn das Dokument ein Verzeichnis dieser Art enthält."""
     return any(a.format.get("verzeichnis_art") == art for a in _koepfe(doc))
 
 
@@ -82,6 +85,7 @@ def _ueberschriften(dok, ebenen: int = 3):
 
 
 def _beschriftungen(dok, label: str):
+    """Beschriftungen mit dem Label (zum Beispiel Abbildung) samt Stellen."""
     stellen = _stellen(dok)
     for a in dok.absaetze():
         if a.format.get("beschriftung") == label and a.text().strip():
@@ -199,6 +203,7 @@ def verzeichnis_einfuegen(k, art: str = "toc", opt: dict | None = None) -> int:
     anzahl = [0]
 
     def f(s):
+        """Verzeichnis als einen Schritt in das Dokument einfügen."""
         with s.gruppe("Verzeichnis"):
             zeilen = zeilen_fuer(k, art, opt)
             anzahl[0] = len(zeilen)
@@ -215,6 +220,7 @@ def verzeichnis_aktualisieren(k, nur: str | None = None) -> int:
     n = [0]
 
     def f(s):
+        """Alle Verzeichnisse in einem Schritt neu aufbauen."""
         with s.gruppe("Verzeichnisse aktualisieren"):
             for kopf in list(_koepfe(s.dokument)):
                 art = kopf.format["verzeichnis_art"]

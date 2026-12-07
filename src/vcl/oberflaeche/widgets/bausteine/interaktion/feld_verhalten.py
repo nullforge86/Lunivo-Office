@@ -8,6 +8,7 @@ from PySide6.QtWidgets import QLineEdit
 
 def verbinden(feld: QLineEdit, nur_lesen: bool = False, bei_aenderung: Callable[[str], object] | None = None,
               bei_eingabe: Callable[[], object] | None = None, passwort: bool = False, aktiv: bool = True) -> QLineEdit:
+    """Verhalten und Signale der Eingabezeile."""
     feld.setReadOnly(nur_lesen)
     if passwort:
         feld.setEchoMode(QLineEdit.Password)

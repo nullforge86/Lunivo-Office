@@ -1,3 +1,4 @@
+"""Dialog zur Zuordnung der KI-Modelle."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtWidgets import QDialog
@@ -12,6 +13,7 @@ class ModellListeDialog(QDialog):
     """„Liste der KI-Modelle“ als eigenes Fenster (Optionen)."""
 
     def __init__(self, fenster, konfig):
+        """Baut ModellListeDialog auf."""
         super().__init__(fenster)
         self.setWindowTitle("Liste der KI-Modelle")
         v = _spalte("standard", self)
@@ -26,6 +28,7 @@ class KIKonfigurationDialog(QDialog):
     """Die Modellzuweisung als eigenes Fenster (nur noch für Altaufrufe; im Alltag öffnet „KI-Einstellungen“)."""
 
     def __init__(self, fenster):
+        """Baut KIKonfigurationDialog auf."""
         super().__init__(fenster)
         self.setWindowTitle("KI-Konfiguration")
         v = _spalte("standard", self)
@@ -36,5 +39,6 @@ class KIKonfigurationDialog(QDialog):
         v.addWidget(knopfzeile(self, bei_ok=self._ok))
 
     def _ok(self) -> None:
+        """Zuordnung übernehmen."""
         self.zuweisung.uebernehmen()
         self.accept()

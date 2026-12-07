@@ -12,31 +12,37 @@ from writer.werte import eigene_kopie
 
 @cache
 def arten():
+    """Liefert arten als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_arten())
 
 
 @cache
 def form_standard():
+    """Liefert form standard als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_form_standard())
 
 
 @cache
 def standard_mass():
+    """Liefert standard mass als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_standard_mass())
 
 
 @cache
 def textfeld_fuell():
+    """Liefert textfeld fuell als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_textfeld_fuell())
 
 
 @cache
 def textfeld_rand():
+    """Liefert textfeld rand als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_textfeld_rand())
 
 
 @cache
 def text_arten():
+    """Liefert text arten als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_text_arten())
 
 

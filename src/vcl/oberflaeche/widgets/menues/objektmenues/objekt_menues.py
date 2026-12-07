@@ -31,6 +31,7 @@ from vcl.oberflaeche.rendering.formen.bedienung import formstil
 
 
 def _linien_symbol(art: str, breite: float, groesse: QSize = QSize(*GROESSE_STRICHART_MENUEBILD)) -> QIcon:
+    """Symbol einer Linie im Menü."""
     return linien_symbol(art, groesse, Farbe.TINTE, breite)                # der vorhandene Baustein
 
 
@@ -43,6 +44,7 @@ TEXTUREN = [("papier", "Papier"), ("granit", "Granit"), ("holz", "Holz"), ("stof
 
 
 def graduell_pixmap(dunkel: str, hell: str, w: int = 34, h: int = 24) -> QPixmap:
+    """Farbverlauf als Bild."""
     from PySide6.QtGui import QLinearGradient
     pm = QPixmap(w, h); p = QPainter(pm)
     g = QLinearGradient(0, 0, 0, h); g.setColorAt(0, QColor(hell)); g.setColorAt(1, QColor(dunkel))
@@ -60,6 +62,7 @@ class FuellMenue(FarbPalette):
     weitere_fuellung = Signal(str)              # „verlauf“, „textur“, „muster“: die Seitenleiste „Formatierung“ mit dieser Füllungsart öffnen
 
     def __init__(self, parent=None, start=None):
+        """Baut FuellMenue auf."""
         super().__init__(parent, keine_text="Keine Farbe", start=start, titel="Füllfarbe", verlauf=True, verlauf_titel="Farbverlauf",
                          weitere_text="Weitere Füllfarben(M)…", automatisch="Automatisch", zuletzt=False)
         self.addSeparator()
@@ -83,6 +86,7 @@ class FuellMenue(FarbPalette):
         return r
 
     def _untermenue(self, text: str, icon: str) -> QMenu:
+        """Untermenü anlegen."""
         m = self.untermenue(text)
         return m
 
@@ -99,6 +103,7 @@ class KonturMenue(FarbPalette):
     weitere_linien = Signal()
 
     def __init__(self, parent=None, start=None):
+        """Baut KonturMenue auf."""
         super().__init__(parent, keine_text="Keine Linie", start=start, titel="Linienfarbe", verlauf=True, verlauf_titel="Farbverlauf",
                          weitere_text="Weitere Linienfarben(M)…", zuletzt=False)
         self.verlauf_gewaehlt.connect(self.gewaehlt)               # in der Kontur ist der „Farbverlauf“ eine Reihe Farben
@@ -129,6 +134,7 @@ def formstil_zeichner(schluessel: str):
     """Zeichnet die Kachel „Abc“ des Stils: Füllung (auch Verlauf), Rand und Schrift in passender Farbe."""
 
     def zeichne(p: QPainter, r: QRectF) -> None:
+        """Formstilkachel zeichnen."""
         w = formstil(int(schluessel[1]), int(schluessel[2]))
         kachel = r.adjusted(DROPDOWN_INNEN_OBJEKT, DROPDOWN_INNEN_OBJEKT, -DROPDOWN_INNEN_OBJEKT, -DROPDOWN_INNEN_OBJEKT)
         p.save(); p.setRenderHint(QPainter.Antialiasing)
@@ -164,6 +170,7 @@ def formstile_menue(parent, editor_holen) -> RasterAuswahl:
     m = formstile(parent)
 
     def waehlen(k: str) -> None:
+        """Formstil anwenden."""
         ed = editor_holen()
         if art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
             ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))

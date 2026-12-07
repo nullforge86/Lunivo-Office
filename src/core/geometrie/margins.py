@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Margins:
+    """Ränder links, oben, rechts und unten."""
     left: float = 0.0
     top: float = 0.0
     right: float = 0.0
@@ -13,8 +14,10 @@ class Margins:
 
     @property
     def horizontal(self) -> float:
+        """Summe von linkem und rechtem Rand."""
         return self.left + self.right
 
     @property
     def vertical(self) -> float:
+        """Summe von oberem und unterem Rand."""
         return self.top + self.bottom

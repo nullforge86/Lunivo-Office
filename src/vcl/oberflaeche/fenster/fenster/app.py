@@ -7,6 +7,7 @@ from vcl.oberflaeche.fenster.fenster import LunivoApplication
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Einstiegspunkt der Qt-Anwendung."""
     argv = list(sys.argv if argv is None else argv)
     try:
         import PySide6.QtWidgets  # noqa: F401

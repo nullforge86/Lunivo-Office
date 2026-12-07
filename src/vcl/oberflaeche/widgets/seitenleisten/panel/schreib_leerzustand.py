@@ -16,6 +16,7 @@ class SchreibLeerzustand(QWidget):
     """``titel`` ist die Meldung, ``hinweis`` der Satz darunter (darf leer sein). Das Feld ``titel`` trägt die Meldung als Beschriftung."""
 
     def __init__(self, titel: str, hinweis: str = "", symbol: str = "haken"):
+        """Baut SchreibLeerzustand auf."""
         super().__init__()
         self._symbol = symbol
         self.setSizePolicy(QSizePolicy.Preferred, QSizePolicy.Expanding)
@@ -32,11 +33,13 @@ class SchreibLeerzustand(QWidget):
         self._bild_setzen()
 
     def _bild_setzen(self) -> None:
+        """Symbol in passender Farbe setzen."""
         groesse = QSize(LEERZUSTAND_ICON, LEERZUSTAND_ICON)
         grau = self.palette().color(QPalette.Mid).name()                                            # einfarbig in der Hinweisfarbe: das Symbol tritt zurück
         self.bild.setPixmap(symbolbild(self._symbol, LEERZUSTAND_ICON, grau).pixmap(groesse))
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         if e.type() in (QEvent.PaletteChange, QEvent.StyleChange) and hasattr(self, "bild"):
             self._bild_setzen()                                    # Themenwechsel: das Symbol in den neuen Farben
         super().changeEvent(e)

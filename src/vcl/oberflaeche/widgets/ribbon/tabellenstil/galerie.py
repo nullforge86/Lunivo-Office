@@ -15,7 +15,9 @@ from vcl.oberflaeche.widgets.ribbon.tabellenstil.stil_popup import StilPopup
 
 
 class TabellenStilGalerie(QWidget):
+    """Galerie der Tabellenstile im Band."""
     def __init__(self, befehle):
+        """Baut TabellenStilGalerie auf."""
         super().__init__()
         self._b = befehle
         self._stand = None
@@ -47,6 +49,7 @@ class TabellenStilGalerie(QWidget):
         self.auffrischen()
 
     def _waehlen(self, schluessel: str) -> None:
+        """Stil anwenden."""
         self._b.ts_stil(stilangabe(schluessel, self._b.ts_farbe()))
         self._stand = None
         self.auffrischen()

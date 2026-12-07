@@ -54,20 +54,24 @@ MERGEFORMAT = "\\* MERGEFORMAT"
 
 
 def vorgabe(name: str) -> str:
+    """Vorgabewert des Feldes."""
     return FELDER.get(name, ("", ""))[1]
 
 
 # ---- Ergebnis ----------------------------------------------------------------------------------------------------------
 def _schalter(anweisung: str, zeichen: str) -> str | None:
+    """Wert eines Schalters aus der Feldanweisung."""
     m = re.search(r"\\" + re.escape(zeichen) + r'\s*"([^"]*)"', anweisung) or re.search(r"\\" + re.escape(zeichen) + r"\s*(\S+)", anweisung)
     return m.group(1) if m else None
 
 
 def _ohne_schalter(anweisung: str) -> str:
+    """Feldanweisung ohne Schalter."""
     return kernfunktion(anweisung)
 
 
 def schreibweise(n: int, art: str | None) -> str:
+    """Zahl in der gewünschten Schreibweise (römisch, alphabetisch …)."""
     return zahl_text(n, {"ROMAN": "roemisch", "roman": "roemisch_klein", "ALPHABETIC": "gross", "alphabetic": "klein"}.get(art or "", "arabisch"))
 
 
@@ -141,6 +145,7 @@ def formel(text: str, kontext: dict) -> float:
     i = 0
 
     def nimm(op=None):
+        """Nächstes Zeichen der Formel verbrauchen und prüfen."""
         nonlocal i
         if i >= len(toks) or (op is not None and toks[i] != ("op", op)):
             raise ValueError(op)
@@ -148,9 +153,11 @@ def formel(text: str, kontext: dict) -> float:
         return toks[i - 1]
 
     def schau():
+        """Nächstes Zeichen ansehen, ohne es zu verbrauchen."""
         return toks[i] if i < len(toks) else ("ende", None)
 
     def vergleich():
+        """Vergleichsausdruck auswerten."""
         a = summe()
         while schau()[0] == "op" and schau()[1] in ("<", ">", "=", "<=", ">=", "<>"):
             o = nimm()[1]; b = summe()
@@ -158,12 +165,14 @@ def formel(text: str, kontext: dict) -> float:
         return a
 
     def summe():
+        """Summen und Differenzen auswerten."""
         a = produkt()
         while schau() in (("op", "+"), ("op", "-")):
             o = nimm()[1]; b = produkt(); a = a + b if o == "+" else a - b
         return a
 
     def produkt():
+        """Produkte und Quotienten auswerten."""
         a = potenz()
         while schau() in (("op", "*"), ("op", "/")):
             o = nimm()[1]; b = potenz()
@@ -173,12 +182,14 @@ def formel(text: str, kontext: dict) -> float:
         return a
 
     def potenz():
+        """Potenzen auswerten."""
         a = einzeln()
         if schau() == ("op", "^"):
             nimm(); a = a ** potenz()
         return a
 
     def einzeln():
+        """Zahl, Klammer, Vorzeichen oder Funktion auswerten."""
         if schau() == ("op", "-"):
             nimm(); return -einzeln()
         if schau() == ("op", "+"):
@@ -212,6 +223,7 @@ def formel(text: str, kontext: dict) -> float:
         return v
 
     def argument() -> list[float]:
+        """Funktionsargument oder Zellbereich auswerten."""
         if schau()[0] == "name" and schau()[1].upper() in BEREICHE and (i + 1 >= len(toks) or toks[i + 1] != ("op", "(")):
             return [float(x) for x in kontext.get("bereiche", {}).get(nimm()[1].upper(), [])]
         return [vergleich()]
@@ -225,6 +237,7 @@ def formel(text: str, kontext: dict) -> float:
 
 
 def _fehler(n: str):
+    """Fehler zur Funktion auslösen."""
     raise ValueError(n)
 
 
@@ -252,6 +265,7 @@ _FUNKTION_TABELLE = {
 
 
 def _funktion(n: str, w: list[float]) -> float:
+    """Formelfunktion mit den Werten berechnen."""
     anzahl, rechnen = _FUNKTION_TABELLE.get(n, (-1, None))
     if rechnen is None or (anzahl is not None and len(w) != anzahl):
         raise ValueError(n)
@@ -260,6 +274,7 @@ def _funktion(n: str, w: list[float]) -> float:
 
 # ---- Kontext aus dem Dokument ------------------------------------------------------------------------------------------
 def _zahl(text: str) -> float | None:
+    """Zahl aus deutsch geschriebenem Zelltext."""
     t = text.strip().replace(".", "").replace(",", ".").rstrip(" %€")
     try:
         return float(t)
@@ -276,16 +291,19 @@ def tabellen_bereiche(ed) -> dict[str, list[float]]:
     r0, s0 = t.anker(k.zeile, k.spalte)
 
     def wert(r, s):
+        """Zahlenwert der Zelle."""
         zelle = t.zelle(r, s)
         return _zahl(zelle.text)
 
     def reihe(zellen):
+        """Zahlenwerte mehrerer Zellen."""
         return [v for v in (wert(r, s) for r, s in zellen) if v is not None]
     return {"ABOVE": reihe((r, s0) for r in range(r0)), "BELOW": reihe((r, s0) for r in range(r0 + 1, t.zeilen)),
             "LEFT": reihe((r0, s) for s in range(s0)), "RIGHT": reihe((r0, s) for s in range(s0 + 1, t.spalten))}
 
 
 def kontext_sammeln(ed, autor: str = "", pfad: str = "") -> dict:
+    """Werte für die Feldberechnung aus dem Dokument sammeln."""
     pos = ed.schreibmarke()
     vw = RW.verweise_befehle(ed.kennung)
     marken = vw.textmarken_liste(versteckte=False)

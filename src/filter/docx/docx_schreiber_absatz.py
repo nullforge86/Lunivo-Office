@@ -26,7 +26,9 @@ TWIP_JE_ZOLL = 1440
 
 
 class SchreiberAbsatz:
+    """Schreibt Absätze und ihre Inhalte in ein DOCX."""
     def _absatzformat(self, para, f: dict) -> None:
+        """Absatzformat auf den Absatz anwenden."""
         from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_LINE_SPACING
         for k in f:
             if k not in _ABSATZ:
@@ -103,6 +105,7 @@ class SchreiberAbsatz:
         kopf = f'xmlns:w="{W}"'
 
         def lauf(inhalt: str):
+            """Lauf mit den Eigenschaften und dem Inhalt als XML."""
             return parse_xml(f'<w:r {kopf}>{rpr_xml}{inhalt}</w:r>')
         anweisung = f' EQ \\o\\ac({self._UMSCHLIESSER[form]},{text}) '
         for inhalt in ('<w:fldChar w:fldCharType="begin"/>', f'<w:instrText xml:space="preserve">{anweisung}</w:instrText>', '<w:fldChar w:fldCharType="separate"/>',
@@ -136,6 +139,7 @@ class SchreiberAbsatz:
         run._r.append(ruby)
 
     def _lauf(self, para, x: Lauf, a: Absatz) -> None:
+        """Lauf mit Text, Noten, Kommentaren und Ankern schreiben."""
         f = wirksames_zeichenformat(self.dok, a, x.format)
         marke, kommentar, anker = f.pop("note", None), f.pop("kommentar", None), f.pop("anker", None)
         aenderung, autor, datum = f.pop("aenderung", None), f.pop("autor", None), f.pop("datum", None)
@@ -207,6 +211,7 @@ class SchreiberAbsatz:
             self.marken_offen[name] = self.marken_zaehler
 
     def _marke_ende(self, para, name: str) -> None:
+        """Ende einer Textmarke setzen."""
         from docx.oxml import OxmlElement
         from docx.oxml.ns import qn
         ende = OxmlElement("w:bookmarkEnd")
@@ -220,6 +225,7 @@ class SchreiberAbsatz:
         from docx.oxml.ns import qn
 
         def zeichen(art: str) -> None:
+            """Feldzeichen (Anfang, Trenner, Ende) schreiben."""
             e = OxmlElement("w:fldChar")
             e.set(qn("w:fldCharType"), art)
             para.add_run()._r.append(e)
@@ -265,6 +271,7 @@ class SchreiberAbsatz:
         return replace(a, inhalte=rest + list(a.inhalte[1:]), format={k: v for k, v in a.format.items() if k != "initiale"})
 
     def absatz(self, container, a: Absatz) -> None:
+        """Absatz im Container schreiben."""
         ini = a.format.get("initiale")
         if isinstance(ini, dict) and a.inhalte and isinstance(a.inhalte[0], Lauf) and a.inhalte[0].text and not a.inhalte[0].text[0].isspace():
             a = self._initiale_schreiben(container, a, ini)

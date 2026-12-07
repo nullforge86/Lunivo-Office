@@ -12,10 +12,12 @@ _OHNE_STAND = Stilstand(False, "", "", "", 0)
 
 
 def stile() -> tuple[str, ...]:
+    """Schlüssel der verfügbaren Tabellenstile."""
     return tuple(s.schluessel for s in STILE)
 
 
 def themenfarben() -> tuple[Farbwahl, ...]:
+    """Themenfarben für Tabellenstile."""
     return tuple(Farbwahl(name, wert) for name, wert in THEMENFARBEN)
 
 
@@ -27,18 +29,22 @@ def stiloptionen() -> tuple[Stiloption, ...]:
 
 
 def stiftbreiten() -> tuple[float, ...]:
+    """Wählbare Stiftbreiten."""
     return tuple(STIFTBREITEN)
 
 
 def standardbreite() -> float:
+    """Standardbreite der Rahmenlinien."""
     return float(DUENN)
 
 
 def stilangabe(schluessel: str, farbe: str) -> str:
+    """Stilname aus Schlüssel und Farbe."""
     return stilname(schluessel, farbe)
 
 
 def _linien(werte: dict) -> tuple[Vorschaulinie, ...]:
+    """Vorschaulinien aus den Randwerten."""
     linien = []
     for name, lage in _KANTENLAGE.items():
         angabe = werte.get(name)
@@ -61,7 +67,9 @@ def vorschau(vorlage: str, optionen: int, zeilen: int, spalten: int) -> tuple[Vo
 
 
 def stand(kennung: int, tabellen_id: int) -> Stilstand:
+    """Aktueller Stilstand der Tabelle."""
     def abfrage(s):
+        """Stilstand aus dem Tabellenformat lesen."""
         f = s.dokument.tabelle(tabellen_id).format
         vorlage = f.get("vorlage") or ""
         schluessel, farbe = zerlege(vorlage)
@@ -70,4 +78,5 @@ def stand(kennung: int, tabellen_id: int) -> Stilstand:
 
 
 def diagonalmuster() -> tuple[Diagonalmuster, ...]:
+    """Verfügbare Diagonalmuster mit ihren Linien."""
     return tuple(Diagonalmuster(k, linien) for k, linien in MUSTER.items())

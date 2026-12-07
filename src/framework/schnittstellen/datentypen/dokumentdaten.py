@@ -6,6 +6,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Rechteck:
+    """Rechteck auf einer Seite."""
     seite: int
     x: float
     y: float
@@ -15,5 +16,6 @@ class Rechteck:
 
 @dataclass(frozen=True)
 class Auswahlansicht:
+    """Darstellung der aktuellen Auswahl als Rechtecke."""
     rechtecke: tuple[Rechteck, ...] = ()
     leer: bool = True

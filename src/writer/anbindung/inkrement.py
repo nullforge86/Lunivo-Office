@@ -7,6 +7,7 @@ from writer.werte import eigene_kopie
 
 
 def lohnt(laenge: int, von: int, bis: int) -> bool:
+    """Wahr, wenn sich eine schrittweise Verarbeitung des Bereichs lohnt."""
     return eigene_kopie(_fw_lohnt(laenge, von, bis))
 
 

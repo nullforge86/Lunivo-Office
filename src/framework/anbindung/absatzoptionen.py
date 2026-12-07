@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def vorgabe() -> Mapping[str, bool | str]:
+    """Vorgabewerte der Absatzoptionen."""
     return fest(_k.VORGABE)
 
 

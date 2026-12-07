@@ -27,7 +27,9 @@ _BEZUG_V = {"page": "seite", "page-content": "rand", "paragraph": "absatz"}
 
 
 class _DokLeser(_Leser):
+    """Liest den Inhalt einer ODT-Datei (Text, Listen, Tabellen, Objekte) in das Dokumentmodell."""
     def __init__(self, *args, **kwargs):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         super().__init__(*args, **kwargs)
         self.dok = neues_dokument()
         self.dok.abschnitte[0].bloecke = []
@@ -41,6 +43,7 @@ class _DokLeser(_Leser):
 
     # ---- Bilder und Rahmen ----
     def _bytes(self, element: ET.Element) -> bytes | None:
+        """Binärdaten eines Elements aus Datei oder eingebetteten Daten."""
         href = element.get(_q("xlink:href"), "")
         binaer = element.find(_q("office:binary-data"))
         if binaer is not None and binaer.text:
@@ -71,6 +74,7 @@ class _DokLeser(_Leser):
         return schluessel
 
     def _frei_lage(self, frame: ET.Element, form: bool) -> dict | None:
+        """Lage eines frei verankerten Rahmens; ``None``, wenn er mitläuft."""
         anker = frame.get(_q("text:anchor-type"), "as-char")
         if anker not in ("paragraph", "char", "page"):
             return None
@@ -87,6 +91,7 @@ class _DokLeser(_Leser):
                 "versteckt": frame.get(_q("lunivo:versteckt")) == "true"}
 
     def _rahmen(self, frame: ET.Element, aus: list) -> None:
+        """Rahmen als Textfeld, Bild oder Form einlesen."""
         if frame.find(_q("draw:text-box")) is not None:
             self._form(frame, aus)                                            # Textrahmen als Textfeld
             return
@@ -128,6 +133,7 @@ class _DokLeser(_Leser):
 
     # ---- Läufe ----
     def _lauf(self, text: str, props: dict, aus: list, extra: dict | None = None) -> None:
+        """Textlauf mit seinem Format an die Inhalte anfügen."""
         if not text:
             return
         f = _zeichen(props, self.stile)
@@ -141,6 +147,7 @@ class _DokLeser(_Leser):
             aus.append(Lauf(text, f))
 
     def _note(self, node: ET.Element, props: dict, aus: list) -> None:
+        """Fuß- oder Endnote einlesen."""
         art = "e" if node.get(_q("text:note-class")) == "endnote" else "f"
         nid = self.dok.neue_id()
         koerper = node.find(_q("text:note-body"))
@@ -163,6 +170,7 @@ class _DokLeser(_Leser):
             self.komm_aktiv.append(("", kid))
 
     def _laeufe(self, node: ET.Element, props: dict, aus: list, extra: dict | None = None) -> None:
+        """Läufe eines Elements samt Unterelementen einlesen."""
         self._lauf(node.text or "", props, aus, extra)
         for kind in node:
             t = kind.tag
@@ -206,6 +214,7 @@ class _DokLeser(_Leser):
 
     # ---- Absätze, Listen ----
     def _liste_id(self, name: str | None) -> int:
+        """Kennung der Liste zum Listenstil; neue Listen werden angelegt."""
         schluessel = name or ""
         if schluessel not in self.listen_nach_name:
             lid = self.dok.neue_id()
@@ -245,6 +254,7 @@ class _DokLeser(_Leser):
         return None
 
     def _paragraph(self, node: ET.Element, listen: tuple | None = None) -> Absatz:
+        """Absatz mit Format und Inhalten einlesen."""
         stil = node.get(_q("text:style-name"))
         pp = self.stile.eigenschaften("paragraph", stil, "paragraph")
         tp = self.stile.eigenschaften("paragraph", stil, "text")
@@ -280,6 +290,7 @@ class _DokLeser(_Leser):
         return a
 
     def _inhalte(self, nodes) -> list:
+        """Inhalte der Elemente einlesen."""
         aus: list = []
         for node in nodes:
             if node.tag in (_q("text:p"), _q("text:h")):
@@ -294,6 +305,7 @@ class _DokLeser(_Leser):
         return aus
 
     def _liste(self, node: ET.Element, aus: list, stil: str | None = None, ebene: int = 1) -> None:
+        """Liste mit ihren Absätzen und Unterlisten einlesen."""
         stil = node.get(_q("text:style-name")) or stil
         for item in node:
             if item.tag not in (_q("text:list-item"), _q("text:list-header")):
@@ -308,6 +320,7 @@ class _DokLeser(_Leser):
 
     # ---- Tabellen ----
     def _tabelle(self, node: ET.Element) -> Tabelle:
+        """Tabelle mit Zeilen, Zellen und verbundenen Zellen einlesen."""
         zeilen_tags = {_q("table:table-row")}
         zeilen_gruppen = {_q("table:table-rows"), _q("table:table-header-rows"), _q("table:table-row-group")}
         spalten_gruppen = {_q("table:table-columns"), _q("table:table-header-columns"), _q("table:table-column-group")}
@@ -315,6 +328,7 @@ class _DokLeser(_Leser):
         breiten: list[float] = []
 
         def sammeln(element: ET.Element) -> None:
+            """Zeilen der Tabelle einschließlich Gruppen sammeln."""
             for kind in element:
                 if kind.tag in zeilen_tags:
                     zeilen.extend([kind] * self._repeat(kind, "table:number-rows-repeated"))
@@ -370,6 +384,7 @@ class _DokLeser(_Leser):
         return Tabelle(self.dok.neue_id(), gitter, spaltenbreiten, [0.0] * len(gitter), format)
 
     def dokument(self):
+        """Gesamtes Dokument aus dem Textkörper aufbauen."""
         body = self.inhalt.find(f"{_q('office:body')}/{_q('office:text')}")
         if body is None:
             raise DocumentIOError("Die Datei ist kein OpenDocument-Text (ODT) oder beschädigt.")
@@ -388,6 +403,7 @@ class _DokLeser(_Leser):
             gruppen = [g for g in gruppen if g]
 
         def ordnen(bloecke: list) -> list:
+            """Blöcke zu Abschnitten und Inhalten ordnen."""
             ordnung: list = []
             for b in bloecke:
                 if isinstance(b, Tabelle) and (not ordnung or isinstance(ordnung[-1], Tabelle)):

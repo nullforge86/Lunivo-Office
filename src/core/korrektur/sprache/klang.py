@@ -10,6 +10,7 @@ _KLANGTAFEL = None
 
 
 def _klangtafel():
+    """Klangtafel (Wörter nach Klangcode) beim ersten Gebrauch aufbauen."""
     global _KLANGTAFEL
     if _KLANGTAFEL is None:
         _KLANGTAFEL = {}
@@ -23,10 +24,12 @@ def _klangtafel():
 
 
 def _gewicht(w, k):
+    """Gewicht eines Vorschlags: Abstand, häufige Wörter bevorzugt."""
     return abstand(w, k) - (2 if k in HAEUFIG else 0)
 
 
 def klingt_wie(wort, hoechstens=15):
+    """Wörter, die wie das Wort klingen, höchstens ``hoechstens`` Stück."""
     w = str(wort).lower()
     if len(w) < 4 or not lade_woerter():
         return []
@@ -40,6 +43,7 @@ def klingt_wie(wort, hoechstens=15):
 
 
 def _rang(w, k, eigen, klang_gleich):
+    """Sortierrang eines Vorschlags; das eigene Wort zuerst."""
     if k == eigen:
         return -1
     if k in klang_gleich and k in HAEUFIG:
@@ -64,6 +68,7 @@ def _treffer_sammeln(w, woerter, gelernt):
 
 
 def vorschlaege_fuer(wort, hoechstens=6, gelernt=None):
+    """Vorschläge für ein falsch geschriebenes Wort aus Klang und Schreibähnlichkeit."""
     woerter = lade_woerter()
     if not woerter:
         return []
@@ -76,6 +81,7 @@ def vorschlaege_fuer(wort, hoechstens=6, gelernt=None):
 
     def klang_vorn(k):
         # Wer so schreibt, wie er hört, meint meist das gleich klingende Wort — vor dem, das nur einen Buchstaben abweicht.
+        """Rang: gleich klingende nahe Wörter vorn."""
         return 0 if k in klang_gleich and abstand(w, k) <= klang_nah else 1
 
     treffer.sort(key=lambda k: (_rang(w, k, eigen, klang_gleich), klang_vorn(k), _gewicht(w, k),

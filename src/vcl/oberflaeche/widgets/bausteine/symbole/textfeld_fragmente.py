@@ -11,6 +11,7 @@ from typing import Iterator
 
 
 def absatz_fragmente(block) -> Iterator:
+    """Textfragmente eines Blocks."""
     it = block.begin()
     while not it.atEnd():
         f = it.fragment()

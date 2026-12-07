@@ -56,6 +56,7 @@ def raster_bild(breite_px: float, hoehe_px: float, erzeuge, grund: tuple = (255,
 
 
 def _leer(w: int, h: int) -> QImage:
+    """Durchsichtiges Bild in der Größe."""
     img = QImage(w, h, QImage.Format_ARGB32)
     img.fill(Qt.transparent)
     return img

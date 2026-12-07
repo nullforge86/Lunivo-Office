@@ -48,6 +48,7 @@ def art_symbol(sym: str, px: int = 22) -> QIcon:
     return symbole.symbolbild(namen.get(sym, "chart-column"), px)
 
 class DiagrammDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl eines Diagramms."""
     def __init__(self, parent, vorhanden: dict | None = None):
         """``vorhanden``: Daten eines vorhandenen Diagramms (Diagrammart, Titel, Rubriken, Reihen, Kombination) — dann öffnet das Fenster damit."""
         super().__init__(parent)
@@ -108,6 +109,7 @@ class DiagrammDialog(PanelFaehig, QDialog):
 
     # ---- Kombinationstabelle ----------------------------------------------------------------------------------------------
     def _kombi_tabelle(self) -> QWidget:
+        """Einstellungen je Reihe für Verbunddiagramme."""
         w = QWidget(); v = _spalte("oben", w)
         v.addWidget(QLabel("Kombinationsdiagramme erstellen."))
         self._kombi_rahmen = rahmen_baustein("panel")
@@ -143,6 +145,7 @@ class DiagrammDialog(PanelFaehig, QDialog):
             self._kombi_felder.append((lab, box, kasten))
 
     def _kombi_geaendert(self, *_):
+        """Verbundeinstellungen übernehmen."""
         self.kombi = [(box.currentData(), kasten.isChecked()) for _l, box, kasten in self._kombi_felder]
         if self.untertyp != "kombi_eigen":
             self.untertyp = "kombi_eigen"
@@ -175,6 +178,7 @@ class DiagrammDialog(PanelFaehig, QDialog):
 
     # ---- Auswahl --------------------------------------------------------------------------------------------------------
     def _gruppe(self, zeile: int) -> None:
+        """Diagrammgruppe wechseln."""
         vorlagen = zeile == self._vorlagen_zeile
         self.seite.setVisible(not vorlagen); self.vorlagen_seite.setVisible(vorlagen)
         self._ok.setEnabled(not vorlagen); self._daten_knopf.setEnabled(not vorlagen)
@@ -203,14 +207,17 @@ class DiagrammDialog(PanelFaehig, QDialog):
             self._waehle(vorher)
 
     def _beispiel_laden(self, untertyp: str) -> None:
+        """Beispieldaten des Untertyps laden."""
         self.titel_text, kat, reihen = D.beispiel(untertyp)
         self.kategorien, self.reihen = list(kat), {k: list(w) for k, w in reihen.items()}
 
     def _vorlagen_hinweis(self) -> None:
+        """Hinweis zu eigenen Vorlagen."""
         from PySide6.QtWidgets import QMessageBox
         QMessageBox.information(self, "Vorlagen verwalten", "Es sind noch keine eigenen Diagrammvorlagen gespeichert.")
 
     def _waehle(self, untertyp: str) -> None:
+        """Untertyp wählen."""
         if not self._daten_geaendert and untertyp != self.untertyp:
             self._beispiel_laden(untertyp)
         self.untertyp = untertyp
@@ -222,9 +229,11 @@ class DiagrammDialog(PanelFaehig, QDialog):
         self.aktualisieren()
 
     def _daten(self) -> None:
+        """Datendialog öffnen."""
         d = DiagrammDatenDialog(self, self.titel_text, self.kategorien, self.reihen)
 
         def fertig():
+            """Daten übernehmen."""
             self.titel_text, self.kategorien, self.reihen = d.daten()
             self._daten_geaendert = True
             self.kombi = self.kombi[:len(self.reihen)]
@@ -233,13 +242,16 @@ class DiagrammDialog(PanelFaehig, QDialog):
 
     # ---- Ergebnis -------------------------------------------------------------------------------------------------------
     def _ist_kombi(self) -> bool:
+        """Wahr bei einem Verbunddiagramm."""
         return self.untertyp == "kombination" or self.untertyp.startswith("kombi_")
 
     def bild(self, breite: int = 640, hoehe: int = 400):
+        """Diagramm als Bild."""
         return D.bild(self.untertyp, self.titel_text, self.kategorien, self.reihen, breite, hoehe,
                       kombi=self.kombi if self._ist_kombi() else None)
 
     def daten(self) -> dict:
+        """Daten des gewählten Diagramms."""
         if self.arten.currentRow() == self._vorlagen_zeile:
             return {}
         d = {"art": self.untertyp, "titel": self.titel_text, "kategorien": self.kategorien, "reihen": self.reihen}
@@ -250,6 +262,7 @@ class DiagrammDialog(PanelFaehig, QDialog):
         return d
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         b = self._vorschau_breite
         r = max(b, 420)                                                      # schmal: groß zeichnen und verkleinern, damit Beschriftungen lesbar bleiben
         pm = QPixmap.fromImage(self.bild(r, int(r * 0.58)))

@@ -14,15 +14,18 @@ from .anschluss import bibliothek, bibliothek_merken, schemas_anfuegen, vorlage_
 
 
 def aktionen(seite) -> dict[str, Callable]:
+    """Zuordnung der Knöpfe zu ihren Aktionen."""
     return {"oeffnen": partial(_oeffnen, seite)}
 
 
 def _oeffnen(seite) -> None:
+    """Vorlagen und Schemata öffnen und nachführen."""
     _vorlagen_und_schemas(seite)
     seite.aktualisieren()
 
 
 def _vorlagen_und_schemas(seite) -> None:
+    """Dialog „Vorlagen und Add-Ins“."""
     fenster, ed = seite.fenster, seite.fenster.current_editor()
     if ed is None:
         return

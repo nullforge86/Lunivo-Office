@@ -37,12 +37,14 @@ def _linien_icon(art: str, form: str, groesse: QSize = QSize(*GROESSE_TEXTEFFEKT
 
 
 class TexteffektPanel(QWidget):
+    """Panel für Texteffekte: Füllung, Kontur und Effekte."""
     TITEL = ("Textfüllung und -kontur", "Effekte")                  # die Reiter; ein Objekt-Panel (objektformat_panel.py) setzt eigene
     """Der Inhalt von „Texteffekte formatieren“ als eigenes Widget: Reiter, Abschnitte, Regler. Es steckt im Fenster ``TexteffektDialog`` und in der rechten
     Seitenleiste. ``geaendert(werte)`` kommt bei jeder Änderung durch den Benutzer (nicht bei ``setze``), damit die Seitenleiste sofort anwenden kann."""
     geaendert = Signal(dict)
 
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut TexteffektPanel auf."""
         super().__init__(parent)
         w = {**T.EFFEKT, **(werte or {})}
         self._fx = {k: dict(w[k]) for k in ("verlauf", "kontur_verlauf", "schatten", "reflektion", "leuchten", "d3") if w.get(k)}
@@ -57,6 +59,7 @@ class TexteffektPanel(QWidget):
 
     @staticmethod
     def _scroll(seite: QWidget) -> QWidget:
+        """Seite in einen Rollbereich setzen."""
         from PySide6.QtWidgets import QFrame
         sa = QScrollArea(); sa.setWidgetResizable(True); sa.setFrameShape(QFrame.NoFrame); sa.setWidget(seite)
         sa.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)           # nie seitlich rollen: die Breite der Seitenleiste bleibt
@@ -64,6 +67,7 @@ class TexteffektPanel(QWidget):
         lay = seite.layout()
         if lay is not None:                                               # die senkrechte Leiste klebt nicht am Inhalt: rechts bleibt ein Abstand, solange sie da ist
             def luft(_lo=0, hi=0, lay=lay) -> None:
+                """Abstand zur Bildlaufleiste setzen."""
                 r = 18 if hi > 0 else 10               # immer ein Abstand zum rechten Rand der Seitenleiste, mit senkrechter Leiste mehr
                 if lay.contentsMargins().right() != r:
                     m = lay.contentsMargins(); lay.setContentsMargins(m.left(), m.top(), r, m.bottom())
@@ -73,10 +77,12 @@ class TexteffektPanel(QWidget):
 
     @staticmethod
     def _tab_icon(t: str, unterstrichen: bool) -> QIcon:
+        """Symbol des Reiters."""
         return symbole.symbolbild("baseline" if unterstrichen else "sparkles", ICON_NORMAL)
 
     # ---- Seite 1: Füllung und Kontur
     def _seite_fuellung(self, w: dict) -> QWidget:
+        """Reiter Füllung und Kontur."""
         seite = QWidget(); v = _spalte("abschnitt", seite)
         self.fuell_farbe_kopf = FarbFeld(w["farbe"], "Füllfarbe", keine_text="Keine Füllung", verlauf=True)
         self.fuell_farbe_kopf.setMinimumWidth(0)
@@ -148,6 +154,7 @@ class TexteffektPanel(QWidget):
         self._neu()
 
     def _linien_auswahl(self) -> None:
+        """Menü der Linienarten."""
         m = VoreinstellungMenue(self, keine=("Keine Linie", None), kachel=QSize(*GROESSE_TEXTEFFEKT_LINIENART_BILD))
         m._kopf("Keine Linie")
         eintraege = [(f"{art}|{form}|{br}", _linien_icon(art, form), f"{T.KONTUR_ARTEN[art][0]}, {dict(T.KONTUR_FORMEN)[form]}, {br} pt")
@@ -157,6 +164,7 @@ class TexteffektPanel(QWidget):
         self._menue_zeigen(m, self.linie_knopf)
 
     def _linie_gewaehlt(self, schluessel: str) -> None:
+        """Gewählte Linie übernehmen."""
         if not schluessel:
             self.k_keine.setChecked(True); return
         art, form, br = schluessel.split("|")
@@ -165,10 +173,12 @@ class TexteffektPanel(QWidget):
 
     # ---- Seite 2: Effekte
     def _voreinstellungs_knopf(self, text: str = "Keine") -> QPushButton:
+        """Knopf für Voreinstellungen."""
         k = knopf("standard", text); k.setMinimumWidth(0)
         return k
 
     def _seite_effekte(self, w: dict) -> QWidget:
+        """Reiter Effekte."""
         seite = QWidget(); v = _spalte("abschnitt", seite)
         # Schatten
         self.schatten_knopf = self._voreinstellungs_knopf()
@@ -234,19 +244,23 @@ class TexteffektPanel(QWidget):
 
     @staticmethod
     def _zweier(*teile: QWidget) -> QWidget:
+        """Zeile für zwei Elemente."""
         w = QWidget(); h = _reihe("inhalt", w)
         for i, t in enumerate(teile):
             h.addWidget(t, 1 if i in (0, len(teile) - 1) else 0)
         return w
 
     def _d3_zuruecksetzen(self) -> None:
+        """3D-Werte zurücksetzen."""
         self.d_tiefe.setValue(0); self.d_kontur.setValue(0); self.d_winkel.setValue(0)
         self.d_tiefe_f.setFarbe(Farbe.GRAU); self.d_kontur_f.setFarbe(Farbe.TINTE); self._setze_material("matt", "neutral")
 
     def _menue_zeigen(self, m: VoreinstellungMenue, knopf: QPushButton) -> None:
+        """Menü unter dem Knopf öffnen."""
         m.exec(knopf.mapToGlobal(knopf.rect().bottomLeft()))
 
     def _schatten_auswahl(self) -> None:
+        """Menü der Schatten."""
         m = VoreinstellungMenue(self, keine=("Kein Schatten", XV.voreinstellung_icon({})))
         vor = X.schatten_vorgaben()
         for abschnitt in ("Außen", "Innen", "Perspektive"):
@@ -255,6 +269,7 @@ class TexteffektPanel(QWidget):
         self._menue_zeigen(m, self.schatten_knopf)
 
     def _refl_auswahl(self) -> None:
+        """Menü der Spiegelungen."""
         m = VoreinstellungMenue(self, keine=("Keine Spiegelung", XV.voreinstellung_icon({})))
         vor = X.reflektion_vorgaben()
         m.abschnitt("Spiegelungsvarianten", [(str(i), XV.voreinstellung_icon({"reflektion": r}, text="A"), n) for i, (n, r) in enumerate(vor)], 3)
@@ -262,6 +277,7 @@ class TexteffektPanel(QWidget):
         self._menue_zeigen(m, self.refl_knopf)
 
     def _leucht_auswahl(self) -> None:
+        """Menü der Leuchteffekte."""
         m = VoreinstellungMenue(self, keine=("Kein Leuchteffekt", XV.voreinstellung_icon({})))
         vor = X.leuchten_vorgaben()
         m.abschnitt("Leuchtvarianten", [(str(i), XV.voreinstellung_icon({"leuchten": g}), n) for i, (n, g) in enumerate(vor)], 6)
@@ -269,18 +285,21 @@ class TexteffektPanel(QWidget):
         self._menue_zeigen(m, self.leucht_knopf)
 
     def _material_auswahl(self) -> None:
+        """Menü der Materialien."""
         m = VoreinstellungMenue(self, keine=None)
         m.abschnitt("Material", [(k, XV.voreinstellung_icon({"d3": {"tiefe": 4, "tiefe_farbe": Farbe.GRAU, "material": k}}), n) for k, n in wordart_materialien()], 3)
         m.gewaehlt.connect(lambda k: self._setze_material(k, None))
         self._menue_zeigen(m, self.d_material)
 
     def _licht_auswahl(self) -> None:
+        """Menü der Beleuchtungen."""
         m = VoreinstellungMenue(self, keine=None)
         m.abschnitt("Beleuchtung", [(k, XV.voreinstellung_icon({"d3": {"tiefe": 4, "tiefe_farbe": Farbe.GRAU, "beleuchtung": k}}), n) for k, n in wordart_beleuchtungen()], 3)
         m.gewaehlt.connect(lambda k: self._setze_material(None, k))
         self._menue_zeigen(m, self.d_licht)
 
     def _setze_material(self, material: str | None, licht: str | None) -> None:
+        """Material und Licht setzen."""
         if material:
             self._material = material; self.d_material.setText(dict(wordart_materialien())[material])
         if licht:
@@ -299,6 +318,7 @@ class TexteffektPanel(QWidget):
         self._neu()
 
     def _teil_in_regler(self, name: str) -> None:
+        """Werte eines Effekts in die Regler laden."""
         t = self._fx.get(name)
         if name == "schatten":
             t = t or {"farbe": Farbe.SCHWARZ, "transparenz": 50, "groesse": 100, "weich": 3, "abstand": 4, "winkel": 45}
@@ -321,12 +341,14 @@ class TexteffektPanel(QWidget):
             self._stumm = alt
 
     def _setze(self, w: dict) -> None:
+        """Alle Werte in die Felder laden."""
         self._fx = {k: dict(w[k]) for k in ("verlauf", "kontur_verlauf", "schatten", "reflektion", "leuchten", "d3") if w.get(k)}
         self._setze_fuellung(w)
         self._setze_effekte(w)
         self._neu()
 
     def _setze_fuellung(self, w: dict) -> None:
+        """Füllung und Kontur in die Felder laden."""
         for r in (self.r_keine, self.r_farbe, self.r_verlauf, self.k_keine, self.k_linie, self.k_verlauf):
             r.blockSignals(True)
         verl = "verlauf" in self._fx or w["fuell"] == "verlauf"
@@ -344,6 +366,7 @@ class TexteffektPanel(QWidget):
         self.k_art.setCurrentIndex(max(0, self.k_art.findData(w["kontur_art"]))); self.k_form.setCurrentIndex(max(0, self.k_form.findData(w.get("kontur_form", "einfach"))))
 
     def _setze_effekte(self, w: dict) -> None:
+        """Effekte in die Felder laden."""
         for n in ("schatten", "reflektion", "leuchten"):
             self._teil_in_regler(n)
         d = self._fx.get("d3", {})
@@ -354,6 +377,7 @@ class TexteffektPanel(QWidget):
             k.setText("Vorhanden" if n in self._fx else "Keine")
 
     def werte(self) -> dict:
+        """Alle Einstellungen."""
         w, fx = self._werte_fuellung()
         fx.update(self._werte_effekte())
         w.update(fx)
@@ -409,6 +433,7 @@ class TexteffektPanel(QWidget):
             a.updateGeometry()
 
     def _neu(self, *_) -> None:
+        """Sichtbarkeit anpassen und Änderung melden."""
         self._sichtbar()
         if not self._stumm:
             QTimer.singleShot(0, self._melden)
@@ -416,6 +441,7 @@ class TexteffektPanel(QWidget):
             self.linie_knopf.setText("Keine" if self.k_keine.isChecked() else T.KONTUR_ARTEN[self.k_art.currentData()][0])
 
     def _melden(self) -> None:
+        """Änderung melden."""
         try:
             if not self._stumm:
                 self.geaendert.emit(self.werte())
@@ -423,6 +449,7 @@ class TexteffektPanel(QWidget):
             pass
 
     def _male(self, p: QPainter, rect) -> None:
+        """Vorschau zeichnen."""
         w = self.werte()
         f = QFont(SANS); f.setPixelSize(SCHRIFT_TEXTEFFEKT_VORSCHAU_PX); f.setBold(True)
         face = QColor(*DURCHSICHTIG) if w["fuell"] == "keine" else QColor(w["farbe"] or Farbe.TINTE_DUNKEL)

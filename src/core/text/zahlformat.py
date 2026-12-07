@@ -25,6 +25,7 @@ def _buchstaben(n: int) -> str:
 
 
 def _unter_tausend(n: int) -> str:
+    """Zahl unter 1000 als deutsches Zahlwort."""
     h, r = divmod(n, 100)
     s = (_EINER[h] + "hundert") if h else ""
     if r < 20:

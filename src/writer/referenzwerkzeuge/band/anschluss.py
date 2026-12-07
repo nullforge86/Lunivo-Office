@@ -8,6 +8,7 @@ from framework.ereignisse import Melder
 
 
 class VerweiseAnschluss:
+    """Anbindung des Verweise-Bandes an die Befehle."""
     def _vw(self) -> VerweiseBefehle | None:
         """Die Befehle des Farmworks für den aktuellen Editor (``None`` ohne Dokument)."""
         editor = self.ed
@@ -19,4 +20,5 @@ class VerweiseAnschluss:
         return VerweiseBefehle(editor.kennung, self.w.settings, self._vw_melder)
 
     def _vw_meldung(self, e: Ereignis) -> None:
+        """Meldung in der Statuszeile zeigen."""
         self.w.statusBar().showMessage(e.text, e.daten.get("dauer_ms", 4000))

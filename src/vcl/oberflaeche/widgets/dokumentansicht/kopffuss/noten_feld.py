@@ -12,9 +12,11 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import HOEHE_NOTENFELD
 
 
 class _Eingabe(QPlainTextEdit):
+    """Eingabefeld einer Note."""
     fertig = Signal()
 
     def keyPressEvent(self, e) -> None:
+        """Reagiert auf Tastendrücke."""
         if e.key() == Qt.Key_Escape:
             self.fertig.emit()
             return
@@ -26,6 +28,7 @@ class NotenFeld(PanelRahmen):
     geaendert = Signal()
 
     def __init__(self, get_editor):
+        """Baut NotenFeld auf."""
         super().__init__("Fußnote")
         self.get_editor = get_editor
         self._art, self._nid = "f", 0
@@ -41,6 +44,7 @@ class NotenFeld(PanelRahmen):
         self.hide()
 
     def oeffnen(self, art: str, nid: int) -> None:
+        """Note zum Bearbeiten öffnen."""
         ed = self.get_editor()
         if ed is None:
             return
@@ -56,6 +60,7 @@ class NotenFeld(PanelRahmen):
         self.eingabe.moveCursor(self.eingabe.textCursor().MoveOperation.End)
 
     def _getippt(self) -> None:
+        """Eingabe in die Note übernehmen."""
         ed = self.get_editor()
         if self._lade or ed is None or self._nid not in ed.noten[self._art]:
             return
@@ -63,6 +68,7 @@ class NotenFeld(PanelRahmen):
         self.geaendert.emit()
 
     def zumachen(self) -> None:
+        """Feld schließen."""
         self.hide()
         ed = self.get_editor()
         if ed is not None:

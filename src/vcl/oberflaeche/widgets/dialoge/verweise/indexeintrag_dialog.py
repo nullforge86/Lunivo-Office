@@ -26,11 +26,13 @@ class IndexeintragDialog(PanelFaehig, QDialog):
     markieren = Signal(object, bool)
 
     def __init__(self, parent=None, vorschlag: str = "", marken: list[str] | None = None, auswahl: bool = False):
+        """Baut IndexeintragDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Indexeintrag festlegen")
         v = _spalte("standard", self)
 
         def feld(name, text=""):
+            """Benanntes Eingabefeld."""
             return zeilenfeld("standard", text, name=name)
         g = FormularGitter()                                                   # breit: zwei Paare nebeneinander wie die Vorlage; schmal: untereinander
         g.breit(abschnittstitel("Index"))
@@ -65,15 +67,18 @@ class IndexeintragDialog(PanelFaehig, QDialog):
         self._auffrischen()
 
     def eintrag(self):
+        """Indexeintrag aus den Feldern."""
         return index_eintrag(self.haupt.text().strip(), self.unter.text().strip(), self.lesung.text().strip(), self.lesung_unter.text().strip(),
                             siehe=self.siehe.text().strip() if self.r_siehe.isChecked() else "",
                             marke=self.marke.currentText() if self.r_bereich.isChecked() else "",
                             fett=self.fett.isChecked(), kursiv=self.kursiv.isChecked())
 
     def _melden(self, alle: bool) -> None:
+        """Markieren melden."""
         self.markieren.emit(self.eintrag(), alle)
 
     def _auffrischen(self) -> None:
+        """Felder je nach Option freigeben."""
         self.siehe.setEnabled(self.r_siehe.isChecked())
         bereich = self.r_bereich.isChecked() and self.marke.count() > 0
         self.marke.setEnabled(bereich); self.marke_titel.setEnabled(bereich)

@@ -1,3 +1,4 @@
+"""Bedienfunktionen für Formen."""
 from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QRectF
@@ -30,6 +31,7 @@ def form_aendern(ed, **felder) -> bool:
 
 
 def vorlage(ed, name: str) -> bool:
+    """Formvorlage auf die gewählte Form anwenden."""
     for n, fu, li, st in vorlagen():
         if n == name:
             return form_aendern(ed, fuell=fu, linie=li, strich=st)
@@ -57,6 +59,7 @@ def gruppieren(ed) -> str:
 
 
 def gruppe_aufheben(ed) -> str:
+    """Gewählte Gruppe auflösen."""
     g = ed.inline_gewaehlt()
     if g is None:
         return "Keine Gruppe ausgewählt."

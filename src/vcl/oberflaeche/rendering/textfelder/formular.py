@@ -1,3 +1,4 @@
+"""Bedienung der Formularfelder beim Ausfüllen."""
 from __future__ import annotations
 import writer.funktionen.objekte as FW
 from writer.funktionen.objekte import formular_datumsformat, Feldbeschreibung, meta  # noqa: F401  (Namen der Oberfläche)
@@ -14,6 +15,7 @@ def alle_zuruecksetzen(ed) -> int:
     zahl = [0]
 
     def f() -> bool:
+        """Alle Formularfelder zurücksetzen."""
         zahl[0] = FW.alle_zuruecksetzen(ed.kennung)
         return True
     ed.ansicht._befehl(f)
@@ -30,6 +32,7 @@ def schattierung_setzen(ed, an: bool) -> int:
     zahl = [0]
 
     def f() -> bool:
+        """Schattierung der Formularfelder setzen."""
         zahl[0] = FW.schattierung_setzen(ed.kennung, an)
         return True
     ed.ansicht._befehl(f)
@@ -56,18 +59,22 @@ def nur_formulardaten(kennung: int) -> int:
 
 
 def wert_von(ed, v: int, e: int) -> str:
+    """Wert des Formularfelds."""
     return FW.wert_von(ed.kennung, v, e)
 
 
 def _ersetzen(ed, v: int, e: int, m: Feldbeschreibung, text: str, leer: bool = False) -> None:
+    """Inhalt des Feldes ersetzen."""
     ed.ansicht._befehl(lambda: FW.ersetzen(ed.kennung, v, e, m, text, leer))
 
 
 def _ist_leer(ed, pos: int) -> bool:
+    """Wahr, wenn das Feld leer ist."""
     return FW.ist_leer(ed.kennung, pos)
 
 
 def _klick_kasten(ed, v: int, e: int, m: Feldbeschreibung, fenster) -> None:
+    """Kontrollkästchen beim Klick umschalten."""
     ed.ansicht._befehl(lambda: FW.kasten_umschalten(ed.kennung, v, e, m))
 
 
@@ -89,6 +96,7 @@ class _Eingabe:
 
     @staticmethod
     def getDatum(eltern, titel, frage="Datum:", datum=None):
+        """Datum beim Benutzer abfragen."""
         from PySide6.QtCore import QDate
         from PySide6.QtWidgets import QInputDialog
         text, ok = QInputDialog.getText(eltern, titel, frage, text=(datum or QDate.currentDate()).toString(formular_datumsformat()))
@@ -97,6 +105,7 @@ class _Eingabe:
 
     @staticmethod
     def getText(eltern, titel, frage, text="", kennwort=False):
+        """Text beim Benutzer abfragen."""
         from PySide6.QtWidgets import QInputDialog
         return QInputDialog.getText(eltern, titel, frage, text=text)
 
@@ -115,11 +124,13 @@ eingabe_anbieter = _Eingabe
 
 
 def _klick_auswahl(ed, v: int, e: int, m: Feldbeschreibung, fenster) -> None:
+    """Auswahlliste des Feldes anzeigen."""
     from PySide6.QtGui import QCursor
     eingabe_anbieter.zeigeAuswahl(ed.ansicht, m.optionen, QCursor.pos(), lambda o: _ersetzen(ed, v, e, m, o))
 
 
 def _klick_datum(ed, v: int, e: int, m: Feldbeschreibung, fenster) -> None:
+    """Datumsauswahl des Feldes öffnen."""
     from PySide6.QtCore import QDate
     aktuell = QDate.fromString(wert_von(ed, v, e), formular_datumsformat())
     tag, ok = eingabe_anbieter.getDatum(fenster or ed.ansicht.window(), m.name or "Datum", "Datum:", aktuell)
@@ -128,6 +139,7 @@ def _klick_datum(ed, v: int, e: int, m: Feldbeschreibung, fenster) -> None:
 
 
 def _klick_text(ed, v: int, e: int, m: Feldbeschreibung, fenster) -> None:
+    """Texteingabe des Feldes öffnen."""
     alt = "" if _ist_leer(ed, v) else wert_von(ed, v, e)
     t, ok = eingabe_anbieter.getText(fenster or ed.ansicht.window(), m.name or "Textfeld", m.name or "Wert:", text=alt)
     if not ok:

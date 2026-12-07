@@ -1,3 +1,4 @@
+"""Darstellung frei verankerter Bilder."""
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage, QPainter

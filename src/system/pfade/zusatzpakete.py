@@ -33,6 +33,7 @@ class Zusatzpaket:
 
     @property
     def vorhanden(self) -> bool:
+        """Wahr, wenn das Zusatzpaket an mindestens einem Ort gefunden wurde."""
         return bool(self.fundorte)
 
 
@@ -42,6 +43,7 @@ def _zusatzwurzeln() -> list[str]:
 
 
 def _suchorte(paket: str) -> list[str]:
+    """Orte, an denen ein Zusatzpaket liegen kann: Benutzerdaten und Programmordner."""
     benutzer = os.path.join(benutzerorte.daten_basis(), "lunivo-office", paket)
     programm = os.path.join(ressourcen_pfade.PROGRAMMORDNER, paket)
     return [benutzer, programm] + [os.path.join(o, paket) for o in _zusatzwurzeln()]
@@ -67,6 +69,7 @@ def piper_dirs() -> list[str]:
 
 
 def _inhalt(ordner: str) -> list[str]:
+    """Dateinamen im Ordner; leer, wenn er nicht lesbar ist."""
     try:
         return os.listdir(ordner)
     except OSError:
@@ -74,6 +77,7 @@ def _inhalt(ordner: str) -> list[str]:
 
 
 def _mit_endung(ordner: str, endungen: tuple[str, ...]) -> bool:
+    """Wahr, wenn der Ordner eine Datei mit einer der Endungen enthält."""
     return any(name.lower().endswith(endungen) for name in _inhalt(ordner))
 
 

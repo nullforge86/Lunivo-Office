@@ -6,6 +6,7 @@ from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_stil
 
 
 def lade_json(settings, key: str, standard):
+    """JSON-Einstellung laden, sonst Standardwert."""
     try:
         v = json.loads(settings.get(key, "") or "null")
         return standard if v is None else v

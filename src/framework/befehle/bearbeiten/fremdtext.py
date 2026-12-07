@@ -20,6 +20,7 @@ def _fremde_bloecke(s, fremd) -> list:
     namen: dict = {}
 
     def absatz(a):
+        """Absatz einer fremden Datei übernehmen, mit seiner Liste."""
         if a.liste_id is not None:
             if a.liste_id not in listen:
                 d = fremd.listen.get(a.liste_id)
@@ -33,6 +34,7 @@ def _fremde_bloecke(s, fremd) -> list:
                 x.ressource = namen[x.ressource]
 
     def lauf(liste):
+        """Blöcke einer fremden Datei durchgehen und übernehmen."""
         for b in liste:
             if isinstance(b, Absatz):
                 absatz(b)
@@ -60,6 +62,7 @@ def fremddatei_laden(pfad: str) -> tuple[int, tuple[str, ...]]:
 
 
 def fremddatei_verwerfen(nummer: int) -> None:
+    """Geladene fremde Datei freigeben."""
     _GELADEN.pop(nummer, None)
 
 

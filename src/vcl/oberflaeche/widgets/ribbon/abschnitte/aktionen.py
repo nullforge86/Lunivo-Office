@@ -5,32 +5,39 @@ from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster
 
 
 class AbschnitteAktionen:
+    """Bedienaktionen des Reiters „Abschnitte“."""
     ABSCHNITT_ART = {"NextPage": "naechste", "Continuous": "fortlaufend", "EvenPage": "gerade", "OddPage": "ungerade"}
 
     def abschnittsumbruch(self, k=None, art="NextPage"):
+        """Bedienaktion »abschnittsumbruch«."""
         if not self.ed:
             return
         nr = self.ed.abschnitt_einfuegen(self.ABSCHNITT_ART.get(art, "naechste"))
         self.w.statusBar().showMessage(f"Abschnitt {nr + 1} beginnt hier (Einrichtung wie der vorige; Orientierung, Größe, Ränder gelten für den Abschnitt der Schreibmarke).", 7000)
 
     def abschnittLoeschen(self, k=None):
+        """Bedienaktion »abschnitt Loeschen«."""
         if self.ed:
             ok = self.ed.abschnitt_entfernen()
             self.w.statusBar().showMessage("Abschnittsumbruch entfernt — die beiden Abschnitte sind einer (mit der Einrichtung des früheren)."
                                            if ok else "Das Dokument hat nur einen Abschnitt.", 6000)
 
     def abschnittVorher(self, k=None):
+        """Bedienaktion »abschnitt Vorher«."""
         if self.ed:
             self.ed.abschnitt_gehe(self.ed.abschnitt_nr() - 1)
 
     def abschnittNaechster(self, k=None):
+        """Bedienaktion »abschnitt Naechster«."""
         if self.ed:
             self.ed.abschnitt_gehe(self.ed.abschnitt_nr() + 1)
 
     def abschnittNavigation(self, k=None):
+        """Bedienaktion »abschnitt Navigation«."""
         self.geheZu(k, "Abschnitt")
 
     def abschnittEinstellungen(self, k=None):
+        """Bedienaktion »abschnitt Einstellungen«."""
         t = self.w.current_tab()
         if not t:
             return

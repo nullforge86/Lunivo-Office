@@ -31,17 +31,20 @@ def kurz(text: str) -> str:
 
 
 def farbe_je_art() -> dict:
+    """Farbe je Fundart."""
     return {"fehler": Farbe.ORANGE, "tipp": Farbe.AUSWAHL, "hinweis": Farbe.GRAU}
 
 
 # Marke oben auf der Karte: Schrift, Hintergrund (nach der Vorlage der ersten Fassung)
 def _marken() -> dict:
+    """Beschriftung und Farben der Marken."""
     return {"fehler": ("SICHER FALSCH", Farbe.WARNUNG_HELL, Farbe.TINTE_DUNKEL), "tipp": ("KOMMT DRAUF AN", Farbe.AKZENT, Farbe.AUF_AKZENT),
             "hinweis": ("NUR ZUM NACHDENKEN", Farbe.GRAU, Farbe.AUF_AKZENT),
             "ki": ("KI-VORSCHLAG", Farbe.AKZENT_HELL, Farbe.TINTE_DUNKEL)}   # dunkle Schrift auf Hellblau: Kontrast ca. 5 : 1
 
 
 def marke(art: str, quelle: str = "") -> QLabel:
+    """Marke eines Funds."""
     marken = _marken()
     text, grund, schrift = marken["ki"] if quelle == "ki" else marken.get(art, marken["hinweis"])
     m = QLabel(text)
@@ -50,7 +53,9 @@ def marke(art: str, quelle: str = "") -> QLabel:
 
 
 class FundKarte(QFrame):
+    """Karte eines Funds der Schreibhilfe."""
     def __init__(self, fund, assistent, parent=None, dienst=None):
+        """Baut FundKarte auf."""
         super().__init__(parent)
         self.fund, self.a, self.d = fund, assistent, dienst
         self.setObjectName("FundKarte")
@@ -97,12 +102,14 @@ class FundKarte(QFrame):
         v.addWidget(self.vorschlag_feld)
 
     def _vorschlag_holen(self):
+        """KI-Vorschlag anfordern."""
         self.vorschlag_knopf.setEnabled(False); self.vorschlag_knopf.setText("Die KI schreibt …")
         self.d.satz_vorschlag(self.fund, self._vorschlag_da)
         if not self.d.beschaeftigt:                       # es kam nicht zum Lauf (kein Modell, kein Text): der Knopf bleibt bedienbar
             self.vorschlag_knopf.setEnabled(True); self.vorschlag_knopf.setText("Vorschlag")
 
     def _vorschlag_da(self, v: dict):
+        """Vorschlag anzeigen."""
         try:
             self._v = v
             self.vorschlag_text.setText(v["neu"])
@@ -112,11 +119,13 @@ class FundKarte(QFrame):
             pass
 
     def _annehmen(self):
+        """Vorschlag übernehmen."""
         if self.d.vorschlag_einsetzen(self._v):
             self.d.assistant.gelernt.ki_vermerken(self._v.get("konfidenz", 0.5), True)
             self.a.pruefen(voll=True)                        # der Hinweis verschwindet, wenn der Satz kürzer ist
 
     def _verwerfen(self):
+        """Fund verwerfen."""
         if not self.a.fund_aktuell(self.fund):
             self.d.status.emit("Dieser Fund ist veraltet — die Lernstatistik wurde nicht verändert.")
             self.vorschlag_feld.hide()
@@ -126,6 +135,7 @@ class FundKarte(QFrame):
         self.vorschlag_knopf.setEnabled(True); self.vorschlag_knopf.setText("Vorschlag"); self.vorschlag_knopf.show()
 
     def _zeigen(self):
+        """Fundstelle im Dokument zeigen."""
         if not self.a.fund_aktuell(self.fund):
             return
         ed = self.a.editor
@@ -134,16 +144,20 @@ class FundKarte(QFrame):
             ed.fokus_setzen()
 
     def _hoeren(self):
+        """Text vorlesen."""
         f = self.fund
         lies_vor(f.zeige_neu if f.art != "hinweis" and f.neu else f.zeige_alt)
 
     def mousePressEvent(self, e):
+        """Reagiert auf das Drücken einer Maustaste."""
         self._zeigen()
         super().mousePressEvent(e)
 
 
 class VorschlagKarte(QFrame):
+    """Karte eines Änderungsvorschlags."""
     def __init__(self, v: dict, dienst, panel):
+        """Baut VorschlagKarte auf."""
         super().__init__()
         self.v, self.d, self.p = v, dienst, panel
         self.setObjectName("VorschlagKarte")
@@ -161,6 +175,7 @@ class VorschlagKarte(QFrame):
         lay.addLayout(z)
 
     def _lassen(self):
+        """Vorschlag ablehnen."""
         if not self.d.vorschlag_aktuell(self.v):
             self.d.status.emit("Das Dokument wurde gewechselt oder geändert — der KI-Vorschlag ist veraltet. Die Lernstatistik wurde nicht verändert.")
             self._weg()
@@ -169,17 +184,20 @@ class VorschlagKarte(QFrame):
         self._weg()
 
     def _einsetzen(self):
+        """Vorschlag einsetzen."""
         if self.d.vorschlag_einsetzen(self.v):
             self.d.assistant.gelernt.ki_vermerken(self.v.get("konfidenz", 0.5), True)
             self._weg()
 
     def _weg(self):
+        """Karte entfernen."""
         self.hide(); self.setParent(None); self.deleteLater()
 
 
 class HinweisKarte(QFrame):
     """Antworten, die den Text nicht ersetzen sollen (Zusammenfassung, Analyse)."""
     def __init__(self, titel, text, cent, fenster, panel):
+        """Baut HinweisKarte auf."""
         super().__init__()
         self.text, self.w = text, fenster
         self._editor = fenster.current_editor()
@@ -200,10 +218,12 @@ class HinweisKarte(QFrame):
         lay.addLayout(z)
 
     def _kopieren(self):
+        """Text kopieren."""
         from PySide6.QtWidgets import QApplication
         QApplication.clipboard().setText(self.text)
 
     def _ende(self):
+        """Text am Dokumentende einfügen."""
         e = self.w.current_editor()
         try:
             if (e is None or e is not self._editor or e.kennung != self._dokument
@@ -216,4 +236,5 @@ class HinweisKarte(QFrame):
             self.w.statusBar().showMessage("Das ursprüngliche Dokument ist nicht mehr verfügbar — das Ergebnis wurde nicht eingefügt.", 6000)
 
     def _weg(self):
+        """Karte entfernen."""
         self.hide(); self.setParent(None); self.deleteLater()

@@ -10,8 +10,10 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class AnmerkungenTeil:
+    """Kommentare und nachverfolgte Änderungen im Editor."""
     @property
     def kommentare(self) -> dict:
+        """Kommentare des Dokuments."""
         return _bearbeiten.dok_kommentare(self.kennung)
 
     # ---- Bereiche im Text ------------------------------------------------------------------------------------------------------------------
@@ -22,6 +24,7 @@ class AnmerkungenTeil:
                 for b in bereiche for w in [wert(self._format_bei(b.anker))]]
 
     def _format_bei(self, pos) -> dict:
+        """Zeichenformat an der Position."""
         return _bearbeiten.lauf_format_bei(self.kennung, pos)
 
     def _springe(self, bereiche: list, delta: int):
@@ -43,6 +46,7 @@ class AnmerkungenTeil:
 
     @property
     def markup(self) -> bool:
+        """Wahr, wenn Änderungen angezeigt werden."""
         return _dokumente.markup_an(self.kennung)
 
     def markup_setzen(self, an: bool) -> None:
@@ -50,15 +54,18 @@ class AnmerkungenTeil:
         _dokumente.markup_setzen(self.kennung, bool(an))
 
     def _im_framework_anzeige(self, kennung: int) -> None:
+        """Auf geänderte Anzeige reagieren."""
         if kennung == self.kennung:
             self.ansicht.markup_setzen(_dokumente.markup_an(self.kennung))
             self.zusatzGeaendert.emit()
 
     @property
     def verfolgen(self) -> bool:
+        """Wahr, wenn Änderungen verfolgt werden."""
         return _bearbeiten.nachverfolgen(self.kennung)
 
     def verfolgen_setzen(self, an: bool) -> None:
+        """Nachverfolgung schalten."""
         _bearbeiten.nachverfolgen_setzen(self.kennung, bool(an))
         self.zusatzGeaendert.emit()
 
@@ -76,6 +83,7 @@ class AnmerkungenTeil:
 
     # ---- Kommentare ------------------------------------------------------------------------------------------------------------------------
     def kommentar_bereiche(self) -> list:
+        """Textbereiche der Kommentare."""
         return self._bereiche_offsets(_bearbeiten.dok_bereiche_mit(self.kennung, "kommentar"), lambda f: f.get("kommentar"))
 
     def kommentar_neu(self, text: str):
@@ -84,6 +92,7 @@ class AnmerkungenTeil:
         ergebnis = []
 
         def f() -> bool:
+            """Kommentar einfügen und Kennung merken."""
             kid = _bearbeiten.aenderung_kommentar_einfuegen(self.kennung, text, angaben[0] if angaben else "", angaben[1] if len(angaben) > 1 else "")
             if kid is not None:
                 ergebnis.append(kid)
@@ -94,24 +103,30 @@ class AnmerkungenTeil:
         return ergebnis[0] if ergebnis else None
 
     def kommentar_text_setzen(self, kid: int, text: str) -> None:
+        """Kommentartext ändern."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_kommentar_aendern(self.kennung, kid, text=text))
         self.zusatzGeaendert.emit()
 
     def kommentar_geloest(self, kid: int, geloest: bool) -> None:
+        """Kommentar als erledigt markieren."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_kommentar_aendern(self.kennung, kid, geloest=geloest))
         self.zusatzGeaendert.emit()
 
     def kommentar_loeschen(self, kid: int | None = None) -> None:
+        """Kommentar löschen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_kommentar_loeschen(self.kennung, kid))
         self.zusatzGeaendert.emit()
 
     def kommentare_alle_loeschen(self) -> None:
+        """Alle Kommentare löschen."""
         self.kommentar_loeschen(None)
 
     def kommentar_springen(self, delta: int):
+        """Zum nächsten Kommentar springen."""
         return self._springe(self.kommentar_bereiche(), delta)
 
     def kommentar_am_cursor(self):
+        """Kommentar an der Schreibmarke."""
         p = self.schreibmarke()
         for b in self.kommentar_bereiche():
             if b["von"] <= p <= b["bis"]:
@@ -128,18 +143,22 @@ class AnmerkungenTeil:
         return aus
 
     def aenderung_am_cursor(self):
+        """Änderung an der Schreibmarke."""
         p, q = self.auswahl_grenzen()
         return next((b for b in self.aenderungen() if b["von"] <= p < b["bis"] or (q > b["von"] and p < b["bis"])), None)
 
     def aenderung_springen(self, delta: int):
+        """Zur nächsten Änderung springen."""
         return self._springe(self.aenderungen(), delta)
 
     def aenderung_annehmen(self, b: dict, annehmen: bool = True) -> None:
+        """Änderung annehmen oder ablehnen."""
         bereich = Bereich(_bearbeiten.stelle_von(self.kennung, b["von"]), _bearbeiten.stelle_von(self.kennung, b["bis"]))
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_aenderungen_entscheiden(self.kennung, annehmen, bereich))
         self.zusatzGeaendert.emit()
 
     def alle_aenderungen(self, annehmen: bool) -> int:
+        """Alle Änderungen annehmen oder ablehnen."""
         n = len(self.aenderungen())
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_aenderungen_entscheiden(self.kennung, annehmen))
         self.zusatzGeaendert.emit()
@@ -155,6 +174,7 @@ class AnmerkungenTeil:
         return f["zeit"] is None or b["datum"][:10] == f["zeit"]
 
     def angezeigte_aenderungen(self, annehmen: bool) -> int:
+        """Angezeigte Änderungen annehmen oder ablehnen."""
         n = 0
         for b in reversed(self.aenderungen()):
             if self.aenderung_sichtbar(b):
@@ -172,6 +192,7 @@ class AnmerkungenTeil:
         a.update()
 
     def _blase_aktion(self, art: str, kid: int, pos) -> None:
+        """Aktion aus einer Sprechblase ausführen."""
         if art == "bearbeiten":
             self.kommentar_bearbeiten(kid)
             return

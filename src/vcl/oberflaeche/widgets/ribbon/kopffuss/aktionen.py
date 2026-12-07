@@ -5,29 +5,37 @@ from vcl.oberflaeche.widgets.dialoge.seite import optionen_fragen, tabstopp_frag
 
 
 class KopfFussAktionen:
-    def fusszeileBearbeiten(self, k=None): self.w.edit_header_footer(False)
+    """Bedienaktionen des Reiters „Kopf- und Fußzeile“."""
+    def fusszeileBearbeiten(self, k=None):
+        """Bedienaktion »fusszeile Bearbeiten«."""
+        self.w.edit_header_footer(False)
 
     def kopfFussSchliessen(self, k=None):
+        """Bedienaktion »kopf Fuss Schliessen«."""
         fw = self._fw()
         if fw is not None:
             fw.schliessen()
 
     def kfWechseln(self, k=None):
+        """Bedienaktion »kf Wechseln«."""
         fw = self._fw()
         if fw is not None:
             fw.wechseln()
 
     def kfVorige(self, k=None):
+        """Bedienaktion »kf Vorige«."""
         fw = self._fw()
         if fw is not None:
             fw.springen(-1)
 
     def kfNaechste(self, k=None):
+        """Bedienaktion »kf Naechste«."""
         fw = self._fw()
         if fw is not None:
             fw.springen(1)
 
     def kfVerknuepfen(self, k=None):
+        """Bedienaktion »kf Verknuepfen«."""
         fw = self._fw()
         if fw is not None:
             fw.bearbeiter_verknuepfen()
@@ -55,16 +63,19 @@ class KopfFussAktionen:
             fw.ausfuehren("seite_einrichten")
 
     def kopfVerknuepfen(self, k=None):
+        """Bedienaktion »kopf Verknuepfen«."""
         fw = self._fw()
         if fw is not None:
             fw.verknuepfung_umschalten("kopf")
 
     def fussVerknuepfen(self, k=None):
+        """Bedienaktion »fuss Verknuepfen«."""
         fw = self._fw()
         if fw is not None:
             fw.verknuepfung_umschalten("fuss")
 
     def ersteSeiteAnders(self, k=None):
+        """Bedienaktion »erste Seite Anders«."""
         fw = self._fw()
         if fw is not None:
             fw.erste_seite_anders_umschalten()

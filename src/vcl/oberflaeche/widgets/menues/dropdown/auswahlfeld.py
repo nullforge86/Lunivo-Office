@@ -1,3 +1,4 @@
+"""Auswahlfeld im Stil der Anwendung."""
 from __future__ import annotations
 from PySide6.QtCore import QPoint, QSize, Qt
 from PySide6.QtWidgets import QComboBox, QStyle, QStyledItemDelegate, QStyleOptionComboBox, QStylePainter, QStyleOptionViewItem
@@ -12,6 +13,7 @@ class _KuerzDelegate(QStyledItemDelegate):
     """Zeilenhöhe wie in den Menüs (Schrifthöhe + 2 × Abstand), Text mittig gekürzt."""
 
     def sizeHint(self, option, index) -> QSize:
+        """Bevorzugte Größe."""
         s = super().sizeHint(option, index)
         return QSize(
             s.width(),
@@ -19,6 +21,7 @@ class _KuerzDelegate(QStyledItemDelegate):
         )
 
     def paint(self, painter, option, index) -> None:
+        """Eintrag mit gekürztem Text zeichnen."""
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
 
@@ -46,6 +49,7 @@ class _KuerzDelegate(QStyledItemDelegate):
 
 
 class Auswahlfeld(_Feldlaenge, QComboBox):
+    """Aufklappfeld des Baukastens."""
     def __init__(
         self,
         parent=None,
@@ -53,6 +57,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         min_zeichen: int = DROPDOWN_MIN_ZEICHEN,
         popup_min: int = 0,
     ):
+        """Baut Auswahlfeld auf."""
         super().__init__(parent)
 
         self._popup_min = popup_min
@@ -73,6 +78,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
 
     def _menue_zeigen(self) -> None:
 
+        """Einträge als Menü zeigen."""
         m = self._menue = MenueListe(self)
         m.setMinimumWidth(self.width())
 
@@ -94,6 +100,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         )
 
     def showPopup(self) -> None:
+        """Liste oder Menü aufklappen."""
         if self._menue_oben:
             self._menue_zeigen()
             return
@@ -110,6 +117,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         popup_begrenzen(self, self._popup_min)
 
     def hidePopup(self) -> None:
+        """Liste schließen."""
         if (
             self._menue_oben
             and getattr(self, "_menue", None) is not None
@@ -119,6 +127,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         super().hidePopup()
 
     def paintEvent(self, event) -> None:
+        """Zeichnet das Widget."""
         if self.isEditable():
             super().paintEvent(event)
             return

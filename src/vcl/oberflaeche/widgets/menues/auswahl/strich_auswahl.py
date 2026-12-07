@@ -19,9 +19,11 @@ _KACHEL = QSize(*GROESSE_STRICHART_KACHEL)
 
 
 class StrichAuswahl(QPushButton):
+    """Auswahlfeld mit gezeichneten Linienarten."""
     gewaehlt = Signal(str)
 
     def __init__(self, eintraege, parent=None):
+        """Baut StrichAuswahl auf."""
         super().__init__(parent)
         self._eintraege = list(eintraege)
         self._aktuell = self._eintraege[0][0] if self._eintraege else ""
@@ -30,20 +32,25 @@ class StrichAuswahl(QPushButton):
         self.clicked.connect(self._popup)
 
     def aktuell(self) -> str:
+        """Gewählter Eintrag."""
         return self._aktuell
 
     def setze(self, schluessel: str) -> None:
+        """Eintrag auswählen."""
         if any(e[0] == schluessel for e in self._eintraege):
             self._aktuell = schluessel
             self.update()
 
     def _namen(self):
+        """Einträge mit Namen."""
         return [(e[0], e[1], e[2] if len(e) > 2 else e[0]) for e in self._eintraege]
 
     def _zeichner(self, schluessel: str):
+        """Zeichenfunktion zum Eintrag."""
         return next((e[1] for e in self._eintraege if e[0] == schluessel), None)
 
     def _bild(self, zeichner, groesse: QSize) -> QPixmap:
+        """Vorschaubild zeichnen."""
         pm = QPixmap(groesse); pm.fill(self.palette().color(QPalette.Base))
         p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
         zeichner(p, QRectF(6, 0, groesse.width() - 12, groesse.height()), self.palette().color(QPalette.Text))
@@ -51,6 +58,7 @@ class StrichAuswahl(QPushButton):
         return pm
 
     def paintEvent(self, _e) -> None:
+        """Zeichnet das Widget."""
         sp = QStylePainter(self)
         opt = QStyleOptionButton(); self.initStyleOption(opt); opt.text = ""; opt.icon = QIcon()
         sp.drawPrimitive(QStyle.PE_PanelButtonCommand, opt)
@@ -68,6 +76,7 @@ class StrichAuswahl(QPushButton):
         sp.drawPolygon(QPolygonF([QPointF(x - 3.5, y - 1.5), QPointF(x + 3.5, y - 1.5), QPointF(x, y + 2.5)]))
 
     def _popup(self) -> None:
+        """Auswahlmenü öffnen."""
         m = VoreinstellungMenue(self, keine=None, kachel=_KACHEL)
         m.aktuell = self._aktuell
         m._gitter([(k, QIcon(self._bild(z, _KACHEL)), n) for k, z, n in self._namen()], 1)
@@ -75,6 +84,7 @@ class StrichAuswahl(QPushButton):
         m.exec(self.mapToGlobal(self.rect().bottomLeft()))
 
     def _waehle(self, schluessel: str) -> None:
+        """Auswahl übernehmen."""
         if schluessel != self._aktuell:
             self.setze(schluessel)
             self.gewaehlt.emit(schluessel)

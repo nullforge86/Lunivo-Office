@@ -10,4 +10,5 @@ from writer.werkzeugleisten.seitenlayout import SeitenlayoutWerte, SeitenlayoutZ
 
 
 class SeitenlayoutBandBefehle(SeitenlayoutAktionen, SeitenlayoutZustaende, SeitenlayoutKlappen, SeitenlayoutWerte):
+    """Alle Befehle des Reiters „Seitenlayout“."""
     pass

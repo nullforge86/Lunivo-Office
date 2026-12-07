@@ -8,6 +8,7 @@ from dataclasses import dataclass
 
 @dataclass(frozen=True)
 class Zeichenbefehl:
+    """Ein Zeichenbefehl: Art und zugehörige Werte."""
     art: str                                    # z. B. "rechteck", "linie", "text", "bild", "pfad"
     daten: tuple = ()                           # art-spezifische Werte als unveränderliches Tupel
     farbe: str = ""                             # "#rrggbb" oder "#aarrggbb"; leer = keine Füllung
@@ -15,6 +16,7 @@ class Zeichenbefehl:
 
 @dataclass(frozen=True)
 class Zeichenliste:
+    """Unveränderliche Liste von Zeichenbefehlen für eine Fläche."""
     breite: float
     hoehe: float
     befehle: tuple[Zeichenbefehl, ...] = ()

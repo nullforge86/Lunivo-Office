@@ -47,6 +47,7 @@ class _StilHuelle:
     """Ein Stil als Ziel für ``_absatzformat`` (das ``paragraph_format`` und das Element, an dem ``w:pPr`` hängt)."""
 
     def __init__(self, stil):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.paragraph_format, self._p = stil.paragraph_format, stil.element
 
 
@@ -55,6 +56,7 @@ class _Nicht(Exception):
 
 
 def _pruefen(dok: Dokument, page, meta: dict) -> None:
+    """Dokument vor dem Schreiben prüfen."""
     if not isinstance(page, PageSettings):
         raise _Nicht("Seiteneinrichtung")
     if dok.quellen:
@@ -100,8 +102,10 @@ def _themenschrift_entfernen(stil) -> None:
 
 
 def _farbe(wert) -> str | None:
+    """Farbe ohne ``#``; ``None``, wenn ungültig."""
     return wert[1:].upper() if isinstance(wert, str) and re.fullmatch(r"#[0-9a-fA-F]{6}", wert) else None
 
 
 def _xml(s: str) -> str:
+    """Text für XML maskieren."""
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")

@@ -15,6 +15,7 @@ _KEINE = "keine"
 
 
 class EinfuegenSeitenzahlen:
+    """Befehle „Seitenzahlen“ des Reiters „Einfügen“."""
     def menue_seitenzahlKlappe(self):
         """Seitenzahl wie in der Vorlage: „Keine Seitenzahl“, je fünf Seitenbildchen für Kopf- und Fußzeile (links, zentriert, rechts,
         innen, außen), darunter Einfügen …, Seitennummer an der Schreibmarke und Löschen. „außen“ und „innen“ wechseln die Seite zwischen
@@ -47,6 +48,7 @@ class EinfuegenSeitenzahlen:
         self.ed.geaendert_setzen(True)
 
     def _seitenzahl_vorgabe(self, schl: str) -> None:
+        """Vorgegebene Seitenzahl einfügen."""
         _s, _t, ort, ausr = next(v for v in vorgaben() if v[0] == schl)
         if self.ed:
             self.ed.ansicht._befehl(lambda: _bearbeiten.seitenzahl_vorgabe_setzen(self.ed.kennung, ort, ausr))
@@ -70,11 +72,13 @@ class EinfuegenSeitenzahlen:
             self._seitenzahl_zeigen()
 
     def seitenzahlenEntfernen(self, k=None):
+        """Bedienaktion »seitenzahlen Entfernen«."""
         if not self.ed:
             return
         entfernt = [None]
 
         def entfernen() -> bool:
+            """Seitenzahlen entfernen."""
             entfernt[0] = _bearbeiten.seitenzahlen_entfernen(self.ed.kennung)
             return bool(entfernt[0])
         self.ed.ansicht._befehl(entfernen)
@@ -85,4 +89,5 @@ class EinfuegenSeitenzahlen:
             self.w.statusBar().showMessage("In Kopf- und Fußzeile steht keine Seitenzahl.", 4000)
 
     def seitenzahlKlappe(self, k=None):
+        """Bedienaktion »seitenzahl Klappe«."""
         self.w.insert_page_number()

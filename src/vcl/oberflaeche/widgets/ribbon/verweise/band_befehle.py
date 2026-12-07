@@ -9,4 +9,5 @@ from vcl.oberflaeche.widgets.ribbon.verweise.klappen import VerweiseKlappen
 
 
 class VerweiseBandBefehle(VerweiseAktionen, VerweiseKlappen, VerweiseAnschluss):
+    """Alle Befehle des Reiters „Verweise“."""
     pass

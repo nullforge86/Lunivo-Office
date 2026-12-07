@@ -51,6 +51,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
                  NotenTeil, KopfFussTeil, BildObjekteTeil, AnsichtsoptionenTeil, SeiteTeil, AbschnitteTeil, SucheTeil, AuswahlTeil,
                  DokumentstandTeil, VerknuepfungenTeil, QuellenTeil, MenueTeil, KernObjekte, FreieBilderKnoepfeMixin, FreieBilderKnotenMixin,
                  QObject):
+    """Editor eines Dokuments: bündelt alle Bearbeitungsteile um die Dokumentansicht."""
     pageInfoChanged = Signal(int, int)       # aktuelle Seite, Seitenzahl
     formatChanged = Signal()                 # Format an der Schreibmarke hat sich geändert
     zoomChanged = Signal(float)
@@ -69,6 +70,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
     mini_per_griff = False                   # vom Verschiebegriff der Tabelle gesetzt: die Minileiste erscheint dann am Griff
 
     def __init__(self, kennung: int, parent=None):
+        """Baut KernEditor auf."""
         super().__init__(parent)
         self.kennung = kennung
         self.meta = _bearbeiten.dokument_metadaten(kennung)
@@ -100,10 +102,12 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self.destroyed.connect(lambda *_: (abmelden(), abmelden_auswahl(), abmelden_anzeige()))
 
     def _im_framework_bewegt(self, kennung: int) -> None:
+        """Auf bewegte Schreibmarke reagieren."""
         if kennung == self.kennung:
             self.ansicht.nach_bewegung()
 
     def _im_framework_geaendert(self, kennung: int) -> None:
+        """Auf Dokumentänderungen reagieren."""
         if kennung == self.kennung:
             self.ansicht.nach_aenderung()
             self.zusatzGeaendert.emit()                  # Kommentare, Noten, Änderungen: die Seitenleisten lesen neu
@@ -111,6 +115,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
 
     # ---- Signale der Ansicht ----------------------------------------------------------------------------------------------------
     def _geaendert(self) -> None:
+        """Änderung zählen und melden."""
         self.revision += 1
         self._aenderungsstand_melden()
         neu = len(_bearbeiten.dok_dokumenttext(self.kennung))
@@ -121,6 +126,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self._seite_melden()
 
     def _bewegt(self) -> None:
+        """Bewegung der Schreibmarke melden."""
         self.markeBewegt.emit()
         self.auswahlGeaendert.emit()
         self.formatChanged.emit()
@@ -128,9 +134,11 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
 
     # ---- Allgemeines ------------------------------------------------------------------------------------------------------------------
     def fokus_setzen(self) -> None:
+        """Fokus auf die Ansicht setzen."""
         self.ansicht.setFocus()
 
     def nur_lesen_setzen(self, an: bool) -> None:
+        """Nur-Lesen schalten."""
         alt = self.ansicht.isReadOnly()
         self.ansicht.setReadOnly(an)
         _dokumente.nur_lesen_setzen(self.kennung, bool(an))
@@ -138,9 +146,11 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
             self.leseschutzGeaendert.emit(bool(an))
 
     def nur_lesen(self) -> bool:
+        """Wahr bei Nur-Lesen."""
         return self.ansicht.isReadOnly()
 
     def ablegen_erlauben(self, an: bool) -> None:
+        """Ziehen und Ablegen erlauben."""
         self.ansicht.setAcceptDrops(bool(an))
 
     def marke_zeigen(self) -> None:
@@ -158,21 +168,27 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self.ansicht.einfuegen(text)
 
     def rueckgaengig(self) -> None:
+        """Rückgängig."""
         self.ansicht.rueckgaengig()
 
     def wiederholen(self) -> None:
+        """Wiederholen."""
         self.ansicht.wiederholen()
 
     def ausschneiden(self) -> None:
+        """Ausschneiden."""
         self.ansicht.ausschneiden()
 
     def kopieren(self) -> None:
+        """Kopieren."""
         self.ansicht.kopieren()
 
     def einsetzen(self) -> None:
+        """Einfügen."""
         self.ansicht.einsetzen()
 
     def alles_waehlen(self) -> None:
+        """Alles auswählen."""
         self.ansicht.alles_auswaehlen()
 
     # ---- Vorlagen ---------------------------------------------------------------------------------------------------------------------------------

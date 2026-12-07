@@ -8,6 +8,7 @@ from vcl.oberflaeche.widgets.dialoge.verweise import InhaltsverzeichnisDialog
 
 
 class EinfuegenVerzeichnisse:
+    """Befehle „Verzeichnisse“ des Reiters „Einfügen“."""
     def inhaltsverzeichnis(self, k=None):
         """Fenster „Inhaltsverzeichnis“ (Füllzeichen, Ebenen, Seitenzahlen, Verknüpfungen); OK fügt es ein oder schreibt das
         vorhandene mit den neuen Einstellungen neu."""
@@ -19,5 +20,6 @@ class EinfuegenVerzeichnisse:
                                            "(Ebene 1–9) oder den Formatvorlagen „Überschrift 1–9“ fest.", 6000)
 
     def verzeichnisseAktualisieren(self, k=None):
+        """Bedienaktion »verzeichnisse Aktualisieren«."""
         if self.ed:
             RW.verweise_befehle(self.ed.kennung).verzeichnis_alle_aktualisieren()

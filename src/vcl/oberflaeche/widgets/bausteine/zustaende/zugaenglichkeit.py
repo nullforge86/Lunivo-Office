@@ -30,6 +30,7 @@ class NamenFilter(QObject):
     _aktiv = False
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if self._aktiv or ev.type() != QEvent.Show or not isinstance(obj, QAbstractButton):
             return False
         self._aktiv = True                                       # setAccessibleName löst selbst Ereignisse aus: nicht verschachteln
@@ -46,6 +47,7 @@ class NamenFilter(QObject):
 
     @classmethod
     def einhaengen(cls, app: QApplication) -> "NamenFilter":
+        """Filter für zugängliche Namen in die Anwendung einhängen."""
         f = cls(app)
         app.installEventFilter(f)
         app.aboutToQuit.connect(lambda: app.removeEventFilter(f))      # beim Beenden nicht mehr in abgebaute Knöpfe greifen

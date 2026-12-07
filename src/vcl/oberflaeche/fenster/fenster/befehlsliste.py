@@ -46,12 +46,14 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
     """Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/oberflaeche/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/oberflaeche/widgets/ribbon/``."""
 
     def __init__(self, win):
+        """Baut Befehle auf."""
         self.w = win
 
 
     # ---- Hilfen --------------------------------------------------------------------
     @property
     def ed(self):
+        """Aktueller Editor."""
         return self.w.current_editor()
 
 
@@ -63,10 +65,12 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
 
 
     def hat(self, name: str) -> bool:
+        """Wahr, wenn es den Befehl gibt."""
         return callable(getattr(self, self._teile(name)[0], None))
 
 
     def tun(self, name: str, knopf=None):
+        """Befehl nach Namen ausführen."""
         basis, args = self._teile(name)
         f = getattr(self, basis, None)
         if callable(f):
@@ -74,6 +78,7 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
 
 
     def zustand(self, name: str):
+        """Schaltzustand zum Befehl."""
         basis, _ = self._teile(name)
         f = getattr(self, "an_" + basis, None)
         return bool(f()) if callable(f) else None
@@ -118,6 +123,7 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
     _TRAEGE_KLAPPEN = frozenset({"texteffekteKlappe"})       # Menüs mit vielen gerenderten Vorschauen: erst beim Aufklappen bauen
 
     def klappe(self, name: str):
+        """Klappmenü zum Befehl."""
         f = getattr(self, "menue_" + name.replace(".", "_"), None)
         if not callable(f):
             return None
@@ -132,6 +138,7 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
         huelle.addAction("…")
 
         def fuellen():
+            """Menü erst beim ersten Öffnen aufbauen."""
             huelle.aboutToShow.disconnect(fuellen)
             echt = bauer()
             huelle.clear()
@@ -148,5 +155,6 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
 
 
     def fehlende(self, namen) -> list[str]:
+        """Namen, zu denen es keinen Befehl gibt."""
         return sorted(n for n in namen if not self.hat(n))
 

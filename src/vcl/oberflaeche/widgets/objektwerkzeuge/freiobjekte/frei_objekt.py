@@ -1,3 +1,4 @@
+"""Zeichnen und Bearbeiten frei platzierter Objekte."""
 from __future__ import annotations
 from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage
@@ -69,10 +70,12 @@ def _diagramm_zeichnen(d: dict, b: float, h: float) -> QImage:
 
 
 def _smartart_zeichnen(d: dict, _b: float, _h: float) -> QImage:
+    """SmartArt zeichnen."""
     return SA.zeichnen(d)
 
 
 def _piktogramm_zeichnen(d: dict, _b: float, _h: float) -> QImage:
+    """Piktogramm zeichnen."""
     return piktogramm_bild(d.get("name", "star"), 96, d.get("farbe", Farbe.PIKTOGRAMM))
 
 
@@ -89,6 +92,7 @@ ZEICHNER = {"wordart": lambda d, b, h: wordart_zeichnen(d), "textfeld": textfeld
 
 
 def zeichnen(art: str, d: dict, b: float = 0, h: float = 0) -> QImage:
+    """Objekt nach seiner Art zeichnen."""
     return ZEICHNER[art](d, b, h)
 
 
@@ -134,11 +138,13 @@ def ziel(ed):
 
 
 def art_gewaehlt(ed) -> str | None:
+    """Art des gewählten Objekts."""
     z = ziel(ed)
     return z[0] if z else None
 
 
 def daten_lesen(ed, art: str) -> dict | None:
+    """Daten des gewählten Objekts dieser Art."""
     z = ziel(ed)
     return z[1] if z and z[0] == art else None
 
@@ -297,6 +303,7 @@ def text_werte_anwenden(ed, werte: dict) -> bool:
 
 
 def _speichern_angabe(ed, key: tuple, a: dict) -> None:
+    """Angaben im Dokument speichern."""
     ed.angabe_speichern(key[1], {k: a[k] for k in FW.ohne_hilfsangaben(tuple(a))})
 
 

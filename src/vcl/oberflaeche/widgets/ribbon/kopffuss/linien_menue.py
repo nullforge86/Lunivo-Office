@@ -21,6 +21,7 @@ def linien_menue(holen, fenster: QWidget) -> RasterAuswahl:
     menue = RasterAuswahl(fenster, spalten=1, groesse=QSize(*KOPFZEILEN_LINIE_KACHEL), hoehe_max=KOPFZEILEN_GALERIE_HOEHE)
 
     def ausfuehren(befehl) -> None:
+        """Linienbefehl ausführen."""
         menue.close()
         fw = holen()
         if fw is not None:
@@ -39,6 +40,7 @@ def linien_menue(holen, fenster: QWidget) -> RasterAuswahl:
     menue.untermenue_einhaengen(farben, T.LINIE_FARBE)
 
     def stand() -> None:
+        """Aktuelle Linie markieren."""
         fw = holen()
         art, farbe = fw.kopflinie() if fw is not None else ("", "")
         for name, kachel in menue.knoepfe.items():

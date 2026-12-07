@@ -14,6 +14,7 @@ _EIGENSCHAFT = "hinweisKlein"          # 0 = normale Größe, 1 = klein; fehlt =
 
 
 def _stil(klein: bool, zusatz: str = "") -> str:
+    """Stil für Hinweistexte."""
     return f"color: {Farbe.HINWEIS};" + (" font-size: " f"{SCHRIFT_HINWEIS}" "pt;" if klein else "") + (" " + zusatz if zusatz else "")
 
 

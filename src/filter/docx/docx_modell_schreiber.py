@@ -35,7 +35,9 @@ from filter.docx.docx_schemas import schreiben as schemas_schreiben
 
 
 class _Schreiber(SchreiberZeichen, SchreiberAbsatz, SchreiberListen, SchreiberObjekte, SchreiberNoten, SchreiberTabelle, SchreiberSeite, SchreiberStile):
+    """Schreibt das Dokumentmodell als DOCX; die Teile stecken in den Basisklassen."""
     def __init__(self, dok: Dokument, page: PageSettings, meta: dict):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         import docx
         self.dok, self.page, self.meta = dok, page, meta
         self.d = docx.Document()
@@ -58,6 +60,7 @@ class _Schreiber(SchreiberZeichen, SchreiberAbsatz, SchreiberListen, SchreiberOb
             self.frei_nach_anker.setdefault(o.anker, []).append(o)
 
     def schreiben(self) -> bytes:
+        """Dokument aufbauen und als Bytes liefern."""
         d = self.d
         body = d.element.body
         for kind in list(body):

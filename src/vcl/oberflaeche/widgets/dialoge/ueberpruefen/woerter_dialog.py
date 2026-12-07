@@ -22,6 +22,7 @@ class WoerterDialog(PanelFaehig, QDialog):
     """„Wörter zählen“: die Statistiken untereinander, Werte rechtsbündig; der Haken nimmt Fuß- und Endnoten dazu."""
 
     def __init__(self, parent=None, ohne: dict | None = None, mit: dict | None = None):
+        """Baut WoerterDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Wörter zählen")
         self.ohne, self.mit = dict(ohne or {}), dict(mit or ohne or {})
@@ -42,6 +43,7 @@ class WoerterDialog(PanelFaehig, QDialog):
         self._zeigen()
 
     def _zeigen(self, *_):
+        """Zahlen mit oder ohne Fußnoten anzeigen."""
         quelle = self.mit if self.noten.isChecked() else self.ohne
         for key, lab in self.werte.items():
             lab.setText(f"{quelle.get(key, 0):n}")

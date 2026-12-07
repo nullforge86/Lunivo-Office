@@ -18,6 +18,7 @@ KNOPF_H = 34
 
 
 def _gleich(a, b) -> bool:
+    """Werte vergleichen, Kommazahlen mit Toleranz."""
     if isinstance(a, float) or isinstance(b, float):
         try:
             return abs(float(a or 0) - float(b or 0)) < 0.06

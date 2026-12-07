@@ -24,6 +24,7 @@ def zeichnen_mit_knoten(daten: dict) -> tuple[QImage, dict[str, QRectF]]:
 
 
 def zeichnen(daten: dict) -> QImage:
+    """SmartArt als Bild."""
     return zeichnen_mit_knoten(daten)[0]
 
 

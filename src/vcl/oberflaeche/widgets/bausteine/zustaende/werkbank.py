@@ -28,6 +28,7 @@ class FunktionsZeile(QFrame):
     clicked = Signal()
 
     def __init__(self, f: Funktion, fenster):
+        """Baut FunktionsZeile auf."""
         super().__init__()
         self.setObjectName("funktionsZeile")
         self.f, self.fenster = f, fenster
@@ -66,16 +67,19 @@ class FunktionsZeile(QFrame):
         self.aktualisieren()
 
     def mouseReleaseEvent(self, e) -> None:
+        """Reagiert auf das Loslassen einer Maustaste."""
         if e.button() == Qt.LeftButton and self.rect().contains(e.position().toPoint()):
             self.clicked.emit()
 
     def keyPressEvent(self, e) -> None:
+        """Reagiert auf Tastendrücke."""
         if e.key() in (Qt.Key_Return, Qt.Key_Enter, Qt.Key_Space):
             self.clicked.emit()
         else:
             super().keyPressEvent(e)
 
     def _los(self) -> None:
+        """Funktion der Zeile ausführen."""
         b = self.fenster.befehle
         if self.f.art == "menue":
             m = b.klappe(self.f.klappe)
@@ -92,6 +96,7 @@ class FunktionsZeile(QFrame):
         self.aktualisieren()
 
     def _in_navigation(self) -> bool:
+        """Wahr, wenn die Zeile in der Navigation liegt."""
         w = self.parentWidget()
         while w is not None:
             if type(w).__name__ == "NavigationPanel":
@@ -105,6 +110,7 @@ class FunktionsZeile(QFrame):
         return ". ".join(t for t in (teile, self.f.hinweis, f"Tastenkürzel {self.f.kuerzel}" if self.f.kuerzel else "") if t)
 
     def aktualisieren(self) -> None:
+        """Schaltzustand nachführen."""
         if self.f.art == "schalter":
             an = bool(self.fenster.befehle.zustand(self.f.tun))
             self.zustand.setText("an" if an else "aus"); eigenschaft(self.zustand, rolle="kapsel", status="an" if an else "aus")
@@ -119,6 +125,7 @@ class Werkbank(QScrollArea):
     """Die Zeilen eines Reiters; ``oben`` (optional) ist ein Widget über den Zeilen, etwa ein Hinweis."""
 
     def __init__(self, fenster, reiter: str, oben: QWidget | None = None, nur: set | None = None, ohne: set | None = None):
+        """Baut Werkbank auf."""
         super().__init__()
         self.setWidgetResizable(True); self.setFrameShape(QFrame.NoFrame)
         self.setProperty("tafel", True)                                  # Fläche im Thema (Mint)
@@ -136,5 +143,6 @@ class Werkbank(QScrollArea):
         self.setWidget(host)
 
     def aktualisieren(self) -> None:
+        """Alle Zeilen nachführen."""
         for z in self.zeilen:
             z.aktualisieren()

@@ -32,6 +32,7 @@ def bild_bytes(text: str | None) -> bytes | None:
 
 
 def deckkraft(w: dict) -> float:
+    """Deckkraft des Wasserzeichens; ältere Angaben ohne Transparenz haben einen Standardwert."""
     if "transparenz" not in w:
         return ALT_DECKKRAFT
     return max(0.0, min(1.0, 1.0 - float(w["transparenz"]) / 100.0))

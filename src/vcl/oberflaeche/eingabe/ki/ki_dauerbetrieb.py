@@ -81,6 +81,7 @@ class KIDauerbetriebMixin:
         self._dauer_timer.start(int(min(KD.verzoegerung_begrenzen(a.verzoegerung) for a in aktiv) * 1000))
 
     def _dauer_eingabe(self, a):
+        """Eingabe für einen dauerhaft laufenden Assistenten erfassen."""
         ed = self.w.current_editor()
         if ed is None or ed.nur_lesen():
             return None
@@ -129,6 +130,7 @@ class KIDauerbetriebMixin:
         return True
 
     def _dauer_starten(self, a, eing: dict, schluessel, modell) -> None:
+        """Lauf des Assistenten starten."""
         self._dauer_zuletzt[schluessel] = eing["text"]
         eing.update(assistent=a.id, _titel=a.name)
         self._drossel.gesendet()
@@ -184,6 +186,7 @@ class KIDauerbetriebMixin:
             return
 
     def _dauer_fertig(self, r, eing) -> None:
+        """Ergebnis des Assistenten verarbeiten."""
         a = self.konfig.assistent_holen(eing.get("assistent"))
         if a is None:
             return
@@ -221,6 +224,7 @@ class KIDauerbetriebMixin:
             self._dauer_timer.start(int(KD.mindestabstand() * 1000))      # weitere Assistenten derselben Änderung kommen nach dem Mindestabstand
 
     def _dauer_kommentar(self, ed, eing, text: str, autor: str) -> None:
+        """Hinweis des Assistenten als Kommentar am Text anlegen."""
         alt = _bearbeiten.auswahl(ed.kennung)
         ed.bereich_waehlen(eing["basis"], min(eing["basis"] + len(eing["text"]), len(ed.rohtext())))
         try:

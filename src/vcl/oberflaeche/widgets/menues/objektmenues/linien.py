@@ -17,6 +17,7 @@ from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_SCHMAL, DROPDOWN_ZEICHEN_ZAHL
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe
 def linien_symbol(art: str, groesse: QSize = QSize(*GROESSE_LINIENART_BILD), farbe: str | None = None, breite_pt: float = 1.5) -> QIcon:
+    """Symbol einer Linie."""
     farbe = Farbe.TINTE if farbe is None else farbe
     pm = QPixmap(groesse); pm.fill(Qt.transparent)
     p = QPainter(pm)
@@ -41,16 +42,20 @@ class LinienZeile(QWidget):
         self._hover = False
 
     def enterEvent(self, e):
+        """Reagiert, wenn die Maus das Widget betritt."""
         self._hover = True; self.update()
 
     def leaveEvent(self, e):
+        """Reagiert, wenn die Maus das Widget verlässt."""
         self._hover = False; self.update()
 
     def mouseReleaseEvent(self, e):
+        """Reagiert auf das Loslassen einer Maustaste."""
         if e.button() == Qt.LeftButton:
             self.angeklickt.emit()
 
     def paintEvent(self, e):
+        """Zeichnet das Widget."""
         p = QPainter(self); p.setRenderHint(QPainter.Antialiasing)
         pal = self.palette()
         if self._hover:
@@ -103,6 +108,7 @@ class LinienWahl(QWidget):
         self.farbe.farbeGeaendert.connect(lambda _f: self._aend())
 
     def setLinie(self, linie: Linie) -> None:
+        """Linie in die Felder laden."""
         i = self.art.findData(linie.art); self.art.setCurrentIndex(max(0, i))
         self.breite.blockSignals(True)
         if self._frei:
@@ -116,9 +122,11 @@ class LinienWahl(QWidget):
         self.farbe.setFarbe(linie.farbe)
 
     def linie(self) -> Linie:
+        """Gewählte Linie."""
         return Linie(self.farbe.farbe or Farbe.SCHWARZ, float(self.breite.currentData()), str(self.art.currentData()))
 
     def _aend(self) -> None:
+        """Änderung melden."""
         self.geaendert.emit(self.linie())
 
 

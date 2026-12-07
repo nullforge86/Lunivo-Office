@@ -33,16 +33,19 @@ LISTEN_EBENEN = 9
 
 
 class Position(NamedTuple):
+    """Stelle im Dokument: Absatz-Id und Zeichenversatz innerhalb des Absatzes."""
     absatz_id: int
     versatz: int = 0
 
 
 class Auswahl(NamedTuple):
+    """Markierter Bereich zwischen Anker (Beginn der Markierung) und Kopf (Cursorstelle)."""
     anker: Position
     kopf: Position
 
     @property
     def leer(self) -> bool:
+        """Wahr, wenn nichts markiert ist (Anker gleich Kopf)."""
         return self.anker == self.kopf
 
 
@@ -68,6 +71,7 @@ class InlineObjekt:
 
 @dataclass
 class Absatz:
+    """Absatz aus Läufen und Inline-Objekten mit Absatzformat und optionaler Listenzugehörigkeit."""
     id: int
     inhalte: list = field(default_factory=list)          # [Lauf | InlineObjekt]
     format: dict = field(default_factory=dict)           # Absatzformat
@@ -78,14 +82,17 @@ class Absatz:
 
     @property
     def laenge(self) -> int:
+        """Anzahl der Zeichen; ein Inline-Objekt zählt als ein Zeichen."""
         return sum(len(x.text) if isinstance(x, Lauf) else 1 for x in self.inhalte)
 
     def text(self) -> str:
+        """Reiner Text des Absatzes; Inline-Objekte erscheinen als Objektzeichen."""
         return "".join(x.text if isinstance(x, Lauf) else OBJEKT_ZEICHEN for x in self.inhalte)
 
 
 @dataclass
 class Zelle:
+    """Tabellenzelle mit Blockinhalt, Zellformat und Verbundinformation."""
     bloecke: list = field(default_factory=list)          # [Absatz | Tabelle | Rahmen]; leer nur bei verdeckten Zellen
     format: dict = field(default_factory=dict)
     zeilenspanne: int = 1
@@ -95,6 +102,7 @@ class Zelle:
 
 @dataclass
 class Tabelle:
+    """Tabelle als volles Zellgitter mit Spaltenbreiten und Zeilenhöhen."""
     id: int
     zellen: list = field(default_factory=list)           # Zeilen × Spalten, immer ein volles Gitter
     spaltenbreiten: list = field(default_factory=list)   # je Spalte; 0 = automatisch
@@ -103,10 +111,12 @@ class Tabelle:
 
     @property
     def zeilen(self) -> int:
+        """Anzahl der Zeilen."""
         return len(self.zellen)
 
     @property
     def spalten(self) -> int:
+        """Anzahl der Spalten."""
         return len(self.zellen[0]) if self.zellen else 0
 
     def anker(self, zeile: int, spalte: int) -> tuple:
@@ -114,6 +124,7 @@ class Tabelle:
         return self.zellen[zeile][spalte].verdeckt_von or (zeile, spalte)
 
     def zelle(self, zeile: int, spalte: int) -> Zelle:
+        """Die Zelle an dieser Stelle; bei verbundenen Zellen die führende Zelle."""
         z, s = self.anker(zeile, spalte)
         return self.zellen[z][s]
 
@@ -129,6 +140,7 @@ class Rahmen:
 
 @dataclass
 class Abschnitt:
+    """Dokumentabschnitt mit eigenen Seiteneinstellungen und Blöcken."""
     id: int
     bloecke: list = field(default_factory=list)
     seite: PageSettings = field(default_factory=PageSettings)
@@ -137,6 +149,7 @@ class Abschnitt:
 
 @dataclass
 class ListenEbene:
+    """Eine Gliederungsebene einer Liste: Nummerierungsart, Format, Start und Einzüge."""
     stil: str = "dezimal"                # Zahlenart oder Aufzählungsart
     format: str = ""                     # Zahlenformat mit ①…⑨ für die Nummern der Ebenen 1…9; leer: „①.“ der eigenen Ebene
     start: int = 1
@@ -148,6 +161,7 @@ class ListenEbene:
 
 @dataclass
 class ListenDefinition:
+    """Liste mit bis zu neun Ebenen."""
     id: int
     ebenen: list = field(default_factory=list)      # bis zu 9 × ListenEbene
     name: str = ""
@@ -155,6 +169,7 @@ class ListenDefinition:
 
 @dataclass
 class Formatvorlage:
+    """Benannte Formatvorlage für Absätze, Zeichen oder Tabellen."""
     name: str
     art: str = "absatz"                  # absatz | zeichen | tabelle
     basis: str = ""
@@ -167,6 +182,7 @@ class Formatvorlage:
 
 @dataclass
 class Kommentar:
+    """Kommentar eines Autors zu einer Textstelle."""
     id: int
     autor: str = ""
     initialen: str = ""
@@ -178,6 +194,7 @@ class Kommentar:
 
 @dataclass
 class Note:
+    """Fuß- oder Endnote."""
     id: int
     art: str = "f"                       # f = Fußnote, e = Endnote
     text: str = ""
@@ -208,6 +225,7 @@ class FreiesObjekt:
 
 @dataclass
 class Dokument:
+    """Maßgebliches Dokumentmodell: Abschnitte, Vorlagen, Listen, Kommentare, Noten und Objekte."""
     abschnitte: list = field(default_factory=list)
     vorlagen: dict = field(default_factory=dict)         # Name → Formatvorlage
     listen: dict = field(default_factory=dict)           # Id → ListenDefinition
@@ -221,6 +239,7 @@ class Dokument:
     naechste_id: int = 1
 
     def neue_id(self) -> int:
+        """Nächste freie Kennung für Absätze, Tabellen und andere Blöcke vergeben."""
         n = self.naechste_id
         self.naechste_id += 1
         return n
@@ -250,18 +269,21 @@ class Dokument:
         return None
 
     def absatz(self, absatz_id: int) -> Absatz:
+        """Absatz mit dieser Id; ``KeyError``, wenn es keinen gibt."""
         f = self.finde(absatz_id)
         if f is None or not isinstance(f[3], Absatz):
             raise KeyError(f"Kein Absatz mit der Id {absatz_id}")
         return f[3]
 
     def tabelle(self, tabellen_id: int) -> Tabelle:
+        """Tabelle mit dieser Id; ``KeyError``, wenn es keine gibt."""
         f = self.finde(tabellen_id)
         if f is None or not isinstance(f[3], Tabelle):
             raise KeyError(f"Keine Tabelle mit der Id {tabellen_id}")
         return f[3]
 
     def abschnitt_von(self, block_id: int) -> Abschnitt:
+        """Abschnitt, der den Block mit dieser Id enthält; ``KeyError``, wenn keiner passt."""
         for abschnitt in self.abschnitte:
             for _besitzer, bloecke in _behaelter(abschnitt):
                 if any(b.id == block_id for b in bloecke):
@@ -273,12 +295,15 @@ class Dokument:
         return {a.id: i for i, a in enumerate(self.absaetze())}
 
     def text(self) -> str:
+        """Gesamter Dokumenttext, Absätze durch Zeilenumbruch getrennt."""
         return "\n".join(a.text() for a in self.absaetze())
 
     def anfang(self) -> Position:
+        """Position am Dokumentanfang."""
         return Position(next(self.absaetze()).id, 0)
 
     def ende(self) -> Position:
+        """Position am Dokumentende."""
         letzter = None
         for letzter in self.absaetze():
             pass
@@ -286,6 +311,7 @@ class Dokument:
 
 
 def _behaelter(besitzer) -> Iterator[tuple]:
+    """Alle Blocklisten unterhalb des Besitzers durchlaufen, auch in Tabellenzellen."""
     yield besitzer, besitzer.bloecke
     for b in besitzer.bloecke:
         if isinstance(b, Tabelle):
@@ -312,6 +338,7 @@ def absaetze_in(bloecke: list) -> Iterator[Absatz]:
 
 
 def _tabellen(bloecke: list) -> Iterator[Tabelle]:
+    """Alle Tabellen der Blockliste durchlaufen, verschachtelte eingeschlossen."""
     for b in bloecke:
         if isinstance(b, Tabelle):
             yield b

@@ -12,6 +12,7 @@ class BackstageNavigationBaustein:
     """Baustein für die Navigation der Backstage-Dateiansicht."""
 
     def _backstage_verbinden(self):
+        """Reiterleiste mit der Dateiansicht verbinden."""
         r = getattr(self.band, "reiter", None)
         if r is None:
             return
@@ -47,11 +48,13 @@ class BackstageNavigationBaustein:
 
 
     def _ist_datei(self, i: int) -> bool:
+        """Wahr beim Reiter „Datei“."""
         r = self.band.reiter
         return 0 <= i < r.count() and r.tabText(i) == "Datei"
 
 
     def _reiter_gewechselt(self, i: int):
+        """Beim Reiterwechsel Dateiansicht öffnen oder schließen."""
         if self._ist_datei(i):
             self.backstage_oeffnen()
         else:
@@ -60,12 +63,14 @@ class BackstageNavigationBaustein:
 
 
     def _reiter_angeklickt(self, i: int):
+        """Erneuten Klick auf „Datei“ behandeln."""
         import time
         if self._ist_datei(i) and self.backstage.isVisible() and time.monotonic() - self._bs_zeit > 0.4:   # zweiter Klick schließt
             self.backstage_schliessen()
 
 
     def backstage_oeffnen(self, seite: str = "zuletzt", unter: str | None = None):
+        """Dateiansicht öffnen."""
         import time
         self._bs_zeit = time.monotonic()
         for name in ("stapel", "linie"):                              # die Oberfläche „Symbolleisten“ hat nur eine Leiste, kein Band mit Reitern
@@ -79,6 +84,7 @@ class BackstageNavigationBaustein:
 
 
     def backstage_zu(self):
+        """Dateiansicht ausblenden."""
         if not self.backstage.isVisible():
             return
         self.backstage.hide()
@@ -96,6 +102,7 @@ class BackstageNavigationBaustein:
 
 
     def backstage_schliessen(self):
+        """Dateiansicht verlassen."""
         r = self.band.reiter
         if self._ist_datei(r.currentIndex()):
             r.setCurrentIndex(self._letzter_reiter if not self._ist_datei(self._letzter_reiter) else 1)
@@ -103,6 +110,7 @@ class BackstageNavigationBaustein:
 
 
     def show_main_menu(self):
+        """Hauptmenü anzeigen."""
         daten = next(m for m in self.band.daten["menues"] if m["name"] == "Datei")
         self._tafel = MenueTafel(daten["punkte"], self.befehle, self)
         self._tafel.zeigen_unter(self.band.menue_knopf)

@@ -19,6 +19,7 @@ Pfad = Callable[[QRectF], QPainterPath]
 def _poly(*punkte: tuple[float, float]) -> Pfad:
     """Vieleck aus Anteilen (0…1) der Breite und Höhe."""
     def f(r: QRectF) -> QPainterPath:
+        """Vieleck in das Rechteck legen."""
         p = QPainterPath()
         p.addPolygon(QPolygonF([QPointF(r.left() + x * r.width(), r.top() + y * r.height()) for x, y in punkte]))
         p.closeSubpath()
@@ -27,11 +28,13 @@ def _poly(*punkte: tuple[float, float]) -> Pfad:
 
 
 def _vieleck(n: int, drehung: float = -90) -> Pfad:
+    """Regelmäßiges Vieleck."""
     return _poly(*[(0.5 + 0.5 * math.cos(math.radians(drehung + i * 360 / n)), 0.5 + 0.5 * math.sin(math.radians(drehung + i * 360 / n)))
                    for i in range(n)])
 
 
 def _stern(zacken: int, innen: float = 0.42) -> Pfad:
+    """Stern mit Zackenzahl."""
     pkt = []
     for i in range(zacken * 2):
         rad = 0.5 if i % 2 == 0 else 0.5 * innen
@@ -41,7 +44,9 @@ def _stern(zacken: int, innen: float = 0.42) -> Pfad:
 
 
 def _linie(*punkte: tuple[float, float], pfeil_ende: bool = False, pfeil_anfang: bool = False) -> Pfad:
+    """Linienzug als Form."""
     def f(r: QRectF) -> QPainterPath:
+        """Linienzug in das Rechteck legen."""
         pts = [QPointF(r.left() + x * r.width(), r.top() + y * r.height()) for x, y in punkte]
         p = QPainterPath(pts[0])
         for q in pts[1:]:
@@ -60,6 +65,7 @@ def _linie(*punkte: tuple[float, float], pfeil_ende: bool = False, pfeil_anfang:
 def _kurve(pfeil_ende: bool = False, pfeil_anfang: bool = False) -> Pfad:
     """S-förmige Kurvenverbindung von links oben nach rechts unten (waagerechte Enden), auf Wunsch mit Pfeilspitzen."""
     def f(r: QRectF) -> QPainterPath:
+        """Kurve in das Rechteck legen."""
         a, b = QPointF(r.left(), r.top() + 0.15 * r.height()), QPointF(r.right(), r.top() + 0.85 * r.height())
         p = QPainterPath(a)
         p.cubicTo(QPointF(r.center().x(), a.y()), QPointF(r.center().x(), b.y()), b)
@@ -74,31 +80,38 @@ def _kurve(pfeil_ende: bool = False, pfeil_anfang: bool = False) -> Pfad:
 
 
 def _bogen(start: float, spanne: float) -> Pfad:
+    """Kreisbogen als Form."""
     def f(r: QRectF) -> QPainterPath:
+        """Bogen in das Rechteck legen."""
         p = QPainterPath(); p.arcMoveTo(r, start); p.arcTo(r, start, spanne)
         return p
     return f
 
 
 def _abgerundet(radius: float = 0.18) -> Pfad:
+    """Abgerundetes Rechteck als Form."""
     def f(r: QRectF) -> QPainterPath:
+        """Abgerundetes Rechteck in das Rechteck legen."""
         p = QPainterPath(); rr = min(r.width(), r.height()) * radius; p.addRoundedRect(r, rr, rr)
         return p
     return f
 
 
 def _ellipse(r: QRectF) -> QPainterPath:
+    """Form Ellipse."""
     p = QPainterPath(); p.addEllipse(r)
     return p
 
 
 def _ring(r: QRectF) -> QPainterPath:
+    """Form Ring."""
     p = _ellipse(r); innen = QPainterPath(); d = min(r.width(), r.height()) * 0.25
     innen.addEllipse(r.adjusted(d, d, -d, -d))
     return p.subtracted(innen)
 
 
 def _zylinder(r: QRectF) -> QPainterPath:
+    """Form Zylinder."""
     h = r.height() * 0.18
     p = QPainterPath(); p.moveTo(r.left(), r.top() + h / 2)
     p.arcTo(QRectF(r.left(), r.top(), r.width(), h), 180, -180)
@@ -110,6 +123,7 @@ def _zylinder(r: QRectF) -> QPainterPath:
 
 
 def _herz(r: QRectF) -> QPainterPath:
+    """Form Herz."""
     p = QPainterPath(); x, y, b, h = r.left(), r.top(), r.width(), r.height()
     p.moveTo(x + b / 2, y + h)
     p.cubicTo(x - b * 0.1, y + h * 0.55, x + b * 0.05, y - h * 0.1, x + b / 2, y + h * 0.25)
@@ -118,11 +132,13 @@ def _herz(r: QRectF) -> QPainterPath:
 
 
 def _mond(r: QRectF) -> QPainterPath:
+    """Form Mond."""
     aussen = _ellipse(r); innen = QPainterPath(); innen.addEllipse(r.translated(r.width() * 0.3, 0))
     return aussen.subtracted(innen)
 
 
 def _smiley(r: QRectF) -> QPainterPath:
+    """Form Smiley."""
     p = _ellipse(r); w, h = r.width(), r.height()
     for x in (0.33, 0.67):
         p.addEllipse(QRectF(r.left() + w * x - w * 0.05, r.top() + h * 0.3, w * 0.1, h * 0.12))
@@ -131,6 +147,7 @@ def _smiley(r: QRectF) -> QPainterPath:
 
 
 def _wolke(r: QRectF) -> QPainterPath:
+    """Form Wolke."""
     p = QPainterPath(); p.setFillRule(Qt.WindingFill)
     for x, y, d in ((0.1, 0.35, 0.4), (0.3, 0.15, 0.45), (0.55, 0.12, 0.4), (0.62, 0.35, 0.38), (0.35, 0.45, 0.45), (0.05, 0.5, 0.35)):
         p.addEllipse(QRectF(r.left() + x * r.width(), r.top() + y * r.height(), d * r.width(), d * r.height()))
@@ -138,6 +155,7 @@ def _wolke(r: QRectF) -> QPainterPath:
 
 
 def _dokument(r: QRectF) -> QPainterPath:
+    """Form Dokument."""
     p = QPainterPath(); x, y, b, h = r.left(), r.top(), r.width(), r.height()
     p.moveTo(x, y); p.lineTo(x + b, y); p.lineTo(x + b, y + h * 0.82)
     p.cubicTo(x + b * 0.75, y + h * 0.7, x + b * 0.5, y + h * 1.05, x, y + h * 0.88); p.closeSubpath()
@@ -145,6 +163,7 @@ def _dokument(r: QRectF) -> QPainterPath:
 
 
 def _welle(r: QRectF) -> QPainterPath:
+    """Form Welle."""
     p = QPainterPath(); x, y, b, h = r.left(), r.top(), r.width(), r.height()
     p.moveTo(x, y + h * 0.15); p.cubicTo(x + b * 0.35, y - h * 0.1, x + b * 0.65, y + h * 0.4, x + b, y + h * 0.15)
     p.lineTo(x + b, y + h * 0.85); p.cubicTo(x + b * 0.65, y + h * 1.1, x + b * 0.35, y + h * 0.6, x, y + h * 0.85); p.closeSubpath()
@@ -163,7 +182,9 @@ def _fahne(r: QRectF) -> QPainterPath:
 
 
 def _legende(form: Pfad) -> Pfad:
+    """Legendenform mit Zipfel."""
     def f(r: QRectF) -> QPainterPath:
+        """Legende in das Rechteck legen."""
         koerper = QRectF(r.left(), r.top(), r.width(), r.height() * 0.75)
         p = form(koerper)
         spitze = QPainterPath(); spitze.addPolygon(QPolygonF([QPointF(r.left() + r.width() * 0.22, koerper.bottom() - 2),
@@ -179,6 +200,7 @@ def _tropfen(r: QRectF) -> QPainterPath:
 
 
 def _rechteck(r: QRectF) -> QPainterPath:
+    """Form Rechteck."""
     p = QPainterPath(); p.addRect(r)
     return p
 
@@ -251,14 +273,17 @@ _ALLE = {n: f for _k, formen in KATEGORIEN for n, f in formen.items()}
 
 
 def namen() -> list[str]:
+    """Namen aller Formen."""
     return list(_ALLE)
 
 
 def form_vorhanden(name: str) -> bool:
+    """Wahr, wenn es die Form gibt."""
     return name in _ALLE
 
 
 def ist_linie(name: str) -> bool:
+    """Wahr, wenn die Form eine Linie ist."""
     return name in _LINIEN
 
 

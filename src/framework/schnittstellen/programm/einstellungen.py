@@ -16,7 +16,9 @@ ERSTSTART_MARKE = "_qsettings_uebernommen"
 
 
 class Einstellungen:
+    """Benutzereinstellungen als Schlüssel-Wert-Speicher, mit zuletzt geöffneten Dateien."""
     def __init__(self, speicher: JsonSpeicher | None = None):
+        """Einstellungen über dem Speicher anlegen."""
         self.speicher = speicher or gemeinsamer_speicher()
 
     def datei(self) -> str:
@@ -25,19 +27,24 @@ class Einstellungen:
 
     # Werte
     def get(self, key: str, default: Wert = None) -> Wert:
+        """Wert zum Schlüssel; ohne Eintrag der Vorgabewert."""
         return self.speicher.lesen(key, default)
 
     def set(self, key: str, value: Wert) -> None:
+        """Wert setzen."""
         self.speicher.schreiben(key, value)
 
     def remove(self, key: str) -> None:
+        """Eintrag entfernen."""
         self.speicher.entfernen(key)
 
     def get_bool(self, key: str, default: bool) -> bool:
+        """Wahrheitswert zum Schlüssel; Texte wie „1“, „true“ oder „yes“ gelten als wahr."""
         v = self.speicher.lesen(key, default)
         return v if isinstance(v, bool) else str(v).lower() in ("1", "true", "yes")
 
     def get_int(self, key: str, default: int) -> int:
+        """Ganzzahl zum Schlüssel; bei ungültigem Wert der Vorgabewert."""
         try:
             return int(self.speicher.lesen(key, default))
         except (TypeError, ValueError):
@@ -45,25 +52,30 @@ class Einstellungen:
 
     # Zuletzt verwendete Dokumente
     def recent(self) -> tuple[str, ...]:
+        """Zuletzt geöffnete Dateien, neueste zuerst."""
         v = self.speicher.lesen("recent", [])
         if isinstance(v, str):
             v = [v]
         return tuple(p for p in (v or []) if isinstance(p, str))
 
     def add_recent(self, path: str) -> None:
+        """Datei an den Anfang der zuletzt geöffneten Dateien setzen."""
         path = os.path.abspath(path)
         items = [p for p in self.recent() if p != path]
         items.insert(0, path)
         self.set("recent", items[:MAX_ZULETZT])
 
     def remove_recent(self, path: str) -> None:
+        """Datei aus den zuletzt geöffneten entfernen."""
         self.set("recent", [p for p in self.recent() if p != path])
 
     def clear_recent(self) -> None:
+        """Liste der zuletzt geöffneten Dateien leeren."""
         self.set("recent", [])
 
     # Einmalige Übernahme der früheren QSettings-Werte (die Oberfläche liest sie und übergibt sie hierher)
     def qsettings_uebernommen(self) -> bool:
+        """Wahr, wenn die alten Einstellungen schon übernommen wurden."""
         return bool(self.speicher.lesen(ERSTSTART_MARKE, False))
 
     def uebernehmen(self, werte: Mapping[str, Wert]) -> None:

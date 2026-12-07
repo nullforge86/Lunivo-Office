@@ -12,10 +12,12 @@ ZEILEN = ("header", "footer", "first_header", "first_footer")
 
 
 def _sitzung(kennung: int):
+    """Bearbeitungssitzung zur Dokumentkennung."""
     return _steuerung._sitzungen[kennung].sitzung
 
 
 def _ersetzen(s, abschnitt: int, seite) -> bool:
+    """Seite im Abschnitt ersetzen; Wahr bei Erfolg."""
     try:
         s.seite_ersetzen(abschnitt, seite)
     except BearbeitungsFehler:

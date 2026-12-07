@@ -4,6 +4,7 @@ from __future__ import annotations
 
 class SeitenlayoutWerte:
     # Ränder in Millimetern: (oben, unten, links, rechts)
+    """Feste Werte des Reiters Seitenlayout, etwa Randvorgaben."""
     RAND = {"normal": (25, 25, 32, 32), "schmal": (13, 13, 13, 13), "moderat": (25, 25, 19, 19), "breit": (25, 25, 51, 51)}
 
     # Papierformate in Millimetern: (Breite, Höhe)

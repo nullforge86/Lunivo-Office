@@ -15,6 +15,7 @@ class _Kacheln(QWidget):
     SPALTEN, ZEILEN, ZELLE, LUECKE = 17, 16, 14, 1
 
     def __init__(self, modell: Modell):
+        """Baut _Kacheln auf."""
         super().__init__()
         self.m = modell
         self.skaliere(self.ZELLE)
@@ -39,16 +40,19 @@ class _Kacheln(QWidget):
         self.update()
 
     def _feld(self, s: float, z: float) -> QRectF:
+        """Rechteck der Kachel in Spalte und Zeile."""
         schritt = self.ZELLE + self.LUECKE
         return QRectF(self.LUECKE + s * schritt, self.LUECKE + z * schritt, self.ZELLE, self.ZELLE)
 
     def _bei(self, pos) -> QColor | None:
+        """Kachel an der Position."""
         for r, f in self.kacheln:
             if r.contains(pos):
                 return f
         return None
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         jetzt = self.m.farbe().name()
@@ -61,10 +65,12 @@ class _Kacheln(QWidget):
         p.end()
 
     def mousePressEvent(self, e):
+        """Reagiert auf das Drücken einer Maustaste."""
         f = self._bei(e.position())
         if f is not None:
             self.m.setze(f)
 
     def mouseDoubleClickEvent(self, e):
+        """Reagiert auf einen Doppelklick."""
         if self._bei(e.position()) is not None:
             self.bestaetigt.emit()

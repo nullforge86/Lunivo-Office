@@ -10,6 +10,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def vorlagen() -> Mapping[str, tuple[None, None, None, int] | tuple[str, str, str, int]]:
+    """Vorlagen für Tabellenstile."""
     return fest(_k.VORLAGEN)
 
 

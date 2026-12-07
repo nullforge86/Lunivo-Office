@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 class TabellenBefehle:
     # ==== Tabellentools (Kontext) ===================================================================================================
+    """Befehle für Tabellen."""
     def _tab(self):
+        """Editor und gewählte Tabelle."""
         e = self.ed
         if not e:
             return None, None
@@ -20,30 +22,37 @@ class TabellenBefehle:
         return (e, t) if t else (e, None)
 
     def tabelleZeileOben(self, k=None):
+        """Bedienaktion »tabelle Zeile Oben«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("zeile_oben")
 
     def tabelleZeileUnten(self, k=None):
+        """Bedienaktion »tabelle Zeile Unten«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("zeile_unten")
 
     def tabelleSpalteLinks(self, k=None):
+        """Bedienaktion »tabelle Spalte Links«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("spalte_links")
 
     def tabelleSpalteRechts(self, k=None):
+        """Bedienaktion »tabelle Spalte Rechts«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("spalte_rechts")
 
     def tabelleZeileLoeschen(self, k=None):
+        """Bedienaktion »tabelle Zeile Loeschen«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("zeile_loeschen")
 
     def tabelleSpalteLoeschen(self, k=None):
+        """Bedienaktion »tabelle Spalte Loeschen«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("spalte_loeschen")
 
     def tabelleLoeschen(self, k=None):
+        """Bedienaktion »tabelle Loeschen«."""
         e, t = self._tab()
         if t: e.tabelle_aktion("tabelle_loeschen")
 
@@ -59,6 +68,7 @@ class TabellenBefehle:
             e.tabelle_aktion("zeile_loeschen" if self._ZELLEN_LOESCHEN[n] == "zeile" else "spalte_loeschen")
 
     def tabelleVerbinden(self, k=None):
+        """Bedienaktion »tabelle Verbinden«."""
         e, t = self._tab()
         if t: e.zellen_verbinden()
 
@@ -86,7 +96,9 @@ class TabellenBefehle:
         return m
 
     def menue_tabelleEinfuegenAktionen(self):
+        """Menü zum Einfügen von Zeilen und Spalten."""
         return self._tabellen_aktionsmenue("Einfügen")
 
     def menue_tabelleLoeschenAktionen(self):
+        """Menü zum Löschen von Zeilen und Spalten."""
         return self._tabellen_aktionsmenue("Löschen")

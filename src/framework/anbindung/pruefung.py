@@ -10,4 +10,5 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def pruefer_namen() -> Sequence[str]:
+    """Namen der Rechtschreibprüfer."""
     return fest(_k.PRUEFER_NAMEN)

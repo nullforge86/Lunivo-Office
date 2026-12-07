@@ -7,10 +7,12 @@ from filter.docx.docx_fuellung import custgeom_xml, fuellung_xml, linie_xml, sch
 
 
 def _emu(px) -> int:
+    """Pixel in EMU."""
     return int(round(float(px) * EMU_JE_PX))
 
 
 def _absatz_xml(zeile: str, innen: dict) -> str:
+    """Absatz der Form als XML."""
     from xml.sax.saxutils import escape
     rpr = ""
     if innen.get("schrift"):
@@ -29,10 +31,12 @@ def _absatz_xml(zeile: str, innen: dict) -> str:
 
 
 def _fuellung_xml(fuell: str) -> str:
+    """Füllung als XML."""
     return f'<a:solidFill><a:srgbClr val="{fuell[1:].upper()}"/></a:solidFill>' if len(fuell) == 7 and fuell.startswith("#") else "<a:noFill/>"
 
 
 def _linie_xml(linie: str, strich: float) -> str:
+    """Linie als XML."""
     if len(linie) == 7 and linie.startswith("#"):
         return f'<a:ln w="{_emu(strich or 1.0)}"><a:solidFill><a:srgbClr val="{linie[1:].upper()}"/></a:solidFill></a:ln>'
     return "<a:ln><a:noFill/></a:ln>"

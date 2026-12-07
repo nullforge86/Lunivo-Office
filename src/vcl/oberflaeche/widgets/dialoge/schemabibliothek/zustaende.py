@@ -8,11 +8,13 @@ from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
 
 
 def gewaehlt(d):
+    """Gewähltes Schema."""
     eintrag = d.teile["schemas"].currentItem()
     return None if eintrag is None else next((s for s in d.bibliothek if s.uri == eintrag.data(Qt.UserRole)), None)
 
 
 def fuellen(d, uri: str = "") -> None:
+    """Schemaliste füllen."""
     liste = d.teile["schemas"]
     liste.clear()
     for schema in d.bibliothek:
@@ -25,6 +27,7 @@ def fuellen(d, uri: str = "") -> None:
 
 
 def nachziehen(d) -> None:
+    """Knöpfe und Angaben nachführen."""
     schema = gewaehlt(d)
     for name in ("einstellungen", "loeschen"):
         d.teile[name].setEnabled(schema is not None)
@@ -34,4 +37,5 @@ def nachziehen(d) -> None:
 
 
 def melden(d, text: str) -> None:
+    """Meldung anzeigen."""
     d.teile["angaben"].setText(text)

@@ -38,6 +38,7 @@ class Platz:
 
 @dataclass
 class Seite:
+    """Gesetzte Seite: Nummer, Abschnitt, Maße und Plätze der Inhalte."""
     index: int
     abschnitt: int
     einrichtung: object | None       # ``PageSettings`` des Abschnitts
@@ -50,6 +51,7 @@ class Seite:
 
 @dataclass
 class Ergebnis:
+    """Gesamtergebnis des Seitensatzes: Seiten, Orte der Absätze und weitere Zuordnungen."""
     seiten: list = field(default_factory=list)
     absaetze: dict = field(default_factory=dict)             # Absatz-Id → AbsatzOrt
     reihenfolge: list = field(default_factory=list)          # Ids der gesetzten Absätze in Lesereihenfolge
@@ -87,6 +89,7 @@ class Ergebnis:
             return None
 
         def abstand(p: Platz):
+            """Abstand des Punktes zum Platz; 0 im Platz."""
             dy = max(p.rect.y - punkt.y, 0.0, punkt.y - p.rect.bottom)
             dx = max(p.rect.x - punkt.x, 0.0, punkt.x - p.rect.right)
             return dy, dx

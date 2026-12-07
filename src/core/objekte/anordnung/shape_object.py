@@ -35,6 +35,7 @@ class ShapeObject:
                            str(d.get("text", "")), tuple(d.get("adj") or ()), pfad, extra=_rest(d, ShapeObject._BEKANNT) | ({"punkte": d["punkte"]} if d.get("punkte") else {}))
 
     def zu_parametern(self) -> dict:
+        """Form als Parameterwörterbuch für Speicherung und Darstellung."""
         d: dict = dict(self.extra)
         d.update({"form": self.kind, "breite": self.width, "hoehe": self.height, "fuell": self.fill.color if self.fill else "",
                   "linie": self.stroke.color if self.stroke else "", "strich": self.stroke.width if self.stroke else 0.0, "text": self.text})

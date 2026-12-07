@@ -20,6 +20,7 @@ def bild_kodieren(img: QImage, laengste_seite: int = 256) -> str:
 
 
 def bild_dekodieren(text: str) -> QImage:
+    """Bild aus Base64-Text (zwischengespeichert)."""
     if text not in _BILDER:
         img = QImage()
         try:

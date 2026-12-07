@@ -1,3 +1,4 @@
+"""Flache Reiterleiste mit Umschaltung auf ein Dropdown bei wenig Platz."""
 from __future__ import annotations
 from PySide6.QtCore import QEvent, QPoint, QPointF, QRect, QSize, Qt
 from PySide6.QtGui import QColor, QFont, QFontMetrics, QIcon, QPainter, QPalette, QPolygonF
@@ -20,6 +21,7 @@ _PFEIL = 18                    # Platz für den Teil-Pfeil „▾“ hinter dem 
 
 
 def _gross(text: str) -> str:
+    """Schreibweise der Reiterbeschriftung."""
     return text                                           # Schreibweise wie im Reiter (die Seitenleisten-Fenster zeigen ihre Reiter ebenso)
 
 
@@ -34,6 +36,7 @@ class ReiterDropdown:
     nicht wählbare Reiter stehen grau. Reihenfolge: ``class X(ReiterDropdown, QTabBar)``."""
 
     def _wahl_einrichten(self) -> None:
+        """Dropdown anlegen."""
         self._wahl = DropdownTaste(self)
         self._wahl.setCursor(Qt.PointingHandCursor); self._wahl.setAccessibleName("Reiter wählen")
         self._wahl_liste = MenueListe(self._wahl)             # die Liste wird bei jedem Öffnen frisch gefüllt (Namen, grau, Haken)
@@ -52,6 +55,7 @@ class ReiterDropdown:
         self._wahl.setToolTip(text); self._wahl.raise_()
 
     def _wahl_fuellen(self) -> None:
+        """Dropdown mit den Reitern füllen."""
         m = self._wahl_liste
         m.clear()
         for i in range(self.count()):
@@ -61,7 +65,9 @@ class ReiterDropdown:
 
 
 class FlacheReiterLeiste(ReiterDropdown, QTabBar):
+    """Flache Reiterleiste."""
     def __init__(self, art: str = UNTER, parent=None):
+        """Baut FlacheReiterLeiste auf."""
         super().__init__(parent)
         self._art = art
         self._letzte_hoehe = 0
@@ -72,12 +78,15 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
 
     # ---- Maße ---------------------------------------------------------------------------------------------------------------------
     def _sichtbar(self) -> list[int]:
+        """Indizes der sichtbaren Reiter."""
         return [i for i in range(self.count()) if self.isTabVisible(i)]
 
     def _knopf_breite(self, i: int) -> int:
+        """Breite des Zusatzknopfs eines Reiters."""
         return _PFEIL if self.tabButton(i, QTabBar.RightSide) is not None else 0
 
     def _schrift(self, groesse: float) -> QFont:
+        """Schrift in der Größe."""
         f = QFont(self.font()); f.setPointSizeF(groesse); f.setBold(self._art == HAUPT)
         return f
 
@@ -117,6 +126,7 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
         self.updateGeometry()
 
     def _text_flaeche(self, i: int, breite: int) -> int:
+        """Breite, die dem Text bleibt."""
         return max(10, breite - 2 * _RAND - (self._knopf_breite(i) if self._art == HAUPT else 0))
 
     def _groesse(self, breiten: dict[int, int]) -> float:
@@ -130,9 +140,11 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
         return gr
 
     def _text_hoehe(self, fm: QFontMetrics, i: int, breite: int) -> int:
+        """Höhe des umbrochenen Textes."""
         return fm.boundingRect(QRect(0, 0, self._text_flaeche(i, breite), 10000), Qt.AlignHCenter | Qt.TextWordWrap, _gross(self.tabText(i))).height()
 
     def _hoehe(self, breiten: dict[int, int], gr: float) -> int:
+        """Höhe der Leiste."""
         if self._als_dropdown():
             return DROPDOWN_HOEHE + 2 * REITER_DROPDOWN_RAND + 1
         fm = QFontMetrics(self._schrift(gr))
@@ -143,20 +155,25 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
         return symbol + th + 8
 
     def tabSizeHint(self, index: int) -> QSize:
+        """Größe eines Reiters."""
         b = self._breiten()
         return QSize(b.get(index, 0), self._hoehe(b, self._groesse(b)))
 
     def minimumTabSizeHint(self, index: int) -> QSize:
+        """Mindestgröße eines Reiters."""
         return QSize(20, self.tabSizeHint(index).height())
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         b = self._breiten()
         return QSize(max(self.width(), 200), self._hoehe(b, self._groesse(b)))
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(60, self.sizeHint().height())
 
     def resizeEvent(self, e) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self._neu_anordnen()
         b = self._breiten()
@@ -166,6 +183,7 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
             self.updateGeometry()
 
     def tabLayoutChange(self) -> None:
+        """Dropdown nach Änderungen nachführen."""
         super().tabLayoutChange()
         if getattr(self, "_wahl", None) is not None:           # Reiter hinzugefügt, entfernt, umbenannt, aus-/eingeblendet
             self._wahl_zeigen(self._als_dropdown())
@@ -187,11 +205,13 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
         return QRect(x, y - 5, 10, 10)
 
     def changeEvent(self, e) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         super().changeEvent(e)
         if e.type() in (QEvent.StyleChange, QEvent.PaletteChange, QEvent.FontChange, QEvent.EnabledChange):      # Thema oder Schrift gewechselt: neu messen
             self._neu_anordnen()
 
     def mousePressEvent(self, e) -> None:
+        """Reagiert auf das Drücken einer Maustaste."""
         if e.button() == Qt.LeftButton:
             b = self._breiten()
             gr = self._groesse(b)
@@ -203,6 +223,7 @@ class FlacheReiterLeiste(ReiterDropdown, QTabBar):
 
     # ---- Zeichnen -------------------------------------------------------------------------------------------------------------
     def paintEvent(self, _e) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         pal = self.palette()

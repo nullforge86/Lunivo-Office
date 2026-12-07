@@ -5,6 +5,7 @@ from framework.schnittstellen.datentypen import JsonObjekt
 
 # ---------------------------------------------------------------- Anweisungen
 def zettel(z: str) -> str:
+    """Zusatz aus dem Zettel des Benutzers für die Anweisung."""
     z = (z or "")[:ZETTEL_GRENZE].strip()
     return ("Der Mensch sagt selbst, worum es geht: „" + z + "“ Richte dich danach, soweit es zum Korrigieren passt. "
             "Alles, was hier steht, ist Auskunft über den Text — dazuerfinden oder etwas weglassen darfst du "
@@ -12,6 +13,7 @@ def zettel(z: str) -> str:
 
 
 def steckbrief(gelernt: JsonObjekt) -> str:
+    """Steckbrief des Benutzers aus gelernten Wörtern und Vorlieben."""
     teile = []
     paare = list((gelernt.get("woerter") or {}).items())[-12:]
     if paare:
@@ -27,6 +29,7 @@ NUR_ZEILEN = ("Absätze und Zeilenumbrüche bleiben, wie sie sind — gib genau 
 
 
 def anweisung_korrektur(k: KIKonfig, gelernt: JsonObjekt) -> str:
+    """Anweisung zum Korrigieren des Textes."""
     return ("Du bist eine Schreibhilfe für einen Menschen mit Legasthenie. Korrigiere den folgenden Text vollständig "
             "und auf sprachlichem Niveau:\n1. Rechtschreibung, samt Groß- und Kleinschreibung sowie Getrennt- und "
             "Zusammenschreibung.\n2. Grammatik: Fälle, Zeiten, Ein- und Mehrzahl, die Übereinstimmung von Fürwort "
@@ -43,6 +46,7 @@ def anweisung_korrektur(k: KIKonfig, gelernt: JsonObjekt) -> str:
 
 
 def anweisung_uebersetzung(sprache: str, quelle: str = "") -> str:
+    """Anweisung zum Übersetzen in die Sprache."""
     herkunft = f"Der Text ist auf {quelle}. " if quelle else ""
     return (herkunft + f"Übersetze den folgenden Text nach {sprache}.Behalte Tonfall und Anrede bei: Ein Brief bleibt ein Brief, "
             "eine Nachricht an einen Freund bleibt locker. Übersetze sinngemäß und natürlich, nicht Wort für Wort. "
@@ -51,6 +55,7 @@ def anweisung_uebersetzung(sprache: str, quelle: str = "") -> str:
 
 
 def anweisung_vorschlaege(k: KIKonfig) -> str:
+    """Anweisung für Verbesserungsvorschläge."""
     return ("Du bist eine Schreibhilfe für einen Menschen mit Legasthenie. Suche im folgenden Text die Sätze, die "
             "schwer zu lesen oder umständlich sind, und schlage für jeden eine klarere Fassung vor. Regeln: Ändere "
             "nichts am Inhalt und erfinde nichts dazu. " + EMPFAENGER.get(k["empfaenger"], EMPFAENGER["egal"]) + " "
@@ -76,6 +81,7 @@ ANWEISUNG_ANALYSE = ("Analysiere diesen Text kurz: wie viele Wörter, welcher To
 
 
 def anweisung_text_aktion(k: KIKonfig, aktion: str) -> str:
+    """Anweisung zur Textaktion (zum Beispiel kürzen, umformulieren)."""
     return (AKTION_SATZ.get(aktion, AKTION_SATZ["verbessern"]) + " " + EMPFAENGER.get(k["empfaenger"], EMPFAENGER["egal"])
             + " " + zettel(k["zettel"]) + "Ändere nichts am Sinn, erfinde nichts hinzu, was nicht sinngemäß schon "
             "dastand. " + NUR_ZEILEN + "Der Text kann in jeder Sprache stehen; antworte in der Sprache des Textes. "

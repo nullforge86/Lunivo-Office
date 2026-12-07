@@ -30,6 +30,7 @@ def _anheftbar(w: QWidget) -> QWidget | None:
 
 
 def _zeigen(taste: QAbstractButton, angeheftet: bool, moeglich: bool) -> None:
+    """Zustand der Anheftnadel anzeigen."""
     daten = lade("seitenleiste")["nadel"]
     taste.setChecked(angeheftet)
     taste.setEnabled(moeglich)
@@ -37,6 +38,7 @@ def _zeigen(taste: QAbstractButton, angeheftet: bool, moeglich: bool) -> None:
 
 
 def _umschalten(taste: QAbstractButton, an: bool) -> None:
+    """Anheften oder lösen."""
     feld = _anheftbar(taste)
     if feld is not None and feld.anheftung is not None:
         feld.anheftung.anheften_setzen(an)
@@ -47,6 +49,7 @@ class _Anschluss(QObject):
     """Beim Anzeigen: außerhalb einer anheftbaren Seitenleiste verschwindet die Nadel, sonst zeigt sie den Stand."""
 
     def eventFilter(self, taste, e) -> bool:
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if e.type() == QEvent.Show:
             feld = _anheftbar(taste)
             if feld is None:

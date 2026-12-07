@@ -24,22 +24,27 @@ def etiketten_aufbauen(kennung: int, bogen: str, text: str, gleich: bool) -> Non
 
 
 def feld_einfuegen(kennung: int, name: str) -> None:
+    """Serienbrieffeld einfügen."""
     ausfuehren(kennung, lambda s: kern_serienbrief.feld_einfuegen(s, name))
 
 
 def adressblock_einfuegen(kennung: int, was: str) -> None:
+    """Adressblock einfügen."""
     ausfuehren(kennung, lambda s: kern_serienbrief.adressblock_einfuegen(s, was))
 
 
 def regel_einfuegen(kennung: int, feld: str, wert: str, dann: str, sonst: str) -> None:
+    """Wenn-Regel einfügen."""
     ausfuehren(kennung, lambda s: kern_serienbrief.regel_einfuegen(s, feld, wert, dann, sonst))
 
 
 def felder_hervorheben(kennung: int, an: bool) -> None:
+    """Serienbrieffelder hervorheben oder nicht."""
     ausfuehren(kennung, lambda s: kern_serienbrief.felder_hervorheben(s, an))
 
 
 def naechster_einfuegen(kennung: int) -> None:
+    """Marke für den nächsten Datensatz einfügen."""
     ausfuehren(kennung, lambda s: kern_serienbrief.naechster_einfuegen(s))
 
 

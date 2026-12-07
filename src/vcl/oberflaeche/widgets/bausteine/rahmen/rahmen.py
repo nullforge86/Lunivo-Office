@@ -14,6 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.rahmen.rahmen_verhalten import verbinden
 
 def rahmen(form: str = "flach", *, karte: str = "", name: str = "", sichtbar: bool = True, eigenschaften: dict[str, object] | None = None,
            eltern: QWidget | None = None) -> QFrame:
+    """Baustein Rahmen."""
     r = QFrame(eltern)
     formen(r, form)
     beschriften(r, name, karte)

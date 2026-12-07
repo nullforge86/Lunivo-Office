@@ -5,8 +5,10 @@ from framework.serienbriefe.erstellung import etiketten_boegen as _fw_etiketten_
 
 
 def etiketten_boegen() -> tuple[str, ...]:
+    """Namen der Etikettenbögen."""
     return _fw_etiketten_boegen()
 
 
 def umschlag_formate() -> tuple[str, ...]:
+    """Namen der Umschlagformate."""
     return _fw_umschlag_formate()

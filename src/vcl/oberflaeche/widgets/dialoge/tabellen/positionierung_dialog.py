@@ -9,7 +9,9 @@ from vcl.oberflaeche.widgets.dialoge.tabellen.masse import laengenfeld, lies_px
 
 
 class TabellenpositionDialog(PanelFaehig, QDialog):
+    """Dialog zur Tabellenposition."""
     def __init__(self, parent, x: float, y: float):
+        """Baut TabellenpositionDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Tabellenposition")
         self._x, self._y = x, y
@@ -24,4 +26,5 @@ class TabellenpositionDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def werte(self) -> tuple[float, float]:
+        """Waagrechte und senkrechte Position."""
         return lies_px(self.x, self._x), lies_px(self.y, self._y)

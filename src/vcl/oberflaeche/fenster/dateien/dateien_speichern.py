@@ -15,17 +15,20 @@ class DateienSpeichernBaustein:
     """Speichern und Exportieren von Dokumentdateien."""
 
     def save(self) -> bool:
+        """Aktuelles Dokument speichern."""
         t = self.current_tab()
         return self._save_tab(t) if t else False
 
 
     def _save_tab(self, tab: DocumentTab) -> bool:
+        """Dokument des Reiters speichern, bei Bedarf unter neuem Namen."""
         if tab.path is None or formats_ext(tab.path) not in (".docx", ".odt", ".rtf", ".txt"):
             return self._save_tab_as(tab)
         return self._write(tab, tab.path)
 
 
     def save_as(self) -> bool:
+        """Aktuelles Dokument unter neuem Namen speichern."""
         t = self.current_tab()
         return self._save_tab_as(t) if t else False
 
@@ -66,6 +69,7 @@ class DateienSpeichernBaustein:
 
 
     def _save_tab_as(self, tab: DocumentTab, only: str | None = None) -> bool:
+        """Dokument des Reiters unter gewähltem Pfad speichern."""
         path = self._ask_path(tab, "Speichern unter", only=only)
         if not path or not self._write(tab, path):
             return False
@@ -107,6 +111,7 @@ class DateienSpeichernBaustein:
 
 
     def _write(self, tab: DocumentTab, path: str, mark_saved: bool = True) -> bool:
+        """Datei schreiben und fremde Änderungen berücksichtigen."""
         gesehen = stand(path)               # was der Benutzer jetzt vor sich hat; ändert es sich bis zum Schreiben, meldet es die Sperre
         if not self._darf_ueberschreiben(tab, path):
             return False
@@ -126,10 +131,12 @@ class DateienSpeichernBaustein:
 
 
     def save_copy(self):
+        """Kopie des Dokuments speichern."""
         self.export_as(".docx", title="Kopie speichern")
 
 
     def export_as(self, ext: str, title: str | None = None):
+        """Dokument in ein anderes Format exportieren."""
         t = self.current_tab()
         if not t:
             return

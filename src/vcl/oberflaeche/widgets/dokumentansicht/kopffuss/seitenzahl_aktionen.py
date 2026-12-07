@@ -11,6 +11,7 @@ class SeitenzahlAktionenTeil:
     """Baustein des ``KopfFussBearbeiter``: was die Leiste auslöst."""
 
     def _neu_zeigen(self) -> None:
+        """Anzeige erneuern."""
         if self.aktiv:
             self._laden()
             self._platzieren()
@@ -29,6 +30,7 @@ class SeitenzahlAktionenTeil:
         return max(1, int(self.ed.abschnitt_seite().seiten_start or 0))
 
     def nummerierung_beginnt_neu(self) -> bool:
+        """Wahr bei eigenem Startwert."""
         return int(self.ed.abschnitt_seite().seiten_start or 0) > 0
 
     def start_setzen(self, nummer: int) -> None:
@@ -36,6 +38,7 @@ class SeitenzahlAktionenTeil:
         self.aendern(lambda seite: setattr(seite, "seiten_start", max(0, nummer)))
 
     def seitenzahlenformat(self) -> str:
+        """Zahlenformat der Seitenzahlen."""
         return self.ed.abschnitt_seite().seiten_format
 
     def seitenzahl_loeschen(self, art: str) -> bool | None:
@@ -46,6 +49,7 @@ class SeitenzahlAktionenTeil:
         ergebnis = []
 
         def befehl() -> bool:
+            """Seitenzahl entfernen."""
             ergebnis.append(_bearbeiten.kopffuss_seitenzahl_loeschen(ed.kennung, abschnitt, art, blatt))
             return bool(ergebnis[0])
         ed.ansicht._befehl(befehl)
@@ -58,6 +62,7 @@ class SeitenzahlAktionenTeil:
         return ergebnis[0]
 
     def _hinweis(self, text: str) -> None:
+        """Hinweis in der Statusleiste."""
         leiste = getattr(self.ed.ansicht.window(), "statusBar", None)
         if callable(leiste):
             leiste().showMessage(text, KOPFFUSS_HINWEIS_MS)

@@ -9,9 +9,11 @@ from writer.werte import eigene_kopie
 
 @cache
 def platzhalter():
+    """Liefert platzhalter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(platzhalter_aus_listen_listen())
 
 
 @cache
 def zeichen_der_aufzaehlung():
+    """Liefert zeichen der aufzaehlung als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_zeichen_der_aufzaehlung())

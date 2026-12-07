@@ -17,6 +17,7 @@ NICHT_ERBEN = ("seitenumbruch_vor", "spaltenumbruch_vor", "liste_start", "deckbl
 
 
 def ohne_marken(fmt: dict) -> dict:
+    """Format ohne Eigenschaften, die beim Weitertippen nicht übernommen werden."""
     return {k: v for k, v in fmt.items() if k not in NICHT_WEITERTIPPEN}
 
 
@@ -36,6 +37,7 @@ def alle_absaetze(bloecke) -> list:
 
 
 class TextTeil:
+    """Texteingabe der Sitzung: Einfügen, Löschen, Teilen, Ersetzen und Abfragen von Text."""
     nachverfolgen = False                # Änderungen nachverfolgen: Eingefügtes und Gelöschtes wird markiert statt endgültig geändert
     autor = ""
     datum = ""                           # ISO-Text; setzt die Oberfläche vor der Bearbeitung
@@ -75,6 +77,7 @@ class TextTeil:
         return pos
 
     def _einsetzen(self, a: Absatz, versatz: int, elemente: list) -> None:
+        """Elemente an der Stelle des Absatzes einsetzen."""
         davor, danach = teile(a.inhalte, versatz)
         self._attr(a, "inhalte", normalisiere(davor + list(elemente) + danach))
         self._beruehrt(a.id)
@@ -91,6 +94,7 @@ class TextTeil:
         return neu
 
     def _teilen(self, pos: Position) -> Position:
+        """Absatz an der Position teilen; liefert die Stelle am Anfang des neuen Absatzes."""
         _bes, bloecke, i, a = self.dokument.finde(pos.absatz_id)
         davor, danach = teile(a.inhalte, pos.versatz)
         fmt = {k: v for k, v in a.format.items() if k not in NICHT_ERBEN}
@@ -148,6 +152,7 @@ class TextTeil:
         return start
 
     def _schneiden(self, a: Absatz, von: int, bis: int) -> list:
+        """Inhalt von ``von`` bis ``bis`` aus dem Absatz herausschneiden und liefern."""
         if von >= bis:
             return []
         davor, rest = teile(a.inhalte, von)
@@ -179,6 +184,7 @@ class TextTeil:
         self._liste(bloecke, index, anzahl)
 
     def _umankern(self, von_id: int, zu_id: int) -> None:
+        """Freie Objekte von einem Absatz an einen anderen anker."""
         for oid, o in list(self.dokument.objekte.items()):
             if o.anker == von_id:
                 self._dict(self.dokument.objekte, oid, dataclasses.replace(o, anker=zu_id))
@@ -288,6 +294,7 @@ class TextTeil:
 
     @schritt("Alle ersetzen", "text")
     def alle_ersetzen(self, muster: str, ersatz: str, **optionen) -> int:
+        """Alle Treffer des Musters ersetzen; liefert die Anzahl."""
         funde = self.suche(muster, **optionen)
         for fund in reversed(funde):
             self.ersetzen(ersatz, fund)
@@ -295,11 +302,13 @@ class TextTeil:
 
     # ---- Auskunft --------------------------------------------------------------------------------------------------
     def text(self, auswahl: Auswahl | None = None) -> str:
+        """Text der Auswahl; ohne Angabe der ganze Text."""
         if auswahl is None:
             return self.dokument.text()
         return "\n".join(a.text()[von:bis] for a, von, bis in self._stuecke(*self._bereich(auswahl)))
 
     def ist_im_haupttext(self, absatz_id: int) -> bool:
+        """Wahr, wenn der Absatz im Haupttext (nicht in Tabelle oder Rahmen) steht."""
         f = self.dokument.finde(absatz_id)
         return f is not None and isinstance(f[0], Abschnitt)
 

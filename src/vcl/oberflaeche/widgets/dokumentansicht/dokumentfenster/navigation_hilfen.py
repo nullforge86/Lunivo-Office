@@ -18,6 +18,7 @@ SEITEN = ("suche", "kommentare", "ueberschriften", "aenderungen", "noten", "vorl
 
 
 def _datum(iso: str) -> str:
+    """Zeitstempel lesbar formatieren."""
     try:
         return datetime.datetime.fromisoformat(iso).astimezone().strftime("%Y-%m-%d %H:%M")
     except (ValueError, TypeError):
@@ -28,6 +29,7 @@ class KommentarKarte(QFrame):
     """Ein Kommentar: Verfasser, Datum, Text und Zeigen / Bearbeiten / Gelöst / Löschen; beim Bearbeiten steht der Text in einem Eingabefeld."""
 
     def __init__(self, b: dict, k: dict, ed, aktualisieren, pt: float = 11.5, bearbeiten: bool = False, speichern=None, abbrechen=None, bearbeite_los=None):
+        """Baut KommentarKarte auf."""
         super().__init__()
         self.setObjectName("kommentarKarte")
         geloest = bool(k.get("geloest"))

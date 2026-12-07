@@ -18,6 +18,7 @@ class TrennerDialog(PanelFaehig, QDialog):
     """„Text in Tabelle umwandeln“ (mit Spaltenzahl) oder „Tabelle in Text konvertieren“: woran getrennt wird."""
 
     def __init__(self, parent=None, *, zu_tabelle: bool = True, texte: list[str] | None = None):
+        """Baut TrennerDialog auf."""
         super().__init__(parent)
         self.zu_tabelle, self.texte = zu_tabelle, list(texte or [])
         self.setWindowTitle("Text in Tabelle umwandeln" if zu_tabelle else "Tabelle in Text konvertieren")
@@ -56,13 +57,16 @@ class TrennerDialog(PanelFaehig, QDialog):
         self._zaehlen()
 
     def trenner(self) -> str:
+        """Gewähltes Trennzeichen."""
         i = self._gruppe.checkedId()
         return self._liste[i][0] if i < len(self._liste) else (self.andere.text() or "-")
 
     def spalten(self) -> int | None:
+        """Spaltenzahl bei Umwandlung in eine Tabelle."""
         return self._spalten.value() if self.zu_tabelle else None
 
     def _zaehlen(self) -> None:
+        """Zeilen und Spalten vorausberechnen."""
         if not self.zu_tabelle:
             return
         z = zellen(self.texte, self.trenner())

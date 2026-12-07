@@ -17,6 +17,7 @@ KUERZUNG_HINWEIS = "\n\n[Antwort wegen der Längengrenze gekürzt — in den Cha
 
 
 def system_text(ki, dokumenttext: str) -> str:
+    """Systemanweisung des Chats aus Einstellungen und Dokumenttext."""
     system = ("Du bist ein Schreibassistent in einem Textverarbeitungsprogramm und antwortest kurz und klar auf Deutsch. "
               "Erfinde nichts dazu. " + EMPFAENGER.get(ki.k["empfaenger"], EMPFAENGER["egal"]))
     if dokumenttext.strip():

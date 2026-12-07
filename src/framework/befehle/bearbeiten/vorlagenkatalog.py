@@ -14,6 +14,7 @@ Angabe = str | int | float | bool | None | tuple | Mapping
 
 
 def _kopie(d: dict) -> Mapping[str, Angabe]:
+    """Schreibgeschützte tiefe Kopie."""
     return MappingProxyType(copy.deepcopy(dict(d)))
 
 
@@ -24,6 +25,7 @@ def namen() -> tuple[str, ...]:
 
 
 def eingebaute_namen() -> tuple[str, ...]:
+    """Namen der eingebauten Formatvorlagen."""
     return tuple(_katalog.NAMEN)
 
 
@@ -38,6 +40,7 @@ def definition(name: str) -> Mapping[str, Angabe]:
 
 
 def ist_eigen(name: str) -> bool:
+    """Wahr, wenn die Vorlage selbst angelegt wurde."""
     return bool(_katalog.ist_eigen(name))
 
 
@@ -47,34 +50,42 @@ def eigene_angaben(name: str) -> Mapping[str, Angabe]:
 
 
 def pruefe_name(name: str) -> str | None:
+    """Prüft den Vorlagennamen; liefert den Fehlertext oder ``None``."""
     return _katalog.pruefe_name(name)
 
 
 def anlegen(name: str, basis: str = "", folge: str = "", felder: Mapping[str, Angabe] | None = None) -> str | None:
+    """Neue Vorlage mit Basis und Folgevorlage anlegen."""
     return _katalog.anlegen(name, basis=basis, folge=folge, **copy.deepcopy(dict(felder or {})))
 
 
 def aendern(name: str, felder: Mapping[str, Angabe]) -> None:
+    """Felder einer Vorlage ändern."""
     _katalog.aendern(name, **copy.deepcopy(dict(felder)))
 
 
 def loeschen(name: str) -> bool:
+    """Vorlage löschen; wahr, wenn sie gelöscht wurde."""
     return bool(_katalog.loeschen(name))
 
 
 def laden(text: str) -> None:
+    """Geänderte eingebaute Vorlagen aus JSON-Text laden."""
     _katalog.laden(text)
 
 
 def laden_neu(text: str) -> None:
+    """Selbst angelegte Vorlagen aus JSON-Text laden."""
     _katalog.laden_neu(text)
 
 
 def als_json() -> str:
+    """Geänderte eingebaute Vorlagen als JSON-Text."""
     return _katalog.als_json()
 
 
 def als_json_neu() -> str:
+    """Selbst angelegte Vorlagen als JSON-Text."""
     return _katalog.als_json_neu()
 
 
@@ -85,18 +96,22 @@ def design_namen() -> Mapping[str, tuple[str, str]]:
 
 
 def farbschemen() -> Mapping[str, tuple[str, ...]]:
+    """Farbschemata mit ihren Farben (schreibgeschützt)."""
     return MappingProxyType({k: tuple(v) for k, v in _katalog.FARBSCHEMEN.items()})
 
 
 def schriftpaare() -> Mapping[str, tuple[str, str]]:
+    """Schriftpaare (Überschrift, Text) nach Namen."""
     return MappingProxyType({k: tuple(v) for k, v in _katalog.SCHRIFTPAARE.items()})
 
 
 def effekte() -> Mapping[str, Mapping[str, Angabe]]:
+    """Effektvorlagen nach Namen."""
     return MappingProxyType({k: _kopie(v) for k, v in _katalog.EFFEKTE.items()})
 
 
 def ueberschrift_farbe(schema: str) -> str:
+    """Überschriftenfarbe des Farbschemas."""
     return str(_katalog.ueberschrift_farbe(schema))
 
 

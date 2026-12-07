@@ -1,3 +1,4 @@
+"""Dialoge für Zahl und AutoText."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 from PySide6.QtCore import Qt
@@ -16,6 +17,7 @@ class ZahlDialog(PanelFaehig, QDialog):
     """Feld „Zahl“, darunter die Liste „Zahlentyp“ (wie die Vorlage „Zahl“)."""
 
     def __init__(self, parent=None):
+        """Baut ZahlDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Zahl")
         v = _spalte("standard", self)
@@ -42,6 +44,7 @@ class ZahlDialog(PanelFaehig, QDialog):
         return zahl_text(int(text), self.typ.currentItem().data(Qt.UserRole))
 
     def _pruefen(self) -> None:
+        """Zahleneingabe prüfen."""
         try:
             self.ergebnis()
         except ValueError as e:
@@ -54,6 +57,7 @@ class AutoTextDialog(PanelFaehig, QDialog):
     """„AutoText erstellen“: Name für die Markierung (Vorschlag: ihre ersten Wörter)."""
 
     def __init__(self, parent=None, markierung: str = ""):
+        """Baut AutoTextDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("AutoText erstellen")
         v = _spalte("standard", self)
@@ -65,4 +69,5 @@ class AutoTextDialog(PanelFaehig, QDialog):
         self.ok.setEnabled(bool(self.feld.text().strip()))
 
     def name(self) -> str:
+        """Eingegebener Name."""
         return self.feld.text().strip()

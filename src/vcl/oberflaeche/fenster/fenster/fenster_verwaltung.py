@@ -33,6 +33,7 @@ class FensterVerwaltungMixin:
         return w
 
     def fenster_anordnen(self, art: str):
+        """Alle Programmfenster anordnen."""
         fenster = self.alle_fenster()
         if len(fenster) < 2:
             self.statusBar().showMessage("Zum Anordnen werden mindestens zwei Fenster gebraucht (Ansicht ▸ Neues Fenster).", 5000)
@@ -51,6 +52,7 @@ class FensterVerwaltungMixin:
             f.setGeometry(r.x() + (i % spalten) * bw, r.y() + (i // spalten) * bh, bw, bh)
 
     def fensterliste_menue(self) -> QMenu:
+        """Menü aller Programmfenster."""
         m = MenueListe()
         for f in self.alle_fenster():
             for t in f._doc_tabs():
@@ -61,6 +63,7 @@ class FensterVerwaltungMixin:
         return m
 
     def closeEvent(self, ev):
+        """Räumt beim Schließen auf."""
         for i in range(self.tabs.count() - 1, -1, -1):
             if isinstance(self.tabs.widget(i), DocumentTab) and not self.close_tab(i):
                 ev.ignore(); return

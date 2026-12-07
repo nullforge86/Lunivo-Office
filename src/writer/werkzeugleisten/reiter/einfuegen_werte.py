@@ -5,6 +5,7 @@ from __future__ import annotations
 
 class EinfuegenWerte:
     # Dateitypen im Fenster „Dateiobjekt einfügen“ ohne die Bilder (deren Muster kommt aus dem Baukasten)
+    """Feste Werte des Reiters Einfügen, etwa Dateitypen."""
     DATEIOBJEKT_TYPEN_OHNE_BILDER = [("Alle Dateien", "*"), ("Dokumente", "*.docx *.doc *.odt *.rtf *.txt *.md"),
                                      ("Tabellen", "*.xlsx *.xls *.ods *.csv"), ("Präsentationen", "*.pptx *.ppt *.odp"), ("PDF", "*.pdf")]
 

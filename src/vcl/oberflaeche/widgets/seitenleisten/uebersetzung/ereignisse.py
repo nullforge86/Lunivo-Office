@@ -5,6 +5,7 @@ from .zustaende import laeuft, quelle_gewaehlt, ziel_gewaehlt, ziel_nachziehen
 
 
 def verbinden(a) -> None:
+    """Signale verbinden."""
     a.teile["quelle"].currentIndexChanged.connect(lambda _i: quelle_gewaehlt(a))
     a.teile["ziel"].currentIndexChanged.connect(lambda _i: ziel_gewaehlt(a))
     a.fenster.ki.laeuft.connect(lambda an: laeuft(a, an))

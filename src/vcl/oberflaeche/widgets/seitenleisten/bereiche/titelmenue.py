@@ -11,6 +11,7 @@ from writer.funktionen.seitenbereiche import bereichskatalog, bereichszuordnung
 
 
 def bereiche_menue(leiste, eltern, aktiv: str) -> MenueListe:
+    """Menü zum Wechseln des Bereichs."""
     m = MenueListe(eltern)
     for b in bereichskatalog.BEREICHE:
         waehlen = None if b.schluessel == aktiv else (lambda k=b.schluessel: leiste.bereich_oeffnen(k))

@@ -23,6 +23,7 @@ def hat_elemente(kennung: int, element: str) -> bool:
 def gehe_zu_element(kennung: int, element: str, eingabe: str = "", richtung: int = 1) -> bool:
     """Springt zum Element (``richtung`` 1 = weiter, -1 = zurück; ``eingabe`` wie im Kern). → ``False``, wenn es kein solches Ziel gibt."""
     def arbeit(k) -> int:
+        """Sprungziel bestimmen und dorthin springen."""
         pos = sprungziel(k, element, eingabe, richtung)
         return 0 if pos is None else springen(k, pos)
     return bool(im_kontext_bewegen(kennung, arbeit))

@@ -16,6 +16,7 @@ class _Arbeitsleiste(QWidget):
     """Eine Zeile aus Teilen (Knopf, Feld, Trenner) und am Ende „Mehr“. Was nicht ganz hineinpasst, wird von rechts her ausgeblendet."""
 
     def __init__(self):
+        """Baut _Arbeitsleiste auf."""
         super().__init__()
         self.zeile = reihe("leiste", self)
         self.teile: list[QWidget] = []
@@ -23,19 +24,23 @@ class _Arbeitsleiste(QWidget):
         self.mehr_immer = False                                # „Mehr“ enthält auch bei voller Breite Befehle
 
     def teil(self, w: QWidget) -> QWidget:
+        """Element hinzufügen."""
         self.teile.append(w)
         self.zeile.addWidget(w)
         return w
 
     def abschliessen(self, mehr: QWidget) -> None:
+        """Knopf „mehr“ anhängen."""
         self.mehr = mehr
         self.zeile.addWidget(mehr)
         self.zeile.addStretch(1)
 
     def minimumSizeHint(self) -> QSize:
+        """Kleinste sinnvolle Größe."""
         return QSize(self.mehr.sizeHint().width() if self.mehr is not None else 0, super().minimumSizeHint().height())
 
     def resizeEvent(self, ev) -> None:
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(ev)
         self.verteilen()
 
@@ -66,6 +71,7 @@ class BandStartBaustein:
     """Baut die Arbeitsleiste des Reiters „Start“ und hält das Menü „Mehr“ zum Sichtbaren passend."""
 
     def _start_bauen(self, zeile, r: dict) -> None:
+        """Arbeitsleiste des Reiters „Start“ bauen."""
         plan = r["arbeitsleiste"]
         leiste = _Arbeitsleiste()
         leiste.mehr_immer = plan["mehr_immer"]

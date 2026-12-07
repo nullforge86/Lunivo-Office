@@ -16,6 +16,7 @@ _R_EMBED = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships
 
 
 def ist_gruppe(drawing) -> bool:
+    """Wahr, wenn die Zeichnung eine Gruppe ist."""
     gd = drawing.find(f".//{_A}graphicData")
     return gd is not None and gd.get("uri", "") == GRUPPE_URI
 
@@ -26,6 +27,7 @@ def _xfrm(el):
     if xf is None:
         return None
     def paar(name, a, b):
+        """Zahlenpaar eines Attributs."""
         e = xf.find(_A + name)
         return (float(e.get(a) or 0), float(e.get(b) or 0)) if e is not None else (None, None)
     (ox, oy), (cx, cy), (kx, ky), (kcx, kcy) = paar("off", "x", "y"), paar("ext", "cx", "cy"), paar("chOff", "x", "y"), paar("chExt", "cx", "cy")
@@ -52,6 +54,7 @@ def gruppe_elemente(drawing, bild_holen, thema: dict | None = None, stile=None) 
 
 
 def _gruppe_lesen(gruppe, affin, aus: list, bild_holen, thema=None, stile=None) -> None:
+    """Gruppe samt Unterformen einlesen."""
     ax, bx, ay, by = affin
     for kind in gruppe:
         tag = etree.QName(kind).localname if isinstance(kind.tag, str) else ""

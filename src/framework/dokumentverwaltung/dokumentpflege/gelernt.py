@@ -17,12 +17,15 @@ LERN_SCHWELLE = 5      # so oft darf ein Fund bei ausdrücklichem „Prüfen“ 
 
 
 class Gelernt:
+    """Gelernte Korrekturen des Benutzers und Trefferquoten der KI-Stufen, gespeichert in einer Datei."""
     def __init__(self, pfad: str | None = None):
+        """Gelerntes aus der Datei laden."""
         self.pfad = pfad or os.path.join(data_dir(), "gelernt.json")
         self.daten = {"woerter": {}, "inRuhe": {}, "gezeigt": {}, "ki": {}}
         self.laden()
 
     def laden(self) -> None:
+        """Datei lesen; bei Fehler beginnt es leer."""
         try:
             with open(self.pfad, encoding="utf-8") as fh:
                 d = json.load(fh)
@@ -33,6 +36,7 @@ class Gelernt:
             pass
 
     def speichern(self) -> None:
+        """Gelerntes sicher in die Datei schreiben."""
         try:
             tmp = self.pfad + ".tmp"
             with open(tmp, "w", encoding="utf-8") as fh:
@@ -43,10 +47,12 @@ class Gelernt:
 
     @staticmethod
     def wort_ebene(fund: WortFund) -> bool:
+        """Wahr, wenn der Fund ein einzelnes Wort betrifft und als Wort gelernt werden kann."""
         neu = fund.neu or ""
         return fund.wort_ebene and bool(WORT.match(fund.alt)) and neu.strip() == neu and neu != ""
 
     def gewaehlt(self, fund: WortFund) -> None:
+        """Vermerken, dass der Benutzer den Vorschlag gewählt hat."""
         if self.wort_ebene(fund):
             k = fund.alt.lower()
             self.daten["woerter"][k] = fund.neu
@@ -83,10 +89,12 @@ class Gelernt:
         self.speichern()
 
     def ki_trefferquote(self, stufe: int) -> float | None:
+        """Anteil angenommener KI-Vorschläge der Stufe; ``None``, wenn es noch keine gibt."""
         e = self.daten["ki"].get(str(stufe))
         n = (e["angenommen"] + e["abgelehnt"]) if e else 0
         return e["angenommen"] / n if n else None
 
     def vergessen(self) -> None:
+        """Gelerntes zurücksetzen und speichern."""
         self.daten = {"woerter": {}, "inRuhe": {}, "gezeigt": {}, "ki": {}}
         self.speichern()

@@ -17,7 +17,9 @@ from .suchfilter import SuchFilterFeld
 
 
 class DateiSuchSeite(QWidget):
+    """Seite zur Suche in lokalen Dateien."""
     def __init__(self):
+        """Baut DateiSuchSeite auf."""
         super().__init__()
         v = spalte("oben", self)
         zeile = reihe("eng")
@@ -43,6 +45,7 @@ class DateiSuchSeite(QWidget):
         self._zeigen("")
 
     def _leere_ansicht(self) -> QWidget:
+        """Anzeige ohne Ergebnisse."""
         feld = QWidget(); v = spalte("inhalt", feld)
         v.addStretch(1)
         bild = QLabel(); bild.setAlignment(Qt.AlignCenter)
@@ -62,9 +65,11 @@ class DateiSuchSeite(QWidget):
         self.leer.setVisible(self.liste.count() == 0)
 
     def aktivieren(self) -> None:
+        """Suchfeld fokussieren."""
         self.feld.setFocus()
 
     def _suchen(self) -> None:
+        """Suche starten."""
         if not self.los.isEnabled():
             return
         self.liste.clear()
@@ -73,6 +78,7 @@ class DateiSuchSeite(QWidget):
         self._zeigen(grund or w.LAEUFT)
 
     def _fertig(self, ergebnis: dict) -> None:
+        """Ergebnis anzeigen."""
         self.los.setEnabled(True)
         if "fehler" in ergebnis:
             self._zeigen(w.FEHLER.format(ergebnis["fehler"]))

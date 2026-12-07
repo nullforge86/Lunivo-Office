@@ -19,6 +19,7 @@ class Platz(NamedTuple):
 
 
 class Seite(NamedTuple):
+    """Seite mit Index und Abschnitt."""
     index: int
     abschnitt: int
     einrichtung: _fw.Blattangabe | None
@@ -33,14 +34,17 @@ class _Seiten:
     """Die Seiten des Layouts; jede wird beim ersten Zugriff vom Framework geholt."""
 
     def __init__(self, kennung: int):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self._kennung = kennung
         self._anzahl = _fw.layout_seitenzahl(kennung)
         self._geholt: dict[int, Seite] = {}
 
     def __len__(self) -> int:
+        """Anzahl der Seiten."""
         return self._anzahl
 
     def __getitem__(self, i: int) -> Seite:
+        """Seite mit dem Index; negative Indizes zählen vom Ende."""
         if i < 0:
             i += self._anzahl
         if not 0 <= i < self._anzahl:
@@ -54,6 +58,7 @@ class _Seiten:
         return seite
 
     def __iter__(self):
+        """Über alle Seiten laufen."""
         return (self[i] for i in range(self._anzahl))
 
 
@@ -61,6 +66,7 @@ class Layoutsicht:
     """Ein Stand des Layouts eines Dokuments: Seiten, Plätze, Objekte und Stellen als Werte der Oberfläche."""
 
     def __init__(self, kennung: int):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.kennung = kennung
         self.stand = _fw.layout_berechnen(kennung)
         self.seiten = _Seiten(kennung)

@@ -18,6 +18,7 @@ from system.pfade import data_dir
 
 
 def recovery_dir() -> str:
+    """Ordner für Wiederherstellungsdateien; wird bei Bedarf angelegt."""
     d = os.path.join(data_dir(), "recovery")
     os.makedirs(d, exist_ok=True)
     return d
@@ -25,6 +26,7 @@ def recovery_dir() -> str:
 
 @dataclass(frozen=True)
 class RecoveryEntry:
+    """Eintrag einer Wiederherstellung: Kennung, Originalpfad und Titel."""
     token: str
     original: str
     title: str
@@ -33,19 +35,23 @@ class RecoveryEntry:
 
     @property
     def meta_path(self) -> str:
+        """Pfad der Beschreibungsdatei des Eintrags."""
         return os.path.join(recovery_dir(), self.token + ".json")
 
 
 def new_token() -> str:
+    """Neue Kennung für eine Wiederherstellung."""
     return uuid.uuid4().hex
 
 
 def paths(token: str) -> tuple[str, str]:
+    """Pfade der Dokument- und Beschreibungsdatei zur Kennung."""
     d = recovery_dir()
     return os.path.join(d, token + ".docx"), os.path.join(d, token + ".json")
 
 
 def write_meta(token: str, original: str, title: str) -> None:
+    """Beschreibung (Original, Titel) sicher schreiben."""
     _, meta = paths(token)
     tmp = meta + ".tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
@@ -54,6 +60,7 @@ def write_meta(token: str, original: str, title: str) -> None:
 
 
 def discard(token: str) -> None:
+    """Wiederherstellungsdateien zur Kennung löschen."""
     for p in paths(token):
         try:
             os.remove(p)
@@ -64,6 +71,7 @@ def discard(token: str) -> None:
 
 
 def pending(exclude: Collection[str] | None = None) -> tuple[RecoveryEntry, ...]:
+    """Noch nicht erledigte Wiederherstellungen, ohne die ausgenommenen."""
     out = []
     d = recovery_dir()
     for name in sorted(os.listdir(d)):

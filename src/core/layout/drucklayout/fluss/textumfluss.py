@@ -18,6 +18,7 @@ class TextUmfluss:
         oben = self.rand_oben
 
         def ausschluss(y: float, h: float):
+            """Von Objekten verdeckte Ränder links und rechts sowie Platz darunter für die Höhe ``h`` ab ``y``."""
             ya = oben + y0 + y
             links = rechts = 0.0
             unter = None

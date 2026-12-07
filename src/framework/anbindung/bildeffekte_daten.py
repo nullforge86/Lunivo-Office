@@ -10,10 +10,12 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def px_pt() -> float:
+    """Umrechnung von Pixel in Punkt."""
     return fest(PX_PT)
 
 
 def hat_abschluss(fx: Mapping | None) -> bool:
+    """Wahr, wenn die Effekte einen Abschluss enthalten."""
     return fest(_k_hat_abschluss(fx))
 
 

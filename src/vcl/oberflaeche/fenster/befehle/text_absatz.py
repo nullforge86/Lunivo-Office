@@ -24,16 +24,20 @@ class TextAbsatzBefehle:
     """Teilbereich der Textbefehle; wird von TextBefehle zusammengesetzt."""
 
     def punkte(self, k=None):
+        """Bedienaktion »punkte«."""
         if self.ed: self.ed.liste_umschalten("bullet")
 
     def an_punkte(self):
+        """Schaltzustand von »punkte«: Wahr, wenn eingeschaltet."""
         l = self.ed.liste_an_marke() if self.ed else None
         return bool(l) and l.stil in ("disc", "circle", "square")
 
     def zahlen(self, k=None):
+        """Bedienaktion »zahlen«."""
         if self.ed: self.ed.liste_umschalten("number")
 
     def an_zahlen(self):
+        """Schaltzustand von »zahlen«: Wahr, wenn eingeschaltet."""
         l = self.ed.liste_an_marke() if self.ed else None
         return bool(l) and l.stil == "dezimal"
 
@@ -51,6 +55,7 @@ class TextAbsatzBefehle:
         return r
 
     def _liste_setzen(self, spec) -> None:
+        """Listenart auf die Auswahl anwenden."""
         if self.ed:
             self.ed.liste_setzen(spec)
 
@@ -63,47 +68,67 @@ class TextAbsatzBefehle:
             self.ed.liste_setzen(d.ergebnis())
 
     def menue_aufzaehlungKlappe(self):
+        """Auswahlraster der Aufzählungszeichen."""
         return self._listenraster("bullet", "Aufzählungszeichen")
 
     def menue_nummerierungKlappe(self):
+        """Auswahlraster der Nummerierungen."""
         return self._listenraster("number", "Nummerierung")
 
     def einzugMehr(self, k=None):
+        """Bedienaktion »einzug Mehr«."""
         if self.ed: self.ed.einzug_aendern(10)
 
     def einzugWeniger(self, k=None):
+        """Bedienaktion »einzug Weniger«."""
         if self.ed: self.ed.einzug_aendern(-10)
 
     def einzugGenau(self, k=None):
+        """Bedienaktion »einzug Genau«."""
         self.w.paragraph_dialog()
 
     def ebeneHoeher(self, k=None):
+        """Bedienaktion »ebene Hoeher«."""
         if self.ed: self.ed.listenebene_aendern(1)
 
     def ebeneTiefer(self, k=None):
+        """Bedienaktion »ebene Tiefer«."""
         if self.ed: self.ed.listenebene_aendern(-1)
 
     def links(self, k=None):
+        """Bedienaktion »links«."""
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignLeft)
 
-    def an_links(self): return bool(self.ed) and self.ed.absatzformat().get("ausrichtung", "links") == "links"
+    def an_links(self):
+        """Schaltzustand von »links«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung", "links") == "links"
 
     def mitte(self, k=None):
+        """Bedienaktion »mitte«."""
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignHCenter)
 
-    def an_mitte(self): return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "mitte"
+    def an_mitte(self):
+        """Schaltzustand von »mitte«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "mitte"
 
     def rechts(self, k=None):
+        """Bedienaktion »rechts«."""
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignRight)
 
-    def an_rechts(self): return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "rechts"
+    def an_rechts(self):
+        """Schaltzustand von »rechts«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "rechts"
 
     def block(self, k=None):
+        """Bedienaktion »block«."""
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignJustify)
 
-    def an_block(self): return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "block"
+    def an_block(self):
+        """Schaltzustand von »block«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "block"
 
     def menue_zeilenabstandKlappe(self):
+        """Menü des Zeilenabstands."""
         m = MenueListe()
         for f in ZEILENABSTAENDE:                                   # wie in der Vorlage; alles andere im Fenster Absatz (dort auch „Tabstopps …“)
             m.eintrag(f"{f:g}".replace(".", ","), lambda f=f: self.ed and self.ed.zeilenabstand_setzen(f))
@@ -111,17 +136,22 @@ class TextAbsatzBefehle:
         return m
 
     def steuerzeichenZeigen(self, k=None):
+        """Bedienaktion »steuerzeichen Zeigen«."""
         self.w.a_marks.toggle() if hasattr(self.w, "a_marks") else None
 
-    def an_steuerzeichenZeigen(self): return self.w.marks_on
+    def an_steuerzeichenZeigen(self):
+        """Schaltzustand von »steuerzeichen Zeigen«: Wahr, wenn eingeschaltet."""
+        return self.w.marks_on
 
 
     # ==== Start: weitere Absatz-/Zeichenbefehle ==================================================================
 
     def verteilt(self, k=None):
+        """Bedienaktion »verteilt«."""
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignJustify)
 
     def formatUebertragen(self, k=None):
+        """Bedienaktion »format Uebertragen«."""
         e = self.ed
         if not e:
             return
@@ -133,7 +163,9 @@ class TextAbsatzBefehle:
             self._pinsel = None
             self.w.lbl_msg.setText("Format übertragen.")
 
-    def an_formatUebertragen(self): return getattr(self, "_pinsel", None) is not None
+    def an_formatUebertragen(self):
+        """Schaltzustand von »format Uebertragen«: Wahr, wenn eingeschaltet."""
+        return getattr(self, "_pinsel", None) is not None
 
     def sortieren(self, k=None):
         """Sortiert die markierten Absätze (ohne Markierung das ganze Dokument); „Text sortieren“ fragt Schlüssel, Typ und Richtung,
@@ -154,7 +186,9 @@ class TextAbsatzBefehle:
         e.ansicht._befehl(lambda: _bearbeiten.aenderung_absaetze_umstellen(e.kennung, ids, ordnung))
 
     def menue_absatzSchattierung(self):
+        """Farbpalette der Absatzschattierung."""
         def setze(c):
+            """Schattierung auf den Absatz anwenden."""
             self.ed.absatzschatten_setzen(c.name() if c else None)
         return self._farbmenue(setze, "Keine Schattierung", pipette=False)
 
@@ -162,6 +196,7 @@ class TextAbsatzBefehle:
     _rahmen_stil = Linie(Farbe.SCHWARZ, 0.75, "einfach")          # Linie, die ein neuer Rahmen aus dem Menü bekommt
 
     def menue_absatzRahmen(self):
+        """Menü der Absatzrahmen."""
         m = RahmenMenue(self.w, innen="h", mehr=self.absatzRahmen)
         m.gewaehlt.connect(lambda _s, k: self._rahmen_seite(k))
         return m

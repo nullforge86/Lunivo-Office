@@ -28,6 +28,7 @@ _PRAEFIX = {v: k for k, v in NS.items()}
 
 
 def _kurz(attr: str) -> str:
+    """Attributname mit Präfix statt Namensraum-Adresse."""
     if attr.startswith("{"):
         uri, lokal = attr[1:].split("}")
         return f"{_PRAEFIX.get(uri, '?')}:{lokal}"
@@ -35,11 +36,13 @@ def _kurz(attr: str) -> str:
 
 
 def _q(name: str) -> str:
+    """Qualifizierter Name aus ``präfix:name``."""
     pre, lokal = name.split(":")
     return f"{{{NS[pre]}}}{lokal}"
 
 
 def _px(wert: str | None, standard: float = 0.0) -> float:
+    """Länge als Pixel."""
     m = re.fullmatch(r"\s*(-?[\d.]+)\s*([a-z]*)\s*", wert or "")
     if not m:
         return standard
@@ -50,6 +53,7 @@ def _px(wert: str | None, standard: float = 0.0) -> float:
 
 
 def _pt(wert: str | None) -> float | None:
+    """Länge als Punkt; ``None`` bei Prozentwerten."""
     if not wert or wert.endswith("%"):
         return None
     px = _px(wert, -1)

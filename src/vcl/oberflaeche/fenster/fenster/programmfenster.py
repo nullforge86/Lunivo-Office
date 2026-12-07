@@ -49,10 +49,12 @@ MARGIN_PRESETS = {
 
 
 class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, DokumentSyncMixin, DateienBaustein, BearbeitenBaustein, OberflaecheBaustein, BackstageBaustein, QMainWindow):
+    """Hauptfenster, zusammengesetzt aus den Fensterbausteinen."""
     lesehilfe_geaendert = Signal()                  # Lesestufe, Papier, Abstände, Zeilenfokus, Silben farbig: Seitenleiste und Optionen ziehen nach
 
 
     def __init__(self, settings=None):
+        """Baut MainWindow auf."""
         super().__init__()
         self.settings = settings or _dienste.einstellungen()
         self.setWindowTitle("Lunivo Writer")
@@ -143,6 +145,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
     # ==== Aktionen =======================================================
     def _act(self, text, slot=None, shortcut=None, checkable=False, tip=None, symbol=None) -> QAction:
+        """Aktion mit Text, Kürzel und Symbol anlegen."""
         a = QAction(text, self)
         if symbol:
             a.setIcon(symbole.symbolbild(symbol, ICON_NORMAL))
@@ -159,6 +162,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
 
     def _build_actions(self):
+        """Aktionen des Fensters anlegen."""
         A = self._act
         self.a_new = A("Neu", self.new_document, "Ctrl+N")
         self.a_open = A("Öffnen …", self.open_dialog, "Ctrl+O")
@@ -235,6 +239,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
     # ==== Menü ============================================================
     def _build_menu(self):
+        """Menüleiste aufbauen."""
         mb = self.menuBar()
         m = MenueListe.in_leiste(mb, "&Datei")
         m.vorhanden(self.a_new); m.vorhanden(self.a_open)
@@ -262,6 +267,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
 
     def _fill_recent(self):
+        """Liste der zuletzt verwendeten Dateien füllen."""
         self.recent_menu.clear()
         items = self.settings.recent()
         if not items:
@@ -274,11 +280,13 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
 
     def _clear_recent(self):
+        """Liste der zuletzt verwendeten Dateien leeren."""
         self.settings.clear_recent()
 
 
     # ==== Statusleiste ============================================================
     def _build_status(self):
+        """Statusleiste aufbauen."""
         sb = StatusBar()
         self.setStatusBar(sb)
         self.statusleiste = sb
@@ -313,6 +321,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
 
     def show_info(self):
+        """Dokumenteigenschaften zeigen."""
         t = self.current_tab()
         if not t:
             return
@@ -335,9 +344,11 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
 
 
     def toggle_fullscreen(self, on: bool):
+        """Vollbild ein- oder ausschalten."""
         self.showFullScreen() if on else self.showNormal()
         self.ansicht_anzeigen()
 
 
     def about(self):
+        """Dialog „Über“ zeigen."""
         hilfe_dialoge.ueber(self, _programmversion()).exec()

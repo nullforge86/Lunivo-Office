@@ -7,12 +7,15 @@ from writer.werte import unveraenderlich
 
 
 def ballon_werte():
+    """Liefert ballon werte als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(_fw.BALLON_WERTE)
 
 
 def ballons(e: Einstellungen) -> str:
+    """Reicht ``ballons`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.ballons(e)
 
 
 def ballons_setzen(e: Einstellungen, wert: str) -> None:
+    """Reicht ``ballons_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.ballons_setzen(e, wert)

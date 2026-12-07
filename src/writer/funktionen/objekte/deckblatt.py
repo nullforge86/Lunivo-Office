@@ -7,9 +7,11 @@ from writer.werte import unveraenderlich, eigene_kopie
 
 
 def deckblatt_namen() -> tuple[str, ...]:
+    """Liefert deckblatt namen als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(befehle.NAMEN)
 
 def deckblatt_entfernen(kennung: int) -> bool:
+    """Deckblatt entfernen; Wahr bei Erfolg."""
     return befehle.entfernen(kennung)
 
 

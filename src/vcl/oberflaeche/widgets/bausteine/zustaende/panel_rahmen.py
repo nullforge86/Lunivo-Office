@@ -38,6 +38,7 @@ def panel_kopf(*teile: QWidget, dehnen: QWidget | None = None) -> QWidget:
 
 
 def _knopf(symbol: str, tipp: str) -> DropdownKnopf:
+    """Knopf der Kopfzeile."""
     b = DropdownKnopf()
     if symbole.hat(symbol): b.setIcon(symbole.symbolbild(symbol, ICON_NORMAL))
     else: b.setText(symbol); eigenschaft(b, rolle="textknopf")          # kein Symbol dieses Namens: der Text selbst (z. B. „?“)
@@ -47,6 +48,7 @@ def _knopf(symbol: str, tipp: str) -> DropdownKnopf:
 
 
 class PanelRahmen(QWidget):
+    """Rahmen eines Panels mit Kopfzeile."""
     schliessen = Signal()
 
     def __init__(self, titel: str, menue_zeichen: str = "", menue: QMenu | None = None, knoepfe: tuple = (),

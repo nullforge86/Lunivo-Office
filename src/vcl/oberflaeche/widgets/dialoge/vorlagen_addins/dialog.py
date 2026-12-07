@@ -18,7 +18,9 @@ from .zustaende import angaben_zeigen, angefuegte, fuellen, haken, vorlage_zeige
 
 
 class VorlagenAddinsDialog(PanelFaehig, QDialog):
+    """Dialog Vorlagen und Add-Ins."""
     def __init__(self, parent=None, vorlage: str = "", bibliothek: tuple = (), angefuegt: tuple = ()):
+        """Baut VorlagenAddinsDialog auf."""
         super().__init__(parent)
         self.daten = lade("xml_struktur")
         eigen = self.daten["addins"]
@@ -41,4 +43,5 @@ class VorlagenAddinsDialog(PanelFaehig, QDialog):
         fuellen(self)
 
     def angefuegt(self) -> tuple[str, ...]:
+        """Angefügte Schemata."""
         return angefuegte(self)

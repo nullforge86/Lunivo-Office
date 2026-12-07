@@ -51,6 +51,7 @@ class SchnelleAktionDialog(ErstellenFenster):
     Speichert als „Eigener Assistent“ (``KIKonfig.assistenten``) — dieselbe Liste wie im Band und in den Optionen."""
 
     def __init__(self, fenster):
+        """Baut SchnelleAktionDialog auf."""
         from PySide6.QtWidgets import QRadioButton
         super().__init__(fenster, TEXTE_AKTION["titel"], TEXTE_AKTION["hinweis"], [n for n, _p in VORLAGEN_AKTION], meldung=TEXTE_AKTION["meldung"])
         g = self.gitter
@@ -69,9 +70,11 @@ class SchnelleAktionDialog(ErstellenFenster):
         self.abschliessen()
 
     def vorlage_gewaehlt(self, i: int) -> None:
+        """Vorlage in die Felder übernehmen."""
         self.name.setText(VORLAGEN_AKTION[i][0]); self.prompt.setPlainText(VORLAGEN_AKTION[i][1])
 
     def werte(self) -> tuple:
+        """Angaben der Aktion."""
         return (self.name.text(), self.prompt.toPlainText(), self.ergebnis.currentData(), "schnell" if self.r_schnell.isChecked() else "kontext")
 
 
@@ -98,6 +101,7 @@ class KIAssistentDialog(ErstellenFenster):
     ``werte()`` liefert ``(name, prompt, modus, mehr)``; der Befehl ``w_kiAssistentErstellen`` speichert mit ``art="fortlaufend"``."""
 
     def __init__(self, fenster):
+        """Baut KIAssistentDialog auf."""
         t = TEXTE_ASSISTENT
         super().__init__(fenster, t["titel"], t["hinweis"], [e[0] for e in KD.vorlagen_assistent()], meldung=t["meldung"])
         g = self.gitter
@@ -134,11 +138,13 @@ class KIAssistentDialog(ErstellenFenster):
         self.abschliessen()
 
     def vorlage_gewaehlt(self, i: int) -> None:
+        """Vorlage in die Felder übernehmen."""
         name, prompt, modus, kommentar = KD.vorlagen_assistent()[i]
         self.name.setText(name); self.prompt.setPlainText(prompt); self.aktion.setCurrentIndex(max(0, self.aktion.findData(modus)))
         self.kommentar.setChecked(bool(kommentar))
 
     def werte(self) -> tuple:
+        """Angaben des Assistenten."""
         mehr = {"symbol": self.symbol.wert(), "kommentar": self.kommentar.isChecked(), "modell": self.modell.currentData() or "",
                 "ausloeser": self.ausloeser.currentData(), "umfang": self.umfang.currentData(), "verzoegerung": int(self.verzoegerung.value()),
                 "an": self.an.isChecked()}
@@ -149,6 +155,7 @@ class ErgebnisseDialog(PanelFaehig, QDialog):
     """„Alle Ergebnisse anzeigen“: die KI-Antworten dieser Sitzung; Kopieren oder an der Schreibmarke einfügen."""
 
     def __init__(self, fenster):
+        """Baut ErgebnisseDialog auf."""
         super().__init__(fenster)
         from PySide6.QtWidgets import QApplication, QPlainTextEdit
         self.fenster = fenster
@@ -176,11 +183,13 @@ class ErgebnisseDialog(PanelFaehig, QDialog):
         self._zeigen(self.liste.currentRow())
 
     def _zeigen(self, i: int) -> None:
+        """Gewähltes Ergebnis anzeigen."""
         an = 0 <= i < len(self.liste_daten)
         self.text.setPlainText(self.liste_daten[i]["text"] if an else "")
         self.kopieren.setEnabled(an); self.einfuegen.setEnabled(an)
 
     def _einfuegen(self) -> None:
+        """Ergebnis in das Dokument einfügen."""
         e = self.fenster.current_editor()
         if e is not None and self.text.toPlainText():
             e.text_einfuegen(self.text.toPlainText())

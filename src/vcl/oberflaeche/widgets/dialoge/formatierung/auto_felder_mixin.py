@@ -9,9 +9,11 @@ from __future__ import annotations
 
 
 class AutoFelderMixin:
+    """Blendet Felder je nach Auswahl automatisch ein."""
     AUTO_FELDER = False                                  # keine grauen, nicht bedienbaren Felder: bei „Automatisch“ erscheinen sie erst mit der Füllungs-/Linienart, die sie brauchen
 
     def _felder_zeigen(self) -> None:
+        """Sichtbarkeit der Felder anpassen."""
         super()._felder_zeigen()
         if not hasattr(self, "g_lin_form"):
             return
@@ -27,6 +29,7 @@ class AutoFelderMixin:
 
     @staticmethod
     def _auto_gruppe(gruppen, auto: bool) -> None:
+        """Gruppen je nach Automatik sperren."""
         for g in gruppen:
             if g is None:
                 continue

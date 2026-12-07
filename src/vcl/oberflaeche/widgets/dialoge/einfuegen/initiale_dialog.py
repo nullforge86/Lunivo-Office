@@ -16,7 +16,9 @@ ARTEN = (("ohne", "&Ohne", "initiale_ohne"), ("text", "Im &Text", "initiale_text
 
 
 class InitialeDialog(PanelFaehig, QDialog):
+    """Dialog für die Initiale."""
     def __init__(self, parent, art: str = "ohne", zeilen: int = 3, schrift: str = "", abstand_mm: float = 0.0, grundschrift: str = ""):
+        """Baut InitialeDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Initiale")
         v = _spalte("standard", self)
@@ -47,14 +49,17 @@ class InitialeDialog(PanelFaehig, QDialog):
         self._freigeben()
 
     def _waehlen(self, art: str) -> None:
+        """Art wählen."""
         for schluessel, kachel in self._kacheln.items():
             kachel.setChecked(schluessel == art)
         self._freigeben()
 
     def _art(self) -> str:
+        """Gewählte Art."""
         return next((s for s, k in self._kacheln.items() if k.isChecked()), "ohne")
 
     def _freigeben(self) -> None:
+        """Felder je nach Art freigeben."""
         an = self._art() != "ohne"
         for feld in (self.schrift, self.hoehe, self.abstand):
             feld.setEnabled(an)

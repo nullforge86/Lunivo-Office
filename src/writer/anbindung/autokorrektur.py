@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def schalter():
+    """Liefert schalter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_schalter())

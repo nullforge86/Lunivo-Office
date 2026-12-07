@@ -37,6 +37,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
     FOTO = True                                     # Vorlage: „Ausrichtung“ als Baustein, Schrift hinter Textkontur (SmartArt behält den alten Aufbau)
 
     def __init__(self, parent=None, werte: dict | None = None):
+        """Baut DiagrammTextPanel auf."""
         super().__init__(parent, werte)
         self._stumm = True
         # Schrift (die Vorlage zeigt sie nicht; sie ist sonst nirgends erreichbar und steht darum hinter der Textkontur)
@@ -77,6 +78,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
 
     # ---- 3D-Drehung und Transformieren (Effekte, hinter dem 3D-Format): Datenmodell ``text_3d`` und ``warp`` (``vcl/oberflaeche/rendering/wordart/textfx.py``)
     def _dreh_warp_bauen(self) -> None:
+        """Abschnitte für 3D-Drehung und Textverformung."""
         seite = self.reiter.widget(1).widget().layout()
         self.a_dreh = Abschnitt("3D-Drehung")
         self.dr_x, self.dr_y, self.dr_z = (self._schritt_feld(-180, 180, "°", 5, 1) for _ in range(3))
@@ -97,6 +99,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         seite.insertWidget(i + 1, self.a_dreh); seite.insertWidget(i + 2, self.a_warp)
 
     def _dreh_zuruecksetzen(self) -> None:
+        """3D-Drehung zurücksetzen."""
         for f in (self.dr_x, self.dr_y, self.dr_z):
             f.setValue(0)
         self.dr_pers.setValue(45)
@@ -118,6 +121,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         return pm
 
     def _warp_menue(self, parent) -> VoreinstellungMenue:
+        """Menü der Textverformungen."""
         m = VoreinstellungMenue(parent, keine=None, kachel=QSize(*GROESSE_TEXTVERFORMUNG_KACHEL))
         m.aktuell = "" if self._warp_art == "keine" else self._warp_art
         keine_zeile(m, "Keine Transformation")
@@ -125,6 +129,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         return m
 
     def _warp_setzen(self, art: str, melden: bool = True) -> None:
+        """Textverformung setzen."""
         self._warp_art = art if art in dict(warp_formen()) else "keine"
         self.warp_knopf.setSymbol(QIcon(self._warp_bild(self._warp_art, KopfDropdown.SYMBOL)))
         self._warp_zeige.setText(dict(warp_formen())[self._warp_art])
@@ -132,6 +137,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
             self._neu()
 
     def _verbinde(self) -> None:
+        """Signale der Felder verbinden."""
         for a in (self.a_schrift, self.a_feld, self.a_fuell, self.a_kontur):
             a.knopf.setChecked(True)
         self.s_name.currentFontChanged.connect(lambda *_: (self.s_gesetzt.update(name=True), self._neu()))
@@ -151,6 +157,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
 
     # ---- Werte: das Textformat des Teils
     def _setze(self, w: dict) -> None:
+        """Textwerte in die Felder laden."""
         t = w.get("text") or {}
         e = t.get("effekt") or {}
         basis = {**T.EFFEKT, **e}
@@ -169,12 +176,14 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         self._setze_feld_alt(f)
 
     def _setze_dreh(self, e: dict) -> None:
+        """3D-Werte laden."""
         d3 = e.get("text_3d") or {}
         for f, k, v in ((self.dr_x, "x", 0), (self.dr_y, "y", 0), (self.dr_z, "z", 0), (self.dr_pers, "perspektive", 45)):
             _still(f, float(d3[k]) if d3.get(k) is not None else float(v))
         self._warp_setzen((e.get("warp") or {}).get("art", "keine"), melden=False)
 
     def _setze_schrift(self, t: dict) -> None:
+        """Schriftwerte laden."""
         _still(self.s_name, QFont(t.get("name") or self.font().family()), "setCurrentFont")
         self.s_gesetzt = {"name": bool(t.get("name")), "groesse": bool(t.get("groesse"))}
         _still(self.s_groesse, float(t.get("groesse") or 10))
@@ -192,6 +201,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
             _still(x, float(f["raender"][k]))
 
     def werte(self) -> dict:
+        """Textformat aus den Feldern."""
         w = super().werte()
         eff = self._effekt_werte(w)
         t = {"farbe": eff.get("farbe") or None, "effekt": self._effekt_oder_standard(eff),
@@ -203,6 +213,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         return t
 
     def _effekt_werte(self, w: dict) -> dict:
+        """Effektwerte zusammenstellen."""
         eff = {k: v for k, v in w.items() if v is not None}
         if any(abs(f.value()) > 0.01 for f in (self.dr_x, self.dr_y, self.dr_z)):
             eff["text_3d"] = {"x": self.dr_x.value(), "y": self.dr_y.value(), "z": self.dr_z.value(), "perspektive": self.dr_pers.value()}
@@ -218,6 +229,7 @@ class DiagrammTextPanel(TextFuellartenMixin, TextKopfMenueMixin, _TextPanel):
         return None if standard else eff
 
     def _feld_alt_werte(self) -> dict:
+        """Ausrichtung und Richtung des Textfelds."""
         return {"vertikal": self.f_vertikal.currentData(), "richtung": self.f_richtung.currentData(), "winkel": self.f_winkel.value(),
                 "anpassen": self.f_anpassen.isChecked(), "umbruch": self.f_umbruch.isChecked(),
                 "raender": {k: x.value() for k, x in self.f_rand.items()}}

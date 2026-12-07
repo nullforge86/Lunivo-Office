@@ -14,6 +14,7 @@ class BandRaenderBaustein:
     """Erzeugt die Auswahl der vordefinierten Seitenränder."""
 
     def _raender(self) -> QWidget:
+        """Felder der Seitenränder."""
         host = QWidget()
         h = _reihe("eng", host)
         for art, text in self.b.galerie_randVorgaben():

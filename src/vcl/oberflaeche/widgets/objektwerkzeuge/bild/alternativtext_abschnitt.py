@@ -17,10 +17,12 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import HOEHE_BEREICH_MITTEL
 
 
 class AlternativtextAbschnitt(Abschnitt):
+    """Abschnitt für den Alternativtext."""
     geaendert = Signal(str, str)
     dekorativ_geaendert = Signal(bool)
 
     def __init__(self, parent=None, mit_titel: bool = True, mit_dekorativ: bool = False):
+        """Baut AlternativtextAbschnitt auf."""
         super().__init__("Alternativtext")
         self.titel_feld = zeilenfeld("frei")
         self.text_feld = QPlainTextEdit(); self.text_feld.setMinimumHeight(HOEHE_BEREICH_MITTEL)
@@ -39,6 +41,7 @@ class AlternativtextAbschnitt(Abschnitt):
         self.knopf.setChecked(True)
 
     def _start(self, *_) -> None:
+        """Eingabe melden."""
         if not self._stumm:
             self._timer.start()
 
@@ -54,11 +57,13 @@ class AlternativtextAbschnitt(Abschnitt):
             self._stumm = False
 
     def _dekorativ(self, an: bool) -> None:
+        """„Dekorativ“ schalten."""
         self._felder_sperren(an)
         if not self._stumm:
             self.dekorativ_geaendert.emit(an)
 
     def _felder_sperren(self, an: bool) -> None:
+        """Textfelder sperren."""
         self.titel_feld.setEnabled(not an)
         self.text_feld.setEnabled(not an)
 

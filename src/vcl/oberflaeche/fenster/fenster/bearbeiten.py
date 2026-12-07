@@ -29,6 +29,7 @@ class BearbeitenBaustein:
 
     # ==== Bearbeiten/Einfügen ===================================================================
     def paste_plain(self):
+        """Zwischenablage als reinen Text einfügen."""
         e = self.current_editor()
         if e:
             t = QApplication.clipboard().text()
@@ -40,18 +41,21 @@ class BearbeitenBaustein:
 
 
     def choose_color(self):
+        """Schriftfarbe wählen."""
         c = weitere_farben(self, QColor(Farbe.SCHWARZ), "Schriftfarbe")
         if c is not None:
             self._ed(lambda e: e.textfarbe_setzen(c))
 
 
     def choose_highlight(self):
+        """Hervorhebungsfarbe wählen."""
         c = weitere_farben(self, QColor(VORGABE_MARKER), "Texthervorhebungsfarbe")
         if c is not None:
             self._ed(lambda e: e.hervorhebung_setzen(c))
 
 
     def paragraph_dialog(self):
+        """Absatzdialog öffnen."""
         e = self.current_editor()
         if not e:
             return
@@ -77,6 +81,7 @@ class BearbeitenBaustein:
 
 
     def tabstopp_dialog(self):
+        """Tabstoppdialog öffnen."""
         e = self.current_editor()
         if not e:
             return
@@ -89,6 +94,7 @@ class BearbeitenBaustein:
 
 
     def _lesehilfe_auf(self, e):
+        """Lesehilfe auf den Editor anwenden."""
         s = self.settings
         papier = AUGENSCHUTZ_PAPIER if self.befehle.an_augenschutz() else PAPIERTOENE.get(s.get("lesehilfe/papier", "Weiß"), Farbe.WEISS)
         e.lesehilfe_setzen(papier,
@@ -103,6 +109,7 @@ class BearbeitenBaustein:
 
 
     def mini_zeigen(self, ed, pos, rechtsklick: bool = False, menue=None):
+        """Mini-Leiste an der Stelle zeigen."""
         if getattr(self, "_mini", None) is None:
             self._mini = MiniLeiste(self)
         if ed is None:
@@ -119,12 +126,14 @@ class BearbeitenBaustein:
 
 
     def versteckt_anwenden(self, e=None):
+        """Anzeige ausgeblendeten Textes anwenden."""
         an = self.settings.get_bool("ui/versteckt_zeigen", False)
         for ed in ([e] if e is not None else [t.editor for t in self._doc_tabs()]):
             ed.versteckt_zeigen_setzen(an)
 
 
     def silbenfarben_anwenden(self, e=None):
+        """Silbenfarben auf die Editoren anwenden."""
         k = W.einstellung_lesen(self.settings)
         for ed in ([e] if e is not None else [t.editor for t in self._doc_tabs()]):
             ed.silbenfarben_setzen(k)
@@ -133,6 +142,7 @@ class BearbeitenBaustein:
 
 
     def lineale_anwenden(self, tab=None):
+        """Lineale ein- oder ausblenden."""
         h = self.settings.get_bool("ansicht/lineal", False)
         v = self.settings.get_bool("ansicht/lineal_hoch", False)
         for t in ([tab] if tab is not None else self._doc_tabs()):
@@ -196,18 +206,21 @@ class BearbeitenBaustein:
 
 
     def lesehilfe_anwenden(self):
+        """Lesehilfe auf alle Dokumente anwenden."""
         for t in self._doc_tabs():
             self._lesehilfe_auf(t.editor)
         self.lesehilfe_geaendert.emit()
 
 
     def textbegrenzungen_setzen(self, an: bool):
+        """Textbegrenzungen ein- oder ausschalten."""
         self.settings.set("ui/marken", an)
         for t in self._doc_tabs():
             t.editor.textbegrenzungen_setzen(an)
 
 
     def chat_oeffnen(self, vorlage: str):
+        """KI-Chat in der Seitenleiste öffnen."""
         if not self.sidebar.isVisible():
             self.toggle_sidebar()
         self.sidebar.zeige_bereich(1)
@@ -217,6 +230,7 @@ class BearbeitenBaustein:
 
 
     def vorlesen(self, ab_hier: bool):
+        """Text vorlesen, optional ab der Schreibmarke."""
         e = self.current_editor()
         if e is None:
             return
@@ -238,6 +252,7 @@ class BearbeitenBaustein:
 
 
     def stimme_waehlen(self):
+        """Stimme zum Vorlesen wählen."""
         liste = stimmen()
         if not liste:
             QMessageBox.information(self, "Stimme", "Es ist keine Stimme eingerichtet. Siehe dokumentation/benutzerhandbuch/installation.md.")
@@ -250,6 +265,7 @@ class BearbeitenBaustein:
 
 
     def _nav_aktion(self, name: str, b: dict):
+        """Aktion aus der Navigation ausführen."""
         e = self.current_editor()
         if e is None:
             return
@@ -267,17 +283,20 @@ class BearbeitenBaustein:
 
 
     def zeige_navigation(self, tab: str):
+        """Navigation mit dem Reiter einblenden."""
         self.navigation.show()
         self.navigation.zeige_tab(tab)
 
 
     def autor_angaben(self) -> tuple[str, str]:
+        """Name und Initialen für Kommentare."""
         name = self.settings.get("benutzer/name", "") or "Unbekannt"
         init = self.settings.get("benutzer/initialen", "") or "".join(w[0] for w in name.split()[:2]).upper()
         return name, init
 
 
     def toggle_navigation(self):
+        """Navigation ein- oder ausblenden."""
         if self.navigation.isVisible():
             self.navigation.hide()
         else:
@@ -286,6 +305,7 @@ class BearbeitenBaustein:
 
 
     def toggle_lesemodus(self):
+        """Lesemodus umschalten."""
         self.lesemodus = not self.lesemodus
         for w in (self.band, self.sidebar):
             w.setVisible(not self.lesemodus and (w is self.band or self.settings.get_bool("ui/seitenleiste", True)))
@@ -303,6 +323,7 @@ class BearbeitenBaustein:
 
 
     def set_theme(self, wahl: str):
+        """Farbschema der Oberfläche setzen."""
         self.settings.set("theme", wahl)
         weich_setzen(self.settings.get_bool("ui/weich", False))
         QApplication.setOverrideCursor(Qt.WaitCursor)               # das Umstellen dauert einen Moment: Sanduhr statt scheinbarem Stillstand
@@ -317,6 +338,7 @@ class BearbeitenBaustein:
 
 
     def thema_ist_dunkel(self) -> bool:
+        """Wahr, wenn das aktuelle Farbschema dunkel ist."""
         return QApplication.instance().palette().window().color().lightness() < 128
 
 
@@ -326,12 +348,14 @@ class BearbeitenBaustein:
 
 
     def thema_anzeigen(self) -> None:
+        """Farbschema in der Statusleiste anzeigen."""
         sb = self.statusBar()
         if hasattr(sb, "thema_zeigen"):
             sb.thema_zeigen(self.thema_ist_dunkel())
 
 
     def _bereiche_bauen(self):
+        """Bereiche der Seitenleiste neu aufbauen."""
         self.sidebar.setze_bereiche()
         self.ki_schnell_zeigen()
 
@@ -356,6 +380,7 @@ class BearbeitenBaustein:
 
     # ==== Seite ==================================================================================
     def _page_change(self, fn):
+        """Seiteneinrichtung des Dokuments ändern."""
         t = self.current_tab()
         if not t:
             return
@@ -363,20 +388,25 @@ class BearbeitenBaustein:
 
 
     def set_margins(self, top, bottom, left, right):
+        """Seitenränder setzen."""
         def f(p):
+            """Ränder in die Seiteneinstellung schreiben."""
             p.margin_top_mm, p.margin_bottom_mm, p.margin_left_mm, p.margin_right_mm = top, bottom, left, right
         self._page_change(f)
 
 
     def set_orientation(self, landscape: bool):
+        """Hoch- oder Querformat setzen."""
         self._page_change(lambda p: p.set_orientation(landscape))
 
 
     def set_paper(self, name: str):
+        """Papierformat setzen."""
         self._page_change(lambda p: p.set_paper(name))
 
 
     def page_setup(self):
+        """Dialog Seite einrichten öffnen."""
         t = self.current_tab()
         if not t:
             return

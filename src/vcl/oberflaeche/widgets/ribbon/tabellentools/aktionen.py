@@ -13,7 +13,9 @@ _VERBUNDEN = "Tabellen mit zusammengeführten Zellen können nicht sortiert werd
 
 
 class TabellenToolsAktionen:
+    """Bedienaktionen des Reiters „Tabellenlayout“."""
     def tabelleEigenschaften(self, k=None):
+        """Bedienaktion »tabelle Eigenschaften«."""
         e, t = self._tab()
         if not t:
             return
@@ -23,6 +25,7 @@ class TabellenToolsAktionen:
         zellen = bereich[1] if bereich is not None else [(zeile, spalte)]
 
         def rahmen():
+            """Rahmendialog aus den Eigenschaften öffnen."""
             r = RahmenSchattierungDialog(d, rahmen=e.tabelle_rahmen_lesen(), fuell=e.zell_fuellung(), mit_seitenrand=False, innen_h=False,
                                          fuer=["Tabelle"])
             zeige_unter(d, r, lambda: self._tabelle_rahmen_schattierung_anwenden(e, r.rahmen(), r.schattierung()[0]))
@@ -36,6 +39,7 @@ class TabellenToolsAktionen:
             e.ansicht._befehl(lambda: TT.eigenschaften_anwenden(e.kennung, t.id, aenderung, zellen))
 
     def tabelleTeilen(self, k=None):
+        """Bedienaktion »tabelle Teilen«."""
         e, t = self._tab()
         if not t:
             return
@@ -55,6 +59,7 @@ class TabellenToolsAktionen:
         e.ansicht._befehl(lambda: TT.spalten_teilen(e.kennung, t.id, spalte))
 
     def tabelleFormel(self, k=None):
+        """Bedienaktion »tabelle Formel«."""
         e, t = self._tab()
         if not t:
             return
@@ -67,6 +72,7 @@ class TabellenToolsAktionen:
             self.w.lbl_msg.setText("Die Formel wurde nicht eingefügt. Erwartet wird zum Beispiel =SUM(ABOVE).")
 
     def tabelle_schnell_rechnen(self, funktion: str) -> None:
+        """Schnellberechnung über den Zellbereich."""
         e, t = self._tab()
         bereich = e.zellen_im_bereich() if t else None
         if bereich is None:
@@ -87,6 +93,7 @@ class TabellenToolsAktionen:
         e.tabellenformat({"kopfzeilen": max(zeilen) + 1 if min(zeilen) == 0 else 1})
 
     def tabelleSortieren(self, k=None):
+        """Bedienaktion »tabelle Sortieren«."""
         e, t = self._tab()
         if not t:
             return

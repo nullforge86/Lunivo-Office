@@ -10,9 +10,11 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def spalten() -> Sequence[tuple[str, str]]:
+    """Spalten der Formenstile."""
     return fest(_k.SPALTEN)
 
 
 @cache
 def zeilen() -> Sequence[str]:
+    """Zeilen der Formenstile."""
     return fest(_k.ZEILEN)

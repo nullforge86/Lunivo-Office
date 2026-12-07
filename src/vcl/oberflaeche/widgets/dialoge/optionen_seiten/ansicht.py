@@ -34,6 +34,7 @@ class AnsichtSeiten:
 
 
     def _ansicht(self, titel):
+        """Seite Ansicht aufbauen."""
         p = _Seite(self.w, titel)
         self._aussehen(p)
         f = p.gruppe(_t("optionen.ansicht.anzeigen"))
@@ -43,6 +44,7 @@ class AnsichtSeiten:
         alle.setProperty("optName", alle.text()); alle.setMinimumHeight(HOEHE_FELD)
 
         def alle_stand():
+            """Haken „alle Formatierungszeichen“ nachführen."""
             alt = p.s.get_bool("ui/steuerzeichen", False)
             an = p.s.get_bool("ui/marken_absatz", alt) and p.s.get_bool("ui/marken_leer", alt)
             alle.blockSignals(True); alle.setChecked(an); alle.blockSignals(False)
@@ -71,6 +73,7 @@ class AnsichtSeiten:
             c.setProperty("optName", c.text()); c.setMinimumHeight(HOEHE_FELD)
 
         def stand():
+            """Haken der Formatierungszeichen nachführen."""
             alt = p.s.get_bool("ui/steuerzeichen", False)
             for c, k in ((absatz, "ui/marken_absatz"), (leer, "ui/marken_leer")):
                 c.blockSignals(True); c.setChecked(p.s.get_bool(k, alt)); c.blockSignals(False)
@@ -105,6 +108,7 @@ class AnsichtSeiten:
             knoepfe[schl] = b
 
         def zeigen(_=None):
+            """Gewähltes Farbschema anzeigen."""
             jetzt = p.s.get("theme", "system")
             for schl, b in knoepfe.items():
                 b.blockSignals(True); b.setChecked(schl == jetzt)
@@ -119,6 +123,7 @@ class AnsichtSeiten:
 
 
     def _oberflaeche_wahl(self, p, f):
+        """Auswahl der Oberflächenart."""
         oberfl = QWidget(); ov = _spalte("abschnitt", oberfl); ov.addWidget(QLabel(_t("optionen.ansicht.benutzeroberflaeche")))
         gr = QButtonGroup(oberfl)
         beschreibung = text_label("", umbruch=True)
@@ -156,12 +161,14 @@ class AnsichtSeiten:
         v.addLayout(zeile)
 
         def zoom_zeigen():
+            """Aktuellen Zoom anzeigen."""
             e = self.w.current_editor()
             z = e.zoom if e is not None else 1.0
             fnt = probe.font(); fnt.setPointSizeF(SCHRIFT_ANSICHT_PROBE_PT * z); probe.setFont(fnt)
             stand.setText(_t("optionen.ansicht.schriftgroesse_0").format(round(z * 100)))
 
         def um(faktor):
+            """Zoom ändern."""
             self.w.befehle._zoom_um(faktor)
             zoom_zeigen()
         klein.clicked.connect(lambda: um(1 / 1.1))
@@ -180,6 +187,7 @@ class AnsichtSeiten:
         prozent = QLabel(f"{sl.value()} %"); _rolle(prozent, "text")
 
         def neu_wert(w):
+            """Größe der Bedienelemente speichern."""
             p.s.set("ui/bedien_prozent", w)
             prozent.setText(f"{w} %")
             if not sl.isSliderDown():

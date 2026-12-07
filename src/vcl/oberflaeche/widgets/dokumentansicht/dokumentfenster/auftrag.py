@@ -9,7 +9,9 @@ from vcl.oberflaeche.widgets.dialoge.formatierung import aus_zeichen, werte_von
 
 class SuchenAuftrag:
     # ---- Auftrag --------------------------------------------------------------------------------------------------------------------
+    """Bildet aus den Feldern den Suchauftrag."""
     def auftrag(self):
+        """Suchauftrag aus den Eingaben."""
         pl = self.platzhalter.isChecked()
         ein = lambda c: c.isChecked() and c.isEnabled()      # noqa: E731
         zeichen, absaetze = self._bedingungen(self.formate["suchen"])
@@ -29,6 +31,7 @@ class SuchenAuftrag:
         return zeichen, absaetze
 
     def _zeichen_bedingungen(self, f: dict, ed) -> list:
+        """Bedingungen aus dem Zeichenformat."""
         aus = []
         if f.get("zeichen"):
             soll = dict(f["zeichen"])
@@ -40,6 +43,7 @@ class SuchenAuftrag:
         return aus
 
     def _absatz_bedingungen(self, f: dict, ed) -> list:
+        """Bedingungen aus dem Absatzformat."""
         aus = []
         if f.get("absatz"):
             soll_a = dict(f["absatz"])
@@ -72,4 +76,5 @@ class SuchenAuftrag:
 
     # ---- Suchen ---------------------------------------------------------------------------------------------------------------------
     def _bereich(self) -> tuple[int, int | None]:
+        """Suchbereich."""
         return self.bereich if self.bereich is not None else (0, None)

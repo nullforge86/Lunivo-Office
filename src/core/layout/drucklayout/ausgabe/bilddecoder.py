@@ -86,6 +86,7 @@ def rechteck_gesammelt(bw: int, daten, spalten: list, zeilen: list) -> bytes | N
 
 
 def raster_dekodieren(daten: bytes, ziel_breite: float | None = None):
+    """Rasterbild (PNG, JPEG und mehr) in Pixel dekodieren, optional verkleinert auf die Zielbreite; ``None``, wenn es nicht lesbar ist."""
     erg = _pillow(daten, ziel_breite)
     if erg is not None:
         return erg
@@ -101,6 +102,7 @@ def raster_dekodieren(daten: bytes, ziel_breite: float | None = None):
 
 # ---------------------------------------------------------------- PNG
 def _png(d: bytes):
+    """PNG-Daten ohne externe Bibliothek in Pixel dekodieren."""
     i, idat, plte, trns, kopf = 8, [], b"", b"", None
     while i + 8 <= len(d):
         n, art = struct.unpack(">I4s", d[i:i + 8])
@@ -180,6 +182,7 @@ def _png(d: bytes):
 
 
 def _bits_lesen(z: bytes, n: int, tiefe: int) -> list[int]:
+    """Bytes in Werte der Bittiefe ``tiefe`` aufteilen."""
     aus, maske = [], (1 << tiefe) - 1
     for byte in z:
         for s in range(8 - tiefe, -1, -tiefe):
@@ -194,7 +197,9 @@ def _basis(n: int) -> list[list[float]]:
 
 
 class _Huffman:
+    """Huffman-Tabelle eines JPEG-Datenstroms."""
     def __init__(self, zaehler: list[int], symbole: list[int]):
+        """Tabelle aus Codelängenzählern und Symbolen aufbauen."""
         self.schnell: dict[int, tuple[int, int]] = {}
         self.min, self.max, self.ptr, self.sym = [0] * 18, [-1] * 18, [0] * 18, symbole
         code, k = 0, 0
@@ -213,10 +218,13 @@ class _Huffman:
 
 
 class _Bits:
+    """Bitleser für JPEG-Daten."""
     def __init__(self, daten: bytes):
+        """Bitleser über den Daten anlegen."""
         self.d, self.p = daten + b"\x00\x00\x00\x00", 0
 
     def lesen(self, n: int) -> int:
+        """``n`` Bits lesen."""
         if n == 0:
             return 0
         p, d = self.p, self.d
@@ -226,6 +234,7 @@ class _Bits:
         return (wert >> (32 - (p & 7) - n)) & ((1 << n) - 1)
 
     def symbol(self, h: _Huffman) -> int:
+        """Nächstes Huffman-Symbol lesen."""
         p, d = self.p, self.d
         i = p >> 3
         fenster = (((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]) >> (16 - (p & 7))) & 255
@@ -242,6 +251,7 @@ class _Bits:
 
 
 def _erweitern(v: int, n: int) -> int:
+    """Vorzeichenerweiterung eines JPEG-Koeffizienten mit ``n`` Bits."""
     return v if n == 0 or v >= (1 << (n - 1)) else v - (1 << n) + 1
 
 
@@ -249,6 +259,7 @@ class _JpegKopf:
     """Was die Segmente vor den Bilddaten festlegen: Tabellen, Komponenten, Rahmen, Neustartabstand und der Beginn der Entropiedaten."""
 
     def __init__(self) -> None:
+        """Leeren JPEG-Kopf anlegen; Tabellen, Komponenten und Rahmen werden beim Lesen gefüllt."""
         self.quant, self.dc, self.ac, self.komp, self.rst, self.adobe, self.rahmen = {}, {}, {}, [], 0, None, None
         self.sos, self.ende = b"", 0
 
@@ -475,6 +486,7 @@ def _jpeg_ausgabe(kopf: _JpegKopf, ebenen: list, skala: int, hmax: int, vmax: in
 
 
 def _jpeg(d: bytes, ziel_breite):
+    """JPEG-Daten ohne externe Bibliothek in Pixel dekodieren."""
     kopf = _jpeg_kopf(d)
     if kopf is None or kopf.rahmen is None:
         return None

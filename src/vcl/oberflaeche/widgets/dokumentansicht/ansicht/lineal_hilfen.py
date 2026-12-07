@@ -14,9 +14,11 @@ HOEHE = 26          # Dicke des Lineals
 
 
 class _Lineal(QWidget):
+    """Basisklasse der Lineale."""
     LINIE_SENKRECHT = True                             # das waagerechte Lineal zieht eine senkrechte Hilfslinie; das senkrechte stellt es um
 
     def __init__(self, tab):
+        """Baut _Lineal auf."""
         super().__init__(tab)
         self.tab = tab
         self.e = tab.editor
@@ -33,6 +35,7 @@ class _Lineal(QWidget):
         return self.e.ansicht.mapTo(self.tab.viewport(), QPoint(0, 0))
 
     def px(self, mm: float) -> float:
+        """Millimeter in Pixel beim Zoom."""
         return mm * px_je_mm() * self.e.zoom
 
     def farben(self) -> dict:
@@ -60,6 +63,7 @@ class _Lineal(QWidget):
         return zahl, strich
 
     def _schrift(self, p: QPainter) -> None:
+        """Schrift der Linealzahlen."""
         f = QFont(p.font())
         f.setPixelSize(SCHRIFT_LINEAL_PX); f.setBold(False)
         p.setFont(f)

@@ -24,42 +24,51 @@ class MenueAnschluss:
 
 
 def menue_aus_daten(menue: MenueListe, zeilen: list, anschluss: MenueAnschluss) -> None:
+    """Menü aus einer Datenbeschreibung aufbauen."""
     for zeile in zeilen:
         _BAUER[zeile["art"]](menue, zeile, anschluss)
 
 
 def _bild(zeile: dict):
+    """Symbol der Zeile."""
     return symbole.symbolbild(zeile["symbol"], ICON_NORMAL) if zeile.get("symbol") else None
 
 
 def _aktiv(zeile: dict, anschluss: MenueAnschluss) -> bool:
+    """Wahr, wenn die Zeile wählbar ist."""
     return bool(anschluss.zustaende[zeile["aktiv"]]()) if "aktiv" in zeile else True
 
 
 def _trenner(menue, zeile, anschluss) -> None:
+    """Trennlinie einfügen."""
     menue.trenner()
 
 
 def _eintrag(menue, zeile, anschluss) -> None:
+    """Gewöhnlichen Eintrag einfügen."""
     menue.eintrag(_t(zeile["text"]), anschluss.aktionen[zeile["aktion"]], symbol=_bild(zeile), aktiv=_aktiv(zeile, anschluss))
 
 
 def _schalter(menue, zeile, anschluss) -> None:
+    """Schalter einfügen."""
     z = menue.schalter(_t(zeile["text"]), bool(anschluss.zustaende[zeile["zustand"]]()), anschluss.aktionen[zeile["aktion"]], symbol=_bild(zeile))
     if zeile.get("hinweis"):
         z.setToolTip(_t(zeile["hinweis"]))
 
 
 def _wahl(menue, zeile, anschluss) -> None:
+    """Eintrag mit festem Wert einfügen."""
     wert = zeile["wert"]
     menue.eintrag(_t(zeile["text"]), lambda: anschluss.aktionen[zeile["aktion"]](wert), haken=anschluss.zustaende[zeile["zustand"]]() == wert)
 
 
 def _untermenue(menue, zeile, anschluss) -> None:
+    """Untermenü einfügen."""
     menue_aus_daten(menue.untermenue(_t(zeile["text"]), _bild(zeile), _aktiv(zeile, anschluss)), zeile["unter"], anschluss)
 
 
 def _liste(menue, zeile, anschluss) -> None:
+    """Einträge aus einer Liste einfügen."""
     eintraege = anschluss.listen[zeile["liste"]]()
     for beschriftung, wert in eintraege:
         menue.eintrag(beschriftung, lambda w=wert: anschluss.aktionen[zeile["aktion"]](w))

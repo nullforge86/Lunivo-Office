@@ -18,10 +18,12 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import raender, reihe
 
 
 def symbol(name: str, px: int = 20) -> QIcon:
+    """Symbol nach Namen."""
     return symbole.symbolbild(name, px)
 
 
 def werkzeug_knopf(ic: QIcon, tipp: str, aktion, pruefbar: bool = False) -> QToolButton:
+    """Werkzeugknopf mit Symbol und Aktion."""
     k = werkzeugknopf("standard"); k.setIcon(ic); k.setToolTip(tipp)
     k.setIconSize(QSize(ICON_SPEICHERN_WERKZEUG, ICON_SPEICHERN_WERKZEUG))
     k.setFixedSize(*GROESSE_SPEICHERN_WERKZEUGKNOPF); k.setCheckable(pruefbar)
@@ -35,6 +37,7 @@ class Werkzeugzeile:
     """Die Knöpfe und die Pfadleiste; ``zeile`` ist das Layout für die rechte Seite."""
 
     def __init__(self, zurueck, vor, hoch, neuer_ordner, liste, kacheln):
+        """Baut Werkzeugzeile auf."""
         self.zeile = reihe("eng")
         self.k_zurueck = werkzeug_knopf(symbol("arrow-left"), _t("speichern.zurueck"), zurueck)
         self.k_vor = werkzeug_knopf(symbol("arrow-right"), _t("speichern.vor"), vor)
@@ -52,6 +55,7 @@ class Werkzeugzeile:
         self.zeile.addWidget(self.k_liste); self.zeile.addWidget(self.k_kacheln)
 
     def pfad_zeigen(self, ordner: str, gehe_zu) -> None:
+        """Pfadknöpfe zum Ordner aufbauen."""
         while self.pfad_layout.count():
             w = self.pfad_layout.takeAt(0).widget()
             if w is not None:
@@ -72,8 +76,10 @@ class Werkzeugzeile:
         self.pfad_layout.addStretch(1)
 
     def zustand(self, zurueck: bool, vor: bool, hoch: bool) -> None:
+        """Navigationsknöpfe freigeben."""
         self.k_zurueck.setEnabled(zurueck); self.k_vor.setEnabled(vor); self.k_hoch.setEnabled(hoch)
 
     def ansicht(self, nr: int) -> None:
+        """Gewählte Ansicht markieren."""
         self.k_liste.setChecked(nr == 0)
         self.k_kacheln.setChecked(nr == 1)

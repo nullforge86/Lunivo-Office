@@ -9,6 +9,7 @@ class KIAktionenMixin:
     """Teilverantwortung des KI-Dienstes; wird von KIDienst eingebunden."""
 
     def korrigieren(self) -> None:
+        """Text von der KI korrigieren lassen."""
         self.ki.gelernt = self.assistant.gelernt.daten
         self.starte("Die KI liest den ganzen Text …", self.ki.korrigieren,
                     lambda r, e: self._einsetzen(r, e, "Korrigiert.", "Markierung korrigiert."))
@@ -30,6 +31,7 @@ class KIAktionenMixin:
                 "rev": ed.revision}
 
         def danach(r, e):
+            """Übersetzung weitergeben und im Chat anzeigen."""
             fertig(r.text)
             self.aktionErgebnis.emit(_t("uebersetzung.chat_titel").format(sprache) + self._methode(r), r.text, r.cent,
                                      self._aktion_bezug(e) if markiert else None)
@@ -37,9 +39,11 @@ class KIAktionenMixin:
 
     @staticmethod
     def _methode(r) -> str:
+        """Angabe der verwendeten Methode für die Meldung."""
         return f" ({r.methode})" if r.methode else ""
 
     def text_aktion(self, aktion: str) -> None:
+        """Benannte Textaktion der KI auf den Text anwenden."""
         namen = dict(KD.text_aktionen())
         n = namen.get(aktion, aktion)
         self.starte(f"„{n}“ …", lambda t: self.ki.text_aktion(t, aktion),
@@ -51,6 +55,7 @@ class KIAktionenMixin:
         arbeit = lambda t: self.ki.eigener_assistent(t, a.prompt)           # noqa: E731
 
         def melden(r, e=None) -> None:         # ersetzen/anhängen haben das Ergebnis schon ins Dokument geschrieben: kein zweites Anwenden
+            """Ergebnis des Assistenten melden."""
             self.aktionErgebnis.emit(a.name, r.text, r.cent, self._aktion_bezug(e) if e else KD.bezug_angewendet())
         if a.modus == "ersetzen":
             self.starte(f"„{a.name}“ …", arbeit, lambda r, e: (self._einsetzen(r, e, a.name + ".", "Markierung: " + a.name + "."), melden(r)))
@@ -62,15 +67,19 @@ class KIAktionenMixin:
     # ---- Fortlaufende Assistenten ---------------------------------------------------------------------------------------
 
     def zusammenfassen(self) -> None:
+        """Text von der KI zusammenfassen lassen."""
         self.starte("Die KI fasst zusammen …", self.ki.zusammenfassen,
                     lambda r, e: self.hinweis.emit("Zusammenfassung", r.text, r.cent))
 
     def analyse(self) -> None:
+        """Text von der KI analysieren lassen."""
         self.starte("Die KI liest den Text …", self.ki.text_analyse,
                     lambda r, e: self.hinweis.emit("Text- und Wortanalyse", r.text, r.cent))
 
     def vorschlaege_holen(self) -> None:
+        """Verbesserungsvorschläge der KI anfordern."""
         def danach(r, e):
+            """Vorschläge der Antwort übernehmen und anzeigen."""
             lst = [{"alt": v.alt, "neu": v.neu, "grund": v.grund, "konfidenz": v.konfidenz, "quelle": v.quelle,
                     "_ed": e["ed"], "_dokument": e["dokument"], "_rev": e["rev"]} for v in r.vorschlaege]
             self.assistant.ki_fertig(e.get("rev", -1), lst, dokument=e["dokument"])
@@ -96,6 +105,7 @@ class KIAktionenMixin:
         eing = {"ed": ed, "text": umgebung, "basis": von, "markiert": False, "rev": ed.revision}
 
         def fertig(r, e):
+            """Gefundene Synonyme anzeigen."""
             lst = list(r.woerter)
             if not lst:
                 self.status.emit("Dazu ist der KI nichts eingefallen." + self._preis(r.cent))
@@ -127,6 +137,7 @@ class KIAktionenMixin:
             return False
 
     def vorschlag_einsetzen(self, v: dict) -> bool:
+        """Vorschlag in den Text einsetzen, falls er noch aktuell ist."""
         ed = self.w.current_editor()
         if not self.vorschlag_aktuell(v):
             self.status.emit("Das Dokument wurde gewechselt oder geändert — der KI-Vorschlag ist veraltet.")

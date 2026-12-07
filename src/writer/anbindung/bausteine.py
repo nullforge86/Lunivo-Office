@@ -16,6 +16,7 @@ def standard() -> tuple[Baustein, ...]:
 
 
 def finde_kuerzel(kuerzel: str) -> Baustein | None:
+    """Baustein zum Kürzel; ``None``, wenn es keinen gibt."""
     return _fw.baustein_fuer_kuerzel(kuerzel)
 
 
@@ -25,6 +26,7 @@ def hinzufuegen(kennung: int, name: str, kuerzel: str = "") -> None:
 
 
 def entfernen(name: str) -> None:
+    """Baustein mit dem Namen entfernen."""
     _fw.baustein_entfernen(name)
 
 

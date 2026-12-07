@@ -25,26 +25,32 @@ def finde_probleme(text: str, gelernt_daten=None, schalter=None) -> list:
 
 
 def verschieben(funde: list, pos: int, entfernt: int, hinzu: int) -> list:
+    """Funde nach einer Änderung im Text verschieben."""
     return list(_fw_verschieben(funde, pos, entfernt, hinzu))
 
 
 def einsetzen(alt: list, von: int, bis: int, neue_relativ: list) -> list:
+    """Neue Funde im Bereich einsetzen und alte ersetzen."""
     return list(_fw_einsetzen(alt, von, bis, neue_relativ))
 
 
 def markieren(funde: list, quelle: str, text_laenge: int | None = None) -> list:
+    """Funde der Quelle als solche kennzeichnen."""
     return list(_fw_markieren(funde, quelle, text_laenge))
 
 
 def loesen(funde: list) -> list:
+    """Kennzeichnung der Funde lösen."""
     return list(_fw_loesen(funde))
 
 
 def abstimmen(funde: list, geprueft: dict | None = None, in_ruhe: dict | None = None, selbst: dict | None = None, gegenprobe: bool = False) -> list:
+    """Funde mit geprüften und ruhenden Funden abgleichen."""
     return list(_fw_abstimmen(funde, geprueft, in_ruhe, selbst, gegenprobe))
 
 
 def uebernimm_schreibweise(original: str, verbesserung: str) -> str:
+    """Groß- und Kleinschreibung des Originals auf die Verbesserung übertragen."""
     return _fw_uebernimm_schreibweise(original, verbesserung)
 
 
@@ -54,6 +60,7 @@ def wort_muster() -> str:
 
 
 def wort_bekannt(wort: str) -> bool:
+    """Wahr, wenn das Wort bekannt ist."""
     return _fw_wort_bekannt(wort)
 
 
@@ -63,4 +70,5 @@ def autokorrigiere(text: str, schalter: dict) -> str:
 
 
 def thema_aufnehmen(woerter) -> None:
+    """Wörter des Themas in den Wortschatz aufnehmen."""
     _fw_thema_aufnehmen(woerter)

@@ -17,6 +17,7 @@ from dataclasses import dataclass
 
 @dataclass
 class Eintrag:
+    """Eintrag des Stichwortverzeichnisses mit Haupt- und Untereintrag."""
     haupt: str
     unter: str = ""
     lesung: str = ""                 # Sortierschlüssel des Haupteintrags (DOCX-Schalter \y)
@@ -27,9 +28,11 @@ class Eintrag:
     kursiv: bool = False
 
     def text(self) -> str:
+        """Eintragstext in der Form ``Haupt:Unter``."""
         return f"{self.haupt}:{self.unter}" if self.unter else self.haupt
 
     def schalter(self) -> str:
+        """Feldschalter des Eintrags (zum Beispiel Verweis „siehe“)."""
         teile = []
         if self.siehe:
             teile.append(f'\\t "Siehe {self.siehe}"')
@@ -44,6 +47,7 @@ class Eintrag:
         return " ".join(teile)
 
     def sortierung(self) -> tuple[str, str]:
+        """Sortierschlüssel nach Lesung oder Eintragstext, ohne Groß-/Kleinschreibung."""
         return ((self.lesung or self.haupt).casefold(), (self.lesung_unter or self.unter).casefold())
 
 
@@ -71,6 +75,7 @@ def aus_text(text: str, schalter: str = "") -> Eintrag:
 
 
 def feld(e: Eintrag) -> str:
+    """Indexeintrag als XE-Feldanweisung."""
     s = e.schalter()
     return f'XE "{e.text().replace(chr(34), chr(39))}"' + (f" {s}" if s else "")
 

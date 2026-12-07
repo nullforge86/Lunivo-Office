@@ -10,11 +10,13 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def stile() -> Sequence[tuple[str, str, str, bool]]:
+    """Diagrammstile mit Namen und Eigenschaften."""
     return fest(_k.STILE)
 
 
 @cache
 def stil_extra() -> Mapping[int, Mapping[str, bool | int | str] | Mapping[str, bool | int] | Mapping[str, bool] | Mapping[str, str]]:
+    """Zusätzliche Eigenschaften je Diagrammstil."""
     return fest(_k.STIL_EXTRA)
 
 

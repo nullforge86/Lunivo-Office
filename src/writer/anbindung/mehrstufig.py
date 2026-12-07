@@ -12,21 +12,25 @@ from writer.werte import eigene_kopie
 
 @cache
 def ebenen():
+    """Liefert ebenen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_ebenen())
 
 
 @cache
 def glyphen():
+    """Liefert glyphen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_glyphen())
 
 
 @cache
 def platzhalter():
+    """Liefert platzhalter als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(platzhalter_aus_mehrstufig())
 
 
 @cache
 def vorlagen():
+    """Liefert vorlagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(vorlagen_aus_mehrstufig())
 
 

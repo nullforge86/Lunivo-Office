@@ -11,6 +11,7 @@ from vcl.oberflaeche.widgets.dialoge.einfuegen import WasserzeichenDialog
 
 
 class EinfuegenWasserzeichen:
+    """Befehle „Wasserzeichen“ des Reiters „Einfügen“."""
     def _eigene_wasserzeichen(self) -> list[dict]:
         """Eigene Wasserzeichen (Text oder Bild) aus den Einstellungen."""
         import json
@@ -38,6 +39,7 @@ class EinfuegenWasserzeichen:
         m.fuss("Wasserzeichen entfernen", lambda: self._wasserzeichen_setzen(None), einrechnen=True)
 
         def auffrischen():
+            """Eigene Wasserzeichen zeigen."""
             eigene = self._eigene_wasserzeichen()
             for i in range(self.EIGENE_ANZAHL):
                 b = m.knoepfe[f"eigen{i}"]
@@ -51,6 +53,7 @@ class EinfuegenWasserzeichen:
             m.neu_messen()          # eigene Kacheln ändern die Höhe der rollenden Galerie
 
         def gewaehlt(schl: str):
+            """Gewähltes Wasserzeichen anwenden."""
             if schl == "neu":
                 d = WasserzeichenDialog(self.w, {"text": "VERTRAULICH", "winkel": -45, "transparenz": 50},
                                         self.ed.abschnitt_seite() if self.ed else None, str(self.w.settings.get("last_dir", "") or ""))

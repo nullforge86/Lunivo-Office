@@ -24,9 +24,11 @@ from vcl.oberflaeche.widgets.bausteine.zustaende.panel_faehig import leiste_fuer
 
 
 class FensterStapel(QDialog):
+    """Zeigt mehrere Dialoge als Seiten in einem Fenster."""
     GROESSE = QSize(*GROESSE_FENSTER_STAPEL)             # feste Größe des ganzen Stapels: das größte Unterfenster (Rahmen, Texteffekte, Absatz …) passt hinein, nichts springt
 
     def __init__(self, wurzel: QDialog, parent=None):
+        """Baut FensterStapel auf."""
         super().__init__(parent)
         self.wurzel = wurzel
         self.setWindowTitle(wurzel.windowTitle())
@@ -64,6 +66,7 @@ class FensterStapel(QDialog):
         self._kopf_neu()
 
     def _beendet(self, d: QDialog, ergebnis: int) -> None:
+        """Beendete Seite entfernen."""
         i = next((k for k, s in enumerate(self._seiten) if s[0] is d), None)
         if i is None:
             return
@@ -80,10 +83,12 @@ class FensterStapel(QDialog):
             fertig()
 
     def _zurueck(self) -> None:
+        """Zur vorigen Seite zurückgehen."""
         if len(self._seiten) > 1:
             self._seiten[-1][0].reject()
 
     def _kopf_neu(self) -> None:
+        """Kopfzeile mit Pfad aktualisieren."""
         self.zurueck.setVisible(len(self._seiten) > 1)
         self.pfad.setText("  /  ".join(s[0].windowTitle() for s in self._seiten) if len(self._seiten) > 1 else "")
         self.kopf.setVisible(len(self._seiten) > 1)
@@ -102,6 +107,7 @@ def ausfuehren(d: QDialog) -> bool:
 
 
 def stapel_von(w: QWidget | None):
+    """Fensterstapel, in dem das Widget liegt."""
     while w is not None:
         if isinstance(w, FensterStapel) or getattr(w, "ist_stapel", False):
             return w

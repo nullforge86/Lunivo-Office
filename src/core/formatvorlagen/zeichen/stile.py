@@ -39,10 +39,12 @@ PRAEFIX = "x:"                          # Kennung am Absatz: "x:Name" = selbst a
 
 
 def namen() -> list[str]:
+    """Namen aller Zeichenstile, eigene eingeschlossen."""
     return NAMEN + list(_NEU)
 
 
 def ist_eigen(name: str) -> bool:
+    """Wahr, wenn der Stil ein selbst angelegter ist."""
     return name in _NEU
 
 
@@ -52,6 +54,7 @@ def eigene_angaben(name: str) -> dict:
 
 
 def laden_neu(text: str) -> None:
+    """Selbst angelegte Zeichenstile aus JSON-Text laden."""
     global _NEU
     try:
         d = json.loads(text or "{}")
@@ -73,6 +76,7 @@ def _meta(x: dict) -> dict:
 
 
 def als_json_neu() -> str:
+    """Selbst angelegte Zeichenstile als JSON-Text."""
     return json.dumps(_NEU, ensure_ascii=False)
 
 
@@ -108,10 +112,12 @@ def anlegen(name: str, *, basis: str = "", folge: str = "", **felder) -> str | N
 
 
 def loeschen(name: str) -> bool:
+    """Selbst angelegten Stil löschen; wahr, wenn es ihn gab."""
     return _NEU.pop(name, None) is not None
 
 
 def laden(text: str) -> None:
+    """Geänderte Vorgabestile aus JSON-Text laden."""
     global _EIGEN
     try:
         d = json.loads(text or "{}")
@@ -121,10 +127,12 @@ def laden(text: str) -> None:
 
 
 def als_json() -> str:
+    """Geänderte Vorgabestile als JSON-Text."""
     return json.dumps(_EIGEN, ensure_ascii=False)
 
 
 def definition(name: str, _tiefe: int = 0) -> dict:
+    """Vollständige Stildefinition zum Namen, mit geerbten Werten."""
     if name in _NEU:
         e = _NEU[name]
         if e.get("basis") and _tiefe < MAX_BASIS and (e["basis"] in _NEU or e["basis"] in VORGABE):
@@ -141,6 +149,7 @@ def definition(name: str, _tiefe: int = 0) -> dict:
 
 
 def aendern(name: str, **felder) -> None:
+    """Felder eines Stils ändern."""
     if name in _NEU:
         neu = {f: v for f, v in felder.items() if f in VORLAGE and f != "ebene"}
         if _NEU[name].get("basis"):
@@ -152,6 +161,7 @@ def aendern(name: str, **felder) -> None:
 
 
 def zuruecksetzen(name: str | None = None) -> None:
+    """Stil auf die Vorgabe zurücksetzen; ohne Namen alle."""
     if name is None:
         _EIGEN.clear()
     else:
@@ -159,10 +169,12 @@ def zuruecksetzen(name: str | None = None) -> None:
 
 
 def name_zu_key(name: str) -> str | None:
+    """Schlüssel zum Stilnamen; ``None`` bei unbekanntem Namen."""
     return VORGABE.get(name, {}).get("key")
 
 
 def key_zu_name(key: str) -> str | None:
+    """Stilname zum Schlüssel; ``None`` bei unbekanntem Schlüssel."""
     if key and key.startswith(PRAEFIX):
         n = key[len(PRAEFIX):]
         return n if n in _NEU else None

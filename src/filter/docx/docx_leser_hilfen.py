@@ -37,10 +37,12 @@ class _Nicht(Exception):
 
 
 def _name(e) -> str:
+    """Lokaler Name des XML-Elements."""
     return e.tag.rsplit("}", 1)[-1] if isinstance(e.tag, str) else ""
 
 
 def _val(e, attr: str = "val"):
+    """Wert des Attributs im Word-Namensraum; ``None`` ohne Element."""
     return None if e is None else e.get(_W + attr)
 
 
@@ -50,6 +52,7 @@ def _an(e, attr: str = "val") -> bool:
 
 
 def _zahl(wert, standard=None):
+    """Zahl aus dem Wert; bei Fehlern der Standard."""
     try:
         return float(wert)
     except (TypeError, ValueError):
@@ -57,6 +60,7 @@ def _zahl(wert, standard=None):
 
 
 def _farbe(wert: str | None) -> str | None:
+    """Farbe als ``#rrggbb``; ``None``, wenn ungültig."""
     return "#" + wert.lower() if wert and re.fullmatch(r"[0-9a-fA-F]{6}", wert) else None
 
 
@@ -64,6 +68,7 @@ class _Stile:
     """Docdefaults und Formatvorlagen (mit ``basedOn``-Kette) aus ``styles.xml``."""
 
     def __init__(self, wurzel):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.nach_id = {s.get(_W + "styleId"): s for s in wurzel.findall(_W + "style")}
         d = wurzel.find(_W + "docDefaults")
         self.rpr0 = d.find(f"{_W}rPrDefault/{_W}rPr") if d is not None else None
@@ -71,6 +76,7 @@ class _Stile:
         self.standard = next((s.get(_W + "styleId") for s in wurzel.findall(_W + "style") if s.get(_W + "type") == "paragraph" and s.get(_W + "default") in ("1", "true")), None)
 
     def kette(self, stil_id: str | None) -> list:
+        """Kette der Stile von der Wurzel bis zum Stil, Schleifen werden abgebrochen."""
         aus, gesehen = [], set()
         while stil_id and stil_id in self.nach_id and stil_id not in gesehen:
             gesehen.add(stil_id)
@@ -81,6 +87,7 @@ class _Stile:
 
 
 def _rpr_dict(rpr) -> dict:
+    """Zeichenformat aus den Eigenschaften eines Laufs."""
     f: dict = {}
     if rpr is None:
         return f
@@ -123,6 +130,7 @@ def _rpr_dict(rpr) -> dict:
 
 
 def _ppr_dict(ppr) -> dict:
+    """Absatzformat aus den Absatzeigenschaften."""
     f: dict = {}
     if ppr is None:
         return f
@@ -173,4 +181,5 @@ def _ppr_dict(ppr) -> dict:
 
 
 def _bereinigt(f: dict) -> dict:
+    """Format ohne leere Werte."""
     return {k: v for k, v in f.items() if v not in (False, "", None) or k in ("einzug_links", "einzug_rechts", "abstand_vor", "abstand_nach", "einzug_erste")}

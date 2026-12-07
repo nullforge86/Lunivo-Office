@@ -38,6 +38,7 @@ def aus_absatz(af: dict, dokument) -> list[tuple[float, str, str]]:
 
 
 def _text(mm: float, art: str, fuell: str = "") -> str:
+    """Anzeigetext eines Tabstopps."""
     f, kurz = einheit()
     return f"{mm * f:.2f} {kurz}".replace(".", ",") + "  ·  " + dict(ARTEN)[art] + (f"  ·  {_fuell()[fuell][1]}{_fuell()[fuell][1]}{_fuell()[fuell][1]}" if fuell else "")
 
@@ -45,6 +46,7 @@ def _text(mm: float, art: str, fuell: str = "") -> str:
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, abschnittstitel
 class TabstoppDialog(PanelFaehig, QDialog):
+    """Dialog für Tabstopps."""
     def __init__(self, parent=None, stopps=(), standard_mm: float | None = None):
         """``standard_mm``: Standardabstand der Tabstopps des Dokuments (``None``: das Feld bleibt weg)."""
         super().__init__(parent)
@@ -108,6 +110,7 @@ class TabstoppDialog(PanelFaehig, QDialog):
         return liste
 
     def _fuellen(self) -> None:
+        """Liste der Tabstopps füllen."""
         self.liste.clear()
         self.liste.addItems([_text(m, a, f) for m, a, f in self._stopps])
         f, kurz = einheit()
@@ -116,11 +119,13 @@ class TabstoppDialog(PanelFaehig, QDialog):
         self._knoepfe()
 
     def _knoepfe(self, *_) -> None:
+        """Knöpfe freigeben."""
         self.b_fest.setEnabled(self.pos.value() > 0)
         self.b_loesch.setEnabled(self.liste.currentRow() >= 0)
         self.b_alle.setEnabled(bool(self._stopps))
 
     def _zeile(self, i: int) -> None:
+        """Gewählten Tabstopp in die Felder laden."""
         if 0 <= i < len(self._stopps):
             m, a, f = self._stopps[i]
             self.pos.setValue(m)
@@ -129,6 +134,7 @@ class TabstoppDialog(PanelFaehig, QDialog):
         self._knoepfe()
 
     def festlegen(self) -> None:
+        """Tabstopp setzen."""
         m = round(self.pos.value(), 1)
         if m <= 0:
             return
@@ -138,6 +144,7 @@ class TabstoppDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def loeschen(self) -> None:
+        """Gewählten Tabstopp löschen."""
         i = self.liste.currentRow()
         if 0 <= i < len(self._stopps):
             self._geloescht.append(self._stopps[i][0])
@@ -145,11 +152,13 @@ class TabstoppDialog(PanelFaehig, QDialog):
             self._fuellen()
 
     def alle(self) -> None:
+        """Alle Tabstopps löschen."""
         self._geloescht += [m for m, _a, _f in self._stopps]
         self._stopps = []
         self._fuellen()
 
     def stopps(self) -> list[tuple[float, str, str]]:
+        """Aktuelle Tabstopps."""
         return list(self._stopps)
 
     def standard_abstand(self) -> float | None:

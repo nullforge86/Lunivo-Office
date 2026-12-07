@@ -9,7 +9,9 @@ from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation_werte im
 
 class NavigationSuche:
     # ---- Suchen und ersetzen (Reiter Suchen, Ersetzen, Gehe zu — siehe suchen_feld.py) ----------------------------------------------------
+    """Seite Suche der Seitenleiste."""
     def _bau_suche(self) -> PanelRahmen:
+        """Seite aufbauen."""
         r = PanelRahmen(TITEL["suche"])
         self.suchen_feld = SuchenFeld(self.get_editor, self.unterfenster)
         self.suchen_feld.schliessen.connect(self.hide)
@@ -38,13 +40,17 @@ class NavigationSuche:
         self.suchen_feld.zeige(reiter, element)
 
     def _zaehlen(self) -> None:
+        """Treffer zählen."""
         self.suchen_feld.zaehlen()
 
     def _weiter(self, rueckwaerts: bool) -> None:
+        """Weitersuchen."""
         self.suchen_feld.weitersuchen(rueckwaerts)
 
     def _ersetzen_eins(self) -> None:
+        """Einen Treffer ersetzen."""
         self.suchen_feld.ersetzen_eins()
 
     def _ersetzen_alle(self) -> None:
+        """Alle Treffer ersetzen."""
         self.suchen_feld.ersetzen_alle()

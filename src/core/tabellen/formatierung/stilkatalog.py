@@ -37,6 +37,7 @@ class Tabellenstil:
 
 
 def _gitter(schluessel: str, aussen: float = DUENN, art: str = "einfach", diagonale: bool = False) -> Tabellenstil:
+    """Tabellenstil mit Gitterlinien in gleicher Breite."""
     return Tabellenstil(schluessel, aussen, aussen, aussen, aussen, DUENN, DUENN, aussen_art=art, diagonale=diagonale)
 
 

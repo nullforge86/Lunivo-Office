@@ -13,7 +13,9 @@ import vcl.oberflaeche.rendering.formen.bildbearbeitung as BL
 
 
 class TextToolsForm:
+    """Befehle „Form“ des Reiters „Textwerkzeuge“."""
     def ttFormstil(self, schl: str):
+        """Formstil anwenden."""
         w = formstil_werte(schl)
         if self.ed:
             self.ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
@@ -28,9 +30,11 @@ class TextToolsForm:
         return {"kacheln": kacheln, "menue": FreiMenue.formstile(self), "name": "Formstile"}
 
     def menue_ttFormFuellung(self):
+        """Klappe „Fülleffekt“."""
         return FreiMenue.fuell(self)
 
     def menue_ttFormKontur(self):
+        """Klappe „Formkontur“."""
         return FreiMenue.kontur(self)
 
     def ttFormEffekte(self, k=None):
@@ -42,6 +46,7 @@ class TextToolsForm:
         """Schatten, Spiegelung und Leuchteffekt der Form (wie die Voreinstellungen der Seitenleiste), darunter „Weitere Effekte …“."""
 
         def setze(**teile):
+            """Formeffekt anwenden."""
             z = BL.bildlayout_ziel(self.ed) if self.ed else None
             if z is None or z[0] != "frei":
                 self.w.lbl_msg.setText("Bitte zuerst ein WordArt oder Textfeld markieren.")

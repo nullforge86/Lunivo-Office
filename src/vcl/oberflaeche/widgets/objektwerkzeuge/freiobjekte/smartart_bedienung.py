@@ -1,3 +1,4 @@
+"""Bedienbefehle für SmartArt-Knoten."""
 from __future__ import annotations
 import json
 from PySide6.QtCore import QPointF, QRectF
@@ -204,6 +205,7 @@ def knoten_text_setzen(ed, ident, text: str) -> bool:
 
 
 def _knoten_schreiben(ed, kn: list[dict], auswahl) -> bool:
+    """Geänderte Knoten speichern."""
     return aendern(ed, knoten=kn, text=text_aus_knoten(kn), auswahl=auswahl)
 
 
@@ -240,18 +242,21 @@ def befehl_form(ed, wie: str) -> bool:
 
 
 def befehl_level(ed, richtung: str) -> bool:
+    """Knoten höher- oder tieferstufen."""
     d = daten_der_auswahl(ed)
     neu = level(knoten_von(d), d.get("auswahl"), richtung) if d else None
     return neu is not None and _knoten_schreiben(ed, neu, d.get("auswahl"))
 
 
 def befehl_verschieben(ed, richtung: str) -> bool:
+    """Knoten verschieben."""
     d = daten_der_auswahl(ed)
     neu = verschieben(knoten_von(d), d.get("auswahl"), richtung) if d else None
     return neu is not None and _knoten_schreiben(ed, neu, d.get("auswahl"))
 
 
 def befehl_aufzaehlung(ed) -> bool:
+    """Aufzählungspunkt hinzufügen."""
     d = daten_der_auswahl(ed)
     neu = aufzaehlung(knoten_von(d), d.get("auswahl")) if d else None
     return neu is not None and _knoten_schreiben(ed, neu, d.get("auswahl"))

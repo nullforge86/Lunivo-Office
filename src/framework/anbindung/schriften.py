@@ -10,4 +10,5 @@ def familien() -> tuple[str, ...]:
 
 
 def hat_familie(familie: str) -> bool:
+    """Wahr, wenn die Schriftfamilie vorhanden ist."""
     return _db.hat_familie(familie)

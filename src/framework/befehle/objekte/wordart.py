@@ -13,6 +13,7 @@ WARP_FORMEN: tuple[tuple[str, str], ...] = tuple(daten.WARP_FORMEN)
 
 
 def _wert_aus_kern(w: object) -> EffektWert:
+    """Effektwert aus dem Wert des Kerns."""
     if isinstance(w, dict):
         return _aus_kern(w)
     if isinstance(w, (list, tuple)):
@@ -26,6 +27,7 @@ def _aus_kern(fx: dict) -> EffektDaten:
 
 
 def _wert_zum_kern(w: EffektWert) -> object:
+    """Effektwert für den Kern."""
     if isinstance(w, EffektDaten):
         return _zum_kern(w)
     if isinstance(w, tuple):
@@ -59,6 +61,7 @@ def wordart_vorgaben() -> tuple[EffektVorgabe, ...]:
 
 
 def hat_effekt(fx: EffektDaten | None) -> bool:
+    """Wahr, wenn mindestens ein Effekt gesetzt ist."""
     return daten.hat_effekt(_zum_kern(fx) if fx is not None else None)
 
 

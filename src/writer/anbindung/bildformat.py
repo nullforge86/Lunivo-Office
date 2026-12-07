@@ -11,11 +11,13 @@ from framework.schnittstellen.datentypen import Bildfehler as _Bildfehler
 
 @cache
 def formate():
+    """Liefert formate als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_formate())
 
 
 @cache
 def max_entpackt_bytes():
+    """Liefert max entpackt bytes als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_max_entpackt_bytes())
 
 

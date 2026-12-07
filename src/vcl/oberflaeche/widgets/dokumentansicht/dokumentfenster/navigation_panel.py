@@ -17,9 +17,11 @@ from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.aenderungen import 
 
 
 class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen, QWidget):
+    """Seitenleiste mit Suche, Kommentaren, Überschriften und Änderungen."""
     zustandGeaendert = Signal()                  # sichtbar/unsichtbar oder anderes Feld — die Leiste links zeigt es an
 
     def __init__(self, get_editor, fenster=None):
+        """Baut NavigationPanel auf."""
         super().__init__()
         self.get_editor, self.fenster = get_editor, fenster
         self.settings = getattr(fenster, "settings", None)
@@ -42,6 +44,7 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
 
     # ---- Steuerung ---------------------------------------------------------------------------------------------
     def zeige_tab(self, key: str) -> None:
+        """Seite anzeigen."""
         if key not in SEITEN:
             return
         self.zuletzt = key
@@ -51,14 +54,17 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
 
     @property
     def aktuelle_seite(self) -> str:
+        """Schlüssel der gezeigten Seite."""
         return next((k for k, r in self._seiten.items() if r is self.stapel.currentWidget()), "")
 
     def showEvent(self, e) -> None:
+        """Bereitet den Inhalt beim Anzeigen vor."""
         super().showEvent(e)
         self.aktualisieren()                                             # Kommentare, die bei geschlossenem Feld entstanden, sofort zeigen
         self.zustandGeaendert.emit()
 
     def hideEvent(self, e) -> None:
+        """Räumt beim Ausblenden auf."""
         super().hideEvent(e)
         ed = self.get_editor()
         if ed is not None:
@@ -66,10 +72,12 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
         self.zustandGeaendert.emit()
 
     def spaeter(self) -> None:
+        """Aktualisierung verzögert anstoßen."""
         if self.isVisible():
             self._t.start()
 
     def aktualisieren(self) -> None:
+        """Gezeigte Seite neu füllen."""
         if self.aktuelle_seite == "suche" and self.suchfeld.text():
             self._zaehlen()
         self._ueberschriften()
@@ -94,6 +102,7 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
 
     # ---- Vorlesen ------------------------------------------------------------------------------------------------------
     def _bau_vorlesen(self) -> PanelRahmen:
+        """Seite Vorlesen aufbauen."""
         r = PanelRahmen(TITEL["vorlesen"])
         if self.fenster is not None:
             wb = Werkbank(self.fenster, "Lesen", nur=VORLESEN)

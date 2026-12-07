@@ -12,6 +12,7 @@ from vcl.oberflaeche.widgets.bausteine.interaktion.haken_verhalten import verbin
 
 def haken(form: str = "standard", text: str = "", *, an: bool = False, aktion: Callable[[bool], object] | None = None, tooltip: str = "",
           name: str = "", aktiv: bool = True, eltern: QWidget | None = None) -> QCheckBox:
+    """Baustein Kontrollkästchen."""
     h = QCheckBox(eltern)
     formen(h, form)
     beschriften(h, text, tooltip, name)

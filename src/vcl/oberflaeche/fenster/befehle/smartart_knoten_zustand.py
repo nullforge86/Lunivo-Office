@@ -13,6 +13,7 @@ from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import daten_der_auswah
 
 
 class SmartArtKnotenZustand:
+    """Zustände der SmartArt-Befehle für Knoten."""
     def smartartKnotenMasse(self) -> tuple[float, float] | None:
         """(Breite, Höhe) des gewählten Knotens in mm; ohne gewählten Knoten None (dann gelten die Maße des Objekts)."""
         ed = self.ed

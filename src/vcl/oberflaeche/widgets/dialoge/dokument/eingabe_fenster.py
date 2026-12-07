@@ -30,6 +30,7 @@ class EingabeFenster(PanelFaehig, QDialog):
 
     def __init__(self, parent, titel: str, frage: str, eintraege: list[str] | None = None, aktuell: int = 0, text: str = "",
                  kennwort: bool = False, mehrzeilig: bool = False, datum: QDate | None = None):
+        """Baut EingabeFenster auf."""
         super().__init__(parent)
         self.setWindowTitle(titel)
         self._ist_liste = eintraege is not None

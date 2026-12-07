@@ -35,6 +35,7 @@ BLASE_RAND = 6.0                      # Platz um die Blase für den weichen Scha
 
 
 def konfig_lesen(settings) -> dict:
+    """Einstellungen der Sprechblasen aus den Einstellungen lesen, fehlende Werte aus dem Standard."""
     k = dict(STANDARD)
     g = lambda n: "sprechblasen/" + n                                      # noqa: E731
     v = settings.get(g("verwenden"), k["verwenden"])
@@ -53,15 +54,18 @@ def konfig_lesen(settings) -> dict:
 
 
 def breite_mm(k: dict) -> float:
+    """Breite der Sprechblasen in mm."""
     return EMPFOHLENE_BREITE_MM if k["empfohlen"] else k["breite_mm"]
 
 
 def aktiv(k: dict) -> bool:
+    """Wahr, wenn Sprechblasen verwendet werden."""
     return k["verwenden"] != "Nie"
 
 
 @dataclass
 class Blase:
+    """Sprechblase eines Kommentars oder einer Änderung: Bereich im Text, Autor, Datum und Text."""
     von: int
     bis: int
     autor: str
@@ -73,11 +77,13 @@ class Blase:
 
 
 def autor_farbe(autor: str) -> str:
+    """Gleichbleibende Farbe für den Autor."""
     import hashlib
     return AUTOR_FARBEN[int(hashlib.md5((autor or "?").encode()).hexdigest(), 16) % len(AUTOR_FARBEN)]
 
 
 def _kuerzen(t: str, n: int = 90) -> str:
+    """Text auf eine Zeile verkürzen."""
     t = " ".join(t.split())
     return t if len(t) <= n else t[: n - 1] + "…"
 
@@ -112,6 +118,7 @@ def sammeln_modell(sitzung, verwenden: str = "Nur für Kommentare") -> list[Blas
 
 
 def _kopf(bl: Blase) -> str:
+    """Kopfzeile der Blase aus Autor und Datum."""
     d = (bl.datum or "")[:10]
     return (bl.autor or "Unbekannt") + ((" · " + d) if d else "")
 
@@ -121,10 +128,12 @@ SCHRIFTEN = {"klein": (12, 10.0), "mittel": (14, 11.5), "gross": (17, 14.0)}
 
 
 def blasen_px(key: str) -> int:
+    """Schriftgröße der Blasen in Pixeln."""
     return SCHRIFTEN.get(key, SCHRIFTEN["mittel"])[0]
 
 
 def karten_pt(key: str) -> float:
+    """Schriftgröße der Karten in Punkt."""
     return SCHRIFTEN.get(key, SCHRIFTEN["mittel"])[1]
 
 

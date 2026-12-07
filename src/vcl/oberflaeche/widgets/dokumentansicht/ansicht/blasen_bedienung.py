@@ -15,16 +15,20 @@ from writer.kommentarwerkzeuge import BlasenEinstellung, blasen_schrift, sammeln
 
 
 class BlasenBedienung:
+    """Zeichnen und Anklicken der Sprechblasen am Seitenrand."""
     def _blasen_init(self) -> None:
+        """Zustand der Sprechblasen anlegen."""
         self.blasen_konfig: BlasenEinstellung | None = None        # ``sprechblasen.konfig_lesen``; ``None``: keine Blasen
         self.blasen_schrift = "mittel"
         self.blasen_hook = None                       # Rückruf(Art, Kommentar-Id, globale Stelle): ``menue`` oder ``bearbeiten``
         self._blasen_treffer: list = []
 
     def blasen_breite(self) -> float:
+        """Breite des Blasenrands."""
         return mm_to_px(breite_mm(self.blasen_konfig)) if self.blasen_konfig else 0.0
 
     def blasen_aktiv(self) -> bool:
+        """Wahr, wenn Blasen angezeigt werden."""
         return bool(self.blasen_konfig) and aktiv(self.blasen_konfig)
 
     def blasen_vorhanden(self) -> bool:
@@ -32,6 +36,7 @@ class BlasenBedienung:
         return self.blasen_aktiv() and bool(sammeln(self.kennung, self.blasen_konfig.verwenden))
 
     def _blasen_schrift(self):
+        """Schrift der Blasen beim Zoom."""
         return blasen_schrift(max(7, int(blasen_px(self.blasen_schrift) * self.zoom)))
 
     def blasen_layout(self) -> list:
@@ -70,6 +75,7 @@ class BlasenBedienung:
         return aus
 
     def blasen_zeichnen(self, p) -> None:
+        """Sprechblasen zeichnen."""
         self._blasen_treffer = []
         rechts = bool(self.blasen_konfig) and self.blasen_konfig.rand == "Rechts"
         font = self._blasen_schrift()
@@ -80,16 +86,19 @@ class BlasenBedienung:
             self._blasen_treffer.append((r, bl))
 
     def _blatt_kante(self, r: QRectF, rechts: bool) -> float:
+        """Kante neben dem Blatt."""
         luecke = mm_to_px(katalog().luecke_mm) * self.zoom
         return r.left() - luecke if rechts else r.right() + luecke
 
     def blase_bei(self, pos):
+        """Blase an der Position."""
         for r, bl in self._blasen_treffer:
             if r.contains(pos):
                 return r, bl
         return None
 
     def blasen_maus_druecken(self, ev) -> bool:
+        """Mausklick auf eine Blase behandeln."""
         treffer = self.blase_bei(ev.position())
         if treffer is None:
             return False
@@ -102,6 +111,7 @@ class BlasenBedienung:
         return True
 
     def blasen_doppelklick(self, ev) -> bool:
+        """Doppelklick auf eine Blase behandeln."""
         treffer = self.blase_bei(ev.position())
         if treffer is None or treffer[1].kid is None or self.blasen_hook is None:
             return False

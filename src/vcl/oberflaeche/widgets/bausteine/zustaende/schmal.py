@@ -20,9 +20,11 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_KLEIN, BREITE_SC
 
 
 def _alle_layouts(w: QWidget) -> list[QLayout]:
+    """Alle Layouts eines Widgets samt Unterlayouts."""
     out: list[QLayout] = []
 
     def lauf(l: QLayout) -> None:
+        """Layout und seine Unterlayouts sammeln."""
         if l in out:
             return
         out.append(l)
@@ -37,12 +39,14 @@ def _alle_layouts(w: QWidget) -> list[QLayout]:
 
 
 def _breite(l: QLayout) -> int:
+    """Mindestbreite eines Layouts."""
     n = l.count()
     m = l.contentsMargins()
     return sum(l.itemAt(i).sizeHint().width() for i in range(n)) + l.spacing() * max(0, n - 1) + m.left() + m.right()
 
 
 def _zeile_zu_fluss(l: RasterLinie) -> None:
+    """Waagrechte Zeile durch ein Flusslayout ersetzen."""
     eltern = l.parent()
     if not isinstance(eltern, QLayout):
         return
@@ -71,10 +75,12 @@ def _zeile_zu_fluss(l: RasterLinie) -> None:
 
 
 def _abstand(g: QGridLayout) -> int:
+    """Waagrechter Abstand des Gitters."""
     return max(4, g.horizontalSpacing() if g.horizontalSpacing() >= 0 else 6)
 
 
 def _tabelle_umbrechen(g: QGridLayout, avail: int) -> None:
+    """Gitterzeilen bei wenig Platz umbrechen."""
     zeilen: dict[int, list] = {}
     for i in range(g.count()):
         r, c, rs, cs = g.getItemPosition(i)
@@ -152,6 +158,7 @@ class _Umbruchtext(QLabel):
     """Der Text neben einem Ankreuzfeld, mit Zeilenumbruch; ein Klick darauf schaltet das Feld wie sonst der Text."""
 
     def __init__(self, knopf: QAbstractButton, text: str):
+        """Baut _Umbruchtext auf."""
         super().__init__(text)
         self._knopf = knopf
         self.setBuddy(knopf)                                      # „&“ bleibt Kürzel (unterstrichen) statt als Zeichen sichtbar
@@ -162,17 +169,20 @@ class _Umbruchtext(QLabel):
         knopf.installEventFilter(self)
 
     def eventFilter(self, obj, ev) -> bool:                       # grau, wenn das Feld grau ist
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if ev.type() == QEvent.EnabledChange:
             self.setEnabled(self._knopf.isEnabled())
         return False
 
     def mouseReleaseEvent(self, ev) -> None:
+        """Reagiert auf das Loslassen einer Maustaste."""
         if self._knopf.isEnabled() and ev.button() == Qt.LeftButton:
             self._knopf.click()
         super().mouseReleaseEvent(ev)
 
 
 def _knopf_umbrechen(l: QLayout, k: QAbstractButton) -> None:
+    """Knopftext auf mehrere Zeilen umbrechen."""
     text = k.text()
     k.setAccessibleName(text.replace("&", ""))
     k.setText("")
@@ -207,6 +217,7 @@ def _beschriftungen_umbrechen(d: QWidget, breite: int) -> None:
 
 
 def _kontrollfelder_umbrechen(l: QLayout, breite: int) -> None:
+    """Kontrollfelder bei wenig Platz umbrechen."""
     for i in range(l.count()):
         it = l.itemAt(i)
         w = it.widget() if it is not None else None
@@ -215,6 +226,7 @@ def _kontrollfelder_umbrechen(l: QLayout, breite: int) -> None:
 
 
 def _layout_umbrechen(l: QLayout, breite: int) -> None:
+    """Layout an die Breite anpassen."""
     if isinstance(l, PlanRaster):
         return                                                           # Formular, Fließzeile, Kartenraster, Knopfzeile: verteilen ihre Zellen selbst neu
     if isinstance(l, RasterLinie):
@@ -237,6 +249,7 @@ def schmal_machen(d: QWidget, breite: int) -> None:
 
 
 def _breite_gitter(g: QGridLayout) -> int:
+    """Benötigte Breite eines Gitters."""
     spalten: dict[int, int] = {}
     for i in range(g.count()):
         r, c, rs, cs = g.getItemPosition(i)

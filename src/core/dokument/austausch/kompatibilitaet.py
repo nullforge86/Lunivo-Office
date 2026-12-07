@@ -29,6 +29,7 @@ ECMA = "ECMA-376 Teil 1"
 
 @dataclass(frozen=True)
 class Regel:
+    """Regel, wie ein Element eines Fremdformats behandelt wird (abgebildet, erhalten oder außerhalb)."""
     element: str                     # Pfad wie "w:rPr/w:b"
     umgang: str                      # abgebildet | erhalten | ausserhalb
     wirkt: bool                      # beeinflusst die sichtbare Darstellung (dann meldet der Import „erhalten, nicht dargestellt“)
@@ -38,6 +39,7 @@ class Regel:
 
 
 def _r(element: str, umgang: str, wirkt: bool, quelle: str, modell: str = "", verlust: str = "") -> Regel:
+    """Regel aus Element, Umgang und Beschreibung bilden."""
     return Regel(element, umgang, wirkt, quelle, modell, verlust)
 
 
@@ -190,6 +192,7 @@ def erhaltene_elemente(dok) -> dict[str, int]:
     zaehler: dict[str, int] = {}
 
     def zaehle(art: str, texte) -> None:
+        """Zählt die Vorkommen der Elemente einer Art."""
         for t in texte or ():
             try:
                 name = etree.QName(etree.fromstring(t)).localname

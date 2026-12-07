@@ -17,6 +17,7 @@ class FormatvorlageWahl(QDialog):
     """Eine Formatvorlage aus der Liste wählen (für „Format ▸ Formatvorlage …“ beim Suchen und Ersetzen)."""
 
     def __init__(self, parent=None, aktuell: str = ""):
+        """Baut FormatvorlageWahl auf."""
         super().__init__(parent)
         self.setWindowTitle("Formatvorlage suchen")
         v = _spalte("standard", self)
@@ -31,12 +32,15 @@ class FormatvorlageWahl(QDialog):
         fussleiste(self, v)
 
     def name(self) -> str:
+        """Gewählte Formatvorlage."""
         return self.liste.currentItem().text() if self.liste.currentItem() else ""
 
 
 class SuchenFormat:
     # ---- Format und Spezial ---------------------------------------------------------------------------------------------------------
+    """Formatangaben und Sonderzeichen beim Suchen."""
     def _format_menue_fuellen(self) -> None:
+        """Menü „Format“ füllen."""
         m = self.format_menue; m.clear()
         m.eintrag("Schriftart …", self._format_schrift)
         m.eintrag("Absatz …", self._format_absatz)
@@ -47,16 +51,19 @@ class SuchenFormat:
         m.eintrag("Formatierung löschen", self._format_loeschen, aktiv=bool(self.formate[self._fokus]))
 
     def _spezial_menue_fuellen(self) -> None:
+        """Menü der Sonderzeichen füllen."""
         m = self.spezial_menue; m.clear()
         liste = spezial_ersetzen() if self._fokus == "ersetzen" else spezial()
         for name, code in liste:
             m.eintrag(name, lambda c=code: self._spezial(c))
 
     def _spezial(self, code: str) -> None:
+        """Sonderzeichen in das Feld einfügen."""
         feld = self.ersatzfeld if self._fokus == "ersetzen" else self.suchfeld
         feld.insert(code); feld.setFocus()
 
     def _format_schrift(self) -> None:
+        """Schriftformat festlegen."""
         d = SchriftartDialog(self)
         vorher = d.werte()
         if not self.unterfenster(d):
@@ -74,6 +81,7 @@ class SuchenFormat:
         self._geaendert()
 
     def _format_absatz(self) -> None:
+        """Absatzformat festlegen."""
         d = AbsatzDialog(self, dict(ABSATZ))
         vorher = d.werte()
         if not self.unterfenster(d):
@@ -87,12 +95,14 @@ class SuchenFormat:
         self._geaendert()
 
     def _format_tabs(self) -> None:
+        """Tabstopps festlegen."""
         d = TabstoppDialog(self, [])
         if self.unterfenster(d) and d.stopps():
             self.formate[self._fokus]["tabs"] = [m for m, _a, _f in d.stopps()]
             self._geaendert()
 
     def _format_stil(self) -> None:
+        """Formatvorlage festlegen."""
         d = FormatvorlageWahl(self, self.formate[self._fokus].get("stil", ""))
         if self.unterfenster(d) and d.name():
             self.formate[self._fokus]["stil"] = d.name()
@@ -107,5 +117,6 @@ class SuchenFormat:
         self._geaendert()
 
     def _format_loeschen(self) -> None:
+        """Formatangaben löschen."""
         self.formate[self._fokus] = {}
         self._geaendert()

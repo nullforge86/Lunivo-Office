@@ -6,6 +6,7 @@ from enum import Enum
 
 
 class Art(str, Enum):
+    """Art eines Ereignisses."""
     GEAENDERT = "geaendert"         # Dokument oder Zustand hat sich geändert, die Anzeige muss neu gezeichnet werden
     MELDUNG = "meldung"             # Hinweis, Warnung oder Fehler für den Benutzer
     RUECKFRAGE = "rueckfrage"       # das Framework braucht eine Entscheidung; die Antwort kommt als neuer Befehl zurück
@@ -15,6 +16,7 @@ class Art(str, Enum):
 
 @dataclass(frozen=True)
 class Ereignis:
+    """Ereignis mit Art, Text und Dokumentkennung."""
     art: Art
     text: str = ""
     daten: dict = field(default_factory=dict)

@@ -19,6 +19,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_ZEICHEN_LANG
 
 
 class _Antwort(QObject):
+    """Signal für Antworten aus dem Hintergrund."""
     da = Signal(object)
 
 
@@ -26,6 +27,7 @@ class AnbieterDialog(QDialog):
     """Neuer oder zu bearbeitender Anbieter: Name, Vorlage, URL, Schlüssel, Modell (Liste vom Anbieter), Fähigkeiten."""
 
     def __init__(self, fenster, konfig, bestehend=None):
+        """Baut AnbieterDialog auf."""
         super().__init__(fenster)
         self.k, self.alt = konfig, bestehend
         self.setWindowTitle("Modell bearbeiten" if bestehend else "Eigenen Anbieter hinzufügen"); self.resize(*GROESSE_FENSTER_ANBIETER)
@@ -112,6 +114,7 @@ class AnbieterDialog(QDialog):
         self._titel.setVisible(False)
 
     def _vorlage_gewaehlt(self, i: int) -> None:
+        """Adresse der Vorlage übernehmen."""
         url = self.vorlage.itemData(i)
         if self.vorlage.currentText() == "Andere":
             self.url.clear()
@@ -126,6 +129,7 @@ class AnbieterDialog(QDialog):
         self._modell_abfrage += 1
 
     def _holen(self, still: bool) -> None:
+        """Modellliste des Anbieters abrufen."""
         url, schl = self.url.text().strip(), self.schluessel.text().strip()
         if not url:
             if not still:
@@ -136,7 +140,9 @@ class AnbieterDialog(QDialog):
         self.stand.setText("Wird geholt …")
 
         class _L(QRunnable):
+            """Hintergrundlauf für die Abfrage."""
             def run(s_):
+                """Modelle abfragen."""
                 try:
                     r = {"namen": KD.anbieter_modelle(url, schl)}
                 except Exception as e:                  # Netz, Schlüssel, falsche Adresse — alles landet als Hinweis
@@ -149,6 +155,7 @@ class AnbieterDialog(QDialog):
         QThreadPool.globalInstance().start(_L())
 
     def _geholt(self, r: dict) -> None:
+        """Abgerufene Modelle übernehmen."""
         if r.get("kennung") != self._modell_abfrage:
             return
         if "fehler" in r:
@@ -168,6 +175,7 @@ class AnbieterDialog(QDialog):
         self.stand.setText(f"{len(namen)} gefunden.")
 
     def _ok(self) -> None:
+        """Eingaben prüfen und speichern."""
         if not self.name.text().strip() or not self.url.text().strip() or not self.modell.currentText().strip():
             QMessageBox.information(self, "Anbieter", "Name, URL und Modell werden gebraucht.")
             return

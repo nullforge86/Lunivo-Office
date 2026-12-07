@@ -36,6 +36,7 @@ _SCHLUESSEL = {element: tuple(k for k, _name in wahl) for element, _name, wahl i
 
 
 def _waagrecht(d: dict) -> bool:
+    """Wahr, wenn das Diagramm ein Balkendiagramm (waagrecht) ist."""
     return str(d.get("art") or "").startswith("balken")
 
 

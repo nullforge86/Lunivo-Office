@@ -12,6 +12,7 @@ from typing import NamedTuple
 
 
 class Tabellenaktion(NamedTuple):
+    """Beschreibung einer Tabellenaktion."""
     name: str
     befehl: str
     symbol: str

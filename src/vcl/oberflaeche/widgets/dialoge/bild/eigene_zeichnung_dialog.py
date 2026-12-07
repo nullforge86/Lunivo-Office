@@ -19,6 +19,7 @@ class EigeneZeichnungDialog(PanelFaehig, QDialog):
     """„Eigene Zeichnung …“: eine SVG-Datei oder nur Pfaddaten hineinkopieren; die Vorschau zeichnet beim Tippen mit."""
 
     def __init__(self, parent):
+        """Baut EigeneZeichnungDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Eigene Zeichnung")
         self.wert: str | None = None
@@ -43,6 +44,7 @@ class EigeneZeichnungDialog(PanelFaehig, QDialog):
         self._schau()
 
     def _schau(self) -> None:
+        """Vorschau der eingegebenen Zeichnung."""
         self.wert = symbole.eigene_zeichnung(self.feld.toPlainText(), self.gefuellt.isChecked())
         if self.wert is None:
             self.bild.clear()
@@ -53,6 +55,7 @@ class EigeneZeichnungDialog(PanelFaehig, QDialog):
         self.wort.setText("So kommt sie in die Leiste.")
 
     def _ok(self) -> None:
+        """Gültige Zeichnung übernehmen."""
         if self.wert is None:
             QMessageBox.information(self, "Eigene Zeichnung", "Daraus wird keine Zeichnung — steht wirklich eine SVG darin?")
             return

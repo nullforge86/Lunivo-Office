@@ -8,11 +8,13 @@ from writer.werkzeugleisten.reiter import alle, k as _k, uebrige
 
 
 def bauen(register: dict) -> dict:
+    """Reiter Verweise aus dem Register aufbauen."""
     tab = dict(next(t for t in register["register"] if t["name"] == "Referenzen"), name="Verweise")
     kn = alle(tab)
     benutzt: set = set()
 
     def nimm(_name, **kw):
+        """Knopf übernehmen, als benutzt merken und Angaben ändern."""
         benutzt.add(_name)
         return {s: w for s, w in dict(kn[_name], **kw).items() if w is not None}         # None nimmt einen Schlüssel weg
 

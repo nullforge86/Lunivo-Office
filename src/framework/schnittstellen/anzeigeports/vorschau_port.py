@@ -8,6 +8,7 @@ from typing import Protocol
 
 
 class VorschauPort(Protocol):
+    """Vertrag der Oberfläche für die Vorschau eines Nebendokuments."""
     def zeigen(self, kennung: int, art: str) -> None:
         """Zeigt das Nebendokument ``kennung`` schreibgeschützt anstelle des Textes; ``art`` benennt die Vorschau (``original``, ``serien``)."""
 

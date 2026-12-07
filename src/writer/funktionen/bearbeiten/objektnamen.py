@@ -11,6 +11,7 @@ def benannte_objekte(kennung, arten: Mapping[str, str], sonst: str, tabelle: str
     zaehler: dict[str, int] = {}
 
     def benennen(name: str) -> str:
+        """Name mit laufender Nummer je Name."""
         zaehler[name] = zaehler.get(name, 0) + 1
         return f"{name} {zaehler[name]}"
     gefunden = [(p, ("text", p, p + 1) if wo == "text" else ("frei", oid), art) for p, wo, oid, art in objektliste(kennung)]

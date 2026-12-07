@@ -47,6 +47,7 @@ def seitenrahmen(titel: str = "", zurueck: Callable[[], None] | None = None) -> 
 
 
 def gruppenkopf(v: RasterSpalte, name: str, hinweis: str = "") -> None:
+    """Überschrift einer Befehlsgruppe."""
     v.addSpacing(ABSTAND_MITTEL)
     if name:
         g = QLabel(name); g.setObjectName("bsGruppe"); v.addWidget(g)
@@ -55,6 +56,7 @@ def gruppenkopf(v: RasterSpalte, name: str, hinweis: str = "") -> None:
 
 
 def befehlsknopf(v: RasterSpalte, spec: dict, ausloeser: Callable[[dict], None], aktiv: Callable[[dict], bool] = lambda _k: True) -> QPushButton:
+    """Knopf eines Befehls."""
     k = knopf_baustein("standard", _t(spec["text"]), objektname="bsKnopf", hand=True)
     sym = datei_symbol(spec["datei"]) if spec.get("datei") else None
     if sym is not None and not sym.isNull():                       # eigenes, vollständiges Dateiformatblatt
@@ -69,6 +71,7 @@ def befehlsknopf(v: RasterSpalte, spec: dict, ausloeser: Callable[[dict], None],
 
 def befehlsseite_bauen(beschreibung: dict, ausloeser: Callable[[dict], None], aktiv: Callable[[dict], bool] = lambda _k: True,
                  zurueck: Callable[[], None] | None = None) -> QScrollArea:
+    """Seite mit Befehlsknöpfen aus der Beschreibung bauen."""
     sa, v = seitenrahmen(_t(beschreibung["titel"]) if beschreibung.get("titel") else "", zurueck)
     for gruppe in beschreibung.get("gruppen", []):
         if gruppe.get("name") or gruppe.get("hinweis"):

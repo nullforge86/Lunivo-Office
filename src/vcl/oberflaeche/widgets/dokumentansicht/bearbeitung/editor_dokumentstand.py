@@ -10,13 +10,16 @@ from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_zeichenformat im
 
 
 class DokumentstandTeil:
+    """Änderungsstand und Zählungen des Dokuments."""
     _geaendert_erzwungen = False             # von ``geaendert_setzen(True)`` gesetzt
     _geaendert_gemeldet = False              # der zuletzt mit ``aenderungsstandGeaendert`` gemeldete Stand
 
     def ist_geaendert(self) -> bool:
+        """Wahr bei ungespeicherten Änderungen."""
         return self._geaendert_erzwungen or _bearbeiten.dokument_geaendert(self.kennung)
 
     def geaendert_setzen(self, an: bool) -> None:
+        """Änderungsmarke setzen oder zurücksetzen."""
         self._geaendert_erzwungen = bool(an)
         if not an:
             _bearbeiten.als_gespeichert_merken(self.kennung)
@@ -43,4 +46,5 @@ class DokumentstandTeil:
         return len(self.dokumenttext())
 
     def wortzahl(self) -> int:
+        """Anzahl der Wörter."""
         return len(self.dokumenttext().split())

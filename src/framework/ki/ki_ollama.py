@@ -22,10 +22,12 @@ FEHLER_ZEIT = "Der eigene Rechner hat zu lange gebraucht. Ein kleineres Modell g
 
 
 def _leer() -> AnbieterAntwort:
+    """Fehlerantwort für eine leere Rückmeldung."""
     return AnbieterAntwort(fehler="Es kam keine Antwort zurück.")
 
 
 def keep_alive_begrenzen(wert) -> int:
+    """Haltedauer des Modells auf den erlaubten Bereich beschränken."""
     try:
         return max(KEEP_ALIVE_MIN, min(KEEP_ALIVE_MAX, int(wert)))
     except (TypeError, ValueError):
@@ -42,6 +44,7 @@ def num_thread_begrenzen(wert) -> int:
 
 
 def num_ctx_begrenzen(wert) -> int:
+    """Kontextgröße auf den erlaubten Bereich beschränken."""
     try:
         w = int(wert)
     except (TypeError, ValueError):
@@ -66,6 +69,7 @@ def num_ctx_fuer(eingestellt: int, zeichen: int, vorhersage: int) -> int:
 
 # ---------------------------------------------------------------- Anfrage
 def _optionen_bauen(o: dict, einst: ChatOptionen, zeichen: int, denkt: bool) -> dict:
+    """Modelloptionen (Temperatur, Kontext, …) aus Anfrage und Einstellungen bilden."""
     opt = {"temperature": float(o.get("temperatur", 0.2))}
     if o.get("topP") is not None:
         opt["top_p"] = float(o["topP"])
@@ -81,6 +85,7 @@ def _optionen_bauen(o: dict, einst: ChatOptionen, zeichen: int, denkt: bool) -> 
 
 
 def bitte_bauen(modell: str, anweisung, text, bauplan, o: KiOptionen, einst: ChatOptionen, strom) -> JsonObjekt:
+    """Anfrage an Ollama aus Anweisung, Text, Bauplan und Optionen aufbauen."""
     nachrichten = [{"role": "system", "content": anweisung}, *T.nachrichten(text, "ollama")]
     zeichen = sum(len(str(n.get("content", ""))) for n in nachrichten)
     denken = T.stufe(o)["ollama"]
@@ -106,6 +111,7 @@ def _http_fehler(e: urllib.error.HTTPError, bitte: dict, modell: str):
 
 
 def antwort_lesen(daten: JsonObjekt) -> AnbieterAntwort:
+    """Antwort von Ollama in eine Anbieterantwort umsetzen."""
     nachricht = daten.get("message") if isinstance(daten.get("message"), dict) else {}
     erg = T.ohne_gruebeln(nachricht.get("content") if isinstance(nachricht.get("content"), str) else "").strip()
     if not erg:
@@ -114,6 +120,7 @@ def antwort_lesen(daten: JsonObjekt) -> AnbieterAntwort:
 
 
 def _senden(url: str, bitte: JsonObjekt, strom, abbruch, modell: str) -> AnbieterAntwort:
+    """Anfrage senden und Antwort lesen, mit Strom und Abbruch; bei Bedarf zweiter Versuch."""
     bitte = dict(bitte)                                        # eigene Kopie: „think“ wird beim zweiten Versuch entfernt
     for _versuch in (1, 2):
         try:
@@ -142,6 +149,7 @@ def ollama_anfrage(url: str, einst: ChatOptionen, anweisung, text, bauplan, mode
 
 # ---------------------------------------------------------------- Strom
 def _abgebrochen(abbruch) -> bool:
+    """Wahr, wenn der Abbruch angefordert wurde."""
     return abbruch is not None and abbruch.is_set()
 
 
@@ -161,6 +169,7 @@ class _Strom:
     """Sammelt den Text des Stroms; ``strom(text)`` bekommt den bisherigen Text (ohne Grübeln), gedrosselt."""
 
     def __init__(self, strom):
+        """Stromleser für die streamende Antwort anlegen."""
         self.strom, self.roh, self.grund, self.letzt, self.fertig = strom, "", "", 0.0, False
 
     def zeile(self, zeile):
@@ -176,6 +185,7 @@ class _Strom:
         return None
 
     def _inhalt(self, teil: dict) -> None:
+        """Textteil der Streamantwort aufnehmen."""
         m = teil.get("message") if isinstance(teil.get("message"), dict) else {}
         if not isinstance(m.get("content"), str):
             return
@@ -189,6 +199,7 @@ class _Strom:
             self.strom(sichtbar)
 
     def ergebnis(self) -> AnbieterAntwort:
+        """Gesamtantwort aus dem gelesenen Strom."""
         erg = T.ohne_gruebeln(self.roh).strip()
         if not erg:
             return _leer()

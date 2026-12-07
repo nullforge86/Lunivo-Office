@@ -74,27 +74,44 @@ class RenderTarget(Protocol):
     """Struktureller Zeichenvertrag: ein Backend implementiert diese Operationen ohne Qt-Basisklasse."""
 
     def state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
-              antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> ContextManager["RenderTarget"]: ...
-    def draw_text(self, text: str, position: Point, font, style: Style) -> None: ...
-    def draw_text_box(self, text: str, rect: Rect, font, style: Style, align: str = "left", wrap: bool = True, valign: str = "center") -> None: ...
-    def text_bounds(self, text: str, rect: Rect, font, align: str = "left", wrap: bool = True) -> Rect: ...
-    def draw_rect(self, rect: Rect, style: Style) -> None: ...
+              antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> ContextManager["RenderTarget"]:
+        """Zeichenzustand begrenzt ändern und danach wiederherstellen (Kontextmanager)."""
+    def draw_text(self, text: str, position: Point, font, style: Style) -> None:
+        """Text an der Position zeichnen."""
+    def draw_text_box(self, text: str, rect: Rect, font, style: Style, align: str = "left", wrap: bool = True, valign: str = "center") -> None:
+        """Text in ein Rechteck setzen, mit Ausrichtung, Umbruch und senkrechter Lage."""
+    def text_bounds(self, text: str, rect: Rect, font, align: str = "left", wrap: bool = True) -> Rect:
+        """Rechteck liefern, das der Text im Rechteck mit der Ausrichtung einnimmt."""
+    def draw_rect(self, rect: Rect, style: Style) -> None:
+        """Rechteck zeichnen."""
     def push_state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
-                   antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> None: ...
-    def pop_state(self) -> None: ...
-    def draw_image(self, data: bytes, rect: Rect, smooth: bool = False, wash: float = 0.0, source_rect: Rect | None = None) -> None: ...
-    def apply_image_effects(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> tuple[bytes, bool]: ...
-    def draw_effects_behind(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> None: ...
+                   antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> None:
+        """Zeichenzustand sichern und Deckkraft, Verschiebung, Drehung, Ausschnitt, Spiegelung und Glättung setzen."""
+    def pop_state(self) -> None:
+        """Zuletzt gesicherten Zeichenzustand wiederherstellen."""
+    def draw_image(self, data: bytes, rect: Rect, smooth: bool = False, wash: float = 0.0, source_rect: Rect | None = None) -> None:
+        """Bild in das Rechteck zeichnen, optional geglättet, aufgehellt oder als Ausschnitt."""
+    def apply_image_effects(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> tuple[bytes, bool]:
+        """Bildeffekte auf die Bilddaten anwenden; liefert neue Daten und ob die Ellipsenmaske bereits angewendet ist."""
+    def draw_effects_behind(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> None:
+        """Effekte, die hinter dem Bild liegen (zum Beispiel Schatten und Leuchten), zeichnen."""
     def draw_text_effects(self, text: str, font, origin: Point, color: RGBA, effects: dict | None, contour: dict | None, highlight: RGBA | None,
-                          width: float, line_height: float, ascent: float, underline: bool = False) -> None: ...
-    def draw_text_path(self, text: str, font, origin: Point, style: Style) -> None: ...
-    def draw_shadow(self, ops: list, color: RGBA, blur: float, dx: float, dy: float) -> None: ...
-    def draw_path(self, ops: list, style: Style, antialias: bool | None = True, union: bool = False) -> None: ...
-    def draw_ellipse(self, center: Point, rx: float, ry: float, style: Style) -> None: ...
-    def draw_line(self, start: Point, end: Point, style: Style) -> None: ...
+                          width: float, line_height: float, ascent: float, underline: bool = False) -> None:
+        """Texteffekte (Kontur, Hervorhebung, Schatten) für einen Textlauf zeichnen."""
+    def draw_text_path(self, text: str, font, origin: Point, style: Style) -> None:
+        """Text als Pfad zeichnen."""
+    def draw_shadow(self, ops: list, color: RGBA, blur: float, dx: float, dy: float) -> None:
+        """Weichen Schatten eines Pfades mit Farbe, Unschärfe und Versatz zeichnen."""
+    def draw_path(self, ops: list, style: Style, antialias: bool | None = True, union: bool = False) -> None:
+        """Pfad aus Pfadbefehlen mit dem Stil zeichnen."""
+    def draw_ellipse(self, center: Point, rx: float, ry: float, style: Style) -> None:
+        """Ellipse um den Mittelpunkt zeichnen."""
+    def draw_line(self, start: Point, end: Point, style: Style) -> None:
+        """Linie zwischen zwei Punkten zeichnen."""
 
 
 class RenderBackend:
+    """Gemeinsame Grundlage der Zeichenziele: sichere Zustandsverwaltung und die Grundformen, die jedes Ziel liefern muss."""
     @contextmanager
     def state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
               antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> Iterator["RenderBackend"]:
@@ -106,6 +123,7 @@ class RenderBackend:
             self.pop_state()
 
     def draw_text(self, text: str, position: Point, font, style: Style) -> None:
+        """Text an der Position zeichnen; jedes Ziel setzt das um."""
         raise NotImplementedError
 
     def draw_text_box(self, text: str, rect: Rect, font, style: Style, align: str = "left", wrap: bool = True, valign: str = "center") -> None:
@@ -117,6 +135,7 @@ class RenderBackend:
         raise NotImplementedError
 
     def draw_rect(self, rect: Rect, style: Style) -> None:
+        """Rechteck zeichnen; jedes Ziel setzt das um."""
         raise NotImplementedError
 
     def push_state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
@@ -162,7 +181,9 @@ class RenderBackend:
         raise NotImplementedError
 
     def draw_ellipse(self, center: Point, rx: float, ry: float, style: Style) -> None:
+        """Ellipse zeichnen; jedes Ziel setzt das um."""
         raise NotImplementedError
 
     def draw_line(self, start: Point, end: Point, style: Style) -> None:
+        """Linie zeichnen; jedes Ziel setzt das um."""
         raise NotImplementedError

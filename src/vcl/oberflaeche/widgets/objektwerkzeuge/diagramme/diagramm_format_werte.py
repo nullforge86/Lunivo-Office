@@ -27,6 +27,7 @@ class DiagrammFormatWerteMixin:
         return out
 
     def _fuell_wert(self):
+        """Füllung aus den Feldern."""
         if self.r_auto.isChecked():
             return None
         if self.r_keine.isChecked():
@@ -57,9 +58,11 @@ class DiagrammFormatWerteMixin:
         return c if not tr else {"art": "farbe", "farbe": c}
 
     def _bild_fuellung(self):
+        """Bildfüllung."""
         return {"art": "bild", "bild_b64": self._bild_b64} if self._bild_b64 else _OHNE
 
     def _linie_wert(self) -> dict | None:
+        """Linie aus den Feldern."""
         if self.k_auto.isChecked():
             return None
         voll = {"keine": None, "farbe": None, "breite": None, "art": None, "transparenz": None, "kombiniert": None, "abschluss": None, "verknuepfung": None,
@@ -81,16 +84,19 @@ class DiagrammFormatWerteMixin:
     def _pfeil_werte(self) -> dict:
         """Pfeile am Anfang und Ende der Linienreihe; die Vorgabe („keiner“, Größe 1) gilt als nicht gesetzt (None)."""
         def wert(c, vorgabe):
+            """Wert nur bei Abweichung von der Vorgabe."""
             return c.currentData() if c.currentData() != vorgabe else None
         return {"pfeil_anfang": wert(self.p_anfang, "keiner"), "pfeil_ende": wert(self.p_ende, "keiner"),
                 "pfeil_groesse_anfang": wert(self.p_groesse_anfang, 1.0), "pfeil_groesse_ende": wert(self.p_groesse_ende, 1.0)}
 
     # ---- Füllen ----------------------------------------------------------------------------------------------------------------------
     def _setze(self, w: dict) -> None:
+        """Werte in die Felder laden."""
         fmt = w.get("format") or {}
         super()._setze({**F.fx_normal(fmt), "_fmt": fmt})
 
     def _setze_fuellung(self, w: dict) -> None:
+        """Füllung und Linie laden."""
         fmt = w.get("_fmt") or {}
         fu, li = fmt.get("fuell"), fmt.get("linie")
         d = F.fuell_dict(fu)
@@ -113,6 +119,7 @@ class DiagrammFormatWerteMixin:
         self._felder_zeigen()
 
     def _setze_fuellfarben(self, art: str, d: dict) -> None:
+        """Füllfarben laden."""
         self.farbe.setFarbe("")                                             # leere Farbe = „Automatisch“ (wie überall: gesetzte Farben zeigen ihre Hex-Zahl)
         if art == "farbe":
             self.farbe.setFarbe(d.get("farbe", Farbe.BLAU))
@@ -125,6 +132,7 @@ class DiagrammFormatWerteMixin:
         self.f_trans.setValue(float(d.get("transparenz", 0))); self.v_winkel.setValue(float(d.get("winkel", 90)))
 
     def _setze_linienfelder(self, li: dict) -> None:
+        """Linienfelder laden."""
         self.k_farbe.keine_text = "Automatisch"
         _still(self.k_wahl, Linie(li.get("farbe", ""), float(li.get("breite", 1.0)), strich_schluessel(li.get("art"))), "setLinie")
         self.s_art.setze(strich_schluessel(li.get("art"))); _still(self.s_breite, float(li.get("breite", 1.0 if li else 0.75)))      # still: sonst wählt die Änderung „Durchgezogene Linie“
@@ -173,6 +181,7 @@ class DiagrammFormatWerteMixin:
             self.optionen_waehlen(1 if teil == "datenbeschriftung" else 0)
 
     def _teil_einrichten(self, werte: dict) -> None:
+        """Panel auf den Diagrammteil einstellen."""
         teil = self._teil
         self._hauptreiter_einrichten(teil)
         legende, achse, reihe, bereich = teil == "legende", teil.startswith("achse_"), teil.startswith("reihe_"), teil == "diagrammbereich"
@@ -189,6 +198,7 @@ class DiagrammFormatWerteMixin:
             x.setEnabled(bool(werte.get("wertachse", True)))
 
     def _setze_optionen(self, werte: dict, f: dict) -> None:
+        """Optionen laden."""
         o = werte.get("objekt") or {}
         _still(self.o_lage, max(0, self.o_lage.findData(o.get("legende_pos", "unten"))), "setCurrentIndex")
         a = f.get("achse") or {}

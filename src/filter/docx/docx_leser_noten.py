@@ -7,6 +7,7 @@ from filter.docx.docx_leser_hilfen import _W, _Nicht
 
 
 class LeserNoten:
+    """Liest Fuß- und Endnoten sowie Kommentare aus einem DOCX."""
     def _teil(self, endung: str):
         """Der Dokumentteil zu einer Beziehung (``footnotes``, ``endnotes``, ``comments``) als XML-Wurzel, sonst ``None``."""
         from lxml import etree
@@ -16,6 +17,7 @@ class LeserNoten:
         return None
 
     def _noten_lesen(self, endung: str) -> dict:
+        """Noten der Art einlesen."""
         wurzel = self._teil(endung)
         if wurzel is None:
             return {}
@@ -29,6 +31,7 @@ class LeserNoten:
         return aus
 
     def _kommentare_lesen(self) -> dict:
+        """Kommentare einlesen."""
         wurzel = self._teil("comments")
         if wurzel is None:
             return {}
@@ -56,6 +59,7 @@ class LeserNoten:
         return set()
 
     def _kommentar_id(self, nummer: str) -> int:
+        """Kennung des Kommentars; Fehler, wenn er keinen Text hat."""
         if nummer not in self.kommentar_quelle:
             raise _Nicht("Kommentar ohne Text")
         if nummer not in self.kommentar_modell:
@@ -66,6 +70,7 @@ class LeserNoten:
         return self.kommentar_modell[nummer]
 
     def _note(self, kind, art: str, f: dict, aus: list) -> None:
+        """Notenverweis in die Inhalte übernehmen."""
         text = self.noten_text[art].get(kind.get(_W + "id"))
         if text is None:
             raise _Nicht("Notenverweis ohne Note")

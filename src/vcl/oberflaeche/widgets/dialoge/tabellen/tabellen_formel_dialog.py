@@ -15,6 +15,7 @@ class TabellenFormelDialog(PanelFaehig, QDialog):
     """``vorschlag``: die vorbelegte Formel; ``funktionen`` und ``richtungen``: die Namen, die eine Formel bilden."""
 
     def __init__(self, parent, vorschlag: str, funktionen, richtungen):
+        """Baut TabellenFormelDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Formel")
         self._richtungen = tuple(richtungen)
@@ -43,6 +44,7 @@ class TabellenFormelDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def _zusammensetzen(self) -> None:
+        """Formel aus Funktion und Bereich bilden."""
         if self.funktion.currentData():
             self.formel.setText(f"={self.funktion.currentData()}({self.bereich.currentData()})")
 

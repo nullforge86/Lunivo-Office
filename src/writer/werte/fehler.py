@@ -14,5 +14,6 @@ class KennwortNoetig(Dateifehler):
     """Das Dokument ist verschlüsselt; ohne (richtiges) Kennwort lässt es sich nicht öffnen. ``falsch``: ein Kennwort war angegeben, stimmt aber nicht."""
 
     def __init__(self, falsch: bool = False):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         super().__init__("Das Kennwort ist falsch." if falsch else "Das Dokument ist durch ein Kennwort geschützt.")
         self.falsch = falsch

@@ -16,6 +16,7 @@ def fremd_geoeffnet(path: str) -> str | None:
 
 
 def sicherungs_ordner() -> str:
+    """Reicht ``sicherungs_ordner`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.sicherungs_ordner()
 
 

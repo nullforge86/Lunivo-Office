@@ -5,4 +5,5 @@ import framework.schnittstellen.programm as _fw
 
 
 def version():
+    """Programmversion."""
     return _fw.programmversion()

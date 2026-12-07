@@ -21,4 +21,5 @@ def kopflinie_masse(art: str) -> tuple[float, float]:
 
 @cache
 def stile() -> Mapping[str, tuple[None | Sequence[tuple[float, float] | tuple[int, float]] | bool | str, ...] | tuple[None | Sequence[tuple[float, float]] | bool | str, ...] | tuple[None | Sequence[tuple[int, float]] | bool | str, ...] | tuple[Sequence[tuple[int, float]] | bool | str | tuple[float, float], ...] | tuple[Sequence[tuple[int, float]] | bool | str, ...]]:
+    """Linienstile mit Strichmuster."""
     return fest(_k.STILE)

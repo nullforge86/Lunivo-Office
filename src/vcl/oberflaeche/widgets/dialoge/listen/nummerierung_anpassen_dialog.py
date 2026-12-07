@@ -21,7 +21,9 @@ PLATZHALTER = "①"
 
 
 class NummerierungAnpassenDialog(PanelFaehig, QDialog):
+    """Dialog zum Anpassen einer Nummerierung."""
     def __init__(self, parent=None, spec: dict | None = None):
+        """Baut NummerierungAnpassenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Nummerierung anpassen"); self.resize(*GROESSE_FENSTER_NUMMERIERUNG_ANPASSEN)
         s = liste("dezimal") if not spec or stile_aus_listen()[spec["stil"]][1] else spec
@@ -46,14 +48,17 @@ class NummerierungAnpassenDialog(PanelFaehig, QDialog):
         self._neu()
 
     def _erweitern(self, an: bool) -> None:
+        """Positionsfelder zeigen."""
         self.mehr.setText("Reduzieren" if an else "Erweitern"); self.position.setVisible(an)
         self.adjustSize()
 
     def _pos_neu(self) -> None:
+        """Geänderte Position merken."""
         self._pos_geaendert = True
         self._neu()
 
     def spec(self) -> dict | None:
+        """Beschreibung der Nummerierung; ``None`` bei ungültigem Format."""
         t = self.format.text()
         if t.count(PLATZHALTER) != 1:
             return None
@@ -62,13 +67,16 @@ class NummerierungAnpassenDialog(PanelFaehig, QDialog):
 
     @property
     def _zeichen(self) -> dict:
+        """Zeichenformat der Nummer."""
         return self.zf.zeichen
 
     @_zeichen.setter
     def _zeichen(self, w: dict) -> None:
+        """Zeichenformat der Nummer übernehmen."""
         self.zf.zeichen = w
 
     def _neu(self) -> None:
+        """Eingabe prüfen und Vorschau nachführen."""
         ok = self.spec() is not None
         self.hinweis.setText("" if ok else f"Das Zahlenformat braucht genau ein {PLATZHALTER} für die Nummer.")
         self.ok.setEnabled(ok)

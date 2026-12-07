@@ -17,6 +17,7 @@ FORMEN = ("form", "textfeld", "gruppe", "wordart")
 
 
 def _a(wert) -> str:
+    """Wert als Attribut maskieren."""
     return escape(str(wert), ATTR_QUOTE)
 
 
@@ -34,18 +35,21 @@ class FormenSchreiber:
     """Schreibt die Zeichenobjekte eines Dokuments; hält die dafür nötigen Vorlagen (Grafikstile in ``stile``, benannte Zeichenvorlagen in ``zeichen_vorlagen``)."""
 
     def __init__(self, stile: list, bilder: dict, bericht, ressourcen: dict):
+        """Legt das Objekt mit den übergebenen Angaben an."""
         self.stile, self.bilder, self.rep, self.ressourcen = stile, bilder, bericht, ressourcen
         self.zeichen_vorlagen: list[str] = []
         self.n = 0
         self._gemeldet: set = set()
 
     def _melden(self, text: str) -> None:
+        """Hinweis nur einmal melden."""
         if text not in self._gemeldet:
             self._gemeldet.add(text)
             self.rep.warn(text)
 
     # ---- Füllung und Kontur
     def _fuell_eigenschaften(self, voll) -> str:
+        """Füllungs-Attribute für den Grafikstil."""
         if voll == {}:
             return ' draw:fill="none"'
         if not isinstance(voll, dict) or not voll:
@@ -109,6 +113,7 @@ class FormenSchreiber:
                 + (' draw:marker-end="LunivoPfeil" draw:marker-end-width="0.3cm"' if pfeil in ("ende", "beide") else ""))
 
     def _kontur_eigenschaften(self, rand: dict | None, linie: str = "", strich: float = 0.0, pfeil: str = "") -> str:
+        """Kontur-Attribute für den Grafikstil."""
         farbe = (rand or {}).get("farbe") or linie
         if not farbe:
             return ' draw:stroke="none"'
@@ -123,6 +128,7 @@ class FormenSchreiber:
         return f' draw:stroke="solid" svg:stroke-width="{_laenge(b)}" svg:stroke-color="{_a(farbe)}"{self._pfeilmarke(pfeil)}'
 
     def _grafikstil(self, voll, rand, linie: str, strich: float, lage: dict | None, hinter: bool, extra: str = "", pfeil: str = "") -> str:
+        """Grafikstil anlegen und seinen Namen liefern."""
         self.n += 1
         name = f"LunivoZ{self.n}"
         if lage is None:
@@ -137,6 +143,7 @@ class FormenSchreiber:
 
     # ---- Text
     def _absaetze(self, text: str, innen: dict, mitte: bool) -> str:
+        """Absätze innerhalb der Form mit eigenem Textstil."""
         self.n += 1
         name = f"LunivoT{self.n}"
         eig = ""
@@ -207,6 +214,7 @@ class FormenSchreiber:
                 'draw:enhanced-path="M 0 0 L 21600 0 21600 21600 0 21600 Z N"/></draw:custom-shape>')
 
     def _gruppe(self, breite, hoehe, daten, alt, lage, nr, x, y, hinter) -> str:
+        """Gruppe von Formen als XML."""
         teile = []
         for i, e in enumerate(daten.get("elemente") or [], 1):
             if e.get("art") == "bild":

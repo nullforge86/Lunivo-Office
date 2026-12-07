@@ -14,7 +14,9 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class PiktogrammDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl eines Piktogramms."""
     def __init__(self, parent):
+        """Baut PiktogrammDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Piktogramm einfügen")
         self.resize(*GROESSE_FENSTER_AUSWAHL)
@@ -34,6 +36,7 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         self._fuellen("")
 
     def _fuellen(self, q):
+        """Piktogramme nach Suchtext auflisten."""
         self.liste.clear()
         q = (q or "").lower().strip()
         for n in self.namen:
@@ -47,12 +50,15 @@ class PiktogrammDialog(PanelFaehig, QDialog):
             self.liste.addItem(it)
 
     def ergebnis(self):
+        """Gewähltes Piktogramm und Farbe."""
         it = self.liste.currentItem()
         return (it.data(Qt.UserRole), self.farbe.farbe) if it else (None, None)
 
 
 class PiktogrammDialog(PanelFaehig, QDialog):
+    """Dialog zur Wahl eines Piktogramms."""
     def __init__(self, parent):
+        """Baut den Piktogrammdialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Piktogramm einfügen")
         self.resize(*GROESSE_FENSTER_AUSWAHL)
@@ -72,6 +78,7 @@ class PiktogrammDialog(PanelFaehig, QDialog):
         self._fuellen("")
 
     def _fuellen(self, q):
+        """Piktogramme nach Suchtext auflisten."""
         self.liste.clear()
         q = (q or "").lower().strip()
         for n in self.namen:
@@ -85,5 +92,6 @@ class PiktogrammDialog(PanelFaehig, QDialog):
             self.liste.addItem(it)
 
     def ergebnis(self):
+        """Gewähltes Piktogramm und Farbe."""
         it = self.liste.currentItem()
         return (it.data(Qt.UserRole), self.farbe.farbe) if it else (None, None)

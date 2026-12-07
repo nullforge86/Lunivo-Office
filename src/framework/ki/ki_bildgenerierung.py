@@ -25,6 +25,7 @@ def anbieter_pruefen(konfig, modell: str):
 
 
 def _bild_aus(a: KiAnbieter, daten: JsonObjekt) -> KiAntwort:
+    """Bild aus der Antwort des Anbieters lesen."""
     liste = daten.get("data") if isinstance(daten.get("data"), list) and daten.get("data") else [{}]
     e = liste[0] if isinstance(liste[0], dict) else {}
     if e.get("b64_json"):
@@ -38,6 +39,7 @@ def _bild_aus(a: KiAnbieter, daten: JsonObjekt) -> KiAntwort:
 
 
 def _http_fehler(a: KiAnbieter, e: urllib.error.HTTPError) -> KiAntwort:
+    """Fehlerantwort zu einem HTTP-Fehler des Anbieters."""
     try:
         zusatz = (json.loads(e.read().decode("utf-8")).get("error") or {}).get("message", "")
     except (OSError, ValueError, AttributeError):
@@ -46,6 +48,7 @@ def _http_fehler(a: KiAnbieter, e: urllib.error.HTTPError) -> KiAntwort:
 
 
 def erzeugen(a: KiAnbieter, beschreibung: str) -> KiAntwort:
+    """Bild nach der Beschreibung vom Anbieter erzeugen lassen."""
     try:
         with T.post(a.url + "/images/generations", T.bearer_kopf(a.schluessel),
                     {"model": a.modell, "prompt": beschreibung, "n": 1, "size": "1024x1024"}, 90) as r:

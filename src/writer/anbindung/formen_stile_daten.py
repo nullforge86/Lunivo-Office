@@ -9,9 +9,11 @@ from writer.werte import eigene_kopie
 
 @cache
 def spalten():
+    """Liefert spalten als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_spalten())
 
 
 @cache
 def zeilen():
+    """Liefert zeilen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_zeilen())

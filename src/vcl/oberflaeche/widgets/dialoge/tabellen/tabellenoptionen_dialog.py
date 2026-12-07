@@ -9,7 +9,9 @@ from vcl.oberflaeche.widgets.dialoge.tabellen.masse import laengenfeld, lies_px
 
 
 class TabellenoptionenDialog(PanelFaehig, QDialog):
+    """Dialog Tabellenoptionen."""
     def __init__(self, parent, polster: float, abstand: float):
+        """Baut TabellenoptionenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Tabellenoptionen")
         self._polster, self._abstand = polster, abstand
@@ -25,4 +27,5 @@ class TabellenoptionenDialog(PanelFaehig, QDialog):
         fussleiste(self, v)
 
     def werte(self) -> tuple[float, float]:
+        """Polsterung und Zellabstand."""
         return lies_px(self.polster, self._polster), lies_px(self.abstand, self._abstand)

@@ -9,16 +9,19 @@ KASTEN_LEER, KASTEN_VOLL = "☐", "☒"
 
 
 def form_textfeld(s, text: str = "Text eingeben") -> None:
+    """Textfeld-Platzhalter in den Text einfügen."""
     s.text_einfuegen(f"[ {text} ]", format={"marker": "#f1f3f5", "unterstrichen": True, "unter_art": "gepunktet"})
 
 
 def form_kasten(s, beschriftung: str = "Auswahl") -> None:
+    """Kontrollkästchen mit Beschriftung einfügen."""
     with s.gruppe("Kontrollkästchen"):
         s.text_einfuegen(KASTEN_LEER, format={"groesse_pt": 14.0})
         s.text_einfuegen(" " + beschriftung, format={})
 
 
 def form_knopf(s, aufschrift: str) -> None:
+    """Schaltfläche mit Aufschrift einfügen."""
     s.text_einfuegen(f"  {aufschrift or 'Schaltfläche'}  ", format={"marker": "#dee2e6", "fett": True})
 
 

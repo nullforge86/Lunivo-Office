@@ -13,6 +13,7 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 class TextZeichenKlappen:
     # Linien im Menü am Knopf „Unterstrichen“ — dieselben acht wie in der Vorlage, als Bild
+    """Klappmenüs der Zeichenformatierung."""
     UNTER_MENUE = ("einfach", "doppelt", "dick", "gepunktet", "gestrichelt", "strichpunkt", "strichpunktpunkt", "wellig")
 
     def menue_unterstrichKlappe(self):
@@ -37,12 +38,14 @@ class TextZeichenKlappen:
         self.ed._zf(aenderung)
 
     def menue_durchKlappe(self):
+        """Menü der Durchstreich-Arten."""
         m = MenueListe()
         for art, text, symbol in self._DURCH:
             m.eintrag(text, lambda a=art: self._durch_waehlen(a), symbol=symbole.symbolbild(symbol, 16))
         return m
 
     def _durch_waehlen(self, art: str) -> None:
+        """Durchstreich-Art wählen und anwenden."""
         self._durch_art = art
         self.durchJetzt()
         self.w.band.aktualisieren()
@@ -61,6 +64,7 @@ class TextZeichenKlappen:
         m = MenueListe()
 
         def untermenue(titel: str, keine: tuple | None) -> VoreinstellungMenue:
+            """Untermenü für eine Effektart anlegen."""
             u = VoreinstellungMenue(m, keine=keine); u.setTitle(titel); m.addMenu(u)
             return u
         wa = untermenue("WordArt", None)
@@ -87,11 +91,13 @@ class TextZeichenKlappen:
         return m
 
     def _aa_waehlen(self, wahl: str) -> None:
+        """Schreibweise wählen und das Band aktualisieren."""
         self._aa = wahl
         self.w.band.aktualisieren()
         self.schreibweise()
 
     def menue_schreibweiseKlappe(self):
+        """Menü zur Groß- und Kleinschreibung."""
         m = MenueListe()
         for wahl, text, symbol, _b in self._AA:
             m.eintrag(text, lambda w=wahl: self._aa_waehlen(w), symbol=symbole.symbolbild(symbol, 16))
@@ -101,6 +107,7 @@ class TextZeichenKlappen:
         """Die gemeinsame Farbpalette; ``setzen`` bekommt eine QColor oder None („keine“)."""
         m = FarbPalette(self.w, keine_text=ohne_text, **opt)
         def gewaehlt(c):
+            """Vorschau beenden und die gewählte Farbe anwenden."""
             self.w.vorschau.ende()                            # erst die Vorschau zurücknehmen; sonst nähme ihr Ende beim Schließen die gewählte Farbe mit
             if self.ed:
                 setzen(c)
@@ -112,13 +119,17 @@ class TextZeichenKlappen:
         return m
 
     def menue_schriftfarbeKlappe(self):
+        """Menü der Schriftfarbe."""
         def setze(c):
+            """Schriftfarbe merken und anwenden."""
             self._schriftfarbe = c.name() if c else Farbe.SCHWARZ
             self.ed.textfarbe_setzen(c)
         return self._farbmenue(setze, "Automatisch", lambda c: self.ed.textfarbe_setzen(c))
 
     def menue_hervorhebenKlappe(self):
+        """Menü der Hervorhebungsfarbe."""
         def setze(c):
+            """Hervorhebung merken und anwenden."""
             self._marker = c.name() if c else BF.VORGABE_MARKER
             self.ed.hervorhebung_setzen(c)
         return self._farbmenue(setze, "Keine Hervorhebung", lambda c: self.ed.hervorhebung_setzen(c))

@@ -19,6 +19,7 @@ IMMER_ERLAUBT = ("", "Standard", "Fließtext")                      # die Grundv
 
 @dataclass(frozen=True)
 class Schutz:
+    """Dokumentschutz: Art, Kennwort, Formatschutz und erlaubte Vorlagen."""
     art: str = ""
     formate: bool = False
     vorlagen: tuple = ()
@@ -26,9 +27,11 @@ class Schutz:
 
     @property
     def aktiv(self) -> bool:
+        """Wahr, wenn ein Schutz oder Formatschutz gilt."""
         return bool(self.art) or self.formate
 
     def erlaubt_vorlage(self, name: str) -> bool:
+        """Wahr, wenn die Vorlage trotz Formatschutz verwendet werden darf."""
         return not self.formate or name in IMMER_ERLAUBT or name in self.vorlagen
 
 
@@ -41,8 +44,10 @@ def von_angaben(angaben) -> Schutz:
 
 
 def als_angaben(s: Schutz) -> dict:
+    """Schutzeinstellung als Wörterbuch für die Speicherung."""
     return {"art": s.art, "formate": s.formate, "vorlagen": list(s.vorlagen), "kennwort": dict(s.kennwort)}
 
 
 def von_dokument(dokument) -> Schutz:
+    """Schutzeinstellung des Dokuments."""
     return von_angaben(dokument.eigenschaften.get(SCHLUESSEL))

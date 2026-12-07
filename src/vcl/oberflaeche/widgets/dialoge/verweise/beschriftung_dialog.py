@@ -25,7 +25,9 @@ from vcl.oberflaeche.widgets.dialoge.verweise.nummerierung_dialog import Nummeri
 
 
 class BeschriftungDialog(PanelFaehig, QDialog):
+    """Dialog Beschriftung einfügen."""
     def __init__(self, parent=None, eigene: list[str] | None = None, naechste=None, objekt: bool = False, label: str = "Abbildung"):
+        """Baut BeschriftungDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Beschriftung")
         self._naechste = naechste or (lambda _l, _z: "1")
@@ -67,6 +69,7 @@ class BeschriftungDialog(PanelFaehig, QDialog):
         self.loeschen.setEnabled(self.label.currentText() not in beschriftungs_bezeichnungen())
 
     def _neu(self) -> None:
+        """Neue Bezeichnung anlegen."""
         t, ok = EingabeFenster.getText(self, "Neue Bezeichnung", "&Bezeichnung:")
         t = " ".join(t.split())
         if ok and t:
@@ -75,18 +78,21 @@ class BeschriftungDialog(PanelFaehig, QDialog):
             self.label.setCurrentText(t)
 
     def _loeschen(self) -> None:
+        """Eigene Bezeichnung löschen."""
         t = self.label.currentText()
         if t in self.eigene:
             self.eigene.remove(t)
             self.label.removeItem(self.label.currentIndex())
 
     def _nummerierung(self) -> None:
+        """Nummerierungsdialog öffnen."""
         d = NummerierungDialog(self, self.zahl)
         if d.exec():
             self.zahl = d.zahl()
             self._vorspann()
 
     def ergebnis(self) -> dict:
+        """Angaben der Beschriftung."""
         t = self.text.text()
         nach = t[len(self._vorne):] if t.startswith(self._vorne) else (": " + t.strip() if t.strip() else "")
         return {"label": self.label.currentText(), "nach": nach, "oben": self.pos.isEnabled() and self.pos.currentIndex() == 1,

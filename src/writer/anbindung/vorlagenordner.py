@@ -6,6 +6,7 @@ from framework.schnittstellen.programm import Einstellungen
 
 
 def vorlagen_ordner(e: Einstellungen) -> str:
+    """Reicht ``vorlagen_ordner`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.vorlagen_ordner(e)
 
 

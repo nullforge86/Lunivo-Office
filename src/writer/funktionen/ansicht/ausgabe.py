@@ -21,10 +21,12 @@ def ausgabe_aus_datei(pfad: str) -> int:
 
 
 def ausgabe_schliessen(nummer: int) -> None:
+    """Ausgabe freigeben."""
     _fw.ausgabe_schliessen(nummer)
 
 
 def ausgabe_anzahl(nummer: int) -> int:
+    """Reicht ``ausgabe_anzahl`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _fw.ausgabe_anzahl(nummer)
 
 

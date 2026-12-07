@@ -19,24 +19,33 @@ class KopfFussBearbeiterPort(Protocol):
     zone: str                               # „kopf“ oder „fuss“
     blatt: int
 
-    def starte(self, zone: str, blatt: int) -> bool: ...
+    def starte(self, zone: str, blatt: int) -> bool:
+        """Bearbeitung der Zone auf dem Blatt beginnen; wahr bei Erfolg."""
 
-    def beende(self) -> None: ...
+    def beende(self) -> None:
+        """Bearbeitung beenden."""
 
-    def wechseln(self) -> None: ...
+    def wechseln(self) -> None:
+        """Zwischen Kopf- und Fußzeile wechseln."""
 
-    def speichern(self) -> None: ...
+    def speichern(self) -> None:
+        """Bearbeitete Zeile ins Dokument übernehmen."""
 
-    def _laden(self) -> None: ...
+    def _laden(self) -> None:
+        """Zeile aus dem Dokument laden."""
 
-    def ausrichtung_setzen(self, ausrichtung: str) -> None: ...
+    def ausrichtung_setzen(self, ausrichtung: str) -> None:
+        """Ausrichtung des Textes setzen."""
 
-    def abschnitt_springen(self, richtung: int) -> bool: ...
+    def abschnitt_springen(self, richtung: int) -> bool:
+        """Zum vorigen oder nächsten Abschnitt springen; wahr bei Erfolg."""
 
-    def tabstopp_einfuegen(self, marke: str) -> None: ...
+    def tabstopp_einfuegen(self, marke: str) -> None:
+        """Tabstopp-Marke einfügen."""
 
 
 class SeitenPort(Protocol):
+    """Vertrag der Oberfläche für Seiten, Abschnitte und Kopf-/Fußzeilen."""
     kennung: int                            # Kennung des Dokuments für die Befehle des Frameworks
 
     def abschnitt_nr(self) -> int:

@@ -20,6 +20,7 @@ class BandKnopfBaustein:
     """Baut einzelne Menüband-Knöpfe, Klappen und Menüeinträge."""
 
     def _knopf(self, e: dict, gross: bool) -> QToolButton:
+        """Knopf aus seiner Beschreibung bauen."""
         name = e["name"]
         sym = e.get("symbol", "")
         k = DropdownKnopf()
@@ -128,6 +129,7 @@ class BandKnopfBaustein:
         return bau(self.b) if bau else self.b.klappe(name)
 
     def _menue_fuellen(self, menu: MenueListe, items: list) -> bool:
+        """Aufklappmenü des Knopfs füllen."""
         ok = False
         for it in items:
             if it.get("trenner"):

@@ -53,11 +53,13 @@ def _blatt_bild(ausgabe: int) -> QPixmap:
 
 
 def _geruest_bild(muster: dict, benutzer: dict) -> QPixmap:
+    """Vorschaubild eines Mustergerüsts."""
     from PySide6.QtCore import QDate, QLocale
     return _blatt_bild(AN.ausgabe_aus_geruest(muster["zeilen"], benutzer, QLocale("de_DE").toString(QDate.currentDate(), _t("vorlagen.d_mmmm_yyyy"))))
 
 
 def _datei_bild(pfad: str) -> QPixmap:
+    """Vorschaubild einer Vorlagendatei."""
     return _blatt_bild(AN.ausgabe_aus_datei(pfad))                                  # Kern: Laden, Layout, Rendering; Qt zeigt nur das Bild
 
 
@@ -65,6 +67,7 @@ class _Kachel(QToolButton):
     """Ein Blatt mit Name darunter; eine Rubrik zeigt zusätzlich ein Ordnerzeichen mit der Zahl ihrer Vorlagen."""
 
     def __init__(self, name: str, art: str, wert, schluessel: tuple, anzahl: int = 0):
+        """Baut _Kachel auf."""
         super().__init__()
         self.name, self.art, self.wert, self.schluessel, self.anzahl = name, art, wert, schluessel, anzahl
         self.gruppe = "geruest"
@@ -74,6 +77,7 @@ class _Kachel(QToolButton):
         self.setIcon(QIcon(self._platzhalter(art == "leer")))
 
     def _platzhalter(self, symbol: bool = False) -> QPixmap:
+        """Platzhalterbild."""
         pm = QPixmap(KACHEL); pm.fill(QColor(Farbe.PAPIER))
         if symbol:
             p = QPainter(pm); ic = symbole.symbolbild("neu", ICON_VORLAGE_PLATZHALTER).pixmap(ICON_VORLAGE_PLATZHALTER, ICON_VORLAGE_PLATZHALTER)
@@ -81,6 +85,7 @@ class _Kachel(QToolButton):
         return pm
 
     def bild_setzen(self, pm: QPixmap) -> None:
+        """Vorschaubild setzen."""
         if self.art == "rubrik":
             pm = self._mit_ordnerzeichen(pm)
         self.setIcon(QIcon(pm))
@@ -101,10 +106,12 @@ class _Kachel(QToolButton):
 
 
 class VorlagenGalerie(QWidget):
+    """Galerie der Dokumentvorlagen."""
     gewaehlt = Signal(str, object)
     als_vorlage = Signal(str)                                 # Zielordner („“ = Vorlagenordner selbst)
 
     def __init__(self, settings, kann_speichern: bool, benutzer: dict | None = None, parent=None):
+        """Baut VorlagenGalerie auf."""
         super().__init__(parent)
         self.settings, self._benutzer = settings, benutzer or {}
         self._reiter, self._rubrik = "geruest", None
@@ -162,6 +169,7 @@ class VorlagenGalerie(QWidget):
 
     # ---- Daten: Rubriken aus Gerüsten und Unterordnern ---------------------------------------------------------------------
     def _daten_lesen(self) -> None:
+        """Vorlagen und Rubriken einlesen."""
         self.ordner = vorlagen_ordner_pfad(self.settings)
         self.rubriken: dict[str, dict] = {}
         for m in muster_aus_vorlagen():
@@ -181,22 +189,26 @@ class VorlagenGalerie(QWidget):
         return r.get("pfad") or os.path.join(self.ordner, self._rubrik)
 
     def _stempel(self, p: str) -> float:
+        """Änderungsstand einer Datei."""
         try:
             return os.path.getmtime(p)
         except OSError:
             return 0
 
     def _datei_kachel(self, p: str, gruppe: str = "eigene") -> _Kachel:
+        """Kachel einer Datei."""
         k = _Kachel(os.path.splitext(os.path.basename(p))[0], "datei", p, ("datei", p, self._stempel(p)))
         k.gruppe = gruppe; k.clicked.connect(lambda _=False, p=p: self.gewaehlt.emit("datei", p))
         return k
 
     def _geruest_kachel(self, m: dict) -> _Kachel:
+        """Kachel eines Musters."""
         k = _Kachel(m["name"], "geruest", m, ("geruest", m["name"]))
         k.clicked.connect(lambda _=False, m=m: self.gewaehlt.emit("geruest", m))
         return k
 
     def _bauen(self) -> None:
+        """Alle Kacheln neu bauen."""
         for k in self._kacheln:
             k.deleteLater()
         self._kacheln = []
@@ -220,6 +232,7 @@ class VorlagenGalerie(QWidget):
         self._timer.start()
 
     def _naechstes_bild(self) -> None:
+        """Nächstes Vorschaubild nachladen."""
         while self._offen:
             k = self._offen.pop(0)
             try:
@@ -242,10 +255,12 @@ class VorlagenGalerie(QWidget):
         self._timer.stop()
 
     def _bild_fuer(self, k: _Kachel) -> QPixmap:
+        """Vorschaubild zur Kachel."""
         return _geruest_bild(k.wert, self._benutzer) if k.art == "geruest" else _datei_bild(k.wert)
 
     # ---- Anzeige ---------------------------------------------------------------------------------------------------
     def rubrik_oeffnen(self, name: str | None) -> None:
+        """Rubrik öffnen."""
         self._rubrik = name
         self.suche.clear()
         self._anordnen()
@@ -254,6 +269,7 @@ class VorlagenGalerie(QWidget):
             self._timer.start()
 
     def _reiter_setzen(self, schl: str) -> None:
+        """Reiter wechseln."""
         self._reiter = schl
         eigene = schl == "eigene"
         self.neue_rubrik.setVisible(eigene)
@@ -264,6 +280,7 @@ class VorlagenGalerie(QWidget):
         self._anordnen()
 
     def _sichtbar(self) -> list[_Kachel]:
+        """Sichtbare Kacheln."""
         text = self.suche.text().strip().lower()
         if self._rubrik is not None:
             return [k for k in self.rubriken.get(self._rubrik, {}).get("kacheln", []) if text in k.name.lower()]
@@ -273,6 +290,7 @@ class VorlagenGalerie(QWidget):
         return [k for k in self._kacheln if k.gruppe in wahl]
 
     def _anordnen(self, *_a) -> None:
+        """Kacheln im Raster anordnen."""
         sicht = self._sichtbar()
         while self.raster.count():
             self.raster.takeAt(0)
@@ -295,11 +313,13 @@ class VorlagenGalerie(QWidget):
             self.leer.setText(_t("vorlagen.nichts_gefunden"))
 
     def resizeEvent(self, e):
+        """Passt den Inhalt an die neue Größe an."""
         super().resizeEvent(e)
         self._anordnen()
 
     # ---- Ordner ----------------------------------------------------------------------------------------------------
     def _rubrik_anlegen(self) -> None:
+        """Neue Rubrik anlegen."""
         name, ok = EingabeFenster.getText(self, _t("vorlagen.neue_rubrik_2"), _t("vorlagen.name_der_rubrik_zum_beispiel_lebenslauf"))
         name = name.strip().replace("/", "-").replace("\\", "-") if ok else ""
         if not name or name.startswith("."):
@@ -308,11 +328,13 @@ class VorlagenGalerie(QWidget):
         self.neu_lesen(); self.rubrik_oeffnen(next((n for n in self.rubriken if n.lower() == name.lower()), name))
 
     def _ordner_waehlen(self) -> None:
+        """Vorlagenordner wählen."""
         p = Dateifenster.getExistingDirectory(self, _t("vorlagen.vorlagenordner"), vorlagen_ordner_pfad(self.settings))
         if p:
             self.settings.set("vorlagen/ordner", p); self.neu_lesen()
 
     def _ordner_oeffnen(self) -> None:
+        """Vorlagenordner öffnen."""
         o = self._ziel() or vorlagen_ordner_pfad(self.settings)
         os.makedirs(o, exist_ok=True)
         QDesktopServices.openUrl(QUrl.fromLocalFile(o))

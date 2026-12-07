@@ -22,17 +22,22 @@ SINNBILD_GRUND = {"art": "saeule_gruppiert", "titel_an": True, "legende": True, 
 
 
 class DiagrammBefehle:
+    """Befehle zum Bearbeiten eines Diagramms."""
     def __init__(self, anzeige: DiagrammPort, melder: Melder):
+        """Befehle über dem Diagramm-Port anlegen."""
         self._anzeige = anzeige
         self._melder = melder
 
     def _melden(self, text: str) -> None:
+        """Meldung für die Oberfläche senden."""
         self._melder.melden(Ereignis(Art.MELDUNG, text, {"dauer_ms": 4000}))
 
     def _oeffnen(self, was: str, **daten) -> None:
+        """Öffnen-Ereignis für die Oberfläche senden."""
         self._melder.melden(Ereignis(Art.OEFFNEN, was, daten))
 
     def _aendern(self, aenderung: Mapping) -> bool:
+        """Diagrammdaten ändern; wahr, wenn etwas geändert wurde."""
         if not aenderung:
             return False
         if not self._anzeige.diagramm_aendern(aenderung):
@@ -42,6 +47,7 @@ class DiagrammBefehle:
 
     # ---- Abfragen ------------------------------------------------------------------------------------------------------------------
     def diagramm_gewaehlt(self) -> bool:
+        """Wahr, wenn ein Diagramm gewählt ist."""
         return self._anzeige.diagramm_daten() is not None
 
     def untertyp(self) -> str:

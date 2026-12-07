@@ -11,6 +11,7 @@ from framework.schnittstellen.datentypen import fest
 
 @cache
 def paper_mm() -> Mapping[str, tuple[float, float]]:
+    """Papierformate mit Breite und Höhe in mm."""
     return fest(_k.PAPER_MM)
 
 

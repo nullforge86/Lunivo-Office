@@ -26,10 +26,12 @@ _regeln: list | None = None
 
 
 def _zeichenketten(element) -> list[str]:
+    """Texte der ``string``-Elemente."""
     return [(s.text or "").strip() for s in element.findall("string")]
 
 
 def _regeln_aus_datei(pfad: str, regeln: list) -> None:
+    """Schriftersetzungsregeln aus einer Konfigurationsdatei lesen und anhängen."""
     try:
         wurzel = ET.parse(pfad).getroot()
     except (ET.ParseError, OSError):
@@ -54,6 +56,7 @@ def _regeln_aus_datei(pfad: str, regeln: list) -> None:
 
 
 def _alle_regeln() -> list:
+    """Alle Ersetzungsregeln beim ersten Gebrauch laden."""
     global _regeln
     if _regeln is None:
         gefunden: list = []

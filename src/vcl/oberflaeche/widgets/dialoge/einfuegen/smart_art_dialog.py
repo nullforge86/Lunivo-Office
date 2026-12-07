@@ -36,6 +36,7 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
     }
 
     def __init__(self, parent, daten: dict | None = None):
+        """Baut SmartArtDialog auf."""
         super().__init__(parent)
         self.SA = SA
         self.SW = SW
@@ -71,17 +72,21 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
 
     @property
     def layout_(self):
+        """Layoutgalerie."""
         return self.galerie
 
     def _layout(self, name):
+        """Layout wechseln und gegebenenfalls Mustertext setzen."""
         if not self._eigener_text or self.text.toPlainText() in self.SW.katalog().muster.values():
             self.text.blockSignals(True); self.text.setPlainText(self.SW.katalog().muster.get(name, "")); self.text.blockSignals(False)
         self.aktualisieren()
 
     def daten(self):
+        """Daten der SmartArt-Grafik."""
         return {"layout": self.galerie.aktuell(), "farben": self.farben.currentText(), "text": self.text.toPlainText()}
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         d = self.daten()
         self.name.setText(self.SW.katalog().anzeigenamen.get(d["layout"], d["layout"]))
         self.beschreibung.setText(self.SW.katalog().beschreibungen.get(d["layout"]) or self.BESCHREIBUNG.get(d["layout"], ""))
@@ -117,6 +122,7 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
     }
 
     def __init__(self, parent, daten: dict | None = None):
+        """Baut den SmartArt-Dialog auf."""
         super().__init__(parent)
         self.SA = SA
         self.SW = SW
@@ -152,17 +158,21 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
 
     @property
     def layout_(self):
+        """Layoutgalerie."""
         return self.galerie
 
     def _layout(self, name):
+        """Layout wechseln und gegebenenfalls Mustertext setzen."""
         if not self._eigener_text or self.text.toPlainText() in self.SW.katalog().muster.values():
             self.text.blockSignals(True); self.text.setPlainText(self.SW.katalog().muster.get(name, "")); self.text.blockSignals(False)
         self.aktualisieren()
 
     def daten(self):
+        """Daten der SmartArt-Grafik."""
         return {"layout": self.galerie.aktuell(), "farben": self.farben.currentText(), "text": self.text.toPlainText()}
 
     def aktualisieren(self, *_):
+        """Vorschau neu zeichnen."""
         d = self.daten()
         self.name.setText(self.SW.katalog().anzeigenamen.get(d["layout"], d["layout"]))
         self.beschreibung.setText(self.SW.katalog().beschreibungen.get(d["layout"]) or self.BESCHREIBUNG.get(d["layout"], ""))

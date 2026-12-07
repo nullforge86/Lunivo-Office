@@ -8,7 +8,9 @@ from filter.docx.docx_leser_hilfen import PX_JE_TWIP, _STIL_VORLAGE, _TAB_ART, _
 
 
 class LeserFormate:
+    """Löst Zeichen- und Absatzformate mit Stilvererbung auf."""
     def _zeichenformat(self, stil_id: str | None, run_stil: str | None, rpr) -> dict:
+        """Zeichenformat aus Standard, Stilen und direkten Eigenschaften."""
         f = dict(_rpr_dict(self.stile.rpr0))
         for s in self.stile.kette(stil_id) + self.stile.kette(run_stil):
             f.update(_rpr_dict(s.find(_W + "rPr")))
@@ -70,6 +72,7 @@ class LeserFormate:
         tabs: dict = {}
 
         def aufnehmen(d: dict) -> None:
+            """Werte inklusive Tabstopps in das Format übernehmen."""
             for pos, art, fuell in d.pop("_tabs", ()):
                 if art == "clear":
                     tabs.pop(pos, None)

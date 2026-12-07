@@ -11,6 +11,7 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, PanelFae
 
 
 class _Fenster(PanelFaehig, QDialog):
+    """Fenster für den Ausrichtungstabstopp."""
     pass
 
 

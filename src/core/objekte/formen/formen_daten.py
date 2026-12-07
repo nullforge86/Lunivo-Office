@@ -15,6 +15,7 @@ GRUPPEN_ABSTAND = 8
 
 
 def form_daten(o: dict, breite: float, hoehe: float) -> dict:
+    """Formdaten aus Vorgaben, gespeicherten Werten und Maßen."""
     d = dict(FORMEN_STANDARD); d.update(o.get("daten", {}))
     d["breite"], d["hoehe"] = int(round(breite)), int(round(hoehe))
     return d

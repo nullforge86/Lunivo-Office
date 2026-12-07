@@ -5,7 +5,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class EinfuegenSeiten:
+    """Befehle „Seiten“ des Reiters „Einfügen“."""
     def seitenumbruch(self, k=None):
+        """Bedienaktion »seitenumbruch«."""
         if self.ed: self.ed.seitenumbruch_einfuegen()
 
     def leereSeite(self, k=None, quer=None):
@@ -16,6 +18,7 @@ class EinfuegenSeiten:
             self.ed.marke_zeigen()
 
     def kopfFussZeigen(self, k=None):
+        """Bedienaktion »kopf Fuss Zeigen«."""
         self.w.edit_header_footer(True)
 
     def menue_umbruecheKlappe(self):
@@ -33,6 +36,7 @@ class EinfuegenSeiten:
         return m
 
     def menue_leereSeiteKlappe(self):
+        """Klappe „Leere Seite“."""
         m = MenueListe()
         m.eintrag("&Vertikal", lambda: self.leereSeite(None, False), symbol=self._sym("leereseite"))
         m.eintrag("&Horizontal", lambda: self.leereSeite(None, True), symbol=self._sym("querformat"))

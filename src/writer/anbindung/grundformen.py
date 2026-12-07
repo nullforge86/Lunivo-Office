@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def formen():
+    """Liefert formen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(formen_aus_grundformen())

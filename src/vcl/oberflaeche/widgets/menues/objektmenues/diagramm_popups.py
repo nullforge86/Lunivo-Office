@@ -50,10 +50,12 @@ BREITE = 340
 
 
 def _dg(b) -> dict:
+    """Diagrammdaten der Auswahl."""
     return (daten_lesen(b.ed, "diagramm") if getattr(b, "ed", None) else None) or {}
 
 
 def _kopfknopf(text: str, i: int, gruppe: QButtonGroup) -> QToolButton:
+    """Reiterknopf im Popup."""
     t = werkzeugknopf("standard", text, umschaltbar=True); t.setMinimumHeight(KACHEL)
     reiter_knopf_stil(t)
     gruppe.addButton(t, i)
@@ -61,11 +63,13 @@ def _kopfknopf(text: str, i: int, gruppe: QButtonGroup) -> QToolButton:
 
 
 def _linie() -> QFrame:
+    """Trennlinie."""
     f = trennlinie()
     return f
 
 
 def _ueberschrift(text: str) -> QLabel:
+    """Abschnittsband."""
     return abschnittsband(text)
 
 
@@ -76,6 +80,7 @@ def layout_bild(nr: int, groesse: QSize = QSize(*GROESSE_SCHNELLLAYOUT_BILD)) ->
 
 
 def _farbzeile(farben: list[str], gewaehlt: bool, klick) -> QWidget:
+    """Wählbare Farbreihe."""
     z = werkzeugknopf("standard", umschaltbar=True, an=gewaehlt); z.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_FLACH)
     z.setSizePolicy(QSizePolicy.Expanding, QSizePolicy.Fixed)
     pm = QPixmap(6 * 46 + 8, 36); pm.fill(Qt.transparent)
@@ -122,6 +127,7 @@ class DiagrammPopup(MenueListe):
 
     # ---- Reiter -------------------------------------------------------------------------------------------------------------------
     def waehle(self, i: int) -> None:
+        """Reiter wählen."""
         self.gruppe.button(i).setChecked(True)
         self.stapel.setCurrentIndex(i)
         self._fuellen(i)
@@ -131,6 +137,7 @@ class DiagrammPopup(MenueListe):
         self.waehle(self._start if self.gruppe.checkedId() < 0 else self.stapel.currentIndex())
 
     def _fuellen(self, i: int) -> None:
+        """Seite beim ersten Öffnen füllen."""
         host = self._seiten[i]
         lay = host.layout()
         while lay.count():
@@ -152,6 +159,7 @@ class DiagrammPopup(MenueListe):
 
     # ---- Diagrammelement -----------------------------------------------------------------------------------------------------------------
     def _seite_elemente(self) -> QWidget:
+        """Seite Diagrammelemente."""
         w = QWidget(); v = _spalte("panel", w)
         for name, text, an in self.b.diagrammElementListe():
             c = haken("standard", text, an=bool(an)); c.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE)
@@ -160,6 +168,7 @@ class DiagrammPopup(MenueListe):
         return w
 
     def _seite_schnelllayout(self) -> QWidget:
+        """Seite Schnelllayout."""
         w = QWidget(); kacheln = []
         for platz, i in enumerate(SCHNELLLAYOUT_ANZEIGE):                # Reihenfolge wie im Foto der Vorlage; i ist die gespeicherte Layoutnummer
             name = SCHNELLLAYOUTS[i][0]
@@ -172,6 +181,7 @@ class DiagrammPopup(MenueListe):
 
     # ---- Formatvorlagen und Farben -----------------------------------------------------------------------------------------------------
     def _seite_vorlagen(self) -> QWidget:
+        """Seite Diagrammstile."""
         STIL_KACHEL = QSize(*GROESSE_DIAGRAMMSTIL_POPUP)
         aktuell = int(_dg(self.b).get("stil", 0) or 0)
         inhalt = QWidget(); v = _spalte("popup", inhalt)
@@ -188,6 +198,7 @@ class DiagrammPopup(MenueListe):
         return inhalt                                                    # drei Kacheln je Zeile wie in der Vorlage: alle Stile passen, nichts rollt
 
     def _seite_farben(self) -> QWidget:
+        """Seite Farben."""
         akt = [str(f).lower() for f in (_dg(self.b).get("farben") or [])]
         inhalt = QWidget(); v = _spalte("popup", inhalt)
         nr = 0
@@ -204,6 +215,7 @@ class DiagrammPopup(MenueListe):
 
     # ---- Filter ---------------------------------------------------------------------------------------------------------------------------
     def _seite_filter(self) -> QWidget:
+        """Seite Datenfilter."""
         daten = self.b.diagrammFilterDaten()
         w = QWidget(); v = _spalte("popup", w)
         self._haken: dict[str, list[tuple[str, QCheckBox]]] = {}
@@ -277,15 +289,18 @@ class DiagrammPopup(MenueListe):
         return w
 
     def _namen_uebernehmen(self) -> None:
+        """Geänderte Namen übernehmen."""
         neu = {schl: [(alt, e.text().strip()) for alt, e in felder] for schl, felder in self._felder.items()}
         self.close()
         self.b.diagrammNamenSetzen(None, neu)
 
     def _hoehe(self) -> None:
+        """Höhe an die Seite anpassen."""
         self.stapel.setFixedHeight(max(HOEHE_DIAGRAMMSTAPEL_MIN,self._seiten[self.stapel.currentIndex()].sizeHint().height()))
         self._wid.adjustSize(); self.adjustSize()
 
     def _uebernehmen(self) -> None:
+        """Filterauswahl übernehmen."""
         aus = {schl: [n for n, c in boxen if not c.isChecked()] for schl, boxen in self._haken.items()}
         self.close()
         self.b.diagrammFilterSetzen(None, aus)
@@ -295,22 +310,27 @@ class DiagrammPopup(MenueListe):
 # Die Schnellleiste am Diagramm zeigt je zwei Seiten hinter Reitern. Im Band hat jede Seite ihren eigenen Knopf: dort öffnet er nur
 # seine Seite (``einzeln``), ohne Reiter zur Seite des Nachbarknopfs.
 def elemente_popup(b, einzeln: bool = False) -> DiagrammPopup:
+    """Popup der Diagrammelemente."""
     return DiagrammPopup(b, "elemente", 0, einzeln=einzeln)
 
 
 def schnelllayout_popup(b, einzeln: bool = False) -> DiagrammPopup:
+    """Popup der Schnelllayouts."""
     return DiagrammPopup(b, "elemente", 1, einzeln=einzeln)
 
 
 def stile_popup(b, einzeln: bool = False) -> DiagrammPopup:
+    """Popup der Diagrammstile."""
     return DiagrammPopup(b, "stile", 0, einzeln=einzeln)
 
 
 def farben_popup(b, einzeln: bool = False) -> DiagrammPopup:
+    """Popup der Farben."""
     return DiagrammPopup(b, "stile", 1, einzeln=einzeln)
 
 
 def filter_popup(b) -> DiagrammPopup:
+    """Popup des Datenfilters."""
     return DiagrammPopup(b, "filter", 0)
 
 
@@ -334,6 +354,7 @@ def diagramm_bereich_feld(b) -> QWidget:
     stumm = [False]
 
     def auffrischen() -> None:
+        """Liste der Diagrammbereiche nachführen."""
         if cb.view().isVisible():
             return
         teile = b.diagrammTeile() or []
@@ -351,6 +372,7 @@ def diagramm_bereich_feld(b) -> QWidget:
         stumm[0] = False
 
     def gewaehlt(i: int) -> None:
+        """Gewählten Bereich markieren."""
         if stumm[0] or i < 0:
             return
         b.diagrammTeilWaehlen(None, cb.itemData(i))

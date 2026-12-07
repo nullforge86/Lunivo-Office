@@ -9,4 +9,5 @@ from writer.werte import eigene_kopie
 
 @cache
 def blatt_abstand_px():
+    """Liefert blatt abstand px als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_blatt_abstand_px())

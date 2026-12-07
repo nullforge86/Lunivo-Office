@@ -8,6 +8,7 @@ class _Feldlaenge:
     """Gemeinsam für ``Auswahlfeld`` und ``Schriftauswahl``."""
 
     def zeichen(self, n: int) -> None:
+        """Breite in Zeichen festlegen."""
         self.setSizeAdjustPolicy(
             QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
         )

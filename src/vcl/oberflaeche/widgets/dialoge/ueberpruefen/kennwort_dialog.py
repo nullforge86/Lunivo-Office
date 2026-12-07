@@ -10,7 +10,9 @@ from writer.funktionen.schutz import schutztexte as texte
 
 
 class KennwortDialog(DialogRahmen):
+    """Dialog zur Kennworteingabe."""
     def __init__(self, parent=None, neu: bool = True):
+        """Baut KennwortDialog auf."""
         super().__init__(parent, texte.KENNWORT_TITEL)
         self.neu = neu
         self.kennwort = zeilenfeld("gross", passwort=True, name=texte.KENNWORT_NEU if neu else texte.KENNWORT_EINGEBEN)
@@ -23,10 +25,12 @@ class KennwortDialog(DialogRahmen):
         self.layout().insertWidget(1, self.hinweis)
 
     def accept(self) -> None:
+        """Wiederholung prüfen und übernehmen."""
         if self.nochmal is not None and self.nochmal.text() != self.kennwort.text():
             self.hinweis.setText(texte.KENNWORT_UNGLEICH)
             return
         super().accept()
 
     def ergebnis(self) -> str:
+        """Eingegebenes Kennwort."""
         return self.kennwort.text()

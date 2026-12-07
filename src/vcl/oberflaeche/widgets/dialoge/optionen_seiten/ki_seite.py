@@ -26,6 +26,7 @@ class KiSeite:
     """Baut die Seite „KI“ der Optionen für die Ansicht ``ansicht`` (ihr Fenster ist ``ansicht.w``)."""
 
     def __init__(self, ansicht, titel) -> None:
+        """Baut KiSeite auf."""
         self.ansicht, self.w = ansicht, ansicht.w
         self.p = _Seite(self.w, titel)
         self.k = self.w.ki.konfig
@@ -34,6 +35,7 @@ class KiSeite:
         self.combos: dict[str, QComboBox] = {}
 
     def bauen(self):
+        """KI-Seite aufbauen."""
         self.aufgaben_bauen()
         self.schluessel_bauen()
         self.modell_bauen()
@@ -48,6 +50,7 @@ class KiSeite:
 
     # ---- Modelle je Aufgabe ----
     def standard_name(self) -> str:
+        """Name des Standardmodells."""
         k = self.k
         mid = k["modell"]
         if not mid:
@@ -58,10 +61,12 @@ class KiSeite:
         return mid[len(KD.ollama_marke()):] if mid.startswith(KD.ollama_marke()) else mid
 
     def aufgaben_fuellen(self) -> None:
+        """Modellauswahl je Aufgabe füllen."""
         for aufgabe, c in self.combos.items():
             modell_felder_fuellen(c, self.k, aufgabe, standard=_t("optionen.lunivo.standard_0").format(self.standard_name()))
 
     def aufgaben_bauen(self) -> None:
+        """Bereich der Aufgabenzuordnung."""
         f, k, geaendert = self.f, self.k, self.geaendert
         f.addRow(text_label(_t("optionen.lunivo.ki_konfiguration"), umbruch=False))
         for aufgabe, name in KD.aufgaben():
@@ -75,6 +80,7 @@ class KiSeite:
 
     # ---- API-Schlüssel ----
     def schluessel_bauen(self) -> None:
+        """Bereich des Zugangsschlüssels."""
         f, k, geaendert = self.f, self.k, self.geaendert
         schluessel = self.schluessel = zeilenfeld("frei", k["apiKey"], platzhalter="sk-ant-…", passwort=True)
         schluessel.setProperty("optName", _t("optionen.lunivo.api_schluessel"))
@@ -101,6 +107,7 @@ class KiSeite:
         erstellen.clicked.connect(lambda: QDesktopServices.openUrl(QUrl("https://console.anthropic.com/settings/keys")))
 
     def schluessel_stand(self) -> None:
+        """Speicherort und Stand des Schlüssels anzeigen."""
         k = self.k
         self.hinweis.setText(_t("optionen.lunivo.gespeichert_in") + k.pfad + _t("optionen.lunivo.nur_fuer_dich_lesbar_bei_nutzung_von_cla") if k["apiKey"] else
                              _t("optionen.lunivo.kein_schluessel_fuer_das_modell_auf_dies"))
@@ -108,17 +115,20 @@ class KiSeite:
             b.setEnabled(bool(self.schluessel.text().strip()))
 
     def schluessel_loeschen(self) -> None:
+        """Schlüssel nach Rückfrage löschen."""
         if QMessageBox.question(self.ansicht, _t("optionen.lunivo.schluessel_loeschen"), _t("optionen.lunivo.den_gespeicherten_schluessel_wirklich_lo")) == QMessageBox.Yes:
             self.schluessel.clear(); self.k.setze("apiKey", ""); self.schluessel_stand(); self.geaendert.emit()
 
     # ---- Standardmodell ----
     def modell_bauen(self) -> None:
+        """Bereich der Modellwahl."""
         k, geaendert = self.k, self.geaendert
         modell = self.modell = Auswahlfeld()
         self.f.addRow(_t("optionen.lunivo.ki_modell"), modell)
         modell.currentIndexChanged.connect(lambda _i: (k.setze("modell", modell.currentData()), self.aufgaben_fuellen(), geaendert.emit()))
 
     def modell_fuellen(self) -> None:
+        """Modellliste füllen."""
         k, modell = self.k, self.modell
         modell.blockSignals(True); modell.clear()
         modell.addItem("(keines)", "")
@@ -133,6 +143,7 @@ class KiSeite:
 
     # ---- Eigene Anbieter ----
     def anbieter_bauen(self) -> None:
+        """Bereich der Anbieter."""
         f = self.f
         anb = QWidget(); self.av = _spalte("zeile", anb)
         anb.setProperty("optName", _t("optionen.lunivo.eigene_anbieter"))
@@ -144,6 +155,7 @@ class KiSeite:
         self.mb.clicked.connect(lambda: self.einstellungen_bearbeiten())
 
     def anbieter_fuellen(self) -> None:
+        """Anbieterliste neu aufbauen."""
         k, av, geaendert = self.k, self.av, self.geaendert
         while av.count():
             it = av.takeAt(0)
@@ -161,14 +173,17 @@ class KiSeite:
             av.addWidget(z)
 
     def alles_neu(self) -> None:
+        """Alle Bereiche neu füllen."""
         self.aufgaben_fuellen(); self.modell_fuellen(); self.anbieter_fuellen()
 
     def einstellungen_bearbeiten(self) -> None:
+        """KI-Einstellungsdialog öffnen."""
         ausfuehren(KIEinstellungenDialog(self.w, 0))
         self.alles_neu(); self.geaendert.emit()
 
     # ---- Assistenten, Empfänger, Verbrauch ----
     def assistenten_bauen(self) -> None:
+        """Bereich der Assistenten."""
         f, w = self.f, self.w
         f.addRow(QLabel(_t("optionen.lunivo.assistenten")))
         ass = AssistentenListe(w); ass.setProperty("optName", _t("optionen.lunivo.assistenten"))
@@ -180,6 +195,7 @@ class KiSeite:
         f.addRow(_t("optionen.lunivo.fuer_wen_der_text_ist"), wen)
 
     def verbrauch_bauen(self) -> None:
+        """Bereich des Verbrauchs."""
         k = self.k
         verbrauch = QWidget(); vh = _reihe("zeile", verbrauch)
         vh.addWidget(QLabel(_t("optionen.lunivo.verbrauch")))

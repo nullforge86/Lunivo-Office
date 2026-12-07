@@ -36,6 +36,7 @@ class LesenSeiten:
 
     # ================= Leichter lesen =================
     def _lesehilfe(self, titel):
+        """Seite Lesehilfe."""
         p = _Seite(self.w, titel)
         refs: dict = {}
         stufen = LS.STUFEN
@@ -44,10 +45,12 @@ class LesenSeiten:
                   _t("optionen.lesen.mit_freundlichen_gruessen"))
 
         def anwenden(_=None):
+            """Einstellung anwenden und Vorschau erneuern."""
             self.w.lesehilfe_anwenden()
             vorschau_neu()
 
         def vorschau_neu():
+            """Vorschau neu zeichnen."""
             lab = refs.get("vorschau")
             if lab is None:
                 return
@@ -86,6 +89,7 @@ class LesenSeiten:
         f.addRow(karte)
 
         def waehle_stufe(name):
+            """Voreingestellte Stufe wählen."""
             st = stufen[name]
             p.s.set("lesehilfe/stufe", name)
             refs["papier"].setCurrentText(st["papier"])
@@ -162,5 +166,6 @@ class LesenSeiten:
 
 
     def _uebersetzung_oeffnen(self) -> None:
+        """Einstellungen der Übersetzung öffnen."""
         ausfuehren(KIEinstellungenDialog(self.w, 2))
         self.w.ki.geaendert.emit()

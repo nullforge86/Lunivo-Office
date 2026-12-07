@@ -25,6 +25,7 @@ _FORMEN_TAGS = ("draw:custom-shape", "draw:rect", "draw:ellipse", "draw:line", "
 
 
 def ist_form(node: ET.Element) -> bool:
+    """Wahr, wenn das Element eine Zeichenform ist."""
     return any(node.tag == _q(t) for t in _FORMEN_TAGS[:5])
 
 
@@ -36,6 +37,7 @@ def _werte(leser, node: ET.Element, familie: str = "graphic") -> dict:
 
 
 def _grad(winkel: str | None) -> float:
+    """Winkel als Zahl in Grad."""
     try:
         return float(str(winkel or "0").replace("deg", "").replace("°", ""))
     except ValueError:
@@ -43,14 +45,17 @@ def _grad(winkel: str | None) -> float:
 
 
 def _hex(wert: str | None) -> str:
+    """Farbwert, wenn er als ``#rrggbb`` vorliegt, sonst leer."""
     return wert.lower() if wert and len(wert) == 7 and wert.startswith("#") else ""
 
 
 def _benannt(leser, art: str, name: str | None):
+    """Benanntes Stilelement der Art; ``None`` ohne Namen."""
     return leser.stile.zeichen.get((art, name)) if name else None
 
 
 def _verlauf(leser, name: str | None) -> dict | None:
+    """Verlauf zum Namen als Wörterbuch; ``None``, wenn unbekannt."""
     el = _benannt(leser, "gradient", name)
     if el is None:
         return None
@@ -66,6 +71,7 @@ def _verlauf(leser, name: str | None) -> dict | None:
 
 
 def _muster(leser, name: str | None, grund: str, deckend: bool) -> dict | None:
+    """Schraffur zum Namen als Muster; ``None``, wenn unbekannt."""
     el = _benannt(leser, "hatch", name)
     if el is None:
         return None
@@ -80,6 +86,7 @@ def _muster(leser, name: str | None, grund: str, deckend: bool) -> dict | None:
 
 
 def _bild(leser, name: str | None) -> dict | None:
+    """Bildfüllung zum Namen; ``None``, wenn unbekannt."""
     el = _benannt(leser, "fill-image", name)
     if el is None:
         return None
@@ -107,6 +114,7 @@ def fuellung(leser, w: dict) -> dict | None:
 
 
 def kontur(leser, w: dict, standard_sichtbar: bool) -> dict | None:
+    """Kontur der Form aus den Eigenschaften; ``None``, wenn keine sichtbar ist."""
     art = w.get("draw:stroke", "solid" if standard_sichtbar else "none")
     if art == "none":
         return None
@@ -140,6 +148,7 @@ def _zahlen_pfad(d: str) -> list:
     zahlen = {"M": 2, "L": 2, "H": 1, "V": 1, "C": 6, "Q": 4}
 
     def zahl(k):
+        """Zahl aus dem Pfadtext lesen."""
         return [float(t) for t in teile[i:i + k]]
     while i < len(teile):
         if teile[i].isalpha():
@@ -195,6 +204,7 @@ def _pfad_aus_odt(node: ET.Element) -> tuple:
 
 
 def _text(node: ET.Element) -> str:
+    """Text der Form."""
     absaetze = [p for p in node.iter() if p.tag in (_q("text:p"), _q("text:h"))]
     return "\n".join("".join(p.itertext()) for p in absaetze).strip("\n")
 
@@ -224,6 +234,7 @@ def _textformat(leser, node: ET.Element) -> dict:
 
 
 def _geometrie(leser, node: ET.Element) -> str:
+    """Geometrieart der Form."""
     eg = node.find(_q("draw:enhanced-geometry"))
     typ = (eg.get(_q("draw:type")) if eg is not None else "") or ""
     art = GEOMETRIE.get(typ[6:]) if typ.startswith("ooxml-") else _LO_GEOMETRIE.get(typ)

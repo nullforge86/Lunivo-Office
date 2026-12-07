@@ -26,15 +26,19 @@ ART_REIHENFOLGE = {"fehler": 0, "tipp": 1, "hinweis": 2}
 
 
 class _Signale(QObject):
+    """Signale der Prüfläufe im Hintergrund."""
     fertig = Signal(int, list, object)
 
 
 class _Lauf(QRunnable):
+    """Prüft den Text im Hintergrund."""
     def __init__(self, rev: int, text: str, gelernt: dict, signale: _Signale, dokument, schalter: dict | None = None):
+        """Baut _Lauf auf."""
         super().__init__()
         self.rev, self.text, self.gelernt, self.sig, self.dokument, self.schalter = rev, text, gelernt, signale, dokument, schalter
 
     def run(self):
+        """Probleme suchen und melden."""
         try:
             funde = finde_probleme(self.text, self.gelernt, self.schalter)
         except Exception:        # Eine Prüfung, die abstürzt, darf das Schreiben nie stören
@@ -47,12 +51,14 @@ class _Lauf(QRunnable):
 
 
 class Schreibassistent(QObject):
+    """Prüft den Text beim Schreiben, zeigt Funde an und wendet Korrekturen an."""
     fundeGeaendert = Signal(list)         # sichtbare Funde (ohne die weggewinkten)
     status = Signal(str)
     schalterGeaendert = Signal(str, bool)  # „wellen“, „vorhersage“, „autokorr“ — aus der Seitenleiste oder den Optionen
     themaGeaendert = Signal(str)
 
     def __init__(self, settings, gelernt=None, parent=None):
+        """Baut Schreibassistent auf."""
         super().__init__(parent)
         self.settings = settings
         self.gelernt = gelernt or fundlib_gelernt()
@@ -85,10 +91,12 @@ class Schreibassistent(QObject):
 
     # ---- Schalter ---------------------------------------------------------
     def an(self, name: str) -> bool:
+        """Wahr, wenn die Funktion eingeschaltet ist."""
         std = {"wellen": True, "vorhersage": True, "autokorr": True}.get(name, True)
         return self.settings.schalter(name, std)
 
     def setze(self, name: str, wert: bool) -> None:
+        """Funktion ein- oder ausschalten."""
         self.settings.schalter_setzen(name, wert)
         if name == "wellen":
             if wert:
@@ -105,6 +113,7 @@ class Schreibassistent(QObject):
         self.schalterGeaendert.emit(name, bool(wert))
 
     def setze_thema(self, name: str) -> None:
+        """Thema für die Vorschläge setzen."""
         self.thema = name
         self.settings.thema_setzen(name)
         if name != "egal":
@@ -112,10 +121,12 @@ class Schreibassistent(QObject):
         self.themaGeaendert.emit(name)
 
     def ak_an(self, name: str) -> bool:
+        """Wahr, wenn die Autokorrektur-Regel eingeschaltet ist."""
         return self.settings.schalter(name, _autokorrektur_schalter()[name][0])
 
     # ---- Anbindung an den Editor ---------------------------------------------
     def attach(self, editor) -> None:
+        """Assistenten an den Editor binden."""
         doc = editor.kennung if editor is not None else None           # die Kennung des Dokuments: der Bezug aller Funde und Antworten
         if self.editor is editor and self._doc == doc:
             return
@@ -156,6 +167,7 @@ class Schreibassistent(QObject):
         self._schmutz = schmutz_abbilden(self._schmutz, pos, entfernt, hinzu)
 
     def dokument_geaendert(self) -> None:
+        """Nach Änderungen erneut prüfen lassen."""
         if self.editor is not None:
             self._timer.start()
 
@@ -218,6 +230,7 @@ class Schreibassistent(QObject):
         self._roh = self._abstimmen(loesen(eigene + fremd) if fremd else eigene)   # ohne fremde Funde nichts auflösen: Satz-Hinweise überlappen Wort-Funde gewollt
 
     def _fertig(self, rev: int, roh: list, doc=None) -> None:
+        """Ergebnis eines Prüflaufs übernehmen."""
         self._laeuft = False
         ed = self.editor
         if ed is None:
@@ -252,10 +265,12 @@ class Schreibassistent(QObject):
         return zw[2]
 
     def _key(self, f) -> tuple:
+        """Schlüssel eines Fundes samt Umgebung, um Ignoriertes wiederzuerkennen."""
         t = self._text()
         return (f.alt, f.neu, f.grund, t[max(0, f.von - 12):f.von])
 
     def _zeigen(self, meldung: str | None = None) -> None:
+        """Sichtbare Funde anzeigen."""
         sichtbar = [f for f in self._roh if self._key(f) not in self._weg and f.alt.lower() not in self._alle_weg]
         sichtbar.sort(key=lambda f: (ART_REIHENFOLGE.get(f.art, 3), f.von))
         self.anzeigen(sichtbar)
@@ -263,6 +278,7 @@ class Schreibassistent(QObject):
             self.status.emit(meldung)
 
     def anzeigen(self, funde: list) -> None:
+        """Funde im Editor markieren."""
         self.funde = funde
         try:
             self._funde_doc = self.editor.kennung if self.editor is not None else None
@@ -286,6 +302,7 @@ class Schreibassistent(QObject):
 
     # ---- Rechtsklick-Menü ------------------------------------------------------------------
     def funde_an(self, pos: int) -> list:
+        """Funde an der Textstelle."""
         return [f for f in self.funde if f.von <= pos <= f.bis and f.von < f.bis]
 
     def _menue_vorschlaege(self, gefunden: list, wort) -> list:
@@ -355,15 +372,18 @@ class Schreibassistent(QObject):
         return None
 
     def alle_ignorieren(self, wort: str) -> None:
+        """Wort überall ignorieren."""
         self._alle_weg.add(wort.lower())
         self._zeigen()
 
     def zum_woerterbuch(self, wort: str) -> None:
+        """Wort ins Wörterbuch aufnehmen."""
         self.gelernt.daten["inRuhe"][wort.lower()] = True
         self.gelernt.speichern()
         self.pruefen(voll=True)
 
     def ignorierte_wieder_pruefen(self) -> int:
+        """Ignorierte Funde erneut prüfen."""
         n = len(self._weg) + len(self._alle_weg)
         self._weg.clear(); self._alle_weg.clear()
         self._zeigen()
@@ -371,6 +391,7 @@ class Schreibassistent(QObject):
 
     # ---- Gründlich prüfen (eigene Regeln + LanguageTool, wenn eingerichtet) -------------------
     def gruendlich(self) -> None:
+        """Gründliche Prüfung, zusätzlich mit LanguageTool."""
         self.pruefen(voll=True)
         if not verfuegbar_aus_languagetool():
             self.status.emit("Gründlich: LanguageTool ist nicht eingerichtet — es gelten die eigenen Regeln. "
@@ -383,10 +404,13 @@ class Schreibassistent(QObject):
         pool = QThreadPool.globalInstance()
 
         class _LT(QRunnable):
+            """Hintergrundlauf für LanguageTool."""
             def __init__(self, sig, doc, rev):
+                """Baut _LT auf."""
                 super().__init__(); self.sig, self.doc, self.rev = sig, doc, rev
 
             def run(self):
+                """Text mit LanguageTool prüfen und das Ergebnis melden."""
                 try:
                     funde = list(pruefe(text))
                 except Sprachpruefungsfehler as e:
@@ -422,6 +446,7 @@ class Schreibassistent(QObject):
         return rev != ed.revision
 
     def _lt_fertig(self, rev: int, funde: list, doc=None) -> None:
+        """Funde von LanguageTool übernehmen."""
         if self._lt_ignorieren(rev, funde, doc):
             return
         ed = self.editor
@@ -468,6 +493,7 @@ class Schreibassistent(QObject):
     # ---- Annehmen / weglassen ----------------------------------------------------------
     def aendern(self, fund) -> bool:
         # Wort-Vorschläge aus dem Rechtsklick-Menü entstehen live am Text und stehen nicht in ``funde``; ``bereich_ersetzen(erwartet=…)`` schützt sie.
+        """Fund im Text korrigieren."""
         ed = self.editor
         if ed is None or not (fund.wort_ebene or self.fund_aktuell(fund)) or not fund.neu and fund.art == "hinweis":
             self.status.emit("Dieser Fund ist veraltet — bitte das Dokument neu prüfen.")
@@ -483,6 +509,7 @@ class Schreibassistent(QObject):
         return True
 
     def lassen(self, fund: dict) -> None:
+        """Fund ignorieren."""
         if not self.fund_aktuell(fund):
             self.status.emit("Dieser Fund ist veraltet — bitte das Dokument neu prüfen.")
             return
@@ -492,6 +519,7 @@ class Schreibassistent(QObject):
         self._zeigen()
 
     def alle_aendern(self) -> int:
+        """Alle Funde korrigieren."""
         if not self.fund_aktuell():
             self.status.emit("Die Funde sind veraltet — bitte das Dokument neu prüfen.")
             return 0
@@ -505,11 +533,13 @@ class Schreibassistent(QObject):
 
     # ---- Vorhersage und AutoKorrektur (vom Editor aufgerufen) --------------------------
     def vorschlaege(self, anfang: str) -> list[str]:
+        """Wortvorschläge zum Wortanfang."""
         if not self.an("vorhersage"):
             return []
         return faengt_an_mit(anfang, 8, self.gelernt.daten, thema_woerter(self.thema))
 
     def autokorr(self, text_vor_cursor: str) -> str:
+        """Autokorrektur auf den Text vor der Schreibmarke anwenden."""
         if not self.an("autokorr"):
             return text_vor_cursor
         return autokorrigiere(text_vor_cursor, {name: self.ak_an(name) for name in _autokorrektur_schalter()})

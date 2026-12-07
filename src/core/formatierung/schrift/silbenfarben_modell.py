@@ -31,6 +31,7 @@ SILBEN_WORT = re.compile(r"[^\W\d_]{2,}", re.UNICODE)
 
 
 def konfig_speichern(settings, k: dict) -> None:
+    """Einstellungen der Silbenfarben speichern."""
     for n, v in k.items():
         if n == "eigene":
             v = ",".join(v)
@@ -38,6 +39,7 @@ def konfig_speichern(settings, k: dict) -> None:
 
 
 def farben(k: dict) -> list[str]:
+    """Farbliste der gewählten Palette."""
     pal = PALETTEN.get(k["palette"])
     return list(pal) if pal else list(k["eigene"][:k["anzahl_eigene"]])
 

@@ -6,6 +6,7 @@ from collections.abc import Mapping
 
 
 def tabelle_lesen(roh: str):
+    """Tabelle aus dem Rohtext lesen: erste Zeile Kopf, weitere Zeilen Datensätze."""
     zeilen = [z for z in re.split(r"\r?\n", roh) if z.strip()]
     if len(zeilen) < 2:
         return None

@@ -8,6 +8,7 @@ from vcl.oberflaeche.widgets.bausteine.farben import TABELLENRAND_SCHWARZ
 
 
 class TabellenMausTeil:
+    """Tabellenänderungen durch die Maus."""
     def tabellen_verbinden(self) -> None:
         """Belegt die Rückrufe der Zeichenfläche für die Tabellenbedienung."""
         a = self.ansicht
@@ -33,6 +34,7 @@ class TabellenMausTeil:
             self.mini_hook(self, QCursor.pos())
 
     def tabelle_maus_aendern(self, art: str, tid: int, wert) -> None:
+        """Per Maus ausgelöste Tabellenänderung ausführen."""
         t = _bearbeiten.dok_tabelle(self.kennung, tid)
         if art == "spalte_plus":
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_spalten_einfuegen(self.kennung, tid, t.spalten))
@@ -65,6 +67,7 @@ class TabellenMausTeil:
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_zeilenhoehen_setzen(self.kennung, tid, {index: max(8.0, aktuell + delta)}))
 
     def _zeilenhoehe_gemessen(self, tid: int, zeile: int) -> float:
+        """Dargestellte Höhe einer Zeile."""
         for seite in self.ansicht.ergebnis().seiten:
             for p in seite.plaetze:
                 if p.art == "zelle" and p.block_id == tid and not p.kopie and p.zeile == zeile:
@@ -96,4 +99,5 @@ class _TabellenRef:
     """Wie ``KernTabelle``, wenn die Tabelle nicht an der Schreibmarke steht (nur Id und Tabelle)."""
 
     def __init__(self, tabelle):
+        """Baut _TabellenRef auf."""
         self.tabelle, self.id = tabelle, tabelle.id

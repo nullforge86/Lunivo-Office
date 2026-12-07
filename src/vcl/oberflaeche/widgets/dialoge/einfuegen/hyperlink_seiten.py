@@ -28,6 +28,7 @@ class DateiSeite(QWidget):
     """Ordnerzeile und Dateiansicht des Öffnen-Fensters (vom Fenster gestellt), darunter „Adresse“ und „Lesezeichen …“."""
 
     def __init__(self, ordnerzeile, ansichten, geaendert):
+        """Baut DateiSeite auf."""
         super().__init__()
         v = _spalte("standard", self)
         v.addLayout(ordnerzeile.zeile)
@@ -41,9 +42,11 @@ class DateiSeite(QWidget):
         self.adresse.textChanged.connect(lambda _t_: geaendert())
 
     def gut(self) -> bool:
+        """Wahr, wenn eine Adresse eingegeben ist."""
         return bool(self.adresse.text().strip())
 
     def werte(self) -> dict:
+        """Angaben eines Datei- oder Webverweises."""
         return {"art": "datei", "href": adresse_zu_href(self.adresse.text()), "standardtext": self.adresse.text().strip()}
 
 
@@ -51,6 +54,7 @@ class DokumentSeite(QWidget):
     """Eine Stelle im eigenen Dokument: Anfang, Überschriften und Textmarken."""
 
     def __init__(self, ziele, anfang, geaendert):
+        """Baut DokumentSeite auf."""
         super().__init__()
         v = _spalte("standard", self)
         self.stellen = QTreeWidget(); self.stellen.setHeaderHidden(True); self.stellen.setAccessibleName(_t("hyperlink.stelle_name"))
@@ -69,10 +73,12 @@ class DokumentSeite(QWidget):
         self.stellen.currentItemChanged.connect(lambda *_a: geaendert())
 
     def gut(self) -> bool:
+        """Wahr, wenn eine Stelle gewählt ist."""
         it = self.stellen.currentItem()
         return it is not None and it.data(0, Qt.UserRole) is not None
 
     def werte(self) -> dict:
+        """Angaben eines Verweises im Dokument."""
         ziel = self.stellen.currentItem().data(0, Qt.UserRole)
         return {"art": "dokument", "ziel": ziel, "standardtext": (ziel.text if ziel is not None else "") or self._anfang_text}
 
@@ -81,6 +87,7 @@ class MailSeite(QWidget):
     """E-Mail-Adresse, Betreff und die zuletzt benutzten Adressen."""
 
     def __init__(self, adressen, geaendert):
+        """Baut MailSeite auf."""
         super().__init__()
         v = _spalte("standard", self)                                       # Beschriftung jeweils über dem Feld
         self.mail = zeilenfeld("standard"); self.betreff = zeilenfeld("standard")
@@ -91,9 +98,11 @@ class MailSeite(QWidget):
         self.mail.textChanged.connect(lambda _t_: geaendert())
 
     def gut(self) -> bool:
+        """Wahr, wenn eine Mailadresse eingegeben ist."""
         return "@" in self.mail.text()
 
     def werte(self) -> dict:
+        """Angaben eines Mailverweises."""
         adresse, betreff = self.mail.text().strip(), self.betreff.text().strip()
         u = QUrl("mailto:" + adresse)
         if betreff:

@@ -33,6 +33,7 @@ class Rechteck(NamedTuple):
 
 
 def _malen(flaeche: Flaeche, zeichne) -> Rasterbild:
+    """Auf eine Rasterfläche zeichnen und das Bild liefern."""
     b, h, faktor, x, y, grund = flaeche
     ziel = RasterZiel(standard_engine(), b, h, faktor, tuple(grund))
     if x or y:
@@ -43,4 +44,5 @@ def _malen(flaeche: Flaeche, zeichne) -> Rasterbild:
 
 
 def _rect(r: Rechteck):
+    """Rechteck-Tupel als Rechteck der Ausgabe."""
     return Rect(float(r[0]), float(r[1]), float(r[2]), float(r[3]))

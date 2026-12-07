@@ -13,6 +13,7 @@ class ZeilenSeite(QWidget):
     """``gemessen``: die Höhen, wie das Layout sie setzt (Vorgabe beim Einschalten von „Höhe definieren“)."""
 
     def __init__(self, stand, gemessen):
+        """Baut ZeilenSeite auf."""
         super().__init__()
         self.hoehen, self.exakt = list(stand.zeilenhoehen), set(stand.zeilen_exakt)
         self.kopfzeilen, self.gemessen, self.zeile = stand.kopfzeilen, list(gemessen), stand.zeile
@@ -34,12 +35,14 @@ class ZeilenSeite(QWidget):
         self._zeigen()
 
     def _umgeschaltet(self) -> None:
+        """Höhenfeld freigeben und vorbelegen."""
         an = self.fest.isChecked()
         if an and self.hoehe.value() <= 0:
             setze_px(self.hoehe, self.gemessen[self.zeile])
         self.hoehe.setEnabled(an); self.regel.setEnabled(an)
 
     def _zeigen(self) -> None:
+        """Werte der Zeile anzeigen."""
         z = self.zeile
         self.titel.setText(f"Zeile {z + 1}")
         self.fest.setChecked(self.hoehen[z] > 0)
@@ -50,6 +53,7 @@ class ZeilenSeite(QWidget):
         self.zurueck.setEnabled(z > 0); self.weiter.setEnabled(z + 1 < len(self.hoehen))
 
     def merken(self) -> None:
+        """Eingaben der Zeile merken."""
         z = self.zeile
         self.hoehen[z] = lies_px(self.hoehe, self.hoehen[z]) if self.fest.isChecked() else 0.0
         if self.fest.isChecked() and self.regel.currentData():
@@ -60,10 +64,12 @@ class ZeilenSeite(QWidget):
             self.kopfzeilen = z + 1 if self.kopf.isChecked() else z
 
     def _blaettern(self, schritt: int) -> None:
+        """Zur Nachbarzeile wechseln."""
         self.merken()
         self.zeile = max(0, min(len(self.hoehen) - 1, self.zeile + schritt))
         self._zeigen()
 
     def werte(self) -> dict:
+        """Zeilenhöhen und Optionen."""
         self.merken()
         return {"zeilenhoehen": tuple(self.hoehen), "zeilen_exakt": tuple(sorted(self.exakt)), "kopfzeilen": self.kopfzeilen}

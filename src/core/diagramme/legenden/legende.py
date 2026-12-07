@@ -9,6 +9,7 @@ from core.layout.drucklayout.ausgabe import Zeichenlauf, reihenfarbe
 
 # ---- Legende ------------------------------------------------------------------------------------------------------------------
 def _eintraege(z: Zeichenlauf) -> list:
+    """Legendeneinträge (Name, Farbe) der Reihen oder Kreisstücke."""
     v = z.v
     if ist_kreis(v["art"]):
         return [(str(k), z.v["palette"][i % len(z.v["palette"])]) for i, k in enumerate(v["kat"])]
@@ -18,6 +19,7 @@ def _eintraege(z: Zeichenlauf) -> list:
 
 
 def legende_zeichnen(z: Zeichenlauf, flaeche: Rect) -> Rect:
+    """Legende in die Fläche zeichnen; liefert die Fläche, die für das Diagramm bleibt."""
     v = z.v
     eintraege = _eintraege(z)
     if not v["legende"] or not eintraege:
@@ -29,11 +31,13 @@ def legende_zeichnen(z: Zeichenlauf, flaeche: Rect) -> Rect:
     zeile = max(20.0, z.engine.font_metrics(lf).line_spacing + 4)
 
     def box(rect: Rect) -> Rect:
+        """Hintergrund und Rahmen der Legende zeichnen."""
         if any(lfmt.get(k) for k in ("fuell", "linie")) or DF.hat_effekte(lfmt):
             DF.teil_zeichnen(z.b, z.engine, rect, {k: x for k, x in lfmt.items() if k in ("fuell", "linie") or k in DF.FX_SCHLUESSEL}, z.grund)
         return rect
 
     def eintrag(n: str, c: tuple, x: float, y: float, w: float, h: float) -> None:
+        """Einen Legendeneintrag mit Farbmarke und Name zeichnen."""
         z.b.draw_rect(Rect(x, y + h / 2 - 4, 8, 8), Style(color=c, width=0, filled=True))
         z.b.draw_text_box(n, Rect(x + 12, y, w - 12, h), lf, Style(color=lfarbe), "left", False, "center")
     if pos in ("oben", "unten"):

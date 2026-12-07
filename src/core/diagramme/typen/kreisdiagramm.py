@@ -8,6 +8,7 @@ from core.layout.drucklayout.ausgabe import Zeichenlauf, diagramm_dunkler as dun
 
 # ---- Kreis ----------------------------------------------------------------------------------------------------------------------
 def _sektor(b, mx, my, rx, ry, w0, w1, farbe, innen: float = 0.0, tiefe: float = 0.0) -> None:
+    """Kreis- oder Ringsektor von Winkel ``w0`` bis ``w1`` als Fläche (auch mit Tiefe) zeichnen."""
     n = max(2, int(abs(w1 - w0) / math.radians(3)) + 1)
     aussen = [(mx + rx * math.cos(w0 + (w1 - w0) * k / n), my + ry * math.sin(w0 + (w1 - w0) * k / n)) for k in range(n + 1)]
     if innen > 0:
@@ -19,6 +20,7 @@ def _sektor(b, mx, my, rx, ry, w0, w1, farbe, innen: float = 0.0, tiefe: float =
 
 
 def kreis_zeichnen(z: Zeichenlauf, f: Rect) -> None:
+    """Kreis-, Ring- und Verbunddiagramme in die Fläche zeichnen."""
     v, b = z.v, z.b
     art, kat = v["art"], v["kat"]
     werte = [max(0.0, w) for w in v["reihen"][list(v["reihen"])[0]]]

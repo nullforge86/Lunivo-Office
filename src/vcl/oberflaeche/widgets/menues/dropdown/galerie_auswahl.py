@@ -26,12 +26,14 @@ from vcl.oberflaeche.widgets.menues.dropdown.menue_liste import MenueListe
 
 
 class _Kachel(QWidget):
+    """Kachel einer Galerie."""
     klick = Signal(str)
     darueber = Signal(str)
     weg = Signal()
     kontext = Signal(str, object)
 
     def __init__(self, schluessel: str, name: str, probe: str, schrift: QFont, farbe: str | None, groesse: QSize, aktuell: bool, tipp: str):
+        """Baut _Kachel auf."""
         super().__init__()
         self.schluessel, self.name, self.probe, self.farbe, self.aktuell = schluessel, name, probe, farbe, aktuell
         self.setFixedSize(groesse)
@@ -44,19 +46,24 @@ class _Kachel(QWidget):
         self._ueber = False
 
     def enterEvent(self, e):
+        """Reagiert, wenn die Maus das Widget betritt."""
         self._ueber = True; self.update(); self.darueber.emit(self.schluessel)
 
     def leaveEvent(self, e):
+        """Reagiert, wenn die Maus das Widget verlässt."""
         self._ueber = False; self.update(); self.weg.emit()
 
     def contextMenuEvent(self, e):
+        """Öffnet das Kontextmenü."""
         self.kontext.emit(self.schluessel, e.globalPos())
 
     def mouseReleaseEvent(self, e):
+        """Reagiert auf das Loslassen einer Maustaste."""
         if e.button() == Qt.LeftButton and self.rect().contains(e.position().toPoint()):
             self.klick.emit(self.schluessel)
 
     def paintEvent(self, _e):
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         r = QRectF(self.rect()).adjusted(DROPDOWN_INNEN_GALERIE, DROPDOWN_INNEN_GALERIE, -DROPDOWN_INNEN_GALERIE, -DROPDOWN_INNEN_GALERIE)
@@ -84,6 +91,7 @@ class GalerieAuswahl(MenueListe):
     kontext = Signal(str, object)            # Rechtsklick auf eine Kachel: Schlüssel, Bildschirmposition
 
     def __init__(self, parent=None, *, titel: str = "", spalten: int = 4, kachel: QSize = QSize(*GROESSE_GALERIE_KACHEL), zeilen_sichtbar: int = 6):
+        """Baut GalerieAuswahl auf."""
         super().__init__(parent)
         self._spalten, self._kachel, self._zeilen = spalten, kachel, zeilen_sichtbar
         self._n = 0
@@ -106,6 +114,7 @@ class GalerieAuswahl(MenueListe):
 
     def kachel(self, schluessel: str, name: str, schrift: QFont, *, probe: str = "AaBbCcD", farbe: str | None = None,
                aktuell: bool = False, tipp: str = "") -> None:
+        """Kachel anlegen."""
         k = _Kachel(schluessel, name, probe, schrift, farbe, self._kachel, aktuell, tipp)
         k.klick.connect(lambda s: (self.gewaehlt.emit(s), self.close()))
         k.darueber.connect(self.ueberfahren.emit); k.weg.connect(self.verlassen.emit); k.kontext.connect(self.kontext.emit)
@@ -140,4 +149,5 @@ class GalerieAuswahl(MenueListe):
 
     @staticmethod
     def _haken_symbol() -> QIcon:
+        """Häkchensymbol."""
         return symbole.symbolbild("check", ICON_GROSS)

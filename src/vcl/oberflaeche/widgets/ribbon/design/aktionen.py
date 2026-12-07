@@ -7,6 +7,7 @@ import vcl.oberflaeche.rendering.formen.bildbearbeitung as BL
 
 
 class DesignAktionen:
+    """Bedienaktionen des Reiters „Entwurf“."""
     def designSetzen(self, k=None, name="Lunivo"):
         """Design: Schrift der Überschriften und des Textes, Farbe der Überschriften — für das ganze Dokument (ein Schritt)."""
         if self.ed and name in D_designs():
@@ -14,14 +15,17 @@ class DesignAktionen:
             self.ed.design_anwenden(d["text"], d["kopf"], d["farbe"])
 
     def farbschemaSetzen(self, k=None, name="Lunivo"):
+        """Bedienaktion »farbschema Setzen«."""
         if self.ed and name in farbschemen():
             self.ed.design_anwenden(None, None, ueberschrift_farbe(name))
 
     def _farbe_eigen(self):
+        """Eigene Überschriftenfarbe wählen."""
         if self.ed and (c := weitere_farben(self.w, titel="Farbe der Überschriften")) is not None:
             self.ed.design_anwenden(None, None, c.name())
 
     def schriftpaarSetzen(self, k=None, name="Lunivo"):
+        """Bedienaktion »schriftpaar Setzen«."""
         if self.ed and name in schriftpaare():
             kopf, text = schriftpaare()[name]
             self.ed.design_anwenden(text, kopf, None)
@@ -36,10 +40,18 @@ class DesignAktionen:
         elif not BL.fx_alle(self.ed, effekte()[name]):
             self.w.statusBar().showMessage("Effekte gelten für Formen und frei liegende Bilder — im Dokument gibt es keine.", 5000)
 
-    def designs(self, k=None): self._popup(self.menue_designsKlappe())
+    def designs(self, k=None):
+        """Bedienaktion »designs«."""
+        self._popup(self.menue_designsKlappe())
 
-    def farbschema(self, k=None): self._popup(self.menue_farbenKlappe())
+    def farbschema(self, k=None):
+        """Bedienaktion »farbschema«."""
+        self._popup(self.menue_farbenKlappe())
 
-    def designSchriften(self, k=None): self._popup(self.menue_schriftartenKlappe())
+    def designSchriften(self, k=None):
+        """Bedienaktion »design Schriften«."""
+        self._popup(self.menue_schriftartenKlappe())
 
-    def designEffekte(self, k=None): self._popup(self.menue_effekteKlappe())
+    def designEffekte(self, k=None):
+        """Bedienaktion »design Effekte«."""
+        self._popup(self.menue_effekteKlappe())

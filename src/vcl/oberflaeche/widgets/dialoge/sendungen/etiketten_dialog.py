@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.dialoge.sendungen.dialog_hilfen import hinweis, ok_
 
 
 class EtikettenDialog(PanelFaehig, QDialog):
+    """Dialog für Etiketten."""
     def __init__(self, parent):
+        """Baut EtikettenDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Etiketten")
         f = FormularGitter(self)

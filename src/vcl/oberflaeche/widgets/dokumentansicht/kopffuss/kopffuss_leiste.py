@@ -19,6 +19,7 @@ class KopfFussLeiste(QWidget):
     """``bearbeiter``: der ``KopfFussBearbeiter``, den die Klappen aufrufen."""
 
     def __init__(self, eltern: QWidget, bearbeiter):
+        """Baut KopfFussLeiste auf."""
         super().__init__(eltern)
         zeile = reihe("eng", self)
         self.knopf = {}
@@ -42,6 +43,7 @@ class KopfFussLeiste(QWidget):
         panel = SeitenzahlPanel(eltern)
 
         def zeigen():
+            """Panel mit den aktuellen Werten zeigen."""
             zeile = bearbeiter.hf()
             panel.ort_setzen(bearbeiter.zone)
             panel.stand_setzen(zeile.text, bearbeiter.seitenzahlenformat(), zeile.align)

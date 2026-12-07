@@ -12,7 +12,9 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 
 
 class TextmarkeDialog(PanelFaehig, QDialog):
+    """Dialog Textmarke."""
     def __init__(self, parent, verweise):
+        """Baut TextmarkeDialog auf."""
         super().__init__(parent)
         self.verweise = verweise
         self.setWindowTitle("Textmarke")
@@ -29,11 +31,13 @@ class TextmarkeDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _fuellen(self):
+        """Textmarken auflisten."""
         self.liste.clear()
         for name in self.verweise.lesezeichen_namen():
             self.liste.addItem(name)
 
     def _add(self):
+        """Textmarke hinzufügen."""
         n = self.name.text().strip()
         if not self.verweise.lesezeichen_name_gueltig(n):
             QMessageBox.information(self, "Textmarke", "Der Name muss mit einem Buchstaben beginnen und darf nur Buchstaben, Ziffern und _ enthalten.")
@@ -44,11 +48,13 @@ class TextmarkeDialog(PanelFaehig, QDialog):
         self._fuellen()
 
     def _del(self):
+        """Textmarke löschen."""
         it = self.liste.currentItem()
         if it:
             self.verweise.lesezeichen_loeschen(it.text()); self._fuellen()
 
     def _gehe(self):
+        """Zur Textmarke springen."""
         it = self.liste.currentItem()
         if it:
             self.verweise.lesezeichen_gehe(it.text())

@@ -31,10 +31,12 @@ class LunivoSeiten:
 
     # ================= Nur bei Lunivo =================
     def _ki(self, titel):
+        """Seite KI."""
         return KiSeite(self, titel).bauen()
 
 
     def _gedaechtnis(self, titel):
+        """Seite Gelerntes."""
         from PySide6.QtWidgets import QListWidget
         p = _Seite(self.w, titel)
         g = self.w.assistant.gelernt
@@ -48,6 +50,7 @@ class LunivoSeiten:
         liste = QListWidget(); liste.setMinimumHeight(HOEHE_VORSCHAU_KLEIN); liste.setAccessibleName(_t("optionen.lunivo.gelernte_schreibweisen"))
 
         def fuellen():
+            """Gelerntes anzeigen."""
             d = g.daten
             lab.setText(_t("optionen.lunivo.0_eigene_schreibweisen_1_woerter_in_ruhe").format(len(d['woerter']), len(d['inRuhe'])))
             liste.clear()
@@ -60,6 +63,7 @@ class LunivoSeiten:
         eb = knopf("standard", _t("optionen.lunivo.markierten_eintrag_entfernen"))
 
         def eintrag_weg():
+            """Gewählten Eintrag entfernen."""
             it = liste.currentItem()
             if not it:
                 return
@@ -72,11 +76,13 @@ class LunivoSeiten:
         eb.clicked.connect(eintrag_weg)
 
         def weg():
+            """Alles Gelernte nach Rückfrage vergessen."""
             if QMessageBox.question(self, _t("optionen.lunivo.vergessen"), _t("optionen.lunivo.wirklich_alles_gelernte_loeschen")) == QMessageBox.Yes:
                 g.vergessen(); fuellen(); self.w.assistant.pruefen(voll=True)
         vergessen.clicked.connect(weg)
 
         def sichern():
+            """Gelerntes in eine Datei sichern."""
             pfad, _ = Dateifenster.getSaveFileName(self, _t("optionen.lunivo.gelerntes_sichern"), "gelernt.json", _t("optionen.lunivo.json_json"))
             if pfad:
                 try:
@@ -86,6 +92,7 @@ class LunivoSeiten:
                     QMessageBox.warning(self, _t("optionen.lunivo.sichern"), _t("optionen.lunivo.die_sicherung_wurde_nicht_angelegt_grund").format(ex))
 
         def einspielen():
+            """Gelerntes aus einer Datei laden."""
             pfad, _ = Dateifenster.getOpenFileName(self, _t("optionen.lunivo.gelerntes_einspielen"), "", _t("optionen.lunivo.json_json"))
             if not pfad:
                 return
@@ -111,9 +118,11 @@ class LunivoSeiten:
 
 
     def _erweitert(self, titel):
+        """Seite Erweitert."""
         p = _Seite(self.w, titel)
 
         def groesse(pfad) -> str:
+            """Größe eines Ordners als Text."""
             gesamt = 0
             if pfad and os.path.exists(pfad):
                 if os.path.isfile(pfad):

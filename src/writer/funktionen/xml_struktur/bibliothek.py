@@ -11,16 +11,19 @@ from framework.befehle import bearbeiten as _befehle
 
 @dataclass(frozen=True)
 class Schema:
+    """XML-Schema der Bibliothek mit Adresse, Pfad und Alias."""
     uri: str
     pfad: str = ""
     alias: str = ""
 
     @property
     def anzeige(self) -> str:
+        """Anzeigename: Alias, sonst die Adresse."""
         return self.alias or self.uri
 
 
 def laden(text: str) -> tuple[Schema, ...]:
+    """Bibliothek aus dem gespeicherten Text lesen."""
     try:
         daten = json.loads(text or "[]")
         return tuple(Schema(str(d["uri"]), str(d.get("pfad", "")), str(d.get("alias", ""))) for d in daten if d.get("uri"))
@@ -29,6 +32,7 @@ def laden(text: str) -> tuple[Schema, ...]:
 
 
 def als_text(bibliothek: tuple[Schema, ...]) -> str:
+    """Bibliothek als Text speichern."""
     return json.dumps([dataclasses.asdict(s) for s in bibliothek], ensure_ascii=False)
 
 
@@ -45,10 +49,12 @@ def hinzufuegen(bibliothek: tuple[Schema, ...], pfad: str) -> tuple[tuple[Schema
 
 
 def entfernen(bibliothek: tuple[Schema, ...], uri: str) -> tuple[Schema, ...]:
+    """Schema mit der Adresse entfernen."""
     return tuple(s for s in bibliothek if s.uri != uri)
 
 
 def umbenennen(bibliothek: tuple[Schema, ...], uri: str, alias: str) -> tuple[Schema, ...]:
+    """Alias des Schemas ändern."""
     return tuple(dataclasses.replace(s, alias=alias.strip()) if s.uri == uri else s for s in bibliothek)
 
 

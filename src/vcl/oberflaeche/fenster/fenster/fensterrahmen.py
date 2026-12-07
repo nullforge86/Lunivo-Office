@@ -19,6 +19,7 @@ class RahmenlosBaustein:
         self.setWindowFlag(Qt.FramelessWindowHint, True)
 
     def _rahmenlos_einbauen(self, leiste: QWidget, reiter: QWidget) -> None:
+        """Eigene Fensterknöpfe und Ziehflächen einbauen."""
         self.fensterpunkte = Fensterpunkte(self)
         leiste.layout().addWidget(self.fensterpunkte)           # ganz rechts, hinter dem Dehnungsraum
         leiste.installEventFilter(ZiehFilter(self, leiste, leiste))
@@ -27,6 +28,7 @@ class RahmenlosBaustein:
         QApplication.instance().installEventFilter(self._kantenfilter)
 
     def changeEvent(self, ev) -> None:
+        """Reagiert auf Zustandsänderungen wie Design oder Aktivierung."""
         super().changeEvent(ev)
         if ev.type() in (QEvent.ActivationChange, QEvent.WindowStateChange) and hasattr(self, "fensterpunkte"):
             self.fensterpunkte.update()

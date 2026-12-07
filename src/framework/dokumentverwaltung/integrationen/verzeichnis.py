@@ -25,6 +25,7 @@ ARTEN = {
 
 @dataclass(frozen=True)
 class Integration:
+    """Eine Anbindung (zum Beispiel LanguageTool) mit Name, Zustand und Hinweis."""
     schluessel: str
     name: str
     art: str
@@ -34,6 +35,7 @@ class Integration:
 
 
 def _languagetool(_k: dict) -> tuple[str, str]:
+    """Zustand und Hinweis zu LanguageTool."""
     st = LT.status()
     if st.art == "eigen":
         return "läuft (eigener Prozess)", f"Text geht nur an 127.0.0.1:{st.port}, den Prozess von Lunivo"
@@ -43,12 +45,14 @@ def _languagetool(_k: dict) -> tuple[str, str]:
 
 
 def _vorlesen(_k: dict) -> tuple[str, str]:
+    """Zustand und Hinweis zum Vorlesen."""
     if vorlesen.verfuegbar():
         return "bereit", "Text bleibt auf diesem Rechner"
     return ("nicht eingerichtet" if sprachausgabe.LINUX else "auf diesem System nicht unterstützt"), "Text bleibt auf diesem Rechner"
 
 
 def _argos(_k: dict) -> tuple[str, str]:
+    """Zustand und Hinweis zur Übersetzung mit Argos."""
     from importlib.util import find_spec
     try:
         da = find_spec("argostranslate") is not None
@@ -58,6 +62,7 @@ def _argos(_k: dict) -> tuple[str, str]:
 
 
 def _ki(k: dict) -> tuple[str, str]:
+    """Zustand und Hinweis zur KI."""
     ki = k.get("ki")
     if ki is None:
         return "nicht verbunden", "–"
@@ -69,6 +74,7 @@ def _ki(k: dict) -> tuple[str, str]:
 
 
 def _mcp(k: dict) -> tuple[str, str]:
+    """Zustand und Hinweis zu den MCP-Servern."""
     ki = k.get("ki")
     n = len([m for m in (ki.k.mcp_server() if ki else ()) if m.an])
     return (f"{n} Server eingetragen" if n else "keine Server"), "Start und jeder Werkzeugaufruf werden einzeln gefragt"

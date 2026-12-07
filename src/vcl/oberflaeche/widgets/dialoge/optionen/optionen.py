@@ -52,6 +52,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def __init__(self, fenster, seite: str | None = None):
+        """Baut OptionenAnsicht auf."""
         super().__init__()
         self.w = fenster
         self.setObjectName("optAnsicht")
@@ -113,6 +114,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def eventFilter(self, obj, ev):
+        """Fängt Ereignisse der überwachten Objekte ab."""
         if obj is self.suche:
             if ev.type() == QEvent.KeyPress and ev.key() == Qt.Key_Down and self.treffer.count():
                 self.treffer.setFocus(); self.treffer.setCurrentRow(0)
@@ -130,6 +132,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def _erklaere(self, name: str) -> None:
+        """Erklärung zur Einstellung anzeigen."""
         satz = _erklaerung(name)
         self.erklaerzeile.setText(f"{name} — {satz}" if satz else ERKLAERUNG_LEER)
 
@@ -150,6 +153,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
     # ---- Suche: findet jede Einstellung, auch die eingeklappten, und springt hin --------------------------------------------------------
     def _index_bauen(self) -> None:
+        """Suchindex über alle Seiten aufbauen."""
         for key, titel, _b in self.seiten:
             seite = self.stapel.widget(self.knoten[key].data(0, Qt.UserRole + 1))
             gesehen: set[str] = set()
@@ -163,6 +167,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def _suchen(self, q: str) -> None:
+        """Einstellungen durchsuchen."""
         q = q.strip().lower()
         self.treffer.clear()
         if not q:
@@ -180,6 +185,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def _springe(self, it: QListWidgetItem) -> None:
+        """Zum Suchtreffer springen."""
         ziel = it.data(Qt.UserRole)
         if not ziel:
             return
@@ -192,6 +198,7 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
             p = p.parentWidget()
 
         def zeigen():
+            """Treffer in den sichtbaren Bereich rollen."""
             self.scroll.ensureWidgetVisible(w, 0, 60)
             fokus = w if w.focusPolicy() != Qt.NoFocus else next((c for c in w.findChildren(QWidget) if c.focusPolicy() != Qt.NoFocus), None)
             if fokus is not None:
@@ -206,12 +213,14 @@ class OptionenAnsicht(LesenSeiten, AnsichtSeiten, DateiSeiten, BefehleSeiten, Lu
 
 
     def _band_jetzt(self, *_a) -> None:
+        """Menüband neu aufbauen, wenn vorgemerkt."""
         if getattr(self, "_band_neu", False):
             self._band_neu = False
             QTimer.singleShot(0, self.w.neu_bauen_band)
 
 
     def hideEvent(self, ev):
+        """Räumt beim Ausblenden auf."""
         self._band_jetzt()
         super().hideEvent(ev)
 
@@ -220,6 +229,7 @@ class OptionenDialog(QDialog):
     """Die Optionen als eigenes Fenster (für Aufrufe außerhalb der Datei-Ansicht); gleicher Inhalt wie `OptionenAnsicht`."""
 
     def __init__(self, fenster, seite: str | None = None):
+        """Baut OptionenDialog auf."""
         super().__init__(fenster)
         self.setWindowTitle(_t("optionen.rahmen.optionen"))
         self.resize(*GROESSE_FENSTER_OPTIONEN)

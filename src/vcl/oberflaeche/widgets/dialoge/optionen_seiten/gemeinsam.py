@@ -40,6 +40,7 @@ class _Seite(QWidget):
     """Eine Optionenseite: Gruppen mit Zeilen; Werte stehen sofort in den Einstellungen.
     Mit leerem ``titel`` ist sie ein Einbau in eine andere Seite oder ein Fenster: ohne Überschrift und ohne Rand."""
     def __init__(self, fenster, titel: str, offen: list[str] | None = None):
+        """Baut _Seite auf."""
         super().__init__()
         self.w = fenster
         self.s = fenster.settings
@@ -54,6 +55,7 @@ class _Seite(QWidget):
         self._offen = offen or []
 
     def gruppe(self, name: str) -> _Karte:
+        """Benannte Gruppe anlegen."""
         g = gruppe(name.upper(), karte=True)
         g.setProperty("optName", name)
         f = _Karte(g)
@@ -69,6 +71,7 @@ class _Seite(QWidget):
         return e
 
     def unter(self, e: EinklappGruppe, name: str = "") -> _Karte:
+        """Untergruppe anlegen."""
         g = gruppe(name.upper(), karte=True)
         g.setProperty("optName", name)
         f = _Karte(g)
@@ -77,12 +80,14 @@ class _Seite(QWidget):
         return f
 
     def haken(self, f, key, text, std, wirkt=None):
+        """Haken anlegen, der eine Einstellung speichert."""
         c = haken_baustein("standard", text)
         c.setProperty("optName", text)
         c.setMinimumHeight(MIN_HOEHE)
         c.setChecked(self.s.get_bool(key, std))
 
         def geaendert(on):
+            """Wert speichern und anwenden."""
             self.s.set(key, on)
             if wirkt:
                 wirkt(on)
@@ -107,11 +112,13 @@ class _Seite(QWidget):
         f.addRow(zeile)
 
     def auswahl(self, f, key, label, werte: list[str], std, wirkt=None):
+        """Auswahlfeld anlegen, das eine Einstellung speichert."""
         c = Auswahlfeld()
         c.addItems(werte)
         c.setCurrentText(str(self.s.get(key, std)))
 
         def geaendert(t):
+            """Wert speichern und anwenden."""
             self.s.set(key, t)
             if wirkt:
                 wirkt(t)
@@ -128,6 +135,7 @@ class _Seite(QWidget):
         c.setCurrentIndex(max(0, c.findData(aktuell)))
 
         def geaendert(_i):
+            """Wert speichern und anwenden."""
             self.s.set(key, c.currentData())
             if wirkt:
                 wirkt(c.currentData())
@@ -146,6 +154,7 @@ class _Seite(QWidget):
         return c
 
     def eingabe(self, key: str, platzhalter: str) -> QLineEdit:
+        """Textfeld für eine Einstellung."""
         e = zeilenfeld("frei", str(self.s.get(key, "")))
         e.setPlaceholderText(platzhalter)
         e.setProperty("optName", platzhalter)
@@ -170,6 +179,7 @@ class _Seite(QWidget):
         k = knopf_baustein("standard", _t("optionen.gemeinsam.waehlen"))
 
         def waehle():
+            """Ordner auswählen."""
             ordner = Dateifenster.getExistingDirectory(self, text, e.text() or os.path.expanduser("~"))
             if ordner:
                 e.setText(ordner)
@@ -188,6 +198,7 @@ class _Seite(QWidget):
         c.setCurrentIndex(min(range(len(eintraege)), key=lambda i: abs(eintraege[i][1] - akt)))
 
         def geaendert(_i):
+            """Wert speichern und anwenden."""
             self.s.set(key, c.currentData())
             if wirkt:
                 wirkt(c.currentData())
@@ -196,6 +207,7 @@ class _Seite(QWidget):
         return c
 
     def zahl(self, f, key, label, lo, hi, std, einheit="", dezimal=0, wirkt=None):
+        """Zahlenfeld, das eine Einstellung speichert."""
         c = QDoubleSpinBox() if dezimal else QSpinBox()
         c.setRange(lo, hi)
         if dezimal:
@@ -204,6 +216,7 @@ class _Seite(QWidget):
         c.setValue(float(self.s.get(key, std)) if dezimal else self.s.get_int(key, std))
 
         def geaendert(v):
+            """Wert speichern und anwenden."""
             self.s.set(key, v)
             if wirkt:
                 wirkt(v)
@@ -212,6 +225,7 @@ class _Seite(QWidget):
         return c
 
     def zeile(self, f, text: str):
+        """Umbrechende Textzeile hinzufügen."""
         l = QLabel(text)
         l.setWordWrap(True)
         l.setTextInteractionFlags(Qt.TextSelectableByMouse)
@@ -219,6 +233,7 @@ class _Seite(QWidget):
         return l
 
     def hinweis(self, text: str):
+        """Hinweistext hinzufügen."""
         l = text_label(text)
         _rolle(l, "text")
         self.lay.addWidget(l)
@@ -235,6 +250,7 @@ class _Seite(QWidget):
         return c
 
     def abschluss(self):
+        """Aufbau der Seite abschließen."""
         for k in self.karten:
             k.ende()
         if self._offen:
@@ -252,6 +268,7 @@ class _Karte(FormularGitter):
     zeilenabstand = ABSTAND_NORMAL
 
     def __init__(self, eltern):
+        """Baut _Karte auf."""
         super().__init__(eltern)
         raender(self, "gruppe")
         self._offen = None                                  # Zeile mit einem Haken, in die noch ein zweiter passt
@@ -265,6 +282,7 @@ class _Karte(FormularGitter):
             l.setMinimumWidth(breite)
 
     def addRow(self, *args):
+        """Zeile in die Karte einfügen."""
         if len(args) == 2 and isinstance(args[0], str) and isinstance(args[1], QWidget):
             self._offen = None
             zeile = QWidget(); zeile.setObjectName("optPaar")

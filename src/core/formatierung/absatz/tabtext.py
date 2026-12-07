@@ -8,10 +8,12 @@ TAB_ARTEN: tuple[str, ...] = ("links", "mitte", "rechts", "dezimal")
 
 
 def tabs_als_text(stopps) -> str:
+    """Tabstopps als Text für die Speicherung."""
     return ";".join(f"{m:g}:{a}:{f}" for m, a, f in stopps)
 
 
 def tabs_aus_text(text: str | None) -> list[tuple[float, str, str]]:
+    """Tabstopps aus gespeichertem Text."""
     aus = []
     for teil in (text or "").split(";"):
         try:

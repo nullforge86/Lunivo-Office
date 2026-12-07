@@ -17,11 +17,13 @@ _KOELN_VORBEREITUNG = (('Ä', 'A'), ('Ö', 'O'), ('Ü', 'U'), ('ß', 'SS'), ('QU
 
 
 def de_schluessel(wort):
+    """Grober Schlüssel eines deutschen Wortes mit zusammengefassten ähnlichen Buchstaben."""
     grob = ''.join(DE_ERSATZ.get(c, c) for c in wort)
     return (grob, wort)
 
 
 def ist_teilfolge(kurz, lang):
+    """Wahr, wenn ``kurz`` in ``lang`` in gleicher Reihenfolge vorkommt (Buchstaben dürfen fehlen)."""
     i = 0
     for c in lang:
         if i < len(kurz) and kurz[i] == c:
@@ -30,6 +32,7 @@ def ist_teilfolge(kurz, lang):
 
 
 def gleicher_anfang(a, b):
+    """Länge des gemeinsamen Wortanfangs."""
     i = 0
     while i < len(a) and i < len(b) and a[i] == b[i]:
         i += 1
@@ -37,6 +40,7 @@ def gleicher_anfang(a, b):
 
 
 def abstand(a, b):
+    """Editierabstand zweier Wörter."""
     if a == b:
         return 0
     m, n = len(a), len(b)
@@ -56,10 +60,12 @@ def abstand(a, b):
 
 
 def _in(zeichen, menge):
+    """Wahr, wenn das Zeichen in der Menge vorkommt."""
     return bool(zeichen) and zeichen in menge
 
 
 def _code_c(i, vor, nach):
+    """Kölner-Phonetik-Code für C je nach Stellung."""
     if i == 0:
         return '4' if _in(nach, 'AHKLOQRUX') else '8'
     if _in(vor, 'SZ'):
@@ -83,6 +89,7 @@ def _koeln_code(c, i, vor, nach):
 
 
 def koelner_phonetik(wort):
+    """Kölner-Phonetik-Code eines Wortes; gleich klingende Wörter erhalten gleiche Codes."""
     w = str(wort).upper()
     for alt, neu in _KOELN_VORBEREITUNG:
         w = w.replace(alt, neu)

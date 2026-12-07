@@ -9,6 +9,7 @@ from writer.werte import eigene_kopie
 
 @cache
 def paper_mm():
+    """Liefert paper mm als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_paper_mm())
 
 

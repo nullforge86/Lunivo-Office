@@ -41,6 +41,7 @@ _REST = re.compile(r"(Seite\s*)?\{PAGE\}(\s*(von|/)\s*\{PAGES\})?|-\s*\{PAGE\}\s
 
 
 def _ohne_zahl(text: str) -> str:
+    """Text ohne Seitenzahlplatzhalter."""
     return re.sub(r"\s{2,}", " ", _REST.sub("", text)).strip()
 
 
@@ -136,6 +137,7 @@ def nummer(n: int, page: PageSettings | None = None, kapitel: str = "") -> str:
 
 
 def text(vorlage: str, n: int, gesamt: int, page: PageSettings | None = None, kapitel: str = "") -> str:
+    """Text einer Kopf- oder Fußzeile mit eingesetzter Seitenzahl und Seitenanzahl."""
     return vorlage.replace("{PAGES}", str(gesamt)).replace("{PAGE}", nummer(n, page, kapitel))
 
 

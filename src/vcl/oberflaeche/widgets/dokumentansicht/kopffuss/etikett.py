@@ -10,27 +10,33 @@ from vcl.oberflaeche.widgets.bausteine.farben import KOPFFUSS_ETIKETT_GRUND, KOP
 
 
 class KopfFussEtikett(QWidget):
+    """Etikett „Kopfzeile“ bzw. „Fußzeile“."""
     def __init__(self, text: str, eltern: QWidget):
+        """Baut KopfFussEtikett auf."""
         super().__init__(eltern)
         self._text = ""
         self.setAttribute(Qt.WA_TransparentForMouseEvents)
         self.text_setzen(text)
 
     def text(self) -> str:
+        """Beschriftung."""
         return self._text
 
     def text_setzen(self, text: str) -> None:
+        """Beschriftung setzen."""
         self._text = text
         self.setAccessibleName(text)
         self.resize(self.sizeHint())
         self.update()
 
     def sizeHint(self) -> QSize:
+        """Bevorzugte Größe."""
         waagerecht, senkrecht = KOPFFUSS_ETIKETT_INNENRAND
         m = self.fontMetrics()
         return QSize(m.horizontalAdvance(self._text) + waagerecht + waagerecht, m.height() + senkrecht + senkrecht)
 
     def paintEvent(self, _ev) -> None:
+        """Zeichnet das Widget."""
         p = QPainter(self)
         p.setRenderHint(QPainter.Antialiasing)
         flaeche = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)

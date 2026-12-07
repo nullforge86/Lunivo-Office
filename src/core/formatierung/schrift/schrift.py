@@ -16,6 +16,7 @@ PX_JE_PT = 96.0 / 72.0
 
 @dataclass
 class Schrift:
+    """Geladene Schrift mit HarfBuzz-Schrift, Einheiten pro Em und Maßen."""
     hb_font: hb.Font
     upem: int
     ascent: float

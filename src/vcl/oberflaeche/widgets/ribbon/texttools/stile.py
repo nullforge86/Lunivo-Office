@@ -14,16 +14,19 @@ from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
 
 
 class TextToolsStile:
+    """Befehle „Stile“ des Reiters „Textwerkzeuge“."""
     def ttStil(self, nr: int):
         """WordArt-Formatvorlage (0–14) auf das markierte WordArt anwenden; die Textfüllung, Kontur und Effekte setzen sich neu."""
         self._wa_set(vorlage=int(nr), fuell=None, kontur=None, kontur_breite=None, effekt=None)
 
     def galerie_ttWordartStile(self):
+        """Galerie der WordArt-Stile."""
         kacheln = [(wordart_vorlagen()[i][0], self._wa_kachel(i), lambda i=i: self.ttStil(i)) for i in WA_STILKACHELN]
         return {"kacheln": kacheln, "menue": self.menue_ttStile(), "name": "WordArt-Stile"}
 
     @staticmethod
     def _wa_kachel(i: int) -> QPixmap:
+        """Kachel eines WordArt-Stils."""
         pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))              # heller Kachelgrund: auch das schwarze „A“ ist im dunklen Thema zu sehen
         img = WE.wordart_bild("A", vorlage=i, pt=80).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
@@ -44,11 +47,13 @@ class TextToolsStile:
         return m
 
     def menue_ttTextfuellung(self):
+        """Klappe „Textfüllung“."""
         m = FarbPalette(self.w, keine_text="Keine Füllung", titel="Textfüllung")
         m.gewaehlt.connect(lambda c: self._wa_set(fuell=c.name() if c is not None else ""))
         return m
 
     def menue_ttTextkontur(self):
+        """Klappe „Textkontur“."""
         m = FarbPalette(self.w, keine_text="Keine Kontur", titel="Textkontur")
         m.gewaehlt.connect(lambda c: self._wa_set(kontur=c.name() if c is not None else "", **({} if c is None else {"kontur_breite": self._wa().get("kontur_breite") or 1.5})))
         m.addSeparator()
@@ -58,9 +63,11 @@ class TextToolsStile:
         return m
 
     def menue_ttTexteffekte(self):
+        """Klappe „Texteffekte“."""
         return self._effekt_menue(lambda **t: self._wa_effekt(**t), "effekt")
 
     def _wa_effekt(self, **teile):
+        """Texteffekt setzen."""
         alt = dict(self._wa().get("effekt") or {})
         for k, v in teile.items():
             if v is None:
@@ -74,6 +81,7 @@ class TextToolsStile:
         m = MenueListe()
 
         def untermenue(titel, keine):
+            """Untermenü eines Effekts."""
             u = VoreinstellungMenue(m, keine=keine); u.setTitle(titel); m.addMenu(u)
             return u
         sc = untermenue("Schatten", ("Kein Schatten", textfx.voreinstellung_icon({})))

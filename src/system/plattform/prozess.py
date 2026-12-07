@@ -28,6 +28,7 @@ def starten(args: list[str], **kw) -> subprocess.Popen:
 
 
 def _signal(p: subprocess.Popen, hart: bool) -> None:
+    """Prozess beenden: freundlich oder, bei ``hart``, mit Gewalt."""
     try:
         if os.name == "nt":
             p.kill() if hart else p.terminate()

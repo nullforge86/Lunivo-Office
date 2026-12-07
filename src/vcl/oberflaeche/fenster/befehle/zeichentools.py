@@ -16,36 +16,45 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe, VoreinstellungMe
 
 class ZeichenToolsBefehle:
     # ---- Zeichentools (Kontext-Reiter für frei positionierte Bilder und Formen) --------------------------------------------------
+    """Befehle des Reiters Zeichentools."""
     def _zeichen(self):
         """(Editor, Ziel) des markierten Bildes oder (Editor, None)."""
         e = self.ed
         return (e, BL.bildlayout_ziel(e)) if e else (None, None)
 
     def _zeichen_edit(self):
+        """Aktueller Editor."""
         return self.ed
 
     def menue_zeichenFormstile(self):
+        """Menü der Formstile."""
         return FreiMenue.formstile(self)
 
     def menue_zeichenFuellung(self):
+        """Menü der Füllung."""
         return FreiMenue.fuell(self)
 
     def menue_zeichenGliederung(self):
+        """Menü der Kontur."""
         return FreiMenue.kontur(self)
 
     # ---- Zustand zum Ausgrauen: die Formfüllung wirkt auf ein Diagramm nicht (dessen Füllung: Diagrammtools und Seitenleiste).
     # Formstile und Gliederung bleiben frei: sie setzen und färben den Rahmen um das Diagramm.
     def kann_klappe_zeichenFuellung(self) -> bool:
+        """Wahr, wenn »klappe zeichen Fuellung« derzeit möglich ist."""
         return bool(self.ed) and self.ed.objekt_art() != "diagramm"
 
     # ---- Die Textknöpfe am Ende der Leiste (Stile voreinstellen, Grafik füllen, Texteffekte) wirken nur auf WordArt und Textfelder, sonst grau.
     def kann_klappe_ttStile(self) -> bool:
+        """Wahr, wenn »klappe tt Stile« derzeit möglich ist."""
         return self.tt_art() is not None
 
     def kann_klappe_ttTextfuellung(self) -> bool:
+        """Wahr, wenn »klappe tt Textfuellung« derzeit möglich ist."""
         return self.tt_art() is not None
 
     def kann_klappe_ttTexteffekte(self) -> bool:
+        """Wahr, wenn »klappe tt Texteffekte« derzeit möglich ist."""
         return self.tt_art() is not None
 
     def menue_zeichenAusrichten(self):
@@ -53,6 +62,7 @@ class ZeichenToolsBefehle:
         return self.menue_ausrichtenKlappe()
 
     def menue_zeichenDrehen(self):
+        """Menü zum Drehen."""
         m = MenueListe()
         m.eintrag("Um 90° nach rechts drehen", lambda: self.zeichenDrehen(None, 90))
         m.eintrag("Um 90° nach links drehen", lambda: self.zeichenDrehen(None, -90))
@@ -60,12 +70,14 @@ class ZeichenToolsBefehle:
         return m
 
     def menue_zeichenEbene(self):
+        """Menü zur Lage vor oder hinter dem Text."""
         m = MenueListe()
         m.eintrag("Vor den Text", lambda: self.zeichenEbene(None, "vor"))
         m.eintrag("Hinter den Text", lambda: self.zeichenEbene(None, "hinter"))
         return m
 
     def zeichenEffekte(self, k=None):
+        """Bedienaktion »zeichen Effekte«."""
         e, z = self._zeichen()
         if z is not None:
             e._frei_effekte()
@@ -91,6 +103,7 @@ class ZeichenToolsBefehle:
         setzen = self._zeichen_effekt_setzen
 
         def untermenue(titel: str, keine: str) -> VoreinstellungMenue:
+            """Untermenü für eine Effektart anlegen."""
             u = VoreinstellungMenue(m, keine=(keine, textfx.form_kachel_icon({}))); u.setTitle(titel); m.addMenu(u)
             return u
         sc = untermenue("Schatten", "Kein Schatten")                         # die Bildchen zeigen die Form selbst mit dem Effekt, nicht ein „A“
@@ -118,6 +131,7 @@ class ZeichenToolsBefehle:
         return m
 
     def zeichenFormatUebertragen(self, k=None):
+        """Bedienaktion »zeichen Format Uebertragen«."""
         e, z = self._zeichen()
         merk = BL.format_merken(z)
         if merk is None:
@@ -127,32 +141,41 @@ class ZeichenToolsBefehle:
         self.w.statusBar().showMessage("Jetzt das Bild anklicken, das dieses Format bekommen soll.", 6000)
 
     def zeichenAusrichten(self, k=None, wie="links"):
+        """Bedienaktion »zeichen Ausrichten«."""
         e, z = self._zeichen()
         BL.ausrichten(e, z, wie)
 
     def zeichenDrehen(self, k=None, grad=90):
+        """Bedienaktion »zeichen Drehen«."""
         e, z = self._zeichen()
         if z is not None and z[0] == "frei":
             BL.frei_aendern(e, z, dreh=0.0) if grad == 0 else BL.objekt_drehen(e, z, float(grad))
 
     def zeichenEbene(self, k=None, wo="vor"):
+        """Bedienaktion »zeichen Ebene«."""
         e, z = self._zeichen()
         BL.ebene(e, z, wo == "vor")
 
-    def zeichenVorn(self, k=None): self.zeichenEbene(None, "vor")
+    def zeichenVorn(self, k=None):
+        """Bedienaktion »zeichen Vorn«."""
+        self.zeichenEbene(None, "vor")
 
-    def zeichenHinten(self, k=None): self.zeichenEbene(None, "hinter")
+    def zeichenHinten(self, k=None):
+        """Bedienaktion »zeichen Hinten«."""
+        self.zeichenEbene(None, "hinter")
 
     # Textumbruch Stil wie in der Vorlage: Liste mit Bildchen (Schlüssel des Popups ``LayoutOptionenObjekt``, Beschriftung der Vorlage)
     UMBRUCH_MENUE = (("textfluss", "Mit Text in Zeile"), ("quadrat", "Quadrat"), ("passend", "Eng"), ("hinter", "Hinter den Text"),
                      ("vor", "Vor den Text"), ("obenunten", "Oben und unten"), ("transparent", "Durch"))
 
     def _zeichen_umbruch_setzen(self, art: str):
+        """Textumbruch des Objekts setzen."""
         e, z = self._zeichen()
         if z is not None:
             BL.anwenden(e, z, {"umbruch": art})
 
     def menue_zeichenUmbruchKlappe(self):
+        """Menü des Textumbruchs."""
         m = MenueListe()
         for art, text in self.UMBRUCH_MENUE:
             m.eintrag(text, lambda a=art: self._zeichen_umbruch_setzen(a), symbol=raster_symbol(umbruch_zeichner(art), QSize(ICON_GROSS, ICON_GROSS)))
@@ -161,15 +184,18 @@ class ZeichenToolsBefehle:
         return m
 
     def zeichenUmbruch(self, k=None):
+        """Bedienaktion »zeichen Umbruch«."""
         e, z = self._zeichen()
         if z is not None:
             e._frei_layout_popup(QCursor.pos())
 
     def zeichenLayout(self, k=None):
+        """Bedienaktion »zeichen Layout«."""
         e, z = self._zeichen()
         if z is not None:
             e.bild_layout_dialog()
 
     def zeichenMasse(self, breite_mm=None, hoehe_mm=None):
+        """Breite und Höhe des Objekts setzen."""
         e, z = self._zeichen()
         BL.masse_setzen(e, z, breite_mm, hoehe_mm)

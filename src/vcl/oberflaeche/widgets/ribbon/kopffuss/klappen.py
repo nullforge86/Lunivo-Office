@@ -9,12 +9,15 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class KopfFussKlappen:
+    """Aufklappmenüs des Reiters „Kopf- und Fußzeile“."""
     def _kf_menue(self, eintraege: tuple) -> MenueListe:
+        """Menü aus Einträgen bauen."""
         m = MenueListe()
         self._kf_fuellen(m, eintraege)
         return m
 
     def _kf_fuellen(self, m: MenueListe, eintraege: tuple) -> None:
+        """Menü mit Einträgen füllen."""
         for e in eintraege:
             bild = symbole.symbolbild(e.symbol, GROESSE_BANDKNOPF_ICON_KLEIN[0]) if e.symbol else None
             if e.ist_trenner:
@@ -24,10 +27,18 @@ class KopfFussKlappen:
             else:
                 m.eintrag(e.text, lambda a=e.aktion: self._kf_aktion(a), symbol=bild, aktiv=e.aktiv)
 
-    def menue_kopfzeileKlappe(self): return self._kf_menue(zone("kopf"))
+    def menue_kopfzeileKlappe(self):
+        """Klappe „Kopfzeile“."""
+        return self._kf_menue(zone("kopf"))
 
-    def menue_fusszeileKlappe(self): return self._kf_menue(zone("fuss"))
+    def menue_fusszeileKlappe(self):
+        """Klappe „Fußzeile“."""
+        return self._kf_menue(zone("fuss"))
 
-    def menue_kfBildKlappe(self): return self._kf_menue(bild_aus_kopffuss_menues())
+    def menue_kfBildKlappe(self):
+        """Klappe „Bild“."""
+        return self._kf_menue(bild_aus_kopffuss_menues())
 
-    def menue_kopfLinieKlappe(self): return linien_menue(self._fw, self.w)
+    def menue_kopfLinieKlappe(self):
+        """Klappe der Trennlinie."""
+        return linien_menue(self._fw, self.w)

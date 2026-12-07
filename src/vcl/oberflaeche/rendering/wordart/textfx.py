@@ -1,3 +1,4 @@
+"""Zeichnet Texteffekte für WordArt."""
 from __future__ import annotations
 import math
 from PySide6.QtCore import QPointF, QRectF, Qt
@@ -39,18 +40,22 @@ def wordart_vorgaben() -> list[tuple[str, dict]]:
 
 
 def hat_effekt(fx: dict | None) -> bool:
+    """Wahr, wenn ein Effekt gesetzt ist."""
     return _wa_hat_effekt(zu_daten(fx))
 
 
 def als_text(fx: dict | None) -> str:
+    """Effekte als Text speichern."""
     return _wa_als_text(zu_daten(fx))
 
 
 def aus_text(text: str | None) -> dict:
+    """Effekte aus gespeichertem Text."""
     return zu_dict(_wa_aus_text(text))
 
 
 def _farbe(hexwert: str, transparenz: float = 0.0) -> QColor:
+    """Farbe mit Transparenz."""
     c = QColor(hexwert or Farbe.SCHWARZ)
     c.setAlphaF(max(0.0, min(1.0, 1.0 - transparenz / 100)))
     return c
@@ -58,6 +63,7 @@ def _farbe(hexwert: str, transparenz: float = 0.0) -> QColor:
 
 # ---- Bausteine -------------------------------------------------------------------------------------------------------------
 def _verlauf(rect: QRectF, v: dict) -> QLinearGradient:
+    """Farbverlauf für das Rechteck."""
     w = math.radians(v.get("winkel", 90))
     mitte = rect.center()
     r = (abs(math.cos(w)) * rect.width() + abs(math.sin(w)) * rect.height()) / 2 or 1.0       # halbe Länge der Verlaufsstrecke durch das Rechteck
@@ -98,11 +104,13 @@ def _weich(p: QPainter, pfad: QPainterPath, farbe: QColor, radius: float) -> Non
 
 
 def _richtung(winkel: float) -> QPointF:
+    """Richtungsvektor zum Winkel."""
     w = math.radians(winkel)
     return QPointF(math.cos(w), math.sin(w))
 
 
 def _helligkeit(c: QColor, f: float) -> QColor:
+    """Farbe aufhellen oder abdunkeln."""
     return c.lighter(int(100 * f)) if f >= 1.0 else c.darker(int(100 / max(f, 0.05)))
 
 
@@ -154,6 +162,7 @@ def kontur_pfade(pfad: QPainterPath, breite: float, form: str, art: str = "einfa
         st = KONTUR_ARTEN.get(art, KONTUR_ARTEN["einfach"])[1]
 
     def strich(w: float, gestrichelt: bool = False, bahn: QPainterPath | None = None) -> QPainterPath:
+        """Pfad für eine Konturlinie der Breite."""
         s = QPainterPathStroker(); s.setWidth(max(0.1, w)); s.setJoinStyle(Qt.RoundJoin)
         s.setCapStyle(Qt.RoundCap if rund or not gestrichelt else Qt.FlatCap)
         if gestrichelt and st != Qt.SolidLine:
@@ -172,6 +181,7 @@ def kontur_pfade(pfad: QPainterPath, breite: float, form: str, art: str = "einfa
 
 
 def _basisname(basis_farbe: QColor | None) -> str:
+    """Farbname der Grundfarbe."""
     return basis_farbe.name() if basis_farbe else Farbe.SCHWARZ
 
 
@@ -192,6 +202,7 @@ def _fx_reflektion(p: QPainter, pfad: QPainterPath, aussen: QPainterPath, r: dic
 
 
 def _tiefe_farbe(basis: QColor, f: float, licht: str) -> QColor:
+    """Farbe der 3D-Tiefe mit Beleuchtung."""
     c = _helligkeit(basis, max(0.3, f))
     if licht == "warm":
         c = QColor(min(255, c.red() + 25), c.green(), max(0, c.blue() - 20))
@@ -237,6 +248,7 @@ def _fx_schatten_aussen(p: QPainter, pfad: QPainterPath, aussen: QPainterPath, s
 
 
 def _fx_leuchten(p: QPainter, pfad: QPainterPath, aussen: QPainterPath, g: dict) -> None:
+    """Leuchteffekt zeichnen."""
     farbe = _farbe(g.get("farbe", Farbe.BLAU), g.get("transparenz", 60))
     p.save(); p.setClipPath(aussen); p.setPen(Qt.NoPen)
     _weich(p, pfad, farbe, g["groesse"] * wordart_px())
@@ -254,6 +266,7 @@ def _fx_fuellung(p: QPainter, pfad: QPainterPath, fx: dict, rect: QRectF) -> Non
 
 
 def _fx_schatten_innen(p: QPainter, pfad: QPainterPath, s: dict, rect: QRectF) -> None:
+    """Innenschatten zeichnen."""
     abst = s.get("abstand", 3) * wordart_px()
     dr = _richtung(s.get("winkel", 45))
     farbe = _farbe(s.get("farbe", Farbe.SCHWARZ), s.get("transparenz", 50))

@@ -26,7 +26,9 @@ HINTER_DEM_TEXT = ("hinter",)
 
 
 class SeitenRenderer:
+    """Zeichnet gesetzte Seiten (Text, Tabellen, Objekte) auf ein Zeichenziel."""
     def __init__(self, engine: TextLayoutEngine):
+        """Seitenzeichner mit Textmesser anlegen."""
         self.engine = engine
 
     def zeichne_seite(self, b: RenderTarget, dok: Dokument, erg: Ergebnis, index: int, zeilennummern_schrift: FontSpec | None = None) -> None:
@@ -38,6 +40,7 @@ class SeitenRenderer:
         inline = self._inline_objekte(dok, erg, seite)
 
         def objekt_zeichner(stil: dict, rect: Rect) -> None:
+            """Inline-Objekt in sein Rechteck zeichnen."""
             o = inline.get(stil.get("objekt"))
             if o is not None:
                 zeichne_objekt(b, dok, o.art, o.breite, o.hoehe, o.ressource, o.daten, rect, self.engine)

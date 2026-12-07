@@ -12,41 +12,49 @@ from writer.werte import eigene_kopie
 
 @cache
 def alt():
+    """Liefert alt als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_alt())
 
 
 @cache
 def beispiel_kategorien():
+    """Liefert beispiel kategorien als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_beispiel_kategorien())
 
 
 @cache
 def beispiel_reihen():
+    """Liefert beispiel reihen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_beispiel_reihen())
 
 
 @cache
 def farben():
+    """Liefert farben als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_farben())
 
 
 @cache
 def kombi_typen():
+    """Liefert kombi typen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_kombi_typen())
 
 
 @cache
 def namen():
+    """Liefert namen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(_fw_namen())
 
 
 @cache
 def typen():
+    """Liefert typen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(typen_aus_diagrammtypen())
 
 
 @cache
 def vorlagen():
+    """Liefert vorlagen als unveränderlichen Wert der darunterliegenden Schicht."""
     return eigene_kopie(vorlagen_aus_diagrammtypen())
 
 

@@ -23,11 +23,13 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class ListenLeiste(QFrame):
+    """Knopfleiste zum Bearbeiten einer Liste."""
     neu_angefordert = Signal()
     bearbeiten_angefordert = Signal()
     entfernen_angefordert = Signal()
 
     def __init__(self, neu_tip: str = "Hinzufügen", min_hoehe: int = HOEHE_LISTE_MITTEL, parent=None):
+        """Baut ListenLeiste auf."""
         super().__init__(parent)
         als_karte(self, "listenleiste")
         v = _spalte("kein", self)
@@ -52,10 +54,12 @@ class ListenLeiste(QFrame):
 
     @staticmethod
     def _knopf(symbol: str, tip: str) -> QToolButton:
+        """Knopf mit Symbol."""
         b = werkzeugknopf("standard", symbol=symbol, tooltip=tip, name=tip, flach=False)
         b.setMinimumSize(BREITE_KNOPF_KLEIN, HOEHE_KNOPF_GROSS); b.setFocusPolicy(Qt.TabFocus)
         return b
 
     def knoepfe_pruefen(self, *_) -> None:
+        """Knöpfe je nach Auswahl aktivieren."""
         an = self.liste.currentRow() >= 0
         self.bearb.setEnabled(an); self.weg.setEnabled(an)

@@ -28,22 +28,27 @@ class Blatt:
 
     @property
     def breite(self) -> float:
+        """Breite des Blattes in Pixeln mit Zoom."""
         return mm_to_px(self.seite.width_mm) * self.zoom
 
     @property
     def hoehe(self) -> float:
+        """Höhe des Blattes in Pixeln mit Zoom."""
         return mm_to_px(self.seite.height_mm) * self.zoom
 
     @property
     def text_links(self) -> float:
+        """Linker Rand der Textfläche im Blattraum."""
         return self.x + mm_to_px(self.seite.margin_left_mm) * self.zoom
 
     @property
     def text_oben(self) -> float:
+        """Oberer Rand der Textfläche, vom oberen Blattrand gemessen."""
         return mm_to_px(self.seite.margin_top_mm) * self.zoom
 
     @property
     def text_hoehe(self) -> float:
+        """Höhe der Textfläche ohne obere und untere Ränder."""
         return mm_to_px(self.seite.height_mm - self.seite.margin_top_mm - self.seite.margin_bottom_mm) * self.zoom
 
     @property
@@ -53,6 +58,7 @@ class Blatt:
 
     @property
     def rechteck(self) -> Rect:
+        """Rechteck des Blattes im Seitenraum."""
         return Rect(self.x, self.oben, self.breite, self.hoehe)
 
 
@@ -68,6 +74,7 @@ class Zelle:
 
 @dataclass
 class _Stand:
+    """Aktuelle Setzstelle: Blatt, Spalte und Höhe innerhalb der Textfläche."""
     blatt: Blatt
     spalte: int
     y: float                          # y innerhalb der Textfläche (vom oberen Rand)
@@ -77,6 +84,7 @@ class _Stand:
 
 @dataclass
 class _Ergebnis:
+    """Ergebnis des Setzens: Rechtecke der Blöcke, ihre Blätter, Anfangsstellen und gesetzte Tabellenzellen."""
     rechtecke: dict = field(default_factory=dict)         # Blocknummer → Rect (Blattraum, Maße ohne Qt)
     block_blatt: dict = field(default_factory=dict)       # Blocknummer → Blattindex, auf dem der Block beginnt
     anfang: dict = field(default_factory=dict)            # Blocknummer → (Blattindex, Spalte, y vom oberen Textrand der Spalte) der ersten Zeile
@@ -93,18 +101,22 @@ class _KoerperPlatz:
     """Der Platz für Absätze und Tabellenzeilen im Seitenfluss: Spalten des Bereichs, Blätter, Seitenwechsel."""
 
     def __init__(self, lauf, bereich: Bereich, stand: _Stand, erg: _Ergebnis):
+        """Platzvergabe für den Textkörper über Blätter und Spalten hinweg anlegen."""
         self.lauf, self.bereich, self.stand, self.erg = lauf, bereich, stand, erg
         self._stelle = None
         self._unten = 0.0
 
     def _spalte(self):
+        """Aktuelle Spalte des Bereichs; hinter der letzten bleibt die letzte gültig."""
         sp = self.bereich.spalten
         return sp[min(self.stand.spalte, len(sp) - 1)]
 
     def breite(self) -> float:
+        """Breite der aktuellen Spalte in Pixeln mit Zoom."""
         return self._spalte().breite * self.lauf.zoom
 
     def links(self) -> float:
+        """Linke Kante der aktuellen Spalte im Blattraum; im Fluss 0."""
         if self.lauf.fluss:
             return 0.0
         return self.stand.blatt.x + mm_to_px(self.bereich.seite.margin_left_mm) * self.lauf.zoom + self._spalte().x * self.lauf.zoom
@@ -117,11 +129,13 @@ class _KoerperPlatz:
         return st.blatt.oben + st.blatt.text_oben
 
     def _hoehe(self) -> float:
+        """Verfügbare Höhe der Spalte; unten bleibt Platz für Fußnoten."""
         if self.lauf.fluss:
             return self.stand.blatt.fluss_hoehe
         return self.stand.blatt.text_hoehe - self.lauf.reserve.get(self.stand.blatt.index, 0.0) * self.lauf.zoom      # unten bleibt Platz für Fußnoten
 
     def abstand(self, a: float, vor: bool) -> None:
+        """Abstand zum vorigen Block einhalten; Abstand unten und oben fallen zusammen, am Spaltenanfang entfällt er."""
         if vor:
             a, self._unten = max(0.0, a - self._unten), 0.0      # Abstand unten und Abstand oben des nächsten Absatzes fallen zusammen: der größere gilt
             if self.stand.leer:                                  # am Anfang einer Spalte oder Seite gilt der Abstand davor nicht
@@ -131,10 +145,12 @@ class _KoerperPlatz:
         self.stand.y += a
 
     def umbruch_vor(self) -> None:
+        """Seitenumbruch erzwingen, wenn auf dem Blatt schon etwas steht."""
         if not self.stand.leer:
             self.stand = self.lauf._neues_blatt(self.erg, self.bereich)
 
     def _weiter(self) -> None:
+        """In die nächste Spalte wechseln oder ein neues Blatt beginnen."""
         if self.stand.spalte + 1 < len(self.bereich.spalten):
             self.stand.spalte, self.stand.y, self.stand.leer = self.stand.spalte + 1, self.stand.y0, True
         else:
@@ -179,9 +195,11 @@ class _KoerperPlatz:
         return self.vergeben(h)[1]
 
     def stelle(self):
+        """Zuletzt vergebene Stelle."""
         return self._stelle
 
     def blatt_index(self) -> int:
+        """Index des aktuellen Blattes."""
         return self.stand.blatt.index
 
 
@@ -189,16 +207,20 @@ class _FreiPlatz:
     """Der Platz in einer Zelle: feste Breite, die Höhe wächst mit dem Inhalt."""
 
     def __init__(self, x: float, y: float, breite: float):
+        """Platzvergabe für einen frei stehenden Bereich (zum Beispiel Textfeld) mit fester Breite anlegen."""
         self.x, self.y0, self.y, self.b = x, y, y, breite
         self._unten = 0.0
 
     def breite(self) -> float:
+        """Breite des freien Bereichs."""
         return self.b
 
     def links(self) -> float:
+        """Linke Kante des freien Bereichs."""
         return self.x
 
     def abstand(self, a: float, vor: bool) -> None:
+        """Abstand zum vorigen Block einhalten; am Bereichsanfang entfällt er."""
         if vor:
             a, self._unten = max(0.0, a - self._unten), 0.0
             if self.y == self.y0:
@@ -208,18 +230,23 @@ class _FreiPlatz:
         self.y += a
 
     def umbruch_vor(self) -> None:
+        """Ein freier Bereich kennt keinen Seitenumbruch; tut nichts."""
         return None
 
     def vergeben(self, h: float) -> tuple[float, float, float]:
+        """Höhe ``h`` vergeben und (x, y, Breite) der vergebenen Stelle liefern."""
         y = self.y
         self.y += h
         return self.x, y, self.b
 
     def zeile_vergeben(self, h: float) -> float:
+        """Zeilenhöhe vergeben und die y-Lage der Zeile liefern."""
         return self.vergeben(h)[1]
 
     def stelle(self):
+        """Freie Bereiche haben keine Seitenstelle; liefert ``None``."""
         return None
 
     def blatt_index(self):
+        """Freie Bereiche gehören zu keinem Blatt; liefert ``None``."""
         return None

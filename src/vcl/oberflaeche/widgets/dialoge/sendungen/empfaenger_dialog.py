@@ -19,6 +19,7 @@ class EmpfaengerDialog(PanelFaehig, QDialog):
     """„Seriendruckempfänger“: alle Sätze der Datenquelle als Tabelle, je Zeile ein Haken; „Alle“ und „Keine“."""
 
     def __init__(self, parent=None, spalten: list[str] | None = None, saetze: list[dict] | None = None, aktiv: list[bool] | None = None):
+        """Baut EmpfaengerDialog auf."""
         super().__init__(parent)
         self.setWindowTitle("Seriendruckempfänger")
         self.resize(*GROESSE_FENSTER_SERIENBRIEF)
@@ -45,8 +46,10 @@ class EmpfaengerDialog(PanelFaehig, QDialog):
         fussleiste(self, v, alle, keine)
 
     def _alle(self, an: bool) -> None:
+        """Alle Empfänger an- oder abwählen."""
         for z in range(self.tabelle.rowCount()):
             self.tabelle.item(z, 0).setCheckState(Qt.Checked if an else Qt.Unchecked)
 
     def ergebnis(self) -> list[bool]:
+        """Auswahlstand je Empfänger."""
         return [self.tabelle.item(z, 0).checkState() == Qt.Checked for z in range(self.tabelle.rowCount())]

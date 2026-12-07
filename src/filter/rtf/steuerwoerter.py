@@ -44,6 +44,7 @@ def steuerwort(z, g: dict, w: str, zahl: int | None) -> None:
 
 
 def _text_wort(z, g, w, zahl, an) -> bool:
+    """Steuerwörter für Text; Wahr, wenn behandelt."""
     if w in ZEICHEN:
         g["ziel"].text(ZEICHEN[w], g["z"])
     elif w == "chpgn" and not g["ziel"].haupt:
@@ -103,6 +104,7 @@ def _absatz_format(z, ab: dict, w: str, zahl, an) -> bool:
 
 
 def _absatz_wort(z, g, w, zahl, an) -> bool:
+    """Steuerwörter für Absätze; Wahr, wenn behandelt."""
     ab, ziel = g["a"], g["ziel"]
     if w == "sect" and z.modell and ziel.haupt:                       # Abschnittsende: schließt den Absatz ab, danach beginnt ein neuer Abschnitt
         _seite_umbruch(ab, ziel, "par")
@@ -119,6 +121,7 @@ def _absatz_wort(z, g, w, zahl, an) -> bool:
 
 
 def _zeichen_wort(z, g, w, zahl, an) -> bool:
+    """Steuerwörter für Zeichenformate; Wahr, wenn behandelt."""
     zf = g["z"]
     if w == "plain":
         zf.clear()
@@ -158,6 +161,7 @@ def _zeichen_wort(z, g, w, zahl, an) -> bool:
 
 
 def _dokument_wort(z, g, w, zahl, an) -> bool:
+    """Steuerwörter für das gesamte Dokument; Wahr, wenn behandelt."""
     if w == "ansicpg" and zahl:
         try:
             "".encode(f"cp{zahl}")

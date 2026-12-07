@@ -8,11 +8,13 @@ from core.layout.drucklayout.ausgabe import Zeichenlauf
 
 # ---- Kurs ---------------------------------------------------------------------------------------------------------------------
 def kurs_zeichnen(z: Zeichenlauf, f: Rect) -> None:
+    """Kursdiagramm (Hoch, Tief, Schluss, Eröffnung, Volumen) zeichnen."""
     v, b = z.v, z.b
     kat, reihen = v["kat"], v["reihen"]
     art = v["art"]
 
     def holen(name: str) -> list:
+        """Werte der Reihe ``name``; leer, wenn sie fehlt."""
         return reihen.get(name) or [0.0] * len(kat)
     hoch, tief, schluss = holen("Höchst"), holen("Tiefst"), holen("Schluss")
     eroeff = holen("Eröffnung") if art in ("kurs_ohts", "kurs_vohts") else None

@@ -22,6 +22,7 @@ class ObjektDialog(PanelFaehig, QDialog):
     TYPEN = ("DOCX-Dokument", "ODT-Dokument", "XLSX-Tabelle", "PPTX-Präsentation")
 
     def __init__(self, parent=None, *, als_symbol: bool = False, ordner: str = ""):
+        """Baut ObjektDialog auf."""
         super().__init__(parent)
         from PySide6.QtWidgets import QFrame, QPushButton
         self.setWindowTitle("Objekt einfügen")
@@ -50,6 +51,7 @@ class ObjektDialog(PanelFaehig, QDialog):
         self._beschreiben()
 
     def _suchen(self) -> None:
+        """Datei für das Objekt wählen."""
         pfade = datei_waehlen(self, "Datei für das Objekt wählen", self.datei.text() or self._ordner, "Alle Dateien (*)")
         if pfade:
             self.datei.setText(pfade[0])
@@ -70,6 +72,7 @@ class ObjektDialog(PanelFaehig, QDialog):
         return "symbol"
 
     def _beschreiben(self) -> None:
+        """Beschreibung zur Wahl anzeigen."""
         import os
         a = self.art()
         name = os.path.basename(self.datei.text().strip())

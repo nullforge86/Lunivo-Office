@@ -36,30 +36,38 @@ def _mal(m, a):
 
 
 def _z(v: float) -> str:
+    """Zahl für den PDF-Inhaltsstrom formatieren: höchstens vier Nachkommastellen, ohne Nullen am Ende."""
     s = f"{v:.4f}".rstrip("0").rstrip(".")
     return "0" if s in ("", "-0") else s
 
 
 def _hex_text(s: str) -> str:
+    """Text als UTF-16-Hexfolge mit Byte-Order-Mark für PDF-Zeichenketten kodieren."""
     return "<FEFF" + s.encode("utf-16-be").hex().upper() + ">"
 
 
 class _Bild:
+    """Ins PDF eingebettetes Bild: Objektnummer und Pixelmaße."""
     def __init__(self, nr: int, breite: int, hoehe: int):
+        """Bild mit Objektnummer ``nr`` und Pixelmaßen anlegen."""
         self.nr, self.breite, self.hoehe = nr, breite, hoehe
 
 
 class _Schriftobjekt:
+    """Ins PDF eingebettete Schrift mit den verwendeten Glyphen."""
     def __init__(self, name: str, schrift, datei: bytes):
+        """Schriftobjekt aus Name, Schrift und Schriftdatei anlegen; die Glyphen kommen beim Zeichnen hinzu."""
         self.name, self.schrift, self.datei = name, schrift, datei
         self.glyphen: dict[int, tuple[float, str]] = {}                       # Glyphe → (Vorschub in Schrifteinheiten, Text)
         self.nr = 0
 
 
 class PdfZiel(TextAusKern, RenderBackend):
+    """Zeichenziel, das die Seiten als PDF-Datei schreibt (Vektorpfade, Text mit eingebetteten Schriften, Bilder)."""
     glyphen_aus_kern = True                                                   # ``draw_text`` schreibt echten Text mit Schrift aus dem Kern, nichts Fremdes zeichnet Buchstaben
 
     def __init__(self, engine, titel: str = "", autor: str = ""):
+        """PDF-Ziel mit Textmesser ``engine`` sowie Titel und Autor des Dokuments anlegen."""
         self.engine, self.titel, self.autor = engine, titel, autor
         self.hinweise: list[str] = []
         self._objekte: list[bytes | None] = [None]                            # Index = Objektnummer
@@ -77,6 +85,7 @@ class PdfZiel(TextAusKern, RenderBackend):
 
     # ---- Seiten und Datei ----
     def neue_seite(self, breite_px: float, hoehe_px: float) -> None:
+        """Neue Seite beginnen (Maße in Pixeln) und die davor liegende abschließen."""
         self._seite_abschliessen()
         self._inhalt, self._stapel, self._deckkraft = [f"{_z(_PT)} 0 0 {_z(-_PT)} 0 {_z(hoehe_px * _PT)} cm"], [], 1.0
         self._res = {"Font": {}, "XObject": {}, "ExtGState": {}, "Pattern": {}}
@@ -84,6 +93,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         self._masse = (breite_px * _PT, hoehe_px * _PT)
 
     def _seite_abschliessen(self) -> None:
+        """Die aktuelle Seite beenden und ihren Inhaltsstrom als PDF-Objekt ablegen."""
         if not self._inhalt:
             return
         while self._stapel:
@@ -95,10 +105,12 @@ class PdfZiel(TextAusKern, RenderBackend):
         self._inhalt = []
 
     def _neu(self, inhalt: bytes | None = None) -> int:
+        """Neues PDF-Objekt anlegen und seine Objektnummer zurückgeben."""
         self._objekte.append(inhalt)
         return len(self._objekte) - 1
 
     def als_bytes(self) -> bytes:
+        """Das gesamte PDF mit Seiten, Schriften, Verzeichnis und Verweistabelle als Bytes erzeugen."""
         self._seite_abschliessen()
         for f in self._schriften.values():
             if f is not None:
@@ -139,12 +151,14 @@ class PdfZiel(TextAusKern, RenderBackend):
         return bytes(aus)
 
     def speichern(self, pfad: str) -> None:
+        """Das PDF in die Datei ``pfad`` schreiben."""
         with open(pfad, "wb") as f:
             f.write(self.als_bytes())
 
     # ---- Zustand ----
     def push_state(self, opacity: float = 1.0, translate: Point | None = None, rotate: float = 0.0, clip: Rect | None = None,
                    antialias: bool | None = None, clip_ellipse: Rect | None = None, flip_h: bool = False, flip_v: bool = False) -> None:
+        """Grafikzustand sichern und Deckkraft, Verschiebung, Drehung, Spiegelung und Ausschnitt setzen."""
         a = self._inhalt.append
         a("q")
         self._stapel.append((self._deckkraft, self._m))
@@ -165,12 +179,14 @@ class PdfZiel(TextAusKern, RenderBackend):
             self._m = _mal(self._m, (-1.0 if flip_h else 1.0, 0.0, 0.0, -1.0 if flip_v else 1.0, 0.0, 0.0))
 
     def pop_state(self) -> None:
+        """Zuletzt gesicherten Grafikzustand wiederherstellen."""
         if self._stapel:
             self._inhalt.append("Q")
             self._deckkraft, self._m = self._stapel.pop()
 
     # ---- Farbe und Deckkraft ----
     def _gs_name(self, ca: float, cs: float) -> str:
+        """Name des Grafikzustands für Füll- und Strichdeckkraft liefern und bei Bedarf anlegen."""
         schluessel = (round(ca, 3), round(cs, 3))
         name = self._gs.get(schluessel)
         if name is None:
@@ -181,6 +197,7 @@ class PdfZiel(TextAusKern, RenderBackend):
 
     @staticmethod
     def _farbe(c) -> str:
+        """RGB-Farbe als Kanalwerte von 0 bis 1 für den Inhaltsstrom formatieren."""
         return f"{_z(c[0] / 255)} {_z(c[1] / 255)} {_z(c[2] / 255)}"
 
     def _paint(self, pfad: str, style: Style) -> None:
@@ -227,6 +244,7 @@ class PdfZiel(TextAusKern, RenderBackend):
 
     @staticmethod
     def _schranken(pfad: str) -> tuple[float, float, float, float]:
+        """Umgebendes Rechteck eines Pfades aus seinen Koordinaten bestimmen."""
         zahlen = []
         for t in pfad.split():
             try:
@@ -237,6 +255,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return min(xs), min(ys), max(xs), max(ys)
 
     def _verlauf(self, f) -> None:
+        """Farbverlauf als PDF-Muster anlegen."""
         stops = sorted(f.stops, key=lambda s: s[0]) or [(0.0, (0, 0, 0, 255)), (1.0, (255, 255, 255, 255))]
         if stops[0][0] > 0:
             stops = [(0.0, stops[0][1])] + stops
@@ -285,6 +304,7 @@ class PdfZiel(TextAusKern, RenderBackend):
     # ---- Pfade ----
     @staticmethod
     def _ellipse(cx: float, cy: float, rx: float, ry: float) -> str:
+        """Pfadbefehle für eine Ellipse aus vier Bézierkurven."""
         kx, ky = rx * _KAPPA, ry * _KAPPA
         return (f"{_z(cx + rx)} {_z(cy)} m {_z(cx + rx)} {_z(cy + ky)} {_z(cx + kx)} {_z(cy + ry)} {_z(cx)} {_z(cy + ry)} c "
                 f"{_z(cx - kx)} {_z(cy + ry)} {_z(cx - rx)} {_z(cy + ky)} {_z(cx - rx)} {_z(cy)} c "
@@ -292,6 +312,7 @@ class PdfZiel(TextAusKern, RenderBackend):
                 f"{_z(cx + kx)} {_z(cy - ry)} {_z(cx + rx)} {_z(cy - ky)} {_z(cx + rx)} {_z(cy)} c h")
 
     def _ops(self, ops: list) -> str:
+        """Pfadbefehle des Kerns in PDF-Pfadoperatoren umsetzen."""
         teile, ax, ay = [], 0.0, 0.0
         for op in ops:
             k = op[0]
@@ -318,16 +339,20 @@ class PdfZiel(TextAusKern, RenderBackend):
         return " ".join(teile)
 
     def draw_path(self, ops: list, style: Style, antialias: bool | None = True, union: bool = False) -> None:
+        """Pfad mit dem Stil zeichnen."""
         if ops:
             self._paint(self._ops(ops), style)
 
     def draw_rect(self, rect: Rect, style: Style) -> None:
+        """Rechteck mit dem Stil zeichnen."""
         self._paint(f"{_z(rect.x)} {_z(rect.y)} {_z(rect.width)} {_z(rect.height)} re", style)
 
     def draw_ellipse(self, center: Point, rx: float, ry: float, style: Style) -> None:
+        """Ellipse um den Mittelpunkt mit dem Stil zeichnen."""
         self._paint(self._ellipse(center.x, center.y, rx, ry), style)
 
     def draw_line(self, start: Point, end: Point, style: Style) -> None:
+        """Linie vom Start- zum Endpunkt zeichnen."""
         self._paint(f"{_z(start.x)} {_z(start.y)} m {_z(end.x)} {_z(end.y)} l", Style(color=style.color, width=style.width, filled=False, dashed=style.dashed, dash=style.dash,
                                                                                     cap=style.cap, join=style.join, outline=style.outline))
 
@@ -344,6 +369,7 @@ class PdfZiel(TextAusKern, RenderBackend):
 
     # ---- Text ----
     def _schriftobjekt(self, font: FontSpec) -> _Schriftobjekt | None:
+        """Schriftobjekt zur Schrift ``font`` liefern; die Schriftdatei wird erst beim ersten Gebrauch geladen."""
         schnitt = self.engine.schnitt_von(font)
         schluessel = (schnitt.pfad, schnitt.index)
         if schluessel not in self._schriften:
@@ -359,6 +385,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return self._schriften[schluessel]
 
     def draw_text(self, text: str, position: Point, font, style: Style) -> None:
+        """Text als echten PDF-Text mit eingebetteter Schrift an der Position zeichnen."""
         if not text or not isinstance(font, FontSpec):
             return
         so = self._schriftobjekt(font)
@@ -389,6 +416,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         a("Q")
 
     def _schrift_schreiben(self, f: _Schriftobjekt) -> None:
+        """Schriftdatei, Schriftbeschreibung und Zeichenbreiten des Schriftobjekts ins PDF schreiben."""
         s = f.schrift
         upem = s.upem or 1000
         fd = zlib.compress(f.datei)
@@ -426,6 +454,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return _Bild(nr, w, h)
 
     def _puffer_zeichnen(self, w: int, h: int, puffer, rect: Rect) -> None:
+        """Pixelpuffer als Bild in das Rechteck zeichnen."""
         bild = self._xobjekt_rgba(w, h, puffer)
         name = f"I{bild.nr}"
         self._res["XObject"][name] = bild.nr
@@ -439,6 +468,7 @@ class PdfZiel(TextAusKern, RenderBackend):
     _EFFEKTAUFLOESUNG = 1.5                                                    # Pixel je Bildpunkt der Effektbilder
 
     def _bild_in_groesse(self, data: bytes, rect: Rect):
+        """Bild auf die Pixelgröße des Zielrechtecks dekodieren; ``None`` bei Fehler oder zu großem Bild."""
         sc = self._EFFEKTAUFLOESUNG
         w, h = max(1, int(round(rect.width * sc))), max(1, int(round(rect.height * sc)))
         bild = bild_dekodieren(data, float(w))
@@ -447,6 +477,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return w, h, skaliert(bild[0], bild[1], bild[2], w, h)
 
     def apply_image_effects(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> tuple[bytes, bool]:
+        """Bildeffekte (weiche Kanten, 3D) in die Pixel rechnen und das neue Bild samt Ellipsenmaske zurückgeben."""
         if effects.get("weich") or bildteile_bild3d.braucht_nachbearbeitung(effects):
             g = self._bild_in_groesse(data, rect)
             if g is not None:
@@ -473,6 +504,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         boden = max(0.0, float((effects.get("drehung") or {}).get("boden", 0.0))) * bildteile_bildeffekte.PX_PT
 
         def rgb(text, standard):
+            """Farbtext in RGB wandeln; bei ungültigem Wert die Standardfarbe nehmen."""
             try:
                 return rgba(text or standard)[:3]
             except (ValueError, IndexError, TypeError):
@@ -501,6 +533,7 @@ class PdfZiel(TextAusKern, RenderBackend):
             self._puffer_zeichnen(W, H, puffer, Rect(rect.x, rect.y + rect.height + float(refl.get("abstand", 0.0)) * bildteile_bildeffekte.PX_PT + boden, W / sc, H / sc))
 
     def draw_image(self, data: bytes, rect: Rect, smooth: bool = False, wash: float = 0.0, source_rect: Rect | None = None) -> None:
+        """Bild in das Rechteck zeichnen; gleiche Bilder werden nur einmal eingebettet."""
         schluessel = hashlib.sha1(data).hexdigest()
         if schluessel not in self._bilder:
             self._bilder[schluessel] = self._bild_lesen(data)
@@ -527,6 +560,7 @@ class PdfZiel(TextAusKern, RenderBackend):
             self.draw_rect(rect, Style(color=(255, 255, 255, int(255 * min(1.0, wash))), width=0, filled=True))
 
     def _bild_lesen(self, daten: bytes) -> _Bild | None:
+        """Bilddaten (PNG oder JPEG) in ein PDF-Bildobjekt umwandeln; ``None``, wenn das Format nicht lesbar ist."""
         try:
             erg = self._png(daten) if daten[:8] == b"\x89PNG\r\n\x1a\n" else self._jpeg(daten) if daten[:2] == b"\xff\xd8" else None
             if erg is not None:
@@ -537,6 +571,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return self._xobjekt_rgba(erg[0], erg[1], erg[2]) if erg is not None else None
 
     def _jpeg(self, d: bytes) -> _Bild | None:
+        """JPEG-Daten als Bildobjekt einbetten."""
         i, adobe = 2, False
         while i + 4 < len(d):
             if d[i] != 0xFF:
@@ -557,6 +592,7 @@ class PdfZiel(TextAusKern, RenderBackend):
         return None
 
     def _png(self, d: bytes) -> _Bild | None:
+        """PNG-Daten lesen und als Flate-kodiertes Bildobjekt einbetten, Transparenz als eigene Maske."""
         stellen, idat, plte, i = {}, b"", b"", 8
         while i < len(d):
             n, art = struct.unpack(">I4s", d[i:i + 8])

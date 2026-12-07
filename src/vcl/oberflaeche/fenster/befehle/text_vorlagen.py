@@ -96,6 +96,7 @@ class TextVorlagenBefehle:
         self._stile_fertig()
 
     def formatvorlageLoeschen(self, name: str):
+        """Eigene Formatvorlage nach Rückfrage löschen."""
         if not ist_eigen(name):
             return
         if QMessageBox.question(self.w, "Formatvorlage löschen", f"„{name}“ löschen? Absätze behalten ihr Aussehen, gelten aber wieder als „Standard“.") != QMessageBox.Yes:

@@ -12,12 +12,15 @@ class FreiMenue:
 
     @staticmethod
     def formstile(cmd):
+        """Menü der Formstile für freie Objekte."""
         return F.frei_formstile_menue(None, None, lambda: cmd.ed)
 
     @staticmethod
     def fuell(cmd):
+        """Menü der Füllungen für freie Objekte."""
         return F.frei_fuell_menue(None, None, lambda: cmd.ed)
 
     @staticmethod
     def kontur(cmd):
+        """Menü der Konturen für freie Objekte."""
         return F.frei_kontur_menue(None, None, lambda: cmd.ed)

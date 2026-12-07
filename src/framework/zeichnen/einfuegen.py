@@ -34,6 +34,7 @@ def form(flaeche: Flaeche, ops: Pfad, offen: bool, ist_linie: bool, vertikal: bo
     x, y, w, h = kasten
 
     def zeichnen(z) -> None:
+        """Form mit Füllung und Kontur zeichnen."""
         if fuell and not offen and not ist_linie:
             z.draw_path(ops, _fuellstil(fuell, fuell_art, x, y, w, h), True, True)
         lc = rgba(linie)
@@ -69,6 +70,7 @@ def formel(teile: Sequence[tuple[str, str]], pt: int, farbe: str) -> Rasterbild:
     b, h = int(x) + 8, int(grund + m.descent + pt * 0.3) + 4
 
     def zeichnen(z) -> None:
+        """Formelstücke mit Hoch- und Tiefstellung zeichnen."""
         for t, a, f, x0 in stuecke:
             z.draw_text(t, Point(4 + x0, grund - pt * 0.4 if a == "hoch" else grund + pt * 0.2 if a == "tief" else grund), f, Style(color=rgba(farbe)))
     return _malen(Flaeche(b, h), zeichnen)
@@ -86,6 +88,7 @@ def wordart_stil(text: str, stil: str, schrift: str, pt: int, farbe: str, regenb
         ops = [op if op[0] == "Z" else (op[0],) + tuple(v + (_m.sin(op[i - 1] / 18) * h * 0.08 if i % 2 == 0 else 0.0) for i, v in enumerate(op[1:], 1)) for op in ops]
 
     def zeichnen(z) -> None:
+        """WordArt-Vorschau im gewählten Stil zeichnen."""
         if stil == "Schatten":
             z.push_state(translate=Point(4, 4))
             z.draw_path(ops, Style(color=(0, 0, 0, 90), width=0, filled=True), True, True)
@@ -122,6 +125,7 @@ def datei_symbol(name: str, symbol: Rasterbild, breite: int, farbe: str) -> Rast
     b, h = breite, sym_h + 12 + int(m.line_spacing)
 
     def zeichnen(z) -> None:
+        """Dateisymbol mit Dateinamen zeichnen."""
         z.draw_image(png, Rect((breite - sym_b) // 2, 4, sym_b, sym_h), smooth=True)
         z.draw_text(zeile, Point((breite - engine.measure_text(zeile, f)) / 2, sym_h + 8 + m.ascent), f, Style(color=rgba(farbe)))
     return _malen(Flaeche(b, h), zeichnen)

@@ -8,7 +8,9 @@ from filter.docx.docx_leser_hilfen import PX_JE_TWIP, _W, _Nicht, _farbe, _name,
 
 
 class LeserTabelle:
+    """Liest Tabellen mit Rahmen und Zellen aus einem DOCX."""
     def _rahmen(self, tblpr, stil_id: str | None) -> dict:
+        """Rahmen der Tabelle aus Stil und Eigenschaften."""
         quellen = [s.find(f"{_W}tblPr/{_W}tblBorders") for s in self.stile.kette(stil_id)] + [tblpr.find(_W + "tblBorders") if tblpr is not None else None]
         raender = None
         for q in quellen:
@@ -35,6 +37,7 @@ class LeserTabelle:
         return len(werte) == 1
 
     def tabelle(self, tbl) -> Tabelle:
+        """Tabelle einlesen."""
         tblpr = tbl.find(_W + "tblPr")
         stil_id = _val(tblpr.find(_W + "tblStyle")) if tblpr is not None else None
         bd = tblpr.find(_W + "tblBorders") if tblpr is not None else None
@@ -135,6 +138,7 @@ class LeserTabelle:
         return Tabelle(self.dok.neue_id(), gitter_zellen, breiten, hoehen, format)
 
     def _zelle(self, tc) -> Zelle:
+        """Zelle mit Format und Inhalt einlesen."""
         tcpr = tc.find(_W + "tcPr")
         format: dict = {}
         original: set = set()                                        # Eigenschaften, die das Modell nicht ganz fasst und die deshalb im Original bleiben
@@ -199,6 +203,7 @@ class LeserTabelle:
                 self.report.warn(f"Die Textmarke „{m[0]}“ umschließt keinen Text und wurde nicht übernommen.")
 
     def bloecke(self, eltern) -> list:
+        """Blöcke (Absätze, Tabellen) unterhalb des Elements einlesen."""
         aus: list = []
         for kind in eltern:
             n = _name(kind)

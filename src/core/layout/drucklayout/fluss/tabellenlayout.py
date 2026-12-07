@@ -13,19 +13,24 @@ class _TabellenMass:
     """Maße einer Tabelle beim Setzen: Zellabstand, Polster, Rahmenbreite, Spaltenbreiten, Spaltenanfänge und der waagerechte Versatz."""
 
     def __init__(self, t: Tabelle, luecke: float, polster: float, rand: float, breiten: list, xs: list, dx_tab: float) -> None:
+        """Maße einer Tabelle (Lücke, Polster, Rand, Spaltenbreiten und -lagen) anlegen."""
         self.t, self.luecke, self.polster, self.rand, self.breiten, self.xs, self.dx_tab = t, luecke, polster, rand, breiten, xs, dx_tab
 
     def breite_von(self, c: _Z) -> float:
+        """Breite der Zelle über alle verbundenen Spalten."""
         return sum(self.breiten[c.s:c.s + c.zelle.spaltenspanne]) + self.luecke * (c.zelle.spaltenspanne - 1)
 
     def polster_von(self, c: _Z, name: str) -> float:
+        """Polster der Zelle an einer Seite; Standard der Tabelle, wenn nichts gesetzt ist."""
         v = c.zelle.format.get(f"polster_{name}")
         return max(0.0, F._zahl(v)) if v is not None else self.polster
 
     def innen(self, c: _Z) -> tuple:
+        """Innenabstände der Zelle (links, oben, rechts, unten)."""
         return self.polster_von(c, "links"), self.polster_von(c, "oben"), self.polster_von(c, "rechts"), self.polster_von(c, "unten")
 
     def zelle_platz(self, c: _Z, seite: Seite, links: float, y: float, h: float, kopie: bool = False) -> Rect:
+        """Platz der Zelle auf der Seite vermerken."""
         zr = Rect(links + self.dx_tab + self.xs[c.s], y, self.breite_von(c), h)
         seite.plaetze.append(Platz("zelle", zr, self.t.id, c.z, c.s, (c.zelle.format, self.t.format), kopie))
         return zr

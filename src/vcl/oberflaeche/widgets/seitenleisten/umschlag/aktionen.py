@@ -13,6 +13,7 @@ OHNE_EMPFAENGER = "Bitte zuerst die Anschrift des Empfängers eingeben."
 
 
 def _bereit(fenster, e: UmschlagEingaben) -> bool:
+    """Prüfen, ob Angaben vorhanden sind."""
     if umschlagaktionen.hat_inhalt(e):
         return True
     QMessageBox.information(fenster, w.TITEL, OHNE_EMPFAENGER)
@@ -20,6 +21,7 @@ def _bereit(fenster, e: UmschlagEingaben) -> bool:
 
 
 def drucken(fenster, e: UmschlagEingaben) -> None:
+    """Umschlag drucken."""
     if not _bereit(fenster, e):
         return
     nummer = umschlagaktionen.druckausgabe(e)
@@ -29,6 +31,7 @@ def drucken(fenster, e: UmschlagEingaben) -> None:
 
 
 def hinzufuegen(fenster, e: UmschlagEingaben) -> None:
+    """Umschlag zum Dokument hinzufügen."""
     t = fenster.current_tab()
     if t is None or not _bereit(fenster, e):
         return

@@ -15,6 +15,7 @@ class McpDialog(QDialog):
     """Ein MCP-Server: Name, Startbefehl, ein/aus; „Testen“ startet ihn kurz und zeigt seine Werkzeuge."""
 
     def __init__(self, fenster, e=None):
+        """Baut McpDialog auf."""
         super().__init__(fenster)
         self.setWindowTitle("KI-Werkzeug bearbeiten" if e else "KI-Werkzeug hinzufügen"); self.resize(*GROESSE_FENSTER_MCP)
         v = _spalte("standard", self)
@@ -35,6 +36,7 @@ class McpDialog(QDialog):
         v.addWidget(knopfzeile(self, bei_ok=self._ok, ok_text="Speichern"))
 
     def _testen(self) -> None:
+        """Werkzeugserver testen."""
         w, fehler = M.mcp_pruefen(self.befehl.text())
         if fehler:
             self.stand.setText(f"Nicht erreichbar: {fehler}")
@@ -42,10 +44,12 @@ class McpDialog(QDialog):
             self.stand.setText(f"Verbunden — {len(w)} Werkzeug(e): " + ", ".join(w[:12]))
 
     def _ok(self) -> None:
+        """Eingaben prüfen und übernehmen."""
         if not self.name.text().strip() or not self.befehl.text().strip():
             QMessageBox.information(self, "KI-Werkzeug", "Name und Befehl werden gebraucht.")
             return
         self.accept()
 
     def werte(self) -> tuple:
+        """Name, Befehl und Aktivierung."""
         return self.name.text(), self.befehl.text(), self.an.isChecked()

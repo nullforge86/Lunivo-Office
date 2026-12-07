@@ -19,6 +19,7 @@ class DateienVorlagenBaustein:
 
     # ==== Vorlagen ==================================================================
     def benutzerdaten(self) -> dict:
+        """Name und Anschrift des Benutzers aus den Einstellungen."""
         g = self.settings.get
         return {k: g(f"benutzer/{k}", "") or "" for k in ("name", "initialen", "strasse", "plz_ort", "ort", "telefon", "mail")}
 
@@ -65,11 +66,13 @@ class DateienVorlagenBaustein:
 
     # ==== Wiederherstellung ================================================================
     def autosave_now(self):
+        """Offene Dokumente zur Wiederherstellung sichern."""
         self.dokumente.sichern([(t.editor.kennung, t.editor.abschnitt_nr(), t.meta, t.token, t.path or "", t.title)
                                 for t in self._doc_tabs() if t.is_modified()])
 
 
     def offer_recovery(self):
+        """Gesicherte Dokumente zur Wiederherstellung anbieten."""
         open_tokens = {t.token for t in self._doc_tabs()}
         entries = self.dokumente.wiederherstellbar(open_tokens)
         if not entries:

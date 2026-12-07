@@ -3,4 +3,7 @@ from __future__ import annotations
 
 
 class SeitenhintergrundZustaende:
-    def an_netzlinien(self): return bool(self.ed and self.ed.gitter)
+    """Zustände der Bedienelemente des Seitenhintergrunds."""
+    def an_netzlinien(self):
+        """Schaltzustand von »netzlinien«: Wahr, wenn eingeschaltet."""
+        return bool(self.ed and self.ed.gitter)
