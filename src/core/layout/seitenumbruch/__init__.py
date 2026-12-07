@@ -1,4 +1,4 @@
-"""Seitenplan und Platzvergabe der Layout-Schicht (Bereiche, Blattgröße, Ränder, Spalten). Siehe dokumentation/architektur/layout-schicht.md."""
+"""Seitenplan und Platzvergabe der Layout-Schicht (Bereiche, Blattgröße, Ränder, Spalten). Siehe dokumentation/README.md."""
 from __future__ import annotations
 
 from .umbruchregeln import umbruch_stelle

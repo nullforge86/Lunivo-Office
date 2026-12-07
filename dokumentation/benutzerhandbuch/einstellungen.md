@@ -11,8 +11,7 @@ Die **Optionen** öffnest du über `☰ Menü → Optionen` oder mit **F9**. Lin
 | **Drucken und PDF** | Druckverhalten und PDF-Ausgabe |
 | **Name und KI** | Benutzerdaten, KI-Anbieter und gelernte Schreibweisen |
 
-Die Suche findet auch Einstellungen in Gruppen, die gerade eingeklappt sind. Wie die Seiten aufgebaut sind, steht in [Aufbau der Optionen](../architektur/aufbau-optionen.md).
-
+Die Suche findet auch Einstellungen in Gruppen, die gerade eingeklappt sind.
 ![Optionen, Seite Schreiben: Standardschrift und -größe, Prüfung, AutoKorrektur](../../ressourcen/bilder/optionen-schriften.png)
 
 ## Dokumentkennwort

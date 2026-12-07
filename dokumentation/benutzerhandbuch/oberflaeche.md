@@ -40,8 +40,7 @@ Auf einem Wort schaut das Programm auch dann nach, wenn du noch gar nicht geprü
 
 ## Kontext-Reiter
 
-Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie verschwinden wieder, wenn du die Tabelle verlässt. Genauso gibt es Bildtools, Zeichentools, Texttools, Diagrammtools, SmartArt-Design, Kopf- und Fußzeile sowie Mailings. Wie das zusammenhängt, steht in [Aufbau des Bandes](../architektur/aufbau-band.md).
-
+Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie verschwinden wieder, wenn du die Tabelle verlässt. Genauso gibt es Bildtools, Zeichentools, Texttools, Diagrammtools, SmartArt-Design, Kopf- und Fußzeile sowie Mailings.
 ![Kontext-Reiter Tabellentools mit Tabellenstil, wenn der Zeiger in einer Tabelle steht](../../ressourcen/bilder/tabellentools.png)
 
 ![Kontext-Reiter SmartArt-Design und Zeichentools bei markiertem SmartArt, mit Rahmen, Griffen und Schnellleiste](../../ressourcen/bilder/smartart.png)

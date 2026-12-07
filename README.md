@@ -130,8 +130,6 @@ Das Handbuch findest du auch direkt im Programm unter **☰ Menü → Hilfe → 
 - [Lies mich](dokumentation/benutzerhandbuch/liesmich.md)
 - [Installation](dokumentation/benutzerhandbuch/installation.md)
 - [Oberfläche](dokumentation/benutzerhandbuch/oberflaeche.md)
-- [Lesen und Schreiben](dokumentation/benutzerhandbuch/lesen-und-schreiben.md)
-- [Schreiben und Dokumente](dokumentation/benutzerhandbuch/schreiben-und-dokumente.md)
 - [Tabellen und Steuerung](dokumentation/benutzerhandbuch/tabellen-und-steuerung.md)
 - [Prüfung, Vorhersage und KI](dokumentation/benutzerhandbuch/pruefung-und-ki.md)
 - [Einstellungen](dokumentation/benutzerhandbuch/einstellungen.md)
@@ -141,13 +139,7 @@ Das Handbuch findest du auch direkt im Programm unter **☰ Menü → Hilfe → 
 **Aufbau des Programms**
 
 - [Projektaufbau](dokumentation/README.md)
-- [Aufbau: Registerband](dokumentation/architektur/aufbau-band.md)
-- [Aufbau: Optionen](dokumentation/architektur/aufbau-optionen.md)
-- [Layout-Schicht](dokumentation/architektur/layout-schicht.md)
-- [UI-Technologie](dokumentation/architektur/ui-technologie.md)
-- [Baukasten](dokumentation/entwicklung/baukasten.md)
-- [Plattformen](dokumentation/entwicklung/plattformen.md)
-- [Erweiterungen](dokumentation/entwicklung/erweiterungen.md)
+- [Optionale Erweiterungen](dokumentation/README.md#optionale-erweiterungen)
 - [Installationspakete](installationspakete/README.md)
 
 ## Mitmachen
@@ -162,4 +154,4 @@ In den [GitHub Discussions](https://github.com/nullforge86/Lunivo-Office/discuss
 
 ## Lizenz
 
-Lunivo steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Lucide-Symbole stehen unter der ISC-Lizenz. Den zugehörigen Lizenztext findest du in [dokumentation/LIZENZ-LUCIDE.txt](dokumentation/LIZENZ-LUCIDE.txt).
+Lunivo steht unter der [MIT-Lizenz](LICENSE). Die mitgelieferten Lucide-Symbole stehen unter der ISC-Lizenz. Den zugehörigen Lizenztext findest du in [ressourcen/icons/LIZENZ-LUCIDE.txt](ressourcen/icons/LIZENZ-LUCIDE.txt).
