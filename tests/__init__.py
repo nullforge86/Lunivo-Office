@@ -1,1 +1,0 @@
-"""Testsuite für Lunivo Office."""
