@@ -6,6 +6,10 @@ Aus dem Quellcode lässt sich Lunivo mit `python3 main.py` oder `./skripte/start
 
 Die Datei `main.py` fügt das Verzeichnis `src/` zum Python-Suchpfad hinzu und startet anschließend `vcl/oberflaeche/fenster/app.py`. Sie dient ausschließlich dem Programmstart und enthält keine Dokumentlogik.
 
+## Architekturübersicht
+
+![Architektur: Oberfläche, Schreibhilfen, Dokumentbearbeitung, Layout und Darstellung sowie Dateien und Dienste mit ihren Beziehungen](../ressourcen/bilder/architektur.png)
+
 ## Schichten unter `src/`
 
 ```text
