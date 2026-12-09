@@ -23,6 +23,9 @@ FORMEN: dict[str, tuple[int | None, int | None]] = {
     "fest": (None, None),                               # feste Größe, die der Aufrufer aus dem Inhalt ableitet (``groesse=``)
     "band_gruppe": (m.HOEHE_BAND_GRUPPENKNOPF_KOMPAKT, None),   # Gruppen-Icon in der Gruppenübersicht eines Reiters: Text unter dem Symbol
     "band_zurueck": (m.HOEHE_KNOPF, None),              # „Zurück“ zur Gruppenübersicht: Text neben dem Symbol
+    "kachel": (m.GROESSE_KACHEL_AKTION[1], m.GROESSE_KACHEL_AKTION[0]),          # Kachel: großes Symbol, Text darunter (Schnellaktion)
+    "kachel_dokument": (m.GROESSE_KACHEL_DOKUMENT[1], m.GROESSE_KACHEL_DOKUMENT[0]),   # Kachel eines Dokuments: Symbol, Name und Datum darunter
+    "listenzeile": (m.HOEHE_LISTENZEILE, None),         # auswählbare Zeile einer Dokumentliste
 }
 
 # Form → (Stil des Werkzeugknopfes, Symbol rechts vom Text); nur Werkzeugknöpfe
@@ -32,6 +35,8 @@ WERKZEUG_STILE: dict[str, tuple[Qt.ToolButtonStyle, bool]] = {
     "band_stil": (Qt.ToolButtonTextUnderIcon, False),
     "band_gruppe": (Qt.ToolButtonTextUnderIcon, False),
     "band_zurueck": (Qt.ToolButtonTextBesideIcon, False),
+    "kachel": (Qt.ToolButtonTextUnderIcon, False),
+    "kachel_dokument": (Qt.ToolButtonTextUnderIcon, False),
 }
 
 # Form → Mindestbreite (nur Formen, die eine brauchen)

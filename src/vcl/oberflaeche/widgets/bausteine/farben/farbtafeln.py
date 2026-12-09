@@ -32,6 +32,9 @@ WEICHE_FARBEN = {
 # Kennfarbe je Anwendung (aus dem jeweiligen Programmsymbol gemessen): Writer blau, PDF-Editor rot, Präsentations-Editor orange. Sie ersetzt in
 # Hell und Dunkel die Akzentfarbe (``akzent``) und deren helle Fläche (``weich``), damit man am Fenster sieht, in welchem Editor man ist.
 # ``False`` = helles, ``True`` = dunkles Thema. Das Thema „Mint“ behält sein Grün.
+# Farbe der Blattsymbole auf der Startseite je Anwendung (Werte aus Kays Vorlage „Lunivo-Dashboard.svg“)
+BLATTFARBEN = {"writer": "#5a91e9", "pdf": "#d66c72", "praesentation": "#e5a05c"}
+
 KENNFARBEN = {
     "writer": {False: dict(akzent="#2060d0", weich="#d6e3fa"), True: dict(akzent="#4f8bea", weich="#2a468a")},
     "pdf": {False: dict(akzent="#c8141c", weich="#fadcdd"), True: dict(akzent="#f0666b", weich="#6e262a")},

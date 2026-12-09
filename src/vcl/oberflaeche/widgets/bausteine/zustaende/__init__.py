@@ -4,7 +4,8 @@ from __future__ import annotations
 from .abschnitt_gruppe import EinzelOffen
 from .module import anmelden, liste
 from .rollen import anwenden, raender, reihe, spalte
-from .spalten import ZweiSpalter
+from .spalten import Arbeitsflaeche, ZweiSpalter
+from .seitenvorschau import Seitenvorschau
 from .zugaenglichkeit import NamenFilter
 from .befehlsseite import befehlsseite_bauen, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
 from .einklappgruppe import EinklappGruppe
@@ -24,4 +25,5 @@ __all__ = ["anordnen", "EinzelOffen","anmelden", "liste", "anwenden", "raender",
            "gruppenkopf", "inhaltsseite", "seitenrahmen", "zurueck_knopf", "EinklappGruppe", "ausfuehren", "zeige_unter", "Kachelraster",
            "PANEL_INHALT_RAND", "PanelRahmen", "panel_kopf", "rollflaeche", "schmal_machen", "Werkbank", "PanelFaehig", "leiste_fuer", "FELDHOEHE",
            "FormularGitter", "UmbruchSchalter", "abschnittsband", "abschnittstitel", "felder_angleichen", "gruppe", "mittig", "reiter_knopf_stil",
-           "tabellen_gitter", "KartenRaster", "kachel_gitter", "kacheln_legen", "kurze_gruppen_ins_raster", "FlussLayout"]
+           "tabellen_gitter", "KartenRaster", "kachel_gitter", "kacheln_legen", "kurze_gruppen_ins_raster", "FlussLayout", "Arbeitsflaeche",
+           "Seitenvorschau"]

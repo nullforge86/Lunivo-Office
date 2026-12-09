@@ -38,6 +38,8 @@ from vcl.oberflaeche.widgets.dialoge.lesen_hilfe import erweiterungen_inhalt, ha
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_KLEIN, ABSTAND_MITTEL, ABSTAND_SPALTE, ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_FELD_ORT, BREITE_NAMENSFELD, BREITE_NAVIGATION_BACKSTAGE, BREITE_NAVIGATION_OPTIONEN, BREITE_ZEILENHINWEIS, HOEHE_ABSTAND_LISTE, HOEHE_TRENNER_LISTE, HOEHE_ZEILE_ZULETZT, ICON_GROSS, ICON_KACHEL, ICON_KLEIN, ICON_KNOPF_GROSS, ICON_LISTE, ICON_NORMAL, PADDING_BACKSTAGE_KNOPF, PADDING_BACKSTAGE_ZURUECK, PADDING_LINKS_BACKSTAGE_LISTE, PADDING_NAVIGATION_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RAND_BACKSTAGE_SEITE, RAND_FUSS_BACKSTAGE, RAND_FUSS_RECHTS, RAND_KEIN, RAND_KOPF_LINKS, RAND_LISTENKOPF, RAND_ZEILE, RAND_ZEILE_BACKSTAGE, RAND_ZULETZT_ZEILE, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT, SCHRIFT_UEBERSCHRIFT_KLEIN
 from vcl.oberflaeche.widgets.dialoge.optionen import OptionenAnsicht
 from vcl.oberflaeche.widgets.seitenleisten.vorlagen import VorlagenGalerie
+from .backstage_start_anschluss import BackstageStartBaustein
+from .backstage_start_rahmen import startrahmen
 
 # Das Menü links (Schlüssel, Beschriftung, Symbol, Art: "seite" | "tun" | "trenner", Ziel) steht in ressourcen/daten/datei_ansicht.json.
 _DATEN = daten.lade("datei_ansicht")
@@ -81,7 +83,7 @@ ART, PFEIL = Qt.UserRole + 1, Qt.UserRole + 2
 
 
 
-class Backstage(QWidget):
+class Backstage(BackstageStartBaustein, QWidget):
     """Ansicht „Datei“ mit ihren Seiten."""
     schliessen = Signal()
 
@@ -131,7 +133,7 @@ class Backstage(QWidget):
         self.liste.itemActivated.connect(self._aktiviert)
         self.seiten: dict[str, QWidget] = {}
         self._herkunft: dict[str, str] = {}                          # Unterseite → die Seite, von der man zu ihr kam (Ziel ihres Pfeils)
-        QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self.schliessen.emit)
+        QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._verlassen)
         self._frischen_sich_selbst = True
 
     # ---- Aufbau der Seiten (bei jedem Öffnen frisch, damit Zahlen und Listen stimmen) ----------------------------
@@ -145,10 +147,11 @@ class Backstage(QWidget):
             w.deleteLater()
         self.seiten.clear()
         self._herkunft.clear()
+        self._von_start = False                                      # erst das Zeigen der Startseite setzt es; die Optionen erben es dann
         haben_dok = self.w.current_tab() is not None
         for schl in MIT_DOKUMENT:
             self.zeilen[schl].setFlags(Qt.ItemIsEnabled | Qt.ItemIsSelectable if haben_dok else Qt.NoItemFlags)
-        if seite not in self._alle_seiten() or (not haben_dok and seite not in ("zuletzt", "optionen")):
+        if seite not in self._alle_seiten() or (not haben_dok and seite not in ("start", "zuletzt", "optionen")):
             seite = "zuletzt"
         self._zeigen(seite)
 
@@ -191,19 +194,27 @@ class Backstage(QWidget):
         self._links.hide()                                           # die Optionen füllen die ganze Breite; das Menü ist für die Dauer weg
         if ph._ansicht is None:
             v = ph.layout()                                                     # keine Lücke zwischen Optionen und Fußleiste: die linke Fläche bleibt ganz
-            kopf, zurueck = self._kopf_zurueck(_t("datei.optionen.zurueck"), lambda: self._zeigen(HAUPTSEITE))   # der Pfeil führt ins Dashboard zurück (wie beim Handbuch); „Fertig“ schließt
+            kopf, zurueck = self._kopf_zurueck(_t("datei.optionen.zurueck"), self._verlassen)   # Pfeil und „Fertig“ führen dorthin zurück, wo man die Optionen betreten hat
             ph._ansicht = OptionenAnsicht(self.w, getattr(self, "_optionen_unter", None))
             fuss = QWidget(); fh = _reihe("kein", fuss)
             unten_links = QWidget(); unten_links.setObjectName("optLinks"); unten_links.setFixedWidth(BREITE_NAVIGATION_OPTIONEN)     # die linke Fläche läuft bis ganz unten durch
             unten_links.setAttribute(Qt.WA_StyledBackground, True)
             rechts_fuss = _reihe("fuss")
-            fertig = knopf("standard", _t("datei.optionen.fertig"), objektname="optFertig", hand=True, aktion=self.schliessen.emit)
+            fertig = knopf("standard", _t("datei.optionen.fertig"), objektname="optFertig", hand=True, aktion=self._verlassen)
             rechts_fuss.addStretch(1); rechts_fuss.addWidget(fertig)
             fh.addWidget(unten_links); fh.addLayout(rechts_fuss, 1)
             ph._kopf, ph._fertig, ph._zurueck = kopf, fertig, zurueck
             v.addWidget(kopf); v.addWidget(ph._ansicht, 1); v.addWidget(fuss)
         elif getattr(self, "_optionen_unter", None):
             ph._ansicht.gehe_zu(self._optionen_unter)
+
+    def _verlassen(self) -> None:
+        """Pfeil, „Fertig“ und Esc der Optionen: zurück, wo man sie betreten hat. Aus dem Dashboard ins Dashboard, sonst schließt sich die
+        Dateiansicht und der Editor des Fensters (Writer, PDF, Präsentation) ist wieder da; Esc auf anderen Seiten schließt die Dateiansicht."""
+        if self._von_start and self.stapel.currentWidget() is self.seiten.get("optionen"):
+            self._zeigen("start")
+        else:
+            self.schliessen.emit()
 
     @staticmethod
     def _kopf_zurueck(text: str, aktion, breite: int = BREITE_NAVIGATION_OPTIONEN) -> tuple[QWidget, QPushButton]:
@@ -237,6 +248,9 @@ class Backstage(QWidget):
         if self._ist_unterseite(schl) and vorher is not None and vorher != schl:
             self._herkunft[schl] = vorher
         self._links.setVisible(not _DATEN.get("inhaltsseiten", {}).get(schl, {}).get("vollbreit", False))   # eine Ansicht über die ganze Breite bringt ihre eigene Navigation mit
+        if schl != "optionen":
+            self._von_start = schl == "start"                        # dorthin führt dann der Pfeil der Optionen zurück
+        startrahmen(self.w, schl == "start" or (schl == "optionen" and self._von_start))   # Optionen des Dashboards ohne das Menüband des Writers
         self._seite_sicher(schl)
         zeigen = getattr(self, f"_{schl}_zeigen", None)                 # Seiten, die erst beim Zeigen fertig gebaut werden
         if zeigen is not None:

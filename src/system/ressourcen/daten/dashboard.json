@@ -1,0 +1,39 @@
+{
+  "reiter": [
+    {"art": "alle", "text": "dashboard.reiter.alle", "endungen": []},
+    {"art": "writer", "text": "dashboard.reiter.writer", "endungen": [".docx", ".doc", ".odt", ".rtf", ".txt", ".md"]},
+    {"art": "pdf", "text": "dashboard.reiter.pdf", "endungen": [".pdf"]},
+    {"art": "praesentation", "text": "dashboard.reiter.praesentation", "endungen": [".pptx", ".ppt", ".odp"]}
+  ],
+  "neu": [
+    {"art": "writer", "text": "dashboard.neu.writer", "bereit": true},
+    {"art": "pdf", "text": "dashboard.neu.pdf", "bereit": false},
+    {"art": "praesentation", "text": "dashboard.neu.praesentation", "bereit": false}
+  ],
+  "navigation": [
+    {"schluessel": "start", "text": "dashboard.navi.start", "bereich": true},
+    {"schluessel": "zuletzt", "text": "dashboard.navi.zuletzt", "bereich": true},
+    {"schluessel": "favoriten", "text": "dashboard.navi.favoriten", "bereich": true},
+    {"schluessel": "oeffnen", "text": "dashboard.navi.oeffnen"}
+  ],
+  "ansichten": [
+    {"schluessel": "liste", "text": "dashboard.ansicht.liste", "symbol": "list"},
+    {"schluessel": "kacheln", "text": "dashboard.ansicht.kacheln", "symbol": "layout-grid"}
+  ],
+  "sortierung": [
+    {"art": "wahl", "wert": "datum", "text": "dashboard.sortierung.datum", "aktion": "sortieren", "zustand": "sortierung"},
+    {"art": "wahl", "wert": "name", "text": "dashboard.sortierung.name", "aktion": "sortieren", "zustand": "sortierung"},
+    {"art": "wahl", "wert": "art", "text": "dashboard.sortierung.art", "aktion": "sortieren", "zustand": "sortierung"}
+  ],
+  "dokumentmenue": [
+    {"art": "eintrag", "text": "dashboard.details.oeffnen", "aktion": "oeffnen", "aktiv": "vorhanden"},
+    {"art": "eintrag", "text": "dashboard.details.ordner_zeigen", "aktion": "ordner", "aktiv": "vorhanden"},
+    {"art": "wahl", "wert": true, "text": "dashboard.favorit.menue", "aktion": "favorit", "zustand": "favorit"},
+    {"art": "trenner"},
+    {"art": "eintrag", "text": "datei.zuletzt.entfernen", "aktion": "entfernen"}
+  ],
+  "detailknoepfe": [
+    {"form": "gross", "text": "dashboard.details.oeffnen", "aktion": "oeffnen", "rolle": "hauptaktion", "hand": true},
+    {"form": "gross", "text": "dashboard.details.ordner_zeigen", "aktion": "ordner", "rolle": "nebenaktion", "hand": true}
+  ]
+}

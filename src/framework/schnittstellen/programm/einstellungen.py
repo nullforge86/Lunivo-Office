@@ -69,6 +69,18 @@ class Einstellungen:
         """Datei aus den zuletzt geöffneten entfernen."""
         self.set("recent", [p for p in self.recent() if p != path])
 
+    def favoriten(self) -> tuple[str, ...]:
+        """Als Favorit gespeicherte Dateien, neueste zuerst."""
+        return tuple(p for p in (self.speicher.lesen("favoriten", []) or []) if isinstance(p, str))
+
+    def favorit_setzen(self, path: str, an: bool) -> None:
+        """Datei als Favorit merken oder wieder herausnehmen."""
+        path = os.path.abspath(path)
+        items = [p for p in self.favoriten() if p != path]
+        if an:
+            items.insert(0, path)
+        self.set("favoriten", items)
+
     def clear_recent(self) -> None:
         """Liste der zuletzt geöffneten Dateien leeren."""
         self.set("recent", [])

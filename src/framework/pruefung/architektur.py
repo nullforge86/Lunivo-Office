@@ -26,26 +26,28 @@ VCL = "vcl"
 WRITER = "writer"
 PDF = "pdf"
 PRAESENTATION = "praesentation"
+DASHBOARD = "dashboard"
 FARMWORK = "framework"
 KERN = "core"
 SYSTEM = "system"
 ALT = "uebergang"
-WURZELN = frozenset({"core", "framework", "vcl", "writer", "pdf", "praesentation", "filter", "system"})
+WURZELN = frozenset({"core", "framework", "vcl", "writer", "pdf", "praesentation", "dashboard", "filter", "system"})
 UEBERGANGSORDNER = (
     "filter", "framework.ki",
     "framework.dokumentverwaltung.kerndienste.vektor_bilder", "framework.dokumentverwaltung.dateizugriff",
     "framework.dokumentverwaltung.dokumentpflege", "framework.dokumentverwaltung.integrationen",
 )
-SCHICHT_PRAEFIXE = ((OBERFLAECHE, OBERFLAECHE), (VCL, VCL), (WRITER, WRITER), (PDF, PDF), (PRAESENTATION, PRAESENTATION), (FARMWORK, FARMWORK), (KERN, KERN),
+SCHICHT_PRAEFIXE = ((OBERFLAECHE, OBERFLAECHE), (VCL, VCL), (WRITER, WRITER), (PDF, PDF), (PRAESENTATION, PRAESENTATION), (DASHBOARD, DASHBOARD), (FARMWORK, FARMWORK), (KERN, KERN),
                     (SYSTEM, SYSTEM))
 QT_PAKETE = ("PySide6", "PyQt5", "PyQt6", "PyQt", "shiboken6", "shiboken")
 
 ERLAUBTE_ZIELE = {
-    OBERFLAECHE: frozenset({OBERFLAECHE, VCL, WRITER, PDF, PRAESENTATION, FARMWORK}),
+    OBERFLAECHE: frozenset({OBERFLAECHE, VCL, WRITER, PDF, PRAESENTATION, DASHBOARD, FARMWORK}),
     VCL: frozenset({VCL}),
     WRITER: frozenset({WRITER, FARMWORK, SYSTEM}),
     PDF: frozenset({PDF, FARMWORK, SYSTEM}),
     PRAESENTATION: frozenset({PRAESENTATION, FARMWORK, SYSTEM}),
+    DASHBOARD: frozenset({DASHBOARD, FARMWORK, SYSTEM}),
     FARMWORK: frozenset({FARMWORK, KERN, SYSTEM, ALT}),
     KERN: frozenset({KERN}),
     SYSTEM: frozenset({SYSTEM}),

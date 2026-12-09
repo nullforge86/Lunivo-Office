@@ -23,7 +23,7 @@ from .thema_zustand import mint_aktiv, mint_setzen
 from .karte import karte_regeln
 from .dashboard_regeln import dashboard_regeln as regeln_dashboard
 from .oberflaeche_regeln import oberflaeche_regeln as regeln_oberflaeche
-from .farbtafeln import ARBEITSFLAECHE_DUNKEL, AUF_AKZENT, FARBEN, KENNFARBEN, MINT_FARBEN, WEICHE_FARBEN
+from .farbtafeln import ARBEITSFLAECHE_DUNKEL, AUF_AKZENT, BLATTFARBEN, FARBEN, KENNFARBEN, MINT_FARBEN, WEICHE_FARBEN
 
 __all__ = ["eigenschaft", "farbflaeche", "farbknopf", "grundschrift", "knoten_eingabe", "knoten_zeilen_eingabe", "objekttext_eingabe", "papierfeld",
            "papierleiste", "rolle", "schriftfarbe", "stufe_mit_farbe", "zahlfeld_ohne_pfeilknoepfe", "ABDUNKELUNG",
@@ -40,4 +40,4 @@ __all__ = ["eigenschaft", "farbflaeche", "farbknopf", "grundschrift", "knoten_ei
            "UMBRUCH_LINIE_HINTER", "VORGABE_LINIE", "VORGABE_MARKER", "VORGABE_SCHATTIERUNG", "VORGABE_SCHRIFT", "VORGABE_WASSERZEICHEN",
            "VORGABE_WORDART", "WASSERZEICHEN_VORSCHAU", "WEISS_GLANZ", "WEISS_RGB", "WELLEN_FARBE", "WELLEN_STANDARD", "WORDART_FUELLUNG", "mische",
            "thema_raster", "zuletzt_laden", "zuletzt_merken", "Farbe", "als_karte", "mint_aktiv", "mint_setzen", "karte_regeln", "regeln_dashboard",
-           "regeln_oberflaeche", "FENSTERPUNKT_FARBEN", "FENSTERPUNKT_INAKTIV", "FENSTERPUNKT_ZEICHEN", "ARBEITSFLAECHE_DUNKEL", "AUF_AKZENT", "FARBEN", "KENNFARBEN", "MINT_FARBEN", "WEICHE_FARBEN"]
+           "regeln_oberflaeche", "FENSTERPUNKT_FARBEN", "FENSTERPUNKT_INAKTIV", "FENSTERPUNKT_ZEICHEN", "ARBEITSFLAECHE_DUNKEL", "AUF_AKZENT", "FARBEN", "KENNFARBEN", "BLATTFARBEN", "MINT_FARBEN", "WEICHE_FARBEN"]

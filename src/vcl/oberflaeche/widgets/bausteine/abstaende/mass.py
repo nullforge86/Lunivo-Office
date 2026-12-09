@@ -86,6 +86,19 @@ BREITE_LISTE_ARTEN = 180
 BREITE_NAMENSFELD = 190
 BREITE_NAVIGATION_OPTIONEN = 250
 BREITE_NAVIGATION_BACKSTAGE = 310
+BREITE_LEISTE_NAVIGATION = 232       # Navigation einer Arbeitsfläche (Profil in ``zustaende/rollen.FLAECHEN``): bevorzugte Breite …
+BREITE_LEISTE_NAVIGATION_MIN = 176   # … und so schmal darf sie bei wenig Platz werden
+BREITE_LEISTE_INSPEKTOR = 320        # Inspektor einer Arbeitsfläche (Angaben zur Auswahl): bevorzugte Breite …
+BREITE_LEISTE_INSPEKTOR_MIN = 240    # … und so schmal darf er werden
+BREITE_AB_INSPEKTOR_DANEBEN = 680    # ab dieser Breite von Inhalt und Inspektor steht der Inspektor neben dem Inhalt, darunter unter ihm
+BREITE_SEITENVORSCHAU = 210          # größte Breite einer Seitenvorschau; das Bild wird für diese Breite gesetzt
+SEITENVERHAELTNIS_BLATT = (297, 210) # Höhe zu Breite eines Blattes (A4): Seitenvorschau ohne Bild
+GROESSE_KACHEL_AKTION = (165, 112)   # Kachel mit großem Symbol und Text darunter (Schnellaktion)
+GROESSE_KACHEL_DOKUMENT = (165, 132) # Kachel eines Dokuments (Symbol, Name, Datum)
+HOEHE_LISTENZEILE = 42               # auswählbare Zeile einer Dokumentliste
+ICON_KACHEL_GROSS = 56               # Symbol einer Kachel
+ICON_LISTENZEILE = 28                # Symbol einer Listenzeile
+PADDING_KACHEL = '8px'               # Innenabstand einer Kachel
 BREITE_FELD_BACKSTAGE = 320
 BREITE_SEITE_MIN = 520
 
@@ -150,6 +163,7 @@ RAND_ZEILE_LOCKER = (0, 6, 0, 6)   # Zeile, großzügiger
 RAND_ZEILE_PAAR = (0, 2, 0, 6)   # Zeile mit Wertepaar
 RAND_ZEILE_SPALTEN = (0, 4, 0, 6)   # Zeile mit Spalten
 RAND_ZULETZT_ZEILE = (52, 6, 12, 6)   # Zeile der Zuletzt-Liste
+RAND_LISTENZEILE = (12, 0, 4, 0)   # Inhalt einer auswählbaren Listenzeile: seitlich Luft, senkrecht mittig in ``HOEHE_LISTENZEILE``
 
 # Abstände zwischen Elementen (Layout.setSpacing)
 ABSTAND_KEIN = 0

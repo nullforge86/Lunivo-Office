@@ -21,6 +21,7 @@ PROGRAMMSYMBOLE: dict[str, tuple[str, str]] = {
     "writer": ("Abstrakt", "icon"),
     "pdf": ("Abstrakt-PDF", "lunivo-pdf"),
     "praesentation": ("Abstrakt-Presentation", "lunivo-presentation"),
+    "dashboard": ("Abstrakt-Dashboard", "lunivo-dashboard"),
 }
 
 

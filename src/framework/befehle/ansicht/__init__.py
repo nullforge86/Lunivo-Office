@@ -4,6 +4,7 @@ from __future__ import annotations
 from .ausgabe import (ausgabe_als_pdf, ausgabe_anzahl, ausgabe_aus_datei, ausgabe_aus_geruest, ausgabe_blasen, ausgabe_oeffnen, ausgabe_schliessen,
     ausgabe_seite_mm, ausgabe_seitenbild, ausgabe_aus_umschlag)
 from .befehle import AnsichtBefehle, GLIEDERUNG_AN, GLIEDERUNG_AUS
+from .datei_angaben import Dokumentangaben, dokumentangaben
 from .einstellungen import (AUGENSCHUTZ, LINEAL, LINEAL_HOCH, OBERFLAECHE, OBERFLAECHE_SCHLUESSEL, THEMA, VERSTECKT_ZEIGEN, VORGABEN, WEICH, augenschutz_an,
     augenschutz_umschalten, lineal_hoch_umschalten, lineal_hoch_zeigen, lineal_umschalten, lineal_zeigen, oberflaeche_umschalten, oberflaeche_zuruecksetzen,
     symbolleisten_statt_register, thema, verstecktes_umschalten, verstecktes_zeigen, weich)
@@ -28,4 +29,4 @@ __all__ = ["AUGENSCHUTZ", "AnsichtBefehle", "Anzeige", "Blattangabe", "GLIEDERUN
            "ortszeit", "sammeln", "seitenbild", "silben", "silben_an", "silben_umschalten", "silbenfarben_katalog", "sprechblasen_katalog", "stapeln",
            "symbolleisten_statt_register", "thema", "ueberlagerung_setzen", "ueberlagerung_stand", "ueberlagerungsbild", "verstecktes_umschalten",
            "verstecktes_zeigen", "vorlagen_ordner", "vorlagen_ordner_pfad", "vorschau_brief", "vorschau_kopie", "vorschau_schliessen", "weich",
-           "ausgabe_aus_umschlag"]
+           "ausgabe_aus_umschlag", "Dokumentangaben", "dokumentangaben"]

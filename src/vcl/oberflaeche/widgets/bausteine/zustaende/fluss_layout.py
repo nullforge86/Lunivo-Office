@@ -10,13 +10,15 @@ from vcl.oberflaeche.widgets.bausteine.zustaende.formular_gitter_hilfen import _
 class FlussLayout(PlanRaster):
     """Elemente in gleich breiten Gitterspalten, die umbrechen: so viele Spalten, wie in die Breite passen, der Rest in den nächsten
     Gitterzeilen — Ankreuzfelder, Optionen und Knöpfe stehen dadurch in sauberen Spalten untereinander. Eine Beschriftung und das Feld dahinter
-    bleiben eine Einheit (Beschriftungs- und Feldspalte). ``zentriert``: die Spalten stehen mittig statt links."""
+    bleiben eine Einheit (Beschriftungs- und Feldspalte). Ohne Angabe verteilen sich die Spalten über die Breite; ``zentriert``: die Spalten
+    stehen in ihrer natürlichen Breite mittig, ``links``: in ihrer natürlichen Breite links (Kacheln fester Größe, nichts wird gestreckt)."""
 
-    def __init__(self, abstand: int = 6, zentriert: bool = False):
+    def __init__(self, abstand: int = 6, zentriert: bool = False, links: bool = False):
         """Baut FlussLayout auf."""
         super().__init__()
         self._abstand = abstand
         self._zentriert = zentriert
+        self._links = links
 
     def _neu_aufnehmen(self, it) -> None:
         """Nach neuem Element neu anordnen."""
@@ -78,18 +80,18 @@ class FlussLayout(PlanRaster):
             if lb:
                 an.spalten[c] = lb
             an.spalten[c + je - 1] = fb
-            an.spalten_dehnung[c + je - 1] = 0 if self._zentriert else 1
+            an.spalten_dehnung[c + je - 1] = 0 if self._zentriert or self._links else 1
         an.hoehe = sum(hoehen.values()) + a * (len(hoehen) - 1)
         return an
 
     def setGeometry(self, r) -> None:
-        """``zentriert``: das ganze Gitter (nicht jedes Element) steht mittig in der verfügbaren Breite."""
-        if self._zentriert and self._einheiten():
+        """``zentriert`` / ``links``: das ganze Gitter (nicht jedes Element) steht mittig bzw. links in der verfügbaren Breite."""
+        if (self._zentriert or self._links) and self._einheiten():
             m = self.contentsMargins()
             innen = max(1, r.width() - m.left() - m.right())
             n, ub = self.spalten(innen), self._masse(self._einheiten())[2]
             b = min(r.width(), n * ub + (n - 1) * self._abstand + m.left() + m.right())
-            r = r.adjusted((r.width() - b) // 2, 0, 0, 0); r.setWidth(b)
+            r = r.adjusted((r.width() - b) // 2 if self._zentriert else 0, 0, 0, 0); r.setWidth(b)
         super().setGeometry(r)
 
     def sizeHint(self) -> QSize:

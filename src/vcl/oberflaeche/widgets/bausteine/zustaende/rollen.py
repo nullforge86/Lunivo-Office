@@ -42,6 +42,7 @@ ROLLEN: dict[str, tuple[tuple, int]] = {
     "listenkopf":      (m.RAND_LISTENKOPF, m.ABSTAND_NORMAL),   # Navigationsliste der Datei-Ansicht
     "zuletzt":         (m.RAND_ZULETZT_ZEILE, m.ABSTAND_NORMAL),   # Zeile der Zuletzt-Liste (Platz für das Dateisymbol)
     "zuletzt_liste":   (m.RAND_ZEILE_BACKSTAGE, m.ABSTAND_ENG),
+    "listenzeile":     (m.RAND_LISTENZEILE, m.ABSTAND_NORMAL),     # Inhalt einer auswählbaren Listenzeile und ihr Spaltenkopf
     "pfadleiste":      (m.RAND_SPEICHERN_PFAD, m.ABSTAND_KEIN),    # Pfadleiste im Speichern-Fenster
     "pfadtrenner":     (m.RAND_PFADTRENNER, m.ABSTAND_KEIN),
     "vorschau_seiten": (m.RAND_DRUCKVORSCHAU_SEITEN, m.ABSTAND_DRUCKVORSCHAU_SEITEN),   # Ablagefläche der Druckvorschau
@@ -50,6 +51,13 @@ ROLLEN: dict[str, tuple[tuple, int]] = {
     "bandhalter":      (m.RAND_BANDHALTER, m.ABSTAND_KLEIN),       # mehrere Felder übereinander in einer Bandgruppe
     "menuekopf":       (m.RAND_MENUEKOPF, m.ABSTAND_NORMAL),       # Kopfzeile über den Kacheln eines Auswahlmenüs
     "bandgruppe":      (m.RAND_KEIN, m.ABSTAND_DICHT),             # Knöpfe einer Bandgruppe, dicht gepackt
+}
+
+# Profile der Arbeitsflächen (``spalten.Arbeitsflaeche``: Navigation | Inhalt | Inspektor) – die EINE Stelle für ihre Breiten:
+# Profil → ((Navigation bevorzugt, mindestens), (Inspektor bevorzugt, mindestens), Breite von Inhalt und Inspektor, ab der der Inspektor daneben steht)
+FLAECHEN: dict[str, tuple[tuple[int, int], tuple[int, int], int]] = {
+    "arbeitsflaeche": ((m.BREITE_LEISTE_NAVIGATION, m.BREITE_LEISTE_NAVIGATION_MIN), (m.BREITE_LEISTE_INSPEKTOR, m.BREITE_LEISTE_INSPEKTOR_MIN),
+                       m.BREITE_AB_INSPEKTOR_DANEBEN),
 }
 
 

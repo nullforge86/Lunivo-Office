@@ -7,6 +7,8 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from vcl.oberflaeche.widgets.bausteine.rahmen import kopf_symbolfarbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import ICON_NORMAL, PADDING_BACKSTAGE_STEUERKNOPF
 
+from .backstage_start_rahmen import startrahmen
+
 
 class BackstageNavigationBaustein:
     """Baustein für die Navigation der Backstage-Dateiansicht."""
@@ -89,6 +91,7 @@ class BackstageNavigationBaustein:
             return
         self.backstage.hide()
         self.arbeit.show()
+        startrahmen(self, False)                                  # Menüband und Statusleiste kommen zurück
         if hasattr(self.band, "stapel") and not self.band._eingeklappt:
             self.band.stapel.show()
         if hasattr(self.band, "linie"):

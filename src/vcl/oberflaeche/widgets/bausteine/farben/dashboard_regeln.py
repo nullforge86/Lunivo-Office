@@ -7,6 +7,8 @@ sie kennzeichnen ihre Widgets nur mit einem Namen (``setObjectName``) oder einer
 * ``rolle="hinweis"`` / ``"text"`` / ``"kursiv"`` (Label)  ·  ``"link"`` / ``"link_links"`` (flacher Knopf in Akzentschrift)
 * ``rolle="plakette"`` mit ``status="an"|"aus"`` (kleine Anzeige)  ·  ``rolle="fehler"`` (Meldung)  ·  ``rolle="papiervorschau"``
 * ``QGroupBox[gruppenart="karte"]`` (Kachel einer Optionen-Seite), ``QWidget[letzte="true"]`` (letzte Zeile ohne Trennlinie)
+* Arbeitsfläche: ``"seitenflaeche"`` / ``"inhaltsflaeche"`` (Flächen), ``"ueberschrift"`` / ``"betont"`` / ``"nebentext"`` / ``"abschnitt"`` / ``"seitenvorschau"`` (Label),
+  ``"hauptaktion"`` / ``"nebenaktion"`` / ``"navigation"`` / ``"listenzeile"`` / ``"filter"`` (Knopf), ``"kachel"`` (Werkzeugknopf)
 """
 from __future__ import annotations
 
@@ -52,6 +54,38 @@ QListWidget#bsListe::item:disabled { color: %(grau)s; }
 QLabel#bsZuletzt { font-size: %(s_liste)spt; }
 QPushButton#bsDatei { border: none; background: transparent; text-align: left; padding: %(pad_navi)s; border-radius: %(r_klein)spx; }
 QPushButton#bsDatei:hover:enabled { background: %(hover)s; }
+
+/* ---- Arbeitsfläche (``zustaende.Arbeitsflaeche``: Navigation | Inhalt | Inspektor) und ihre Bedienelemente; jede Dashboard-Seite kann sie nutzen ---- */
+QWidget[rolle="seitenflaeche"], QWidget[rolle="seitenflaeche"] QScrollArea, QWidget[rolle="seitenflaeche"] QScrollArea > QWidget > QWidget { background: %(flaeche)s; border: none; }
+QWidget[rolle="inhaltsflaeche"], QWidget[rolle="inhaltsflaeche"] QScrollArea#bsSeite, QWidget[rolle="inhaltsflaeche"] QScrollArea#bsSeite > QWidget > QWidget { background: %(bg)s; border: none; }
+QLabel[rolle="seitenvorschau"] { background: %(papier)s; color: %(tinte)s; border-radius: %(r_klein)spx; }
+QLabel[rolle="ueberschrift"] { font-size: %(s_titel_klein)spt; font-weight: 600; }
+QLabel[rolle="betont"] { font-weight: 600; }
+QLabel[rolle="nebentext"] { color: %(grau)s; }
+QLabel[rolle="abschnitt"] { color: %(grau)s; font-size: %(s_klein)spt; font-weight: 600; }
+QPushButton[rolle="hauptaktion"] { min-width: 0; background: %(akzent)s; color: %(auf_akzent)s; border: none; border-radius: %(r_feld)spx; font-weight: 600; }
+QPushButton[rolle="hauptaktion"]:focus { border: 2px solid %(text)s; }
+QPushButton[rolle="hauptaktion"]:disabled { background: %(hover)s; color: %(grau)s; }
+QPushButton[rolle="nebenaktion"] { min-width: 0; background: %(hover)s; border: none; border-radius: %(r_feld)spx; }
+QPushButton[rolle="nebenaktion"]:focus { border: 1px solid %(akzent)s; }
+QPushButton[rolle="nebenaktion"]:disabled { color: %(grau)s; }
+QPushButton[rolle="navigation"] { min-width: 0; border: none; background: transparent; text-align: left; padding: %(pad_navi)s; border-radius: %(r_feld)spx; }
+QPushButton[rolle="navigation"]:hover:enabled { background: %(hover)s; }
+QPushButton[rolle="navigation"]:checked { background: %(weich)s; }
+QPushButton[rolle="navigation"]:focus { border: 1px solid %(akzent)s; }
+QPushButton[rolle="navigation"]:disabled { color: %(grau)s; }
+QToolButton[rolle="kachel"] { padding: %(pad_kachel)s; background: %(karte)s; border: 1px solid %(rand)s; border-radius: %(r_mittel)spx; }
+QToolButton[rolle="kachel"]:hover:enabled, QToolButton[rolle="kachel"]:checked, QToolButton[rolle="kachel"]:focus { border-color: %(akzent)s; }
+QToolButton[rolle="kachel"]:checked { background: %(weich)s; }
+QToolButton[rolle="kachel"]:disabled { color: %(grau)s; }
+QPushButton[rolle="listenzeile"] { min-width: 0; min-height: %(h_listenzeile)spx; padding: 0; background: %(flaeche)s; border: none; border-radius: %(r_klein)spx; }
+QPushButton[rolle="listenzeile"]:hover { background: %(hover)s; }
+QPushButton[rolle="listenzeile"]:checked { background: %(weich)s; }
+QPushButton[rolle="listenzeile"]:focus { border: 1px solid %(akzent)s; }
+QPushButton[rolle="filter"] { min-width: 0; padding: 0 %(pad_h)spx; background: transparent; border: 1px solid %(rand)s; border-radius: %(r_mittel)spx; }
+QPushButton[rolle="filter"]:hover { background: %(hover)s; }
+QPushButton[rolle="filter"]:checked { background: %(weich)s; border-color: %(akzent)s; }
+QPushButton[rolle="filter"]:focus { border-color: %(akzent)s; }
 QToolButton#bsKlein { border: none; background: transparent; border-radius: %(r_klein)spx; }
 QToolButton#bsKlein:hover { background: %(hover)s; }
 QWidget#bsRechts, QWidget#bsInhalt, QScrollArea#bsSeite, QScrollArea#bsSeite > QWidget > QWidget { background: %(flaeche)s; }
@@ -148,6 +182,8 @@ def dashboard_regeln(f: dict) -> str:
         h_innen=m.HOEHE_KNOPF - 2, b_innen=m.GROESSE_KNOPF_MIN[0] - 2 * m.PADDING_KNOPF_DASHBOARD_H - 2, pad_h=m.PADDING_KNOPF_DASHBOARD_H,
         b_aktion_innen=m.BREITE_KNOPF_AKTION - 2 * m.PADDING_KNOPF_DASHBOARD_H - 2, b_symbol_innen=m.BREITE_KNOPF_KLEIN - 2, h_zuletzt=m.HOEHE_ZEILE_ZULETZT, h_wahl=m.HOEHE_WAHLKARTE,
         pad_hilfe_nav=m.PADDING_HANDBUCH_NAVIGATION, pad_hilfe_eintrag=m.PADDING_HANDBUCH_EINTRAG, r_eintrag=m.RADIUS_EINTRAG, pad_steuerknopf=m.PADDING_BACKSTAGE_STEUERKNOPF, pad_sf_datei=m.PADDING_SPEICHERN_DATEIZEILE, margin_gruppe_flach=m.MARGIN_OBEN_GRUPPE_ZUSATZ, pad_gruppe_oben=m.PADDING_GRUPPE_OBEN, pad_gruppentitel=m.PADDING_GRUPPENTITEL,
+        pad_kachel=m.PADDING_KACHEL, h_listenzeile=m.HOEHE_LISTENZEILE,
     )
     grund = ", ".join(_WURZEL + t for t in _TYPEN) + " { font-size: %(s_text)spt; }\n"
+    grund += 'QMenu[dashboard="true"] { font-size: %(s_text)spt; }\n'      # Menüs einer Dashboard-Seite sind eigene Fenster: selbst gekennzeichnet
     return (grund + _unter_wurzel(_REGELN)) % werte

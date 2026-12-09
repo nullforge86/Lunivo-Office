@@ -1,6 +1,13 @@
 {
   "menue": [
     {
+      "schluessel": "start",
+      "text": "datei.menue.start",
+      "symbol": "house",
+      "art": "seite",
+      "ziel": "start"
+    },
+    {
       "schluessel": "neu",
       "text": "datei.menue.neu",
       "symbol": "file-plus",

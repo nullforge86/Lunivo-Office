@@ -35,9 +35,10 @@ class LunivoApplication:
         self.app = QApplication(argv)
         self.app.setApplicationName(_dienste.programmname())
         self.app.setOrganizationName(_dienste.organisation())
-        self.app.setDesktopFileName("lunivo-writer")
+        self.dashboard = "--dashboard" in argv                             # Start über skripte/dashboard-starten.sh
+        self.app.setDesktopFileName("lunivo-dashboard" if self.dashboard else "lunivo-writer")
         protokoll.einrichten()
-        self.app.setWindowIcon(programm_symbol())                       # Fenster, Leiste und Alt+Tab zeigen Lunivos Symbol
+        self.app.setWindowIcon(programm_symbol("dashboard" if self.dashboard else "writer"))   # Fenster, Leiste und Alt+Tab zeigen Lunivos Symbol
         self._uebersetzer = []                                           # Standardknöpfe und Menüs von Qt auf Deutsch („Abbrechen“ statt „Cancel“)
         for name in ("qtbase_de", "qt_de"):
             t = QTranslator()
@@ -59,13 +60,15 @@ class LunivoApplication:
             win.open_path(f)
         if not dateien:
             win.offer_recovery()
-        if not dateien and win.tabs.count() == 0 and letztes_dokument_oeffnen(self.settings):
+        if not dateien and not self.dashboard and win.tabs.count() == 0 and letztes_dokument_oeffnen(self.settings):
             import os
             letztes = next((p for p in self.settings.recent() if os.path.exists(p)), None)     # zuletzt geschriebenes Dokument
             if letztes:
                 win.open_path(letztes)
         if win.tabs.count() == 0:                    # keine Startseite: das Programm beginnt mit einem leeren Blatt
             win.new_document()
+        if self.dashboard and not dateien:
+            win.backstage_oeffnen("start")           # die Startseite (Dashboard)
         rc = self.app.exec()
         self._abbauen()
         return rc

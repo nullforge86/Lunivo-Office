@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="grund" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4527a8"/>
+      <stop offset="1" stop-color="#24105f"/>
+    </linearGradient>
+    <linearGradient id="lasche" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a98bff"/>
+      <stop offset="1" stop-color="#6a3fe0"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="992" height="992" rx="220" fill="url(#grund)"/>
+  <path d="M300 168 H744 L868 292 V700 Q868 740 828 740 H300 Q260 740 260 700 V208 Q260 168 300 168 Z" fill="#f7f6fb"/>
+  <path d="M744 168 L868 292 H784 Q744 292 744 252 Z" fill="#d6d1e6"/>
+  <rect x="386" y="300" width="188" height="188" rx="36" fill="#1f5fe0"/>
+  <rect x="610" y="300" width="188" height="188" rx="36" fill="#d9232e"/>
+  <rect x="386" y="524" width="188" height="188" rx="36" fill="#f57c00"/>
+  <rect x="610" y="524" width="188" height="188" rx="36" fill="#6a3fe0"/>
+  <path d="M148 232 Q148 148 232 168 Q324 192 324 292 V620 Q324 724 432 724 H790 Q888 724 868 800 Q848 872 756 872 H344 Q148 872 148 676 Z" fill="url(#lasche)"/>
+</svg>
