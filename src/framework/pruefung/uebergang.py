@@ -108,9 +108,6 @@ core.korrektur.grammatik.satzbau core.korrektur.grammatik.zusammenschreibung cor
 framework.serienbriefe.datenquellen.serienquelle
 """.split())
 
-# Die Übergangsliste der Darstellung (Bausteine, Farben, Maße, Schriften, Stile) steht beim Wächter selbst:
-# ``vcl/oberflaeche/widgets/bausteine/zustaende/darstellung_waechter.py`` (``DARSTELLUNG_NOCH_NICHT_UMGESTELLT``, Datei → Anzahl; darf nur kleiner werden).
-
 # Schnittstellen, die noch ``object`` oder fehlende Typangaben enthalten (die Editor-Fassade gibt dort noch Objekte des Kerns weiter). Auch diese Liste darf nur
 # kleiner werden; sie ist leer, wenn das Farmwork die Dokumente selbst hält und nur eigene ``frozen``-Datentypen herausgibt.
 NOCH_NICHT_UMGESTELLT_TYPEN: frozenset[str] = frozenset()
