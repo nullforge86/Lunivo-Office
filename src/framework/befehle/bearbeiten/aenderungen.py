@@ -613,10 +613,10 @@ def titelblatt_einfuegen(kennung: int, teile: Sequence[tuple[str, Mapping[str, D
 
 
 def deckblatt_einfuegen(kennung: int, felder: Sequence[tuple[str, Mapping[str, Daten], Mapping[str, Daten]]], deck: Mapping[str, Daten],
-                        rest: Mapping[str, Daten], textfelder: Sequence[DeckblattTextfeld] = (), bilder: Sequence[bytes] = ()) -> bool:
+                        rest: Mapping[str, Daten], textfelder: Sequence[DeckblattTextfeld] = ()) -> bool:
     """Ein Deckblatt als ersten Abschnitt an den Anfang setzen: je Feld (Text, Absatzformat, Zeichenformat), die Seiteneinrichtung ``deck``
     des Deckblatts und ``rest`` für das Dokument dahinter. ``textfelder``: frei platzierbare Textfelder auf dem Blatt (ohne Füllung und Rand,
-    am ersten Absatz des Deckblatts verankert), ``bilder``: je Textfeld seine Darstellung."""
+    am ersten Absatz des Deckblatts verankert; der Kern zeichnet sie)."""
     def tat(s):
         """Führt die Änderung in der Sitzung als ein Schritt aus."""
         with s.gruppe("Deckblatt"):
@@ -630,8 +630,8 @@ def deckblatt_einfuegen(kennung: int, felder: Sequence[tuple[str, Mapping[str, D
             erster_rest = absaetze[len(felder)]                                   # der bisherige Anfang (die Id des ersten Absatzes bleibt beim Deckblatt)
             s.abschnitt_einfuegen(_stelle((erster_rest.id, 0)), "naechste", _seite(rest))    # das Dokument beginnt hinter dem Deckblatt auf einem neuen Blatt
             s.seite_ersetzen(0, _seite(deck))
-            for feld, bild in zip(textfelder, bilder):
-                s.objekt_frei_einfuegen("textfeld", feld.breite, feld.hoehe, absaetze[0].id, bilddaten=bild,
+            for feld in textfelder:
+                s.objekt_frei_einfuegen("textfeld", feld.breite, feld.hoehe, absaetze[0].id,
                                         daten={"daten": dict(feld.daten), "fuell": None, "rand": None},
                                         bezug_h="seite", x=feld.x, bezug_v="seite", y=feld.y)
             s.setze_auswahl(_stelle((absaetze[0].id, 0)))

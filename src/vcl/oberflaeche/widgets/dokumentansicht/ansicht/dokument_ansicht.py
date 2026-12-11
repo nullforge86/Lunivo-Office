@@ -279,7 +279,10 @@ class DokumentAnsicht(EingabeTeil, ObjektBedienung, TabellenBedienung, BlasenBed
     def cursor_flaeche(self) -> QRectF | None:
         """Die Schreibmarke in den Koordinaten der Ansicht."""
         self.ergebnis()
-        c = AN.cursor_rechteck(self.kennung, ST.auswahl(self.kennung).kopf)
+        if self.im_objekttext():                                             # beim Schreiben in einem Objekt (einer Kopf-/Fußzeile): dessen Schreibmarke
+            c = self._ueberlagerung()
+        else:
+            c = AN.cursor_rechteck(self.kennung, ST.auswahl(self.kennung).kopf)
         if c is None:
             return None
         blatt = self.blatt(c[0])

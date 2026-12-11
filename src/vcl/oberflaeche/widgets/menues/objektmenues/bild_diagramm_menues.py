@@ -53,16 +53,26 @@ def _abschnittsleiste(text: str) -> QLabel:
     return abschnittsband(text)
 
 
-def zuschneiden_menue(b) -> QMenu:
-    """Die Klappe „Zuschneiden“ nach der Vorlage; ``b`` ist der Befehlsbaustein (``bildZuschneidenForm/Skala/Zuruecksetzen``)."""
+def zuschneiden_menue(b, einheitlich: bool = False) -> QMenu:
+    """Die Klappe „Zuschneiden“ nach der Vorlage; ``b`` ist der Befehlsbaustein (``bildZuschneidenForm/Skala/Zuruecksetzen``).
+    ``einheitlich``: für die Klappe der Schnellleiste im Dokument (danach ``einheitsmass()``) – so viele Formen je Zeile, wie ins Einheitsmaß
+    passen; die Listen füllen die Höhe."""
     m = MenueListe(b.w)
     wid = QWidget()
     v = _spalte("kein", wid)
+    m.widget(wid)
+    rollen = QScrollArea()
+    rollbalken = rollen.verticalScrollBar().sizeHint().width()
+    spalten = DROPDOWN_FORMEN_SPALTEN
+    if einheitlich:
+        spalten = (m.einheit_innen().width() - DROPDOWN_ROLLRAND - rollbalken) // (DROPDOWN_KACHEL + DROPDOWN_KACHEL_ABSTAND)
     kopf = _reihe("popup")
     stapel = QStackedWidget()
     reiter = []
-    for i, text in enumerate(("Nach Form zuschneiden", "Nach Skala zuschneiden")):
-        t = werkzeugknopf("standard", text, umschaltbar=True, an=i == 0, flach=False); t.setAutoExclusive(True)
+    for i, (text, kurz) in enumerate((("Nach Form zuschneiden", "Nach Form"), ("Nach Skala zuschneiden", "Nach Skala"))):
+        t = werkzeugknopf("standard", kurz if einheitlich else text, umschaltbar=True, an=i == 0, flach=False); t.setAutoExclusive(True)
+        if einheitlich:                                              # die langen Namen passen nicht nebeneinander ins Einheitsmaß
+            t.setToolTip(text)
         t.setMinimumHeight(DROPDOWN_KACHEL - DROPDOWN_KACHEL_ABZUG_FLACH); t.setAutoRaise(True)
         reiter_knopf_stil(t)
         t.clicked.connect(lambda _=False, i=i: stapel.setCurrentIndex(i))
@@ -86,12 +96,13 @@ def zuschneiden_menue(b) -> QMenu:
             k.setFixedSize(DROPDOWN_KACHEL, DROPDOWN_KACHEL); k.setToolTip(name); k.setAccessibleName(name)
             k.clicked.connect(lambda _=False, name=name: waehlen(b.bildZuschneidenForm, name))
             kachelreihe.append(k)
-        iv.addLayout(kachel_gitter(kachelreihe, DROPDOWN_FORMEN_SPALTEN, rand=RAND_ZUSCHNEIDEN_KACHELN, abstand=ABSTAND_ENG, rest_dehnt=True))
+        iv.addLayout(kachel_gitter(kachelreihe, spalten, rand=RAND_ZUSCHNEIDEN_KACHELN, abstand=ABSTAND_ENG, rest_dehnt=True))
     iv.addStretch(1)
-    rollen = QScrollArea(); rollen.setWidget(inhalt); rollen.setWidgetResizable(True); rollen.setFrameShape(QFrame.NoFrame)
+    rollen.setWidget(inhalt); rollen.setWidgetResizable(True); rollen.setFrameShape(QFrame.NoFrame)
     rollen.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-    breite = DROPDOWN_FORMEN_SPALTEN * (DROPDOWN_KACHEL + DROPDOWN_KACHEL_ABSTAND) + DROPDOWN_ROLLRAND + rollen.verticalScrollBar().sizeHint().width()
-    rollen.setFixedSize(breite, HOEHE_FORMENMENUE)
+    breite = spalten * (DROPDOWN_KACHEL + DROPDOWN_KACHEL_ABSTAND) + DROPDOWN_ROLLRAND + rollbalken
+    if not einheitlich:
+        rollen.setFixedSize(breite, HOEHE_FORMENMENUE)
     stapel.addWidget(rollen)
 
     # Seite 2: Seitenverhältnisse als Textliste untereinander, rollbar (wie in der Vorlage)
@@ -107,8 +118,9 @@ def zuschneiden_menue(b) -> QMenu:
     skala = QScrollArea(); skala.setWidget(liste); skala.setWidgetResizable(True); skala.setFrameShape(QFrame.NoFrame)
     skala.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
     stapel.addWidget(skala)
-    stapel.setFixedSize(breite, HOEHE_FORMENMENUE)
-    v.addWidget(stapel)
+    if not einheitlich:
+        stapel.setFixedSize(breite, HOEHE_FORMENMENUE)
+    v.addWidget(stapel, 1)
 
     linie = trennlinie()
     v.addWidget(linie)
@@ -116,7 +128,6 @@ def zuschneiden_menue(b) -> QMenu:
     z.setMinimumHeight(DROPDOWN_KACHEL); dropdown_zeile(z)
     z.clicked.connect(lambda: waehlen(b.bildZuschneidenZuruecksetzen))
     v.addWidget(z)
-    m.widget(wid)
     return m
 
 
@@ -124,9 +135,11 @@ def zuschneiden_menue(b) -> QMenu:
 _BALKEN = ((0.62, 0.38, 0.28), (0.34, 0.78, 0.30), (0.52, 0.26, 0.46), (0.86, 0.46, 0.92))
 
 
-def stil_bild(nr: int, groesse: QSize = STIL_KACHEL) -> QPixmap:
-    """Vorschau des Diagrammstils ``nr`` (``diagramm.STILE``): Grund, Raster und Schrift wie im fertigen Diagramm, mit drei Säulenreihen."""
+def stil_bild(nr: int, groesse: QSize = STIL_KACHEL, reihen: list[str] | None = None) -> QPixmap:
+    """Vorschau des Diagrammstils ``nr`` (``diagramm.STILE``): Grund, Raster und Schrift wie im fertigen Diagramm, mit drei Säulenreihen in den
+    Farben ``reihen`` (ohne Angabe die Standardfarben)."""
     _n, grund, schrift, raster = stile_aus_diagramm_stile_modell()[nr]
+    reihe = list(reihen) if reihen else farben()
     pm = QPixmap(groesse); pm.fill(QColor(grund))
     w, h = groesse.width(), groesse.height()
     p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
@@ -145,11 +158,11 @@ def stil_bild(nr: int, groesse: QSize = STIL_KACHEL) -> QPixmap:
     gruppe = bw / len(_BALKEN)
     for gi, werte in enumerate(_BALKEN):
         for si, wert in enumerate(werte):
-            p.setBrush(QColor(farben()[si]))
+            p.setBrush(QColor(reihe[si % len(reihe)]))
             sx = ox + gi * gruppe + gruppe * 0.12 + si * gruppe * 0.25
             p.drawRect(QRectF(sx, oy + bh * (1 - wert), gruppe * 0.22, bh * wert))
     for si in range(3):                                                                  # Legende
-        p.setBrush(QColor(farben()[si]))
+        p.setBrush(QColor(reihe[si % len(reihe)]))
         x = w * 0.5 - 24 + si * 18
         p.drawRect(QRectF(x, h - 8, 4, 4)); p.setBrush(leise); p.drawRect(QRectF(x + 6, h - 7.5, 8, 3))
     p.setPen(QPen(QColor(Farbe.GRAU_HELL), 1)); p.setBrush(Qt.NoBrush)

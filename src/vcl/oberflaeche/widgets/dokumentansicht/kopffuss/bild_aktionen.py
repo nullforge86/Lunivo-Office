@@ -4,12 +4,9 @@ Das Bild wird ein freies Objekt des Dokuments, das auf jedem Blatt des Abschnitt
 Textbearbeitung und das Bild ist ausgewählt: Verschieben, Größe ändern und Löschen gehen wie bei jedem frei platzierten Bild."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
-from PySide6.QtGui import QImage, QPixmap
-from PySide6.QtWidgets import QLabel
+from PySide6.QtGui import QImage
 
 from writer.funktionen import bearbeiten as _bearbeiten
-from writer.funktionen.kopffuss import blatttexte as T
 from writer.werte import mm_zu_px
 from vcl.oberflaeche.widgets.bausteine.abstaende import KOPFFUSS_BILD_HOEHE_MM
 
@@ -31,7 +28,6 @@ class BildAktionenTeil:
         hoechstens = mm_zu_px(KOPFFUSS_BILD_HOEHE_MM)
         if hoehe > hoechstens:
             breite, hoehe = breite * hoechstens / hoehe, hoechstens
-        self.speichern()
         ed = self.ed
         abschnitt, zone = ed.abschnitt_nr(), self.zone
         ergebnis = []
@@ -48,45 +44,6 @@ class BildAktionenTeil:
         ed.ansicht.update()
         ed.freiAuswahlGeaendert.emit()
         return True
-
-    # ---- Bilder über den Feldern zeigen ------------------------------------------------------------------------------------------------------
-    def _bilder_zeigen(self) -> None:
-        """Solange die Zeile bearbeitet wird, liegen die Textfelder über dem Blatt: die Bilder der Kopf- und Fußzeile werden deshalb als Abbild
-        über die Felder gelegt (nur zum Ansehen; gefasst werden sie nach dem Beenden der Textbearbeitung)."""
-        ed = self.ed
-        blatt = ed.ansicht.blatt(self.blatt)
-        stand = (ed.revision, ed.zoom, self.blatt, blatt.left(), blatt.top())
-        if stand == self._abbild_stand:                         # nichts hat sich geändert: die Abbilder liegen schon richtig
-            return
-        self._abbild_stand = stand
-        orte = ed.ansicht.ergebnis().objekte
-        gezeigt = set()
-        for zone in T.ZONEN:
-            for oid in self.bilder(zone):
-                ort, objekt = orte.get(oid), _bearbeiten.dok_objekt(ed.kennung, oid)
-                bild = ed.objekt_bild(objekt) if objekt is not None and ort is not None else None
-                if bild is None:
-                    continue
-                abbild = self._abbilder.get(oid)
-                if abbild is None:
-                    abbild = self._abbilder[oid] = QLabel(ed.ansicht)
-                    abbild.setAttribute(Qt.WA_TransparentForMouseEvents)
-                    abbild.setScaledContents(True)
-                abbild.setPixmap(QPixmap.fromImage(bild))
-                r = ort[1]
-                abbild.setGeometry(round(blatt.left() + r.x * ed.zoom), round(blatt.top() + r.y * ed.zoom), round(r.width * ed.zoom), round(r.height * ed.zoom))
-                abbild.show()
-                abbild.raise_()
-                gezeigt.add(oid)
-        for oid, abbild in self._abbilder.items():
-            if oid not in gezeigt:
-                abbild.hide()
-
-    def _bilder_verbergen(self) -> None:
-        """Bildabbilder ausblenden."""
-        self._abbild_stand = None
-        for abbild in self._abbilder.values():
-            abbild.hide()
 
     def bilder(self, zone: str | None = None) -> tuple[int, ...]:
         """Die Ids der Bilder in der Kopf- bzw. Fußzeile des Abschnitts an der Schreibmarke."""

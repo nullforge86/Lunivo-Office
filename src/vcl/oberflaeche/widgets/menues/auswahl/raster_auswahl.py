@@ -66,6 +66,8 @@ class RasterAuswahl(MenueListe):
         self._v = _spalte("panel", self._wid)
         self._fuss_v, self._rollen, self._hoehe_max = self._v, None, hoehe_max
         self._fuss_eingerechnet: list[QPushButton] = []
+        self._bilder: dict = {}                       # Schlüssel → (Zeichner, aktiv): im Einheitsmaß werden die Kacheln neu gezeichnet
+        self._fuss_anfang: QWidget | None = None      # erste Zeile des Fußes: im Einheitsmaß steht der Fuß unten
         if hoehe_max:
             aussen = QWidget(); self._fuss_v = _spalte("eng", aussen)
             self._rollen = QScrollArea(); self._rollen.setWidgetResizable(True); self._rollen.setFrameShape(QFrame.NoFrame)
@@ -104,7 +106,27 @@ class RasterAuswahl(MenueListe):
         self._n += 1
         self.knoepfe[schluessel] = b
         self._gitter_je[schluessel] = self._gitter
+        self._bilder[schluessel] = (bild, aktiv)
         return b
+
+    def einheitsmass(self) -> QSize:
+        """Klappe im Dokument mit Einheitsmaß: die Kacheln füllen die Breite (ihr Seitenverhältnis bleibt), die Kacheln stehen oben, der Fuß unten."""
+        innen = self.einheit_innen()
+        if not self._beschriftet and self._rollen is None and self.knoepfe:
+            m = self._v.contentsMargins()
+            zugabe, _zugabe_hoch = GROESSE_RASTERKACHEL_RAND
+            frei = innen.width() - m.left() - m.right() - (self._spalten - 1) * ABSTAND_KLEIN
+            breite = frei // self._spalten - zugabe
+            self._groesse = QSize(breite, breite * self._groesse.height() // self._groesse.width())
+            for schl, b in self.knoepfe.items():
+                bild, aktiv = self._bilder[schl]
+                b.setIcon(raster_symbol(bild, self._groesse, blass=not aktiv)); b.setIconSize(self._groesse)
+                b.setFixedSize(self._groesse + QSize(*GROESSE_RASTERKACHEL_RAND))
+        if self._fuss_anfang is not None and self._fuss_v is self._v:
+            self._v.insertStretch(self._v.indexOf(self._fuss_anfang), 1)
+        else:
+            self._v.addStretch(1)
+        return super().einheitsmass()
 
     def versetzen(self, schluessel: str, platz: int) -> None:
         """Eine Kachel in ihrem Abschnitt auf den Rasterplatz ``platz`` rücken (z. B. „Hinzufügen“ direkt hinter die sichtbaren eigenen)."""
@@ -116,6 +138,7 @@ class RasterAuswahl(MenueListe):
         """Bild und Tipp einer vorhandenen Kachel wechseln (z. B. „zuletzt verwendet“ vor dem Aufklappen)."""
         b = self.knoepfe[schluessel]
         b.setIcon(raster_symbol(bild, self._groesse)); b.setToolTip(beschriftung or schluessel); b.setAccessibleName(beschriftung or schluessel)
+        self._bilder[schluessel] = (bild, True)
 
     def abschnitt(self, titel: str) -> None:
         """Neuer Abschnitt mit eigener Überschrift und eigenem Raster darunter (z. B. „Benutzerdefinierte Symbole:“)."""
@@ -140,6 +163,7 @@ class RasterAuswahl(MenueListe):
             b = knopf("standard", text, symbol=symbol, ohne_rand=True); dropdown_zeile(b)
         b.clicked.connect(lambda: (self.close(), aktion()))
         self._fuss_v.addWidget(b)
+        self._fuss_anfang = self._fuss_anfang or b
         if einrechnen:
             self._fuss_eingerechnet.append(b)
         return b
@@ -148,16 +172,22 @@ class RasterAuswahl(MenueListe):
         """Dünne Linie im Fuß (vor „Benutzerdefinierte Seitenränder …“ u. ä.)."""
         l = trennlinie()
         self._fuss_v.addWidget(l)
+        self._fuss_anfang = self._fuss_anfang or l
 
     def kopf(self, widget: QWidget) -> None:
         """Eine Leiste über den Kacheln (z. B. „Stil | Hochformat | Querformat“ bei den Deckblättern)."""
         self._v.insertWidget(0, widget)
+
+    def zeile(self, widget: QWidget) -> None:
+        """Eine Leiste unter den Kacheln und über dem Fuß (z. B. die Farbpunkte „Themenfarbe“ bei den Formstilen)."""
+        self._v.addWidget(widget)
 
     def leeren(self, groesse: QSize | None = None) -> None:
         """Alle Kacheln entfernen (auf Wunsch mit neuer Kachelgröße), um sie neu zu füllen; Kopf und Fuß bleiben."""
         for b in self.knoepfe.values():
             self._gitter.removeWidget(b); b.hide(); b.deleteLater()
         self.knoepfe = {}
+        self._bilder = {}
         self._n = 0
         if groesse is not None:
             self._groesse = groesse

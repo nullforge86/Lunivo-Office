@@ -18,7 +18,8 @@ from .regler import Regler
 from .ueberlauf_leiste import UeberlaufLeiste
 from .farben_dialog import FarbenDialog
 from .daten_teile import teile_aus_daten
+from .farb_punkte import FarbPunkte
 
-__all__ = ["teile_aus_daten","AssistentenListe", "AuswahlListe", "ListenLeiste", "AKTIV", "farbe_vom_bildschirm", "SchiebeFeld", "SchrittFeld", "WinkelFeld",
+__all__ = ["teile_aus_daten", "FarbPunkte","AssistentenListe", "AuswahlListe", "ListenLeiste", "AKTIV", "farbe_vom_bildschirm", "SchiebeFeld", "SchrittFeld", "WinkelFeld",
            "AngepassteReiter", "FlacheReiterLeiste", "HAUPT", "abstand_unter_reiter", "alle_flach", "ReiterUeberlauf", "KachelFeld", "EINHEITEN",
            "EinheitFeld", "MassSpin", "PT_MM", "einheit", "set_einheit", "spin", "Regler", "UeberlaufLeiste", "FarbenDialog"]

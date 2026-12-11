@@ -1,4 +1,4 @@
-"""Rahmenloses Hauptfenster: verdrahtet Fensterknöpfe (``fensterpunkte.py``), Ziehfläche (``fenster_ziehen.py``) und Kanten (``fenster_kanten.py``).
+"""Rahmenloses Hauptfenster: verdrahtet Fensterknöpfe (``Fensterpunkte`` aus ``bausteine.rahmen``), Ziehfläche (``fenster_ziehen.py``) und Kanten (``fenster_kanten.py``).
 
 Das Fenster zeichnet keinen Rahmen des Fenstermanagers; Verschieben und Größenänderung übergibt es ihm über ``startSystemMove`` und ``startSystemResize``."""
 from __future__ import annotations
@@ -8,7 +8,7 @@ from PySide6.QtWidgets import QApplication, QWidget
 
 from vcl.oberflaeche.fenster.fenster.fenster_kanten import KantenFilter
 from vcl.oberflaeche.fenster.fenster.fenster_ziehen import ZiehFilter
-from vcl.oberflaeche.fenster.fenster.fensterpunkte import Fensterpunkte
+from vcl.oberflaeche.widgets.bausteine.rahmen import Fensterpunkte
 
 
 class RahmenlosBaustein:

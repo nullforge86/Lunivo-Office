@@ -9,10 +9,9 @@ from core.layout.drucklayout.ausgabe import LinearGradient, Style, rgba
 from core.layout.drucklayout.ausgabe import dunkler, heller
 from core.textsatz import FontSpec
 from core.formatierung.schrift import standard_engine
-from core.layout.drucklayout.ausgabe import png_bytes
-
-Pfad = Sequence[tuple[str | float, ...]]
-
+from core.layout.drucklayout.ausgabe import png_bytes, svg_rgba
+from core.layout.drucklayout.ausgabe import form_offen, form_pfad, form_vereint
+from core.objekte.anordnung import ShapeObject
 
 def _fuellstil(fuell: str, art: str, x: float, y: float, w: float, h: float):
     """Füllung einer Form als ``Style``: einfarbig, ``verlauf`` (hell nach Farbe), ``abgestuft`` (drei Stufen), ``glanz`` (obere Hälfte heller)."""
@@ -28,18 +27,23 @@ def _fuellstil(fuell: str, art: str, x: float, y: float, w: float, h: float):
     return Style(color=c, width=0, filled=True, fill=LinearGradient(Point(x, y), Point(x, y + h), stops))
 
 
-def form(flaeche: Flaeche, ops: Pfad, offen: bool, ist_linie: bool, vertikal: bool, kasten: Rechteck, fuell: str, fuell_art: str, linie: str, strich: float,
-         text: str) -> Rasterbild:
-    """Eine Form aus ihrem Umriss ``ops`` im Rechteck ``kasten``: Füllung, Kontur und Text; ``vertikal``: Textfeld mit senkrecht laufendem Text."""
+def form(flaeche: Flaeche, art: str, adj: Sequence[float], punkte: Sequence[Sequence[float]], vertikal: bool, kasten: Rechteck, fuell: str, fuell_art: str,
+         linie: str, strich: float, text: str) -> Rasterbild:
+    """Die Form ``art`` (Formenkatalog, Grundform, Freiform aus ``punkte``; ``adj``: Werte der Anpassungsgriffe) im Rechteck ``kasten``: Umriss wie im
+    Dokument (``form_pfad`` des Kerns), Füllung, Kontur und Text; ``vertikal``: Textfeld mit senkrecht laufendem Text (Rechteck)."""
     x, y, w, h = kasten
+    s = ShapeObject.aus_parametern({"form": str(art).casefold(), "adj": [float(v) for v in adj], "punkte": [list(e) for e in punkte], "breite": w, "hoehe": h})
+    pfad = None if vertikal else form_pfad(s, Rect(x, y, w, h))
+    ops = [("R", x, y, w, h)] if vertikal else list(pfad.ops) if pfad is not None else []
+    offen, vereint = form_offen(s), form_vereint(s)
 
     def zeichnen(z) -> None:
         """Form mit Füllung und Kontur zeichnen."""
-        if fuell and not offen and not ist_linie:
-            z.draw_path(ops, _fuellstil(fuell, fuell_art, x, y, w, h), True, True)
+        if fuell and not offen and ops:
+            z.draw_path(ops, _fuellstil(fuell, fuell_art, x, y, w, h), True, vereint)
         lc = rgba(linie)
-        if lc[3] > 0:
-            z.draw_path(ops, Style(color=lc, width=strich, join="round"), True, True)
+        if lc[3] > 0 and ops:
+            z.draw_path(ops, Style(color=lc, width=strich, join="round"), True, vereint)
         if vertikal:                                                     # Textfeld mit senkrecht laufendem Text (90° gedreht)
             z.draw_rect(Rect(x, y, w, h), Style(color=lc, width=strich))
         if text:
@@ -54,6 +58,16 @@ def form(flaeche: Flaeche, ops: Pfad, offen: bool, ist_linie: bool, vertikal: bo
             else:
                 z.draw_text_box(text, Rect(x, y, w, h), schrift, Style(color=farbe), align="center", wrap=True, valign="center")
     return _malen(flaeche, zeichnen)
+
+
+def piktogramm(pfad: str, farbe: str, strich: float, px: int) -> Rasterbild:
+    """Ein Piktogramm (Umriss im 24×24-Raster) in Farbe und Strichstärke als Bild ``px`` × ``px``, gezeichnet vom SVG-Zeichner des Kerns."""
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="{farbe}" stroke-width="{strich}" '
+           f'stroke-linecap="round" stroke-linejoin="round"><path d="{pfad}"/></svg>').encode()
+    erg = svg_rgba(svg, px)
+    if erg is None:
+        return Rasterbild(1, 1, bytes(4))
+    return Rasterbild(erg[0], erg[1], bytes(erg[2]))
 
 
 def formel(teile: Sequence[tuple[str, str]], pt: int, farbe: str) -> Rasterbild:

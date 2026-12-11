@@ -12,17 +12,17 @@ from PySide6.QtWidgets import QToolTip, QWidget
 
 import vcl.oberflaeche.widgets.bausteine.skalierung as daten
 from writer.hauptfenster import knopf_ebenen, knopf_reihenfolge
-from vcl.oberflaeche.fenster.fenster.fensterpunkte_aktionen import AKTIONEN
+from vcl.oberflaeche.widgets.bausteine.rahmen.fensterpunkte_aktionen import AKTIONEN
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_FENSTERPUNKTE, GROESSE_FENSTERPUNKT, RAND_FENSTERPUNKTE
 
 
 class Fensterpunkte(QWidget):
-    """Knöpfe zum Minimieren, Maximieren und Schließen des Fensters."""
-    def __init__(self, fenster):
-        """Baut Fensterpunkte auf."""
+    """Knöpfe zum Minimieren, Maximieren und Schließen des Fensters (Hauptfenster und rahmenlose Dialoge)."""
+    def __init__(self, fenster, funktionen: tuple[str, ...] | None = None):
+        """Baut Fensterpunkte auf; ``funktionen`` (z. B. ``("maximize", "close")``) beschränkt die Knöpfe, ``None`` = alle."""
         super().__init__(fenster)
         self.fenster = fenster
-        alle = daten.lade("fensterknoepfe").get("knoepfe", [])
+        alle = [k for k in daten.lade("fensterknoepfe").get("knoepfe", []) if funktionen is None or k["funktion"] in funktionen]
         nach_funktion = {k["funktion"]: k for k in alle}
         gewaehlt = [nach_funktion[f] for f in knopf_reihenfolge() if f in nach_funktion]
         self.knoepfe = gewaehlt or alle                       # ohne Systemeinstellung: Reihenfolge der Datei

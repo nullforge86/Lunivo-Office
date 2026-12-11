@@ -155,7 +155,7 @@ def wordart_masse(text: str, schrift: str, pt: int) -> tuple[float, float]:
     return float(b), float(h)
 
 
-def wordart(flaeche: Flaeche, text: str, nr: int, schrift: str, pt: int) -> Rasterbild:
-    """WordArt nach einem der Stile der Galerie."""
+def wordart(flaeche: Flaeche, text: str, nr: int, schrift: str, pt: int, fuell: str | None = None) -> Rasterbild:
+    """WordArt nach einem der Stile der Galerie; ``fuell``: eigene Füllfarbe statt des Verlaufs der Vorlage."""
     engine = standard_engine()
-    return _malen(flaeche, lambda z: W.wordart_zeichne(z, engine, text, WORDART_VORLAGEN[nr], schrift, pt))
+    return _malen(flaeche, lambda z: W.wordart_zeichne(z, engine, text, WORDART_VORLAGEN[nr], schrift, pt, fuell))

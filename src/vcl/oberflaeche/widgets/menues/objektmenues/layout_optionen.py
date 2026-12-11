@@ -13,27 +13,28 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import option_option as optio
 
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
-from PySide6.QtCore import QPoint, QSize, Qt, Signal
-from PySide6.QtWidgets import QButtonGroup, QFrame, QLabel, QPushButton, QRadioButton
+from PySide6.QtCore import QPoint, QSize, Signal
+from PySide6.QtWidgets import QButtonGroup, QLabel, QPushButton, QRadioButton, QWidget
 
 from vcl.oberflaeche.widgets.bausteine.felder import KachelFeld
 from vcl.oberflaeche.widgets.bausteine.symbole import umbruch_zeichner
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_NORMAL, GROESSE_LAYOUTOPTIONEN_KACHEL, RAND_LAYOUTOPTIONEN
-from vcl.oberflaeche.widgets.menues.dropdown import PopupVerhalten
+from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
-class LayoutOptionen(PopupVerhalten, QFrame):
-    """Popup der Layoutoptionen eines Objekts."""
+class LayoutOptionen(MenueListe):
+    """Popup der Layoutoptionen eines Objekts: ein Menü mit einer Tafel wie jede andere Klappe (``RasterAuswahl``), damit es sich wie sie
+    mit einem Klick daneben schließt."""
     gewaehlt = Signal(str)
     verschieben = Signal(bool)
     mehr = Signal()
 
     def __init__(self, parent=None, art: str = "textfluss", mit_text: bool = False):
         """Baut LayoutOptionen auf."""
-        super().__init__(parent, Qt.Popup)
+        super().__init__(parent)
         self.setObjectName("layoutOptionen")
-        self.setProperty("dropdownFenster", True)
-        v = _spalte("panel", self)
+        self.tafel = QWidget()
+        v = _spalte("panel", self.tafel)
         k = QLabel("Layoutoptionen"); k.setProperty("dropdownTitel", "kopf"); v.addWidget(k)
         v.addWidget(self._titel("Mit Text in Zeile"))
         self.zeile = KachelFeld(spalten=1, groesse=QSize(*GROESSE_LAYOUTOPTIONEN_KACHEL), mit_text=False)
@@ -55,6 +56,7 @@ class LayoutOptionen(PopupVerhalten, QFrame):
         m = knopf("standard", "Mehr anzeigen", ohne_rand=True, hand=True)
         m.setProperty("dropdownLink", True)
         m.clicked.connect(lambda: (self.close(), self.mehr.emit())); v.addWidget(m)
+        self.widget(self.tafel)
         self.setze(art)
 
     @staticmethod
@@ -74,4 +76,4 @@ class LayoutOptionen(PopupVerhalten, QFrame):
 
     def zeigen_bei(self, pos: QPoint) -> None:
         """Popup an der Position zeigen."""
-        self.adjustSize(); self.move(pos); self.show()
+        self.popup(pos)

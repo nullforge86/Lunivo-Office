@@ -5,10 +5,10 @@ Optionen ▸ Ansicht: „Minisymbolleiste bei Auswahl“ und „Minisymbolleiste
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.bausteine.abstaende import RasterZeile
-from writer.anbindung import familien
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
 from PySide6.QtCore import QEvent, QObject, QPoint, QRect, QSize, QTimer, Qt
+from PySide6.QtGui import QCursor
 from PySide6.QtWidgets import QApplication, QComboBox, QFrame, QMenu, QToolButton, QWidget
 
 from vcl.oberflaeche.widgets.tabellenwerkzeuge import GRUPPEN
@@ -16,7 +16,7 @@ from writer.tabellenwerkzeuge import tabelle_gewaehlt_zustaende, tabellen_zustan
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from vcl.oberflaeche.widgets.bausteine.abstaende import ICON_KNOPF_GROSS, ICON_NORMAL
-from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
+from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld, Schriftauswahl, menue_lage
 from vcl.oberflaeche.widgets.bausteine.interaktion import DropdownKnopf
 from writer.werkzeugleisten.reiter import lade_register
 from writer.anbindung import schrift as schrift_von
@@ -80,8 +80,9 @@ class MiniLeiste(QFrame):
         sym = _symbole()
         self._felder: dict[str, QComboBox] = {}
         self._ikonen: dict[QToolButton, tuple[str, int]] = {}          # Symbolname und -größe je Knopf (Neuzeichnen nach Themenwechsel)
-        self.schriftart = Auswahlfeld(); self.schriftart.setFocusPolicy(Qt.NoFocus); self.schriftart.rolle("schrift", "mini")     # Name bleibt lesbar (wie die Textleiste)
-        self.schriftart.addItems(familien())
+        self.schriftart = Schriftauswahl(); self.schriftart.setFocusPolicy(Qt.NoFocus); self.schriftart.rolle("schrift", "mini")     # Name bleibt lesbar (wie die Textleiste)
+        self.schriftart.setEditable(False)                            # Klick aufs Feld öffnet die Klappe (die Leiste nimmt keine Tasten an)
+        self.schriftart.klappe_anbinden(self.w.schriftquellen, kompakt=True)   # Schriftklappe des Bands (Letzte, Design-, alle Schriftarten), schmal für die Leiste
         self.schriftart.textActivated.connect(lambda n: self._schrift(n))
         self.groesse = Auswahlfeld(); self.groesse.setFocusPolicy(Qt.NoFocus); self.groesse.rolle("groesse", "mini")
         self.groesse.addItems([f"{g:g}" for g in GROESSEN])
@@ -292,11 +293,8 @@ class MiniLeiste(QFrame):
     def _neben_menue(self, p: QPoint, menue: QSize, g: QRect) -> tuple[int, int]:
         """Platz für die Leiste um das Kontextmenü: über dem Klickpunkt, sonst unter, sonst neben dem Menü; nie überlappend."""
         w, h = self.width(), self.height()
-        mw, mh = menue.width(), menue.height()
-        mx = p.x() - mw if p.x() + mw > g.right() + 1 else p.x()               # Qt klappt das Menü am Rand nach links / oben auf
-        nach_oben = p.y() + mh > g.bottom() + 1
-        my = max(g.top(), p.y() - mh if nach_oben else p.y())
-        m = QRect(mx, my, mw, mh)
+        m = menue_lage(p, menue)                                               # dort öffnet das Rechtsklickmenü (``kontextmenue_zeigen``)
+        nach_oben = m.top() < p.y()
         cx = max(g.left(), min(p.x() - w // 2, g.right() - w + 1))
         k = []
         if nach_oben:
@@ -317,11 +315,17 @@ class MiniLeiste(QFrame):
             x = max(g.left(), m.left() - w - 5) if m.left() - w - 5 >= g.left() else min(g.right() - w + 1, m.right() + 5)
         return x, y
 
+    def menue_zu(self) -> None:
+        """Das Rechtsklickmenü ist zu: Die Leiste geht mit – außer der Klick, der es schloss, lag in ihr; Qt reicht ihn danach an sie weiter
+        (etwa an das Schriftfeld), sie bleibt dafür offen."""
+        if not self.frameGeometry().contains(QCursor.pos()):
+            self.hide()
+
     def _pruefen(self, editor) -> None:
         """Leiste schließen, wenn sie nicht mehr passt."""
         if not (self.isVisible() and self._ed is editor):
             return
-        if not editor.hat_auswahl() and not self._rechtsklick:
+        if not (editor.hat_auswahl() or editor.objekttext_markiert()) and not self._rechtsklick:
             self.hide()
             return
         if self._per_griff and tabellen_zustand(editor.kennung) not in tabelle_gewaehlt_zustaende():
@@ -333,7 +337,7 @@ class MiniLeiste(QFrame):
 
 
 class _Zu(QObject):
-    """Schließt die Leiste bei Tastendruck, Mausrad und Fokusverlust des Editors."""
+    """Schließt die Leiste bei Tastendruck, Mausrad, Klick ins Dokument und Fokusverlust des Editors."""
 
     def __init__(self, leiste: MiniLeiste, editor):
         """Baut _Zu auf."""
@@ -342,8 +346,16 @@ class _Zu(QObject):
 
     def eventFilter(self, o, e):
         """Fängt Ereignisse der überwachten Objekte ab."""
-        if e.type() == QEvent.FocusOut and e.reason() in (Qt.PopupFocusReason, Qt.ActiveWindowFocusReason):
-            return False                                           # Palette der Leiste oder das Werkzeugfenster der Leiste selbst ging auf: sie bleibt
-        if e.type() in (QEvent.KeyPress, QEvent.Wheel, QEvent.FocusOut, QEvent.Hide) and self.l.isVisible():
+        if e.type() == QEvent.FocusOut and (e.reason() in (Qt.PopupFocusReason, Qt.ActiveWindowFocusReason) or self._in_leiste(QApplication.focusWidget())):
+            return False                                           # Palette, Liste (Schrift, Größe) oder Werkzeugfenster der Leiste selbst ging auf: sie bleibt
+        if e.type() in (QEvent.KeyPress, QEvent.Wheel, QEvent.FocusOut, QEvent.Hide, QEvent.MouseButtonPress) and self.l.isVisible():   # Klick ins Dokument
             self.l.hide()
+        return False
+
+    def _in_leiste(self, w) -> bool:
+        """Wahr, wenn der neue Fokus in der Leiste oder einer ihrer Listen liegt (Qt gibt der aufgeklappten Liste den Fokus ohne Popup-Grund)."""
+        while w is not None:
+            if w is self.l:
+                return True
+            w = w.parentWidget()
         return False

@@ -271,3 +271,171 @@ def wordart_rgba(d: dict, engine, vorlagen, ss: int = SS) -> dict:
     if spiegel:
         _spiegeln(puffer, w, s.h * ss, h)
     return {"rgba": puffer, "w": w, "h": h, "b": s.b, "hoehe": s.h, "ys": s.ys, "asz": s.asz, "hoehen": s.hoehen, "faktor": s.faktor, "zeilen": len(s.segmente)}
+
+
+def richtung_grad(richtung: str | None) -> int:
+    """Drehung des waagerecht gesetzten WordArt-Bildes für die Textrichtung: senkrecht im Uhrzeigersinn (90), ``dreh270`` dagegen (270), sonst 0."""
+    if richtung in (None, "", "waagerecht"):
+        return 0
+    return 270 if richtung == "dreh270" else 90
+
+
+def richtung_anwenden(rgba_: bytes, w: int, h: int, richtung: str | None, baender: list) -> tuple[int, int, bytes]:
+    """Die Textrichtung am fertigen (waagerecht gesetzten) Bild ``w`` × ``h`` (RGBA): ``senkrecht_lr`` stapelt die Zeilen (``baender``: oben und Höhe
+    je Zeile in Pixeln) in umgekehrter Folge, dann dreht das Bild um 90° (``dreh270``: 270°). → (Breite, Höhe, RGBA)."""
+    if richtung == "vertikal":
+        richtung = "senkrecht_rl"
+    grad = richtung_grad(richtung)
+    if not grad:
+        return w, h, bytes(rgba_)
+    quelle = bytes(rgba_)
+    if richtung == "senkrecht_lr" and baender:                       # Zeilen in umgekehrter Reihenfolge stapeln
+        neu = bytearray(w * h * 4)
+        y = 0
+        for y0, hh in reversed(baender):
+            hh = max(0, min(hh, h - y0, h - y))
+            neu[y * w * 4:(y + hh) * w * 4] = quelle[y0 * w * 4:(y0 + hh) * w * 4]
+            y += hh
+        quelle = bytes(neu)
+    aus = bytearray(w * h * 4)
+    for y in range(h):
+        zeile = quelle[y * w * 4:(y + 1) * w * 4]
+        for x in range(w):
+            nx, ny = (h - 1 - y, x) if grad == 90 else (y, w - 1 - x)
+            o = (ny * h + nx) * 4
+            aus[o:o + 4] = zeile[x * 4:x * 4 + 4]
+    return h, w, bytes(aus)
+
+
+class WordartText:
+    """Schreibmarke, Markierung und Treffertest im Text eines WordArt-Objekts — dieselbe Satzrechnung wie ``wordart_rgba``. Koordinaten gelten im
+    Objekt der Größe ``b`` × ``h`` (das Bild wird auf das Objekt gestreckt und nach der Textrichtung gedreht); Stellen zählen im Gesamttext der Läufe
+    (Zeilen durch ``\\n`` getrennt). ``cursor_breite``: Breite der Schreibmarke."""
+
+    def __init__(self, d: dict, engine, b: float, h: float, cursor_breite: float):
+        """Den Text setzen wie ``wordart_rgba``."""
+        self.d, self.cursor_breite = d, cursor_breite
+        s = self.s = _Satz(engine, d, anzeige_laeufe(d), float(d.get("pt", 36)))
+        self.laengen = [sum(len(t) for t, _e, _f in sg) - len(m or "") for sg, m in zip(s.segmente, s.marken)]
+        richtung = "senkrecht_rl" if d.get("richtung") == "vertikal" else d.get("richtung")
+        self.grad = richtung_grad(richtung)
+        self.w0, self.h0 = float(s.b), float(s.h * (2 if "reflektion" in _effekte(d) else 1))
+        hoehen = [s.hoehen[i] * s.faktor for i in range(len(s.segmente))]
+        oben = [s.ys[i] - s.asz[i] for i in range(len(s.segmente))]
+        if richtung == "senkrecht_lr":                                 # die Zeilen stehen im Bild in umgekehrter Folge
+            self.oben = [sum(hoehen[j] for j in range(i + 1, len(hoehen))) for i in range(len(hoehen))]
+        else:
+            self.oben = oben
+        self.fx = b / max(1.0, self.h0 if self.grad else self.w0)
+        self.fy = h / max(1.0, self.w0 if self.grad else self.h0)
+
+    # ---- Lage ---------------------------------------------------------------------------------------------------------------------------------------
+    def _aussen(self, x: float, y: float) -> Point:
+        """Punkt des waagerechten Bildes → Punkt im Objekt."""
+        if self.grad == 90:
+            x, y = self.h0 - y, x
+        elif self.grad == 270:
+            x, y = y, self.w0 - x
+        return Point(x * self.fx, y * self.fy)
+
+    def _innen(self, x: float, y: float) -> Point:
+        """Punkt im Objekt → Punkt des waagerechten Bildes."""
+        x, y = x / self.fx, y / self.fy
+        if self.grad == 90:
+            return Point(y, self.h0 - x)
+        if self.grad == 270:
+            return Point(self.w0 - y, x)
+        return Point(x, y)
+
+    def _rechteck(self, x: float, y: float, w: float, h: float) -> Rect:
+        """Rechteck des waagerechten Bildes → Rechteck im Objekt."""
+        a, e = self._aussen(x, y), self._aussen(x + w, y + h)
+        return Rect(min(a.x, e.x), min(a.y, e.y), abs(e.x - a.x), abs(e.y - a.y))
+
+    def _xs(self, i: int) -> list[float]:
+        """Waagerechte Lage jeder Stelle der Zeile ``i`` (vor jedem Zeichen und am Ende) — wie ``_zeile`` die Zeichen setzt."""
+        s, eng = self.s, self.s.engine
+        sg, marke = s.segmente[i], s.marken[i]
+        ausr = self.d.get("ausr", "links")
+        xx = 20 + {"mitte": (max(s.breiten) - s.breiten[i]) / 2, "rechts": max(s.breiten) - s.breiten[i]}.get(ausr, 0) + s.einzug
+        verteilen = _verteilt(sg, marke, ausr, i >= len(s.marken) - 1)
+        xs: list[float] = []
+        for j, (t, _e, f) in enumerate(sg):
+            if j == 0 and marke:
+                xx += eng.measure_text(t, f)
+                continue
+            if verteilen and t is sg[-1][0]:
+                woerter = t.split(" ")
+                summe = sum(eng.measure_text(w_, f) for w_ in woerter)
+                luecke = (max(s.breiten) - s.einzug - summe - (eng.measure_text(sg[0][0], f) if marke else 0)) / (len(woerter) - 1)
+                for k, w_ in enumerate(woerter):
+                    xs.extend(xx + eng.measure_text(w_[:n], f) for n in range(len(w_)))
+                    xx += eng.measure_text(w_, f)
+                    if k < len(woerter) - 1:
+                        xs.append(xx)
+                        xx += luecke
+                continue
+            xs.extend(xx + eng.measure_text(t[:n], f) for n in range(len(t)))
+            xx += eng.measure_text(t, f)
+        xs.append(xx)
+        return xs
+
+    def _ort(self, pos: int) -> tuple[int, int]:
+        """Stelle im Gesamttext → (Zeile, Stelle in der Zeile)."""
+        pos = max(0, min(pos, self.laenge()))
+        for i, n in enumerate(self.laengen):
+            if pos <= n or i == len(self.laengen) - 1:
+                return i, min(pos, n)
+            pos -= n + 1
+        return 0, 0
+
+    def _stelle(self, i: int, index: int) -> int:
+        """(Zeile, Stelle in der Zeile) → Stelle im Gesamttext."""
+        return sum(self.laengen[:i]) + i + max(0, min(index, self.laengen[i]))
+
+    # ---- Stellen --------------------------------------------------------------------------------------------------------------------------------
+    def laenge(self) -> int:
+        """Zeichen des Gesamttextes (Zeilenwechsel zählen als ein Zeichen)."""
+        return sum(self.laengen) + max(0, len(self.laengen) - 1)
+
+    def marke(self, pos: int) -> Rect | None:
+        """Rechteck der Schreibmarke vor der Stelle ``pos`` (im Objekt)."""
+        i, index = self._ort(pos)
+        return self._rechteck(self._xs(i)[index], self.oben[i], self.cursor_breite, self.s.hoehen[i])
+
+    def auswahl(self, von: int, bis: int) -> list[Rect]:
+        """Die Rechtecke der Markierung von ``von`` bis ``bis`` (im Objekt)."""
+        von, bis = min(von, bis), max(von, bis)
+        aus, start = [], 0
+        for i, n in enumerate(self.laengen):
+            a, e = max(von, start), min(bis, start + n)
+            if a <= e and (a < e or bis > start + n >= von):
+                xs = self._xs(i)
+                x1, x2 = xs[a - start], xs[e - start]
+                breite = max(x2 - x1, self.s.hoehen[i] / 4 if bis > start + n else 0.0)
+                if breite > 0:
+                    aus.append(self._rechteck(x1, self.oben[i], breite, self.s.hoehen[i]))
+            start += n + 1
+        return aus
+
+    def treffer(self, x: float, y: float) -> int:
+        """Die Stelle am Punkt (im Objekt): die nächste Zeile, darin das nächste Zeichen."""
+        p = self._innen(x, y)
+        i = min(range(len(self.laengen)), key=lambda k: abs(p.y - (self.oben[k] + self.s.hoehen[k] / 2)))
+        xs = self._xs(i)
+        return self._stelle(i, min(range(len(xs)), key=lambda k: abs(p.x - xs[k])))
+
+    def nachbarzeile(self, pos: int, schritt: int) -> int:
+        """Die Stelle eine Zeile höher (``schritt`` -1) oder tiefer (1), so nah wie möglich unter der Schreibmarke."""
+        i, index = self._ort(pos)
+        j = i + schritt
+        if not 0 <= j < len(self.laengen):
+            return 0 if schritt < 0 else self.laenge()
+        x = self._xs(i)[index]
+        xs = self._xs(j)
+        return self._stelle(j, min(range(len(xs)), key=lambda k: abs(x - xs[k])))
+
+    def zeilenrand(self, pos: int, ende: bool) -> int:
+        """Anfang oder Ende der Zeile, in der die Stelle steht."""
+        i, _index = self._ort(pos)
+        return self._stelle(i, self.laengen[i] if ende else 0)

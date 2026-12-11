@@ -1,11 +1,13 @@
 """Zeichenformat des Editors: das wirksame Format an der Schreibmarke lesen und Schrift, Auszeichnung, Farbe und Schreibweise setzen.
 
-``ZeichenformatTeil`` ist ein Teil von ``KernEditor`` (``kern_editor.py``). Steht die Schreibmarke im Kopf- oder Fußfeld, gilt das Format der Zeile dort."""
+``ZeichenformatTeil`` ist ein Teil von ``KernEditor`` (``kern_editor.py``). Steht die Schreibmarke im Kopf- oder Fußfeld, gilt das Format der Zeile dort;
+ist ein Objekt mit Text gewählt (WordArt, Textfeld, Form — auch beim Schreiben darin), gilt es dessen Text (``objekt_texteingabe``)."""
 from __future__ import annotations
 
 from PySide6.QtGui import QColor
 
 from writer.funktionen import bearbeiten as _bearbeiten
+import vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
 
 STANDARD_PT = 11.0
 
@@ -26,7 +28,11 @@ class ZeichenformatTeil:
         return _bearbeiten.dok_absatz_an_marke(self.kennung)
 
     def _zeichen(self) -> dict:
-        """Das wirksame Zeichenformat an der Schreibmarke (am Anfang einer Auswahl: das erste Zeichen); im Kopf-/Fußfeld das Format der Zeile."""
+        """Das wirksame Zeichenformat an der Schreibmarke (am Anfang einer Auswahl: das erste Zeichen); im Kopf-/Fußfeld das Format der Zeile,
+        bei gewähltem Objekt mit Text das seines Textes."""
+        objekt = TE.zeichenformat_lesen(self)
+        if objekt is not None:
+            return objekt
         kf = self._kf()
         if kf is not None:
             return kf.format_lesen()
@@ -37,8 +43,22 @@ class ZeichenformatTeil:
         return self._zeichen()
 
     # ---- Zeichenformat ----------------------------------------------------------------------------------------------------------------------
+    def objekttext_markiert(self) -> bool:
+        """Wahr, wenn im Eingabefeld eines Objekts Text markiert ist (für die Minileiste)."""
+        return TE.objekttext_markiert(self)
+
+    def objekttext_formatieren(self, **kw) -> bool:
+        """Angaben der Texttools (Schlüssel des Objekts) auf den Text des gewählten Objekts: beim Schreiben auf die Markierung, sonst auf alles."""
+        return TE.format_anwenden(self, **kw)
+
+    def objekttext_auswahl(self) -> dict | None:
+        """Zeichenformate der Markierung im Eingabefeld (Schlüssel des Objekts); None, wenn nicht im Objekt geschrieben wird."""
+        return TE.auswahl_daten(self)
+
     def _zf(self, aenderung: dict) -> None:
         """Zeichenformat anwenden."""
+        if TE.zeichenformat_anwenden(self, aenderung):           # gewähltes Objekt mit Text: sein Text (beim Schreiben die Markierung)
+            return
         kf = self._kf()
         if kf is not None:                                      # die Schreibmarke steht im Kopf-/Fußfeld: das Format gilt der Zeile
             kf.format_anwenden(aenderung)
@@ -97,6 +117,8 @@ class ZeichenformatTeil:
 
     def formatierung_loeschen(self) -> None:
         """Zeichenformatierung entfernen."""
+        if TE.format_anwenden(self, schrift=None, pt=None, fett=None, kursiv=None, unter=None, durch=None, hoch=None, tief=None, hervor=None, fuell=None):
+            return                                              # gewähltes Objekt mit Text: zurück auf das Format des Objekts
         kf = self._kf()
         if kf is not None:
             kf.format_loeschen()

@@ -2,7 +2,7 @@
 
 Das Panel ist das des Diagramms (``DiagrammFormatPanel``, gebaut aus ``ObjektFormatPanel``) ohne Teilliste, ohne „Optionen“ und ohne „Größe und Eigenschaften“.
 Werte und Meldungen sind dieselben wie beim Diagrammteil (Format wie ``teil_format`` in ``vcl/oberflaeche/rendering/diagramme/diagramm_format.py``): ``setze({"format": {…}})``,
-``geaendert({"fuell": …, "linie": …, …})`` bzw. ``geaendert({"text": {…}})``. Zeichnen: ``vcl/oberflaeche/rendering/smartart/smartart_zeichnen.py``.
+``geaendert({"fuell": …, "linie": …, …})`` bzw. ``geaendert({"text": {…}})``. Zeichnen: ``core/objekte/smartart/smartart_zeichner.py``.
 """
 from __future__ import annotations
 

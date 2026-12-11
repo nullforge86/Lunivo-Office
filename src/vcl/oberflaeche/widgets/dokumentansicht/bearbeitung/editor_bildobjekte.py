@@ -24,12 +24,13 @@ class BildObjekteTeil:
         return bytes(puffer.data())
 
     def objekt_frei_einfuegen(self, art: str, daten: dict, breite: float, hoehe: float, bild, alt: str = "") -> int | None:
-        """Legt ein frei positioniertes Objekt am Absatz der Schreibmarke an (ein Bild als Darstellung) und wählt es aus; → Id des Objekts."""
+        """Legt ein frei positioniertes Objekt am Absatz der Schreibmarke an (``bild`` als Darstellung; ``None``: der Kern zeichnet es aus seinen
+        Daten) und wählt es aus; → Id des Objekts."""
         maxb = self.page.content_width_px
         if breite > maxb:
             hoehe, breite = hoehe * maxb / breite, maxb
         ergebnis: list = []
-        png = self._png(bild)
+        png = None if bild is None else self._png(bild)
 
         def f() -> bool:
             """Freies Objekt einfügen und Kennung merken."""

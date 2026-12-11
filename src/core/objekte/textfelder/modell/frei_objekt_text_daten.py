@@ -62,6 +62,68 @@ def laeufe_zusammen(laeufe: list[dict]) -> list[dict]:
     return out
 
 
+def lauf_format(laeufe: list[dict], pos: int) -> dict:
+    """Das Zeichenformat (ohne Text), das an der Stelle ``pos`` getippter Text erhält: das des Zeichens davor, am Absatzanfang das des Zeichens danach."""
+    text = "".join(r["t"] for r in laeufe)
+    for a in ((pos - 1, pos), (pos, pos + 1)):
+        if 0 <= a[0] < len(text) and text[a[0]] != "\n":
+            stueck = laeufe_ab(laeufe, *a)
+            return {k: v for k, v in stueck[0].items() if k != "t"} if stueck else {}
+    return {}
+
+
+def laeufe_einfuegen(laeufe: list[dict], pos: int, text: str, format: dict | None = None) -> list[dict]:
+    """``text`` an der Stelle ``pos`` des Gesamttextes einfügen; er erhält ``format`` (ohne Angabe das Format an der Stelle, ``lauf_format``)."""
+    neu = {**(lauf_format(laeufe, pos) if format is None else format), "t": text}
+    return laeufe_zusammen(laeufe_ab(laeufe, 0, pos) + [neu] + laeufe_ab(laeufe, pos))
+
+
+def laeufe_loeschen(laeufe: list[dict], von: int, bis: int) -> list[dict]:
+    """Den Ausschnitt ``[von, bis)`` des Gesamttextes entfernen."""
+    return laeufe_zusammen(laeufe_ab(laeufe, 0, min(von, bis)) + laeufe_ab(laeufe, max(von, bis)))
+
+
+def wortgrenze(text: str, pos: int, vorwaerts: bool) -> int:
+    """Die nächste Wortgrenze von ``pos`` aus: vorwärts hinter das Wort samt folgender Leerzeichen, rückwärts an den Anfang des Wortes davor."""
+    if vorwaerts:
+        i = pos
+        while i < len(text) and not text[i].isspace():
+            i += 1
+        while i < len(text) and text[i] in " \t":
+            i += 1
+        return max(i, min(pos + 1, len(text)))
+    i = pos
+    while i > 0 and text[i - 1] in " \t":
+        i -= 1
+    while i > 0 and not text[i - 1].isspace():
+        i -= 1
+    return min(i, max(pos - 1, 0))
+
+
+def wort_um(text: str, pos: int) -> tuple[int, int]:
+    """(Anfang, Ende) des Wortes an der Stelle ``pos`` (Doppelklick); zwischen Wörtern die Leerzeichen dort."""
+    leer = pos < len(text) and text[pos].isspace() and (pos == 0 or text[pos - 1].isspace())
+    a = e = pos
+    while a > 0 and text[a - 1].isspace() == leer and text[a - 1] != "\n":
+        a -= 1
+    while e < len(text) and text[e].isspace() == leer and text[e] != "\n":
+        e += 1
+    return a, e
+
+
+def laeufe_formatieren(laeufe: list[dict], von: int, bis: int, aenderung: dict) -> list[dict]:
+    """Zeichenformat auf den Ausschnitt ``[von, bis)`` des Gesamttextes legen; ``None`` streicht die Angabe aus den Läufen (dann gilt die des Objekts)."""
+    def neu(r: dict) -> dict:
+        r = dict(r)
+        for k, v in aenderung.items():
+            if v is None:
+                r.pop(k, None)
+            else:
+                r[k] = v
+        return r
+    return laeufe_zusammen(laeufe_ab(laeufe, 0, von) + [neu(r) for r in laeufe_ab(laeufe, von, bis)] + laeufe_ab(laeufe, bis))
+
+
 # ---- Textfeld zeichnen --------------------------------------------------------------------------------------------------
 def zeichen_dict(d: dict, lauf: dict, vorlage, farbe_ueber: str | None, standard_farbe: str) -> dict:
     """Das Zeichenformat eines Laufs im Dokumentenmodell: seine eigenen Angaben, sonst die des Objekts."""

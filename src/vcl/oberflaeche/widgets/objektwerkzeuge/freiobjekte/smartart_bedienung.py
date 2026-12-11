@@ -9,7 +9,8 @@ from writer.objektwerkzeuge.smartart import aufzaehlung, form_einfuegen, knoten_
 from writer.objektwerkzeuge.smartart import format_mischen as _format_mischen, knoten_index as _index
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte.frei_objekt import ziel, art_gewaehlt, aendern as aendern_aus_frei_objekt
 from vcl.oberflaeche.rendering.formen.bilddateien import bild_kodieren
-from vcl.oberflaeche.rendering.smartart import zeichnen, knoten_rechtecke, bild_rechtecke, punkt_rechtecke
+from vcl.oberflaeche.rendering.smartart import knoten_rechtecke, bild_rechtecke, punkt_rechtecke
+from writer.anbindung import smartart_groesse
 
 
 # ---- Daten des gewählten SmartArt (aus dem Editor gelesen, an den Editor zurückgeschrieben) -------------------------------------------------
@@ -63,7 +64,7 @@ def kann(ed, was: str, richtung: str = "") -> bool:
 
 
 def _inline_aendern(ed, neu: dict) -> bool:
-    """Ein SmartArt, das als Bild im Text steht: Daten ändern, neu zeichnen, Breite behalten."""
+    """Ein SmartArt im Text: Daten ändern, Breite behalten, die Höhe folgt der Größe, die der Kern braucht; gezeichnet wird es vom Kern."""
     d = _inline_daten(ed)
     if d is None:
         return False
@@ -72,7 +73,10 @@ def _inline_aendern(ed, neu: dict) -> bool:
             d.pop(k, None)
         else:
             d[k] = v
-    return ed.inline_neu_zeichnen(zeichnen(d), d, alt="SmartArt: " + d.get("layout", "Liste") + " mit " + str(len(knoten_von(d))) + " Punkten")
+    gb, gh = smartart_groesse(d)
+    i = ed.inline_gewaehlt()
+    b = (i.breite if i is not None else 0) or gb
+    return ed.inline_daten_setzen(d, b, b * gh / max(1.0, gb), alt="SmartArt: " + d.get("layout", "Liste") + " mit " + str(len(knoten_von(d))) + " Punkten")
 
 
 def aendern(ed, **felder) -> bool:

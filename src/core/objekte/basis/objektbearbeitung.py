@@ -103,6 +103,14 @@ class ObjektTeil:
                     versatz += len(x.text)
         return None
 
+    @schritt("Text im Objekt", "objekt")
+    def objekttext_setzen(self, objekt_id: int, tippen: bool = False, **felder) -> None:
+        """Den Text eines frei positionierten Objekts (Textfeld, Form, WordArt) ändern; ``felder`` wie bei ``objekt_aendern``. ``tippen``: ein getipptes
+        Zeichen — folgt es einem ebensolchen im selben Objekt, sind beide ein Rückgängig."""
+        self.objekt_aendern(objekt_id, **felder)
+        self._offen.tippen = tippen and self._tiefe == 1
+        self._offen.ziel = objekt_id
+
     @schritt("Objekt ändern", "objekt")
     def objekt_aendern(self, objekt_id: int, **felder) -> None:
         """Ändert Eigenschaften eines Objekts (Größe, Daten, Alternativtext, bei freien Objekten auch Lage, Umbruch, Anker …).

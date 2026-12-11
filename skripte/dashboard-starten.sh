@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# dashboard-starten.sh — startet Lunivo Office mit der Übersicht (Dashboard).
+# dashboard-starten.sh — startet Lunivo Nexus, die Übersicht (Dashboard) von Lunivo Office.
 #
 # Befehle:
 #   ./skripte/dashboard-starten.sh
@@ -17,7 +17,7 @@ ICON="$HIER/ressourcen/symbole/varianten/Abstrakt-Dashboard/lunivo-dashboard-256
 
 if [[ "${1:-}" == "--weg" ]]; then
     rm -f "$EINTRAG"
-    echo "Lunivo Dashboard wurde aus dem Anwendungsmenü entfernt."
+    echo "Lunivo Nexus wurde aus dem Anwendungsmenü entfernt."
     exit 0
 fi
 
@@ -28,7 +28,7 @@ if [[ "${1:-}" == "--eintrag" ]]; then
 [Desktop Entry]
 Version=1.0
 Type=Application
-Name=Lunivo Dashboard
+Name=Lunivo Nexus
 Comment=Dokumente von Lunivo Office verwalten
 Exec=bash "$HIER/skripte/dashboard-starten.sh"
 Icon=$ICON

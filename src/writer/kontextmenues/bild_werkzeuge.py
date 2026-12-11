@@ -74,11 +74,12 @@ ZEICHENTOOLS = {"name": "Zeichentools", "kontext": "zeichen", "uebersicht": True
                _ebene_menue("hinten", "Eine Ebene nach hinten", "In den Hintergrund", "Hinter den Text", "zeichenHinten"),
                _a("auswahlbereich", gross=True)), "ohne_titel": False, "symbol": "ausrichten"},
     {"name": "Größe", "symbol": "maximize", "felder": "masse", "verhaeltnis": False, "pfeil": "zeichenLayout", "knoepfe": []},    # wie in der Vorlage nur Höhe und Breite; die Sperre steht im Layout-Dialog (Pfeil)
-    # Letzte Gruppe der Vorlage: Stile voreinstellen, Grafik füllen, Grafikumriss, Texteffekte (die Textknöpfe sind ohne Textobjekt grau; Grafikumriss wirkt auf den Rahmen der Form)
+    # Letzte Gruppe der Vorlage: Stile voreinstellen, Grafik füllen, Grafikumriss, Texteffekte — sie gestalten den Text von WordArt, Textfeld und Form
+    # (dieselben Klappen wie Texttools ▸ WordArt-Stile, Textfüllung, Textkontur, Texteffekte); bei anderen Objekten grau
     {"name": "Grafikstile", "symbol": "wordart", "reihenfolge": True, "knoepfe": [
         _k("wordart", "Stile voreinstellen", None, True, klappe="ttStile"),
         _k("toenung", "Grafik füllen", None, text=True, klappe="ttTextfuellung"),
-        _k("linie", "Grafikumriss", None, text=True, klappe="zeichenGliederung"),
+        _k("linie", "Grafikumriss", None, text=True, klappe="ttTextkontur"),
         _k("texteffekt", "Texteffekte", None, True, klappe="ttTexteffekte")]},
 ]}
 

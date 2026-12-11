@@ -32,6 +32,7 @@ from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_zeichenformat im
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.freie_bilder_knoepfe import FreieBilderKnoepfeMixin
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.freie_bilder_knoten import FreieBilderKnotenMixin
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.kern_objekte import KernObjekte
+import vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
 from writer.formatierungswerkzeuge.formatvorlagen import eingebaute_namen
 
 
@@ -134,8 +135,12 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
 
     # ---- Allgemeines ------------------------------------------------------------------------------------------------------------------
     def fokus_setzen(self) -> None:
-        """Fokus auf die Ansicht setzen."""
+        """Fokus auf die Ansicht setzen (auch beim Schreiben in einem Objekt: die Ansicht nimmt die Tasten)."""
         self.ansicht.setFocus()
+
+    def schreibt_im_objekt(self) -> bool:
+        """Wahr, solange im Text eines Objekts geschrieben wird (WordArt, Textfeld, Form)."""
+        return TE.laufend(self)
 
     def nur_lesen_setzen(self, an: bool) -> None:
         """Nur-Lesen schalten."""
@@ -176,15 +181,15 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self.ansicht.wiederholen()
 
     def ausschneiden(self) -> None:
-        """Ausschneiden."""
+        """Ausschneiden (beim Schreiben in einem Objekt: aus dessen Text)."""
         self.ansicht.ausschneiden()
 
     def kopieren(self) -> None:
-        """Kopieren."""
+        """Kopieren (beim Schreiben in einem Objekt: aus dessen Text)."""
         self.ansicht.kopieren()
 
     def einsetzen(self) -> None:
-        """Einfügen."""
+        """Einfügen (beim Schreiben in einem Objekt: als Text in dessen Text)."""
         self.ansicht.einsetzen()
 
     def alles_waehlen(self) -> None:

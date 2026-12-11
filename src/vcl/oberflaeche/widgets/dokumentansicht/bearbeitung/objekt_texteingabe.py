@@ -1,280 +1,145 @@
-"""Schreiben direkt im gewählten Objekt (WordArt oder Textfeld): ein Qt-Eingabefeld (``QTextEdit``) über dem Objekt.
-
-Das Feld ist nur ein Eingabeelement der Oberfläche: Der Text und seine Auszeichnungen (Läufe) kommen als Wörterbücher ins Objekt
-(``frei_objekt.aendern``), gesetzt und gezeichnet wird er vom Kern. Das Feld führt keinen eigenen Dokumentzustand."""
+"""Schreiben direkt im gewählten Objekt (WordArt, Textfeld oder Form) — ohne eigenes Eingabefeld: Tasten, Maus und Eingabemethode gehen von der
+Dokumentansicht über die Steuerschicht an das Framework (``writer.funktionen.ansicht.objekttext_*``); Text, Schreibmarke und Markierung rechnet und
+zeichnet der Kern. Hier stehen Beginn und Ende sowie der gemeinsame Weg der Zeichenknöpfe (Texttools, Start, Minileiste, Tastenkürzel)."""
 from __future__ import annotations
 
-from PySide6.QtCore import QRectF, Qt
-from PySide6.QtGui import QColor, QFont, QPen, QTextCursor
-
-from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import ziel
-from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import aendern_innen, laeufe_zusammen
-from writer.anbindung import text_arten
-from writer.anbindung import zeichen_schluessel
-from vcl.oberflaeche.widgets.bausteine.symbole import absatz_fragmente
-from vcl.oberflaeche.widgets.bausteine.abstaende import PT_JE_ZOLL, PX_JE_ZOLL, SCHRIFT_OBJEKTTEXT_MIN_PX, SCHRIFT_OBJEKTTEXT_VORGABE_PT, SCHRIFT_WORDART_VORGABE_PT
-from vcl.oberflaeche.widgets.bausteine.farben import objekttext_eingabe
-from vcl.oberflaeche.widgets.bausteine.farben import DURCHSICHTIG, TEXTOBJEKT_FUELLUNG, WORDART_FUELLUNG
-
-
-def _fmt_unter(cf, k, v) -> None:
-    """Unterstreichung in das Qt-Format übertragen."""
-    cf.setFontUnderline(bool(v))                       # die Art der Linie steht im Objekt; das Eingabefeld zeigt nur „unterstrichen“
-
-
-def _fmt_hoch_tief(cf, k, v) -> None:
-    """Hoch-/Tiefstellung übertragen."""
-    from PySide6.QtGui import QTextCharFormat
-    cf.setVerticalAlignment(QTextCharFormat.AlignSuperScript if k == "hoch" and v else QTextCharFormat.AlignSubScript if k == "tief" and v
-                            else QTextCharFormat.AlignNormal)
-
-
-def _fmt_schrift(cf, k, v) -> None:
-    """Schriftart übertragen."""
-    if v:
-        cf.setFontFamilies([v])
-
-
-def _fmt_pt(cf, k, v) -> None:
-    """Schriftgröße übertragen."""
-    if v:
-        cf.setFontPointSize(float(v))
-
-
-# Schlüssel der Texttools -> Setzer auf dem Zeichenformat (cf, Schlüssel, Wert)
-_FORMAT_SETZER = {
-    "fett": lambda cf, k, v: cf.setFontWeight(QFont.Bold if v else QFont.Normal),
-    "kursiv": lambda cf, k, v: cf.setFontItalic(bool(v)),
-    "unter": _fmt_unter,
-    "unterfarbe": lambda cf, k, v: cf.setUnderlineColor(QColor(v) if v else QColor()),
-    "durch": lambda cf, k, v: cf.setFontStrikeOut(bool(v)),
-    "hoch": _fmt_hoch_tief,
-    "tief": _fmt_hoch_tief,
-    "hervor": lambda cf, k, v: cf.setBackground(QColor(v) if v else QColor(*DURCHSICHTIG)),
-    "fuell": lambda cf, k, v: cf.setForeground(QColor(v) if v else QColor(*DURCHSICHTIG)),
-    "kontur": lambda cf, k, v: cf.setTextOutline(QPen(QColor(v), 1.0) if v else QPen(Qt.NoPen)),
-    "schrift": _fmt_schrift,
-    "pt": _fmt_pt,
-}
-
-
-def _format_aus_kw(kw: dict):
-    """Zeichenformat für das Eingabefeld aus Schlüsseln der Texttools (nur die genannten)."""
-    from PySide6.QtGui import QTextCharFormat
-    cf = QTextCharFormat()
-    for k, v in kw.items():
-        setzer = _FORMAT_SETZER.get(k)
-        if setzer:
-            setzer(cf, k, v)
-    return cf
-
-
-def _lauf_schnitt(cf, setze) -> None:
-    """Fett, kursiv, unterstrichen, durchgestrichen, hoch- und tiefgestellt."""
-    from PySide6.QtGui import QTextCharFormat, QTextFormat
-    if cf.hasProperty(QTextFormat.FontWeight):
-        setze("fett", cf.fontWeight() >= QFont.DemiBold)
-    if cf.hasProperty(QTextFormat.FontItalic):
-        setze("kursiv", cf.fontItalic())
-    if cf.hasProperty(QTextFormat.TextUnderlineStyle) or cf.hasProperty(QTextFormat.FontUnderline):
-        setze("unter", cf.fontUnderline())
-    if cf.hasProperty(QTextFormat.FontStrikeOut):
-        setze("durch", cf.fontStrikeOut())
-    if cf.hasProperty(QTextFormat.TextVerticalAlignment):
-        va = cf.verticalAlignment()
-        setze("hoch", va == QTextCharFormat.AlignSuperScript); setze("tief", va == QTextCharFormat.AlignSubScript)
-
-
-def _lauf_farben(cf, setze) -> None:
-    """Hervorhebung, Textfarbe (mit Deckkraft) und Kontur; leer = ausdrücklich keine."""
-    from PySide6.QtGui import QTextFormat
-    if cf.hasProperty(QTextFormat.BackgroundBrush):
-        c = cf.background().color(); setze("hervor", c.name() if c.alpha() else "")
-    if cf.hasProperty(QTextFormat.ForegroundBrush):
-        c = cf.foreground().color(); setze("fuell", (c.name(QColor.HexArgb) if c.alpha() < 255 else c.name()) if c.alpha() else "")
-    if cf.hasProperty(QTextFormat.TextOutline):
-        pen = cf.textOutline(); setze("kontur", pen.color().name() if pen.style() != Qt.NoPen else "")
-
-
-def _lauf_schrift(cf, setze) -> None:
-    """Schriftart eines Textlaufs auslesen."""
-    from PySide6.QtGui import QTextFormat
-    if cf.hasProperty(QTextFormat.FontFamilies) and cf.fontFamilies():
-        setze("schrift", cf.fontFamilies()[0])
-    if cf.hasProperty(QTextFormat.FontPointSize):
-        setze("pt", cf.fontPointSize())
-
-
-def _lauf_aus_format(cf, basis: dict) -> dict:
-    """Die Zeichenschlüssel, die ein Format ausdrücklich setzt und die vom Objekt abweichen."""
-    lauf: dict = {}
-
-    def setze(k, wert):
-        """Wert nur bei Abweichung merken."""
-        if wert != basis.get(k):
-            lauf[k] = wert
-    _lauf_schnitt(cf, setze); _lauf_farben(cf, setze); _lauf_schrift(cf, setze)
-    return {k: v for k, v in lauf.items() if not (v in (False, "", None) and basis.get(k) in (None, False, ""))}
+from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import aendern_innen, kette_aktualisieren
+from writer.anbindung import text_arten, zeichen_schluessel
+from writer.funktionen import ansicht as AN
+from vcl.oberflaeche.widgets.bausteine.abstaende import SCHRIFT_OBJEKTTEXT_VORGABE_PT, SCHRIFT_WORDART_VORGABE_PT
 
 
 def _basis(d: dict, art: str) -> dict:
     """Grundformat des Objekttexts."""
+    if art == "form":                                                # bei einer Form ist „fuell“ ihre Füllung; die Farbe ihres Textes steht in „farbe“
+        d = {**d, "fuell": d.get("farbe")}
     return {k: d.get(k, True if (k == "fett" and art == "wordart") else None) for k in zeichen_schluessel()}
 
 
-def _widget_laeufe(w, d: dict, art: str) -> list[dict] | None:
-    """Die Läufe aus dem Eingabefeld; ``None``, wenn der ganze Text ohne eigene Formate ist."""
-    basis = _basis(d, art)
-    laeufe: list[dict] = []
-    blk = w.document().firstBlock(); erste = True
-    while blk.isValid():
-        if not erste:
-            laeufe.append({"t": "\n"})
-        erste = False
-        for fr in absatz_fragmente(blk):
-            if fr.text():
-                laeufe.append({"t": fr.text(), **_lauf_aus_format(fr.charFormat(), basis)})
-        blk = blk.next()
-    laeufe = laeufe_zusammen(laeufe)
-    if all(len(r) == 1 for r in laeufe):
-        return None
-    return laeufe
-
-
-def _edit_laden(ed) -> None:
-    """Das Eingabefeld mit den Läufen des Objekts füllen (Auswahl bleibt erhalten)."""
-    w = getattr(ed, "_frei_edit", None)
-    z = ziel(ed)
-    if w is None or z is None:
-        return
-    art, d, _k, _a, _b = z
-    c0 = w.textCursor(); pos, anker = c0.position(), c0.anchor()
-    w.blockSignals(True)
-    w.clear()
-    c = w.textCursor()
-    from PySide6.QtGui import QTextCharFormat
-    for r in (d.get("laeufe") or [{"t": d.get("text", "")}]):
-        c.insertText(r["t"], _format_aus_kw({k: v for k, v in r.items() if k in zeichen_schluessel()}))
-    w.blockSignals(False)
-    c = w.textCursor(); n = len(w.toPlainText())
-    c.setPosition(min(anker, n)); c.setPosition(min(pos, n), QTextCursor.KeepAnchor); w.setTextCursor(c)
-
-
-def _edit_stil(ed) -> None:
-    """Schrift, Farbe und Ausrichtung des Eingabefeldes folgen den Parametern des Objekts (auch nach einem Knopf der Texttools)."""
-    w = getattr(ed, "_frei_edit", None)
-    z = ziel(ed)
-    if w is None or z is None:
-        return
-    art, d, _key, a, _bild = z
-    z_ = ed.zoom
-    f = QFont(d.get("schrift", "Liberation Sans")); f.setPixelSize(max(SCHRIFT_OBJEKTTEXT_MIN_PX, round(float(d.get("pt", SCHRIFT_WORDART_VORGABE_PT if art == "wordart" else SCHRIFT_OBJEKTTEXT_VORGABE_PT)) * PX_JE_ZOLL / PT_JE_ZOLL * z_)))
-    f.setBold(bool(d.get("fett", art == "wordart"))); f.setItalic(bool(d.get("kursiv"))); f.setUnderline(bool(d.get("unter"))); f.setStrikeOut(bool(d.get("durch")))
-    w.setFont(f); w.document().setDefaultFont(f)
-    farbe = d.get("fuell") or d.get("farbe") or (WORDART_FUELLUNG if art == "wordart" else TEXTOBJEKT_FUELLUNG)
-    grund = "transparent"
-    fu = a.get("fuell")
-    if art == "textfeld" and fu and fu.get("art") == "farbe":
-        grund = fu["farbe"]
-    objekttext_eingabe(w, grund, farbe)
-
-
-def edit_platzieren(ed) -> None:
-    """Das Eingabefeld deckt das Objekt (folgt dem Blatt beim Scrollen und Zoomen)."""
-    w = getattr(ed, "_frei_edit", None)
-    if w is None:
-        return
-    a = ed.ansicht
-    treffer = a.ergebnis().objekte.get(ed._frei_edit_key)
-    if treffer is None:
-        return
-    seite, r = treffer
-    blatt, z = a.blatt(seite), a.zoom
-    rand = int((8 if ed._frei_edit_art == "textfeld" else 20) * z)
-    w.setGeometry(QRectF(blatt.left() + r.x * z, blatt.top() + r.y * z, r.width * z, r.height * z).toRect().adjusted(rand, rand, -rand, -rand))
-
-
 def bearbeiten_starten(ed) -> bool:
-    """Schreibt direkt im gewählten Objekt (WordArt oder Textfeld): ein Eingabefeld über dem Text. Eingabe, Markieren, Rückschritt und Enter
-    (neue Zeile) wirken wie im Text; Esc oder ein Klick außerhalb beendet und übernimmt. Die Knöpfe der Texttools wirken auf die Markierung,
-    ohne Markierung auf das ganze Objekt (``aendern``)."""
-    from PySide6.QtWidgets import QTextEdit
-    z = ziel(ed)
-    if z is None or z[0] not in text_arten():
+    """Schreibt direkt im gewählten Objekt (WordArt, Textfeld oder Form): Eingabe, Markieren, Rückschritt und Enter (neue Zeile) wirken wie im Text;
+    Esc oder ein Klick neben das Objekt beendet. Die Zeichenknöpfe (Texttools, Start, Minileiste, Strg+F/K/U) wirken auf die Markierung, ohne
+    Markierung auf das ganze Objekt (``format_anwenden``); nach dem Markieren mit der Maus erscheint die Minileiste."""
+    t = _textobjekt(ed)
+    o = ed.objekt_gewaehlt() if t is not None else None
+    if o is None or not AN.objekttext_beginnen(ed.kennung, o.id, alles=o.art == "wordart"):
         return False
-    bearbeiten_beenden(ed)
-    art, d, key, _a, _b = z
-    if d.get("von"):                                                 # Folgefeld einer Verknüpfung: der Text gehört dem ersten Feld
-        return False
-
-    class Feld(QTextEdit):
-        """Eingabefeld im Objekt."""
-        def keyPressEvent(self, e):
-            """Reagiert auf Tastendrücke."""
-            if e.key() == Qt.Key_Escape:
-                bearbeiten_beenden(ed); return
-            super().keyPressEvent(e)
-
-        def focusOutEvent(self, e):
-            """Reagiert auf den Verlust des Fokus."""
-            super().focusOutEvent(e)
-            if getattr(ed, "_frei_edit", None) is self and e.reason() not in (Qt.PopupFocusReason, Qt.ActiveWindowFocusReason):
-                bearbeiten_beenden(ed)
-
-        def insertFromMimeData(self, quelle):                        # Einfügen: nur Text
-            """Nur Klartext einfügen."""
-            self.insertPlainText(quelle.text())
-
-    w = Feld(ed.ansicht)
-    w.setFrameShape(Feld.NoFrame); w.setAcceptRichText(False)
-    w.setLineWrapMode(Feld.WidgetWidth if art == "textfeld" else Feld.NoWrap)
-    w.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOff); w.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
-    ed._frei_edit, ed._frei_edit_key, ed._frei_edit_art = w, key, art
-    _edit_laden(ed)
-    ed._frei_edit_text, ed._frei_edit_laeufe = w.toPlainText(), _widget_laeufe(w, d, art)
-    _edit_stil(ed)
-    ed._frei_liste(); edit_platzieren(ed)
-    w.show(); w.setFocus()
-    c = w.textCursor(); c.select(QTextCursor.Document) if art == "wordart" else c.movePosition(QTextCursor.End); w.setTextCursor(c)
-    ed.ansicht.update()
+    ed.ansicht.setFocus()
+    ed.ansicht.nach_bewegung()
     return True
 
 
-def auswahl_daten(ed) -> dict | None:
-    """Die Zeichenformate der Markierung (oder der Schreibmarke) im Eingabefeld — wirksame Werte, auch die des Objekts. Für den Zustand der
-    Knöpfe der Texttools; ``None``, wenn nicht im Objekt geschrieben wird."""
-    w = getattr(ed, "_frei_edit", None)
-    z = ziel(ed)
-    if w is None or z is None:
-        return None
-    art, d, _k, _a, _b = z
-    basis = _basis(d, art)
-    c = w.textCursor()
-    if c.hasSelection():
-        c = QTextCursor(w.document()); c.setPosition(w.textCursor().selectionStart() + 1)
-    return {**basis, **_lauf_aus_format(c.charFormat(), basis)}
-
-
-def edit_uebernehmen(ed) -> None:
-    """Der eingegebene Text mit seinen Formaten kommt ins Objekt (ohne das Feld zu schließen)."""
-    w = getattr(ed, "_frei_edit", None)
-    z = ziel(ed)
-    if w is None or z is None:
-        return
-    art, d, _k, _a, _b = z
-    text, laeufe = w.toPlainText(), _widget_laeufe(w, d, art)
-    if text != ed._frei_edit_text or laeufe != ed._frei_edit_laeufe:
-        ed._frei_edit_text, ed._frei_edit_laeufe = text, laeufe
-        kw = {"text": text if art == "textfeld" else (text or " "), "laeufe": laeufe}
-        aendern_innen(ed, art, **kw)
+def nach_dem_schreiben(ed, objekt_id: int) -> None:
+    """Nach dem Schreiben im Objekt: der Text einer Kette verknüpfter Textfelder wird neu auf die Felder verteilt."""
+    o = ed.objekt_gewaehlt() if hasattr(ed, "objekt_gewaehlt") else None
+    if o is not None and o.id == objekt_id and (o.daten.get("daten") or {}).get("weiter"):
+        kette_aktualisieren(ed)
 
 
 def bearbeiten_beenden(ed) -> None:
-    """Texteingabe beenden und übernehmen."""
-    w = getattr(ed, "_frei_edit", None)
-    if w is None:
-        return
-    edit_uebernehmen(ed)
-    ed._frei_edit = None
-    w.hide(); w.deleteLater()
-    ed.ansicht.update(); ed.fokus_setzen()
+    """Texteingabe beenden."""
+    ed.ansicht.objekttext_beenden()
+
+
+# ---- Zeichen- und Absatzformat des Objekttexts: der gemeinsame Weg von Texttools, Start, Minileiste und Tastenkürzeln ----------------------------
+def _textobjekt(ed) -> tuple[str, dict] | None:
+    """(Art, Daten) des gewählten Objekts mit Text, ohne sein Bild zu laden (für die häufigen Zustandsabfragen); sonst None."""
+    o = ed.objekt_gewaehlt() if hasattr(ed, "objekt_gewaehlt") else None
+    if o is None or not (o.art in text_arten() or o.art == "form"):
+        return None
+    return o.art, dict(o.daten.get("daten") or {})
+
+
+def objekttext_art(ed) -> str | None:
+    """Art des gewählten Objekts mit Text (WordArt, Textfeld, Form — auch während darin geschrieben wird); sonst None."""
+    t = _textobjekt(ed)
+    return t[0] if t is not None else None
+
+
+def laufend(ed) -> bool:
+    """Wahr, solange im Text eines Objekts geschrieben wird."""
+    return AN.objekttext_laufend(ed.kennung) is not None
+
+
+def objekttext_markiert(ed) -> bool:
+    """Wahr, wenn beim Schreiben im Objekt Text markiert ist."""
+    s = AN.objekttext_stand(ed.kennung)
+    return s is not None and s.objekt_id is not None and s.anker != s.kopf
+
+
+def auswahl_daten(ed) -> dict | None:
+    """Das wirksame Zeichenformat der Markierung (oder an der Schreibmarke) im Objekttext, für den Zustand der Knöpfe der Texttools; ``None``, wenn
+    nicht im Objekt geschrieben wird."""
+    s = AN.objekttext_stand(ed.kennung)
+    t = _textobjekt(ed)
+    if s is None or t is None:
+        return None
+    return {**_basis(t[1], t[0]), **s.format}
+
+
+def format_anwenden(ed, **kw) -> bool:
+    """Angaben der Texttools (Schlüssel wie im Objekt: fett, pt, fuell …) auf das gewählte Objekt mit Text. Beim Schreiben im Objekt gelten
+    Zeichenformate der Markierung, ohne Markierung dem ganzen Text (Framework); Absatz- und Objektangaben gelten dem ganzen Objekt. Bei einer Form ist
+    ``fuell`` ihre Füllung: die Farbe ihres Textes steht in ``farbe`` (leer = automatisch). → False, wenn kein Objekt mit Text gewählt ist."""
+    t = _textobjekt(ed)
+    if t is None:
+        return False
+    art = t[0]
+    if laufend(ed) and kw and all(k in zeichen_schluessel() for k in kw):
+        return ed.ansicht._befehl(lambda: AN.objekttext_formatieren(ed.kennung, kw))
+    if art == "form" and "fuell" in kw:
+        kw["farbe"] = kw.pop("fuell") or None
+    return aendern_innen(ed, art, **kw)
+
+
+# Zeichenformat des Fließtexts (Modellnamen) ↔ Schlüssel des Objekttexts; ``fett``, ``kursiv`` und ``durch`` aus heißt ``False`` (WordArt ist sonst fett)
+_AUS_MODELL = {"fett": "fett", "kursiv": "kursiv", "durchgestrichen": "durch", "schrift": "schrift", "groesse_pt": "pt", "farbe": "fuell", "marker": "hervor"}
+
+
+def zeichenformat_anwenden(ed, aenderung: dict) -> bool:
+    """Zeichenformat in Modellnamen (Start, Minileiste, Tastenkürzel) auf das gewählte Objekt mit Text; Unbekanntes bleibt weg.
+    → False, wenn kein Objekt mit Text gewählt ist (dann gilt es dem Fließtext)."""
+    if objekttext_art(ed) is None:
+        return False
+    kw: dict = {}
+    for k, v in aenderung.items():
+        if k == "unterstrichen":
+            kw["unter"] = "einfach" if v else None
+        elif k == "hoch_tief":
+            kw["hoch"], kw["tief"] = (True if v == "hoch" else None), (True if v == "tief" else None)
+        elif k in _AUS_MODELL:
+            kw[_AUS_MODELL[k]] = (v or False) if k in ("fett", "kursiv", "durchgestrichen") else v
+    if kw:
+        format_anwenden(ed, **kw)
+    return True
+
+
+def zeichenformat_lesen(ed) -> dict | None:
+    """Das wirksame Zeichenformat des gewählten Objekttexts (in der Markierung, sonst des ganzen Textes) in Modellnamen; None ohne Objekt mit Text."""
+    t = _textobjekt(ed)
+    if t is None:
+        return None
+    art = t[0]
+    d = auswahl_daten(ed) or _basis(t[1], art)
+    z: dict = {"schrift": d.get("schrift") or "Liberation Sans",
+               "groesse_pt": float(d.get("pt") or (SCHRIFT_WORDART_VORGABE_PT if art == "wordart" else SCHRIFT_OBJEKTTEXT_VORGABE_PT))}
+    for k, modell in (("fett", "fett"), ("kursiv", "kursiv"), ("unter", "unterstrichen"), ("durch", "durchgestrichen")):
+        if d.get(k):
+            z[modell] = True
+    if d.get("hoch") or d.get("tief"):
+        z["hoch_tief"] = "hoch" if d.get("hoch") else "tief"
+    if d.get("fuell"):
+        z["farbe"] = d["fuell"]
+    if d.get("hervor"):
+        z["marker"] = d["hervor"]
+    return z
+
+
+def ausrichtung_lesen(ed) -> str | None:
+    """Ausrichtung des gewählten Objekttexts (``links`` … ``block``); None ohne Objekt mit Text."""
+    t = _textobjekt(ed)
+    if t is None:
+        return None
+    art, d = t
+    ausr = d.get("ausr") or ("mitte" if art == "form" else "links")
+    return "block" if ausr == "verteilt" else ausr

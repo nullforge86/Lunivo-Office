@@ -32,7 +32,7 @@ class LiveVorschau:
             return
         self.ende()
         ed = self.w.current_editor()
-        if ed is None or ed.nur_lesen():
+        if ed is None or ed.nur_lesen() or ed.schreibt_im_objekt():     # im Eingabefeld eines Objekts nähme das Zurücknehmen auch Getipptes mit
             return
         _bearbeiten.vorschau_beginnen(ed.kennung)
         self._ed, self._modified = ed, ed.ist_geaendert()

@@ -19,6 +19,7 @@ from filter.odt.odt_seite_schreiben import _styles_xml
 from filter.odt.odt_schutz import FREI_ATTRIBUT as _FREI_ATTRIBUT, mit_schutz as _mit_schutz
 from filter.rtf import verluste_melden
 from core.dokument.austausch import IOReport
+from core.layout.drucklayout.seitenausgabe import aus_daten_gezeichnet, objekt_bilddaten
 
 _AUSRICHTUNG = {"mitte": "center", "rechts": "end", "block": "justify"}
 _ZAHLENART = {"dezimal": "1", "klein": "a", "gross": "A", "roem_klein": "i", "roem_gross": "I"}
@@ -85,12 +86,12 @@ class _InhaltModell(_Inhalt):
     # ---- Inhalt ----
     def _bild_modell(self, x: InlineObjekt) -> str:
         """XML eines Bildes oder einer Form im Text."""
-        if x.art in _ZEICHENARTEN and not self.dok.ressourcen.get(x.ressource):
+        if x.art in _ZEICHENARTEN and not self.dok.ressourcen.get(x.ressource) and not aus_daten_gezeichnet(x.art, x.daten):
             return self.formen.element(x.art, x.breite, x.hoehe, x.daten, x.alt_text, None, len(self.rahmen_stile) + 1)
         if x.art == "roh":
             self.rep.warn(f"Ein Objekt ({x.daten.get('grund', 'unbekannte Art')}) lässt sich nur in DOCX erhalten und fehlt in der ODT-Datei.")
             return ""
-        roh = self.dok.ressourcen.get(x.ressource)
+        roh = objekt_bilddaten(self.dok, x.art, x.breite, x.hoehe, x.ressource, x.daten)
         bild = bild_elemente(roh, f"bild{len(self.bilder) + 1}", self.bilder) if roh else None
         if bild is None:
             self.rep.warn(f"Ein Bild im Format {(_fe(roh) or 'unbekannt').upper()} lässt sich nicht nach ODT schreiben und fehlt in der ODT-Datei." if roh else "Ein Bild war nicht lesbar und fehlt in der ODT-Datei.")
@@ -123,12 +124,12 @@ class _InhaltModell(_Inhalt):
                 ang["hinter"] = True
             nr = len(self.rahmen_stile) + 1
             stil = f"Fr{nr}"
-            if o.art in _ZEICHENARTEN and not self.dok.ressourcen.get(o.ressource):
+            if o.art in _ZEICHENARTEN and not self.dok.ressourcen.get(o.ressource) and not aus_daten_gezeichnet(o.art, o.daten):
                 lage = {"ah": o.ausr_h, "av": o.ausr_v, "bh": o.bezug_h, "bv": o.bezug_v}
                 out.append(self._versteckt_merken(self.formen.element(o.art, o.breite, o.hoehe, o.daten, o.alt_text, lage, nr, o.x, o.y, o.umbruch == "hinter"),
                                                   o.versteckt))
                 continue
-            roh = self.dok.ressourcen.get(o.ressource)
+            roh = objekt_bilddaten(self.dok, o.art, o.breite, o.hoehe, o.ressource, o.daten)
             rahmen = _frei_rahmen(ang, roh, nr, stil, self.bilder) if roh else ""
             if not rahmen:
                 self.rep.warn("Ein Bild war nicht lesbar oder hat ein Format, das nicht nach ODT geschrieben werden kann, und fehlt in der ODT-Datei.")

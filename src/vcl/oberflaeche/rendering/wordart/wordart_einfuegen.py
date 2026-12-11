@@ -6,10 +6,11 @@ from vcl.oberflaeche.rendering.formen.grundlagen import raster_bild
 from writer.anbindung import wordart_masse, wordart_stil, wordart
 
 
-def wordart_vorlage_bild(text: str, nr: int, schrift: str = "Liberation Sans", pt: int = 48) -> QImage:
-    """WordArt nach einem der 15 Stile der Galerie: Füllverlauf, Kontur und Schatten (gezeichnet über ``core/layout/drucklayout/ausgabe/text/wordart.py``)."""
+def wordart_vorlage_bild(text: str, nr: int, schrift: str = "Liberation Sans", pt: int = 48, fuell: str | None = None) -> QImage:
+    """WordArt nach einem der 15 Stile der Galerie: Füllverlauf, Kontur und Schatten (gezeichnet über ``core/layout/drucklayout/ausgabe/text/wordart.py``);
+    ``fuell``: eigene Füllfarbe statt des Verlaufs."""
     b, h = wordart_masse(text, schrift, pt)
-    return raster_bild(b, h, lambda f: wordart(f, text, nr, schrift, pt))
+    return raster_bild(b, h, lambda f: wordart(f, text, nr, schrift, pt, fuell))
 
 
 def wordart_bild(text: str, stil: str = "Verlauf", schrift: str = "Liberation Sans", pt: int = 48, farbe: str = Farbe.AKZENT,

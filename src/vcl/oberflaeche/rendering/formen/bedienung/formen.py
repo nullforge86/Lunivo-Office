@@ -2,15 +2,12 @@
 from __future__ import annotations
 from writer.funktionen import bearbeiten as _bearbeiten
 from PySide6.QtCore import QRectF
-from PySide6.QtGui import QColor, QImage, QPainter
-import vcl.oberflaeche.rendering.formen.bildbearbeitung as BE
 from writer.anbindung import fo_schluessel
 from writer.anbindung import vorlagen_aus_formen_daten as vorlagen
-from writer.anbindung import form_daten
-from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import daten_lesen, aendern_aus_frei_objekt, einfuegen_aus_frei_objekt, ziel, art_gewaehlt
+from writer.anbindung import form_daten, gruppe_masse
+from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import daten_lesen, aendern_aus_frei_objekt, ziel, art_gewaehlt
 import vcl.oberflaeche.rendering.formen.katalog as A
 import vcl.oberflaeche.rendering.formen.katalog as K
-from vcl.oberflaeche.rendering.formen.einfuegen import _zeichnen, _gruppe_zeichnen
 
 
 def form_aendern(ed, **felder) -> bool:
@@ -27,7 +24,7 @@ def form_aendern(ed, **felder) -> bool:
     d.update({k: v for k, v in felder.items() if v is not None})
     if "form" not in d:
         return False
-    return ed.inline_neu_zeichnen(_zeichnen(d), d, d["breite"], d["hoehe"])
+    return ed.inline_daten_setzen(d, d["breite"], d["hoehe"])
 
 
 def vorlage(ed, name: str) -> bool:
@@ -50,11 +47,11 @@ def gruppieren(ed) -> str:
         kinder.append(form_daten({"daten": o.daten.get("daten") or {}}, o.breite, o.hoehe))
     if len(kinder) < 2:
         return "Eine Gruppe braucht mindestens zwei Formen."
-    img = _gruppe_zeichnen(kinder)
+    b, h = gruppe_masse(kinder)
     alt = "Gruppe aus " + ", ".join(k["form"] for k in kinder)
     with _bearbeiten.schritt(ed.kennung, "Gruppieren"):
         _bearbeiten.aenderung_loeschen(ed.kennung)
-        BE.qimage_einfuegen(ed, img, alt, "gruppe", {"kinder": kinder})
+        ed.objekt_im_text_einfuegen("gruppe", b, h, {"kinder": kinder}, alt)
     return ""
 
 
@@ -69,7 +66,7 @@ def gruppe_aufheben(ed) -> str:
     with _bearbeiten.schritt(ed.kennung, "Gruppierung aufheben"):
         _bearbeiten.aenderung_loeschen(ed.kennung)
         for k in kinder:
-            BE.qimage_einfuegen(ed, _zeichnen(k), "Form: " + k["form"], "form", k)
+            ed.objekt_im_text_einfuegen("form", k["breite"], k["hoehe"], k, "Form: " + k["form"])
     return ""
 
 
@@ -114,16 +111,11 @@ def frei_daten(ed) -> dict | None:
 # ---- Zeichenbereich (Einfügen ▸ Formen ▸ Neuer Zeichenbereich) -------------------------------------------------------------------
 # Ein freies Objekt der Art „zeichenbereich“, das Formen aufnimmt: ist es gewählt, kommt eine Form aus der Formen-Klappe hinein statt als eigenes
 # Objekt aufs Blatt. Die Formen stehen als ``kinder`` (Form, Lage x/y, Größe in Bildpunkten) in den Daten des Bereichs und werden bei jeder
-# Änderung neu gezeichnet (``frei_objekt._zeichenbereich_zeichnen``); der gestrichelte Rand zeigt den Bereich.
+# Änderung vom Kern neu gezeichnet (``core/layout/drucklayout/seitenausgabe/objektrenderer.py``); der gestrichelte Rand zeigt den Bereich.
 ZB_VERSATZ = 24                                                   # jede neue Form etwas rechts unterhalb der vorigen
 
 
 ZB_RAND = 8                                                       # Abstand der ersten Form zum Rand des Bereichs
-
-
-def zeichenbereich_einfuegen(ed):
-    """Einen leeren Zeichenbereich als freies Objekt einfügen (Größe: ``STANDARD_MASS["zeichenbereich"]``, höchstens die Inhaltsbreite). → Id."""
-    return einfuegen_aus_frei_objekt(ed, "zeichenbereich", {"kinder": []})
 
 
 def in_zeichenbereich(ed, form: str) -> bool:

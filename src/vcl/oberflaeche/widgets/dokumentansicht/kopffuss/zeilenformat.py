@@ -1,90 +1,33 @@
-"""Ausrichtung und Zeichenformat der Zeile im Feld (Kopf- oder Fußzeile auf dem Blatt): setzt im Eingabefeld um, was die Seiteneinrichtung vorgibt,
-und nimmt die Änderungen der Start-Werkzeuge an (Schrift, Größe, Fett, Kursiv, Unterstrichen, Durchgestrichen, Farbe, Hervorheben, Hoch/Tief).
+"""Ausrichtung und Zeichenformat der Zeile beim Bearbeiten von Kopf- und Fußzeile auf dem Blatt: nimmt die Änderungen der Start-Werkzeuge an
+(Schrift, Größe, Fett, Kursiv, Unterstrichen, Durchgestrichen, Farbe, Hervorheben, Hoch/Tief) und schreibt sie in die Seiteneinrichtung; das Blatt
+zeigt die Zeile so, wie der Kern sie setzt.
 
 Welche Eigenschaft der Werkzeuge welcher Eigenschaft der Zeile entspricht, steht in ``writer`` (``blattformat``)."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer
-from PySide6.QtGui import QColor, QFont, QTextCharFormat
-
 from writer.funktionen.kopffuss import blattformat
 from vcl.oberflaeche.widgets.bausteine.abstaende import KOPFFUSS_SCHRIFT_PT
-from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.kopffuss_feld import FELD_EIGENSCHAFT
-
-AUSRICHTUNG = {"left": Qt.AlignLeft, "center": Qt.AlignHCenter, "right": Qt.AlignRight}
-STELLUNG = {"sup": QTextCharFormat.AlignSuperScript, "sub": QTextCharFormat.AlignSubScript}
-
-
-def basis_format(fmt: dict, zoom: float = 1.0) -> QTextCharFormat:
-    """Das Zeichenformat der Zeile aus dem Format der Seiteneinrichtung; die Größe wird mit dem Zoom des Editors skaliert."""
-    f = QTextCharFormat()
-    if fmt.get("family"):
-        f.setFontFamilies([fmt["family"]])
-    if fmt.get("size_pt"):
-        f.setFontPointSize(float(fmt["size_pt"]) * zoom)
-    f.setFontWeight(QFont.Bold if fmt.get("bold") else QFont.Normal)
-    f.setFontItalic(bool(fmt.get("italic")))
-    f.setFontUnderline(bool(fmt.get("underline")))
-    f.setFontStrikeOut(bool(fmt.get("strike")))
-    f.setVerticalAlignment(STELLUNG.get(fmt.get("script"), QTextCharFormat.AlignNormal))
-    if fmt.get("color"):
-        f.setForeground(QColor(fmt["color"]))
-    if fmt.get("highlight"):
-        f.setBackground(QColor(fmt["highlight"]))
-    return f
 
 
 class ZeilenformatTeil:
-    """Baustein des ``KopfFussBearbeiter``: Ausrichtung und Schrift der Zeile im Feld."""
-
-    def _ausrichten(self, zone: str, ausrichtung: str) -> None:
-        """Feld ausrichten."""
-        alt, self._laedt = self._laedt, True                    # die Ausrichtung ist kein Schritt des Textes
-        self.felder[zone].ausrichtung_zeigen(AUSRICHTUNG.get(ausrichtung, Qt.AlignLeft), FELD_EIGENSCHAFT)
-        self._laedt = alt
-
-    def _basis_anwenden(self, zone: str, zeile=None) -> None:
-        """Grundformat der Zeile anwenden."""
-        feld = self.felder[zone]
-        zeile = zeile or self.hf(None, zone)
-        alt, self._laedt = self._laedt, True
-        feld.basis_setzen(basis_format(zeile.fmt, self.ed.zoom))
-        feld.zoom_basis = self.ed.zoom
-        feld.linie_setzen(zeile.linie, zeile.linie_farbe)
-        self._laedt = alt
-
-    def _zeile_ausrichten(self) -> None:
-        """Die wirksame Ausrichtung der aktiven Zeile aus dem Dokument ins Feld übernehmen."""
-        kopf, _fuss, _nummer, kopf_ausrichtung, fuss_ausrichtung = self._blatt_zeilen()
-        self._ausrichten(self.zone, kopf_ausrichtung if self._feldname() == kopf else fuss_ausrichtung)
+    """Baustein des ``KopfFussBearbeiter``: Ausrichtung und Schrift der Zeile."""
 
     def ausrichtung_setzen(self, ausrichtung: str) -> None:
         """Ausrichtung ändern."""
         feldname = self._feldname()
-        vorher = self._stand()
-
-        def setze(seite) -> None:
-            """Ausrichtung in die Seite schreiben."""
-            setattr(seite, feldname, getattr(seite, feldname).kopie(align=ausrichtung))
-        self.aendern(setze, neu_laden=False)
-        self._zeile_ausrichten()
-        self._merken(vorher)
+        self.aendern(lambda seite: setattr(seite, feldname, getattr(seite, feldname).kopie(align=ausrichtung)))
 
     # ---- Start-Werkzeuge ---------------------------------------------------------------------------------------------------------------------
     def _format_setzen(self, fmt: dict) -> None:
-        """Das Zeichenformat der aktiven Zeile ersetzen (ein Schritt für Rückgängig) und im Feld zeigen."""
+        """Das Zeichenformat der aktiven Zeile ersetzen (ein Schritt für Rückgängig)."""
         feldname = self._feldname()
-        vorher = self._stand()
 
         def setze(seite) -> None:
             """Format in die Seite schreiben."""
             zeile = getattr(seite, feldname).kopie()
             zeile.fmt, zeile.runs = dict(fmt), []               # das Format gilt für die ganze Zeile
             setattr(seite, feldname, zeile)
-        self.aendern(setze, neu_laden=False)
-        self._basis_anwenden(self.zone)
-        self._merken(vorher)
-        QTimer.singleShot(0, self.feld.setFocus)                # die Werkzeuge geben den Fokus an den Editor zurück: wieder ins Feld
+        self.aendern(setze)
 
     def format_anwenden(self, aenderung: dict) -> None:
         """Eine Änderung der Start-Werkzeuge (Namen des Zeichenformats im Text) auf die aktive Zeile anwenden."""

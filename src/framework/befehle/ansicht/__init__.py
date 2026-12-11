@@ -12,6 +12,8 @@ from .layout import (Blattangabe, Platzangabe, Seitenangabe, layout_berechnen, l
     layout_flaechen, layout_objekt_bei, layout_objekte, layout_option_setzen, layout_reihenfolge, layout_seite, layout_seite_von, layout_seitenzahl, layout_silben_setzen,
     layout_treffer, layout_verwerfen, layout_wort_bei)
 from .lesehilfe import SILBEN_AN, silben_an, silben_umschalten
+from .objekttext import (Objekttextstand, kopffusstext_beginnen, kopffusstext_laufend, objekttext_alles, objekttext_beenden, objekttext_beginnen, objekttext_bewegen, objekttext_einfuegen,
+    objekttext_entfernen, objekttext_formatieren, objekttext_klicken, objekttext_laufend, objekttext_stand, objekttext_wort)
 from .seitenbilder import Anzeige, cursorbild, seitenbild, ueberlagerung_setzen, ueberlagerung_stand, ueberlagerungsbild
 from .silbenfarben import einstellung_lesen, einstellung_speichern, farben, fuer_den_druck, neue_einstellung, silben, silbenfarben_katalog
 from .sprechblasen import aktiv, blasen_px, blasen_schrift, breite_mm, karten_pt, konfig_lesen, messen, ortszeit, sammeln, sprechblasen_katalog, stapeln
@@ -29,4 +31,6 @@ __all__ = ["AUGENSCHUTZ", "AnsichtBefehle", "Anzeige", "Blattangabe", "GLIEDERUN
            "ortszeit", "sammeln", "seitenbild", "silben", "silben_an", "silben_umschalten", "silbenfarben_katalog", "sprechblasen_katalog", "stapeln",
            "symbolleisten_statt_register", "thema", "ueberlagerung_setzen", "ueberlagerung_stand", "ueberlagerungsbild", "verstecktes_umschalten",
            "verstecktes_zeigen", "vorlagen_ordner", "vorlagen_ordner_pfad", "vorschau_brief", "vorschau_kopie", "vorschau_schliessen", "weich",
-           "ausgabe_aus_umschlag", "Dokumentangaben", "dokumentangaben"]
+           "ausgabe_aus_umschlag", "Dokumentangaben", "dokumentangaben", "Objekttextstand", "kopffusstext_beginnen", "kopffusstext_laufend", "objekttext_alles", "objekttext_beenden", "objekttext_beginnen",
+           "objekttext_bewegen", "objekttext_einfuegen", "objekttext_entfernen", "objekttext_formatieren", "objekttext_klicken", "objekttext_laufend",
+           "objekttext_stand", "objekttext_wort"]

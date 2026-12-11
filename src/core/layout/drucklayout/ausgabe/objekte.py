@@ -9,7 +9,7 @@ import math
 from core.objekte.anordnung import FillStyle, StrokeStyle, VectorPath
 from core.objekte.anordnung import ImageObject
 from core.objekte.anordnung import ShapeObject
-from core.geometrie import Point, Rect, geschlossen, grundform_pfad, innen, pfad_ops
+from core.geometrie import Point, Rect, geschlossen, grundform_pfad, innen, katalog_linie, katalog_pfad, katalog_vereinigt, katalog_zeichnet, pfad_ops
 from core.layout.drucklayout.ausgabe.backend import ImageFill, LinearGradient, PatternFill, RenderTarget, Style, TextureFill, rgba
 
 STRICH = {"einfach": None, "gepunktet": "dot", "fein_gestrichelt": (3.0, 2.0), "gestrichelt": "dash", "strichpunkt": "dashdot", "strichpunktpunkt": "dashdotdot"}
@@ -147,13 +147,15 @@ def _linie_pfad(s: ShapeObject, r: Rect) -> VectorPath:
 
 
 def form_pfad(s: ShapeObject, r: Rect) -> VectorPath | None:
-    """Der Umriss der einfachen Grundformen in ``r``; ``None`` für Katalogformen, die das Backend nicht aus Grundformen baut."""
+    """Der Umriss der Form in ``r``: eigener Pfad, Freiform, Formenkatalog, gespeicherte freie Geometrie oder Grundform; ``None`` für eine unbekannte Art."""
     if s.path is not None:
         return s.path
     if s.extra.get("punkte"):                                                     # Freiform: die Punkte (Anteile 0 bis 1 im Zeichenrechteck) sind der Umriss
         ix, iy, iw, ih = innen(s.stroke.width if s.stroke else 0.0, r.width, r.height)
         return VectorPath(pfad_ops(s.extra["punkte"], Rect(r.x + ix, r.y + iy, iw, ih)))
-    if s.extra.get("pfad_norm"):                                                # festgehaltene Geometrie (Freiform, Katalogform): Anweisungen von 0 bis 1 auf die Größe der Form
+    if katalog_zeichnet(s.kind, s.adjust):                                       # Formenkatalog (Einfügen ▸ Formen) mit den Werten der Anpassungsgriffe
+        return VectorPath(katalog_pfad(s.kind, r, s.adjust))
+    if s.extra.get("pfad_norm"):                                                # freie Geometrie aus einer Datei: Anweisungen von 0 bis 1 auf die Größe der Form
         return VectorPath(tuple(_auf_flaeche(o, r) for o in s.extra["pfad_norm"]))
     if s.kind == "rechteck":
         return VectorPath((("R", r.x, r.y, r.width, r.height),))
@@ -170,8 +172,19 @@ def form_pfad(s: ShapeObject, r: Rect) -> VectorPath | None:
     return VectorPath(ops) if ops else None
 
 
+def form_offen(s: ShapeObject) -> bool:
+    """Wahr bei einer Form ohne Füllung: Linie, Pfeil, Linie des Katalogs und offene Freiform."""
+    punkte = s.extra.get("punkte")
+    return s.kind in ("linie", "pfeil") or katalog_linie(s.kind) or bool(s.extra.get("offen")) or (bool(punkte) and not geschlossen(punkte))
+
+
+def form_vereint(s: ShapeObject) -> bool:
+    """Wahr, wenn der Umriss als Vereinigung seiner Teilpfade gezeichnet wird (Wolke, Legenden, Sprechblase des Katalogs)."""
+    return katalog_zeichnet(s.kind, s.adjust) and katalog_vereinigt(s.kind)
+
+
 def zeichne_form(b: RenderTarget, s: ShapeObject, rect: Rect, fuellbild: bytes | None = None, nachher=None) -> bool:
-    """Eine Form in ``rect`` zeichnen (Schatten, Füllung, Kontur, Drehung, Deckkraft). ``False``, wenn die Art nur das Qt-Zeichnen der Anwendung kennt."""
+    """Eine Form in ``rect`` zeichnen (Schatten, Füllung, Kontur, Drehung, Deckkraft). ``False``, wenn die Art unbekannt ist."""
     pfad = form_pfad(s, rect)
     if pfad is None:
         return False
@@ -185,14 +198,13 @@ def zeichne_form(b: RenderTarget, s: ShapeObject, rect: Rect, fuellbild: bytes |
     if s.shadow:
         sch = s.shadow
         b.draw_shadow(list(pfad.ops), rgba(sch.color, round(255 * sch.opacity)), sch.blur, sch.dx, sch.dy)
-    punkte = s.extra.get("punkte")
-    offen = s.kind in ("linie", "pfeil") or bool(s.extra.get("offen")) or (bool(punkte) and not geschlossen(punkte))
-    stil = fuellstil(s.fill, rect, fuellbild) if not offen else None
+    vereint = form_vereint(s)
+    stil = fuellstil(s.fill, rect, fuellbild) if not form_offen(s) else None
     kontur = kontur_stil(s.stroke) if s.stroke and s.stroke.width > 0 else None
     if stil is not None:
-        b.draw_path(list(pfad.ops), Style(color=stil.color, width=0, filled=True, fill=stil.fill))
+        b.draw_path(list(pfad.ops), Style(color=stil.color, width=0, filled=True, fill=stil.fill), union=vereint)
     if kontur is not None:
-        b.draw_path(list(pfad.ops), kontur)
+        b.draw_path(list(pfad.ops), kontur, union=vereint)
     if nachher is not None:                                                        # zum Beispiel der Text der Form: mit der Form gedreht und gespiegelt
         nachher(rect)
     b.pop_state()

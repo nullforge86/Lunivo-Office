@@ -87,8 +87,8 @@ class TextToolsVerknuepfung:
 
     def ttTextBearbeiten(self, k=None):
         """Bedienaktion »tt Text Bearbeiten«."""
-        art = self.tt_art()
-        if art == "textfeld":
+        art = self.tt_ziel()
+        if art in ("textfeld", "form"):
             self.textfeldBearbeiten()
         elif art == "wordart":
             self.wordartBearbeiten()

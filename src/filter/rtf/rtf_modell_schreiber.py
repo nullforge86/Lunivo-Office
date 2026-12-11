@@ -15,6 +15,7 @@ from filter.rtf.formen_schreiben import shape_rtf
 from filter.rtf.rtf_basis import RtfBasis, _px, _text, verluste_melden
 from core.dokument.schutz import von_dokument as schutz_von_dokument
 from core.dokument.austausch import IOReport
+from core.layout.drucklayout.seitenausgabe import aus_daten_gezeichnet, objekt_bilddaten
 
 _AUSRICHTUNG = {"mitte": r"\qc", "rechts": r"\qr", "block": r"\qj"}
 _PUNKTE = {"scheibe": "•", "kreis": "◦", "quadrat": "▪", "disc": "•", "circle": "◦", "square": "▪"}
@@ -84,7 +85,7 @@ class _RtfModell(RtfBasis):
         if x.art == "roh":
             self._warn(f"Ein Objekt ({x.daten.get('grund', 'unbekannte Art')}) lässt sich nur in DOCX erhalten und fehlt in der RTF-Datei.")
             return ""
-        roh = self.dok.ressourcen.get(x.ressource)
+        roh = objekt_bilddaten(self.dok, x.art, x.breite, x.hoehe, x.ressource, x.daten)
         if not roh:
             self._warn("Ein Bild war nicht lesbar und fehlt in der RTF-Datei.")
             return ""
@@ -179,7 +180,7 @@ class _RtfModell(RtfBasis):
                 offen = kid if kid is not None and int(kid) in self.dok.kommentare else None
                 if offen is not None:
                     out.append(f"{{\\*\\atrfstart {int(offen)}}}")
-            if isinstance(x, InlineObjekt) and x.art in self._FORMARTEN and not self.dok.ressourcen.get(x.ressource):
+            if isinstance(x, InlineObjekt) and x.art in self._FORMARTEN and not self.dok.ressourcen.get(x.ressource) and not aus_daten_gezeichnet(x.art, x.daten):
                 out.append(self._form_schreiben(x.art, x.breite, x.hoehe, x.daten, {"bezug_h": "spalte", "bezug_v": "absatz", "x": self._inline_x, "y": 0.0, "umbruch": "oben_unten"}))
                 self._inline_x += x.breite + 8.0                                  # RTF kennt keine Formen im Text: sie stehen nebeneinander am Absatz, der Text fließt darunter
                 hoechste = max(hoechste, x.hoehe)

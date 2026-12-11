@@ -5,15 +5,15 @@ from collections.abc import Mapping
 from functools import cache
 
 from framework.anbindung import (muster_an as _fw_muster_an, form_daten_setzen as _fw_form_daten_setzen, verknuepfbar as _fw_verknuepfbar,
-    gruppen_abstand as _fw_gruppen_abstand, standard as _fw_standard, vorlagen_aus_formen_daten, form_daten as _fw_form_daten,
+    gruppe_masse as _fw_gruppe_masse, standard as _fw_standard, vorlagen_aus_formen_daten, form_daten as _fw_form_daten,
     fo_schluessel as _fw_fo_schluessel, kette_glieder as _fw_kette_glieder)
 from writer.werte import eigene_kopie
 
 
-@cache
-def gruppen_abstand():
-    """Liefert gruppen abstand als unveränderlichen Wert der darunterliegenden Schicht."""
-    return eigene_kopie(_fw_gruppen_abstand())
+def gruppe_masse(kinder: list[dict]) -> tuple[float, float]:
+    """Breite und Höhe einer Formgruppe im Text, vom Kern."""
+    b, h = _fw_gruppe_masse(tuple(dict(k) for k in kinder))
+    return float(b), float(h)
 
 
 @cache

@@ -83,9 +83,10 @@ def wordart_masse(text: str, schrift: str, pt: int) -> tuple[float, float]:
     return _fw.wordart_masse(text, schrift, pt)
 
 
-def wordart(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], text: str, nr: int, schrift: str, pt: int) -> tuple[int, int, bytes]:
-    """WordArt nach einem der Stile der Galerie."""
-    return _fw.wordart(flaeche, text, nr, schrift, pt)
+def wordart(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], text: str, nr: int, schrift: str, pt: int,
+            fuell: str | None = None) -> tuple[int, int, bytes]:
+    """WordArt nach einem der Stile der Galerie; ``fuell``: eigene Füllfarbe statt des Verlaufs der Vorlage."""
+    return _fw.wordart(flaeche, text, nr, schrift, pt, fuell)
 
 
 def diagramm(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], r: tuple[float, float, float, float], d: Mapping, mit_geo: bool=False) -> tuple[tuple[int, int, bytes], dict]:
@@ -114,9 +115,12 @@ def text_mit_effekt(flaeche: tuple[float, float, float, float, float, tuple[int,
     return _fw.text_mit_effekt(flaeche, text, mitte, schrift, farbe, fx, kontur)
 
 
-def form(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], ops: Sequence[tuple], offen: bool, ist_linie: bool, vertikal: bool, kasten: tuple[float, float, float, float], fuell: str, fuell_art: str, linie: str, strich: float, text: str) -> tuple[int, int, bytes]:
-    """Eine Form aus ihrem Umriss ``ops`` im Rechteck ``kasten``: Füllung, Kontur und Text; ``vertikal``: Textfeld mit senkrecht laufendem Text."""
-    return _fw.form(flaeche, ops, offen, ist_linie, vertikal, kasten, fuell, fuell_art, linie, strich, text)
+def form(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], art: str, adj: Sequence[float], punkte: Sequence[Sequence[float]], vertikal: bool,
+         kasten: tuple[float, float, float, float], fuell: str, fuell_art: str, linie: str, strich: float, text: str) -> tuple[int, int, bytes]:
+    """Die Form ``art`` (Umriss vom Kern wie im Dokument; ``adj``: Anpassungswerte; ``punkte``: Freiform) im Rechteck ``kasten``: Füllung, Kontur
+    und Text; ``vertikal``: Textfeld mit senkrecht laufendem Text."""
+    return _fw.form(flaeche, art, tuple(float(v) for v in adj), tuple(tuple(float(v) for v in e) for e in punkte), vertikal, kasten, fuell, fuell_art, linie,
+                    strich, text)
 
 
 def formel(teile: Sequence[tuple[str, str]], pt: int, farbe: str) -> tuple[int, int, bytes]:
@@ -134,79 +138,37 @@ def datei_symbol(name: str, symbol: tuple[int, int, bytes], breite: int, farbe: 
     return _fw.datei_symbol(name, symbol, breite, farbe)
 
 
-def smartart_beginnen(knoten: Sequence[Mapping], formate: Sequence[Mapping | None], format_alle: Mapping) -> None:
-    """Ein neues SmartArt wird gezeichnet: Knoten, das Format je Knoten und das Format aller Knoten."""
-    _fw.smartart_beginnen(knoten, formate, format_alle)
+def smartart_zeichnung(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], r: tuple[float, float, float, float], daten: Mapping) -> tuple[int, int, bytes]:
+    """Das SmartArt ``daten`` vom Kern in ``r`` gezeichnet: sein natürliches Bild (``smartart_groesse``) auf ``r`` gestreckt."""
+    return _fw.smartart_zeichnung(flaeche, r, daten)
 
 
-def smartart_schrift(pt: float) -> None:
-    """Die Schrift des nächsten Textes: die Grundschrift des Dokuments in der Größe ``pt``."""
-    _fw.smartart_schrift(pt)
+def smartart_groesse(daten: Mapping) -> tuple[float, float]:
+    """Natürliche Größe des SmartArt (Breite, Höhe) in Bildpunkten."""
+    return _fw.smartart_groesse(daten)
 
 
-def smartart_schrift_uebernehmen(t: Mapping | None) -> None:
-    """Die Schrift bekommt die Angaben des Textformats ``t`` (Name, Größe, fett, kursiv) über der aktuellen Schrift."""
-    _fw.smartart_schrift_uebernehmen(t)
-
-
-def smartart_format_von(nr: int | None) -> dict | None:
-    """Das Format des Knotens Nummer ``nr``: das des Knotens über dem von allen Knoten."""
-    return eigene_kopie(_fw.smartart_format_von(nr))
-
-
-def smartart_gruppen(pts: Sequence[tuple[int, str]]) -> list[tuple[int, str, list[tuple[int, str]]]]:
-    """Oberste Ebene als Überschrift, alles Eingerückte darunter als Unterpunkte: [(Nr. der Überschrift, Text, [(Nr., Unterpunkt)])]."""
-    return eigene_kopie(_fw.smartart_gruppen(pts))
-
-
-def smartart_baum(pts: Sequence[tuple[int, str]]) -> list[dict]:
-    """Die Wurzeln des Knotenbaums; jeder Knoten {i (Nr.), t (Text), e (Ebene), k (Kinder), a (Assistent)}."""
-    return eigene_kopie(_fw.smartart_baum(pts))
-
-
-def smartart_text(flaeche: tuple[float, float, float, float, float, tuple[int, int, int, int]], text: str, r: tuple[float, float, float, float], farbe: tuple[int, int, int, int], ausrichtung: str, umbruch: bool) -> tuple[int, int, bytes]:
-    """Den Text eines Kastens in der aktuellen Schrift setzen und zeichnen (senkrecht mittig)."""
-    return _fw.smartart_text(flaeche, text, r, farbe, ausrichtung, umbruch)
-
-
-def textfeld_setzen(d: Mapping, laeufe: Sequence[Mapping], b: float, h: float, standard_farbe: str, farbe_ueber: str | None=None) -> int:
-    """Den Text eines Textfelds in ein Feld ``b`` × ``h`` setzen; → Nummer des Satzes (mit ``textfeld_freigeben`` beenden)."""
-    return _fw.textfeld_setzen(d, laeufe, b, h, standard_farbe, farbe_ueber)
-
-
-def textfeld_freigeben(nummer: int) -> None:
-    """Textsatz des Textfelds freigeben."""
-    _fw.textfeld_freigeben(nummer)
-
-
-def textfeld_zeilen(nummer: int) -> tuple[tuple[float, float, float, float], ...]:
-    """Die Rechtecke ``(x, y, Breite, Höhe)`` der Textzeilen, die auf dem Feld stehen."""
-    return _fw.textfeld_zeilen(nummer)
-
-
-def textfeld_hoehe(nummer: int) -> float:
-    """Obere Kante des Innenraums bis zur Unterkante der letzten Zeile auf dem Feld."""
-    return _fw.textfeld_hoehe(nummer)
-
-
-def textfeld_farbe(nummer: int) -> str:
-    """Reicht ``textfeld_farbe`` mit denselben Angaben an die darunterliegende Schicht weiter."""
-    return _fw.textfeld_farbe(nummer)
-
-
-def textfeld_blatt(nummer: int) -> tuple[float, float]:
-    """Breite und Höhe des gesetzten Feldes in Bildpunkten (96 dpi)."""
-    return _fw.textfeld_blatt(nummer)
-
-
-def textfeld_bild(nummer: int, faktor: float) -> tuple[int, int, bytes]:
-    """Der gesetzte Text des Feldes (durchsichtiger Grund) in der Auflösung ``faktor``."""
-    return _fw.textfeld_bild(nummer, faktor)
+def smartart_knoten(daten: Mapping) -> dict:
+    """Rechtecke ``(x, y, b, h)`` in natürlichen Bildpunkten: ``knoten`` (id → Rechteck), ``bildfelder`` (id → Rechteck), ``punktfelder``
+    (id → (Rechteck, Überschrift steht mit im Feld)) und ``groesse`` (Breite, Höhe)."""
+    return eigene_kopie(_fw.smartart_knoten(daten))
 
 
 def textfeld_passt(d: Mapping, laeufe: Sequence[Mapping], b: float, h: float, standard_farbe: str) -> int:
     """Wie viele Zeichen der Läufe im Feld ``b`` × ``h`` stehen — für verknüpfte Textfelder."""
     return _fw.textfeld_passt(d, laeufe, b, h, standard_farbe)
+
+
+def wordart_bild(d: Mapping) -> tuple[int, int, bytes]:
+    """Das WordArt-Objekt als fertiges Bild des Kerns (Vorlage samt Textrichtung oder älterer Stil): (Breite, Höhe, RGBA)."""
+    r = _fw.wordart_bild(dict(d))
+    return r.breite, r.hoehe, bytes(r.daten)
+
+
+def piktogramm(pfad: str, farbe: str, strich: float, px: int) -> tuple[int, int, bytes]:
+    """Ein Piktogramm (Umriss im 24×24-Raster) als Bild des Kerns: (Breite, Höhe, RGBA)."""
+    r = _fw.piktogramm(pfad, farbe, float(strich), int(px))
+    return r.breite, r.hoehe, bytes(r.daten)
 
 
 def wordart_objekt(d: Mapping) -> tuple[tuple[int, int, bytes], tuple[tuple[int, int], ...]]:

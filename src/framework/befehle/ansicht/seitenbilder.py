@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from framework.befehle.ansicht.layout import Kasten, _ergebnis, _kasten, _layout, _sitzung
+from framework.befehle.ansicht.objekttext import _ueberlagerung_im_objekt
 from framework.zeichnen import Rasterbild
 from core.geometrie import mm_to_px
 from core.layout.drucklayout.grundlagen import schrift
@@ -85,13 +86,17 @@ def ueberlagerung_setzen(kennung: int, anzeige: Anzeige, wellen: Sequence[tuple[
     for von, bis in treffer:
         for seite_nr, rects in auswahl_rechtecke(erg, Auswahl(offset_zu_position(dok, von), offset_zu_position(dok, bis))).items():
             je_treffer.setdefault(seite_nr, []).extend(rects)
-    marke = cursor_rechteck(erg, s.auswahl.kopf)
+    im_objekt = _ueberlagerung_im_objekt(kennung, tuple(anzeige.auswahlfarbe))                    # beim Schreiben in einem Objekt: dessen Schreibmarke und Markierung
+    marke = cursor_rechteck(erg, s.auswahl.kopf) if im_objekt is None else im_objekt[0]
     u = Ueberlagerung(
-        formatzeichen=anzeige.formatzeichen, auswahlfarbe=anzeige.auswahlfarbe, gitter=anzeige.gitter, textgrenzen=anzeige.textgrenzen,
+        formatzeichen=anzeige.formatzeichen, auswahlfarbe=anzeige.auswahlfarbe if im_objekt is None else im_objekt[2], gitter=anzeige.gitter, textgrenzen=anzeige.textgrenzen,
         lesefokus=anzeige.lesefokus, fokus_absatz_id=s.auswahl.kopf.absatz_id, zeilenfokus=anzeige.zeilenfokus, marke=marke, papier=anzeige.papier,
     )
-    l.ueber = (u, (_markup_flaechen(kennung, anzeige.markup, anzeige.autor_farben), je_welle, je_treffer,
-                   auswahl_rechtecke(erg, s.auswahl) if not s.auswahl.leer else {}))
+    markup = _markup_flaechen(kennung, anzeige.markup, anzeige.autor_farben)
+    if im_objekt is not None and im_objekt[3]:                                                    # Felder einer Kopf-/Fußzeile beim Schreiben darin
+        markup = {**markup, **{seite: markup.get(seite, []) + felder for seite, felder in im_objekt[3].items()}}
+    l.ueber = (u, (markup, je_welle, je_treffer,
+                   im_objekt[1] if im_objekt is not None else auswahl_rechtecke(erg, s.auswahl) if not s.auswahl.leer else {}))
     return None if marke is None else (marke[0], _kasten(marke[1]))
 
 

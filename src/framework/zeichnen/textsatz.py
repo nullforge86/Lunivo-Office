@@ -10,11 +10,12 @@ from core.objekte.wordart import WORDART_VORLAGEN
 from core.dokument import Absatz, Lauf, neues_dokument
 from core.dokument.abschnitte import PageSettings
 from core.layout.drucklayout.satzlauf import LayoutEngine
-from core.layout.drucklayout.ausgabe import listenmarken, zeilen_laeufe, laeufe_text, wordart_rgba
+from core.layout.drucklayout.ausgabe import anzeige_laeufe, listenmarken, zeilen_laeufe, laeufe_text, richtung_anwenden, wordart_rgba
+from core.formatierung.farben import Farbe
+from framework.zeichnen.einfuegen import wordart_stil
 from core.objekte.textfelder.modell import innen, zeichen_dict, SS
-from core.geometrie import mm_to_px, Point
+from core.geometrie import Point
 from core.layout.drucklayout.seitenausgabe import DokumentRenderer
-from core.layout.drucklayout.ausgabe import RasterZiel
 from core.formatierung.schrift import standard_engine
 
 
@@ -58,60 +59,6 @@ class _Textsatz:
         self.layout = LayoutEngine()
         self.erg = self.layout.berechnen(self.dok)
 
-    def _zeilen_seite1(self):
-        """Rechtecke der Zeilen der ersten Seite."""
-        return [p.rect for p in self.erg.seiten[0].plaetze if p.art == "zeile" and not p.kopie]
-
-
-_SAETZE: dict[int, _Textsatz] = {}
-_naechste = [1]
-
-
-def textfeld_setzen(d: Mapping[str, Daten], laeufe: Sequence[Mapping[str, Daten]], b: float, h: float, standard_farbe: str, farbe_ueber: str | None = None) -> int:
-    """Den Text eines Textfelds (Angaben ``d``, Läufe ``laeufe``) in ein Feld ``b`` × ``h`` setzen; → Nummer des Satzes (mit ``textfeld_freigeben`` beenden).
-    ``farbe_ueber``: alle Zeichen in dieser Farbe (für den Schatten)."""
-    nummer = _naechste[0]
-    _naechste[0] += 1
-    _SAETZE[nummer] = _Textsatz(d, laeufe, b, h, standard_farbe, farbe_ueber)
-    return nummer
-
-
-def textfeld_freigeben(nummer: int) -> None:
-    """Textsatz des Textfelds freigeben."""
-    _SAETZE.pop(nummer, None)
-
-
-def textfeld_zeilen(nummer: int) -> tuple[Rechteck, ...]:
-    """Die Rechtecke der Textzeilen, die auf dem Feld stehen."""
-    return tuple(Rechteck(r.x, r.y, r.width, r.height) for r in _SAETZE[nummer]._zeilen_seite1())
-
-
-def textfeld_hoehe(nummer: int) -> float:
-    """Obere Kante des Innenraums bis zur Unterkante der letzten Zeile auf dem Feld."""
-    s = _SAETZE[nummer]
-    return max([r.bottom for r in s._zeilen_seite1()] + [s.innen_oben])
-
-
-def textfeld_farbe(nummer: int) -> str:
-    """Die Textfarbe des Feldes (Füllung des Textes, Farbe der Vorlage oder die eigene Farbe)."""
-    return _SAETZE[nummer].farbe
-
-
-def textfeld_blatt(nummer: int) -> tuple[float, float]:
-    """Breite und Höhe des gesetzten Feldes in Bildpunkten (96 dpi)."""
-    einr = _SAETZE[nummer].erg.seiten[0].einrichtung
-    return (mm_to_px(einr.width_mm), mm_to_px(einr.height_mm)) if einr is not None else (mm_to_px(210), mm_to_px(297))
-
-
-def textfeld_bild(nummer: int, faktor: float) -> Rasterbild:
-    """Der gesetzte Text des Feldes (durchsichtiger Grund) in der Auflösung ``faktor``."""
-    s = _SAETZE[nummer]
-    b, h = textfeld_blatt(nummer)
-    ziel = RasterZiel(s.layout.engine, b, h, faktor, (255, 255, 255, 0))
-    DokumentRenderer(s.layout.engine).zeichne_seite(ziel, s.dok, s.erg, 0, None)
-    breite, hoehe, roh = ziel.als_rgba()
-    return Rasterbild(breite, hoehe, bytes(roh))
-
 
 def textfeld_passt(d: Mapping[str, Daten], laeufe: Sequence[Mapping[str, Daten]], b: float, h: float, standard_farbe: str) -> int:
     """Wie viele Zeichen der Läufe im Feld ``b`` × ``h`` stehen (Anfang der ersten Zeile, die nicht mehr passt) — für verknüpfte Textfelder."""
@@ -133,6 +80,16 @@ def wordart_objekt(d: Mapping[str, Daten]) -> tuple[Rasterbild, tuple[tuple[int,
     ys, asz, hoehen, faktor = erg["ys"], erg["asz"], erg["hoehen"], erg["faktor"]
     return (Rasterbild(erg["w"], erg["h"], bytes(erg["rgba"])),
             tuple((int((ys[i] - asz[i]) * SS), int(hoehen[i] * faktor * SS)) for i in range(erg["zeilen"])))
+
+
+def wordart_bild(d: Mapping[str, Daten]) -> Rasterbild:
+    """Das WordArt-Objekt ``d`` als fertiges Bild des Kerns: nach einer Vorlage der Galerie samt Textrichtung, sonst in einem der älteren Stile."""
+    if d.get("vorlage") is None:
+        return wordart_stil(laeufe_text(anzeige_laeufe(dict(d))) or " ", str(d.get("stil") or "Verlauf"), str(d.get("schrift") or "Liberation Sans"),
+                            int(float(d.get("pt") or 36)), str(d.get("farbe") or Farbe.WORDART_BLAU), Farbe.REGENBOGEN)
+    bild, baender = wordart_objekt(d)
+    w, h, roh = richtung_anwenden(bild.daten, bild.breite, bild.hoehe, d.get("richtung"), list(baender))
+    return Rasterbild(w, h, bytes(roh))
 
 
 def absaetze(flaeche: Flaeche, r: Rechteck, texte: Sequence[tuple[Mapping[str, Daten], Mapping[str, Daten], str]], mittig: bool = False) -> Rasterbild:

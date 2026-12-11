@@ -6,7 +6,7 @@ from functools import cache
 
 from framework.anbindung import (gedreht as _fw_gedreht, arten as _fw_arten, form_standard as _fw_form_standard, standard_mass as _fw_standard_mass,
     textfeld_fuell as _fw_textfeld_fuell, textfeld_rand as _fw_textfeld_rand, text_arten as _fw_text_arten, laeufe_ab as _fw_laeufe_ab,
-    laeufe_zusammen as _fw_laeufe_zusammen, ss as _fw_ss)
+    laeufe_zusammen as _fw_laeufe_zusammen, laeufe_formatieren as _fw_laeufe_formatieren, ss as _fw_ss)
 from writer.werte import eigene_kopie
 
 
@@ -54,6 +54,11 @@ def laeufe_ab(laeufe: Sequence[Mapping], von: int, bis: int | None = None) -> Se
 def laeufe_zusammen(laeufe: Sequence[Mapping]) -> Sequence[Mapping]:
     """Benachbarte Läufe mit gleichem Format zu einem verbinden (leere fallen weg)."""
     return eigene_kopie(_fw_laeufe_zusammen(laeufe))
+
+
+def laeufe_formatieren(laeufe: Sequence[Mapping], von: int, bis: int, aenderung: Mapping) -> Sequence[Mapping]:
+    """Zeichenformat auf den Ausschnitt ``[von, bis)`` des Gesamttextes legen (rechnet der Kern); ``None`` streicht die Angabe aus den Läufen."""
+    return eigene_kopie(_fw_laeufe_formatieren(laeufe, von, bis, aenderung))
 
 
 @cache

@@ -148,6 +148,12 @@ class ReiterZustandMixin:
             return
         self.vorschau.ende()
         self._ed(lambda e: (e.schriftart_setzen(familie), e.fokus_setzen()))
+        self.settings.schrift_merken(familie)
+
+    def schriftquellen(self) -> tuple[tuple[str, ...], tuple[str, ...]]:
+        """Für die Schriftklappe des Bands: die zuletzt verwendeten Schriften und die Designschriften (Überschriften, Textkörper) des Dokuments."""
+        e = self.current_editor()
+        return self.settings.letzte_schriften(), (e.designschriften() if e is not None else ())
 
     def groesse_anwenden(self, pt) -> None:
         """Bestätigte Schriftgröße in Punkt (Komma oder Punkt); ungültige Eingaben bleiben wirkungslos."""

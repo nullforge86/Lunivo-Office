@@ -3,8 +3,8 @@
 ``daten`` eines Objekts hat je Art das Wörterbuch-Format, das schon die Bild- und Formwerkzeuge schreiben: die Angabe eines frei
 positionierten Bildes (Kasten, Lage: ``zu`` Zuschnitt, ``ellipse``, ``maske``, ``fuell``, ``rand``, ``fx``, ``dreh``, ``flipH``, ``flipV``), ``form`` wie die
 Formparameter (``form``, ``fuell``, ``linie``, ``strich``, ``text``, ``adj``, ``punkte``), ``textfeld`` wie der Text des Textfelds (``text``, ``schrift``,
-``pt`` …) mit denselben ``fuell``/``rand`` des Bildes. Alle anderen Arten (Diagramm, SmartArt, Formel, Piktogramm, WordArt, Zeichenbereich)
-liegen als Bild in ``ressource`` vor.
+``pt`` …) mit denselben ``fuell``/``rand`` des Bildes. Diagramm, SmartArt, Zeichenbereich und Formgruppe zeichnet der Kern ebenso aus ihren Daten; Bilder,
+WordArt und Piktogramm liegen als (vom Kern gerechnetes) Bild in ``ressource`` vor. ``objekt_bilddaten`` liefert ein Objekt als Bild für Dateiformate.
 """
 from __future__ import annotations
 
@@ -15,14 +15,21 @@ from core.dokument import Dokument
 from core.objekte.anordnung import FillStyle, Shadow, StrokeStyle
 from core.objekte.anordnung import ImageObject
 from core.objekte.anordnung import ShapeObject
+from core.objekte.formen import FORMEN_STANDARD, formtext_daten, gruppe_lage
 from core.geometrie import Point, Rect
-from core.layout.drucklayout.ausgabe import RenderTarget
+from core.layout.drucklayout.ausgabe import RasterZiel, RenderTarget, gemeinsame_engine, png_bytes
 from core.layout.drucklayout.ausgabe import zeichne_bild, zeichne_form, zeichne_platzhalter, fuellstil, kontur_stil
 from core.layout.drucklayout.ausgabe import Style, rgba
 from core.layout.drucklayout.ausgabe import zeichne_zeile
-from core.layout.drucklayout.ausgabe import zeichne_text_kontur
+from core.layout.drucklayout.ausgabe import zeichne_text_kontur, anzeige_laeufe
+from core.layout.drucklayout.seitenausgabe.objekttext import ObjektText
 from core.textsatz import FontSpec, absatz_setzen
 from core.diagramme.typen import zeichne_diagramm
+from core.objekte.smartart import zeichne_smartart
+
+TEXTFELD_FARBE = "#1f1f1f"                                           # Text eines Textfelds ohne eigene Farbe
+AUSWAHL_AUF_DUNKEL = (0, 0, 0, 90)                                  # Markierung im Text auf dunkler Füllung (dort ist die Schrift weiß)
+ZEICHENBEREICH_RAND = (173, 181, 189, 255)                          # gestrichelter Rand eines Zeichenbereichs
 
 
 def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, rect: Rect, engine=None) -> None:
@@ -48,6 +55,14 @@ def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoeh
     bilddaten = dok.ressourcen.get(ressource) if ressource else None
     innen = daten.get("daten") if isinstance(daten.get("daten"), dict) else {}
     angabe = {**{k: v for k, v in daten.items() if k != "daten"}, "b": breite, "h": hoehe}
+    if aus_daten_gezeichnet(art, daten):
+        if art == "diagramm":                                                      # Einfügen ▸ Diagramm: aus seinen Daten gezeichnet
+            zeichne_diagramm(b, rect, innen)
+        elif art == "smartart":                                                    # SmartArt: Knoten und Verbindungen aus seinen Daten
+            zeichne_smartart(b, rect, innen, engine)
+        else:                                                                      # Zeichenbereich und Formgruppe: ihre Formen an ihren Stellen
+            _zeichne_kinder(b, dok, art, breite, hoehe, innen, rect, engine)
+        return
     fuell_name = (daten.get("fuell") or {}).get("n", "") if isinstance(daten.get("fuell"), dict) else ""
     fuellbild = dok.ressourcen.get(fuell_name) if fuell_name else None
     if art == "form" and innen:
@@ -77,26 +92,43 @@ def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoeh
     elif art == "wordart" and bilddaten is None and (innen.get("text") or daten.get("text")):
         if zeichne_wordart(b, engine, rect, {**daten, **innen}):
             return
-    if bilddaten is not None or art in ("bild", "textfeld", "form"):
+    if art not in ("textfeld", "form") and (bilddaten is not None or art == "bild"):   # Form und Textfeld zeichnet nur der Kern, nie ein Bild
         zeichne_bild(b, ImageObject.aus_angabe(angabe, bilddaten), rect, None, fuellbild)
     else:
         zeichne_platzhalter(b, rect)
 
 
-def _text_setzen(b: RenderTarget, engine, text: str, font, farbe, ausr: str, rect: Rect, valign: str = "top") -> None:
-    """Text in ``rect``: Zeilenumbruch und Ausrichtung über die Textsatz-Engine (die Zeilen zeichnet der Textrenderer wie im Fließtext); ohne Engine setzt ihn das Backend."""
-    if engine is None:
-        b.draw_text_box(text, rect, font, Style(color=farbe), align=ausr, wrap=True, valign=valign)
-        return
-    saetze = [absatz_setzen(engine, [(zeile, font, {"color": farbe})] if zeile else [], max(1.0, rect.width), ausr, leer_schrift=font) for zeile in text.split("\n")]
-    gesamt = sum(s.hoehe for s in saetze)
-    y = rect.y + (0.0 if valign == "top" else max(0.0, (rect.height - gesamt) / 2))
-    b.push_state(clip=rect)
-    for s in saetze:
-        for i, z in enumerate(s.zeilen):
-            zeichne_zeile(b, s, i, Rect(rect.x, y + z.y, rect.width, z.hoehe))
-        y += s.hoehe
-    b.pop_state()
+def _zeichne_kinder(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, innen: dict, rect: Rect, engine=None) -> None:
+    """Die Formen eines Zeichenbereichs (Lage ``x``/``y`` in den Kindern, gestrichelter Rand) oder einer Formgruppe im Text (nebeneinander) zeichnen."""
+    kinder = [{**FORMEN_STANDARD, **k} for k in innen.get("kinder") or []]
+    if art == "gruppe":
+        breite, hoehe, lagen = gruppe_lage(kinder)
+    else:
+        lagen = [(float(k.get("x") or 0), float(k.get("y") or 0)) for k in kinder]
+        b.draw_rect(Rect(rect.x + 0.5, rect.y + 0.5, rect.width - 1, rect.height - 1), Style(color=ZEICHENBEREICH_RAND, width=1, dash="dash"))
+    fx, fy = rect.width / max(1.0, breite), rect.height / max(1.0, hoehe)
+    for k, (x, y) in zip(kinder, lagen):
+        w, h = float(k["breite"]), float(k["hoehe"])
+        zeichne_objekt(b, dok, "form", w, h, "", {"daten": k}, Rect(rect.x + x * fx, rect.y + y * fy, w * fx, h * fy), engine)
+
+
+def aus_daten_gezeichnet(art: str, daten: dict) -> bool:
+    """Zeichnet der Kern das Objekt ohne gespeichertes Bild aus seinen Daten (Diagramm, SmartArt, Zeichenbereich, Formgruppe aus Lunivo)?"""
+    innen = daten.get("daten") if isinstance(daten.get("daten"), dict) else {}
+    return (art in ("diagramm", "smartart") and bool(innen)) or art == "zeichenbereich" or (art == "gruppe" and bool(innen.get("kinder")))
+
+
+def objekt_bilddaten(dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, engine=None, faktor: float = 2.0) -> bytes | None:
+    """Das Bild des Objekts für Dateiformate, die es nur als Bild aufnehmen: das gespeicherte Bild, sonst — bei Objekten, die der Kern aus ihren
+    Daten zeichnet — ein PNG des Kerns (``faktor``-fach aufgelöst, durchsichtiger Grund); ``None``, wenn es keins gibt."""
+    roh = dok.ressourcen.get(ressource) if ressource else None
+    if roh or not aus_daten_gezeichnet(art, daten):
+        return roh
+    engine = engine or gemeinsame_engine()
+    z = RasterZiel(engine, max(1.0, breite), max(1.0, hoehe), faktor, (255, 255, 255, 0))
+    zeichne_objekt(z, dok, art, breite, hoehe, "", daten, Rect(0.0, 0.0, breite, hoehe), engine)
+    w, h, px = z.als_rgba()
+    return png_bytes(w, h, px)
 
 
 def _absaetze_setzen(b: RenderTarget, engine, absaetze: list, standard, farbe, rect: Rect) -> None:
@@ -218,38 +250,52 @@ def zeichne_wordart(b: RenderTarget, engine, rect: Rect, d: dict) -> bool:
 
 
 def _form_text(b: RenderTarget, rect: Rect, innen: dict, form, engine=None) -> None:
-    """Der Text einer Form, mittig in ihr; ohne eigene Farbe weiß auf dunkler und schwarz auf heller Füllung."""
-    farbe = str(innen.get("farbe") or "")
-    if not farbe:
-        fl = form.fill
-        f = ""
-        if fl is not None:                                       # Hintergrund hinter dem Text: bei Mustern der Grund, bei Verläufen die Mitte, sonst die Farbe
-            if fl.kind == "muster":
-                f = str(fl.params.get("grund") or "#ffffff")
-            elif fl.kind in ("graduell", "verlauf"):
-                f = "#808080"
-            elif fl.kind in ("textur", "bild"):
-                f = "#ffffff"
-            else:
-                f = fl.color or ""
-        r, g, bl = (int(f[i:i + 2], 16) for i in (1, 3, 5)) if len(f) == 7 and f.startswith("#") else (255, 255, 255)
-        farbe = "#ffffff" if 0.299 * r + 0.587 * g + 0.114 * bl < 140 else "#1f1f1f"
-    font = FontSpec(str(innen.get("schrift") or "Liberation Sans"), float(innen.get("pt") or 11.0), 700 if innen.get("fett") else 400, bool(innen.get("kursiv")))
-    ziel = Rect(rect.x + 4, rect.y + 2, max(0.0, rect.width - 8), max(0.0, rect.height - 4))
-    _text_setzen(b, engine, str(innen["text"]), font, rgba(farbe), "center", ziel, "center")
+    """Der Text einer Form, senkrecht in der Mitte, mit allen Angaben der Texttools; ohne eigene Farbe weiß auf dunkler und schwarz auf heller Füllung."""
+    ObjektText(formtext_daten(innen), anzeige_laeufe(innen), rect.width, rect.height, formtext_farbe(innen, form), mittig=True, engine=engine).zeichnen(b, rect)
+
+
+def _dunkel(fl) -> bool:
+    """Ob die Füllung hinter dem Text dunkel ist: bei Mustern zählt der Grund, bei Verläufen die Mitte, bei Textur und Bild hell, ohne Füllung hell."""
+    f = ""
+    if fl is not None:
+        if fl.kind == "muster":
+            f = str(fl.params.get("grund") or "#ffffff")
+        elif fl.kind in ("graduell", "verlauf"):
+            f = "#808080"
+        elif fl.kind in ("textur", "bild"):
+            f = "#ffffff"
+        else:
+            f = fl.color or ""
+    r, g, bl = (int(f[i:i + 2], 16) for i in (1, 3, 5)) if len(f) == 7 and f.startswith("#") else (255, 255, 255)
+    return 0.299 * r + 0.587 * g + 0.114 * bl < 140
+
+
+def formtext_farbe(innen: dict, form) -> str:
+    """Farbe des Textes einer Form ohne eigene Angabe: weiß auf dunkler, schwarz auf heller Füllung."""
+    return str(innen.get("farbe") or "") or ("#ffffff" if _dunkel(form.fill) else TEXTFELD_FARBE)
+
+
+def objekt_auswahlfarbe(art: str, daten: dict, breite: float, hoehe: float, standard: tuple) -> tuple:
+    """Farbe der Markierung beim Schreiben im Objekt (``daten``: seine Angabe): auf dunkler Füllung ein dunkler Schleier (die Schrift dort ist weiß), sonst ``standard`` – die gewohnte
+    Markierung verschwände sonst auf einer gleichfarbigen Fläche."""
+    innen = daten.get("daten") if isinstance(daten.get("daten"), dict) else {}
+    voll = daten.get("fuell")
+    if isinstance(voll, dict) and voll:
+        fl = FillStyle.aus_dict(voll)
+    elif art == "form" and innen and not isinstance(voll, dict):
+        fl = ShapeObject.aus_parametern({**innen, "breite": breite, "hoehe": hoehe}).fill
+    else:
+        fl = None
+    return AUSWAHL_AUF_DUNKEL if art in ("form", "textfeld") and _dunkel(fl) else standard
 
 
 def zeichne_textfeld(b: RenderTarget, obj: ImageObject, rect: Rect, daten: dict, engine=None) -> bool:
-    """Ein Klartextfeld mit einem Format nativ zeichnen; für Runs, Ketten und Effekte bleibt das Bild der Rückfall."""
-    if not isinstance(daten.get("text", ""), str) or daten.get("laeufe") or daten.get("von") or daten.get("weiter"):
-        return False
-    if any(daten.get(k) for k in ("effekt", "kontur", "vorlage", "liste", "einzug", "zeilenabstand", "hervor", "hoch", "tief", "durch")):
-        return False
-    if daten.get("richtung") not in (None, "", "waagerecht"):
+    """Ein Textfeld zeichnen: Füllung, Rand und der Text mit allen Angaben der Texttools (Läufe, Vorlage, Kontur, Effekte, Liste, Richtung; bei
+    verknüpften Feldern der Teil, der in diesem Feld steht)."""
+    if not isinstance(daten.get("text", ""), str):
         return False
     font = FontSpec(str(daten.get("schrift") or "Liberation Sans"), float(daten.get("pt") or 11.0), 700 if daten.get("fett") else 400, bool(daten.get("kursiv")))
-    style = Style(color=rgba(str(daten.get("farbe") or "#1f1f1f")))
-    ausrichtung = {"mitte": "center", "rechts": "right", "block": "justify", "verteilt": "justify"}.get(str(daten.get("ausr") or "links"), "left")
+    style = Style(color=rgba(str(daten.get("farbe") or TEXTFELD_FARBE)))
     innen = daten.get("innen")
     try:
         li, ob, re, un = (max(0.0, float(v)) for v in innen) if isinstance(innen, (list, tuple)) and len(innen) == 4 else (0.0, 0.0, 0.0, 0.0)
@@ -272,6 +318,6 @@ def zeichne_textfeld(b: RenderTarget, obj: ImageObject, rect: Rect, daten: dict,
     if engine is not None and isinstance(reich, list) and reich and "\n".join("".join(t for t, _f in a_["laeufe"]) for a_ in reich) == str(daten.get("text", "")):
         _absaetze_setzen(b, engine, reich, font, style.color, text_rect)
     else:
-        _text_setzen(b, engine, daten.get("text", ""), font, style.color, ausrichtung, text_rect, "top")
+        ObjektText(daten, anzeige_laeufe(daten), ziel.width, ziel.height, TEXTFELD_FARBE, engine=engine).zeichnen(b, ziel)
     b.pop_state()
     return True

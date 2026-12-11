@@ -70,6 +70,8 @@ class ObjektBedienung:
         self.objekt_teil_tipp = None               # Rückruf(Ereignis): Maus über dem gewählten Objekt (Tooltip des Diagrammteils)
         self.objekt_teil_taste = None              # Rückruf(Ereignis) → True: die Taste schreibt im gewählten SmartArt-Knoten
         self.objekt_wahl_endet = None              # Rückruf(): das gewählte Objekt wird gleich abgewählt (Teil bzw. Knoten abwählen)
+        self.objekttext_endet = None               # Rückruf(Id): das Schreiben im Text dieses Objekts ist beendet (z. B. verknüpfte Felder neu verteilen)
+        self._objekttext_zieht = False             # Markieren mit gedrückter Maustaste im Text eines Objekts
         self.zuschnitt_aktiv = lambda: False       # Zuschneiden-Modus an?
         self.zuschnitt_geaendert = None            # Rückruf(Id, Seite, Rechteck, Anteile) nach dem Ziehen eines Zuschneidegriffs
         self.zuschnitt_lesen = lambda i: (0.0, 0.0, 0.0, 0.0)
@@ -235,6 +237,7 @@ class ObjektBedienung:
 
     def objekt_abwahl_melden(self) -> None:
         """Vor dem Abwählen des gewählten freien Objekts: der Editor wählt dessen Diagrammteil bzw. SmartArt-Knoten ab."""
+        self.objekttext_beenden()
         if self.gewaehltes_objekt is not None and self.objekt_wahl_endet is not None and not self.nur_lesen:
             self.objekt_wahl_endet()
 
@@ -314,6 +317,9 @@ class ObjektBedienung:
                     self.setCursor(Qt.PointingHandCursor)
                     return True
                 if sel[0] == "frei" and self.objekt_bei(pos) == sel[1]:
+                    if self.im_objekttext():                       # beim Schreiben im Objekt: der Textzeiger, kein Verschiebekreuz
+                        self.setCursor(Qt.IBeamCursor)
+                        return True
                     if self.objekt_teil_tipp is not None:
                         self.objekt_teil_tipp(ev)
                     self.setCursor(Qt.SizeAllCursor)

@@ -17,12 +17,12 @@ from writer.funktionen.bearbeiten.seiteneinrichtung import (Seiteneinrichtung, d
 from writer.funktionen.bearbeiten.suche import (suchangabe, suche_absaetze, suche_alle_ersetzen, suche_ersatz_text, suche_gueltig, suche_naechster, suche_treffer,
                                                  suche_zeichenformate)
 from writer.funktionen.bearbeiten.verlauf import (bearbeiter_stempeln, dokument_beobachten, schritt, rueckgaengig, wiederholen, vorschau_beginnen, vorschau_schritte, vorschau_beenden, nachverfolgen, nachverfolgen_setzen, dokument_geaendert, als_gespeichert_merken, auswahl_text, textmarke_anspringen)
-from writer.funktionen.bearbeiten.abbilder import (dok_absatz, dok_absatz_an_marke, dok_absatzlaengen, dok_letzter_absatz, dok_verwendete_vorlagen, dok_sortierbare_absaetze, dok_dokumenttext, dok_standardformat, dok_vorlage_vorhanden, dok_bereiche_mit, dok_aenderungsbereiche, dok_notenbereiche, dok_tabelle, dok_tabelle_von, dok_zellen_im_bereich, dok_objekt, dok_objekte, dok_inline, dok_objekt_position, dok_ressource, dok_liste, dok_noten, dok_kommentare, dok_quellen, dok_eigenschaft, dok_abschnitt_index, dok_abschnitte_anzahl, dok_abschnitt_beginn, dok_abschnitt_erster_absatz)
+from writer.funktionen.bearbeiten.abbilder import (dok_absatz, dok_absatz_an_marke, dok_absatzlaengen, dok_letzter_absatz, dok_verwendete_vorlagen, dok_sortierbare_absaetze, dok_dokumenttext, dok_standardformat, dok_designschriften, dok_vorlage_vorhanden, dok_bereiche_mit, dok_aenderungsbereiche, dok_notenbereiche, dok_tabelle, dok_tabelle_von, dok_zellen_im_bereich, dok_objekt, dok_objekte, dok_inline, dok_objekt_position, dok_ressource, dok_liste, dok_noten, dok_kommentare, dok_quellen, dok_eigenschaft, dok_abschnitt_index, dok_abschnitte_anzahl, dok_abschnitt_beginn, dok_abschnitt_erster_absatz)
 from writer.funktionen.bearbeiten.wortextras import wortextra_ausfuehren, wortextras_menue
 
 __all__ = ["Seiteneinrichtung", "dokument_metadaten", "seite_des_abschnitts", "bearbeiter_stempeln", "dokument_beobachten", "dok_absatz",
            "dok_absatz_an_marke", "dok_absatzlaengen", "dok_letzter_absatz", "dok_verwendete_vorlagen", "dok_sortierbare_absaetze",
-           "dok_dokumenttext", "dok_standardformat", "dok_vorlage_vorhanden", "dok_bereiche_mit", "dok_aenderungsbereiche", "dok_notenbereiche",
+           "dok_dokumenttext", "dok_standardformat", "dok_designschriften", "dok_vorlage_vorhanden", "dok_bereiche_mit", "dok_aenderungsbereiche", "dok_notenbereiche",
            "dok_tabelle", "dok_tabelle_von", "dok_zellen_im_bereich", "dok_objekt", "dok_objekte", "dok_inline", "dok_objekt_position",
            "dok_ressource", "dok_liste", "dok_noten", "dok_kommentare", "dok_quellen", "dok_eigenschaft", "dok_abschnitt_index",
            "dok_abschnitte_anzahl", "dok_abschnitt_beginn", "dok_abschnitt_erster_absatz", "schritt", "rueckgaengig", "wiederholen",

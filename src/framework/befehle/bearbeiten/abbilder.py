@@ -201,6 +201,19 @@ def vorlage_vorhanden(kennung: int, name: str) -> bool:
     return name in _sitzung(kennung).dokument.vorlagen
 
 
+def designschriften(kennung: int) -> tuple[str, str]:
+    """Die Schriften des Dokumentdesigns (Überschriften, Textkörper): die Schrift der obersten Überschriftenvorlage und die der Vorlage
+    „Standard“; wo eine Vorlage keine eigene Schrift trägt, gilt die Grundschrift des Dokuments."""
+    d = _sitzung(kennung).dokument
+    grund = str(d.standardformat.get("schrift") or "")
+    standard = d.vorlagen.get("Standard")
+    text = str(standard.zeichen.get("schrift") or "") if standard is not None else ""
+    koepfe = sorted((v for v in d.vorlagen.values() if v.ebene > 0), key=lambda v: v.ebene)
+    kopf = str(koepfe[0].zeichen.get("schrift") or "") if koepfe else ""
+    text = text or grund
+    return kopf or text, text
+
+
 def bereiche_mit(kennung: int, schluessel: str) -> tuple[tuple[Stelle, Stelle], ...]:
     """Zusammenhängende Bereiche (je Absatz), deren Zeichenformat ``schluessel`` trägt; ein Bereich endet, wo sich dessen Wert ändert."""
     return tuple(((b.anker[0], b.anker[1]), (b.kopf[0], b.kopf[1])) for b in _sitzung(kennung).bereiche(lambda f: schluessel in f, lambda f: f.get(schluessel)))

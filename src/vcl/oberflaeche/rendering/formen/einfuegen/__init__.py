@@ -2,6 +2,6 @@
 from __future__ import annotations
 
 from .form_einfuegen import TEXTFELD_VERTIKAL, form_bild
-from .zeichenbereich import zeichenbereich_bild, _zeichnen, _gruppe_zeichnen
+from .zeichenbereich import zeichenbereich_einfuegen
 
-__all__ = ["TEXTFELD_VERTIKAL", "form_bild", "zeichenbereich_bild", "_zeichnen", "_gruppe_zeichnen"]
+__all__ = ["TEXTFELD_VERTIKAL", "form_bild", "zeichenbereich_einfuegen"]

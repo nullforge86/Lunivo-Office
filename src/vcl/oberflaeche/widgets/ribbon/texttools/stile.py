@@ -10,14 +10,15 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe, VoreinstellungMe
 from writer.anbindung import wordart_vorlagen
 from writer.werkzeugleisten.texttools import STRICHE, WA_STILKACHELN
 from vcl.oberflaeche.rendering import wordart as WE, wordart as textfx
-from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
+from vcl.oberflaeche.widgets.menues.objektmenues import wordart_stile_klappe
 
 
 class TextToolsStile:
     """Befehle „Stile“ des Reiters „Textwerkzeuge“."""
-    def ttStil(self, nr: int):
-        """WordArt-Formatvorlage (0–14) auf das markierte WordArt anwenden; die Textfüllung, Kontur und Effekte setzen sich neu."""
-        self._wa_set(vorlage=int(nr), fuell=None, kontur=None, kontur_breite=None, effekt=None)
+    def ttStil(self, nr: int, fuell: str | None = None):
+        """WordArt-Formatvorlage (0–14) auf das markierte WordArt anwenden; die Textfüllung, Kontur und Effekte setzen sich neu. ``fuell``: Füllfarbe
+        statt des Verlaufs der Vorlage (Farbpunkt der Klappe)."""
+        self._wa_set(vorlage=int(nr), fuell=fuell, kontur=None, kontur_breite=None, effekt=None)
 
     def galerie_ttWordartStile(self):
         """Galerie der WordArt-Stile."""
@@ -35,16 +36,8 @@ class TextToolsStile:
         return pm
 
     def menue_ttStile(self):
-        """Alle 15 Stile als „A“ auf hellem Grund (wie das Menü neben Einfügen ▸ WordArt), wirkt auf das markierte WordArt."""
-        m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=5, groesse=QSize(40, 40))
-        for i, (name, *_r) in enumerate(wordart_vorlagen()):
-            pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))
-            p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
-            img = WE.wordart_bild("A", vorlage=i, pt=80).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            p.drawImage((40 - img.width()) // 2, (40 - img.height()) // 2, img); p.end()
-            m.kachel(str(i), name, pm).setCheckable(False)
-        m.gewaehlt.connect(lambda schl: self.ttStil(int(schl)))
-        return m
+        """Dieselbe Klappe wie Einfügen ▸ WordArt (Vorlagen als „A“, darunter die Farbpunkte), wirkt auf das markierte WordArt."""
+        return wordart_stile_klappe(self.w, self.ttStil)
 
     def menue_ttTextfuellung(self):
         """Klappe „Textfüllung“."""

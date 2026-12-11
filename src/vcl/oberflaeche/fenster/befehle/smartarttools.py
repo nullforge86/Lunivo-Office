@@ -94,11 +94,12 @@ class SmartArtToolsBefehle:
         self.w.band.aktualisieren()
         return ok
 
-    def smartartStil(self, k=None, nr=1):
-        """Formenstil 0 bis 4 (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D)."""
+    def smartartStil(self, k=None, nr=1, farben=None):
+        """Formenstil 0 bis 4 (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D); ``farben``: dazu die Farbserie dieses Namens (``katalog().farben``)."""
         if self._sa() is None:
             return self._sa_hinweis()
-        ok = aendern(self.ed, stil=max(0, min(int(nr), len(katalog().stile) - 1)))
+        serie = {"farben": farben} if farben in katalog().farben else {}
+        ok = aendern(self.ed, stil=max(0, min(int(nr), len(katalog().stile) - 1)), **serie)
         self.w.band.aktualisieren()
         return ok
 

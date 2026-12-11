@@ -1,7 +1,7 @@
 """Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeiten“ und die Stilgalerie „Abc“ (nur Aussehen; jede Wahl ruft einen Befehl).
 
 ``form_bearbeiten_menue(b)``  Form ändern ▸ (Raster der Formen des Katalogs nach Gruppen, ``b.menue_formAendernRaster``, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, Kern: ``core/geometrie/freiform.py``)
-``formstile_galerie(b)``      drei Kacheln „Abc“ im Band; der Pfeil öffnet das Raster 6 × 7 (``objekt_menues.formstile``), Wahl ``formStilRaster``
+``formstile_galerie(b)``      drei Kacheln „Abc“ im Band; der Pfeil öffnet die Stile einer Themenfarbe mit den Farbpunkten darunter (``objekt_menues.formstile``), Wahl ``formStilRaster``
 ``KLAPPEN`` / ``GALERIEN``    melden sie dem Band (``bild_diagramm_menues.py``)
 """
 from __future__ import annotations
@@ -35,7 +35,9 @@ def formstile_galerie(b) -> dict:
     for z, s in BAND_STILE:
         pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
         kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda z=z, s=s: b.formStilRaster(None, z, s)))
-    return {"kacheln": kacheln, "menue": formstile_menue(None, lambda: b.ed), "name": "Formstile"}
+    m = formstile_menue(None, lambda: b.ed, True)                     # dieselbe Klappe wie neben der Form im Dokument
+    m.einheitsmass()
+    return {"kacheln": kacheln, "menue": m, "name": "Formstile"}
 
 
 def linien_galerie(b) -> dict:

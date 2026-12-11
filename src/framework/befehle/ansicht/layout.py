@@ -74,6 +74,7 @@ class _Layout:
         self.ueber = None                  # (Überlagerung, Flächen je Seite) des letzten Zeichnens
         self.ueber_stand: dict = {}        # Seite → (Schlüssel, Nummer)
         self.ueber_nummer = 0
+        self.objekttext = None             # Schreiben im Text eines Objekts (``objekttext.py``): Objekt, Anker und Kopf der Markierung
 
 
 def _layout(kennung: int) -> _Layout:

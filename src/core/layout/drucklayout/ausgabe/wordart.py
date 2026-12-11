@@ -16,9 +16,13 @@ def masse(engine: TextLayoutEngine, text: str, schrift: str, pt: float) -> tuple
     return int(engine.measure_text(text, f)) + 2 * RAND, int(m.ascent + m.descent) + 2 * RAND
 
 
-def zeichne(b: RenderTarget, engine: TextLayoutEngine, text: str, vorlage: tuple, schrift: str = "Liberation Sans", pt: float = 48) -> None:
-    """WordArt nach einer Vorlage ``(Name, Füllung oben, Füllung unten, Kontur oder None, Konturbreite, Schatten oder None)``: Schatten, dann Verlaufsfüllung mit Kontur."""
+def zeichne(b: RenderTarget, engine: TextLayoutEngine, text: str, vorlage: tuple, schrift: str = "Liberation Sans", pt: float = 48,
+            fuell: str | None = None) -> None:
+    """WordArt nach einer Vorlage ``(Name, Füllung oben, Füllung unten, Kontur oder None, Konturbreite, Schatten oder None)``: Schatten, dann Verlaufsfüllung mit Kontur.
+    ``fuell`` ersetzt den Verlauf durch diese Farbe, Kontur und Schatten bleiben – wie bei einem WordArt-Objekt mit eigener Füllung."""
     _n, f1, f2, kontur, kb, schatten = vorlage
+    if fuell:
+        f1 = f2 = fuell
     f = FontSpec(schrift, pt, 700)
     m = engine.font_metrics(f)
     _bw, h = masse(engine, text, schrift, pt)

@@ -1,6 +1,7 @@
 """DOCX: Formen und Textfelder schreiben – das Zeichnungselement neu bauen und Größe und Lage in ein erhaltenes Element setzen."""
 from __future__ import annotations
 
+from core.geometrie import katalog_norm, katalog_zeichnet
 from filter.docx.docx_namensraeume import EMU_JE_PX, FORM_URI, GEOMETRIE_UMGEKEHRT, NS, _A, _WP
 from filter.docx.docx_erhalt import W_NS
 from filter.docx.docx_fuellung import custgeom_xml, fuellung_xml, linie_xml, schatten_xml
@@ -73,7 +74,9 @@ def zeichnung_neu(art: str, breite: float, hoehe: float, daten: dict, nummer: in
     alt = escape(str(daten.get("alt") or ""), {'"': "&quot;"})
     cx, cy = _emu(breite), _emu(hoehe)
     bezeichnung = "Textfeld" if art == "textfeld" else "Form"
-    geometrie = custgeom_xml(innen["pfad_norm"]) if innen.get("pfad_norm") else f'<a:prstGeom prst="{prst}"><a:avLst/></a:prstGeom>'
+    name, adj = str(innen.get("form") or "rechteck"), innen.get("adj")
+    norm = katalog_norm(name, adj) if art == "form" and katalog_zeichnet(name, adj) else innen.get("pfad_norm")   # Katalogform: Umriss vom Kern
+    geometrie = custgeom_xml(norm) if norm else f'<a:prstGeom prst="{prst}"><a:avLst/></a:prstGeom>'
     fuellung = fuellung_xml(fuell_voll or fuell, bild_rid)
     umriss = linie_xml(linie, strich, str(rand.get("art") or "einfach"), str(innen.get("pfeil") or ""))
     schatten = schatten_xml(daten["schatten"]) if isinstance(daten.get("schatten"), dict) else ""

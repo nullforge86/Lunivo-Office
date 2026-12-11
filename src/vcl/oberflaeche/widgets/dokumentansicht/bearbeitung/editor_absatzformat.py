@@ -11,6 +11,7 @@ from writer.funktionen import bearbeiten as _bearbeiten
 from writer.formatierungswerkzeuge.formatvorlagen import formatvorlage_anwenden as _bearbeiten_formatvorlage_anwenden
 from writer.werte import mm_zu_px as mm_to_px, px_zu_mm as px_to_mm
 from vcl.oberflaeche.rendering.formen.flaechen import Linie
+import vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.objekt_texteingabe as TE
 
 LISTEN_ART = {"bullet": "disc", "number": "dezimal"}
 
@@ -31,8 +32,10 @@ class KernListe:
 class AbsatzformatTeil:
     """Absatzformatierung des Editors."""
     def absatzformat(self) -> dict:
-        """Das wirksame Absatzformat des Absatzes an der Schreibmarke (Modellnamen, Wörterbuch)."""
-        return _bearbeiten.wirksames_absatzformat(self.kennung)
+        """Das wirksame Absatzformat des Absatzes an der Schreibmarke (Modellnamen, Wörterbuch); bei gewähltem Objekt mit Text gilt dessen Ausrichtung."""
+        af = _bearbeiten.wirksames_absatzformat(self.kennung)
+        ausr = TE.ausrichtung_lesen(self)
+        return af if ausr is None else {**af, "ausrichtung": ausr}
 
     def aktuelle_formatvorlage(self) -> str:
         """Formatvorlage an der Schreibmarke."""
@@ -53,6 +56,8 @@ class AbsatzformatTeil:
         """Ausrichtung setzen."""
         wert = al if isinstance(al, str) else ("block" if al & Qt.AlignJustify else "mitte" if al & Qt.AlignHCenter else "rechts" if al & Qt.AlignRight else "links")
         wert = {"left": "links", "center": "mitte", "right": "rechts", "justify": "block"}.get(wert, wert)
+        if TE.format_anwenden(self, ausr=wert):                 # gewähltes Objekt mit Text: sein Text
+            return
         kf = self._kf()
         if kf is not None:                                      # im Kopf-/Fußfeld: die Zeile ausrichten (Blocksatz gibt es dort nicht)
             kf.ausrichtung_setzen({"mitte": "center", "rechts": "right"}.get(wert, "left"))
@@ -70,6 +75,8 @@ class AbsatzformatTeil:
 
     def zeilenabstand_setzen(self, faktor: float) -> None:
         """Zeilenabstand setzen."""
+        if TE.format_anwenden(self, zeilenabstand=float(faktor)):   # gewähltes Objekt mit Text: sein Text
+            return
         self._af({"zeilenabstand_art": "vielfach", "zeilenabstand": faktor * 100.0})
 
     def zeilenhoehe_setzen(self, art: str, wert: float) -> None:

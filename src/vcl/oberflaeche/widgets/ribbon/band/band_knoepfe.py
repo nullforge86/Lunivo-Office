@@ -90,9 +90,9 @@ class BandKnopfBaustein:
             k.setText(anzeige)
         elif symbole.hat(sym):
             k.setToolButtonStyle(Qt.ToolButtonIconOnly)
-            k.groesse_rolle("symbol", "band")                           # Projektvorgabe: Knöpfe nicht schmaler als ~36 px
+            k.groesse_rolle("symbol", "band")                           # ein Quadrat, so hoch wie jedes Dropdown der Zeile
         else:
-            k.groesse_rolle("menue" if (e.get("klappe") or e.get("menue")) else "symbol", "band")
+            k.groesse_rolle("symbol", "band")                           # Buchstabe statt Symbol (F, K, U): dasselbe Quadrat
 
     def _knopf_menue(self, k: QToolButton, akt: QAction, e: dict, gross: bool) -> tuple:
         """Menü oder Klappe des Knopfes. → (vorhanden?, Menü)."""
@@ -109,8 +109,8 @@ class BandKnopfBaustein:
             ok = True
         if menu is not None:
             k.menue_setzen(menu, geteilt=True, gross=gross, fuellend=not gross, besitzen=bool(klappe and not menue))         # Symbol und Pfeil getrennt; gestapelte Knöpfe füllen die Spalte
-            if not gross:
-                k.groesse_rolle("zeile", "band")                                                       # Dropdown-Knopf in einer Bandzeile: Höhe wie jedes Dropdown
+            if not gross:                                    # Dropdown-Knopf in einer Bandzeile: Höhe wie jedes Dropdown; ohne Text bleibt das Symbol ein Quadrat, der Pfeil kommt daneben
+                k.groesse_rolle("menue" if k.toolButtonStyle() == Qt.ToolButtonIconOnly else "zeile", "band")
         return ok, menu
 
     def _knopf_zustand(self, k: QToolButton, akt: QAction, e: dict) -> None:

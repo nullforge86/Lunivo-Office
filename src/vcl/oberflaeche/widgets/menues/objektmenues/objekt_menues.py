@@ -3,15 +3,22 @@
     FuellMenue()    → gewaehlt(QColor | None), verlauf_gewaehlt(QColor), muster_gewaehlt(str)
     KonturMenue()   → gewaehlt(QColor | None), breite_gewaehlt(float pt), strich_gewaehlt(str), weitere_linien()
     formstile()     → RasterAuswahl mit 6 × 7 Stilen (Raster aus vcl/oberflaeche/rendering/formen/bedienung/formen_stile.py); gewaehlt(Schlüssel); ``formstil_werte(schluessel)`` übersetzt in Füllung und Kontur
+    wordart_stile_klappe(parent, waehlen) → die WordArt-Vorlagen mit Farbpunkten; ``waehlen(nummer, füllfarbe oder None)``
 
 Die Menüs bauen auf den vorhandenen Bausteinen auf (``FarbPalette``, ``RasterAuswahl``, ``Linie``, ``muster``) und ändern nichts am Objekt:
 sie melden die Wahl, ``vcl/oberflaeche/rendering/formen/bildbearbeitung/bildlayout.py`` schreibt sie ins Bild.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import QRectF, QSize, Qt, Signal
+from PySide6.QtCore import QPointF, QRectF, QSize, QSizeF, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import QMenu
+
+from vcl.oberflaeche.widgets.bausteine.felder import FarbPunkte
+from vcl.oberflaeche.widgets.bausteine.farben import KACHEL_GRUND
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_WORDART_KLAPPE_KACHEL, PT_WORDART_KACHEL, SPALTEN_WORDART_KLAPPE
+from vcl.oberflaeche.rendering.wordart import wordart_vorlage_bild
+from writer.anbindung import wordart_vorlagen
 
 import vcl.oberflaeche.rendering.formen.flaechen as M
 import writer.funktionen.objekte as MW
@@ -25,6 +32,7 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from writer.anbindung import objekt_striche                        # die eine Liste der Strichlinien (vcl/oberflaeche/rendering/formen/linie.py)
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import ANTEIL_STIFT_FORMSTIL, STIFT_FORMSTIL_MAX
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_FORMSTIL_KLAPPE_KACHEL, SPALTEN_FORMSTIL_KLAPPE
 from vcl.oberflaeche.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_GROSS
 from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_INNEN_OBJEKT, GROESSE_SPALTENRASTER_KACHEL, GROESSE_STRICHART_MENUEBILD, GROESSE_STRICHART_MENUESYMBOL, GROESSE_TEXTUR_MUSTER_KACHEL, GROESSE_VERLAUF_KACHEL, ICON_NORMAL
 from vcl.oberflaeche.rendering.formen.bedienung import formstil
@@ -156,8 +164,32 @@ def formstil_zeichner(schluessel: str):
     return zeichne
 
 
-def formstile(parent=None) -> RasterAuswahl:
-    """Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“."""
+AKZENT = 1   # die erste Themenfarbe nach Schwarz (Blau): wie in der Vorlage zuerst gezeigt
+
+
+def _formstile_klappe(parent=None) -> RasterAuswahl:
+    """Die Formstile als Klappe (Schnellleiste im Dokument und Band) wie in der Vorlage: die sechs Stile einer Themenfarbe als große Kacheln,
+    darunter die Themenfarben als Punkte – ein Punkt färbt die Kacheln um. Die Schlüssel bleiben ``z{Zeile}{Spalte}``."""
+    farben = _formen_stile_daten_spalten()
+    m = RasterAuswahl(parent, titel="Voreingestellte Stile", spalten=SPALTEN_FORMSTIL_KLAPPE, groesse=QSize(*GROESSE_FORMSTIL_KLAPPE_KACHEL))
+
+    def faerben(s: int) -> None:
+        """Die Kacheln in der Themenfarbe ``s`` zeigen."""
+        m.leeren()
+        for z, name in enumerate(zeilen()):
+            m.kachel(f"z{z}{s}", f"{name} – {farben[s][0]}", formstil_zeichner(f"z{z}{s}"))
+    punkte = FarbPunkte([(name, [farbe]) for name, farbe in farben], an=AKZENT, titel="Themenfarbe")
+    punkte.gewaehlt.connect(faerben)
+    m.zeile(punkte)
+    faerben(AKZENT)
+    return m
+
+
+def formstile(parent=None, einheitlich: bool = False) -> RasterAuswahl:
+    """Das Popup „Formstile“: sechs Zeilen zu sieben Stilen; ``gewaehlt`` meldet ``z{Zeile}{Spalte}`` (Namen im Tipp). Darunter steht „Weitere Effekte …“.
+    ``einheitlich``: die Klappe der Schnellleiste im Dokument (danach ``einheitsmass()``), siehe ``_formstile_klappe``."""
+    if einheitlich:
+        return _formstile_klappe(parent)
     m = RasterAuswahl(parent, spalten=len(_formen_stile_daten_spalten()), groesse=QSize(*GROESSE_SPALTENRASTER_KACHEL))
     for z in range(len(zeilen())):
         for s in range(len(_formen_stile_daten_spalten())):
@@ -165,9 +197,10 @@ def formstile(parent=None) -> RasterAuswahl:
     return m
 
 
-def formstile_menue(parent, editor_holen) -> RasterAuswahl:
-    """Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)."""
-    m = formstile(parent)
+def formstile_menue(parent, editor_holen, einheitlich: bool = False) -> RasterAuswahl:
+    """Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit).
+    ``einheitlich``: die Klappe der Schnellleiste im Dokument (siehe ``formstile``)."""
+    m = formstile(parent, einheitlich)
 
     def waehlen(k: str) -> None:
         """Formstil anwenden."""
@@ -180,4 +213,42 @@ def formstile_menue(parent, editor_holen) -> RasterAuswahl:
         m.close()
     m.gewaehlt.connect(waehlen)
     m.fuss("Weitere Effekte(O)…", lambda: editor_holen()._frei_effekte())
+    return m
+
+
+def _wordart_zeichner(nr: int, fuell: str | None):
+    """Zeichner einer WordArt-Kachel: „A“ in der Vorlage ``nr`` auf hellem Kachelgrund (auch im dunklen Thema gut zu sehen), auf Wunsch mit der
+    Füllfarbe ``fuell`` statt des Verlaufs."""
+
+    def zeichne(p: QPainter, r: QRectF) -> None:
+        """Kachel zeichnen."""
+        p.fillRect(r, QColor(KACHEL_GRUND))
+        bild = wordart_vorlage_bild("A", nr, pt=PT_WORDART_KACHEL, fuell=fuell)
+        ziel = QSizeF(bild.size()).scaled(r.size(), Qt.KeepAspectRatio)
+        p.drawImage(QRectF(r.center() - QPointF(ziel.width() / 2, ziel.height() / 2), ziel), bild)
+    return zeichne
+
+
+def wordart_stile_klappe(parent, waehlen) -> RasterAuswahl:
+    """Die WordArt-Formatvorlagen als Klappe mit Einheitsmaß (Band „Textwerkzeuge“ und Einfügen ▸ WordArt): alle Vorlagen als „A“, darunter die
+    Themenfarben als Punkte – ein Punkt färbt die Kacheln um, der erste zeigt die Farben der Vorlagen. ``waehlen(nummer, füllfarbe oder None)``
+    bekommt die Wahl."""
+    vorlagen = wordart_vorlagen()
+    themen = _formen_stile_daten_spalten()
+    farben = [("Farben der Vorlage", [f for _n, f in themen])] + [(name, [farbe]) for name, farbe in themen]
+    zustand: dict[str, str | None] = {"fuell": None}
+    m = RasterAuswahl(parent, titel="Formatvorlage", spalten=SPALTEN_WORDART_KLAPPE, groesse=QSize(*GROESSE_WORDART_KLAPPE_KACHEL))
+
+    def faerben(n: int) -> None:
+        """Die Kacheln mit dem Farbpunkt ``n`` zeigen."""
+        zustand["fuell"] = farben[n][1][0] if n else None
+        m.leeren()
+        for i, (name, *_rest) in enumerate(vorlagen):
+            m.kachel(str(i), name, _wordart_zeichner(i, zustand["fuell"])).setCheckable(False)
+    punkte = FarbPunkte(farben, titel="Themenfarbe", an=0)
+    punkte.gewaehlt.connect(faerben)
+    m.zeile(punkte)
+    faerben(0)
+    m.gewaehlt.connect(lambda schl: waehlen(int(schl), zustand["fuell"]))
+    m.einheitsmass()
     return m

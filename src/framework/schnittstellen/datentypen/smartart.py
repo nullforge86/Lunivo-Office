@@ -20,6 +20,7 @@ class SmartArtKatalog:
     layouts: tuple[str, ...]
     galerie: tuple[SmartArtLayout, ...]
     farben: Mapping[str, tuple[str, str, str]]
+    mehrfarbig: tuple[str, ...]                     # Farbserien, deren drei Farben sich je Eintrag abwechseln (statt je Ebene)
     muster: Mapping[str, str]
     anzeigenamen: Mapping[str, str]
     beschreibungen: Mapping[str, str]

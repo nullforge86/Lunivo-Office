@@ -9,12 +9,13 @@ from vcl.oberflaeche.fenster.befehle.hilfen import farbfeld
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 import vcl.oberflaeche.widgets.bausteine.farben as BF
 from vcl.oberflaeche.widgets.bausteine.abstaende import (
-    GROESSE_OBJEKTKACHEL_INNEN, RADIUS_ZEICHNUNG_MITTEL, STIFT_BILDCHEN_LINIE, DECKBLATT_GALERIE_HOEHE, DECKBLATT_KACHEL, DECKBLATT_SPALTEN,
+    STIFT_BILDCHEN_LINIE, DECKBLATT_GALERIE_HOEHE, DECKBLATT_KACHEL, DECKBLATT_SPALTEN,
     DECKBLATT_HINWEIS_MS,
 )
-from writer.anbindung import wordart_vorlagen, open_filter, finde_kuerzel, einfuegen as bausteine_einfuegen
+from writer.anbindung import open_filter, finde_kuerzel, einfuegen as bausteine_einfuegen
 from writer.anbindung import form_standard, standard_mass
-from vcl.oberflaeche.rendering import wordart as WE, textfelder as FE, textfelder as F_rendering
+from vcl.oberflaeche.rendering import textfelder as FE, textfelder as F_rendering
+from vcl.oberflaeche.widgets.menues.objektmenues import wordart_stile_klappe
 import vcl.oberflaeche.rendering.formen.bildbearbeitung as BE
 import vcl.oberflaeche.rendering.formen.katalog as K
 from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
@@ -36,9 +37,10 @@ from vcl.oberflaeche.widgets.bausteine.symbole import BILD_FILTER
 from vcl.oberflaeche.widgets.dialoge.dokument import Dateifenster, datei_waehlen
 from writer.werte import Dateifehler, Bereich, Stelle
 from vcl.oberflaeche.rendering.formen.bedienung import (
-    zeichenbereich_einfuegen, in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale_lesen, initiale_setzen, GLEICHUNGEN,
+    in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale_lesen, initiale_setzen, GLEICHUNGEN,
 )
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
+from vcl.oberflaeche.rendering.formen.einfuegen import zeichenbereich_einfuegen
 
 
 class EinfuegenObjektBefehle:
@@ -160,14 +162,15 @@ class EinfuegenObjektBefehle:
                 FO_einfuegen(self.ed, "wordart", daten)
 
 
-    def wordartVorgabe(self, k=None, nr=0):
+    def wordartVorgabe(self, k=None, nr=0, fuell=None):
         """WordArt aus der Galerie: fügt sofort „Hier Text einfügen“ im gewählten Stil als freies Objekt ein — ausgewählt (Rahmen, acht Griffe,
-        Drehgriff, Schnellleiste), der Text grau hinterlegt; Text ändern: Doppelklick oder „WordArt bearbeiten …“."""
+        Drehgriff, Schnellleiste), der Text grau hinterlegt; Text ändern: Doppelklick oder „WordArt bearbeiten …“. ``fuell``: Füllfarbe statt
+        des Verlaufs der Vorlage (Farbpunkt der Galerie)."""
         if not self.ed:
             return
         from dataclasses import asdict
         text = self.ed.auswahl_text().replace("\u2029", " ").strip() or FW.wordart_standard().text
-        FO_einfuegen(self.ed, "wordart", {**asdict(FW.wordart_standard()), "text": text, "vorlage": nr})
+        FO_einfuegen(self.ed, "wordart", {**asdict(FW.wordart_standard()), "text": text, "vorlage": nr, **({"fuell": fuell} if fuell else {})})
         self.w._sync_format()
 
 
@@ -194,22 +197,8 @@ class EinfuegenObjektBefehle:
 
 
     def menue_wordartKlappe(self):
-        """Galerie „Formatvorlage“: 15 Stile als „A“ auf hellem Kachelgrund (wie in der Vorlage, auch im dunklen Thema gut zu erkennen)."""
-        from PySide6.QtCore import QRectF, QSize
-        from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
-        m = RasterAuswahl(self.w, titel="Formatvorlage", spalten=9, groesse=QSize(40, 40))
-        for i, (name, *_r) in enumerate(wordart_vorlagen()):
-            img = WE.wordart_bild("A", vorlage=i, pt=80)
-            pm = QPixmap(QSize(40, 40)); pm.fill(Qt.transparent)
-            p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing); p.setRenderHint(QPainter.SmoothPixmapTransform)
-            p.setBrush(QColor(BF.KACHEL_GRUND)); p.setPen(QPen(QColor(BF.KACHEL_RAND), 1)); p.drawRoundedRect(QRectF(1 / 2, 1 / 2, GROESSE_OBJEKTKACHEL_INNEN, GROESSE_OBJEKTKACHEL_INNEN), RADIUS_ZEICHNUNG_MITTEL, RADIUS_ZEICHNUNG_MITTEL)
-            z = img.scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)
-            p.drawImage((40 - z.width()) // 2, (40 - z.height()) // 2, z)
-            p.end()
-            b = m.kachel(str(i), name, pm)
-            b.setCheckable(False)
-        m.gewaehlt.connect(lambda schl: self.wordartVorgabe(None, int(schl)))
-        return m
+        """Galerie „Formatvorlage“: dieselbe Klappe wie Textwerkzeuge ▸ WordArt-Stile (Vorlagen als „A“, darunter die Farbpunkte)."""
+        return wordart_stile_klappe(self.w, lambda nr, fuell: self.wordartVorgabe(None, nr, fuell))
 
 
     def menue_gleichungKlappe(self):

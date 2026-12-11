@@ -41,6 +41,7 @@ class _Schritt:
     bloecke: set = field(default_factory=set)
     struktur: bool = False
     tippen: bool = False
+    ziel: int | str | None = None                       # getippt im Text dieses Objekts bzw. dieser Kopf-/Fußzeile (``None``: im Fließtext)
     anhaengen: bool = False
     neu_bloecke: set = field(default_factory=set)       # seit der letzten Zwischenmeldung berührt
     neu_bereiche: set = field(default_factory=set)
@@ -241,7 +242,8 @@ class Verlauf:
             return
         self._vor.clear()
         letzter = self._rueck[-1] if self._rueck else None
-        if s.tippen and letzter is not None and letzter.tippen and letzter.nach == s.vor and self._gespeichert != self._zaehler:
+        if (s.tippen and letzter is not None and letzter.tippen and letzter.nach == s.vor and letzter.name == s.name and letzter.ziel == s.ziel
+                and self._gespeichert != self._zaehler):
             letzter.eintraege.extend(s.eintraege); letzter.nach = s.nach
             letzter.bloecke |= s.bloecke; letzter.struktur |= s.struktur; letzter.bereiche |= s.bereiche
         else:

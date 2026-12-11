@@ -26,6 +26,7 @@ BEWEGUNG = {Qt.Key_Left: ("links", "wort_links"), Qt.Key_Right: ("rechts", "wort
 
 
 PFEILE = {Qt.Key_Left: (-1, 0), Qt.Key_Right: (1, 0), Qt.Key_Up: (0, -1), Qt.Key_Down: (0, 1)}
+OBJEKT_ZEICHEN = {"fett": "fett", "kursiv": "kursiv", "unterstrichen": "unter"}         # Tastenkürzel → Schlüssel der Läufe im Objekttext
 
 
 class EingabeTeil:
@@ -44,11 +45,15 @@ class EingabeTeil:
         return True
 
     def einfuegen(self, text: str) -> bool:
-        """Text einfügen."""
+        """Text einfügen (beim Schreiben in einem Objekt in dessen Text)."""
+        if self.im_objekttext():
+            return bool(text) and self._befehl(lambda: AN.objekttext_einfuegen(self.kennung, text))
         return bool(text) and self._befehl(lambda: _bearbeiten.aenderung_text_einfuegen(self.kennung, text))
 
     def entfernen(self, rueckwaerts: bool, wort: bool = False) -> bool:
         """Die Auswahl löschen, sonst das Zeichen (oder Wort) vor bzw. hinter der Schreibmarke."""
+        if self.im_objekttext():
+            return self._befehl(lambda: AN.objekttext_entfernen(self.kennung, rueckwaerts, wort))
         kopf = ST.auswahl(self.kennung)
         if not kopf.leer:
             return self._befehl(lambda: _bearbeiten.aenderung_loeschen(self.kennung))
@@ -77,13 +82,26 @@ class EingabeTeil:
     def zeichenformat_umschalten(self, name: str) -> None:
         """Ein Ja/Nein-Zeichenmerkmal (fett, kursiv, unterstrichen …) an der Auswahl umschalten; bei gemischter Auswahl gilt das Format am Anfang."""
         k = self.kennung
+        stand = AN.objekttext_stand(k)
+        if stand is not None:                                                      # im Objekt: Markierung, ohne sie der ganze Text
+            schluessel = OBJEKT_ZEICHEN.get(name)
+            if schluessel is not None:
+                an = bool(stand.format.get(schluessel))
+                wert = (None if an else "einfach") if schluessel == "unter" else not an
+                self._befehl(lambda: AN.objekttext_formatieren(k, {schluessel: wert}))
+            return
         start, _ende = ST.auswahl_bereich(k)
         an = bool(ST.zeichenformat_bei(k, start).get(name)) if ST.auswahl(k).leer else bool(ST.zeichenformat_bei(k, Stelle(start.absatz_id, min(start.versatz + 1, ST.absatz_laenge(k, start.absatz_id)))).get(name))
         self._befehl(lambda: _bearbeiten.aenderung_zeichenformat_anwenden(self.kennung, {name: not an}))
 
     # ---- Zwischenablage ----------------------------------------------------------------------------------------------------------
     def kopieren(self) -> None:
-        """Auswahl kopieren."""
+        """Auswahl kopieren (beim Schreiben in einem Objekt: den markierten Text)."""
+        stand = AN.objekttext_stand(self.kennung)
+        if stand is not None:
+            if stand.markiert:
+                QGuiApplication.clipboard().setText(stand.markiert)
+            return
         ausschnitt = ST.ausschnitt_kopieren(self.kennung)
         if ausschnitt is None:
             return
@@ -94,6 +112,12 @@ class EingabeTeil:
 
     def ausschneiden(self) -> None:
         """Auswahl ausschneiden."""
+        stand = AN.objekttext_stand(self.kennung)
+        if stand is not None:
+            if stand.markiert and not self.nur_lesen:
+                self.kopieren()
+                self.entfernen(True)
+            return
         if not ST.auswahl(self.kennung).leer and not self.nur_lesen:
             self.kopieren()
             self._befehl(lambda: _bearbeiten.aenderung_loeschen(self.kennung))
@@ -103,7 +127,7 @@ class EingabeTeil:
         if self.nur_lesen:
             return
         daten = QGuiApplication.clipboard().mimeData()
-        if daten is not None and daten.hasFormat(MIME_AUSSCHNITT):
+        if daten is not None and daten.hasFormat(MIME_AUSSCHNITT) and not self.im_objekttext():
             try:
                 inhalt = bytes(daten.data(MIME_AUSSCHNITT)).decode("utf-8")
             except ValueError:
@@ -115,9 +139,67 @@ class EingabeTeil:
             self.einfuegen(daten.text().replace("\r\n", "\n").replace("\r", "\n"))
 
     def alles_auswaehlen(self) -> None:
-        """Alles auswählen."""
-        ST.alles_auswaehlen(self.kennung)
+        """Alles auswählen (beim Schreiben in einem Objekt: dessen ganzen Text)."""
+        if not AN.objekttext_alles(self.kennung):
+            ST.alles_auswaehlen(self.kennung)
         self.nach_bewegung()
+
+    # ---- Schreiben im Text eines Objekts (Textfeld, Form, WordArt): alles geht an die Steuerschicht ---------------------------------------
+    def im_objekttext(self) -> bool:
+        """Wahr, solange im Text eines Objekts oder einer Kopf-/Fußzeile geschrieben wird."""
+        return AN.objekttext_laufend(self.kennung) is not None or AN.kopffusstext_laufend(self.kennung) is not None
+
+    def objekttext_beenden(self) -> None:
+        """Das Schreiben im Objekt bzw. in der Kopf-/Fußzeile beenden (Esc, Klick daneben, Abwählen); der Editor erfährt das Ende im Objekt über
+        ``objekttext_endet``."""
+        lief = self.im_objekttext()
+        oid = AN.objekttext_beenden(self.kennung)
+        self._objekttext_zieht = False
+        if oid is not None and self.objekttext_endet is not None:
+            self.objekttext_endet(oid)
+        if lief:
+            self.nach_bewegung()
+
+    def _seitenpunkt(self, pos) -> tuple[int, float, float]:
+        """(Blatt, x, y) eines Punktes der Ansicht in Seitenkoordinaten (auf dem nächstgelegenen Blatt)."""
+        i = self._naechstes_blatt(pos)
+        r = self.blatt(i)
+        return i, (pos.x() - r.left()) / self.zoom, (pos.y() - r.top()) / self.zoom
+
+    def _objekttext_taste(self, ev) -> bool:
+        """Eine Taste beim Schreiben im Objekt; → True, wenn sie dorthin gehört."""
+        taste, mod = ev.key(), ev.modifiers()
+        strg, umschalt = bool(mod & Qt.ControlModifier), bool(mod & Qt.ShiftModifier)
+        if taste == Qt.Key_Escape:
+            self.objekttext_beenden()
+        elif taste in BEWEGUNG:
+            AN.objekttext_bewegen(self.kennung, BEWEGUNG[taste][1 if strg else 0], umschalt)
+            self.nach_bewegung()
+        elif ev.matches(QKeySequence.Undo):
+            self.rueckgaengig()
+        elif ev.matches(QKeySequence.Redo):
+            self.wiederholen()
+        elif ev.matches(QKeySequence.SelectAll):
+            self.alles_auswaehlen()
+        elif ev.matches(QKeySequence.Copy):
+            self.kopieren()
+        elif ev.matches(QKeySequence.Cut):
+            self.ausschneiden()
+        elif ev.matches(QKeySequence.Paste):
+            self.einsetzen()
+        elif strg and taste in (Qt.Key_B, Qt.Key_I, Qt.Key_U) and not mod & Qt.AltModifier:
+            self.zeichenformat_umschalten({Qt.Key_B: "fett", Qt.Key_I: "kursiv", Qt.Key_U: "unterstrichen"}[taste])
+        elif taste in (Qt.Key_Backspace, Qt.Key_Delete):
+            self.entfernen(taste == Qt.Key_Backspace, strg)
+        elif taste in (Qt.Key_Return, Qt.Key_Enter):
+            self.einfuegen("\n")
+        elif taste in (Qt.Key_Tab, Qt.Key_Backtab):
+            self.einfuegen("\t")
+        elif ev.text() and ev.text().isprintable() and not (strg and not mod & Qt.AltModifier):
+            self.einfuegen(ev.text())
+        else:
+            return not strg                                                    # Strg-Kürzel bleiben Befehle des Fensters
+        return True
 
     # ---- Schreibmarke und Auswahl ----------------------------------------------------------------------------------------------
     def _gehen(self, ziel: Stelle, auswaehlen: bool) -> None:
@@ -165,6 +247,9 @@ class EingabeTeil:
             self.gliederung_hook(-1 if taste == Qt.Key_Left else 1)
             return
         if self.freiform_taste is not None and self.freiform_taste(ev):
+            return
+        if not self.nur_lesen and self.im_objekttext() and self._objekttext_taste(ev):
+            ev.accept()
             return
         if self.gewaehltes_objekt is not None and self.objekt_teil_taste is not None and not self.nur_lesen and self.objekt_teil_taste(ev):
             return
@@ -240,6 +325,13 @@ class EingabeTeil:
         self.setFocus()
         if self.freiform_hook is not None and self.freiform_hook("press", ev):
             return
+        if self.im_objekttext():                                                   # Klick in den Text des Objekts setzt die Schreibmarke, daneben endet das Schreiben
+            if AN.objekttext_klicken(self.kennung, *self._seitenpunkt(ev.position()), bool(ev.modifiers() & Qt.ShiftModifier)):
+                self._objekttext_zieht = True
+                self.setCursor(Qt.IBeamCursor)
+                self.nach_bewegung()
+                return
+            self.objekttext_beenden()
         if self.blasen_maus_druecken(ev) or self.tabellen_maus_druecken(ev) or self.objekt_maus_druecken(ev):
             return
         if self.gewaehltes_objekt is not None:
@@ -306,6 +398,11 @@ class EingabeTeil:
         """Reagiert auf Mausbewegungen."""
         if self.freiform_hook is not None and self.freiform_hook("move", ev):
             return
+        if self._objekttext_zieht:
+            self.setCursor(Qt.IBeamCursor)
+            if AN.objekttext_klicken(self.kennung, *self._seitenpunkt(ev.position()), True, True):
+                self.nach_bewegung()
+            return
         if self.tabellen_maus_bewegen(ev) or self.objekt_maus_bewegen(ev):
             return
         if self._zieht:
@@ -316,6 +413,12 @@ class EingabeTeil:
     def mouseReleaseEvent(self, ev) -> None:
         """Reagiert auf das Loslassen einer Maustaste."""
         if self.freiform_hook is not None and self.freiform_hook("release", ev):
+            return
+        if self._objekttext_zieht:                                                 # nach dem Markieren im Objekt: die Minileiste wie im Fließtext
+            self._objekttext_zieht = False
+            stand = AN.objekttext_stand(self.kennung)
+            if stand is not None and stand.markiert and ev.button() == Qt.LeftButton:
+                self.auswahlBeendet.emit(ev.globalPosition().toPoint())
             return
         if self.tabellen_maus_loslassen(ev) or self.objekt_maus_loslassen(ev):
             return
@@ -329,6 +432,9 @@ class EingabeTeil:
         if self.freiform_hook is not None and self.freiform_hook("doppel", ev):
             return
         if self.blasen_doppelklick(ev):
+            return
+        if self.im_objekttext() and AN.objekttext_wort(self.kennung, *self._seitenpunkt(ev.position())):
+            self.nach_bewegung()
             return
         objekt = self.objekt_bei(ev.position())
         if objekt is not None:

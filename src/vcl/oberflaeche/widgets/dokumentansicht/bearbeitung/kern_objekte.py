@@ -139,24 +139,30 @@ class KernObjekte:
         png = self._png(img)
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_objekt_einfuegen(self.kennung, art or "bild", b, h, bilddaten=png, daten=d, alt_text=alt))
 
+    def objekt_im_text_einfuegen(self, art: str, breite: float, hoehe: float, daten: dict, alt: str = "") -> bool:
+        """Fügt ein Objekt, das der Kern aus seinen Daten zeichnet (Form, Formgruppe), ohne Bild an der Schreibmarke ein, auf die Inhaltsbreite begrenzt."""
+        b, h = float(breite), float(hoehe)
+        maxb = self.page.content_width_px
+        if b > maxb:
+            h, b = h * maxb / b, maxb
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_objekt_einfuegen(self.kennung, art, b, h, daten={"daten": dict(daten)}, alt_text=alt))
+
+    def inline_daten_setzen(self, daten: dict, breite: float, hoehe: float, alt: str | None = None) -> bool:
+        """Das gewählte Objekt im Text bekommt neue Parameter und Größe; der Kern zeichnet es daraus (ein altes Bild fällt weg)."""
+        i = self.inline_gewaehlt()
+        if i is None:
+            return False
+        felder = {"ressource": "", "breite": float(breite), "hoehe": float(hoehe), "daten": {**i.daten, "daten": dict(daten)}}
+        if alt is not None:
+            felder["alt_text"] = alt
+        return self.inline_aendern(i.id, **felder)
+
     def inline_daten(self, art: str | None = None) -> dict | None:
         """Die Parameter des gewählten Objekts im Text (Kopie); mit ``art`` nur, wenn es von dieser Art ist."""
         i = self.inline_gewaehlt()
         if i is None or (art is not None and i.art != art):
             return None
         return dict(i.daten.get("daten") or {})
-
-    def inline_neu_zeichnen(self, img: QImage, daten: dict, breite: float | None = None, hoehe: float | None = None, alt: str | None = None) -> bool:
-        """Das gewählte Objekt im Text bekommt ein neues Bild und neue Parameter (Breite bleibt, Höhe folgt dem Seitenverhältnis, wenn nichts angegeben ist)."""
-        i = self.inline_gewaehlt()
-        if i is None:
-            return False
-        b = breite if breite is not None else (i.breite or float(img.width()))
-        h = hoehe if hoehe is not None else b * img.height() / max(1, img.width())
-        felder = {"ressource": self.bild_ressource_neu(img), "breite": b, "hoehe": h, "daten": {**i.daten, "daten": dict(daten)}}
-        if alt is not None:
-            felder["alt_text"] = alt
-        return self.inline_aendern(i.id, **felder)
 
     def inline_objekte_der_auswahl(self) -> list | None:
         """Die Objekte im Text, wenn die Auswahl nur aus Objekten (und Leerraum) besteht; sonst ``None``."""
@@ -271,13 +277,7 @@ class KernObjekte:
         a.freiform_taste = self.freiform_taste
         a.freiform_aktiv = lambda: FB.aktiv(self)
         a.nach_zeichnen = self.freiform_zeichnen
-
-        def nachfuehren(*_):
-            """Offenes Eingabefeld nachführen."""
-            if getattr(self, "_frei_edit", None) is not None:
-                TE.edit_platzieren(self)
-        a.zoomChanged.connect(nachfuehren)
-        a.geaendert.connect(nachfuehren)
+        a.objekttext_endet = lambda oid: TE.nach_dem_schreiben(self, oid)
 
     @property
     def _frei_treffer(self) -> list:

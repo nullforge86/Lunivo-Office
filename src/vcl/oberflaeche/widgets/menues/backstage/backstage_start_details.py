@@ -66,7 +66,7 @@ def _knoepfe(seite, e: Dokumenteintrag, v) -> None:
 def details_leiste(seite, e: Dokumenteintrag) -> QWidget:
     """Inhalt des Inspektors zu ``e``; ``seite`` stellt die Aktionen."""
     leiste = QWidget()
-    v = _spalte("panel", leiste)
+    v = _spalte("inspektor", leiste)
     v.addLayout(_kopf(seite))
     vorschau = Seitenvorschau()
     v.addWidget(vorschau, 0, Qt.AlignHCenter)

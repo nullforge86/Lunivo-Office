@@ -40,6 +40,10 @@ class FormatvorlagenTeil:
                 sc.activated.connect(lambda n=name: self.formatvorlage_anwenden(n))
                 self._stil_kuerzel.append(sc)
 
+    def designschriften(self) -> tuple[str, str]:
+        """Die Schriften des Dokumentdesigns: (Überschriften, Textkörper) — für die Schriftklappe."""
+        return tuple(_bearbeiten.dok_designschriften(self.kennung))
+
     def design_anwenden(self, text_schrift: str | None, kopf_schrift: str | None, farbe: str | None) -> None:
         """Dokumentdesign (Entwurf ▸ Design): Schrift des Fließtextes, Schrift und Farbe der Überschriften — über die Formatvorlagen des Dokuments."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_design_anwenden(self.kennung, text_schrift, kopf_schrift, farbe))

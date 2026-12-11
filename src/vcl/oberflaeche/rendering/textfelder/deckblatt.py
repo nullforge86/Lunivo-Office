@@ -66,9 +66,8 @@ def _setzen(ed, quer: bool, bild_name: str, bild, kennzeichen, textfelder_fuer) 
     deck.watermark = {"bild": _bild_text(bild(bw, bh)), "bild_name": bild_name, "ganzseitig": True,
                       "auswaschen": False, "transparenz": 0, "winkel": 0, "abschnitt": True}
     textfelder = tuple(textfelder_fuer(bw, bh))
-    bilder = [ed._png(frei_objekt_zeichnen("textfeld", dict(t.daten), t.breite, t.hoehe)) for t in textfelder]     # die Darstellung je Textfeld
 
-    ed.ansicht._befehl(lambda: _bearbeiten.aenderung_deckblatt_einfuegen(ed.kennung, kennzeichen, deck.als_felder(), rest.als_felder(), textfelder, bilder))
+    ed.ansicht._befehl(lambda: _bearbeiten.aenderung_deckblatt_einfuegen(ed.kennung, kennzeichen, deck.als_felder(), rest.als_felder(), textfelder))
 
 
 def _bild_text(img: QImage) -> str:

@@ -44,18 +44,23 @@ class ZeichenToolsBefehle:
         """Wahr, wenn »klappe zeichen Fuellung« derzeit möglich ist."""
         return bool(self.ed) and self.ed.objekt_art() != "diagramm"
 
-    # ---- Die Textknöpfe am Ende der Leiste (Stile voreinstellen, Grafik füllen, Texteffekte) wirken nur auf WordArt und Textfelder, sonst grau.
+    # ---- Die Textknöpfe am Ende der Leiste (Stile voreinstellen, Grafik füllen, Grafikumriss, Texteffekte) gestalten den Text von WordArt, Textfeld
+    # und Form; bei anderen Objekten grau.
     def kann_klappe_ttStile(self) -> bool:
         """Wahr, wenn »klappe tt Stile« derzeit möglich ist."""
-        return self.tt_art() is not None
+        return self.tt_ziel() is not None
 
     def kann_klappe_ttTextfuellung(self) -> bool:
         """Wahr, wenn »klappe tt Textfuellung« derzeit möglich ist."""
-        return self.tt_art() is not None
+        return self.tt_ziel() is not None
+
+    def kann_klappe_ttTextkontur(self) -> bool:
+        """Wahr, wenn »klappe tt Textkontur« derzeit möglich ist."""
+        return self.tt_ziel() is not None
 
     def kann_klappe_ttTexteffekte(self) -> bool:
         """Wahr, wenn »klappe tt Texteffekte« derzeit möglich ist."""
-        return self.tt_art() is not None
+        return self.tt_ziel() is not None
 
     def menue_zeichenAusrichten(self):
         """Dasselbe Menü mit Bildern wie im Reiter Seitenlayout (``menue_ausrichtenKlappe``): sechs Ausrichtungen, Verteilen, Gleiche Größe, Gitternetzlinien."""

@@ -154,6 +154,7 @@ class BandGruppenBaustein:
             except ValueError:
                 return None
         font = schrift_feld(VorschauFontCombo(lambda n: vs.zeigen(lambda e: e.schriftart_setzen(n)), vs.ende))
+        font.klappe_anbinden(self.b.w.schriftquellen)
         groesse = groesse_feld(VorschauCombo(lambda t: (pt := _zu_pt(t)) is not None and vs.zeigen(lambda e: e.schriftgroesse_setzen(pt)), vs.ende))
         stil = VorschauCombo(lambda n: vs.zeigen(lambda e: e.formatvorlage_anwenden("Standard" if n == "Fließtext" else n)), vs.ende)
         stil.setAccessibleName("Formatvorlage")
@@ -191,6 +192,7 @@ class BandGruppenBaustein:
     def _knoepfe_tt_schrift(self, g: dict, inhalt: RasterZeile):
         """Texttools: Schriftname und -größe oben (wirken auf das markierte WordArt/Textfeld), darunter die Zeichenformate — wie bei Start."""
         font = schrift_feld(Schriftauswahl())
+        font.klappe_anbinden(self.b.w.schriftquellen)
         groesse = groesse_feld()
         font.activated.connect(lambda _i: self.b.ttSchriftart(font.currentText()))
         groesse.activated.connect(lambda _i: self.b.ttGroesse(groesse.currentText()))
@@ -209,6 +211,7 @@ class BandGruppenBaustein:
             except ValueError:
                 return None
         font = schrift_feld(VorschauFontCombo(lambda n: vs.zeigen(lambda e: e.schriftart_setzen(n)), vs.ende))
+        font.klappe_anbinden(self.b.w.schriftquellen)
         groesse = groesse_feld(VorschauCombo(lambda t: (pt := _zu_pt(t)) is not None and vs.zeigen(lambda e: e.schriftgroesse_setzen(pt)), vs.ende))
         font.setAccessibleName("Schriftart"); groesse.setAccessibleName("Schriftgröße")
         self.felder.update(tab_font=font, tab_groesse=groesse)
@@ -412,6 +415,7 @@ class BandGruppenBaustein:
         stil.rolle("formatvorlage", "band")
         stil.addItems(["Fließtext"] + [n for n in STYLES if n != "Standard"])
         font = schrift_feld(VorschauFontCombo(lambda n: vs.zeigen(lambda e: e.schriftart_setzen(n)), vs.ende))
+        font.klappe_anbinden(self.b.w.schriftquellen)
         groesse = groesse_feld(VorschauCombo(lambda t: (pt := _zu_pt(t)) is not None and vs.zeigen(lambda e: e.schriftgroesse_setzen(pt)), vs.ende))
         font.setAccessibleName("Schriftart"); groesse.setAccessibleName("Schriftgröße")
         self.felder.update(stil=stil, font=font, groesse=groesse)

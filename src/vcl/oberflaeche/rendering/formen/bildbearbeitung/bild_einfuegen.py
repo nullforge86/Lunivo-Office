@@ -4,8 +4,8 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QColor, QImage, QPainter
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.farben import BILDVORLAGE_DUNKEL, BILDVORLAGE_HELL
-from vcl.oberflaeche.widgets.bausteine.symbole import piktogramm_bild as katalog_bild
-from writer.anbindung import datei_symbol
+from vcl.oberflaeche.widgets.bausteine.symbole import katalog
+from writer.anbindung import datei_symbol, piktogramm
 from vcl.oberflaeche.rendering.formen.bildbearbeitung.bildeffekte import gespiegelt
 
 
@@ -17,8 +17,9 @@ def qimage_einfuegen(ed, img: QImage, alt: str = "", art: str | None = None, dat
 
 # ---- Piktogramm -------------------------------------------------------------------------------------------------------
 def piktogramm_bild(name: str, px: int = 96, farbe: str = Farbe.PIKTOGRAMM) -> QImage:
-    """Piktogramm als Bild in Größe und Farbe."""
-    return katalog_bild(name, px, farbe, 1.7 if px < 128 else 1.5)
+    """Piktogramm als Bild in Größe und Farbe; gezeichnet vom Kern (SVG-Zeichner), Qt hält nur das fertige Bild."""
+    b, h, roh = piktogramm(katalog()[name], farbe, 1.7 if px < 128 else 1.5, px)
+    return QImage(roh, b, h, b * 4, QImage.Format_RGBA8888).copy()
 
 
 # ---- Objekt als Symbol ----------------------------------------------------------------------------------------------------------

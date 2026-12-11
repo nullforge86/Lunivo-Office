@@ -370,6 +370,6 @@ def aenderung_titelblatt_einfuegen(kennung, teile):
     return _befehle.aenderung_titelblatt_einfuegen(kennung, teile)
 
 
-def aenderung_deckblatt_einfuegen(kennung, felder, deck, rest, textfelder=(), bilder=()):
-    """``textfelder``: die frei platzierbaren Textfelder des Deckblatts, ``bilder``: je Textfeld seine Darstellung (PNG)."""
-    return _befehle.aenderung_deckblatt_einfuegen(kennung, felder, deck, rest, textfelder, bilder)
+def aenderung_deckblatt_einfuegen(kennung, felder, deck, rest, textfelder=()):
+    """``textfelder``: die frei platzierbaren Textfelder des Deckblatts (der Kern zeichnet sie)."""
+    return _befehle.aenderung_deckblatt_einfuegen(kennung, felder, deck, rest, textfelder)

@@ -64,11 +64,11 @@ class DokumentSyncMixin:
             if groesse_feld is not None:
                 _feld_setzen(groesse_feld, "setEditText", f"{size:g}")
         self._sync_seitenmasse(f)
-        if "tt_font" in f and text_art:                              # Schrift und Größe des markierten WordArt/Textfelds
-            d = _bearbeiten.dok_objekt(e.kennung, e.ansicht.gewaehltes_objekt).daten
-            _feld_setzen(f["tt_font"], "setCurrentFont", QFont(d.get("schrift", "Liberation Sans")))
+        if "tt_font" in f and text_art:                              # Schrift und Größe des markierten WordArt/Textfelds oder Formtextes (in den Objektdaten)
+            z = e.zeichenformat()                                    # beim Schreiben im Objekt: die Markierung
+            _feld_setzen(f["tt_font"], "setCurrentFont", QFont(z.get("schrift", "Liberation Sans")))
             if not f["tt_groesse"].hasFocus():
-                _feld_setzen(f["tt_groesse"], "setEditText", f"{float(d.get('pt', 36 if text_art == 'wordart' else 11)):g}")
+                _feld_setzen(f["tt_groesse"], "setEditText", f"{float(z.get('groesse_pt', 36 if text_art == 'wordart' else 11)):g}")
         st = e.aktuelle_formatvorlage()
         stil_feld = f.get("stil")
         if stil_feld is not None:
@@ -90,14 +90,14 @@ class DokumentSyncMixin:
         self.destroyed.connect(lambda *_: abmelden())
 
     def _sync_kontexte(self, e):
-        """Schaltet die Kontext-Reiter nach dem gewählten Objekt. → Art des Textobjekts (WordArt, Textfeld) oder None."""
+        """Schaltet die Kontext-Reiter nach dem gewählten Objekt. → Art des Objekts mit Text (WordArt, Textfeld, Form) oder None."""
         art = e.objekt_art() if e else None                          # Art des gewählten frei positionierten Objekts
-        text_art = art if art in ("wordart", "textfeld") else None
+        text_art = art if art in ("wordart", "textfeld", "form") else None
         frei_bild = art in ("bild", "piktogramm")
         self.band.kontext("bild", frei_bild)
         self.band.kontext("smartart", art == "smartart")
         self.band.kontext("zeichen", art is not None and not frei_bild)
-        self.band.kontext("text", text_art is not None)             # Texttools: nur WordArt und Textfeld
+        self.band.kontext("text", text_art is not None)             # Texttools: WordArt, Textfeld und der Text einer Form (wie in der Vorlage)
         self.band.kontext("diagramm", art == "diagramm")
         if art != getattr(self, "_frei_art_alt", None):               # neu gewählt: das passende Werkzeug öffnen
             self._frei_art_alt = art

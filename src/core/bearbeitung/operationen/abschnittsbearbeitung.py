@@ -158,6 +158,14 @@ class AbschnittTeil:
                 setattr(seite, welche, neu)
                 self._attr(abschnitt, "seite", seite)
 
+    @schritt("Text in Kopf- und Fußzeile", "seite")
+    def kopf_fuss_text_setzen(self, index: int, welche: str, text: str, tippen: bool = False) -> None:
+        """Den Text einer Kopf-/Fußzeile beim Schreiben auf dem Blatt ändern. ``tippen``: ein getipptes Zeichen — folgt es einem ebensolchen in
+        derselben Zeile, sind beide ein Rückgängig."""
+        self.kopf_fuss_setzen(index, welche, text)
+        self._offen.tippen = tippen and self._tiefe == 1
+        self._offen.ziel = f"{index}:{welche}"
+
     # ---- Dokumenteigenschaften ------------------------------------------------------------------------------------------------
     @schritt("Dokumenteigenschaft", "meta")
     def eigenschaft_setzen(self, name: str, wert=None) -> None:

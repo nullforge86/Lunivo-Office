@@ -1,28 +1,20 @@
 """Zeichnen und Bearbeiten frei platzierter Objekte."""
 from __future__ import annotations
-from PySide6.QtCore import QRectF
 from PySide6.QtGui import QColor, QImage
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from writer.anbindung import ss
-from writer.anbindung import formen_aus_grundformen as formen
-from vcl.oberflaeche.rendering.formen.katalog import anpassbar, form_pfad, form_vorhanden, ist_linie
-from vcl.oberflaeche.rendering.formen.einfuegen import form_bild
 from vcl.oberflaeche.rendering.formen.bildbearbeitung import piktogramm_bild
 import writer.funktionen.objekte as FW
-from vcl.oberflaeche.rendering.formen.grundlagen import pfad_zu_vektor
-from vcl.oberflaeche.rendering import diagramme as D, smartart as SA
-from vcl.oberflaeche.rendering.formen.einfuegen import zeichenbereich_bild
 
 _SS = ss()                                                           # Zeichnen in doppelter Auflösung (scharf auch bei Zoom)
 from writer.anbindung import arten
 from writer.anbindung import text_arten
-from writer.anbindung import standard_mass
-from writer.anbindung import form_standard
+from writer.anbindung import standard_mass, smartart_groesse
 from writer.anbindung import textfeld_fuell
 from writer.anbindung import textfeld_rand
 from writer.anbindung import laeufe_ab
 from writer.anbindung import laeufe_zusammen
-from vcl.oberflaeche.rendering.textfelder import wordart_zeichnen, textfeld_zeichnen
+from vcl.oberflaeche.rendering.textfelder import wordart_zeichnen
 from vcl.oberflaeche.rendering.textfelder import laeufe_text, text_passt
 from writer.anbindung import zeichen_schluessel
 from writer.anbindung import form_daten_setzen as _form_daten_setzen
@@ -31,77 +23,30 @@ from writer.anbindung import verknuepfbar as _verknuepfbar
 from writer.funktionen.objekte import objekt_textfelder
 
 
-def _pfad_festhalten(d: dict, k: dict) -> None:
-    """Eine Katalogform behält ihren Umriss als Vektorpfad (0…1) in den Parametern des Modells; der Kern zeichnet sie damit selbst (scharf in jeder Größe, im Editor und im PDF
-    gleich), das Qt-Bild bleibt die Vorschau beim Bearbeiten. Grundformen und Freiformen kennt der Kern ohne Pfad."""
-    name = str(k["form"])
-    if name.casefold() in {"rechteck", "abgerundet", "ellipse", "kreis", "linie", "pfeil", "freiform"} | set(formen()) or k.get("punkte") or not form_vorhanden(name):
-        d.pop("pfad_norm", None)
-        d.pop("offen", None)
-        return
-    from PySide6.QtCore import QRectF
-    try:
-        pfad = form_pfad(name, QRectF(0, 0, 100, 100), k.get("adj") if anpassbar(name) else None)
-        ops = [[o[0]] + [round(v / 100.0, 5) for v in o[1:]] for o in pfad_zu_vektor(pfad).ops]
-    except Exception:                                                              # noqa: BLE001 — ohne Pfad bleibt das Qt-Bild die Darstellung
-        d.pop("pfad_norm", None)
-        return
-    d["pfad_norm"] = ops
-    if ist_linie(name):
-        d["offen"] = True
-    else:
-        d.pop("offen", None)
-
-
-def _form_zeichnen(d: dict, b: float, h: float) -> QImage:
-    """Eine Form (``vcl/oberflaeche/rendering/formen/bedienung/formen.py``/``einfuegen.py``) in b × h Bildpunkten, in doppelter Auflösung."""
-    k = {**form_standard(), **d}
-    b, h = (b, h) if b and h else standard_mass()["form"]
-    _pfad_festhalten(d, k)
-    return form_bild(k["form"], max(2, round(b)), max(2, round(h)), k["fuell"] or "", k["linie"] or Farbe.DURCHSICHTIG_HEX,
-                       float(k["strich"]), k["text"], skala=_SS, adj=k.get("adj"), fuell_art=k.get("fuell_art") or "",
-                       punkte=k.get("punkte"))
-
-
-def _diagramm_zeichnen(d: dict, b: float, h: float) -> QImage:
-    """Ein Diagramm (``vcl/oberflaeche/rendering/diagramme/diagramm.py``) aus den gespeicherten Daten, in b × h Bildpunkten, in doppelter Auflösung."""
-    b, h = (b, h) if b and h else standard_mass()["diagramm"]
-    return D.bild_aus_daten(d, b, h, _SS)
-
-
-def _smartart_zeichnen(d: dict, _b: float, _h: float) -> QImage:
-    """SmartArt zeichnen."""
-    return SA.zeichnen(d)
-
-
 def _piktogramm_zeichnen(d: dict, _b: float, _h: float) -> QImage:
-    """Piktogramm zeichnen."""
+    """Piktogramm als Bild des Kerns (SVG-Zeichner)."""
     return piktogramm_bild(d.get("name", "star"), 96, d.get("farbe", Farbe.PIKTOGRAMM))
 
 
-def _zeichenbereich_zeichnen(d: dict, b: float, h: float) -> QImage:
-    """Zeichenbereich (``vcl/oberflaeche/rendering/formen/bedienung/formen.py``): gestrichelter Rand und die ``kinder`` (Formen mit Lage x/y), in doppelter Auflösung."""
-    b, h = (b, h) if b and h else standard_mass()["zeichenbereich"]
-    return zeichenbereich_bild(dict(d, breite=round(b), hoehe=round(h)), _SS)
+# Art → Funktion(daten, breite, höhe) → fertiges Bild des Kerns. Textfeld, Form, Diagramm, SmartArt und Zeichenbereich haben kein Bild: der Kern
+# zeichnet sie aus ihren Daten (``KERN_ARTEN``).
+ZEICHNER = {"wordart": lambda d, b, h: wordart_zeichnen(d), "piktogramm": _piktogramm_zeichnen}
+KERN_ARTEN = ("textfeld", "form", "diagramm", "smartart", "zeichenbereich")
 
 
-# Art → Funktion(daten, breite, höhe) → Bild. Neue Art = ein Eintrag hier (und in ARTEN).
-ZEICHNER = {"wordart": lambda d, b, h: wordart_zeichnen(d), "textfeld": textfeld_zeichnen, "form": _form_zeichnen,
-            "diagramm": _diagramm_zeichnen, "smartart": _smartart_zeichnen, "piktogramm": _piktogramm_zeichnen,
-            "zeichenbereich": _zeichenbereich_zeichnen}
+def zeichnen(art: str, d: dict, b: float = 0, h: float = 0) -> QImage | None:
+    """Bild des Objekts nach seiner Art; ``None`` bei den ``KERN_ARTEN`` (der Kern zeichnet sie aus ihren Daten)."""
+    return ZEICHNER[art](d, b, h) if art in ZEICHNER else None
 
 
-def zeichnen(art: str, d: dict, b: float = 0, h: float = 0) -> QImage:
-    """Objekt nach seiner Art zeichnen."""
-    return ZEICHNER[art](d, b, h)
-
-
-def _anzeige_mass(art: str, img: QImage, b: float, h: float) -> tuple[float, float]:
+def _anzeige_mass(art: str, img: QImage | None, b: float, h: float, d: dict) -> tuple[float, float]:
     """Größe auf dem Blatt in Bildpunkten: WordArt aus dem Bild (ohne Überbreite), SmartArt wie das Bild (sofern keine Größe vorgegeben),
     Textfeld, Form und Diagramm wie vorgegeben (sonst die Standardgröße)."""
     if art == "wordart":
         return img.width() / _SS, img.height() / _SS
-    if art in ("smartart", "piktogramm"):
+    if art == "smartart":                                               # Größe, die der Kern für die Knoten braucht
+        return (b, h) if b and h else smartart_groesse(d)
+    if art == "piktogramm":
         return (b, h) if b and h else (float(img.width()), float(img.height()))
     return (b, h) if b and h else standard_mass().get(art, (b, h))
 
@@ -112,12 +57,13 @@ def einfuegen(ed, art: str, daten: dict, b: float = 0, h: float = 0) -> int | No
     if art in standard_mass() and not (b and h):
         b, h = standard_mass()[art]
     img = zeichnen(art, daten, b, h)
-    bb, hh = _anzeige_mass(art, img, b, h)
+    bb, hh = _anzeige_mass(art, img, b, h, daten)
     return bild_einfuegen(ed, img, bb, hh, art, daten)
 
 
-def bild_einfuegen(ed, img: QImage, bb: float, hh: float, art: str | None = None, daten: dict | None = None, alt: str = "") -> int | None:
-    """Der gemeinsame Weg aller freien Bilder und Objekte: ``img`` als Darstellung, Größe auf die Inhaltsbreite begrenzt, danach ausgewählt.
+def bild_einfuegen(ed, img: QImage | None, bb: float, hh: float, art: str | None = None, daten: dict | None = None, alt: str = "") -> int | None:
+    """Der gemeinsame Weg aller freien Bilder und Objekte: ``img`` als Darstellung (``None``: der Kern zeichnet das Objekt), Größe auf die
+    Inhaltsbreite begrenzt, danach ausgewählt.
     ``art``/``daten`` nur bei Objekten mit Parametern (siehe ``ZEICHNER``); ein gewöhnliches Bild (Datei, Bildschirmfoto) hat keine. → Id des Objekts."""
     d = {"daten": dict(daten)} if daten else {}
     if art == "textfeld":
@@ -154,15 +100,16 @@ def aendern(ed, art: str, **kw) -> bool:
     return aendern_innen(ed, art, **kw)
 
 
-def _daten_vorbereiten(d: dict, kw: dict) -> None:
+def _daten_vorbereiten(art: str, d: dict, kw: dict) -> None:
     """Vor dem Ändern: Vorlage und neuer Text setzen Altes zurück, ein Zeichenformat fürs ganze Objekt löscht gleiche Angaben der Läufe."""
-    if kw.get("vorlage") is not None:                                # eine Vorlage setzt Füllung, Kontur und Effekt neu
-        for k in ("fuell", "kontur", "kontur_breite", "effekt"):
+    if kw.get("vorlage") is not None:                                # eine Vorlage setzt Füllung, Kontur und Effekt neu (bei einer Form die Textfarbe, nicht ihre Füllung)
+        for k in ("farbe" if art == "form" else "fuell", "kontur", "kontur_breite", "effekt"):
             if k not in kw:
                 d.pop(k, None)
     if "text" in kw and "laeufe" not in kw:                          # neuer Text ohne Formate (Dialog, Vorlage): die Läufe gelten nicht mehr
         d.pop("laeufe", None)
     for k in kw:                                                     # ein Zeichenformat für das ganze Objekt löscht gleiche Angaben der Läufe
+        k = "fuell" if (art == "form" and k == "farbe") else k       # die Textfarbe einer Form heißt in ihren Läufen „fuell“
         if k in zeichen_schluessel() and d.get("laeufe"):
             d["laeufe"] = laeufe_zusammen([{x: y for x, y in r.items() if x != k} for r in d["laeufe"]])
             if all(len(r) == 1 for r in d["laeufe"]):
@@ -213,7 +160,7 @@ def aendern_innen(ed, art: str, **kw) -> bool:
     kasten: dict = {}
     aussen = {k: v for k, v in a.items() if k not in ("art", "b", "h", "daten", "n")}
     b, h = float(a["b"]), float(a["h"])
-    _daten_vorbereiten(d, kw)
+    _daten_vorbereiten(art, d, kw)
     for k, v in kw.items():
         if k == "breite":
             b = float(v)
@@ -234,11 +181,14 @@ def aendern_innen(ed, art: str, **kw) -> bool:
     neu_zeichnen = set(kw) - {"form_fuell", "form_linie", "form_strich", "form_effekt"} or (
         art == "form" and set(kw) & {"form_fuell", "form_linie", "form_strich"})
     felder = {"daten": {**aussen, "daten": d}, "breite": b, "hoehe": h}
-    if neu_zeichnen:
+    if art in KERN_ARTEN:                                            # kein Bild: der Kern zeichnet das Objekt aus seinen Daten (ein altes Bild fällt weg)
+        felder["ressource"] = ""
+        if art == "smartart" and neu_zeichnen:                       # Breite bleibt, die Höhe folgt der Größe, die der Kern braucht
+            gb, gh = smartart_groesse(d)
+            felder["hoehe"] = b * gh / max(1.0, gb)
+    elif neu_zeichnen:
         img = zeichnen(art, d, b, h)
-        if art == "smartart":                                        # Breite bleibt, die Höhe folgt dem neuen Bild
-            felder["hoehe"] = b * img.height() / max(1, img.width())
-        elif art == "wordart":                                       # die Größe folgt dem Bild: gleicher Maßstab wie vorher
+        if art == "wordart":                                       # die Größe folgt dem Bild: gleicher Maßstab wie vorher
             faktor = a["b"] / max(1.0, (bild.width() if bild is not None else _SS * a["b"]) / _SS)
             felder["breite"], felder["hoehe"] = img.width() / _SS * faktor, img.height() / _SS * faktor
         felder["bilddaten"] = ed._png(img)
@@ -305,14 +255,6 @@ def text_werte_anwenden(ed, werte: dict) -> bool:
 def _speichern_angabe(ed, key: tuple, a: dict) -> None:
     """Angaben im Dokument speichern."""
     ed.angabe_speichern(key[1], {k: a[k] for k in FW.ohne_hilfsangaben(tuple(a))})
-
-
-def _neu_setzen(ed, key: tuple, a: dict) -> dict:
-    """Das Bild des Textfelds aus seinen Daten neu zeichnen und die Angabe sichern."""
-    n = ed.bild_ressource_neu(textfeld_zeichnen(a.get("daten", {}), a["b"], a["h"]))
-    a = dict(a, n=n)
-    _speichern_angabe(ed, key, a)
-    return a
 
 
 def _text_uebernehmen(da: dict, db: dict) -> None:

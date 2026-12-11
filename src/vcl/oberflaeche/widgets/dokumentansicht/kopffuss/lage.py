@@ -1,14 +1,13 @@
-"""Lage der Teile auf dem Blatt beim Bearbeiten von Kopf- und Fußzeile: Felder über Kopf- und Fußbereich, Linien, Etiketten, die Leiste neben
+"""Lage der Teile auf dem Blatt beim Bearbeiten von Kopf- und Fußzeile: Rahmen über Kopf- und Fußbereich, Linien, Etiketten, die Leiste neben
 dem Etikett des aktiven Bereichs und das Absatz-Symbol links vom aktiven Feld. Alle Abstände sind benannte Maße des Baukastens."""
 from __future__ import annotations
 
 from PySide6.QtCore import QRect, QRectF
-from PySide6.QtGui import QFont
 
 from writer.funktionen.kopffuss import blatttexte as T
 from writer.werte import mm_zu_px
 from vcl.oberflaeche.widgets.bausteine.abstaende import (KOPFFUSS_ETIKETT_ABSTAND, KOPFFUSS_FELD_HOEHE_MM, KOPFFUSS_FUSS_VON_UNTEN_MM, KOPFFUSS_LEISTE_ABSTAND,
-                                                KOPFFUSS_LINIE_ABSTAND, KOPFFUSS_LINIE_HOEHE, KOPFFUSS_SCHRIFT_PX, KOPFFUSS_SCHRIFT_PX_MIN)
+                                                KOPFFUSS_LINIE_ABSTAND, KOPFFUSS_LINIE_HOEHE)
 
 def _oben(zone: str) -> bool:
     """Ob die Zone am oberen Blattrand liegt (die erste der beiden Zonen)."""
@@ -25,30 +24,19 @@ class LageTeil:
         b = ed._blatt(self.blatt)
         oben = ed.blatt_oben(self.blatt)
         hoehe = mm_zu_px(KOPFFUSS_FELD_HOEHE_MM) * zoom
-        if _oben(zone):                                         # der Text im Feld liegt dort, wo die Seite ihn zeichnet: so deckt es auch ihre Linie
-            rand = self.felder[zone].document().documentMargin() if self.felder else 0
-            y = oben + mm_zu_px(ed.abschnitt_seite().kopf_abstand_mm) * zoom - rand
+        if _oben(zone):                                         # der Rahmen beginnt dort, wo die Seite den Text der Kopfzeile setzt
+            y = oben + mm_zu_px(ed.abschnitt_seite().kopf_abstand_mm) * zoom
         else:
             y = oben + b["H"] - mm_zu_px(KOPFFUSS_FUSS_VON_UNTEN_MM) * zoom
         return QRectF(b["x"] + b["ml"], y, b["cw"], hoehe)
 
     def _felder_legen(self) -> None:
-        """Felder an den Zoom anpassen."""
-        groesse = max(KOPFFUSS_SCHRIFT_PX_MIN, round(KOPFFUSS_SCHRIFT_PX * self.ed.zoom))
-        alt, self._laedt = self._laedt, True                    # Lage und Schrift sind keine Änderung des Textes
+        """Rahmen an Blatt und Zoom anpassen."""
         for z in T.ZONEN:
             g = self._rect(z).toRect()
             feld = self.felder[z]
             if feld.geometry() != g:
                 feld.setGeometry(QRect(g))
-            if getattr(feld, "schrift_px", None) != groesse:
-                schrift = QFont(self.ed.ansicht.font())
-                schrift.setPixelSize(groesse)
-                feld.setFont(schrift)
-                feld.schrift_px = groesse
-            if getattr(feld, "zoom_basis", None) != self.ed.zoom:
-                self._basis_anwenden(z)
-        self._laedt = alt
 
     def _platzieren(self) -> None:
         """Felder auf dem Blatt anordnen."""
@@ -67,7 +55,6 @@ class LageTeil:
         self._leiste_legen(blatt)
         g = self.felder[self.zone].geometry()
         self.absatz.move(max(0, g.left() - self.absatz.width() - KOPFFUSS_ETIKETT_ABSTAND), g.top())
-        self._bilder_zeigen()
 
     def _leiste_legen(self, blatt: QRectF) -> None:
         """Die Leiste neben das Etikett des aktiven Bereichs; passt sie dort nicht aufs Blatt, unter (oben) bzw. über (unten) das Etikett."""

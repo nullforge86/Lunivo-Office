@@ -4,7 +4,7 @@ from __future__ import annotations
 from PySide6.QtCore import QEvent, QObject, Qt
 from PySide6.QtWidgets import QWidget
 
-from vcl.oberflaeche.fenster.fenster.fensterpunkte_aktionen import umschalten_maximiert
+from vcl.oberflaeche.widgets.bausteine.rahmen import umschalten_maximiert
 
 
 class ZiehFilter(QObject):

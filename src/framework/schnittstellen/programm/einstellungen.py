@@ -12,6 +12,7 @@ from system.konfiguration import JsonSpeicher, gemeinsamer_speicher
 from system.pfade import ORGANISATION, PROGRAMM  # noqa: F401  (Namen des Programms für Oberfläche und Übernahme)
 
 MAX_ZULETZT = 12
+MAX_SCHRIFTEN_ZULETZT = 5
 ERSTSTART_MARKE = "_qsettings_uebernommen"
 
 
@@ -84,6 +85,18 @@ class Einstellungen:
     def clear_recent(self) -> None:
         """Liste der zuletzt geöffneten Dateien leeren."""
         self.set("recent", [])
+
+    # Zuletzt verwendete Schriften (Abschnitt „Letzte Schriftarten“ der Schriftklappe)
+    def letzte_schriften(self) -> tuple[str, ...]:
+        """Zuletzt angewendete Schriftfamilien, neueste zuerst."""
+        v = self.speicher.lesen("schriften_zuletzt", [])
+        return tuple(s for s in (v or []) if isinstance(s, str))
+
+    def schrift_merken(self, familie: str) -> None:
+        """Schriftfamilie an den Anfang der zuletzt verwendeten Schriften setzen."""
+        items = [s for s in self.letzte_schriften() if s != familie]
+        items.insert(0, familie)
+        self.set("schriften_zuletzt", items[:MAX_SCHRIFTEN_ZULETZT])
 
     # Einmalige Übernahme der früheren QSettings-Werte (die Oberfläche liest sie und übergibt sie hierher)
     def qsettings_uebernommen(self) -> bool:

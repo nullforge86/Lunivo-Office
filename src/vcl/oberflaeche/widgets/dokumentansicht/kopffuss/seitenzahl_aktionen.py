@@ -18,7 +18,6 @@ class SeitenzahlAktionenTeil:
 
     def seitenzahl_einfuegen(self, ausrichtung: str, muster: str, zahlenart: str, bereich: str) -> None:
         """Seitenzahl in die Zeile setzen, die gerade bearbeitet wird; ``bereich``: ganzes Dokument, ab der aktuellen Seite oder der Abschnitt."""
-        self.speichern()
         ed = self.ed
         abschnitt, zone = ed.abschnitt_nr(), self.zone
         ed.ansicht._befehl(lambda: _bearbeiten.seitenzahl_setzen(ed.kennung, bereich, None, abschnitt, zone, ausrichtung, muster, zahlenart))
@@ -43,7 +42,6 @@ class SeitenzahlAktionenTeil:
 
     def seitenzahl_loeschen(self, art: str) -> bool | None:
         """Seitenzahl entfernen (Schlüssel aus ``blattklappen.LOESCHEN``). ``True``/``False``: geändert / gab keine; ``None``: so nicht darstellbar."""
-        self.speichern()
         ed = self.ed
         abschnitt, blatt = ed.abschnitt_nr(), self.blatt
         ergebnis = []

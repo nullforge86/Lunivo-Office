@@ -31,8 +31,9 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import (
 from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_KACHEL_ABZUG_FLACH, DROPDOWN_KACHEL_ABZUG_ZEILE
 from vcl.oberflaeche.widgets.bausteine.abstaende import (
     ABSTAND_NORMAL, BREITE_BEREICHSLISTE_POPUP, GROESSE_DIAGRAMMSTIL_POPUP, GROESSE_SCHNELLLAYOUT_BILD, GROESSE_SCHNELLLAYOUT_KNOPF, GROESSE_STILKACHEL_RAND,
-    HOEHE_POPUP_SEITE, ICON_NORMAL, RAND_BOX, RAND_POPUP_UNTERTEXT,
+    HOEHE_POPUP_SEITE, ICON_NORMAL, QWIDGETSIZE_MAX, RAND_BOX, RAND_POPUP_SEITE, RAND_POPUP_UNTERTEXT, SPALTEN_DIAGRAMM_FARBPUNKTE, SPALTEN_SCHNELLLAYOUT_KLAPPE,
 )
+from vcl.oberflaeche.widgets.bausteine.felder import FarbPunkte
 from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 
 from vcl.oberflaeche.widgets.bausteine.zustaende import kachel_gitter
@@ -89,6 +90,7 @@ def _farbzeile(farben: list[str], gewaehlt: bool, klick) -> QWidget:
         p.fillRect(QRectF(4 + i * 46, 2, 44, 32), QColor(f))
     p.end()
     z.setIcon(QIcon(pm)); z.setIconSize(pm.size()); z.clicked.connect(klick)
+    z.setToolButtonStyle(Qt.ToolButtonTextBesideIcon)                  # Farben am linken Rand der Zeile statt mittig
     z.setProperty("dropdownKachel", "kachel")
     return z
 
@@ -114,7 +116,7 @@ class DiagrammPopup(MenueListe):
         if einzeln:
             for teil in (*self.gruppe.buttons(), linie):
                 teil.hide()
-        self.stapel = QStackedWidget(); v.addWidget(self.stapel)
+        self.stapel = QStackedWidget(); v.addWidget(self.stapel, 1)
         self._seiten: list[QWidget] = []
         for _ in self.SEITEN[art]:
             host = QWidget(); _spalte_rolle("kein", host)
@@ -124,6 +126,15 @@ class DiagrammPopup(MenueListe):
         self.setFixedWidth(BREITE)
         self.aboutToShow.connect(self.neu_lesen)
         self.waehle(reiter)
+
+    def einheitsmass(self) -> QSize:
+        """Klappe im Dokument mit Einheitsmaß: die Seiten füllen den Platz unter den Reitern – Zeilen dicht wie in der Vorlage, Listen und
+        Formatvorlagen rollen über die ganze Höhe, die Kacheln richten sich nach der Breite."""
+        self.setMinimumWidth(0); self.setMaximumWidth(QWIDGETSIZE_MAX)                    # das Maß der Seite gilt nicht mehr
+        self.stapel.setMinimumHeight(0); self.stapel.setMaximumHeight(QWIDGETSIZE_MAX)
+        innen = super().einheitsmass()
+        self._fuellen(self.stapel.currentIndex())
+        return innen
 
     # ---- Reiter -------------------------------------------------------------------------------------------------------------------
     def waehle(self, i: int) -> None:
@@ -147,55 +158,113 @@ class DiagrammPopup(MenueListe):
         bau = {("elemente", 0): self._seite_elemente, ("elemente", 1): self._seite_schnelllayout, ("stile", 0): self._seite_vorlagen,
                ("stile", 1): self._seite_farben, ("filter", 0): self._seite_filter, ("filter", 1): self._seite_namen}[(self.art, i)]
         neu = bau()
-        lay.addWidget(neu)
+        lay.addWidget(neu, 1)
         neu.show()                                                   # bei offenem Popup zeigt Qt das neue Widget erst später — gemessen würde sonst eine leere Seite
-        m = lay.contentsMargins()
-        self.setFixedWidth(max(BREITE, neu.sizeHint().width() + m.left() + m.right()))       # eine Seite mit breiterem Raster (Formatvorlagen) macht das Popup breiter
-        self.stapel.setFixedHeight(max(HOEHE_DIAGRAMMSTAPEL_MIN,neu.sizeHint().height() + m.top() + m.bottom()))
-        self._wid.adjustSize()
+        if self._einheit is None:                                    # Einheitsmaß (Klappe im Dokument): die Seite füllt den festen Platz
+            m = lay.contentsMargins()
+            self.setFixedWidth(max(BREITE, neu.sizeHint().width() + m.left() + m.right()))       # eine Seite mit breiterem Raster (Formatvorlagen) macht das Popup breiter
+            self.stapel.setFixedHeight(max(HOEHE_DIAGRAMMSTAPEL_MIN,neu.sizeHint().height() + m.top() + m.bottom()))
+            self._wid.adjustSize()
         if self.isVisible():                                         # ein offenes Menü misst seine Einträge nur nach einer Änderung neu
             self._feld.setVisible(False); self._feld.setVisible(True)
         self.adjustSize()
 
     # ---- Diagrammelement -----------------------------------------------------------------------------------------------------------------
+    def _zeile(self, w: QWidget) -> QWidget:
+        """Zeile einer Liste (Haken, Optionsfeld, Kopf): mit Luft wie im Band; im Einheitsmaß dicht wie in der Vorlage."""
+        if self._einheit is None:
+            w.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE)
+        return w
+
     def _seite_elemente(self) -> QWidget:
         """Seite Diagrammelemente."""
-        w = QWidget(); v = _spalte("panel", w)
+        w = QWidget(); v = _spalte("panel" if self._einheit is None else "popup", w)
         for name, text, an in self.b.diagrammElementListe():
-            c = haken("standard", text, an=bool(an)); c.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE)
+            c = self._zeile(haken("standard", text, an=bool(an)))
             c.clicked.connect(lambda _=False, n=name: (self.b.diagrammElement(None, n), self._fuellen(0)))
             v.addWidget(c)
+        v.addStretch(1)                                                  # bei festem Maß bleibt die Liste oben
         return w
 
     def _seite_schnelllayout(self) -> QWidget:
-        """Seite Schnelllayout."""
+        """Seite Schnelllayout; im Einheitsmaß ``SPALTEN_SCHNELLLAYOUT_KLAPPE`` kleinere Kacheln je Zeile, die die Breite füllen."""
         w = QWidget(); kacheln = []
+        knopf_gr, bild_gr = QSize(*GROESSE_SCHNELLLAYOUT_KNOPF), QSize(*GROESSE_SCHNELLLAYOUT_BILD)
+        spalten = 3 if self._einheit is None else SPALTEN_SCHNELLLAYOUT_KLAPPE
+        if self._einheit is not None:
+            links, _oben, rechts, _unten = RAND_BOX
+            breite = (self._einheit.width() - links - rechts - (spalten - 1) * ABSTAND_NORMAL) // spalten
+            rand = knopf_gr - bild_gr
+            knopf_gr = QSize(breite, breite * knopf_gr.height() // knopf_gr.width())
+            bild_gr = knopf_gr - rand
         for platz, i in enumerate(SCHNELLLAYOUT_ANZEIGE):                # Reihenfolge wie im Foto der Vorlage; i ist die gespeicherte Layoutnummer
             name = SCHNELLLAYOUTS[i][0]
-            k = werkzeugknopf("standard"); k.setIcon(QIcon(layout_bild(i))); k.setIconSize(QSize(*GROESSE_SCHNELLLAYOUT_BILD)); k.setToolTip(name)
-            k.setFixedSize(*GROESSE_SCHNELLLAYOUT_KNOPF); k.setAccessibleName(name)
+            k = werkzeugknopf("standard"); k.setIcon(QIcon(layout_bild(i, bild_gr))); k.setIconSize(bild_gr); k.setToolTip(name)
+            k.setFixedSize(knopf_gr); k.setAccessibleName(name)
             k.clicked.connect(lambda _=False, i=i: (self.close(), self.b.diagrammSchnelllayout(None, i)))
             kacheln.append(k)
-        kachel_gitter(kacheln, 3, eltern=w, rand=RAND_BOX, abstand=ABSTAND_NORMAL, rest_dehnt=True)
+        kachel_gitter(kacheln, spalten, eltern=w, rand=RAND_BOX, abstand=ABSTAND_NORMAL, rest_dehnt=True, oben_links=True)
         return w
 
     # ---- Formatvorlagen und Farben -----------------------------------------------------------------------------------------------------
     def _seite_vorlagen(self) -> QWidget:
-        """Seite Diagrammstile."""
-        STIL_KACHEL = QSize(*GROESSE_DIAGRAMMSTIL_POPUP)
-        aktuell = int(_dg(self.b).get("stil", 0) or 0)
+        """Seite Diagrammstile, darunter die Farbschemata als Punkte: ein Punkt färbt die Vorschauen um, ein Klick auf einen Stil setzt den Stil
+        und das gewählte Farbschema. Im Einheitsmaß rollen die Stile, die Kacheln füllen die Breite neben dem Rollbalken."""
+        r = None if self._einheit is None else QScrollArea()
+        STIL_KACHEL = QSize(*GROESSE_DIAGRAMMSTIL_POPUP) if r is None else self._stilkachel_einheit(r.verticalScrollBar().sizeHint().width())
+        d = _dg(self.b)
+        aktuell = int(d.get("stil", 0) or 0)
+        schemen = D.farbschemen_flach()
+        akt = [str(f).lower() for f in (d.get("farben") or [])]
+        an = next((n for n, (_name, f) in enumerate(schemen) if akt and [x.lower() for x in f[:len(akt)]] == akt), None)
+        self._schema = None                                              # erst ein Klick auf einen Punkt ändert die Farben
         inhalt = QWidget(); v = _spalte("popup", inhalt)
         v.addWidget(_ueberschrift("Systemstil"))
         kacheln = []
         for i, s in enumerate(D.stile_liste()):
             k = werkzeugknopf("standard", umschaltbar=True, an=i == aktuell)
-            k.setIcon(QIcon(stil_bild(s["nr"], STIL_KACHEL))); k.setIconSize(STIL_KACHEL); k.setToolTip(s["name"]); k.setAccessibleName(s["name"])
+            k.setIcon(QIcon(stil_bild(s["nr"], STIL_KACHEL, d.get("farben")))); k.setIconSize(STIL_KACHEL); k.setToolTip(s["name"]); k.setAccessibleName(s["name"])
             k.setFixedSize(STIL_KACHEL + QSize(*GROESSE_STILKACHEL_RAND))
             k.setProperty("dropdownKachel", "stil")
-            k.clicked.connect(lambda _=False, n=s["nr"]: (self.close(), self.b.diagrammStil(None, n)))
+            k.clicked.connect(lambda _=False, n=s["nr"]: self._stil_waehlen(n))
             kacheln.append(k)
         v.addLayout(kachel_gitter(kacheln, SPALTEN_DIAGRAMMSTIL, abstand=ABSTAND_NORMAL, rest_dehnt=True)); v.addStretch(1)
-        return inhalt                                                    # drei Kacheln je Zeile wie in der Vorlage: alle Stile passen, nichts rollt
+        punkte = FarbPunkte(schemen, an=an, spalten=SPALTEN_DIAGRAMM_FARBPUNKTE, titel="Farben")
+        punkte.gewaehlt.connect(lambda n: self._umfaerben(n, kacheln, STIL_KACHEL))
+        seite = QWidget(); lay = _spalte("kein", seite)
+        if r is None:
+            lay.addWidget(inhalt, 1)                                     # drei Kacheln je Zeile wie in der Vorlage: alle Stile passen, nichts rollt
+        else:
+            r.setWidget(inhalt); r.setWidgetResizable(True); r.setFrameShape(QFrame.NoFrame)
+            r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+            lay.addWidget(r, 1)
+        unten = _spalte("popup"); unten.addWidget(punkte)                # die Punkte bleiben unter den rollenden Stilen stehen
+        lay.addLayout(unten)
+        return seite
+
+    def _umfaerben(self, schema: int, kacheln: list[QToolButton], groesse: QSize) -> None:
+        """Die Stilvorschauen im Farbschema ``schema`` zeigen; es gilt für den nächsten Klick auf einen Stil."""
+        self._schema = schema
+        reihen = D.farbschemen_flach()[schema][1]
+        for k, s in zip(kacheln, D.stile_liste()):
+            k.setIcon(QIcon(stil_bild(s["nr"], groesse, reihen)))
+
+    def _stil_waehlen(self, nr: int) -> None:
+        """Stil ``nr`` setzen, dazu das Farbschema, falls ein Punkt gewählt wurde."""
+        self.close()
+        self.b.diagrammStil(None, nr)
+        if self._schema is not None:
+            self.b.diagrammFarben(None, self._schema)
+
+    def _stilkachel_einheit(self, rollbalken: int) -> QSize:
+        """Stilkachel im Einheitsmaß: ``SPALTEN_DIAGRAMMSTIL`` Kacheln füllen die Breite der Klappe neben dem Rollbalken genau, das
+        Seitenverhältnis bleibt."""
+        links, _oben, rechts, _unten = RAND_POPUP_SEITE
+        zugabe, _zugabe_hoch = GROESSE_STILKACHEL_RAND
+        breite, hoehe = GROESSE_DIAGRAMMSTIL_POPUP
+        frei = self._einheit.width() - links - rechts - (SPALTEN_DIAGRAMMSTIL - 1) * ABSTAND_NORMAL - rollbalken
+        b = frei // SPALTEN_DIAGRAMMSTIL - zugabe
+        return QSize(b, b * hoehe // breite)
 
     def _seite_farben(self) -> QWidget:
         """Seite Farben."""
@@ -210,7 +279,9 @@ class DiagrammPopup(MenueListe):
                 v.addWidget(z); nr += 1
         v.addStretch(1)
         r = QScrollArea(); r.setWidget(inhalt); r.setWidgetResizable(True); r.setFrameShape(QFrame.NoFrame)
-        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); r.setFixedHeight(HOEHE_POPUP_SEITE)
+        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        if self._einheit is None:                                        # im Einheitsmaß rollt die Liste über die ganze Höhe
+            r.setFixedHeight(HOEHE_POPUP_SEITE)
         return r
 
     # ---- Filter ---------------------------------------------------------------------------------------------------------------------------
@@ -223,26 +294,28 @@ class DiagrammPopup(MenueListe):
         for schl, titel in (("reihen", "Reihe"), ("rubriken", "Rubrik")):
             eintraege = daten.get(schl, [])
             kopf = werkzeugknopf("standard", titel, umschaltbar=True, an=True)
-            kopf.setArrowType(Qt.DownArrow); kopf.setToolButtonStyle(Qt.ToolButtonTextBesideIcon); kopf.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE)
+            kopf.setArrowType(Qt.DownArrow); kopf.setToolButtonStyle(Qt.ToolButtonTextBesideIcon); self._zeile(kopf)
             kopf.setProperty("akzentSchrift", True); kopf.setProperty("dropdownKopf", True)
             gruppe = QWidget(); gv = _spalte("einzug", gruppe)
-            kopf.toggled.connect(lambda an, k=kopf, g=gruppe: (g.setVisible(an), k.setArrowType(Qt.DownArrow if an else Qt.RightArrow), self._hoehe()))
-            alle = haken("standard", "(Alle auswählen)"); alle.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE); alle.setTristate(False)
+            kopf.toggled.connect(lambda an, k=kopf, g=gruppe: (g.setVisible(an), k.setArrowType(Qt.DownArrow if an else Qt.RightArrow),
+                                                               self._hoehe() if self._einheit is None else None))
+            alle = self._zeile(haken("standard", "(Alle auswählen)")); alle.setTristate(False)
             gv.addWidget(alle)
             boxen = []
             for name, an in eintraege:
-                c = haken("standard", name, an=bool(an)); c.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE)
+                c = self._zeile(haken("standard", name, an=bool(an)))
                 gv.addWidget(c); boxen.append((name, c))
             alle.setChecked(all(c.isChecked() for _n, c in boxen) and bool(boxen))
             alle.clicked.connect(lambda an, bx=boxen: [c.setChecked(an) for _n, c in bx])
             for _n, c in boxen:
                 c.toggled.connect(lambda _=False, a=alle, bx=boxen: (a.blockSignals(True), a.setChecked(all(x.isChecked() for _m, x in bx)), a.blockSignals(False)))
             self._haken[schl] = boxen
-            iv.addWidget(kopf); iv.addWidget(gruppe)
+            iv.addWidget(kopf, ausrichtung=Qt.AlignLeft); iv.addWidget(gruppe)      # links: ein Kopf fester Breite würde sonst die ganze Spalte schmal und mittig machen
         iv.addStretch(1)
         r = QScrollArea(); r.setWidget(inhalt); r.setWidgetResizable(True); r.setFrameShape(QFrame.NoFrame)
-        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); r.setFixedHeight(min(HOEHE_DIAGRAMMLISTE_MAX, max(HOEHE_DIAGRAMMLISTE_MIN, inhalt.sizeHint().height() + DIAGRAMMLISTE_ZUGABE_HOCH)))
-        v.addWidget(r)
+        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._listenhoehe(r, inhalt)
+        v.addWidget(r, 1)
         v.addWidget(_linie())
         fuss = _reihe("popup")
         ok = knopf("standard", " Übernehmen", name="Filter übernehmen"); ok.setIcon(symbole.symbolbild("refresh-cw", ICON_NORMAL)); ok.setFixedHeight(FELDHOEHE)
@@ -250,7 +323,10 @@ class DiagrammPopup(MenueListe):
         mehr = knopf("standard", "Daten auswählen …", ohne_rand=True); mehr.setFixedHeight(FELDHOEHE)
         mehr.setProperty("akzentSchrift", True); mehr.setProperty("dropdownLink", True)
         mehr.clicked.connect(lambda: (self.close(), self.b.diagrammDatenBearbeiten()))
-        fuss.addWidget(ok); fuss.addStretch(1); fuss.addWidget(mehr)
+        if self._einheit is None:
+            fuss.addWidget(ok); fuss.addStretch(1); fuss.addWidget(mehr)
+        else:                                                            # Einheitsmaß: nebeneinander zu breit – der Link steht unter dem Knopf
+            fuss.senkrecht_stellen(); fuss.addWidget(ok, ausrichtung=Qt.AlignLeft); fuss.addWidget(mehr, ausrichtung=Qt.AlignLeft)
         v.addLayout(fuss)
         return w
 
@@ -265,7 +341,7 @@ class DiagrammPopup(MenueListe):
             iv.addWidget(_ueberschrift(titel))
             gr = QButtonGroup(inhalt)
             for wert, text in ((qwert, qtext), ("keine", "(Keine)")):
-                rb = option("standard", text); rb.setMinimumHeight(KACHEL - DROPDOWN_KACHEL_ABZUG_ZEILE); rb.setAccessibleName(f"{titel}: {text}")
+                rb = self._zeile(option("standard", text)); rb.setAccessibleName(f"{titel}: {text}")
                 rb.setChecked(quelle == wert); gr.addButton(rb)
                 rb.clicked.connect(lambda _=False, wv=wert: (self.close(), self.b.diagrammNamenQuelle(None, wv)))
                 iv.addWidget(rb)
@@ -279,8 +355,9 @@ class DiagrammPopup(MenueListe):
             self._felder[schl] = felder
         iv.addStretch(1)
         r = QScrollArea(); r.setWidget(inhalt); r.setWidgetResizable(True); r.setFrameShape(QFrame.NoFrame)
-        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); r.setFixedHeight(min(HOEHE_DIAGRAMMLISTE_MAX, max(HOEHE_DIAGRAMMLISTE_MIN, inhalt.sizeHint().height() + DIAGRAMMLISTE_ZUGABE_HOCH)))
-        v.addWidget(r); v.addWidget(_linie())
+        r.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self._listenhoehe(r, inhalt)
+        v.addWidget(r, 1); v.addWidget(_linie())
         fuss = _reihe("popup")
         ok = knopf("standard", " Übernehmen", name="Namen übernehmen"); ok.setIcon(symbole.symbolbild("refresh-cw", ICON_NORMAL)); ok.setFixedHeight(FELDHOEHE)
         ok.clicked.connect(self._namen_uebernehmen)
@@ -293,6 +370,11 @@ class DiagrammPopup(MenueListe):
         neu = {schl: [(alt, e.text().strip()) for alt, e in felder] for schl, felder in self._felder.items()}
         self.close()
         self.b.diagrammNamenSetzen(None, neu)
+
+    def _listenhoehe(self, r: QScrollArea, inhalt: QWidget) -> None:
+        """Höhe der rollenden Liste nach ihrem Inhalt; im Einheitsmaß füllt sie stattdessen den Platz über dem Fuß."""
+        if self._einheit is None:
+            r.setFixedHeight(min(HOEHE_DIAGRAMMLISTE_MAX, max(HOEHE_DIAGRAMMLISTE_MIN, inhalt.sizeHint().height() + DIAGRAMMLISTE_ZUGABE_HOCH)))
 
     def _hoehe(self) -> None:
         """Höhe an die Seite anpassen."""
@@ -319,9 +401,12 @@ def schnelllayout_popup(b, einzeln: bool = False) -> DiagrammPopup:
     return DiagrammPopup(b, "elemente", 1, einzeln=einzeln)
 
 
-def stile_popup(b, einzeln: bool = False) -> DiagrammPopup:
-    """Popup der Diagrammstile."""
-    return DiagrammPopup(b, "stile", 0, einzeln=einzeln)
+def stile_popup(b) -> DiagrammPopup:
+    """Klappe der Diagrammstile, im Band und neben dem Diagramm dieselbe: die Stile mit den Farbpunkten darunter, ohne Reiter, im Einheitsmaß
+    (die Farbschemata als Liste zeigt „Farbe ändern“)."""
+    p = DiagrammPopup(b, "stile", 0, einzeln=True)
+    p.einheitsmass()
+    return p
 
 
 def farben_popup(b, einzeln: bool = False) -> DiagrammPopup:
@@ -390,11 +475,11 @@ def diagramm_bereich_feld(b) -> QWidget:
 
 
 KLAPPEN = {"diagrammSchnelllayout": lambda b: schnelllayout_popup(b, True),
-           "diagrammFarben": lambda b: farben_popup(b, True), "diagrammStilKlappe": lambda b: stile_popup(b, True), "diagrammFilter": filter_popup}
+           "diagrammFarben": lambda b: farben_popup(b, True), "diagrammStilKlappe": stile_popup, "diagrammFilter": filter_popup}
 FELDER = {"diagrammBereich": diagramm_bereich_feld}
 
 
 def diagramm_stile_galerie(b) -> dict:
     """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``)."""
     kacheln = [(_stilname(i), stil_bild(i), lambda i=i: b.diagrammStil(None, i)) for i in range(BAND_STILE)]      # wie in der Vorlage vier im Band, alle im Popup
-    return {"kacheln": kacheln, "menue": stile_popup(b, True), "name": "Diagrammstile"}            # der Pfeil zeigt alle Formatvorlagen (die Farben hat „Farbe ändern“)
+    return {"kacheln": kacheln, "menue": stile_popup(b), "name": "Diagrammstile"}            # der Pfeil zeigt alle Formatvorlagen mit den Farbpunkten

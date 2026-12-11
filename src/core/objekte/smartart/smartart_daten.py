@@ -17,8 +17,15 @@ ALTE_LAYOUTS = ["Liste", "Hierarchie", "Zyklus", "Pyramide", "Gruppen", "Matrix"
 LAYOUTS = KATALOG_LAYOUTS + ALTE_LAYOUTS
 
 
-FARBEN = {"Blau": (Farbe.AKZENT, "#5b9bd5", "#a9c9ea"), "Grün": ("#2d8a4e", "#5fb877", "#b4dfc0"), "Orange": ("#e67700", "#f4a259", "#fbd5ae"),
-          "Grau": ("#495057", Farbe.GRAU, "#ced4da"), "Bunt": (Farbe.AKZENT, "#e67700", "#2d8a4e")}
+# Farbserien wie in der Vorlage: Designfarben, mehrfarbige Serien, dann je Themenfarbe eine Serie. Einfarbig: (dunkel, mittel, hell) je Ebene;
+# mehrfarbig (``MEHRFARBIG``): drei Farben, die sich je Eintrag abwechseln. Die Namen stehen in den Dokumenten, vorhandene bleiben daher gleich.
+FARBEN = {"Schwarz": ("#212529", "#495057", "#adb5bd"), "Grau": ("#495057", Farbe.GRAU, "#ced4da"), "Dunkelblau": ("#1f3864", "#44546a", "#8497b0"),
+          "Bunt": (Farbe.AKZENT, "#e67700", "#2d8a4e"), "Bunt warm": ("#e67700", "#f2b705", "#c0392b"), "Bunt frisch": ("#2d8a4e", "#1098ad", "#f2b705"),
+          "Bunt kühl": ("#2f6fb5", "#1098ad", "#7048e8"),
+          "Blau": (Farbe.AKZENT, "#5b9bd5", "#a9c9ea"), "Orange": ("#e67700", "#f4a259", "#fbd5ae"), "Gelb": ("#b07d00", "#f2b705", "#fde49b"),
+          "Grün": ("#2d8a4e", "#5fb877", "#b4dfc0"), "Türkis": ("#0b7285", "#22a6b3", "#a5dee4"), "Rot": ("#a61e1e", "#e5645f", "#f6c1bf"),
+          "Violett": ("#5f3dc4", "#9775fa", "#d0bfff")}
+MEHRFARBIG = ("Bunt", "Bunt warm", "Bunt frisch", "Bunt kühl")
 
 
 MUSTER = {"Organigramm": "Text\n  Text\n    Text\n    Text\n    Text", "Liste": "Erster Punkt\nZweiter Punkt\nDritter Punkt",

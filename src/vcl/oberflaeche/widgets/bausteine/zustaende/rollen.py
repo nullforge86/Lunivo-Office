@@ -27,6 +27,7 @@ ROLLEN: dict[str, tuple[tuple, int]] = {
     "kopf":     (m.RAND_KOPF_LINKS, m.ABSTAND_NORMAL),          # Kopfbereich einer Fläche
     "fuss":     (m.RAND_FUSS_BACKSTAGE, m.ABSTAND_MITTEL),      # Fußleiste mit Aktionsknöpfen
     "panel":    (m.RAND_PANEL_KLEIN, m.ABSTAND_NORMAL),         # Inhalt eines Panels, einer Navigation oder einer kompakten Box
+    "inspektor": (m.RAND_INSPEKTOR, m.ABSTAND_NORMAL),          # Inspektor einer Arbeitsfläche (Dokumentdetails), Text mit Luft zum Rand
     "panel_inhalt": (m.RAND_PANEL_INHALT, m.ABSTAND_MITTEL),    # Inhalt eines Seitenleistenfensters, bündig zwischen Kopfzeile und Knopfzeile
     "panel_kopf": (m.RAND_PANEL_KOPF, m.ABSTAND_ENG),           # Kopfzeile eines Seitenleistenfensters
     "popup":    (m.RAND_POPUP_SEITE, m.ABSTAND_KLEIN),          # Dropdown-Fenster und Menüs (Kopf, Seite, Fuß)

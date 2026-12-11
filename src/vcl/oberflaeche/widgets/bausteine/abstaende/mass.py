@@ -151,6 +151,7 @@ RAND_LISTENKOPF = (0, 10, 0, 10)   # Kopf der Backstage-Liste
 RAND_OBEN_KLEIN = (0, 4, 0, 0)   # kleiner Abstand oben
 RAND_OBEN_SEITE = (0, 8, 0, 0)   # Abstand über dem Seiteninhalt
 RAND_PANEL_KLEIN = (6, 6, 6, 6)   # kleines Panel
+RAND_INSPEKTOR = (14, 6, 14, 6)   # Inspektor einer Arbeitsfläche (Dokumentdetails): Text mit Luft zum seitlichen Rand
 RAND_SCHIENE = (4, 8, 4, 8)   # Schiene links in der Datei-Ansicht
 RAND_SEITE_TITEL = (24, 16, 24, 16)   # Optionsseite mit Titel
 RAND_UNTEN = (0, 0, 0, 8)   # Abstand unten
@@ -263,7 +264,7 @@ BREITE_ABSTANDSFELD = 100   # Abstandsfeld der Symbolleiste
 BREITE_BEREICHSLISTE_POPUP = 330   # Mindestbreite der Bereichsliste im Diagramm-Popup
 BREITE_EINHEITENAUSWAHL = 46   # Einheitenauswahl neben dem Maßfeld
 BREITE_SCHRIFTAUSWAHL_LEISTE = 160   # Schriftauswahl in der Symbolleiste
-BREITE_SCHRIFTGROESSE_MINILEISTE = 50   # Schriftgrößenauswahl der Mini-Leiste
+BREITE_SCHRIFTGROESSE_MINILEISTE = 66   # Schriftgrößenauswahl der Mini-Leiste (Platz für „10.5“ neben der Pfeilzone)
 BREITE_GRUPPENTRENNER = 17   # Abstand zwischen Bandgruppen; in seiner Mitte steht der kurze, blasse Trennstrich
 BREITE_GALERIE_HINWEIS_MIN = 120   # Mindestbreite des Hinweistexts am Fuß der Vorlagengalerie
 BREITE_MASSFELD_BAND = 64   # Maßfeld im Band
@@ -377,6 +378,16 @@ GROESSE_RASTERKACHEL_RAND = (10, 10)   # Zuschlag zur Kachel der Rasterauswahl
 GROESSE_BANDKNOPF_ICON_KLEIN = (21, 21)   # Kleines Symbol der Bandknöpfe
 GROESSE_STRICHART_MENUESYMBOL = (16, 16)   # Symbol des Menüs „Strichart“
 GROESSE_OBJEKTLAYOUT_KACHEL = (50, 50)   # Kachel der Objekt-Layoutoptionen
+GROESSE_OBJEKTKLAPPE = (280, 480)   # Einheitsmaß jeder Klappe der Schnellleiste neben einem Objekt im Dokument (Diagramm, Form, Bild, SmartArt): schmal wie die Vorlage, so hoch, dass Füllung, Kontur, Diagrammstile und -filter nicht rollen; alle gleich breit und hoch, nur sehr lange Listen rollen
+SPALTEN_SCHNELLLAYOUT_KLAPPE = 4   # Schnelllayouts je Zeile in der Klappe mit Einheitsmaß
+SPALTEN_FORMSTIL_KLAPPE = 2   # Formstile je Zeile in der Klappe mit Einheitsmaß: die sechs Stile einer Themenfarbe als große Kacheln wie in der Vorlage
+SPALTEN_DIAGRAMM_FARBPUNKTE = 6   # Farbpunkte je Zeile unter den Diagrammstilen: die zwölf Farbschemata in zwei Zeilen
+SPALTEN_WORDART_KLAPPE = 5   # WordArt-Vorlagen je Zeile in der Klappe mit Einheitsmaß: die fünfzehn Vorlagen in drei vollen Zeilen
+SPALTEN_SMARTART_KLAPPE = 3   # SmartArt-Formenstile je Zeile in der Klappe mit Einheitsmaß: die fünf Stile in zwei Zeilen
+SPALTEN_SMARTART_FARBPUNKTE = 7   # Farbpunkte je Zeile unter den SmartArt-Stilen: oben Design- und mehrfarbige Serien, unten die Themenfarben
+GROESSE_WORDART_KLAPPE_KACHEL = (48, 64)   # Seitenverhältnis der WordArt-Kachel in der Klappe (hoch wie das „A“; die Breite füllt die Zeile)
+PT_WORDART_KACHEL = 80   # Schriftgröße, in der das „A“ einer WordArt-Kachel gezeichnet und dann auf die Kachel verkleinert wird
+GROESSE_FORMSTIL_KLAPPE_KACHEL = (72, 32)   # Seitenverhältnis der Formstil-Kachel in der Klappe mit Einheitsmaß (flach wie in der Vorlage; die Breite füllt die Zeile)
 GROESSE_LINIENVORGABE_KACHEL = (100, 26)   # Linienvorgabe-Kachel
 GROESSE_LISTENSTIL_KACHEL = (144, 102)   # Listenstil-Kachel
 GROESSE_RAHMENKANTEN_MIN = (60, 44)   # Mindestgröße der Rahmenkanten-Vorschau
@@ -548,9 +559,10 @@ DROPDOWN_ZEICHEN_KURZ = 6
 DROPDOWN_ZEICHEN_MITTEL = 8
 DROPDOWN_ZEICHEN_LANG = 10
 BREITE_ANZEIGEAUSWAHL_BAND = 220   # Auswahl „Anzeige“ im Band (Überprüfen)
-DROPDOWN_PFEIL_ZONE = ABSTAND_BLOCK    # zusätzlicher Platz für den Pfeil-Bereich eines großen Dropdown-Knopfs, damit die Beschriftung nicht gekürzt wird
+DROPDOWN_PFEIL_ZONE = ABSTAND_BLOCK    # Pfeil-Bereich eines Dropdown-Knopfs: kommt zum Symbolquadrat bzw. zur Beschriftung eines großen Knopfs dazu
 DROPDOWN_MIN_ZEICHEN = 18     # Mindestlänge des Feldes in Zeichen (die Feldbreite folgt sonst dem Layout)
 DROPDOWN_SCHRIFT_POPUP_BREITE = 400  # Mindestbreite der aufklappenden Schriftartenliste
+SCHRIFT_SCHRIFTKLAPPE = 12           # Schriftnamen der Schriftklappe (Punkt), jeder in seinem eigenen Schriftbild
 PADDING_MENUEEINTRAG_GLOBAL = f'{DROPDOWN_ZEILE_PAD_V}px 26px {DROPDOWN_ZEILE_PAD_V}px {ABSTAND_BLOCK}px'   # Menüeinträge (Stylesheet)
 PADDING_OPTIONSKNOPF_GLOBAL = '3px 0'   # Optionsknöpfe (Stylesheet)
 PADDING_GRUPPENTITEL_GLOBAL = '0 4px'   # Gruppentitel (Stylesheet)
@@ -561,6 +573,7 @@ PADDING_BACKSTAGE_STEUERKNOPF = '4px 12px'   # Knöpfe der Backstage-Steuerung
 PADDING_EDITOR_KNOPF = '2px 6px'   # Knöpfe im Dokumenteditor
 PADDING_KOPFFUSS_WERKZEUG = '1px 4px'   # Werkzeugknöpfe der Kopf-/Fußzeilen-Leiste
 PADDING_MINILEISTE_KNOPF = '3px'   # Knöpfe der Mini-Leiste
+PFEIL_MINILEISTE = 16   # Menüpfeil der Mini-Leisten-Knöpfe: Bildgröße und Breite der Pfeilzone (px; deutlicher als im Band)
 PADDING_BANDKNOPF = '0 3px'   # Bandknöpfe
 PADDING_GRUPPE_OBEN = '8px'   # Oberer Innenabstand von Gruppenrahmen
 PADDING_PALETTE_TITEL_OBEN = '2px'   # Oberer Abstand der Palettentitel
@@ -614,8 +627,6 @@ DROPDOWN_BREITE = {
 # Größen von Dropdown-Knöpfen nach Rolle und Layoutvariante (eine Quelle; Aufrufer rufen ``DropdownKnopf.groesse_rolle(rolle, variante)``)
 # Wert: (Breite oder None, Höhe oder None, fest?) — fest = setFixedSize, sonst Mindestgröße
 DROPDOWN_GRIFF = 20                 # Griff-Knopf auf dem Dokument (Absatz-Layout, Tabellengriffe)
-DROPDOWN_KNOPF_MIN = 36             # kleinste Breite eines Bandknopfes in px (Projektvorgabe: nicht schmaler als ~36 px)
-DROPDOWN_KNOPF_MIN_MENUE = 40       # kleinste Breite eines Bandknopfes mit Menü
 DROPDOWN_GROSS_BREITE_MIN = {False: 72, True: 72}     # großer Bandknopf (Text unter dem Symbol): Mindestbreite je Dichte (kompakt?) – ein Raster für alle Reiter
 DROPDOWN_GROSS_BREITE_ZUGABE = {False: 10, True: 6}   # Zuschlag zur Textbreite
 DROPDOWN_GROSS_HOEHE = {False: 68, True: 66}          # Höhe
@@ -624,8 +635,8 @@ DROPDOWN_KNOPF = {
     ("griff", "dokument"): (DROPDOWN_GRIFF, DROPDOWN_GRIFF, True),
     ("mehr", "band"): (BREITE_MEHRKNOPF, None, True),
     ("zeile", "band"): (None, DROPDOWN_HOEHE, False),               # Dropdown-Knopf in einer Bandzeile: so hoch wie jedes Dropdown
-    ("symbol", "band"): (DROPDOWN_KNOPF_MIN, None, False),
-    ("menue", "band"): (DROPDOWN_KNOPF_MIN_MENUE, None, False),
+    ("symbol", "band"): (DROPDOWN_HOEHE, DROPDOWN_HOEHE, True),                          # Symbol- oder Buchstabenknopf: ein Quadrat, so breit wie hoch
+    ("menue", "band"): (DROPDOWN_HOEHE + DROPDOWN_PFEIL_ZONE, DROPDOWN_HOEHE, True),    # dasselbe Quadrat mit der Pfeilzone daneben
     ("knopf", "mini"): (BREITE_MINILEISTE_KNOPF, None, False),
     ("tabelle", "mini"): (GROESSE_TABELLENKNOPF_MINILEISTE[0], GROESSE_TABELLENKNOPF_MINILEISTE[1], False),
 }

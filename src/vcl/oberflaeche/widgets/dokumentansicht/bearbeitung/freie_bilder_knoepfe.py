@@ -51,14 +51,18 @@ class FreieBilderKnoepfeMixin:
         elif name == "zuschnitt":
             if not b.an_bildZuschneidenModus():                    # Klick schaltet den Zuschneiden-Modus ein und öffnet die Klappe
                 b.bildZuschneidenModus()
-            m = zuschneiden_menue(b)
+            m = zuschneiden_menue(b, einheitlich=True)
+            m.einheitsmass()                                        # alle Klappen der Schnellleiste gleich groß (``GROESSE_OBJEKTKLAPPE``)
             m.popup(pos); self._frei_menue = m
         elif name == "sa_bullet":
             b.smartartAufzaehlung(); self.ansicht.update()
         else:
             bau = {"dg_element": DP.elemente_popup, "dg_stile": DP.stile_popup, "dg_filter": DP.filter_popup, "sa_form": SM.smartart_form_menue,
-                   "sa_layout": lambda bb: SM.smartart_hierarchie_menue(bb, True), "sa_level": SM.smartart_level_menue, "sa_stil": SM.stile_menue}[name]
+                   "sa_layout": lambda bb: SM.smartart_hierarchie_menue(bb, True), "sa_level": SM.smartart_level_menue,
+                   "sa_stil": SM.smartart_stile_klappe}[name]
             m = bau(b)
+            if name in ("dg_element", "dg_stile", "dg_filter"):              # Klappen mit Tafel (die Stilklappe von SmartArt richtet sich selbst ein); die Befehlslisten von SmartArt bleiben Listen
+                m.einheitsmass()
             m.popup(pos); self._frei_menue = m
 
     def _frei_anker_menue(self, pos) -> None:
@@ -85,12 +89,13 @@ class FreieBilderKnoepfeMixin:
 
     def _frei_formstile(self, pos) -> None:
         """Formstilmenü öffnen."""
-        m = self.frei_formstile_menue(self.ansicht)
+        m = self.frei_formstile_menue(self.ansicht, einheitlich=True)
+        m.einheitsmass()
         m.popup(pos); self._frei_menue = m
 
-    def frei_formstile_menue(self, parent=None, ed=None):
-        """Menü der Formstile."""
-        return formstile_menue(parent, ed or (lambda: self))       # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
+    def frei_formstile_menue(self, parent=None, ed=None, einheitlich: bool = False):
+        """Menü der Formstile; ``einheitlich``: die Klappe der Schnellleiste im Dokument (Stile einer Themenfarbe, darunter die Farbpunkte)."""
+        return formstile_menue(parent, ed or (lambda: self), einheitlich)       # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
 
     def _frei_formatierung(self, reiter: int = 0) -> None:
         """Zahnrad am Diagramm und Rechtsklick „Formatieren“: die Seitenleiste „Formatierung“ für das gewählte Objekt (Diagramm, SmartArt, Form, Bild …)."""
@@ -107,6 +112,7 @@ class FreieBilderKnoepfeMixin:
     def _frei_fuell(self, pos) -> None:
         """Füllmenü öffnen."""
         m = self.frei_fuell_menue(self.ansicht)
+        m.einheitsmass()
         m.popup(pos); self._frei_menue = m
 
     def frei_fuell_menue(self, parent=None, ed=None):
@@ -138,6 +144,7 @@ class FreieBilderKnoepfeMixin:
     def _frei_kontur(self, pos) -> None:
         """Konturmenü öffnen."""
         m = self.frei_kontur_menue(self.ansicht)
+        m.einheitsmass()
         m.popup(pos); self._frei_menue = m
 
     def frei_kontur_menue(self, parent=None, ed=None):
@@ -172,6 +179,7 @@ class FreieBilderKnoepfeMixin:
         p.gewaehlt.connect(lambda art: BL.anwenden(self, BL.bildlayout_ziel(self), {"umbruch": art}) if BL.bildlayout_ziel(self) else None)
         p.verschieben.connect(lambda an: BL.anwenden(self, BL.bildlayout_ziel(self), {"mit_text": bool(an)}) if BL.bildlayout_ziel(self) else None)
         p.mehr.connect(self.bild_layout_dialog)
+        p.einheitsmass()
         p.zeigen_bei(global_pos)
         self._frei_popup = p
 

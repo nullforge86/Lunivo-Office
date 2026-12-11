@@ -6,11 +6,11 @@ Unter Wayland kann die Plattform das Verschieben von Popups ignorieren.
 """
 from __future__ import annotations
 
-from PySide6.QtCore import QPoint, QRect, QTimer
+from PySide6.QtCore import QPoint, QRect, QSize, QTimer, Qt
 from PySide6.QtGui import QGuiApplication
-from PySide6.QtWidgets import QApplication, QMenu, QWidget
+from PySide6.QtWidgets import QApplication, QMenu, QWidget, QWidgetAction
 
-from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_BREITE_MIN, POPUP_RAND
+from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_BREITE_MIN, GROESSE_OBJEKTKLAPPE, POPUP_RAND
 
 
 GRENZE = "popupGrenze"      # Eigenschaft eines Widgets: „Popups, die von hier aus aufklappen, bleiben innerhalb von mir“ (z. B. die Seitenleiste)
@@ -30,6 +30,31 @@ def popup_bereich(anker: QWidget | None, schirm_geometrie: QRect) -> QRect:
         if fr.intersects(schirm_geometrie):
             bereich = fr.intersected(schirm_geometrie)
     return bereich.adjusted(POPUP_RAND, POPUP_RAND, -POPUP_RAND, -POPUP_RAND)
+
+
+def menue_lage(p: QPoint, groesse: QSize) -> QRect:
+    """Wo ein Kontextmenü der Größe ``groesse`` am Punkt ``p`` aufklappt (Bildschirm mit ``POPUP_RAND`` Abstand): rechts unter dem Punkt; passt
+    es dort nicht, links davon bzw. darüber; passt es weder unter noch über den Punkt, endet es am unteren Bildschirmrand. Qt legt es sonst an
+    den oberen Rand, über Band und Klickstelle. Die Minileiste richtet sich nach derselben Lage."""
+    schirm = QGuiApplication.screenAt(p) or QGuiApplication.primaryScreen()
+    bs = (schirm.availableGeometry() if schirm else QRect(p, groesse)).adjusted(POPUP_RAND, POPUP_RAND, -POPUP_RAND, -POPUP_RAND)
+    w, h = groesse.width(), groesse.height()
+    x = p.x() if p.x() + w - 1 <= bs.right() else p.x() - w
+    if p.y() + h - 1 <= bs.bottom():
+        y = p.y()
+    elif p.y() - h >= bs.top():
+        y = p.y() - h
+    else:
+        y = bs.bottom() - h + 1
+    return QRect(max(bs.left(), min(x, bs.right() - w + 1)), max(bs.top(), y), w, h)
+
+
+def ecken_runden(pop: QWidget) -> None:
+    """Runde, geglättete Ecken für ein aufklappendes Fenster: Es ist außerhalb der Fläche durchsichtig, die das Stylesheet mit dem Radius der
+    Menüs zeichnet (``QMenu``/``QFrame[dropdownFenster]``/``QComboBox QAbstractItemView`` in ``thema.py``). Muss vor dem ersten Zeigen laufen;
+    eine Maske gäbe treppige Ecken."""
+    pop.setWindowFlags(pop.windowFlags() | Qt.WindowType.FramelessWindowHint | Qt.WindowType.NoDropShadowWindowHint)
+    pop.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground)
 
 
 def popup_klemmen(pop: QWidget, anker: QWidget | None = None) -> bool:
@@ -78,6 +103,41 @@ class PopupVerhalten:
     die Maße in ``mass.py`` (``POPUP_RAND``, ``DROPDOWN_BREITE_MIN``)."""
 
     _popup_anker: QWidget | None = None
+    _einheit: QSize | None = None
+    _wunsch: QPoint | None = None
+
+    def popup(self, pos: QPoint, *rest) -> None:
+        """Wie ``QMenu.popup``. Eine Klappe mit Einheitsmaß öffnet aber immer an ``pos`` und rückt nur so weit hoch, wie der Bildschirm
+        verlangt: Qt klappt ein Menü, das unten nicht passt, sonst ganz über den Punkt (bis an den oberen Bildschirmrand)."""
+        self._wunsch = QPoint(pos) if self._einheit is not None else None
+        super().popup(pos, *rest)
+
+    def einheitsmass(self) -> QSize:
+        """Klappe der Schnellleiste neben einem Objekt im Dokument: das Fenster hat immer das Einheitsmaß ``GROESSE_OBJEKTKLAPPE``, gleich welcher
+        Inhalt. Bei einem Menü füllt seine eingebaute Tafel (die erste Widget-Zeile) den Platz neben den übrigen Zeilen genau aus.
+        Klappen mit eigenem Inhalt richten ihn vorher danach (``einheit_innen``). → Innenmaß der Tafel"""
+        soll = QSize(*GROESSE_OBJEKTKLAPPE)
+        innen = self.einheit_innen()
+        tafel = next((a for a in self.actions() if isinstance(a, QWidgetAction) and a.defaultWidget() is not None), None) \
+            if isinstance(self, QMenu) else None
+        if tafel is not None:
+            tafel.defaultWidget().setFixedSize(innen)
+        self.setFixedSize(soll)
+        self._einheit = innen
+        return innen
+
+    def einheit_innen(self) -> QSize:
+        """Platz der Tafel im Einheitsmaß: ``GROESSE_OBJEKTKLAPPE`` ohne Rahmen und Ränder des Fensters und ohne seine übrigen Zeilen."""
+        if self._einheit is not None:
+            return self._einheit
+        soll = QSize(*GROESSE_OBJEKTKLAPPE)
+        if not isinstance(self, QMenu):
+            return soll
+        tafel = next((a for a in self.actions() if isinstance(a, QWidgetAction) and a.defaultWidget() is not None), None)
+        if tafel is None:
+            return soll
+        tafel.setVisible(False); tafel.setVisible(True)                              # das Menü misst seine Zeilen neu
+        return soll - (self.sizeHint() - tafel.defaultWidget().sizeHint())
 
     def popup_anker(self, anker: QWidget | None) -> None:
         """Das Fenster klappt unter ``anker`` auf, links bündig mit ihm – statt am Knopf, der es öffnet. Für Galerien: der Pfeil sitzt am
@@ -89,6 +149,13 @@ class PopupVerhalten:
         anker = self._popup_anker
         if anker is not None and anker.isVisible():
             self.move(anker.mapToGlobal(QPoint(0, anker.height())))
+        elif self._wunsch is not None:
+            self.move(self._wunsch)
+
+    def __init__(self, *args, **kwargs) -> None:
+        """Wie das Qt-Fenster, dazu runde Ecken (alle Menüs, Galerien und Paletten)."""
+        super().__init__(*args, **kwargs)
+        ecken_runden(self)
 
     def showEvent(self, ev) -> None:
         """Bereitet den Inhalt beim Anzeigen vor."""

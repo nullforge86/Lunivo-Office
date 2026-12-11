@@ -6,9 +6,11 @@ from __future__ import annotations
 from .schatten import blattschatten
 from .rahmen_seiten import RAHMEN_EINTRAEGE, RahmenSeiten, rahmen_symbol
 from .dialog_rahmen import DialogRahmen, Knopfzeile, VorschauFlaeche, fussleiste, knopfzeile
+from .fensterpunkte import Fensterpunkte
+from .fensterpunkte_aktionen import umschalten_maximiert
 from .rahmen import rahmen as rahmen_rahmen
 from .thema import apply_theme, karte_einrichten, karten_luft, kopf_grund, kopf_symbolfarbe, mint_abstaende, weich_setzen
 
 __all__ = ["blattschatten", "RAHMEN_EINTRAEGE", "RahmenSeiten", "rahmen_symbol", "DialogRahmen", "Knopfzeile", "VorschauFlaeche", "fussleiste",
-           "knopfzeile", "rahmen_rahmen", "apply_theme", "karte_einrichten", "karten_luft", "kopf_grund", "kopf_symbolfarbe", "mint_abstaende",
-           "weich_setzen"]
+           "knopfzeile", "Fensterpunkte", "umschalten_maximiert", "rahmen_rahmen", "apply_theme", "karte_einrichten", "karten_luft", "kopf_grund",
+           "kopf_symbolfarbe", "mint_abstaende", "weich_setzen"]

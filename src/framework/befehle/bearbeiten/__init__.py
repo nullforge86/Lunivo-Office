@@ -9,7 +9,7 @@ from .abbilder import (Absatzabbild, Ebenenabbild, Listenabbild, Objektabbild, T
     liste as abbild_liste, metadaten as abbild_metadaten, metadatum_entfernen as abbild_metadatum_entfernen, metadatum_setzen as abbild_metadatum_setzen,
     noten as abbild_noten, notenbereiche as abbild_notenbereiche, objekt as abbild_objekt, objekt_position as abbild_objekt_position,
     objekte as abbild_objekte, quellen as abbild_quellen, ressource as abbild_ressource, seite_felder as abbild_seite_felder,
-    sortierbare_absaetze as abbild_sortierbare_absaetze, standardformat as abbild_standardformat, tabelle as abbild_tabelle, tabelle_von as abbild_tabelle_von,
+    sortierbare_absaetze as abbild_sortierbare_absaetze, standardformat as abbild_standardformat, designschriften as abbild_designschriften, tabelle as abbild_tabelle, tabelle_von as abbild_tabelle_von,
     verwendete_vorlagen as abbild_verwendete_vorlagen, vorlage_vorhanden as abbild_vorlage_vorhanden, zellen_im_bereich as abbild_zellen_im_bereich)
 from .schemas import (SchemaDatei, absatzvorlagen_im_dokument, dokument_schemas, dokument_schemas_setzen, dokumentvorlage, schema_lesen,
     vorlage_anfuegen)
@@ -69,7 +69,7 @@ __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELE
            "abbild_bereiche_mit", "abbild_dokumenttext", "abbild_eigenschaft", "abbild_inline", "abbild_kommentare", "abbild_letzter_absatz", "abbild_liste",
            "abbild_metadaten", "abbild_metadatum_entfernen", "abbild_metadatum_setzen", "abbild_noten", "abbild_notenbereiche", "abbild_objekt",
            "abbild_objekt_position", "abbild_objekte", "abbild_quellen", "abbild_ressource", "abbild_seite_felder", "abbild_sortierbare_absaetze",
-           "abbild_standardformat", "abbild_tabelle", "abbild_tabelle_von", "abbild_verwendete_vorlagen", "abbild_vorlage_vorhanden",
+           "abbild_standardformat", "abbild_designschriften", "abbild_tabelle", "abbild_tabelle_von", "abbild_verwendete_vorlagen", "abbild_vorlage_vorhanden",
            "abbild_zellen_im_bereich", "absatz_formatwert", "absatz_laenge", "absatz_schriftgroesse", "absatz_vorlagen", "absatzformat_von",
            "aehnlich_formatiert", "aendern", "aenderung_absaetze_umstellen", "aenderung_absatzformat_anwenden", "aenderung_abschnitt_beginn_setzen",
            "aenderung_abschnitt_einfuegen", "aenderung_abschnitt_entfernen", "aenderung_aenderungen_entscheiden", "aenderung_beschriftungen_nummerieren",

@@ -130,7 +130,7 @@
   "datei.speichern_als.knopf.speicherort": "Dateispeicherort öffnen",
   "datei.speichern_als.titel": "Speichern als",
   "datei.speicherort.fehlt": "Das Dokument ist noch nicht gespeichert — es gibt noch keinen Speicherort.",
-  "datei.menue.start": "Startseite",
+  "datei.menue.start": "Lunivo Nexus",
   "dashboard.art.alle": "Datei",
   "dashboard.art.pdf": "PDF-Dokument",
   "dashboard.art.praesentation": "Präsentation",
@@ -167,7 +167,7 @@
   "dashboard.details.seiten": "Seiten",
   "dashboard.details.erstellt": "Erstellt",
   "dashboard.details.pfad": "Pfad",
-  "dashboard.programmname": "Lunivo Office",
+  "dashboard.programmname": "Lunivo Nexus",
   "dashboard.favorit.menue": "Favorit",
   "dashboard.favorit.marke": "★ ",
   "dashboard.mehr.zeichen": "⋮",
@@ -918,5 +918,10 @@
   "fenster.minimieren": "Minimieren",
   "fenster.maximieren": "Maximieren",
   "fenster.wiederherstellen": "Verkleinern",
-  "fenster.schliessen": "Schließen"
+  "fenster.schliessen": "Schließen",
+  "schriftklappe.letzte": "Letzte Schriftarten",
+  "schriftklappe.design": "Designschriftarten",
+  "schriftklappe.alle": "Alle Schriftarten",
+  "schriftklappe.ueberschriften": "(Überschriften)",
+  "schriftklappe.textkoerper": "Textkörper"
 }

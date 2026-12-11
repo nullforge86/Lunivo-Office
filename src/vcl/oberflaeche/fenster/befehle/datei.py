@@ -87,18 +87,18 @@ class DateiBefehle:
 
     def rueckgaengig(self, k=None):
         """Bedienaktion »rueckgaengig«."""
-        kf = self.ed._kf() if self.ed else None
-        if kf is not None: kf.rueckgaengig()
-        elif self.ed: self.ed.rueckgaengig()
+        if self.ed: self.ed.rueckgaengig()
 
     def wiederholen(self, k=None):
         """Bedienaktion »wiederholen«."""
-        kf = self.ed._kf() if self.ed else None
-        if kf is not None: kf.wiederholen()
-        elif self.ed: self.ed.wiederholen()
+        if self.ed: self.ed.wiederholen()
 
 
     # ---- Datei: Vorlagen, Schutz, Bildexport ---------------------------------------------------------------------
+    def dashboard(self, k=None):
+        """Bedienaktion »dashboard«: die Startseite (Dashboard) öffnen; „Writer“ dort führt zurück."""
+        self.w.backstage_oeffnen("start")
+
     def neuAusVorlage(self, k=None):
         """Bedienaktion »neu Aus Vorlage«."""
         self.w.neu_aus_vorlage()

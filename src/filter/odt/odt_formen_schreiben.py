@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from xml.sax.saxutils import escape
 
+from core.geometrie import katalog_linie, katalog_norm, katalog_zeichnet
 from core.objekte.bilder.modell import FORMATE, format_erkennen
 from filter.docx import GEOMETRIE_UMGEKEHRT
 from filter.odt.odt_basis import ATTR_QUOTE, AUSR_H, AUSR_V, BEZUG_H, BEZUG_V, ODT_BILDFORMATE, _laenge
@@ -190,12 +191,13 @@ class FormenSchreiber:
         kind = str(innen.get("form") or "rechteck").casefold()
         rand = daten.get("rand") if isinstance(daten.get("rand"), dict) else None
         voll = daten.get("fuell") if "fuell" in daten else ({"art": "farbe", "farbe": innen["fuell"]} if innen.get("fuell") else {})
-        offen = kind == "linie" or bool(innen.get("offen"))
+        offen = kind == "linie" or katalog_linie(kind) or bool(innen.get("offen"))
+        norm = katalog_norm(kind, innen.get("adj")) if katalog_zeichnet(kind, innen.get("adj")) else innen.get("pfad_norm")   # Katalogform: Umriss vom Kern
         stil = self._grafikstil({} if offen else voll, rand, str(innen.get("linie") or ""), float(innen.get("strich") or 0.0), lage, hinter, "", str(innen.get("pfeil") or ""))
         text = self._absaetze(str(innen.get("text") or ""), innen, True) if str(innen.get("text") or "").strip() else "<text:p/>"
         gemeinsam = f'draw:style-name="{stil}" draw:name="Form{nr}" {verankerung}{ort}'
-        if innen.get("pfad_norm"):
-            d = " ".join(o[0] + (" " + " ".join(str(int(round(float(v) * 10000))) for v in o[1:]) if len(o) > 1 else "") for o in innen["pfad_norm"])
+        if norm:
+            d = " ".join(o[0] + (" " + " ".join(str(int(round(float(v) * 10000))) for v in o[1:]) if len(o) > 1 else "") for o in norm)
             return f'<draw:path {gemeinsam} {masse} svg:viewBox="0 0 10000 10000" svg:d="{d}">{text}{beschr}</draw:path>'
         if kind == "rechteck":
             return f'<draw:rect {gemeinsam} {masse}>{text}{beschr}</draw:rect>'

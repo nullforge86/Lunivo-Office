@@ -21,7 +21,7 @@ class TextToolsForm:
             self.ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
 
     def galerie_ttFormstile(self):
-        """Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und das Menü mit allen 42 Formstilen."""
+        """Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und die Klappe der Formstile (Stile einer Themenfarbe, darunter die Farbpunkte)."""
         kacheln = []
         for k in FORMSTIL_KACHELN:
             pm = QPixmap(QSize(52, 36)); pm.fill(QColor(Farbe.PAPIER))

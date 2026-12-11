@@ -3,21 +3,22 @@
     b = editor.kopffuss()                 # der Bearbeiter des Editors (wird beim ersten Aufruf angelegt)
     b.starte("kopf")                      # oder "fuss"; ``b.aktiv``, ``b.beende()``, ``b.wechseln()``, ``b.abschnitt_springen(+1)``
 
-Gespeichert wird in der Seiteneinrichtung des Abschnitts; die Seite wird nicht anders gezeichnet. Über Kopf- und Fußbereich des Blattes liegen zwei
-randlose Textfelder mit gestricheltem Rahmen, dazu Linie und Etikett; am aktiven Bereich hängen die Leiste mit den Seitenzahl-Knöpfen und das
-Absatz-Symbol. Esc oder Doppelklick in den Text beenden.
+Geschrieben wird über das Framework direkt in die Seiteneinrichtung des Abschnitts (``writer.funktionen.ansicht.kopffusstext_*``): Tasten und Maus
+der Dokumentansicht gehen dorthin, Text, Schreibmarke und Markierung zeichnet der Kern auf das Blatt, jede Änderung ist ein Schritt für
+Rückgängig. Über Kopf- und Fußbereich liegen nur Bedienhilfen: gestrichelter Rahmen, Linie und Etikett; am aktiven Bereich hängen die Leiste mit
+den Seitenzahl-Knöpfen und das Absatz-Symbol. Esc oder Doppelklick in den Text beenden.
 
 Der Bearbeiter ist aus Bausteinen zusammengesetzt: ``lage.py`` (wo die Teile liegen), ``zeilenformat.py`` (Ausrichtung und Schrift der Zeile),
-``seitenzahl_aktionen.py`` (was die Leiste auslöst). Hier stehen Start, Ende, Laden und Speichern. Knöpfe, Klappen und Texte beschreibt
+``seitenzahl_aktionen.py`` (was die Leiste auslöst), ``bild_aktionen.py`` (Bilder der Zeile). Hier stehen Start, Ende und Bereichswechsel. Knöpfe, Klappen und Texte beschreibt
 ``writer.funktionen.kopffuss``."""
 from __future__ import annotations
 
-from PySide6.QtCore import QEvent, QObject, QTimer, Signal
+from PySide6.QtCore import QEvent, QObject, Qt, Signal
 from PySide6.QtWidgets import QToolTip
 
+from writer.funktionen import ansicht as AN
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.funktionen.kopffuss import blatttexte as T
-from vcl.oberflaeche.widgets.bausteine.abstaende import KOPFFUSS_SPEICHERN_MS
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.absatz_knopf import KopfFussAbsatzKnopf
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.bild_aktionen import BildAktionenTeil
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.etikett import KopfFussEtikett
@@ -26,11 +27,10 @@ from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.kopffuss_leiste import Kop
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.lage import LageTeil
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.linie import KopfFussLinie
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.seitenzahl_aktionen import SeitenzahlAktionenTeil
-from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.verlauf import VerlaufTeil
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss.zeilenformat import ZeilenformatTeil
 
 
-class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, BildAktionenTeil, VerlaufTeil, QObject):
+class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, BildAktionenTeil, QObject):
     """Bearbeiten der Kopf- und Fußzeile direkt auf der Seite."""
     gestartet = Signal()
     beendet = Signal()
@@ -40,24 +40,20 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         super().__init__(editor)
         self.ed = editor
         self.aktiv = False
-        self.im_feld = False                                    # die Schreibmarke steht im Kopf-/Fußfeld
         self.zone = T.ZONE_VORGABE
         self.blatt = 0
         self.felder, self.linien, self.etiketten = {}, {}, {}
         self.leiste = self.absatz = None
-        self._abbilder = {}                                     # Id eines Bildes der Zeile → sein Abbild über den Feldern
-        self._abbild_stand = None                               # wofür die Abbilder zuletzt gelegt wurden (Stand des Dokuments, Zoom, Blatt)
-        self._laedt = False
-        self._verlauf_beginnen()
-        self._zeit = QTimer(self)
-        self._zeit.setSingleShot(True)
-        self._zeit.setInterval(KOPFFUSS_SPEICHERN_MS)
-        self._zeit.timeout.connect(self.speichern)
         editor.ansicht.installEventFilter(self)
 
     @property
+    def im_feld(self) -> bool:
+        """Wahr, solange die Schreibmarke in der Kopf- oder Fußzeile steht (dann wirken die Start-Werkzeuge auf die Zeile)."""
+        return self.aktiv and AN.kopffusstext_laufend(self.ed.kennung) is not None
+
+    @property
     def feld(self) -> KopfFussFeld | None:
-        """Das Feld des aktiven Bereichs (``zone``); ``None``, solange noch nie gestartet."""
+        """Der Rahmen des aktiven Bereichs (``zone``); ``None``, solange noch nie gestartet."""
         return self.felder.get(self.zone)
 
     def _teile(self) -> list:
@@ -66,14 +62,10 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         return [w for w in teile if w is not None]
 
     def _teile_bauen(self) -> None:
-        """Felder und Linien anlegen."""
+        """Rahmen, Linien und Etiketten anlegen."""
         flaeche = self.ed.ansicht
         for z in T.ZONEN:
-            f = self.felder[z] = KopfFussFeld(flaeche, z)
-            f.schliessen.connect(self.beende)
-            f.textChanged.connect(self._geaendert)
-            f.fokus.connect(self._fokus)
-            f.document().undoCommandAdded.connect(lambda z=z: self._text_gemerkt(z))
+            self.felder[z] = KopfFussFeld(flaeche, z)
             self.linien[z] = KopfFussLinie(flaeche)
             self.etiketten[z] = KopfFussEtikett(T.ZONENNAMEN[z], flaeche)
         self.leiste = KopfFussLeiste(flaeche, self)
@@ -85,45 +77,48 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         ed = self.ed
         if ed.web:                                              # die Webansicht hat keine Blätter und damit keinen Kopf- und Fußbereich
             return False
-        if self.aktiv:
-            self.speichern()
         self.zone = zone if zone in T.ZONEN else T.ZONE_VORGABE
         self.blatt = self._cursor_blatt() if blatt is None else blatt
         if not self.felder:
             self._teile_bauen()
         war_aktiv, self.aktiv = self.aktiv, True
-        self.im_feld = True
-        ed.ansicht.marke_folgen = False                         # beim Speichern rollt die Ansicht nicht zur Schreibmarke im Text zurück
+        ed.ansicht.marke_folgen = False                         # die Ansicht rollt nicht zur Schreibmarke im Text zurück
         if not war_aktiv:
             self.absatz.ausgeblendet = False
+        self._schreiben()
         self._laden()
         self._platzieren()
         for w in self._teile():
             w.setVisible(not (w is self.absatz and self.absatz.ausgeblendet))
             w.raise_()
         self._ins_bild_holen()
-        self.feld.setFocus()
         if not war_aktiv:
             self.gestartet.emit()
         return True
 
+    def _schreiben(self) -> None:
+        """Die Schreibmarke ans Ende der Zeile des aktiven Bereichs; Tasten und Maus der Ansicht gehen dorthin."""
+        ed = self.ed
+        if AN.kopffusstext_beginnen(ed.kennung, self.blatt, self.zone):
+            ed.ansicht.setFocus()
+            ed.ansicht.nach_bewegung()
+
     def beende(self) -> None:
-        """Bearbeitung speichern und beenden."""
+        """Bearbeitung beenden."""
         if not self.aktiv:
             return
-        self.speichern()
         self.aktiv = False
-        self.im_feld = False
         self.ed.ansicht.marke_folgen = True
+        if AN.kopffusstext_laufend(self.ed.kennung) is not None:
+            self.ed.ansicht.objekttext_beenden()
         for w in self._teile():
             w.hide()
-        self._bilder_verbergen()
         self.ed.ansicht.update()
         self.ed.fokus_setzen()
         self.beendet.emit()
 
     def wechseln(self) -> None:
-        """Zwischen Kopf- und Fußzeile springen: die Schreibmarke geht ins andere Feld, Leiste und Absatz-Symbol ziehen mit."""
+        """Zwischen Kopf- und Fußzeile springen: die Schreibmarke geht in die andere Zeile, Leiste und Absatz-Symbol ziehen mit."""
         if self.aktiv:
             self.starte(next(z for z in T.ZONEN if z != self.zone), self.blatt)
 
@@ -136,24 +131,21 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         absatz = _bearbeiten.dok_abschnitt_erster_absatz(ed.kennung, ziel)
         if absatz is None:
             return False
-        self.speichern()
+        ed.ansicht.objekttext_beenden()                         # das Blatt folgt der Schreibmarke im Text
         _bearbeiten.auswahl_setzen(ed.kennung, (absatz, 0), (absatz, 0))
         ed.ansicht.nach_bewegung()
         if self.aktiv:
             self.starte(self.zone)
         return True
 
-    def _fokus(self, zone: str) -> None:
-        """Klick oder Schreibmarke im anderen Bereich: er wird der aktive, Leiste und Absatz-Symbol ziehen dorthin."""
-        if self.aktiv:
-            self.im_feld = True
-        if not self.aktiv or self._laedt or zone == self.zone:
-            return
-        self.zone = zone
-        self._leiste_laden(self.ed.abschnitt_seite())
+    def _bereich_waehlen(self, zone: str, blatt: int) -> None:
+        """Klick in den anderen Bereich oder auf ein anderes Blatt: er wird der aktive, Leiste und Absatz-Symbol ziehen dorthin."""
+        self.zone, self.blatt = zone, blatt
+        AN.kopffusstext_beginnen(self.ed.kennung, blatt, zone)
+        self._laden()
         self._platzieren()
 
-    # ---- Seite und Text -------------------------------------------------------------------------------------------------------------------
+    # ---- Seite und Zeile ------------------------------------------------------------------------------------------------------------------
     def _cursor_blatt(self) -> int:
         """Blatt der Schreibmarke."""
         try:
@@ -176,19 +168,10 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         return getattr(seite, self._feldname(zone))
 
     def _laden(self) -> None:
-        """Beide Felder (Kopf und Fuß) des bearbeiteten Blattes füllen."""
-        self._textschritte_verwerfen()
+        """Etiketten und Leiste zum bearbeiteten Blatt."""
         seite = self.ed.abschnitt_seite()
-        kopf, fuss, nummer, kopf_ausrichtung, fuss_ausrichtung = self._blatt_zeilen()
-        zahlen = {T.FELD_SEITE: nummer, T.FELD_SEITEN: str(max(1, int(self.ed.seitenanzahl or 1)))}
-        for z, feldname, ausrichtung in zip(T.ZONEN, (kopf, fuss), (kopf_ausrichtung, fuss_ausrichtung)):
-            zeile = getattr(seite, feldname)
-            self._laedt = True
-            self.felder[z].felder_setzen(zeile.text, zahlen)
-            self._laedt = False
-            self._ausrichten(z, ausrichtung)
-            self._basis_anwenden(z, zeile)
-            self.felder[z].document().clearUndoRedoStacks()
+        kopf, fuss, _nummer, _ak, _af = self._blatt_zeilen()
+        for z, feldname in zip(T.ZONEN, (kopf, fuss)):
             self.etiketten[z].text_setzen(T.etikett(z, bool(seite.diff_even), feldname))
         self._leiste_laden(seite)
 
@@ -196,63 +179,36 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
         """Die Leiste zeigt die Knöpfe, die zur aktiven Zeile passen: mit oder ohne Seitenzahl."""
         self.leiste.zahl_zeigen(T.MARKE_SEITENZAHL in self.hf(seite).text)
 
-    def _geaendert(self) -> None:
-        """Eingabe vormerken."""
-        if not self._laedt and self.aktiv:
-            self._zeit.start()
-
-    def speichern(self) -> None:
-        """Den Text der Felder in die Seiteneinrichtung des Abschnitts schreiben (sofort; beim Tippen nach kurzer Pause)."""
-        self._zeit.stop()
-        if not self.aktiv or not self.felder:
-            return
-        seite = self.ed.abschnitt_seite()
-        geaendert = False
-        for z in T.ZONEN:
-            feldname = self._feldname(z)
-            zeile = getattr(seite, feldname)
-            text = self.felder[z].text_lesen().strip("\n")
-            if text != zeile.text:
-                setattr(seite, feldname, zeile.kopie(text))
-                geaendert = True
-        if geaendert:
-            self.ed.seiteneinrichtung_geaendert(seite)
-            self._leiste_laden(seite)
-            self._platzieren()
-
-    def aendern(self, aendere, neu_laden: bool = True) -> None:
-        """``aendere(seite)`` auf die Einrichtung des aktuellen Abschnitts anwenden und speichern; danach die Felder neu füllen."""
-        self.speichern()
+    def aendern(self, aendere) -> None:
+        """``aendere(seite)`` auf die Einrichtung des aktuellen Abschnitts anwenden (ein Schritt für Rückgängig); danach Etiketten und Leiste neu."""
         seite = self.ed.abschnitt_seite()
         if aendere(seite) is False:
             return
         self.ed.seiteneinrichtung_geaendert(seite)
-        if self.aktiv and neu_laden:
+        if self.aktiv:
             self._laden()
             self._platzieren()
 
+    def text_einfuegen(self, text: str) -> None:
+        """Text (z. B. das Datum) an die Schreibmarke der Zeile setzen, die gerade bearbeitet wird; Felder in ihrer Schreibweise ({PAGE} …)
+        werden Felder der Zeile."""
+        if not self.aktiv:
+            return
+        if not self.im_feld:
+            self._schreiben()
+        self.ed.ansicht.einfuegen(text)
+        self.ed.ansicht.setFocus()
+        self._leiste_laden(self.ed.abschnitt_seite())
+
     def tabstopp_einfuegen(self, marke: str) -> None:
         """Den Ausrichtungstabstopp ``marke`` an die Schreibmarke der Zeile setzen."""
-        if self.aktiv:
-            self.feld.an_marke_einfuegen(T.TABULATOR, marke.strip("{}"))
-            self.feld.setFocus()
-            self.speichern()
-
-    def text_einfuegen(self, text: str) -> None:
-        """Text (z. B. das Datum) an die Schreibmarke der Zeile setzen, die gerade bearbeitet wird."""
-        if self.aktiv:
-            self.feld.an_marke_einfuegen(text)
-            self.feld.setFocus()
-            self.speichern()
+        self.text_einfuegen("{" + marke.strip("{}") + "}")
 
     def seitennummer_an_marke(self) -> None:
         """Die Seitennummer als Feld an die Schreibmarke der Zeile setzen."""
-        if self.aktiv:
-            self.feld.an_marke_einfuegen(self._blatt_zeilen()[2], T.FELD_SEITE)
-            self.feld.setFocus()
-            self.speichern()
+        self.text_einfuegen("{" + T.FELD_SEITE + "}")
 
-    # ---- Maus in der Ansicht ----------------------------------------------------------------------------------------------------------------
+    # ---- Maus und Tasten in der Ansicht -----------------------------------------------------------------------------------------------------
     def eventFilter(self, o, e) -> bool:
         """Fängt Ereignisse der überwachten Objekte ab."""
         try:
@@ -261,8 +217,13 @@ class KopfFussBearbeiter(LageTeil, ZeilenformatTeil, SeitenzahlAktionenTeil, Bil
             art = e.type()
             if self.aktiv and art in (QEvent.Resize, QEvent.Paint):
                 self._platzieren()
-            elif self.aktiv and art == QEvent.MouseButtonPress:
-                self.im_feld = False                            # Klick ins Dokument: die Werkzeuge wirken wieder auf den Text
+            elif self.aktiv and art == QEvent.KeyPress and e.key() == Qt.Key_Escape and self.im_feld:
+                self.beende()
+                return True
+            elif self.aktiv and art == QEvent.MouseButtonPress and e.button() == Qt.LeftButton:
+                ziel = self._zone_bei(e.position())             # Klick in einen Kopf- oder Fußbereich: dort schreiben (die Ansicht setzt die Marke)
+                if ziel is not None and (ziel != (self.zone, self.blatt) or not self.im_feld):
+                    self._bereich_waehlen(*ziel)
             elif art == QEvent.ToolTip and not self.ed.web:
                 ziel = self._zone_bei(e.pos())
                 if ziel is not None:                            # über dem Kopf- oder Fußbereich: sagen, wie man ihn bearbeitet

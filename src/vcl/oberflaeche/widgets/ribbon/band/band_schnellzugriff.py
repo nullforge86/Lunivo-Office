@@ -14,7 +14,7 @@ from vcl.oberflaeche.widgets.ribbon.band.band_bausteine import _mit_kuerzel
 class BandSchnellzugriffBaustein:
     """Baut die Schnellzugriffsleiste und ihre KI-Aktionsknöpfe."""
 
-    SCHNELL = [("oeffnen", "Öffnen", "oeffnen"), ("vorlage", "Neu aus Vorlage", "neuAusVorlage"), ("speichern", "Speichern", "speichern"),
+    SCHNELL = [("house", "Lunivo Nexus", "dashboard"), ("oeffnen", "Öffnen", "oeffnen"), ("vorlage", "Neu aus Vorlage", "neuAusVorlage"), ("speichern", "Speichern", "speichern"),
                ("pdf", "Als PDF exportieren", "speichernPdf"), ("drucken", "Drucken", "drucken"),
                ("vorschau", "Druckvorschau", "vorschau"), ("zurueck", "Rückgängig", "rueckgaengig"),
                ("vor", "Wiederholen", "wiederholen")]

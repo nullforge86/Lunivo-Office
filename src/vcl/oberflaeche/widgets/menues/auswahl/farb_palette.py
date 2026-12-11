@@ -1,10 +1,10 @@
 """Farb palette: aus ``vcl.oberflaeche.widgets.menues.dropdown.farbpalette`` herausgelöst."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.interaktion import haken_haken, knopf_knopf as knopf
-from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
-from PySide6.QtCore import Signal
+from vcl.oberflaeche.widgets.bausteine.zustaende import anwenden, reihe as _reihe, spalte as _spalte
+from PySide6.QtCore import QSize, Qt, Signal
 from PySide6.QtGui import QColor, QIcon, QPixmap
-from PySide6.QtWidgets import QLabel, QLayout, QWidget
+from PySide6.QtWidgets import QFrame, QLabel, QLayout, QScrollArea, QWidget
 from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_stil, trennlinie
 import vcl.oberflaeche.widgets.bausteine.farben as F
 from vcl.oberflaeche.widgets.bausteine.zustaende import kachel_gitter
@@ -52,13 +52,15 @@ class FarbPalette(MenueListe):
         wid = QWidget()
         v = _spalte("panel", wid)
         self._keine_haken = None
+        self._zeilen: dict[str, QWidget] = {}                  # Knopfzeilen, die im Einheitsmaß paarweise nebeneinander rücken
+        self._farbgitter: list[QLayout] = []                  # Farbfelder, die im Einheitsmaß die Breite füllen
         if keine_text and keine_haken is not None:
             self._keine_haken = haken_haken("standard", keine_text, an=keine_haken, aktion=lambda _an: self.waehle(None))
             v.addWidget(self._keine_haken)
         elif keine_text:
             keine = knopf("standard", keine_text, ohne_rand=True); keine.setProperty("listenzeile", True)
             keine.setIcon(self._keine_symbol()); keine.clicked.connect(lambda: self.waehle(None))
-            v.addWidget(keine)
+            v.addWidget(keine); self._zeilen["keine"] = keine
         if raster:
             v.addLayout(self._raster([list(zeile) for zeile in raster]))
             v.addWidget(trennlinie())
@@ -71,10 +73,12 @@ class FarbPalette(MenueListe):
             v.addLayout(self._raster([list(F.STANDARD_FARBEN)]))
         if verlauf: # „Graduelle Füllung“ wie in der Vorlage: dieselben Farben als Verläufe
             v.addWidget(self._titel_zeile(verlauf_titel))
-            v.addLayout(kachel_gitter([_VerlaufKachel(self, farbe) for farbe in F.STANDARD_FARBEN], len(F.STANDARD_FARBEN), abstand=ABSTAND_ENG, oben_links=True))
+            g = kachel_gitter([_VerlaufKachel(self, farbe) for farbe in F.STANDARD_FARBEN], len(F.STANDARD_FARBEN), abstand=ABSTAND_ENG, oben_links=True)
+            v.addLayout(g); self._farbgitter.append(g)
         for titel_reihe, kacheln in (reihen or []):        # weitere Kachelreihen im Stil der Palette: (Titel, [(Schlüssel, Bild, Tipp)])
             v.addWidget(self._titel_zeile(titel_reihe))
-            v.addLayout(kachel_gitter([_BildKachel(self, schl, bild, tipp) for schl, bild, tipp in kacheln], max(1, len(kacheln)), abstand=ABSTAND_ENG, oben_links=True))
+            g = kachel_gitter([_BildKachel(self, schl, bild, tipp) for schl, bild, tipp in kacheln], max(1, len(kacheln)), abstand=ABSTAND_ENG, oben_links=True)
+            v.addLayout(g); self._farbgitter.append(g)
         letzte = F.zuletzt_laden() if zuletzt else []
         if letzte:
             v.addWidget(self._titel_zeile("Zuletzt benutzt"))
@@ -82,15 +86,15 @@ class FarbPalette(MenueListe):
         if automatisch:                                    # „Automatisch“ mit schwarzem Feld (Vorlage: Füllung)
             auto = knopf("standard", automatisch, ohne_rand=True); auto.setProperty("listenzeile", True)
             pm = QPixmap(14, 14); pm.fill(QColor(Farbe.SCHWARZ)); auto.setIcon(QIcon(pm)); auto.clicked.connect(lambda: self.waehle(QColor(Farbe.SCHWARZ)))
-            v.addWidget(auto)
+            v.addWidget(auto); self._zeilen["auto"] = auto
         if weitere:
             mehr = knopf("standard", weitere_text, ohne_rand=True); mehr.setProperty("listenzeile", True); mehr.setIcon(symbole.symbolbild("palette", ICON_KLEIN))
             mehr.clicked.connect(self._weitere)
-            v.addWidget(mehr)
+            v.addWidget(mehr); self._zeilen["mehr"] = mehr
             if _pipette_aktiv and pipette:
                 pip = knopf("standard", "Pipette", ohne_rand=True); pip.setProperty("listenzeile", True); pip.setIcon(symbole.symbolbild("pipette", ICON_KLEIN))
                 pip.clicked.connect(self._pipette)
-                v.addWidget(pip)
+                v.addWidget(pip); self._zeilen["pipette"] = pip
         self._spalte = v
         self.widget(wid)
 
@@ -125,7 +129,63 @@ class FarbPalette(MenueListe):
         for z, zeile in enumerate(zeilen):
             for s, farbe in enumerate(zeile):
                 g.addWidget(_Kachel(self, farbe), z, s)
+        self._farbgitter.append(g)
         return g
+
+    def einheitsmass(self) -> QSize:
+        """Klappe im Dokument mit Einheitsmaß: „Keine Farbe“/„Automatisch“ und „Weitere Farben“/„Pipette“ stehen je nebeneinander, wenn sie
+        in die Breite passen; ist die Palette höher als ihr Platz, rollt sie (die Einträge darunter bleiben stehen); die Farbfelder füllen
+        die Breite (ihre Höhe bleibt); der Inhalt steht oben."""
+        innen = self.einheit_innen()
+        m = self._spalte.contentsMargins()
+        rollen = QScrollArea()
+        rollbalken = rollen.verticalScrollBar().sizeHint().width()
+        frei = innen.width() - m.left() - m.right()
+        for erste, zweite in (("keine", "auto"), ("mehr", "pipette")):
+            self._nebeneinander(self._zeilen.get(erste), self._zeilen.get(zweite), frei - rollbalken)
+        rollt = self._spalte.totalMinimumSize().height() > innen.height()
+        if rollt:
+            frei -= rollbalken
+        for g in self._farbgitter:
+            n = max(1, g.columnCount())
+            breite = (frei - (n - 1) * g.horizontalSpacing()) // n
+            for i in range(g.count()):
+                w = g.itemAt(i).widget()
+                if w is not None:
+                    w.setFixedWidth(breite)
+        if rollt:
+            self._rollbar(rollen)
+        self._spalte.addStretch(1)
+        return super().einheitsmass()
+
+    def _rollbar(self, rollen: QScrollArea) -> None:
+        """Den Inhalt der Palette in die rollende Fläche ``rollen`` legen; sie füllt den Platz der Palette."""
+        v = self._spalte
+        inhalt = QWidget()
+        iv = _spalte("panel", inhalt)
+        for it, *_stelle in v.leeren():
+            if it.widget() is not None:
+                iv.addWidget(it.widget())
+            elif it.layout() is not None:
+                iv.addLayout(it.layout())
+            else:
+                iv.addItem(it)
+        anwenden(v, "kein")
+        rollen.setWidget(inhalt); rollen.setWidgetResizable(True); rollen.setFrameShape(QFrame.NoFrame)
+        rollen.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        v.addWidget(rollen)
+        self._spalte = iv
+
+    def _nebeneinander(self, a: QWidget | None, b: QWidget | None, frei: int) -> None:
+        """Zwei Knopfzeilen gleich breit nebeneinander an die Stelle der ersten, wenn beide zusammen in die Breite ``frei`` passen."""
+        if a is None or b is None or a.sizeHint().width() + b.sizeHint().width() + self._spalte.spacing() > frei:
+            return
+        v = self._spalte
+        i = v.indexOf(a)
+        v.removeWidget(a); v.removeWidget(b)
+        r = _reihe("standard")
+        r.addWidget(a, 1); r.addWidget(b, 1)
+        v.insertLayout(i, r)
 
     def waehle(self, farbe: QColor | None) -> None:
         """Farbe übernehmen: merken, melden, Popup schließen."""

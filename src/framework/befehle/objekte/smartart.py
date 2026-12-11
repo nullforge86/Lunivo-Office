@@ -18,6 +18,7 @@ def katalog() -> SmartArtKatalog:
         layouts=tuple(modell.LAYOUTS),
         galerie=tuple(SmartArtLayout(e["schluessel"], e["name"], e["beschreibung"], e["muster"]) for e in modell.LAYOUT_KATALOG),
         farben=MappingProxyType({n: tuple(f) for n, f in modell.FARBEN.items()}),
+        mehrfarbig=tuple(modell.MEHRFARBIG),
         muster=MappingProxyType(dict(modell.MUSTER)),
         anzeigenamen=MappingProxyType(dict(modell.ANZEIGENAMEN)),
         beschreibungen=MappingProxyType(dict(modell.BESCHREIBUNGEN)),

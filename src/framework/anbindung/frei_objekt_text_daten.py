@@ -54,6 +54,11 @@ def laeufe_zusammen(laeufe: Sequence[Mapping]) -> Sequence[Mapping]:
     return fest(_k.laeufe_zusammen(laeufe))
 
 
+def laeufe_formatieren(laeufe: Sequence[Mapping], von: int, bis: int, aenderung: Mapping) -> Sequence[Mapping]:
+    """Zeichenformat auf den Ausschnitt ``[von, bis)`` des Gesamttextes legen; ``None`` streicht die Angabe aus den Läufen."""
+    return fest(_k.laeufe_formatieren([dict(r) for r in laeufe], von, bis, dict(aenderung)))
+
+
 @cache
 def ss() -> int:
     """Faktor, in dem Objekte gezeichnet werden (doppelte Auflösung: scharf auch bei Zoom)."""

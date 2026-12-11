@@ -35,7 +35,7 @@ class BearbeitenBaustein:
             t = QApplication.clipboard().text()
             kf = e._kf()
             if t and kf is not None:
-                kf.feld.insertPlainText(t)
+                kf.text_einfuegen(t)
             elif t:
                 e.text_einfuegen(t)
 
@@ -109,11 +109,11 @@ class BearbeitenBaustein:
 
 
     def mini_zeigen(self, ed, pos, rechtsklick: bool = False, menue=None):
-        """Mini-Leiste an der Stelle zeigen."""
+        """Mini-Leiste an der Stelle zeigen; ``ed`` None: das Rechtsklickmenü ist zu (``MiniLeiste.menue_zu``)."""
         if getattr(self, "_mini", None) is None:
             self._mini = MiniLeiste(self)
         if ed is None:
-            self._mini.hide()
+            self._mini.menue_zu()
         else:
             self._mini.zeigen(ed, pos, rechtsklick, menue)
 

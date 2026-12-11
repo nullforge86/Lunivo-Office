@@ -61,6 +61,11 @@ def dok_standardformat(kennung):
     return _eigen(_befehle.abbild_standardformat(kennung))
 
 
+def dok_designschriften(kennung):
+    """Die Schriften des Dokumentdesigns: (Überschriften, Textkörper)."""
+    return _eigen(_befehle.abbild_designschriften(kennung))
+
+
 def dok_vorlage_vorhanden(kennung, name):
     """Wahr, wenn die Formatvorlage existiert."""
     return _eigen(_befehle.abbild_vorlage_vorhanden(kennung, name))

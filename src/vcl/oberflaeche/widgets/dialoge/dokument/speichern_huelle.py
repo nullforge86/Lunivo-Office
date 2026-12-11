@@ -1,15 +1,15 @@
 """Speichern-Fenster, Fensterhülle: eigener Rahmen ohne Titelbalken des Desktops, Kopfzeile mit Vergrößern/Schließen, Verschieben und Größe ziehen.
 
+Die Knöpfe oben rechts sind dieselben Systemknöpfe wie im Hauptfenster (``Fensterpunkte``: Reihenfolge und Bilder aus dem Fensterthema).
 Als Mischklasse vor ``QDialog`` gestellt: ``class X(FensterHuelle, QDialog)``. Die Hülle kennt nur das Fenster, nicht dessen Inhalt."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import QEvent, Qt
 
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_KLEIN, GROESSE_FENSTER_SPEICHERN, HOEHE_KNOPF_GROSS
 from vcl.oberflaeche.widgets.bausteine.farben import grundschrift
-from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
+from vcl.oberflaeche.widgets.bausteine.rahmen import Fensterpunkte
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe
-from vcl.oberflaeche.widgets.dialoge.dokument.speichern_leiste import symbol, werkzeug_knopf
 
 
 class FensterHuelle:
@@ -26,17 +26,19 @@ class FensterHuelle:
         self.resize(*GROESSE_FENSTER_SPEICHERN)
 
     def huelle_kopfzeile(self, maximieren: bool = True):
-        """Rechts oben: Vergrößern (wenn ``maximieren``) und Schließen."""
+        """Rechts oben die Systemknöpfe: Vergrößern (wenn ``maximieren``) und Schließen."""
         kopf = reihe("eng")
         kopf.addStretch(1)
-        if maximieren:
-            kopf.addWidget(werkzeug_knopf(symbol("maximize"), _t("speichern.maximieren"), self._maximieren))
-        kopf.addWidget(werkzeug_knopf(symbol("x"), _t("speichern.schliessen"), self.reject))
+        self.fensterpunkte = Fensterpunkte(self, ("maximize", "close") if maximieren else ("close",))
+        self.fensterpunkte.setFixedHeight(HOEHE_KNOPF_GROSS)
+        kopf.addWidget(self.fensterpunkte)
         return kopf
 
-    def _maximieren(self) -> None:
-        """Fenster maximieren oder wiederherstellen."""
-        self.showNormal() if self.isMaximized() else self.showMaximized()
+    def changeEvent(self, ev) -> None:
+        """Knöpfe neu zeichnen, wenn sich Aktivierung oder Fensterzustand ändern (das Thema zeichnet sie je Zustand anders)."""
+        super().changeEvent(ev)
+        if ev.type() in (QEvent.ActivationChange, QEvent.WindowStateChange) and hasattr(self, "fensterpunkte"):
+            self.fensterpunkte.update()
 
     def _rand_an(self, pos) -> Qt.Edges:
         """Welche Fensterränder liegen unter der Maus (zum Ziehen der Größe)?"""

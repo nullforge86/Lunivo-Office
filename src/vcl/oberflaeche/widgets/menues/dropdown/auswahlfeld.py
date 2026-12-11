@@ -4,7 +4,7 @@ from PySide6.QtCore import QPoint, QSize, Qt
 from PySide6.QtWidgets import QComboBox, QStyle, QStyledItemDelegate, QStyleOptionComboBox, QStylePainter, QStyleOptionViewItem
 from vcl.oberflaeche.widgets.bausteine.abstaende import QWIDGETSIZE_MAX
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_GROSS, ABSTAND_KLEIN, ABSTAND_MITTEL, DROPDOWN_HOEHE, DROPDOWN_MIN_ZEICHEN, DROPDOWN_ZEILE_PAD_V
-from vcl.oberflaeche.widgets.menues.dropdown.auswahlfeld_hilfen import MAX_ZEILEN, popup_begrenzen
+from vcl.oberflaeche.widgets.menues.dropdown.auswahlfeld_hilfen import MAX_ZEILEN, klappliste_runden, oeffnendes_loslassen_sperren, popup_begrenzen
 from vcl.oberflaeche.widgets.menues.dropdown.feldlaenge import _Feldlaenge
 from vcl.oberflaeche.widgets.menues.dropdown.menue_liste import MenueListe
 
@@ -70,6 +70,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
         self.setMinimumContentsLength(min_zeichen)
         self.setMaxVisibleItems(MAX_ZEILEN)
         self.setItemDelegate(_KuerzDelegate(self))
+        klappliste_runden(self)                               # Klappliste mit runden Ecken wie die Menüs
 
     def als_menue_nach_oben(self, an: bool = True, zusatz=None) -> None:
         """Statt der Liste eine MenueListe über dem Feld anzeigen."""
@@ -115,6 +116,7 @@ class Auswahlfeld(_Feldlaenge, QComboBox):
 
         super().showPopup()
         popup_begrenzen(self, self._popup_min)
+        oeffnendes_loslassen_sperren(self)
 
     def hidePopup(self) -> None:
         """Liste schließen."""

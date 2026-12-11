@@ -9,10 +9,10 @@ from core.formatierung.fuellung import muster_an as _k_muster_an
 from framework.schnittstellen.datentypen import fest
 
 
-@cache
-def gruppen_abstand() -> int:
-    """Abstand zwischen Formgruppen."""
-    return fest(_k.GRUPPEN_ABSTAND)
+def gruppe_masse(kinder: Sequence[Mapping[str, float | str]]) -> tuple[float, float]:
+    """Breite und Höhe einer Formgruppe im Text (Formen nebeneinander, wie der Kern sie zeichnet)."""
+    b, h, _lagen = _k.gruppe_lage([dict(k) for k in kinder])
+    return float(b), float(h)
 
 
 @cache

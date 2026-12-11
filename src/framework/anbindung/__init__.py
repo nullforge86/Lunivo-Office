@@ -15,17 +15,19 @@ from .dokument import aufzaehlungen, listen_ebenen
 from .einfuegen_hilfen import wordart_vorlagen
 from .felder_text_kern import ohne_schalter
 from .formatwerte import abstaende, einzuege, richtung, schrift, standard_familie, tabfuellung, tabstopps, zeilenabstand
-from .formen_daten import (fo_schluessel, form_daten, form_daten_setzen, gruppen_abstand, kette_glieder, muster_an, standard, verknuepfbar,
-    vorlagen as vorlagen_aus_formen_daten)
+from .formen_daten import (fo_schluessel, form_daten, form_daten_setzen, gruppe_masse, kette_glieder, muster_an, standard,
+    verknuepfbar, vorlagen as vorlagen_aus_formen_daten)
 from .formen_stile_daten import spalten, zeilen
 from .freiform import (freiform_aus_ops, freiform_geschlossen, freiform_ops, freiform_innen, freiform_kantenabstand, freiform_loeschen, freiform_name, freiform_punkt_einfuegen, freiform_rollen,
     freiform_typen, freiform_verschieben)
 from .freie_bilder_daten import max_bildpunkte, rechteck, schema, text_gerade
-from .frei_objekt_text_daten import (arten, form_standard, gedreht, laeufe_ab, laeufe_zusammen, ss, standard_mass, text_arten, textfeld_fuell, textfeld_rand)
+from .frei_objekt_text_daten import (arten, form_standard, gedreht, laeufe_ab, laeufe_formatieren, laeufe_zusammen, ss, standard_mass, text_arten,
+    textfeld_fuell, textfeld_rand)
 from .fund import (Fund, Verdraengter, abstimmen, autokorrigiere, einsetzen, finde_probleme, loesen, markieren, thema_aufnehmen, uebernimm_schreibweise,
     verschieben, wort_bekannt, wort_muster)
 from .geometrie import blatt_abstand_px
-from .grundformen import formen as formen_aus_grundformen
+from .grundformen import (formenkatalog, formenkatalog_anpassung, formenkatalog_linie, formenkatalog_pfad,
+    formenkatalog_vereinigt)
 from .inkrement import lohnt, pruefbereich, schmutz_abbilden
 from .ki_markdown import hat_struktur, markdown_bloecke, normalisieren
 from .linie_daten import alle_seiten, linienbreiten, objekt_striche
@@ -63,13 +65,14 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "schalter", "dr
            "kombi_vorgabe", "namen", "typen_aus_diagrammtypen", "vorlagen_aus_diagrammtypen", "element_menue", "element_namen", "element_schalter",
            "element_stand", "element_waehlen", "elemente", "elemente_aufgeloest", "elemente_wirksam", "legenden_lagen", "standard_elemente",
            "aufzaehlungen", "listen_ebenen", "wordart_vorlagen", "ohne_schalter", "abstaende", "einzuege", "richtung", "schrift", "standard_familie",
-           "tabfuellung", "tabstopps", "zeilenabstand", "fo_schluessel", "form_daten", "form_daten_setzen", "gruppen_abstand", "kette_glieder",
+           "tabfuellung", "tabstopps", "zeilenabstand", "fo_schluessel", "form_daten", "form_daten_setzen", "gruppe_masse", "kette_glieder",
            "muster_an", "standard", "verknuepfbar", "vorlagen_aus_formen_daten", "spalten", "zeilen", "freiform_aus_ops", "freiform_geschlossen", "freiform_ops", "freiform_innen",
            "freiform_kantenabstand", "freiform_loeschen", "freiform_name", "freiform_punkt_einfuegen", "freiform_rollen", "freiform_typen",
            "freiform_verschieben", "max_bildpunkte", "rechteck", "schema",
-           "text_gerade", "arten", "form_standard", "gedreht", "laeufe_ab", "laeufe_zusammen", "ss", "standard_mass", "text_arten", "textfeld_fuell",
+           "text_gerade", "arten", "form_standard", "gedreht", "laeufe_ab", "laeufe_formatieren", "laeufe_zusammen", "ss", "standard_mass", "text_arten", "textfeld_fuell",
            "textfeld_rand", "Fund", "Verdraengter", "abstimmen", "autokorrigiere", "einsetzen", "finde_probleme", "loesen", "markieren",
-           "thema_aufnehmen", "uebernimm_schreibweise", "verschieben", "wort_bekannt", "wort_muster", "blatt_abstand_px", "formen_aus_grundformen",
+           "thema_aufnehmen", "uebernimm_schreibweise", "verschieben", "wort_bekannt", "wort_muster", "blatt_abstand_px", "formenkatalog", "formenkatalog_anpassung", "formenkatalog_linie", "formenkatalog_pfad",
+           "formenkatalog_vereinigt",
            "lohnt", "pruefbereich", "schmutz_abbilden", "hat_struktur", "markdown_bloecke", "normalisieren", "alle_seiten", "linienbreiten",
            "objekt_striche", "stile_aus_linien", "kopflinie_masse", "kopflinien","liste", "marke", "nummerierungen", "stile_aus_listen", "zeichen_filtern",
            "platzhalter_aus_listen_listen", "zeichen_der_aufzaehlung", "aufzaehlung", "ebene_aus", "ebenen", "glyphen", "ist_aufzaehlung",

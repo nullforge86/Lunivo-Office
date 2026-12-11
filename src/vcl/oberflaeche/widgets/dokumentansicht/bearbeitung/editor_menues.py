@@ -1,6 +1,7 @@
 """Rechtsklickmenü und Minileiste am Editor: was sich einsetzen lässt, Minileiste über der Auswahl, Kontextmenü an der Stelle."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.kontextmenues import menue_bauen, objektmenue_bauen
+from vcl.oberflaeche.widgets.menues.dropdown import menue_lage
 
 
 class MenueTeil:
@@ -28,7 +29,7 @@ class MenueTeil:
                 self.kontext_hook(m, self.schreibmarke())
         if callable(self.mini_hook) and not self.nur_lesen() and self.objekt_art() not in ("diagramm", "smartart"):     # dort gilt das Objektmenü, nicht die Textleiste
             self.mini_hook(self, pos, True, m.sizeHint())
-        m.exec(pos)
+        m.exec(menue_lage(pos, m.sizeHint()).topLeft())          # dieselbe Lage, nach der sich die Minileiste richtet
         m.deleteLater()
         if callable(self.mini_hook):
-            self.mini_hook(None, None)
+            self.mini_hook(None, None)                            # Menü zu: die Leiste geht mit, außer der Klick lag in ihr

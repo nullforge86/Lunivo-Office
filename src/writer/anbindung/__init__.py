@@ -19,17 +19,19 @@ from .dokument import aufzaehlungen, listen_ebenen
 from .einfuegen_hilfen import wordart_vorlagen
 from .felder_text_kern import ohne_schalter
 from .formatwerte import abstaende, einzuege, richtung, schrift, standard_familie, tabfuellung, tabstopps, zeilenabstand
-from .formen_daten import (fo_schluessel, form_daten, form_daten_setzen, gruppen_abstand, kette_glieder, muster_an, standard as standard_aus_formen_daten,
-    verknuepfbar, vorlagen as vorlagen_aus_formen_daten)
+from .formen_daten import (fo_schluessel, form_daten, form_daten_setzen, gruppe_masse, kette_glieder, muster_an,
+    standard as standard_aus_formen_daten, verknuepfbar, vorlagen as vorlagen_aus_formen_daten)
 from .formen_stile_daten import spalten, zeilen
 from .freiform import (freiform_aus_ops, freiform_geschlossen, freiform_ops, freiform_innen, freiform_kantenabstand, freiform_loeschen, freiform_name, freiform_punkt_einfuegen, freiform_rollen,
     freiform_typen, freiform_verschieben)
 from .freie_bilder_daten import max_bildpunkte, rechteck, schema, text_gerade
-from .frei_objekt_text_daten import (arten, form_standard, gedreht, laeufe_ab, laeufe_zusammen, ss, standard_mass, text_arten, textfeld_fuell, textfeld_rand)
+from .frei_objekt_text_daten import (arten, form_standard, gedreht, laeufe_ab, laeufe_formatieren, laeufe_zusammen, ss, standard_mass, text_arten,
+    textfeld_fuell, textfeld_rand)
 from .fund import (abstimmen, autokorrigiere, einsetzen, finde_probleme, fund as fund_aus_fund, gelernt, loesen, markieren, thema_aufnehmen,
     uebernimm_schreibweise, verschieben, wort_bekannt, wort_muster)
 from .geometrie import blatt_abstand_px
-from .grundformen import formen as formen_aus_grundformen
+from .grundformen import (formenkatalog, formenkatalog_anpassung, formenkatalog_linie, formenkatalog_pfad,
+    formenkatalog_vereinigt)
 from .inkrement import lohnt, pruefbereich, schmutz_abbilden
 from .ki_markdown import hat_struktur, markdown_bloecke, normalisieren
 from .kopffuss_menues import bild as bild_aus_kopffuss_menues, fuellzeichen as tabstopp_fuellzeichen, marken_muster, zone
@@ -74,9 +76,7 @@ from .zahlformat import typen as typen_aus_zahlformat, zahl_text
 from .zeichenzusatz import ausrichtungen, formen as formen_aus_zeichenzusatz, ruby_text, umschlossen_text, vorlagen as vorlagen_aus_zeichenzusatz
 from .zeichnen import (absaetze, betonung, bild, blase, blasen_verbindung, datei_symbol, deckblatt, deckblatt_grafik, diagramm, doppelt_durch, form, formel,
     linie as linie_aus_zeichnen, platzhalter as platzhalter_aus_zeichnen, rahmen, ruby, seitenrahmen as seitenrahmen_aus_zeichnen,
-    seitenrahmen_rechteck, smartart_baum, smartart_beginnen, smartart_format_von, smartart_gruppen, smartart_schrift,
-    smartart_schrift_uebernehmen, smartart_text, svg, text_mit_effekt, textfeld_bild, textfeld_blatt, textfeld_farbe, textfeld_freigeben,
-    textfeld_hoehe, textfeld_passt, textfeld_setzen, textfeld_zeilen, umschlossen, unterstrich, wasserzeichen, wordart, wordart_masse,
+    seitenrahmen_rechteck, smartart_groesse, smartart_knoten, smartart_zeichnung, svg, text_mit_effekt, textfeld_passt, umschlossen, unterstrich, wasserzeichen, wordart, wordart_bild, piktogramm, wordart_masse,
     wordart_objekt, wordart_stil)
 from .zusatz import ki_autor, kommentar_farbe, roemisch
 
@@ -90,13 +90,14 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zu
            "kombi_vorgabe", "namen", "typen_aus_diagrammtypen", "vorlagen_aus_diagrammtypen", "element_menue", "element_namen", "element_schalter",
            "element_stand", "element_waehlen", "elemente", "elemente_wirksam", "legenden_lagen", "standard_elemente", "aufzaehlungen",
            "listen_ebenen", "wordart_vorlagen", "ohne_schalter", "abstaende", "einzuege", "richtung", "schrift", "standard_familie", "tabfuellung",
-           "tabstopps", "zeilenabstand", "fo_schluessel", "form_daten", "form_daten_setzen", "gruppen_abstand", "kette_glieder", "muster_an",
+           "tabstopps", "zeilenabstand", "fo_schluessel", "form_daten", "form_daten_setzen", "gruppe_masse", "kette_glieder", "muster_an",
            "standard_aus_formen_daten", "verknuepfbar", "vorlagen_aus_formen_daten", "spalten", "zeilen", "freiform_aus_ops", "freiform_geschlossen", "freiform_ops", "freiform_innen",
            "freiform_kantenabstand", "freiform_loeschen", "freiform_name", "freiform_punkt_einfuegen", "freiform_rollen", "freiform_typen",
            "freiform_verschieben", "max_bildpunkte", "rechteck", "schema",
-           "text_gerade", "arten", "form_standard", "gedreht", "laeufe_ab", "laeufe_zusammen", "ss", "standard_mass", "text_arten", "textfeld_fuell",
+           "text_gerade", "arten", "form_standard", "gedreht", "laeufe_ab", "laeufe_formatieren", "laeufe_zusammen", "ss", "standard_mass", "text_arten", "textfeld_fuell",
            "textfeld_rand", "abstimmen", "autokorrigiere", "einsetzen", "finde_probleme", "fund_aus_fund", "gelernt", "loesen", "markieren",
-           "thema_aufnehmen", "uebernimm_schreibweise", "verschieben", "wort_bekannt", "wort_muster", "blatt_abstand_px", "formen_aus_grundformen",
+           "thema_aufnehmen", "uebernimm_schreibweise", "verschieben", "wort_bekannt", "wort_muster", "blatt_abstand_px", "formenkatalog", "formenkatalog_anpassung", "formenkatalog_linie", "formenkatalog_pfad",
+           "formenkatalog_vereinigt",
            "lohnt", "pruefbereich", "schmutz_abbilden", "hat_struktur", "markdown_bloecke", "normalisieren",
            "bild_aus_kopffuss_menues", "tabstopp_fuellzeichen", "marken_muster","zone", "Sprachpruefungsfehler", "jar_finden", "ordner", "pruefe", "verfuegbar_aus_languagetool",
            "alle_seiten", "linienbreiten", "objekt_striche", "stile_aus_linien", "kopflinie_masse", "kopflinien","liste", "marke", "nummerierungen", "stile_aus_listen",
@@ -115,8 +116,6 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zu
            "zeichen_schluessel", "zeilen_laeufe", "typen_aus_zahlformat", "zahl_text", "ausrichtungen", "formen_aus_zeichenzusatz", "ruby_text",
            "umschlossen_text", "vorlagen_aus_zeichenzusatz", "absaetze", "betonung", "bild", "blase", "blasen_verbindung", "datei_symbol",
            "deckblatt", "deckblatt_grafik", "diagramm", "doppelt_durch", "form", "formel", "linie_aus_zeichnen", "platzhalter_aus_zeichnen",
-           "rahmen", "ruby", "seitenrahmen_aus_zeichnen", "seitenrahmen_rechteck", "smartart_baum", "smartart_beginnen", "smartart_format_von",
-           "smartart_gruppen", "smartart_schrift", "smartart_schrift_uebernehmen", "smartart_text", "svg", "text_mit_effekt", "textfeld_bild",
-           "textfeld_blatt", "textfeld_farbe", "textfeld_freigeben", "textfeld_hoehe", "textfeld_passt", "textfeld_setzen", "textfeld_zeilen",
-           "umschlossen", "unterstrich", "wasserzeichen", "wordart", "wordart_masse", "wordart_objekt", "wordart_stil", "ki_autor",
+           "rahmen", "ruby", "seitenrahmen_aus_zeichnen", "seitenrahmen_rechteck", "smartart_groesse", "smartart_knoten",
+           "smartart_zeichnung", "svg", "text_mit_effekt", "textfeld_passt", "umschlossen", "unterstrich", "wasserzeichen", "wordart", "wordart_bild", "piktogramm", "wordart_masse", "wordart_objekt", "wordart_stil", "ki_autor",
            "kommentar_farbe", "roemisch"]
