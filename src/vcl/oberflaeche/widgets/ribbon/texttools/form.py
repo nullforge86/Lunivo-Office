@@ -6,6 +6,7 @@ from PySide6.QtCore import QRectF, QSize
 from PySide6.QtGui import QColor, QPainter, QPixmap
 
 from vcl.oberflaeche.fenster.befehle import FreiMenue
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_FORMSTIL_KACHEL
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from writer.werkzeugleisten.texttools import FORMSTIL_KACHELN
 from vcl.oberflaeche.widgets.menues.objektmenues import formstil_werte, formstil_zeichner
@@ -21,11 +22,12 @@ class TextToolsForm:
             self.ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
 
     def galerie_ttFormstile(self):
-        """Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand) und die Klappe der Formstile (Stile einer Themenfarbe, darunter die Farbpunkte)."""
+        """Die drei Kacheln „Abc“ im Band (schwarzer, blauer, oranger Rand; so groß wie die Formstile bei Zeichentools) und die Klappe der Formstile
+        (Stile einer Themenfarbe, darunter die Farbpunkte)."""
         kacheln = []
         for k in FORMSTIL_KACHELN:
-            pm = QPixmap(QSize(52, 36)); pm.fill(QColor(Farbe.PAPIER))
-            p = QPainter(pm); formstil_zeichner(k)(p, QRectF(0, 0, 52, 36)); p.end()
+            pm = QPixmap(QSize(*GROESSE_FORMSTIL_KACHEL)); pm.fill(QColor(Farbe.PAPIER))
+            p = QPainter(pm); formstil_zeichner(k)(p, QRectF(pm.rect())); p.end()
             kacheln.append(("Formstil", pm, lambda k=k: self.ttFormstil(k)))
         return {"kacheln": kacheln, "menue": FreiMenue.formstile(self), "name": "Formstile"}
 

@@ -12,7 +12,7 @@ class FormatvorlagenTeil:
     def stil_aus_auswahl(self) -> dict:
         """Die Werte des Absatzes an der Schreibmarke als Vorgabe für „Neue Formatvorlage“ (aus dem Framework; die Liste ergänzt der Editor)."""
         werte = dict(formatvorlage_aus_auswahl(self.kennung))
-        spec = self.liste_spec()
+        spec = _bearbeiten.liste_spec(self.kennung)              # die Liste des Absatzes, auch wenn ein Objekt gewählt ist
         if spec:
             werte["liste"] = liste_als_text(spec)
         return {k: v for k, v in werte.items() if v not in (None, "", 0, 0.0, False)}

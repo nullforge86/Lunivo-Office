@@ -97,8 +97,9 @@ class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):
 
 
 def _layout_bildchen(p, r, name: str) -> None:
-    """Graue Miniatur eines SmartArt-Layouts (selbst gezeichnet, ``vcl/oberflaeche/widgets/menues/dropdown/objektmenues/smartart_menues.py``)."""
-    zeichne_miniatur(p, r.adjusted(3, 3, -3, -3), name, True)
+    """Farbige Miniatur eines SmartArt-Layouts wie in der großen Vorschau (selbst gezeichnet, ``vcl/oberflaeche/widgets/menues/objektmenues/
+    smartart_menues.py``); grau sähen die Kacheln wie abgeschaltet aus."""
+    zeichne_miniatur(p, r.adjusted(3, 3, -3, -3), name, False)
 
 
 class SmartArtDialog(PanelFaehig, QDialog, VorschauMixin):

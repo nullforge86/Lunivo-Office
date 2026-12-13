@@ -335,7 +335,7 @@ def _kette_verteilen(ed, kette: list, voll: list, hat_laeufe: bool, gesehen: set
                 dd["gezeigt_laeufe"] = neu_l
             else:
                 dd.pop("gezeigt_laeufe", None)
-            _neu_setzen(ed, kk, dict(aa, daten=dd))
+            _speichern_angabe(ed, kk, dict(aa, daten=dd))
 
 
 def kette_aktualisieren(ed) -> None:
@@ -350,7 +350,7 @@ def kette_aktualisieren(ed) -> None:
             continue
         if not d.get("weiter"):
             if "gezeigt" in d:                                       # nicht (mehr) verknüpft
-                d2 = {x: y for x, y in d.items() if x not in ("gezeigt", "gezeigt_laeufe")}; _neu_setzen(ed, k, dict(a, daten=d2))
+                d2 = {x: y for x, y in d.items() if x not in ("gezeigt", "gezeigt_laeufe")}; _speichern_angabe(ed, k, dict(a, daten=d2))
             continue
         voll = d.get("laeufe") or [{"t": d.get("text", "")}]
         _kette_verteilen(ed, _kette_glieder(k, a, nach_id), voll, bool(d.get("laeufe")), gesehen)

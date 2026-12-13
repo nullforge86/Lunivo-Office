@@ -1,16 +1,12 @@
-"""Texttools ▸ Absatz: Aufzählung und Nummerierung, Einzug, Sortieren, Textrichtung, Ausrichtung und Zeilenabstand des markierten Textobjekts."""
-from __future__ import annotations
+"""Texttools ▸ Absatz: Aufzählung und Nummerierung, Einzug, Sortieren, Textrichtung, Ausrichtung und Zeilenabstand des markierten Textobjekts.
 
-from PySide6.QtCore import QSize
+Die Klappen „Aufzählung“ und „Nummerierung“ sind die des Reiters Start, „Textrichtung“ die des Reiters Seitenlayout: sie wirken bei gewähltem
+Textobjekt auf dessen Text."""
+from __future__ import annotations
 
 from vcl.oberflaeche.fenster.befehle import ZEILENABSTAENDE
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from writer.anbindung import liste, stile_aus_listen, ist_aufzaehlung
-from vcl.oberflaeche.widgets.dialoge.listen import ListenDialog
-from vcl.oberflaeche.widgets.dialoge.listen import aufzaehlungen, kachel_bild, nummerierungen
-from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl, zeilenkachel
-from vcl.oberflaeche.widgets.bausteine.zustaende import ausfuehren
-from vcl.oberflaeche.widgets.menues.vorschaubilder import textrichtung_zeichner
 
 
 class TextToolsAbsatz:
@@ -36,32 +32,6 @@ class TextToolsAbsatz:
         """Bedienaktion »tt Zahlen«."""
         self._tt_liste_setzen(None if self._tt_liste_ist(False) else liste("dezimal", "", "."))
 
-    def _tt_listenraster(self, art: str, titel: str):
-        """Dieselbe Auswahl wie bei Start (alle Aufzählungszeichen und Nummerierungen), gilt für den Text im Objekt."""
-        arten = aufzaehlungen() if art == "bullet" else nummerierungen()
-        r = RasterAuswahl(self.w, titel=titel, spalten=4, groesse=QSize(96, 68))
-        r.kachel("keine", "Keine", kachel_bild(None, QSize(96, 68)))
-        for i, spec in enumerate(arten):
-            r.kachel(str(i), "", kachel_bild(spec, QSize(96, 68)))
-        r.gewaehlt.connect(lambda k: self._tt_liste_setzen(None if k == "keine" else arten[int(k)]))
-        r.fuss("Weitere Aufzählungszeichen …" if art == "bullet" else "Weitere Nummerierungen …",
-               lambda: self._tt_listendialog("aufzaehlung" if art == "bullet" else "nummerierung"))
-        return r
-
-    def _tt_listendialog(self, seite: str) -> None:
-        """Listendialog öffnen."""
-        d = ListenDialog(self.w, self._wa().get("liste") if isinstance(self._wa().get("liste"), dict) else None, seite=seite)
-        if ausfuehren(d):
-            self._tt_liste_setzen(d.ergebnis())
-
-    def menue_ttPunkte(self):
-        """Klappe „Aufzählungszeichen“."""
-        return self._tt_listenraster("bullet", "Aufzählungszeichen")
-
-    def menue_ttZahlen(self):
-        """Klappe „Nummerierung“."""
-        return self._tt_listenraster("number", "Nummerierung")
-
     def ttEinzugMehr(self, k=None):
         """Bedienaktion »tt Einzug Mehr«."""
         self._wa_set(einzug=min(8, int(self._wa().get("einzug", 0)) + 1))
@@ -77,12 +47,9 @@ class TextToolsAbsatz:
         self._wa_set(text="\n".join(auf if zeilen != auf else auf[::-1]))
 
     def menue_ttTextrichtung(self):
-        """Textrichtung wie in der Vorlage (dieselben sechs Einträge mit Bildchen wie bei Start), wirkt auf den Text im Objekt."""
-        m = RasterAuswahl(self.w, spalten=1, groesse=QSize(330, 44))
-        for art, text in self.TEXTRICHTUNGEN:
-            m.kachel(art, text, zeilenkachel(textrichtung_zeichner(art), text, bild_breite=40))
-        m.gewaehlt.connect(lambda art: self._wa_set(richtung=None if art == "waagerecht" else art))
-        return m
+        """Textrichtung: dieselbe Klappe wie Seitenlayout ▸ Textrichtung (Blattbilder, aktuelle Richtung markiert, „Textrichtung ändern …“); mit
+        markiertem Textfeld, WordArt oder markierter Form wirkt sie auf deren Text. Ohne Genko-Sperre, die nur für den Fließtext gilt."""
+        return self.menue_textrichtungKlappe()
 
     def _tt_ausr(self, wie):
         """Ausrichtung setzen."""

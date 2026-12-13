@@ -87,10 +87,11 @@ ZEICHENTOOLS = {"name": "Zeichentools", "kontext": "zeichen", "uebersicht": True
 ]}
 
 
-# Aufbau und Beschriftungen wie in der Vorlage „WPSArt“: vier Spalten zu zwei Reihen, „Farbserie“ vor den Formenstilen, „Anordnen“, „Größe“ nur mit
-# zwei Maßfeldern. „kurz“ zeigt die Beschriftung der Vorlage statt der Kurzform. „Layout ändern“ steht nicht in der Vorlage: Kontextmenü ▸ Layout ändern.
-SMARTARTTOOLS = {"name": "SmartArt-Design", "kontext": "smartart", "gruppen": [
-    {"name": "Diagramm erstellen", "reihenfolge": True, "knoepfe": [
+# Gruppiert wie die übrigen Reiter (Zeichentools): zuerst je Gruppe ein Gruppen-Icon, nach dem Klick ihre Befehle; „Farbserie“ und die Formenstile
+# bleiben immer sichtbar. Inhalt und Beschriftungen wie in der Vorlage „WPSArt“; „kurz“ zeigt die Beschriftung der Vorlage statt der Kurzform.
+# „Layout ändern“ steht nicht in der Vorlage: Kontextmenü ▸ Layout ändern.
+SMARTARTTOOLS = {"name": "SmartArt-Design", "kontext": "smartart", "uebersicht": True, "gruppen": [
+    {"name": "Diagramm erstellen", "kachel": "Erstellen", "symbol": "smartart", "reihenfolge": True, "knoepfe": [
         _k("smartart", "Form einfügen", None, text=True, klappe="smartartFormEinfuegen"),
         _k("punkte", "Aufzählungszeichen einfügen", "smartartAufzaehlung", text=True, kurz="Aufzählungszeichen einfügen"),
         _k("arrow-left", "Level erhöhen", "smartartLevelErhoehen", text=True, kurz="Level erhöhen"),
@@ -99,14 +100,14 @@ SMARTARTTOOLS = {"name": "SmartArt-Design", "kontext": "smartart", "gruppen": [
         _k("arrow-down", "Rückwärts", "smartartRueckwaerts", text=True),
         _k("network", "Layout", None, text=True, klappe="smartartHierarchie"),
         _k("arrow-left-right", "Layout von rechts nach links", "smartartRechtsLinks", text=True, kurz="Layout von rechts nach links")]},
-    {"name": "SmartArt-Formate", "galerie": "smartartStile", "knoepfe": [
+    {"name": "SmartArt-Formate", "immer": True, "ohne_titel": True, "galerie": "smartartStile", "knoepfe": [
         _k("palette", "Farben ändern", None, True, klappe="smartartFarben", kurz="Farbserie")]},
     # dieselben Klappen und Befehle wie im Reiter „Zeichentools“, sie wirken auf das ganze SmartArt
     {**_gruppe(_ohne_tun(_a("umbruch", "Textfluss", gross=True, klappe="zeichenUmbruchKlappe")), _a("ausrichten", gross=True),
                _ebene_menue("vorn", "Eine Ebene nach vorne", "In den Vordergrund", "Vor den Text", "zeichenVorn", kurz="Eine Ebene nach vorne"),
                _ebene_menue("hinten", "Eine Ebene nach hinten", "In den Hintergrund", "Hinter den Text", "zeichenHinten", kurz="Eine Ebene nach hinten"),
-               _a("auswahlbereich", gross=True, kurz="Auswahlbereich")), "ohne_titel": False},
+               _a("auswahlbereich", gross=True, kurz="Auswahlbereich")), "ohne_titel": False, "symbol": "ausrichten"},
     # bei gewähltem Knoten zeigen die Felder dessen Maße; Symbole statt Beschriftung wie in der Vorlage
-    {"name": "Größe", "felder": "masse", "praefix": "sa_", "pfeil": "zeichenLayout", "verhaeltnis": False,
+    {"name": "Größe", "symbol": "maximize", "felder": "masse", "praefix": "sa_", "pfeil": "zeichenLayout", "verhaeltnis": False,
      "symbole": {"hoehe": "move-vertical", "breite": "move-horizontal"}, "knoepfe": []},
 ]}

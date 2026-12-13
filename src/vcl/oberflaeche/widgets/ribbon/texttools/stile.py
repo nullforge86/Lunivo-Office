@@ -1,10 +1,11 @@
 """Texttools ▸ WordArt-Stile, Textfüllung, Textkontur und Texteffekte des markierten Textobjekts."""
 from __future__ import annotations
 
-from PySide6.QtCore import QSize, Qt
+from PySide6.QtCore import QPointF, QSize, Qt
 from PySide6.QtGui import QColor, QPainter, QPixmap
 
 from vcl.oberflaeche.widgets.menues.auswahl import FarbPalette
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_WORDART_BAND_KACHEL, PT_WORDART_KACHEL, RAND_WORDART_BAND_KACHEL
 from vcl.oberflaeche.widgets.bausteine.farben import KACHEL_GRUND, Farbe
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe, VoreinstellungMenue
 from writer.anbindung import wordart_vorlagen
@@ -27,11 +28,13 @@ class TextToolsStile:
 
     @staticmethod
     def _wa_kachel(i: int) -> QPixmap:
-        """Kachel eines WordArt-Stils."""
-        pm = QPixmap(QSize(40, 40)); pm.fill(QColor(KACHEL_GRUND))              # heller Kachelgrund: auch das schwarze „A“ ist im dunklen Thema zu sehen
-        img = WE.wordart_bild("A", vorlage=i, pt=80).scaled(34, 34, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+        """Kachel eines WordArt-Stils, so hoch wie die Formstil-Kacheln daneben."""
+        pm = QPixmap(QSize(*GROESSE_WORDART_BAND_KACHEL)); pm.fill(QColor(KACHEL_GRUND))   # heller Kachelgrund: auch das schwarze „A“ ist im dunklen Thema zu sehen
+        r = RAND_WORDART_BAND_KACHEL
+        innen = pm.rect().adjusted(r, r, -r, -r).size()
+        img = WE.wordart_bild("A", vorlage=i, pt=PT_WORDART_KACHEL).scaled(innen, Qt.KeepAspectRatio, Qt.SmoothTransformation)
         p = QPainter(pm); p.setRenderHint(QPainter.Antialiasing)
-        p.drawImage((40 - img.width()) // 2, (40 - img.height()) // 2, img)
+        p.drawImage(QPointF((pm.width() - img.width()) / 2, (pm.height() - img.height()) / 2), img)
         p.end()
         return pm
 

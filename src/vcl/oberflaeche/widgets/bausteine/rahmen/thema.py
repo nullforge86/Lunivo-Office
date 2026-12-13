@@ -158,6 +158,7 @@ QMenu[variante="kompakt"]::item { padding: """ f"{PADDING_MENUEEINTRAG_KOMPAKT}"
 QMenu[variante="kompakt"]::icon { padding-left: """ f"{PADDING_LINKS_MENUESYMBOL}" """; }
 QMenu::item:selected { background: %(weich)s; color: %(text)s; }
 QMenu::item:disabled { color: %(grau)s; }
+QMenu::icon:checked { background: %(weich)s; border: 1px solid %(akzent)s; border-radius: """ f"{RADIUS_EINTRAG}" """px; }   /* gewählter Eintrag mit Symbol (z. B. Ausrichtung): in beiden Themen sichtbar */
 QMenu::separator { height: 1px; background: %(rand)s; margin: """ f"{MARGIN_MENUETRENNER}" """; }
 QFrame[dropdownFenster] { background: %(karte)s; border: 1px solid %(rand)s; border-radius: """ f"{RADIUS_MITTEL}" """px; }
 QLabel[dropdownTitel="kopf"] { color: %(akzent)s; font-weight: 600; }

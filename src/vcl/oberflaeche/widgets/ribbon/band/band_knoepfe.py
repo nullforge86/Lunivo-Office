@@ -2,18 +2,37 @@
 from __future__ import annotations
 
 from PySide6.QtCore import QSize, Qt
-from PySide6.QtGui import QAction, QFont
-from PySide6.QtWidgets import QToolButton
+from PySide6.QtGui import QAction, QFont, QIcon, QPainter, QPalette, QPixmap
+from PySide6.QtWidgets import QApplication, QToolButton
 
 from vcl.oberflaeche.widgets.menues.objektmenues import KLAPPEN
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from vcl.oberflaeche.widgets.bausteine.interaktion import DropdownKnopf
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_BANDKNOPF_ICON_KLEIN
+from vcl.oberflaeche.widgets.bausteine.abstaende import ANTEIL_SCHRIFT_BUCHSTABENSYMBOL, GROESSE_BANDKNOPF_ICON_KLEIN
 
 from vcl.oberflaeche.widgets.ribbon.band.band_bausteine import _kurz, _mit_kuerzel, _zweizeilig
 
 NICHT_DA = "{} — in der nativen Fassung noch nicht umgesetzt"
+
+
+def _buchstabe_symbol(text: str, schrift: QFont, px: int) -> QIcon:
+    """Ein Buchstabe als Symbol eines großen Knopfes: in der Schrift des Knopfes (fett, kursiv, unterstrichen) und der Textfarbe des laufenden
+    Themas (nach einem Farbwechsel neu gezeichnet)."""
+    def bauen() -> QIcon:
+        """Das Bild im laufenden Thema."""
+        bild = QPixmap(px, px)
+        bild.fill(Qt.transparent)
+        f = QFont(schrift)
+        f.setPixelSize(round(px * ANTEIL_SCHRIFT_BUCHSTABENSYMBOL))
+        p = QPainter(bild)
+        p.setRenderHint(QPainter.TextAntialiasing)
+        p.setFont(f)
+        p.setPen(QApplication.palette().color(QPalette.ButtonText))
+        p.drawText(bild.rect(), Qt.AlignCenter, text)
+        p.end()
+        return QIcon(bild)
+    return symbole.themen_symbol(bauen)
 
 
 class BandKnopfBaustein:
@@ -80,6 +99,13 @@ class BandKnopfBaustein:
         sym = e.get("symbol", "")
         anzeige = e.get("kurz") or _kurz(e["name"])
         if gross:
+            if not symbole.hat(sym):                                    # Buchstabe statt Symbol (F, K, U, x², x₂): groß gezeichnet wie ein Symbol
+                gi = self.GROSS_ICON[self.kompakt]
+                akt.setIcon(_buchstabe_symbol(sym, k.font(), gi))
+                k.setIconSize(QSize(gi, gi))
+                schlicht = QFont(k.font())                              # die Beschriftung darunter schlicht wie bei den übrigen Knöpfen
+                schlicht.setBold(False); schlicht.setItalic(False); schlicht.setUnderline(False)
+                k.setFont(schlicht)
             k.setToolButtonStyle(Qt.ToolButtonTextUnderIcon)
             k.setText(_zweizeilig(anzeige))
             akt.setText(_zweizeilig(anzeige))                   # der Knopf übernimmt später den Text der Aktion
@@ -148,18 +174,19 @@ class BandKnopfBaustein:
                     self.fehlend.append(it["klappe"])
             elif it.get("name"):
                 t = it.get("tun")
+                sym = symbole.symbolbild(it["symbol"]) if symbole.hat(it.get("symbol", "")) else None     # Symbol der Menüzeile, sofern angegeben
                 if t and self.b.hat(t):
                     if it.get("haken") is True:                      # Schalter (z. B. Vertikales Lineal): jeder Klick schaltet um, der Haken zeigt den Zustand des Befehls
-                        a = menu.eintrag(it["name"], lambda t=t: (self.b.tun(t), self.aktualisieren()), haken=False)
+                        a = menu.eintrag(it["name"], lambda t=t: (self.b.tun(t), self.aktualisieren()), symbol=sym, haken=False)
                         menu.aboutToShow.connect(lambda a=a, t=t: a.setChecked(bool(self.b.zustand(t))))
                     elif it.get("haken"):
-                        a = menu.eintrag(it["name"], lambda t=t, it=it: self.b.haken_wert(it) or self.b.tun(t), haken=False)
+                        a = menu.eintrag(it["name"], lambda t=t, it=it: self.b.haken_wert(it) or self.b.tun(t), symbol=sym, haken=False)
                         menu.aboutToShow.connect(lambda a=a, it=it: a.setChecked(bool(self.b.haken_wert(it))))
                     else:
-                        menu.eintrag(it["name"], lambda t=t: self.b.tun(t))
+                        menu.eintrag(it["name"], lambda t=t: self.b.tun(t), symbol=sym)
                     ok = True
                 else:
-                    menu.eintrag(it["name"], aktiv=False, tip=NICHT_DA.format(it["name"]))
+                    menu.eintrag(it["name"], symbol=sym, aktiv=False, tip=NICHT_DA.format(it["name"]))
                     if t:
                         self.fehlend.append(t)
         return ok

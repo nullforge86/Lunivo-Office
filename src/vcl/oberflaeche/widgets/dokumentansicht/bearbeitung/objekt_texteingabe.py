@@ -109,6 +109,10 @@ def zeichenformat_anwenden(ed, aenderung: dict) -> bool:
             kw["hoch"], kw["tief"] = (True if v == "hoch" else None), (True if v == "tief" else None)
         elif k in _AUS_MODELL:
             kw[_AUS_MODELL[k]] = (v or False) if k in ("fett", "kursiv", "durchgestrichen") else v
+    if aenderung.get("unter_art") and kw.get("unter"):         # Art der Unterstreichung (Start, Fenster „Schriftart“); ohne Angabe „einfach“
+        kw["unter"] = aenderung["unter_art"]
+    if "unter_farbe" in aenderung:
+        kw["unterfarbe"] = aenderung["unter_farbe"]
     if kw:
         format_anwenden(ed, **kw)
     return True
@@ -126,6 +130,10 @@ def zeichenformat_lesen(ed) -> dict | None:
     for k, modell in (("fett", "fett"), ("kursiv", "kursiv"), ("unter", "unterstrichen"), ("durch", "durchgestrichen")):
         if d.get(k):
             z[modell] = True
+    if isinstance(d.get("unter"), str) and d["unter"] != "einfach":
+        z["unter_art"] = d["unter"]
+    if d.get("unter") and d.get("unterfarbe"):
+        z["unter_farbe"] = d["unterfarbe"]
     if d.get("hoch") or d.get("tief"):
         z["hoch_tief"] = "hoch" if d.get("hoch") else "tief"
     if d.get("fuell"):
@@ -133,6 +141,13 @@ def zeichenformat_lesen(ed) -> dict | None:
     if d.get("hervor"):
         z["marker"] = d["hervor"]
     return z
+
+
+def liste_lesen(ed) -> dict | None:
+    """Liste des gewählten Objekttexts (Angaben wie im Fenster „Nummerierung und Aufzählungszeichen“); None ohne Liste."""
+    t = _textobjekt(ed)
+    spec = t[1].get("liste") if t is not None else None
+    return spec if isinstance(spec, dict) else None
 
 
 def ausrichtung_lesen(ed) -> str | None:

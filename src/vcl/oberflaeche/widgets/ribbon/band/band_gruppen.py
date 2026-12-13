@@ -94,25 +94,29 @@ class BandGruppenBaustein:
         v.addLayout(fuss)
         return rahmen
 
+    def _rasterspalte(self, inhalt: RasterZeile, teile: list) -> None:
+        """Eine Spalte im Raster des Bandes: so hoch wie ein großer Knopf, das erste Teil oben bündig, das letzte unten bündig."""
+        host = QWidget()
+        v = RasterSpalte(host)
+        v.setContentsMargins(*RAND_KEIN)
+        v.setSpacing(ABSTAND_DICHT)
+        for n, w in enumerate(teile):
+            if n:
+                v.addStretch(1)
+            v.addWidget(w)
+        if len(teile) == 1:
+            v.addStretch(1)
+        host.setMinimumHeight(DROPDOWN_GROSS_HOEHE[self.kompakt])
+        inhalt.addWidget(host, 0, Qt.AlignTop)
+
     def _knoepfe_geordnet(self, g: dict, inhalt: RasterZeile):
         """Knöpfe in der Reihenfolge der Liste: große stehen allein, aufeinanderfolgende kleine bilden eine Spalte aus zwei Zeilen."""
         lauf: list[dict] = []
         felder: list = []                                     # aufeinanderfolgende Eingabefelder stehen übereinander (wie die Kleinknöpfe)
 
         def rasterspalte(teile: list) -> None:
-            """Eine Spalte im Raster des Bandes: so hoch wie ein großer Knopf, das erste Teil oben bündig, das letzte unten bündig."""
-            host = QWidget()
-            v = RasterSpalte(host)
-            v.setContentsMargins(*RAND_KEIN)
-            v.setSpacing(ABSTAND_DICHT)
-            for n, w in enumerate(teile):
-                if n:
-                    v.addStretch(1)
-                v.addWidget(w)
-            if len(teile) == 1:
-                v.addStretch(1)
-            host.setMinimumHeight(DROPDOWN_GROSS_HOEHE[self.kompakt])
-            inhalt.addWidget(host, 0, Qt.AlignTop)
+            """Eine Spalte im Raster des Bandes."""
+            self._rasterspalte(inhalt, teile)
 
         def feldspalte():
             """Gesammelte Felder als Spalte einfügen."""
@@ -218,7 +222,14 @@ class BandGruppenBaustein:
         self._schrift_zeilen(g, inhalt, font, groesse)
 
     def _schrift_zeilen(self, g: dict, inhalt: RasterZeile, font: QWidget, groesse: QWidget) -> None:
-        """Oben Schriftname und -größe, darunter die Knöpfe der Gruppe zeilenweise."""
+        """Oben Schriftname und -größe, darunter die Knöpfe der Gruppe zeilenweise. Im Gruppendetail eines Reiters mit Übersicht (Knöpfe ``gross``)
+        stehen Schriftname und -größe übereinander und daneben die Knöpfe als große Icons wie in den übrigen Gruppen."""
+        if any(e.get("gross") for e in g["knoepfe"]):
+            self._rasterspalte(inhalt, [font, groesse])
+            for e in g["knoepfe"]:
+                if not e.get("zeilenumbruch"):
+                    inhalt.addWidget(self._knopf(e, True), 0, Qt.AlignTop)
+            return
         zeilen, aktuell = [], []
         for e in g["knoepfe"]:
             if e.get("zeilenumbruch"):

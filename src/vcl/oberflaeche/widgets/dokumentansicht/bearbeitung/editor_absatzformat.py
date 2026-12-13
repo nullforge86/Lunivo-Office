@@ -114,11 +114,15 @@ class AbsatzformatTeil:
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_listenebene_aendern(self.kennung, schritte))
 
     def liste_spec(self):
-        """Beschreibung der Liste am Absatz der Schreibmarke (für die Listenfenster), ``None`` ohne Liste."""
+        """Beschreibung der Liste am Absatz der Schreibmarke (für die Listenfenster), ``None`` ohne Liste; bei gewähltem Objekt mit Text seine Liste."""
+        if TE.objekttext_art(self) is not None:
+            return TE.liste_lesen(self)
         return _bearbeiten.liste_spec(self.kennung)
 
     def liste_setzen(self, spec) -> None:
         """Wendet die Liste auf die Absätze der Auswahl an (``None``: Liste entfernen). Folgt sie unmittelbar auf eine gleiche Liste, zählt sie weiter."""
+        if TE.format_anwenden(self, liste=spec or None):             # gewähltes Objekt mit Text: sein Text
+            return
         if not spec:
             self.ansicht._befehl(lambda: _bearbeiten.aenderung_liste_entfernen(self.kennung))
             return

@@ -1,13 +1,10 @@
-"""Texttools ▸ Schrift: Schriftart, Größe, Auszeichnungen, Unterstreichung, Hervorhebung und Schriftfarbe des markierten Textobjekts."""
+"""Texttools ▸ Schrift: Schriftart, Größe, Auszeichnungen, Unterstreichung, Hervorhebung und Schriftfarbe des markierten Textobjekts.
+
+Die Klappen „Unterstrichen“, „Hervorhebung“ und „Schriftfarbe“ sind die des Reiters Start: sie wirken bei gewähltem Textobjekt auf dessen Text."""
 from __future__ import annotations
 
-from vcl.oberflaeche.widgets.menues.auswahl import FarbPalette
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe, VORGABE_MARKER
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
-from vcl.oberflaeche.rendering.wordart import unter_zeichnen
-from vcl.oberflaeche.widgets.menues.objektmenues import linien_menue_zeile
-from vcl.oberflaeche.widgets.bausteine.zustaende import ausfuehren
-from vcl.oberflaeche.widgets.dialoge.formatierung import SchriftartDialog, TEXTFORMAT_ZEICHEN as ZEICHEN
 
 
 class TextToolsSchrift:
@@ -71,30 +68,6 @@ class TextToolsSchrift:
         """Bedienaktion »tt Tief«."""
         self._wa_set(tief=not self._wa().get("tief", False), hoch=None)
 
-    def menue_ttUnter(self):
-        """Wie bei Start: die Linienarten als Bild, „Mehr Unterstreichungen …“ und die Unterstreichungsfarbe; wirkt auf das Objekt."""
-        m = MenueListe()
-        for art in self.UNTER_MENUE:
-            linien_menue_zeile(m, "", art, 1.0, lambda a=art: self._wa_set(unter=a),
-                               maler=lambda p, x0, y, x1, farbe, a=art: unter_zeichnen(p, x0, y, x1, a, farbe))
-        m.trenner()
-        m.eintrag("Mehr Unterstreichungen …", self._tt_unter_dialog)
-        pal = FarbPalette(m, keine_text="Automatisch", weitere_text="Weitere Unterstreichungsfarben …", titel="Unterstreichungsfarbe", pipette=False)
-        pal.setTitle("Unterstreichungsfarbe")
-        pal.gewaehlt.connect(lambda c: self._wa_set(unter=self._wa().get("unter") or "einfach", unterfarbe=c.name() if c is not None else None))
-        m.addMenu(pal)
-        return m
-
-    def _tt_unter_dialog(self) -> None:
-        """Das Fenster „Schriftart“ mit der Unterstreichung des Objekts; übernommen werden Art und Farbe der Linie."""
-        d0 = self._wa()
-        u = d0.get("unter")
-        w = dict(ZEICHEN, unter=u if isinstance(u, str) else ("einfach" if u else ""), unterfarbe=d0.get("unterfarbe") or "")
-        d = SchriftartDialog(self.w, w)
-        if ausfuehren(d):
-            neu = d.werte()
-            self._wa_set(unter=neu.get("unter") or None, unterfarbe=(neu.get("unterfarbe") or None) if neu.get("unter") else None)
-
     def menue_ttDurch(self):
         """Klappe „Durchstreichen“."""
         m = MenueListe()
@@ -106,28 +79,6 @@ class TextToolsSchrift:
         """Bedienaktion »tt Hervor Jetzt«."""
         self._wa_set(hervor=getattr(self, "_marker", VORGABE_MARKER))
 
-    def menue_ttHervor(self):
-        """Klappe „Hervorhebung“."""
-        def setze(c):
-            """Hervorhebung setzen."""
-            if c is not None:
-                self._marker = c.name()
-            self._wa_set(hervor=c.name() if c is not None else None)
-        m = FarbPalette(self.w, keine_text="Keine Hervorhebung", titel="Hervorhebung")
-        m.gewaehlt.connect(setze)
-        return m
-
     def ttSchriftfarbeJetzt(self, k=None):
         """Bedienaktion »tt Schriftfarbe Jetzt«."""
         self._wa_set(fuell=getattr(self, "_schriftfarbe", Farbe.ROT))
-
-    def menue_ttSchriftfarbe(self):
-        """Klappe „Schriftfarbe“."""
-        def setze(c):
-            """Schriftfarbe setzen."""
-            if c is not None:
-                self._schriftfarbe = c.name()
-            self._wa_set(fuell=c.name() if c is not None else None)
-        m = FarbPalette(self.w, keine_text="Automatisch", titel="Schriftfarbe")
-        m.gewaehlt.connect(setze)
-        return m
