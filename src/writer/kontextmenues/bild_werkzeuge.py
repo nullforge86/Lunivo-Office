@@ -17,9 +17,12 @@ def _ohne_tun(e: dict) -> dict:
     return e
 
 
-def _ebene_menue(art: str, erster: str, zweiter: str, dritter: str, tun: str) -> dict:
-    """Eine Ebene nach vorne/hinten ▾ wie in der Vorlage: die drei Einträge; ``zeichenVorn``/``zeichenHinten`` legen das Objekt vor oder hinter den Text."""
-    return _ohne_tun(_a(art, text=True, menue=[{"name": erster, "tun": tun}, {"name": zweiter, "tun": tun}, {"name": dritter, "tun": tun}]))
+def _ebene_menue(art: str, erster: str, zweiter: str, dritter: str, tun: str, **kw) -> dict:
+    """Eine Ebene nach vorne/hinten ▾ wie in der Vorlage: eine Ebene weiter und ganz nach vorn/hinten unter den Objekten (``zeichenStapel``),
+    dazu ``zeichenVorn``/``zeichenHinten``: das Objekt vor oder hinter den Text."""
+    eine, ganz = ("vor", "vorn") if art == "vorn" else ("zurueck", "hinten")
+    return _ohne_tun(_a(art, text=True, menue=[{"name": erster, "tun": f'zeichenStapel:["{eine}"]'},
+                                               {"name": zweiter, "tun": f'zeichenStapel:["{ganz}"]'}, {"name": dritter, "tun": tun}], **kw))
 
 
 BILDTOOLS = {"name": "Bildtools", "kontext": "bild", "gruppen": [
@@ -84,20 +87,26 @@ ZEICHENTOOLS = {"name": "Zeichentools", "kontext": "zeichen", "uebersicht": True
 ]}
 
 
+# Aufbau und Beschriftungen wie in der Vorlage „WPSArt“: vier Spalten zu zwei Reihen, „Farbserie“ vor den Formenstilen, „Anordnen“, „Größe“ nur mit
+# zwei Maßfeldern. „kurz“ zeigt die Beschriftung der Vorlage statt der Kurzform. „Layout ändern“ steht nicht in der Vorlage: Kontextmenü ▸ Layout ändern.
 SMARTARTTOOLS = {"name": "SmartArt-Design", "kontext": "smartart", "gruppen": [
-    {"name": "Grafik erstellen", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
+    {"name": "Diagramm erstellen", "reihenfolge": True, "knoepfe": [
         _k("smartart", "Form einfügen", None, text=True, klappe="smartartFormEinfuegen"),
-        _k("punkte", "Aufzählungszeichen einfügen", "smartartAufzaehlung", text=True),
-        _k("arrow-left", "Level erhöhen", "smartartLevelErhoehen", text=True),
-        _k("arrow-right", "Level reduzieren", "smartartLevelReduzieren", text=True),
+        _k("punkte", "Aufzählungszeichen einfügen", "smartartAufzaehlung", text=True, kurz="Aufzählungszeichen einfügen"),
+        _k("arrow-left", "Level erhöhen", "smartartLevelErhoehen", text=True, kurz="Level erhöhen"),
+        _k("arrow-right", "Level reduzieren", "smartartLevelReduzieren", text=True, kurz="Level reduzieren"),
         _k("arrow-up", "Vorwärts", "smartartVorwaerts", text=True),
         _k("arrow-down", "Rückwärts", "smartartRueckwaerts", text=True),
-        _k("arrow-left-right", "Layout von rechts nach links", "smartartRechtsLinks", text=True),
-        _k("network", "Layout", None, text=True, klappe="smartartHierarchie")]},
-    {"name": "Layouts", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
-        _k("layout-template", "Layout ändern", None, True, klappe="smartartLayout"),
-        _k("palette", "Farben ändern", None, True, klappe="smartartFarben")]},
-    {"name": "SmartArt-Stile", "ohne_titel": True, "galerie": "smartartStile", "knoepfe": []},
-    # „Anordnen“ steht im Reiter „Zeichentools“ daneben; „Größe“ bleibt hier, weil sie bei gewähltem Knoten dessen Maße zeigt
-    {"name": "Größe", "felder": "masse", "praefix": "sa_", "pfeil": "zeichenLayout", "knoepfe": []},
+        _k("network", "Layout", None, text=True, klappe="smartartHierarchie"),
+        _k("arrow-left-right", "Layout von rechts nach links", "smartartRechtsLinks", text=True, kurz="Layout von rechts nach links")]},
+    {"name": "SmartArt-Formate", "galerie": "smartartStile", "knoepfe": [
+        _k("palette", "Farben ändern", None, True, klappe="smartartFarben", kurz="Farbserie")]},
+    # dieselben Klappen und Befehle wie im Reiter „Zeichentools“, sie wirken auf das ganze SmartArt
+    {**_gruppe(_ohne_tun(_a("umbruch", "Textfluss", gross=True, klappe="zeichenUmbruchKlappe")), _a("ausrichten", gross=True),
+               _ebene_menue("vorn", "Eine Ebene nach vorne", "In den Vordergrund", "Vor den Text", "zeichenVorn", kurz="Eine Ebene nach vorne"),
+               _ebene_menue("hinten", "Eine Ebene nach hinten", "In den Hintergrund", "Hinter den Text", "zeichenHinten", kurz="Eine Ebene nach hinten"),
+               _a("auswahlbereich", gross=True, kurz="Auswahlbereich")), "ohne_titel": False},
+    # bei gewähltem Knoten zeigen die Felder dessen Maße; Symbole statt Beschriftung wie in der Vorlage
+    {"name": "Größe", "felder": "masse", "praefix": "sa_", "pfeil": "zeichenLayout", "verhaeltnis": False,
+     "symbole": {"hoehe": "move-vertical", "breite": "move-horizontal"}, "knoepfe": []},
 ]}

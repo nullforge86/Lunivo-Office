@@ -5,7 +5,7 @@ from typing import Callable
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QActionGroup, QIcon, QKeySequence
-from PySide6.QtWidgets import QMenu, QWidget, QWidgetAction
+from PySide6.QtWidgets import QLabel, QMenu, QWidget, QWidgetAction
 
 from vcl.oberflaeche.widgets.menues.dropdown.popup_lage import PopupVerhalten
 from vcl.oberflaeche.widgets.menues.dropdown.schalter_zeile import SchalterZeile
@@ -77,6 +77,12 @@ class MenueListe(PopupVerhalten, QMenu):
         """Ein eingebautes Bedienfeld (Raster, Reiter, Zeile) als einzige Zeile des Menüs oder zwischen anderen Zeilen."""
         a = QWidgetAction(self); a.setDefaultWidget(w); self.addAction(a)
         return a
+
+    def titel(self, text: str) -> QWidgetAction:
+        """Grauer Abschnittstitel zwischen den Zeilen (z. B. „Menüband“ über seinen Haken); nicht wählbar. Aussehen: ``dropdownTitel="menue"`` im Thema."""
+        t = QLabel(text)
+        t.setProperty("dropdownTitel", "menue")
+        return self.widget(t)
 
     def schalter(self, text: str, an: bool, aktion: Callable[[bool], None] | None = None, *, symbol: QIcon | None = None):
         """Zeile mit kleinem Kippschalter (z. B. „Websuche“). ``aktion(an)`` läuft beim Umschalten; zurückgegeben wird die ``SchalterZeile``

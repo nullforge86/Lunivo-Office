@@ -1,7 +1,8 @@
 """Menüs aus Daten: Die Zeilen (Art, Textstichwort, Symbol, Aktion, Zustand) stehen in ``ressourcen/daten/*.json``, was eine Aktion tut und
 welchen Zustand sie zeigt, meldet die Funktion über den ``MenueAnschluss``. Aussehen und Bau liegen allein hier und in ``MenueListe``.
 
-Zeilenarten: ``trenner``, ``eintrag``, ``schalter``, ``wahl`` (Haken beim gewählten Wert), ``untermenue``, ``liste`` (Zeilen aus dem Zustand),
+Zeilenarten: ``trenner``, ``titel`` (grauer Abschnittstitel), ``eintrag``, ``schalter``, ``haken`` (Eintrag mit Haken, der umschaltet),
+``wahl`` (Haken beim gewählten Wert), ``untermenue``, ``liste`` (Zeilen aus dem Zustand; mit ``zustand`` Haken bei den gewählten Werten),
 ``zahl`` (Eintrag mit Zahlfeld; der Zustand meldet Wert, kleinsten, größten und übersprungenen Wert)."""
 from __future__ import annotations
 
@@ -45,9 +46,20 @@ def _trenner(menue, zeile, anschluss) -> None:
     menue.trenner()
 
 
+def _titel(menue, zeile, anschluss) -> None:
+    """Grauen Abschnittstitel einfügen."""
+    menue.titel(_t(zeile["text"]))
+
+
+def _hinweis(zeile: dict) -> str:
+    """Hinweistext der Zeile (auch an grauen Zeilen sichtbar)."""
+    return _t(zeile["hinweis"]) if zeile.get("hinweis") else ""
+
+
 def _eintrag(menue, zeile, anschluss) -> None:
-    """Gewöhnlichen Eintrag einfügen."""
-    menue.eintrag(_t(zeile["text"]), anschluss.aktionen[zeile["aktion"]], symbol=_bild(zeile), aktiv=_aktiv(zeile, anschluss))
+    """Gewöhnlichen Eintrag einfügen; ohne ``aktion`` eine Zeile, die nur mit ``aktiv`` und ``hinweis`` erklärt, wann sie geht."""
+    menue.eintrag(_t(zeile["text"]), anschluss.aktionen[zeile["aktion"]] if "aktion" in zeile else None, symbol=_bild(zeile),
+                  aktiv=_aktiv(zeile, anschluss), tip=_hinweis(zeile))
 
 
 def _schalter(menue, zeile, anschluss) -> None:
@@ -57,10 +69,17 @@ def _schalter(menue, zeile, anschluss) -> None:
         z.setToolTip(_t(zeile["hinweis"]))
 
 
+def _haken(menue, zeile, anschluss) -> None:
+    """Eintrag mit Haken; der Klick schaltet um, die Aktion bekommt den neuen Zustand."""
+    an = bool(anschluss.zustaende[zeile["zustand"]]())
+    menue.eintrag(_t(zeile["text"]), lambda: anschluss.aktionen[zeile["aktion"]](not an), symbol=_bild(zeile), haken=an)
+
+
 def _wahl(menue, zeile, anschluss) -> None:
-    """Eintrag mit festem Wert einfügen."""
+    """Eintrag mit festem Wert einfügen (Haken beim gewählten Wert); ohne ``aktion`` zeigt er nur den Stand."""
     wert = zeile["wert"]
-    menue.eintrag(_t(zeile["text"]), lambda: anschluss.aktionen[zeile["aktion"]](wert), haken=anschluss.zustaende[zeile["zustand"]]() == wert)
+    menue.eintrag(_t(zeile["text"]), (lambda: anschluss.aktionen[zeile["aktion"]](wert)) if "aktion" in zeile else None, symbol=_bild(zeile),
+                  haken=anschluss.zustaende[zeile["zustand"]]() == wert, aktiv=_aktiv(zeile, anschluss), tip=_hinweis(zeile))
 
 
 def _zahl(menue, zeile, anschluss) -> None:
@@ -78,10 +97,12 @@ def _untermenue(menue, zeile, anschluss) -> None:
 def _liste(menue, zeile, anschluss) -> None:
     """Einträge aus einer Liste einfügen."""
     eintraege = anschluss.listen[zeile["liste"]]()
+    gewaehlt = anschluss.zustaende[zeile["zustand"]]() if "zustand" in zeile else None
     for beschriftung, wert in eintraege:
-        menue.eintrag(beschriftung, lambda w=wert: anschluss.aktionen[zeile["aktion"]](w))
+        menue.eintrag(beschriftung, lambda w=wert: anschluss.aktionen[zeile["aktion"]](w), haken=None if gewaehlt is None else wert in gewaehlt)
     if not eintraege:
         menue.eintrag(_t(zeile["leer"]), aktiv=False)
 
 
-_BAUER = {"trenner": _trenner, "eintrag": _eintrag, "schalter": _schalter, "wahl": _wahl, "untermenue": _untermenue, "liste": _liste, "zahl": _zahl}
+_BAUER = {"trenner": _trenner, "titel": _titel, "eintrag": _eintrag, "schalter": _schalter, "haken": _haken, "wahl": _wahl, "untermenue": _untermenue,
+          "liste": _liste, "zahl": _zahl}

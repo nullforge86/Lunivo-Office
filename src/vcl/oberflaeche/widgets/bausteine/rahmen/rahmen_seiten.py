@@ -7,6 +7,8 @@ from PySide6.QtCore import QRectF, Qt
 from PySide6.QtGui import QIcon, QPainter, QPalette, QPen, QPixmap
 from PySide6.QtWidgets import QApplication
 
+import vcl.oberflaeche.widgets.bausteine.symbole as symbole
+
 
 class RahmenSeiten(Flag):
     """Seiten eines Rahmens als Flags."""
@@ -32,7 +34,12 @@ RAHMEN_EINTRAEGE = (
 
 
 def rahmen_symbol(seiten: RahmenSeiten, groesse: int = 16) -> QIcon:
-    """Kleines Quadrat, in dem nur die gemeinten Linien kräftig sind."""
+    """Kleines Quadrat, in dem nur die gemeinten Linien kräftig sind; folgt einem Farbwechsel von selbst."""
+    return symbole.themen_symbol(lambda: _rahmen_bild(seiten, groesse), _rahmen_bild(seiten, groesse))
+
+
+def _rahmen_bild(seiten: RahmenSeiten, groesse: int) -> QIcon:
+    """Das Quadrat in den Farben der Palette, wie sie gerade ist."""
     pm = QPixmap(groesse, groesse); pm.fill(Qt.transparent)
     p = QPainter(pm)
     r = QRectF(1.5, 1.5, groesse - 3, groesse - 3)

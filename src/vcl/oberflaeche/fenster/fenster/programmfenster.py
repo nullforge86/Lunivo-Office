@@ -123,6 +123,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
         lay.addWidget(self.backstage, 1)
         self._backstage_verbinden()
         self.setCentralWidget(central)
+        self.band.schweben_in(self.arbeit)                             # Schnellzugriff ▸ Position ▸ Schwebend: über der Arbeitsfläche
         fenster_abstaende(self)                                        # Luft neben den Seitenleisten-Karten, Höhe des Bandes
         geo = self.settings.get("window/geometry")
         if geo:

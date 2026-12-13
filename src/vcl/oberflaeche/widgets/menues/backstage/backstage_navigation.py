@@ -76,6 +76,8 @@ class BackstageNavigationBaustein:
         self._bs_zeit = time.monotonic()
         self.band.stapel.hide()
         self.band.linie.hide()
+        if getattr(self.band, "schnell_unten", None) is not None:      # Schnellzugriff unter dem Band geht mit dem Band
+            self.band.schnell_unten.hide()
         self.arbeit.hide()
         self.backstage.oeffnen(seite, unter)
         self.backstage.show()
@@ -94,6 +96,8 @@ class BackstageNavigationBaustein:
             self.band.stapel.show()
         if hasattr(self.band, "linie"):
             self.band.linie.show()
+        if getattr(self.band, "schnell_unten", None) is not None:
+            self.band.schnell_unten.show()
         if hasattr(self.band, "menue_knopf"):
             self.band.menue_knopf.setChecked(False)
         self.ki.geaendert.emit()                                   # Einstellungen der Optionen übernehmen (KI, Anbieter …)

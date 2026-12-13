@@ -31,7 +31,7 @@ from vcl.oberflaeche.widgets.ribbon.band.band_knoepfe import BandKnopfBaustein
 from vcl.oberflaeche.widgets.ribbon.band.band_gruppen import BandGruppenBaustein
 from vcl.oberflaeche.widgets.ribbon.band.band_uebersicht import BandUebersichtBaustein
 from vcl.oberflaeche.widgets.ribbon.band.band_start import BandStartBaustein
-from vcl.oberflaeche.widgets.ribbon.band.band_bausteine import STANDARD_VERSTECKT, _FelderDict, _ReiterLeiste
+from vcl.oberflaeche.widgets.ribbon.band.band_bausteine import STANDARD_VERSTECKT, _FelderDict, _ReiterLeiste, _ReiterMitte
 
 
 class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersichtBaustein, BandStartBaustein, BandRaenderBaustein, BandZustandBaustein, BandStileBaustein, BandKnopfBaustein, BandGruppenBaustein, QWidget):
@@ -43,8 +43,10 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
     BAND_HOEHE = {False: 112, True: 88}
     GROSS_ICON = {False: 28, True: 24}
 
-    def __init__(self, befehle, daten: dict | None = None, cfg: dict | None = None, schnell: list | None = None, kompakt: bool = True):
-        """Baut RegisterBand auf."""
+    def __init__(self, befehle, daten: dict | None = None, cfg: dict | None = None, schnell: list | None = None, kompakt: bool = True, *,
+                 lage: str = "kopf", zentriert: bool = False):
+        """Baut RegisterBand auf. ``lage``: Ort der Schnellzugriffsleiste (Kopf, unter dem Band, schwebend); ``zentriert``: Reiter in der Mitte
+        des Kopfes."""
         super().__init__()
         self.setObjectName("bandKopf"); self.setAttribute(Qt.WA_StyledBackground, True)
         self.kompakt = kompakt
@@ -65,15 +67,20 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
         self.menue_knopf = werkzeugknopf("band_menue_kopf", "Menü", symbol="menu", symbol_einpassen=True)
         self.menue_knopf.setObjectName("menueKnopf")
         self.kopf.addWidget(self.menue_knopf)
-        self.schnell = _reihe("kein")
-        self.kopf.addLayout(self.schnell)
+        self._schnellzugriff(lage)
+        if self.schnell_lage == "kopf":
+            self.kopf.addWidget(self.schnell_leiste)
         self._trenner()
         self.reiter = _ReiterLeiste()
         self.reiter.setObjectName("bandReiter")
         self.reiter.setDrawBase(False)
         self.reiter.setExpanding(False)
         self.reiter.setProperty("kompakt", kompakt)
-        self.kopf.addWidget(self.reiter, 1)
+        self.reiter_zentriert = zentriert
+        if zentriert:                                             # Schnellzugriff ▸ Menübandreiter zentriert: Mitte des ganzen Kopfes
+            self.kopf.addWidget(_ReiterMitte(self.reiter), 1)
+        else:
+            self.kopf.addWidget(self.reiter, 1)
         zeile = QWidget(); zeile.setObjectName("bandKopfZeile"); zeile.setAttribute(Qt.WA_StyledBackground, True)
         zeile.setLayout(self.kopf)
         lay.addWidget(zeile)
@@ -84,7 +91,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
         linie = self.linie = trennlinie(tief=True)
         linie.setObjectName("bandLinie")                          # das Thema nimmt ihr die harte Kante: die Bandkarte grenzt das Band ab
         lay.addWidget(linie)
-        self._schnellzugriff()
+        self._schnell_ablegen(lay)
         self.kontext_index: dict[str, int] = {}
         self.kontext_weitere: dict[str, list[int]] = {}               # weitere Reiter desselben Kontexts (Tabellenstil neben Tabellentools)
         for r in self._plan_angepasst():

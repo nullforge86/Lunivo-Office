@@ -42,6 +42,7 @@ QToolButton[rolle="bandpfeil"] { border: none; border-radius: 0; font-size: %(s_
 QToolButton[rolle="bandpfeil"]:hover { background: %(hover)s; }
 QToolButton[rolle="bandpfeil"]:focus { border: 2px solid %(akzent)s; }
 QToolButton[rolle="bandstarter"] { font-size: %(s_bandgruppe_titel)spt; }
+QLabel[rolle="bandgruppe"] { color: %(text)s; font-size: %(s_bandgruppe_titel)spt; }
 QLineEdit[rolle="worum"] { border: none; border-bottom: 1px dashed %(warnung)s; background: transparent; padding: %(pad_worum)s; border-radius: 0; }
 QLabel[rolle="worum"] { color: %(warnung)s; }
 QPushButton[rolle="werkreiter"] { border: none; border-bottom: 3px solid transparent; border-radius: 0; padding: %(pad_werkreiter)s; font-weight: bold; color: %(grau)s; background: transparent; }

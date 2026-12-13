@@ -270,6 +270,11 @@ def aenderung_objekt_ebene(kennung, objekt_id, wohin):
     return _befehle.aenderung_objekt_ebene(kennung, objekt_id, wohin)
 
 
+def aenderung_objekte_anordnen(kennung: int, objekt_ids: tuple[int, ...], wie: str, bezug: str) -> bool:
+    """Reicht ``aenderung_objekte_anordnen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
+    return _befehle.aenderung_objekte_anordnen(kennung, objekt_ids, wie, bezug)
+
+
 def aenderung_objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) -> bool:
     """Reicht ``aenderung_objekte_sichtbar`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return _befehle.aenderung_objekte_sichtbar(kennung, objekt_ids, sichtbar)

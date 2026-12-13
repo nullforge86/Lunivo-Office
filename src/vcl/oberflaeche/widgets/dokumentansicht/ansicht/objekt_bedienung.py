@@ -48,8 +48,22 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_GROSS #
 
 class ObjektBedienung:
     """Auswählen, Verschieben und Skalieren freier Objekte mit der Maus."""
+    @property
+    def gewaehltes_objekt(self) -> int | None:
+        """Das gewählte frei positionierte Objekt (Id); sind mehrere gewählt, das zuerst gewählte."""
+        return self._gewaehlt
+
+    @gewaehltes_objekt.setter
+    def gewaehltes_objekt(self, objekt_id: int | None) -> None:
+        """Ein anderes Objekt wählen (oder keins) hebt die Mehrfachauswahl auf."""
+        if objekt_id != getattr(self, "_gewaehlt", None):
+            self.weitere_objekte = []
+        self._gewaehlt = objekt_id
+
     def _objekt_init(self) -> None:
         """Zustand der Objektbedienung anlegen."""
+        self.weitere_objekte: list[int] = []      # mit Umschalt- oder Strg-Klick dazu gewählte freie Objekte, in der Reihenfolge der Wahl
+        self.ausrichten_bezug = "gruppe"           # Bezug beim Ausrichten mehrerer Objekte: ``gruppe``, ``seite`` oder ``zuletzt`` (Ausrichten-Menü)
         self.gewaehltes_objekt: int | None = None  # frei positioniertes Objekt (Id)
         self._objekt_zug = None                    # laufendes Ziehen (Verschieben, Größe, Drehen)
         self.objekt_geaendert = None               # Rückruf(Id, Seitenindex, Rechteck) nach Verschieben oder Größe ändern
@@ -185,14 +199,29 @@ class ObjektBedienung:
         p.fillRect(QRectF(r.x, r.y, r.width, r.height), QBrush(QColor(*WEISS)))
         p.restore()
 
+    def _quadrate_malen(self, p: QPainter, punkte, g: float) -> None:
+        """Die Griffe: weiße Quadrate mit Rand um die Punkte."""
+        for gx, gy in punkte:
+            quadrat = Rechteck(gx - g / 2, gy - g / 2, g, g)
+            self._flaeche_malen(p, quadrat)
+            self._rahmen_malen(p, quadrat)
+
     def objekt_zeichnen(self, p: QPainter, seite: int) -> None:
-        """Auswahlrahmen, Griffe und Drehgriff auf der Seite ``seite`` (Seitenkoordinaten, ``p`` ist auf das Blatt skaliert)."""
+        """Auswahlrahmen, Griffe und Drehgriff auf der Seite ``seite`` (Seitenkoordinaten, ``p`` ist auf das Blatt skaliert); dazu gewählte Objekte
+        bekommen Rahmen und Griffe ohne Drehgriff."""
         sel = self._auswahl_objekt()
-        if sel is None or sel[2] != seite or self._punktemodus():
+        if sel is None or self._punktemodus():
+            return
+        g = GRIFF_GROESSE / self.zoom
+        lage = self.ergebnis().objekte
+        for objekt_id in self.weitere_objekte:
+            if objekt_id in lage and lage[objekt_id][0] == seite:
+                self._rahmen_malen(p, lage[objekt_id][1])
+                self._quadrate_malen(p, self._griffe(lage[objekt_id][1]).values(), g)
+        if sel[2] != seite:
             return
         r = self._rahmen(sel)
         self._rahmen_malen(p, r)
-        g = GRIFF_GROESSE / self.zoom
         punkte = self._griffe(r)
         if sel[0] == "inline":
             punkte = {n: pt for n, pt in punkte.items() if n in ECKEN}
@@ -205,10 +234,7 @@ class ObjektBedienung:
             kreis = Rechteck(mx - g / 2 - 1 / self.zoom, r.y - ROT_ABSTAND / self.zoom - g / 2, g + 2 / self.zoom, g + 2 / self.zoom)
             self._flaeche_malen(p, kreis)
             self._rahmen_malen(p, kreis)
-        for gx, gy in punkte.values():
-            quadrat = Rechteck(gx - g / 2, gy - g / 2, g, g)
-            self._flaeche_malen(p, quadrat)
-            self._rahmen_malen(p, quadrat)
+        self._quadrate_malen(p, punkte.values(), g)
 
     def teil_rahmen_zeichnen(self, p: QPainter) -> None:
         """Rahmen und Griffe um den gewählten Diagrammteil bzw. SmartArt-Knoten (in den Koordinaten der Ansicht, mit der Drehung des Objekts)."""
@@ -273,12 +299,17 @@ class ObjektBedienung:
                 self._objekt_zug = {"modus": g, "start": pos, "seite": sel[2], "rect0": r, "rect": r, "art": sel[0], "id": sel[1], "winkel": 0.0}
                 return True
         objekt = self.objekt_bei(pos)
+        if objekt is not None and self._dazu_waehlen(objekt, ev):
+            return True
         if objekt is not None:
             if objekt == self.gewaehltes_objekt and self.objekt_teil_klick is not None:
                 self.objekt_teil_klick(pos)
             if objekt != self.gewaehltes_objekt:
                 self.objekt_abwahl_melden()
                 self.gewaehltes_objekt = objekt
+                self.freiAuswahlGeaendert.emit()
+            elif self.weitere_objekte:                                    # einfacher Klick auf das erste: nur noch dieses gewählt
+                self.weitere_objekte = []
                 self.freiAuswahlGeaendert.emit()
             seite, r = self.sitzung_objekt_rechteck(objekt)
             if not self.nur_lesen:
@@ -301,6 +332,28 @@ class ObjektBedienung:
                 self.update()
                 return True
         return False
+
+    def _dazu_waehlen(self, objekt: int, ev) -> bool:
+        """Umschalt- oder Strg-Klick auf ein freies Objekt, während schon eines gewählt ist: es kommt zur Auswahl dazu bzw. fällt aus ihr heraus. Es
+        zählen nur Objekte auf dem Blatt des zuerst gewählten. → ``True``, wenn der Klick so verstanden wurde."""
+        erstes = self.gewaehltes_objekt
+        lage = self.ergebnis().objekte
+        if (erstes is None or self.nur_lesen or not ev.modifiers() & (Qt.ShiftModifier | Qt.ControlModifier) or erstes not in lage
+                or lage[objekt][0] != lage[erstes][0]):
+            return False
+        weitere = [o for o in self.weitere_objekte if o != objekt]
+        if objekt == erstes:
+            if not weitere:                                               # das einzige gewählte bleibt gewählt
+                return True
+            self.objekt_abwahl_melden()
+            self._gewaehlt, weitere = weitere[0], weitere[1:]             # das nächste wird das erste, die übrigen bleiben gewählt
+        elif objekt not in self.weitere_objekte:
+            self.objekt_abwahl_melden()                                   # Diagrammteil bzw. SmartArt-Knoten des ersten abwählen
+            weitere.append(objekt)
+        self.weitere_objekte = weitere
+        self.freiAuswahlGeaendert.emit()
+        self.update()
+        return True
 
     def objekt_maus_bewegen(self, ev) -> bool:
         """Ziehen eines Objekts verfolgen."""

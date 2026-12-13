@@ -25,7 +25,21 @@ FARBEN = {"Schwarz": ("#212529", "#495057", "#adb5bd"), "Grau": ("#495057", Farb
           "Blau": (Farbe.AKZENT, "#5b9bd5", "#a9c9ea"), "Orange": ("#e67700", "#f4a259", "#fbd5ae"), "Gelb": ("#b07d00", "#f2b705", "#fde49b"),
           "Grün": ("#2d8a4e", "#5fb877", "#b4dfc0"), "Türkis": ("#0b7285", "#22a6b3", "#a5dee4"), "Rot": ("#a61e1e", "#e5645f", "#f6c1bf"),
           "Violett": ("#5f3dc4", "#9775fa", "#d0bfff")}
-MEHRFARBIG = ("Bunt", "Bunt warm", "Bunt frisch", "Bunt kühl")
+MEHRFARBIG = ("Bunt", "Bunt warm", "Bunt frisch", "Bunt kühl", "Bunt kräftig")
+# Die Farbserie-Klappe wie in der Vorlage: Designfarben, mehrfarbige Serien, dann je Themenfarbe eine Zeile aus fünf Abwandlungen. Eine Abwandlung
+# nennt, welchen ihrer drei Töne (dunkel, mittel, hell) die Ebenen bekommen; die abgestufte heißt wie die Themenfarbe selbst. ``WEITERE_FARBEN``
+# stehen neben ``FARBEN``, damit dessen Serien (Farbpunkte der Formenstile, Einfügen-Fenster) bleiben, wie sie sind.
+EINFARBIG = ("Blau", "Orange", "Gelb", "Grün", "Türkis", "Rot", "Violett")
+ABWANDLUNGEN = (("hell", (2, 2, 2)), ("kräftig", (1, 1, 1)), ("", (0, 1, 2)), ("dunkel", (0, 0, 1)), ("sanft", (1, 2, 2)))
+WEITERE_FARBEN = {"Bunt kräftig": ("#a61e1e", "#5f3dc4", "#0b7285"),
+                  **{f"{n} {a}": tuple(FARBEN[n][i] for i in toene) for n in EINFARBIG for a, toene in ABWANDLUNGEN if a}}
+FARBGRUPPEN = (("design", ("Schwarz", "Grau", "Dunkelblau")), ("mehrfarbig", MEHRFARBIG),
+               *((n, tuple(f"{n} {a}".strip() for a, _toene in ABWANDLUNGEN)) for n in EINFARBIG))
+
+
+def serienfarben(name: str) -> tuple:
+    """Die drei Farben der Farbserie ``name`` (unbekannte: Blau)."""
+    return FARBEN.get(name) or WEITERE_FARBEN.get(name) or FARBEN["Blau"]
 
 
 MUSTER = {"Organigramm": "Text\n  Text\n    Text\n    Text\n    Text", "Liste": "Erster Punkt\nZweiter Punkt\nDritter Punkt",

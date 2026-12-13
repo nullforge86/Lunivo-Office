@@ -16,7 +16,7 @@ from core.formatierung.schrift import standard_engine
 from core.diagramme.formatierung import effekt_von, linie_keine
 from core.layout.drucklayout.ausgabe import (FX_SCHLUESSEL, PX, LinearGradient, RenderTarget, Style, dunkler, fuell_dict, fuell_style, heller, linie_stile,
                                              raster_dekodieren, rgba, teil_zeichnen)
-from .smartart_daten import BULLET, FARBEN, MEHRFARBIG, knoten_von, knotentext
+from .smartart_daten import BULLET, MEHRFARBIG, knoten_von, knotentext, serienfarben
 from .smartart_zeichnen_daten import baum, beginnen, format_von, grundschrift_setzen, gruppen, schrift, schrift_uebernehmen
 
 # ---- Geometrie und Farben des SmartArt (Kern, keine Oberflächenwerte) ------------------------------------------------------------------
@@ -176,7 +176,7 @@ class _Lauf:
     # ---- Farben des Schemas
     def farbe(self, ebene: int) -> tuple:
         """Farbe der Ebene aus dem Farbschema (mehrfarbig: je Eintrag wechselnd)."""
-        f = FARBEN.get(self.daten.get("farben", "Blau"), FARBEN["Blau"])
+        f = serienfarben(self.daten.get("farben", "Blau"))
         return rgba(f[min(ebene, 2)] if not self.mehrfarbig else f[ebene % 3])
 
     def bunt(self, i: int) -> tuple:

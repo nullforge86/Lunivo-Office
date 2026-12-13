@@ -29,3 +29,4 @@ class SmartArtKatalog:
     stile: tuple[str, ...]
     standard_layout: str
     aufzaehlungspunkt: str
+    farbgruppen: tuple[tuple[str, tuple[tuple[str, tuple[str, str, str]], ...]], ...] = ()   # Abschnitte der Farbserie-Klappe: Kennung → (Name, Farben) je Serie

@@ -9,7 +9,7 @@ from .kopf_menue_mixin import KopfMenueMixin
 from .layout_optionen_objekt import LayoutOptionenObjekt
 from .linien_voreinstellungen import linien_bild, linien_menue, linien_schluessel
 from .objekt_menues import FuellMenue, KonturMenue, TEXTUREN, formstil_werte, formstil_zeichner, formstile, formstile_menue, wordart_stile_klappe
-from .smartart_menues import (miniatur, smartart_form_menue, smartart_hierarchie_menue, smartart_layout_menue, smartart_level_menue, stile_menue,
+from .smartart_menues import (farbserie_bild, smartart_farben_klappe, miniatur, smartart_form_menue, smartart_hierarchie_menue, smartart_layout_menue, smartart_level_menue, stile_menue,
                               zeichne_miniatur)
 from .smartart_stil_kacheln import smartart_stile_klappe, stile_galerie_org
 from .text_kopf_menue_mixin import TextKopfMenueMixin
@@ -17,7 +17,7 @@ from .schnelllayouts import SCHNELLLAYOUTS, SCHNELLLAYOUT_ANZEIGE
 from .band_register import FELDER, GALERIEN, KLAPPEN
 from .linien import Linie, LinienWahl, linien_menue_zeile, linien_symbol
 
-__all__ = ["FELDER", "FuellMenue", "FuellPalette", "GALERIEN", "KLAPPEN", "KonturMenue", "KopfMenueMixin", "LayoutOptionenObjekt", "Linie", "LinienWahl",
+__all__ = ["farbserie_bild", "smartart_farben_klappe", "FELDER", "FuellMenue", "FuellPalette", "GALERIEN", "KLAPPEN", "KonturMenue", "KopfMenueMixin", "LayoutOptionenObjekt", "Linie", "LinienWahl",
            "SCHNELLLAYOUTS", "SCHNELLLAYOUT_ANZEIGE", "TEXTUREN", "TextKopfMenueMixin", "diagramm_strichbild", "elemente_popup", "filter_popup",
            "formstil_werte", "formstil_zeichner", "formstile", "formstile_menue", "fuell_bild", "fuell_menue", "graduell_paar", "linien_bild", "linien_menue",
            "linien_menue_zeile", "linien_schluessel", "linien_symbol", "miniatur", "smartart_form_menue", "smartart_hierarchie_menue", "smartart_layout_menue",

@@ -7,6 +7,7 @@ Nur Aussehen: jede Wahl ruft einen Befehl des Bandes (``vcl/oberflaeche/fenster/
 ``smartart_level_menue(b)``       Level erhöhen / reduzieren, Vorwärts, Rückwärts (grau, wo es nicht geht)
 ``stil_bild(nr)``        Kachel eines Formenstils (zwei Kästen übereinander), ``stile_galerie(b)`` die fünf Kacheln im Band, ``stile_menue(b)`` dasselbe als Popup
 ``smartart_layout_menue(b)``      Layout ändern: die 15 Layouts des Katalogs mit Anzeigenamen
+``smartart_farben_klappe(b, waehlen)``  Farbserie: Abschnitte Designfarbe, Mehrfarbig und je Themenfarbe, darin die Serien als Kacheln
 ``miniatur(schluessel, grau)``  gezeichnete Miniatur eines Layouts (grau im Raster, blau in der Vorschau) für den Dialog
 ``KLAPPEN`` / ``GALERIEN``  melden die Bausteine dem Band (``bild_diagramm_menues.py`` fasst sie mit den übrigen zusammen)
 """
@@ -22,6 +23,9 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from vcl.oberflaeche.widgets.bausteine.abstaende import RADIUS_ZEICHNUNG_KLEIN, STIFT_BETONT
+from vcl.oberflaeche.widgets.bausteine.abstaende import (ABSTAND_SMARTART_FARBSERIE, ANTEIL_SMARTART_FARBSERIE, GROESSE_SMARTART_FARBSERIE, HOEHE_SMARTART_FARBSERIE,
+                                                        RAND_SMARTART_FARBSERIE, SPALTEN_SMARTART_FARBSERIE, ZEILEN_SMARTART_FARBSERIE)
+from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
 from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_SMARTART_LAYOUT_MINIATUR, GROESSE_SMARTART_MINIATUR, GROESSE_SMARTART_STIL_GALERIE, GROESSE_SMARTART_STIL_MENUE, ICON_NORMAL
 from writer.objektwerkzeuge.smartart import katalog
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import daten_der_auswahl
@@ -32,6 +36,40 @@ STIL_KACHEL = QSize(*GROESSE_SMARTART_STIL_MENUE)
 def _sa(b) -> dict:
     """SmartArt-Daten der Auswahl."""
     return (daten_der_auswahl(b.ed) if getattr(b, "ed", None) else None) or {}
+
+
+def farbserie_bild(farben: tuple[str, ...], mehrfarbig: bool):
+    """Kachelbild einer Farbserie wie in der Vorlage: Balkenreihen, links gefüllt, rechts als Rahmen; jede Reihe in der Farbe ihrer Ebene
+    (mehrfarbig: je Reihe die nächste Farbe)."""
+    def f(p: QPainter, r: QRectF) -> None:
+        """Balken zeichnen."""
+        p.save(); p.setRenderHint(QPainter.Antialiasing)
+        innen = r.adjusted(RAND_SMARTART_FARBSERIE, RAND_SMARTART_FARBSERIE, -RAND_SMARTART_FARBSERIE, -RAND_SMARTART_FARBSERIE)
+        h = (innen.height() - (ZEILEN_SMARTART_FARBSERIE - 1) * ABSTAND_SMARTART_FARBSERIE) / ZEILEN_SMARTART_FARBSERIE
+        links = innen.width() * ANTEIL_SMARTART_FARBSERIE
+        for i in range(ZEILEN_SMARTART_FARBSERIE):
+            c = QColor(farben[i % len(farben)] if mehrfarbig else farben[min(i, len(farben) - 1)])
+            y = innen.top() + i * (h + ABSTAND_SMARTART_FARBSERIE)
+            p.setPen(QPen(c, 1)); p.setBrush(c)
+            p.drawRect(QRectF(innen.left(), y, links, h))
+            p.setBrush(Qt.NoBrush)
+            p.drawRect(QRectF(innen.left() + links + ABSTAND_SMARTART_FARBSERIE, y, innen.width() - links - ABSTAND_SMARTART_FARBSERIE, h))
+        p.restore()
+    return f
+
+
+def smartart_farben_klappe(b, waehlen) -> RasterAuswahl:
+    """Klappe „Farbserie“ wie in der Vorlage: Abschnitte Designfarbe, Mehrfarbig und je Themenfarbe (fünf Abwandlungen), darin die Serien als
+    Kacheln; beim Öffnen ist die Serie des markierten SmartArt hervorgehoben. ``waehlen(name)`` setzt die gewählte Serie."""
+    kat = katalog()
+    m = RasterAuswahl(b.w, spalten=SPALTEN_SMARTART_FARBSERIE, groesse=QSize(*GROESSE_SMARTART_FARBSERIE), hoehe_max=HOEHE_SMARTART_FARBSERIE)
+    for gruppe, serien in kat.farbgruppen:
+        m.abschnitt(_t(f"smartart.farbgruppe.{gruppe}"))
+        for name, farben in serien:
+            m.kachel(name, name, farbserie_bild(farben, name in kat.mehrfarbig))
+    m.aboutToShow.connect(lambda: [k.setChecked(n == _sa(b).get("farben", "Blau")) for n, k in m.knoepfe.items()])
+    m.gewaehlt.connect(waehlen)
+    return m
 
 
 def _sym(name: str) -> QIcon:

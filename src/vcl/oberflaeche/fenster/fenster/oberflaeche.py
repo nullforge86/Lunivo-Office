@@ -21,7 +21,9 @@ class OberflaecheBaustein:
         """Registerband erzeugen."""
         band = RegisterBand(self.befehle, lade_register(), lade_json(self.settings, "ui/register_plan", {}),
                             lade_json(self.settings, "ui/schnellzugriff", None),
-                            self.settings.get_bool("ui/band_kompakt", True))
+                            self.settings.get_bool("ui/band_kompakt", True),
+                            lage=str(self.settings.get("ui/schnellzugriff_lage", "kopf")),
+                            zentriert=self.settings.get_bool("ui/reiter_zentriert", False))
         band.seiteGebaut.connect(self._verbinde_felder)
         band.seiteGebaut.connect(self._sync_format)
         return band
@@ -37,16 +39,25 @@ class OberflaecheBaustein:
 
 
     def _band_neu_bauen(self):
-        """Altes Band durch ein neues ersetzen."""
+        """Altes Band durch ein neues ersetzen. Bis das neue Band steht, zeichnet das Fenster nicht: der Kopf blitzt nicht leer auf."""
         alt = self.band
         idx = self.band_lay.indexOf(alt)
-        self.band = self._band_erzeugen()
-        self.band.einklappbar = self.settings.get_bool("ui/band_doppelklick", True)
-        self.band.menue_knopf.clicked.connect(self.show_main_menu)
-        self.band_lay.insertWidget(idx, self.band)
-        alt.setParent(None); alt.deleteLater()
-        self._backstage_verbinden()
-        self._felder_verbunden = set()
-        self._verbinde_felder()
-        self._bereiche_bauen()
-        self._refresh_ui()
+        gezeigt = alt.band_gezeigt()                               # „Menüband anzeigen“ übersteht den Umbau
+        self.setUpdatesEnabled(False)
+        try:
+            self.band = self._band_erzeugen()
+            self.band.band_zeigen(gezeigt)
+            self.band.einklappbar = self.settings.get_bool("ui/band_doppelklick", True)
+            self.band.menue_knopf.clicked.connect(self.show_main_menu)
+            self.band_lay.insertWidget(idx, self.band)
+            self.band.show()                                       # sofort, nicht erst im nächsten Durchlauf: keine Lücke an seinem Platz
+            alt.setParent(None); alt.deleteLater()
+            self._backstage_verbinden()
+            self._felder_verbunden = set()
+            self._verbinde_felder()
+            self._bereiche_bauen()
+            self._refresh_ui()
+            self.band.schweben_in(self.arbeit)
+            self.band_lay.activate()
+        finally:
+            self.setUpdatesEnabled(True)

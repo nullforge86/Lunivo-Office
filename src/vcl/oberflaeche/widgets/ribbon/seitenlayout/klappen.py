@@ -5,10 +5,10 @@ from PySide6.QtCore import QSize
 
 from vcl.oberflaeche.widgets.bausteine.abstaende import (BREITE_SEITENKLAPPE_BILD, BREITE_SEITENKLAPPE_GROESSE, BREITE_SEITENKLAPPE_RAENDER,
                                                         BREITE_SEITENKLAPPE_SCHMAL, BREITE_SEITENKLAPPE_TEXTRICHTUNG, HOEHE_SEITENKLAPPE_ZEILE)
-from vcl.oberflaeche.widgets.bausteine.symbole import symbolbild
+from vcl.oberflaeche.widgets.bausteine.skalierung import lade
 from vcl.oberflaeche.widgets.menues.vorschaubilder import (ausrichtung_zeichner, papier_zeichner, raender_zeichner, spalten_zeichner,
                                                            textrichtung_blatt_zeichner)
-from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
+from vcl.oberflaeche.widgets.menues.dropdown import MenueAnschluss, MenueListe, menue_aus_daten
 from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl, zeilenkachel
 import vcl.oberflaeche.rendering.formen.bildbearbeitung as BL
 
@@ -112,29 +112,36 @@ class SeitenlayoutKlappen:
         return m
 
     def menue_ausrichtenKlappe(self):
-        """Ausrichten wie in der Vorlage: die Form oder das freie Bild am Blatt ausrichten; was eine Mehrfachauswahl braucht, bleibt grau."""
+        """Ausrichten wie in der Vorlage: oben der Bezug (Untermenü), die sechs Ausrichtungen am Blatt, Verteilen, Gleiche Größe, Gitternetzlinien und
+        Raster. Die Zeilen stehen in ``daten/ausrichten.json``; das Menü wird bei jedem Öffnen neu gebaut, damit Grau und Haken stimmen.
+        Mehrere Objekte (Umschalt- oder Strg-Klick) richten sich nach dem gewählten Bezug, ein einzelnes am Blatt; Verteilen und Angleichen brauchen
+        mehrere."""
         m = MenueListe()
-        objekt = [m.eintrag(t, lambda w=w: self.zeichenAusrichten(None, w), symbol=symbolbild(sym, 18))
-                  for w, t, sym in (("links", "Linksbündig", "kanteLinks"), ("mitte", "Zentriert ausrichten", "mitte"),
-                                    ("rechts", "Rechtsbündig", "kanteRechts"), ("oben", "Oben ausrichten", "kanteOben"),
-                                    ("mittig", "Mittig ausrichten", "mitte"), ("unten", "Untenbündig ausrichten", "kanteUnten"))]
-        m.trenner()
-        for t in ("Horizontal verteilen", "Vertikal verteilen"):
-            m.eintrag(t, aktiv=False, tip="Braucht mehrere markierte Objekte.")
-        m.trenner()
-        for t in ("Gleiche Höhe", "Gleiche Breite", "Gleiche Größe"):
-            m.eintrag(t, aktiv=False, tip="Braucht mehrere markierte Objekte.")
-        m.trenner()
-        m.eintrag("Relativ zur Seite", haken=True, aktiv=False, tip="Lunivo richtet am Blatt aus.")
-        m.trenner()
-        netz = m.eintrag("Gitternetzlinien", self.netzlinien, symbol=symbolbild("netz", 18), haken=False)
-        m.eintrag("Raster …", aktiv=False)
 
-        def auffrischen():
-            """Einträge freigeben."""
+        def frei() -> bool:
+            """Wahr, wenn ein frei liegendes Objekt markiert ist."""
             z = BL.bildlayout_ziel(self.ed) if self.ed else None
-            for a in objekt:
-                a.setEnabled(z is not None and z[0] == "frei")
-            netz.setChecked(self.an_netzlinien())
-        m.aboutToShow.connect(auffrischen)
+            return z is not None and z[0] == "frei"
+
+        def mehrere() -> bool:
+            """Wahr, wenn mehrere freie Objekte markiert sind."""
+            return bool(self.ed) and len(self.ed.objekte_gewaehlt()) > 1
+        aktionen = {w: (lambda w=w: self.zeichenAusrichten(None, w)) for w in BL.AUSRICHTEN}
+        aktionen.update({w: (lambda w=w: self.ed.objekte_anordnen(w)) for w in ("h_verteilen", "v_verteilen", "gleiche_hoehe", "gleiche_breite",
+                                                                                 "gleiche_groesse")})
+        aktionen["bezug"] = lambda wert: setattr(self.ed.ansicht, "ausrichten_bezug", wert)
+        aktionen["netz"] = lambda _an: self.netzlinien()
+        zustaende = {"frei": frei, "mehrere": mehrere, "bezug": lambda: self.ed.ansicht.ausrichten_bezug if mehrere() else "seite",
+                     "raster": lambda: False, "netz": self.an_netzlinien}
+        anschluss = MenueAnschluss(aktionen, zustaende)
+
+        def fuellen() -> None:
+            """Zeilen aus den Daten bauen (alte Untermenüs weg)."""
+            for a in m.actions():
+                if a.menu() is not None:
+                    a.menu().deleteLater()
+            m.clear()
+            menue_aus_daten(m, lade("ausrichten")["menue"], anschluss)
+        fuellen()
+        m.aboutToShow.connect(fuellen)
         return m

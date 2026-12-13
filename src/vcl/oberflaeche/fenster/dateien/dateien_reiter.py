@@ -55,8 +55,8 @@ class DateienReiterBaustein:
             if r == QMessageBox.Save and not self._save_tab(w):
                 return False
         self.dokumente.verwerfen(w.token)
+        self.tabs.removeTab(index)                    # erst aus der Oberfläche nehmen: beim Reiterwechsel fragt die alte Ansicht noch ihre Sitzung ab
         hauptfenster_dokumente.schliessen(w.kennung)
-        self.tabs.removeTab(index)
         w.deleteLater()
         self._refresh_ui()
         return True

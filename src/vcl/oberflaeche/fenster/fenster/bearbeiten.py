@@ -1,7 +1,7 @@
 """Bearbeiten, Einfügen, Seite."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import Qt
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
 from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster, TabstoppDialog, StimmeDialog
@@ -20,7 +20,7 @@ import writer.formatierungswerkzeuge.schrift as W
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from writer.anbindung import Vorlesefehler, stimmen, vorlesetext, lies_vor, tempo_grenzen, einstellung_stimme, einstellung_tempo
 from vcl.oberflaeche.widgets.bausteine.symbole import LeseEndeKnopf
-from vcl.oberflaeche.widgets.bausteine.rahmen import apply_theme, stil_anwenden, weich_setzen
+from vcl.oberflaeche.widgets.bausteine.rahmen import apply_theme, weich_setzen
 
 
 class BearbeitenBaustein:
@@ -323,32 +323,21 @@ class BearbeitenBaustein:
 
 
     def set_theme(self, wahl: str):
-        """Farbschema der Oberfläche setzen: Palette, Symbole und Band sofort, das Stylesheet danach (``_thema_stil``). Qt wertet ein neues
-        Stylesheet für jedes lebende Widget aus; das alte Band mit allen Reitern und Klappen ist bis dahin abgebaut (``deleteLater`` läuft vor dem
-        Zeitgeber) – sonst kostet der Wechsel viele Sekunden. Bis das Stylesheet sitzt, zeichnet das Fenster nicht: kein halb umgestelltes Bild."""
+        """Farbschema der Oberfläche setzen. Band, Klappen und Seitenleisten bleiben stehen: ihre Symbole und Vorschaubilder holen sich die
+        Farben des neuen Themas beim nächsten Malen (``symbole.themen_symbol``), neu ausgewertet wird nur das Stylesheet. Bis alles umgestellt
+        ist, zeichnet das Fenster nicht: kein halb umgestelltes Bild."""
         self.settings.set("theme", wahl)
         weich_setzen(self.settings.get_bool("ui/weich", False))
         QApplication.setOverrideCursor(Qt.WaitCursor)               # das Umstellen dauert einen Moment: Sanduhr statt scheinbarem Stillstand
         self.setUpdatesEnabled(False)
         try:
-            apply_theme(QApplication.instance(), wahl, stil=False)
-            symbole.leeren()
+            apply_theme(QApplication.instance(), wahl)
+            symbole.leeren()                                          # Themensymbole beziehen ihr Bild beim nächsten Malen neu
             symbole.alle_neu()                                        # Schienen, Schwebeknopf und Datei-Ansicht: Symbole in der neuen Farbe
-            self.neu_bauen_band()
-        finally:
-            QApplication.restoreOverrideCursor()
-            QTimer.singleShot(0, self, self._thema_stil)
-        self.thema_anzeigen()
-
-
-    def _thema_stil(self) -> None:
-        """Zweiter Schritt des Farbwechsels: das Stylesheet des neuen Themas setzen, dann wieder zeichnen."""
-        QApplication.setOverrideCursor(Qt.WaitCursor)
-        try:
-            stil_anwenden(QApplication.instance())
         finally:
             self.setUpdatesEnabled(True)
             QApplication.restoreOverrideCursor()
+        self.thema_anzeigen()
 
 
     def thema_ist_dunkel(self) -> bool:

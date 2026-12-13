@@ -1,0 +1,47 @@
+{
+  "pfeil": {
+    "symbol": "chevron-down",
+    "tip": "schnellzugriff.anpassen"
+  },
+  "befehle": [
+    {"symbol": "house", "text": "schnellzugriff.befehl.nexus", "aktion": "dashboard", "vorgabe": true},
+    {"symbol": "oeffnen", "text": "schnellzugriff.befehl.oeffnen", "aktion": "oeffnen", "vorgabe": true},
+    {"symbol": "vorlage", "text": "schnellzugriff.befehl.neu_aus_vorlage", "aktion": "neuAusVorlage", "vorgabe": true},
+    {"symbol": "speichern", "text": "schnellzugriff.befehl.speichern", "aktion": "speichern", "vorgabe": true, "dokument": true},
+    {"symbol": "pdf", "text": "schnellzugriff.befehl.pdf", "aktion": "speichernPdf", "vorgabe": true, "dokument": true},
+    {"symbol": "drucken", "text": "schnellzugriff.befehl.drucken", "aktion": "drucken", "vorgabe": true, "dokument": true},
+    {"symbol": "vorschau", "text": "schnellzugriff.befehl.vorschau", "aktion": "vorschau", "vorgabe": true, "dokument": true},
+    {"symbol": "zurueck", "text": "schnellzugriff.befehl.rueckgaengig", "aktion": "rueckgaengig", "vorgabe": true, "dokument": true},
+    {"symbol": "vor", "text": "schnellzugriff.befehl.wiederholen", "aktion": "wiederholen", "vorgabe": true, "dokument": true},
+    {"symbol": "drucker2", "text": "schnellzugriff.befehl.drucker_waehlen", "aktion": "druckerWaehlen"},
+    {"symbol": "neu", "text": "schnellzugriff.befehl.neu", "aktion": "neu"},
+    {"symbol": "unter", "text": "schnellzugriff.befehl.speichern_unter", "aktion": "speichernUnter"},
+    {"symbol": "kleben", "text": "schnellzugriff.befehl.einfuegen", "aktion": "einfuegen"},
+    {"symbol": "schere", "text": "schnellzugriff.befehl.ausschneiden", "aktion": "ausschneiden"},
+    {"symbol": "kopie", "text": "schnellzugriff.befehl.kopieren", "aktion": "kopieren"},
+    {"symbol": "lupe", "text": "schnellzugriff.befehl.suchen", "aktion": "suchen"},
+    {"symbol": "haken", "text": "schnellzugriff.befehl.pruefen", "aktion": "rechtschreibung"},
+    {"symbol": "umbruch", "text": "schnellzugriff.befehl.seitenumbruch", "aktion": "seitenumbruch"},
+    {"symbol": "bild", "text": "schnellzugriff.befehl.bild", "aktion": "bild"},
+    {"symbol": "kette", "text": "schnellzugriff.befehl.hyperlink", "aktion": "hyperlink"},
+    {"symbol": "notiz", "text": "schnellzugriff.befehl.kommentar", "aktion": "kommentar"},
+    {"symbol": "verfolgt", "text": "schnellzugriff.befehl.verfolgen", "aktion": "verfolgen"},
+    {"symbol": "F", "text": "schnellzugriff.befehl.fett", "aktion": "fett"},
+    {"symbol": "K", "text": "schnellzugriff.befehl.kursiv", "aktion": "kursiv"}
+  ],
+  "menue": [
+    {"art": "titel", "text": "schnellzugriff.menueband"},
+    {"art": "haken", "text": "schnellzugriff.menueband_anzeigen", "zustand": "band", "aktion": "band"},
+    {"art": "haken", "text": "schnellzugriff.gruppennamen", "zustand": "gruppennamen", "aktion": "gruppennamen"},
+    {"art": "haken", "text": "schnellzugriff.reiter_zentriert", "zustand": "zentriert", "aktion": "zentriert"},
+    {"art": "titel", "text": "schnellzugriff.anpassen"},
+    {"art": "untermenue", "text": "schnellzugriff.position", "unter": [
+      {"art": "wahl", "text": "schnellzugriff.lage.kopf", "wert": "kopf", "zustand": "lage", "aktion": "lage"},
+      {"art": "wahl", "text": "schnellzugriff.lage.unten", "wert": "unten", "zustand": "lage", "aktion": "lage"},
+      {"art": "wahl", "text": "schnellzugriff.lage.schwebend", "wert": "schwebend", "zustand": "lage", "aktion": "lage"}
+    ]},
+    {"art": "untermenue", "text": "schnellzugriff.befehle", "unter": [
+      {"art": "liste", "liste": "befehle", "zustand": "befehle", "aktion": "befehl", "leer": "schnellzugriff.keine_befehle"}
+    ]}
+  ]
+}

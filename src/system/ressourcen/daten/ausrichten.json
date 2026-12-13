@@ -1,0 +1,30 @@
+{
+  "menue": [
+    {"art": "untermenue", "text": "ausrichten.bezug", "symbol": "square-dashed", "unter": [
+      {"art": "wahl", "text": "ausrichten.objektgruppe", "symbol": "group", "wert": "gruppe", "zustand": "bezug", "aktion": "bezug", "aktiv": "mehrere",
+       "hinweis": "ausrichten.hinweis_gruppe"},
+      {"art": "wahl", "text": "ausrichten.seite", "symbol": "square-dashed", "wert": "seite", "zustand": "bezug", "aktion": "bezug", "aktiv": "mehrere",
+       "hinweis": "ausrichten.hinweis_seite"},
+      {"art": "wahl", "text": "ausrichten.zuletzt", "symbol": "square-mouse-pointer", "wert": "zuletzt", "zustand": "bezug", "aktion": "bezug",
+       "aktiv": "mehrere", "hinweis": "ausrichten.hinweis_zuletzt"}
+    ]},
+    {"art": "eintrag", "text": "ausrichten.links", "symbol": "kanteLinks", "aktion": "links", "aktiv": "frei"},
+    {"art": "eintrag", "text": "ausrichten.mitte", "symbol": "align-center-vertical", "aktion": "mitte", "aktiv": "frei"},
+    {"art": "eintrag", "text": "ausrichten.rechts", "symbol": "kanteRechts", "aktion": "rechts", "aktiv": "frei"},
+    {"art": "eintrag", "text": "ausrichten.oben", "symbol": "kanteOben", "aktion": "oben", "aktiv": "frei"},
+    {"art": "eintrag", "text": "ausrichten.mittig", "symbol": "align-center-horizontal", "aktion": "mittig", "aktiv": "frei"},
+    {"art": "eintrag", "text": "ausrichten.unten", "symbol": "kanteUnten", "aktion": "unten", "aktiv": "frei"},
+    {"art": "trenner"},
+    {"art": "eintrag", "text": "ausrichten.h_verteilen", "aktion": "h_verteilen", "symbol": "align-horizontal-distribute-center", "aktiv": "mehrere",
+     "hinweis": "ausrichten.hinweis_mehrere"},
+    {"art": "eintrag", "text": "ausrichten.v_verteilen", "aktion": "v_verteilen", "symbol": "align-vertical-distribute-center", "aktiv": "mehrere",
+     "hinweis": "ausrichten.hinweis_mehrere"},
+    {"art": "trenner"},
+    {"art": "eintrag", "text": "ausrichten.gleiche_hoehe", "aktion": "gleiche_hoehe", "symbol": "stretch-vertical", "aktiv": "mehrere", "hinweis": "ausrichten.hinweis_mehrere"},
+    {"art": "eintrag", "text": "ausrichten.gleiche_breite", "aktion": "gleiche_breite", "symbol": "stretch-horizontal", "aktiv": "mehrere", "hinweis": "ausrichten.hinweis_mehrere"},
+    {"art": "eintrag", "text": "ausrichten.gleiche_groesse", "aktion": "gleiche_groesse", "symbol": "maximize", "aktiv": "mehrere", "hinweis": "ausrichten.hinweis_mehrere"},
+    {"art": "trenner"},
+    {"art": "haken", "text": "ausrichten.gitternetz", "symbol": "netz", "zustand": "netz", "aktion": "netz"},
+    {"art": "eintrag", "text": "ausrichten.raster", "symbol": "grid-3x3", "aktiv": "raster", "hinweis": "ausrichten.hinweis_raster"}
+  ]
+}

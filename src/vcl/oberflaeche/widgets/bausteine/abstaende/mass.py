@@ -238,7 +238,7 @@ ICON_SCHWEBKNOPF = 26   # Symbol des schwebenden Knopfs
 ICON_TAB_GEAENDERT = 10   # Änderungspunkt im Tab-Titel
 
 # Schriftgrößen in pt nach Rolle
-SCHRIFT_BANDGRUPPE_TITEL = 7   # Gruppenbeschriftung im Band
+SCHRIFT_BANDGRUPPE_TITEL = 9   # Gruppenbeschriftung im Band
 SCHRIFT_LESEENDEKNOPF = 12   # Beschriftung des Lesemodus-Beenden-Knopfs
 SCHRIFT_BANDKNOPF = 16   # Beschriftung der Bandknöpfe
 
@@ -385,6 +385,13 @@ SPALTEN_FORMSTIL_KLAPPE = 2   # Formstile je Zeile in der Klappe mit Einheitsma�
 SPALTEN_DIAGRAMM_FARBPUNKTE = 6   # Farbpunkte je Zeile unter den Diagrammstilen: die zwölf Farbschemata in zwei Zeilen
 SPALTEN_WORDART_KLAPPE = 5   # WordArt-Vorlagen je Zeile in der Klappe des Bandes: die fünfzehn Vorlagen in drei vollen Zeilen
 SPALTEN_SMARTART_KLAPPE = 3   # SmartArt-Formenstile je Zeile in der Klappe mit Einheitsmaß: die fünf Stile in zwei Zeilen
+GROESSE_SMARTART_FARBSERIE = (68, 46)   # Kachel der Klappe „Farbserie“ wie in der Vorlage
+SPALTEN_SMARTART_FARBSERIE = 5   # fünf Abwandlungen je Themenfarbe in einer Zeile
+HOEHE_SMARTART_FARBSERIE = 620   # ab dieser Höhe rollt die Klappe „Farbserie“
+ZEILEN_SMARTART_FARBSERIE = 4   # Balkenreihen im Kachelbild der Farbserie
+ANTEIL_SMARTART_FARBSERIE = 0.62   # Breite des gefüllten Balkens im Kachelbild (Anteil an der Reihe)
+RAND_SMARTART_FARBSERIE = 4   # Innenrand des Kachelbilds der Farbserie
+ABSTAND_SMARTART_FARBSERIE = 3   # Abstand der Balken im Kachelbild der Farbserie
 SPALTEN_SMARTART_FARBPUNKTE = 7   # Farbpunkte je Zeile unter den SmartArt-Stilen: oben Design- und mehrfarbige Serien, unten die Themenfarben
 GROESSE_WORDART_KLAPPE_KACHEL = (57, 76)   # WordArt-Kachel in der Klappe des Bandes: hoch wie das „A“; fünf füllen dieselbe Breite wie die Diagrammstile (rund 350 px)
 PT_WORDART_KACHEL = 80   # Schriftgröße, in der das „A“ einer WordArt-Kachel gezeichnet und dann auf die Kachel verkleinert wird
@@ -915,3 +922,7 @@ GROESSE_TEXTRICHTUNG_VORSCHAU = (170, 150)   # Vorschaufläche rechts neben der 
 SCHRIFT_TEXTRICHTUNG_MUSTER_PX = 15          # Mustertext in den Kacheln und in der Vorschau
 TEXTRICHTUNG_VORSCHAU_ZEILEN = 4             # Zeilen (senkrecht: Spalten) fortlaufenden Mustertextes in der Vorschau
 VIERTELDREHUNG = 90                          # Grad einer Vierteldrehung (gedrehter Mustertext)
+
+# Schnellzugriff (Pfeil ▸ Menüband / Schnellzugriff anpassen)
+PADDING_MENUE_TITEL = f'{DROPDOWN_ZEILE_PAD_V}px {ABSTAND_BLOCK}px'   # grauer Abschnittstitel in Menüs („Menüband“), bündig mit den Haken der Zeilen
+RAND_SCHWEBELEISTE = (8, 8)                  # schwebende Leiste: Abstand zur oberen linken Ecke der Fläche beim Erscheinen (x, y)

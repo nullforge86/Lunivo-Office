@@ -5,11 +5,14 @@ import json
 import os
 import re
 import tempfile
+from typing import Callable
+
+import shiboken6
 from system import pfade as paths
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
-from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPalette, QPixmap
+from PySide6.QtGui import QColor, QIcon, QIconEngine, QImage, QPainter, QPalette, QPixmap
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import QApplication
 import vcl.oberflaeche.widgets.bausteine.symbole.piktogramme as piktogramme
@@ -19,6 +22,60 @@ _PFADE: dict | None = None
 _CACHE: dict = {}
 STRICH = 1.4         # Strichstärke der Strichsymbole ohne Hybrid-Entsprechung (dokumentation/konzepte/symbolsystem/konzept.md)
 FAKTOR = 1.0          # Größe der Symbole (Optionen ▸ Darstellung)
+_STAND = [0]          # zählt die Farbwechsel (``leeren``): ein Themensymbol bezieht sein Bild neu, sobald er weitergezählt hat
+_THEMENSYMBOLE: set = set()       # hält die Python-Seite der Themensymbole, solange Qt sie braucht; ``leeren`` räumt die abgebauten weg
+
+
+class _Themensymbol(QIconEngine):
+    """Bild eines ``QIcon``, das sich erst beim Malen die Farben des laufenden Themas holt: nach einem Farbwechsel baut ``bauen`` es beim
+    nächsten Malen neu. Knöpfe, Menüs und Galerien müssen dafür nicht neu gebaut werden, Verborgenes kostet nichts."""
+
+    def __init__(self, bauen: Callable[[], QIcon], bild: QIcon | None = None):
+        """``bild``: das schon gebaute Bild im laufenden Thema (spart das erste Bauen)."""
+        super().__init__()
+        self._bauen, self._bild = bauen, bild if bild is not None else QIcon()
+        self._stand = _STAND[0] if bild is not None else -1
+        _THEMENSYMBOLE.add(self)
+
+    def _icon(self) -> QIcon:
+        """Das Bild im laufenden Thema."""
+        if self._stand != _STAND[0]:
+            self._bild, self._stand = self._bauen(), _STAND[0]
+        return self._bild
+
+    def paint(self, painter, rect, mode, state) -> None:
+        """Malen."""
+        self._icon().paint(painter, rect, Qt.AlignCenter, mode, state)
+
+    def pixmap(self, size, mode, state) -> QPixmap:
+        """Bild in der Größe ``size``."""
+        return self._icon().pixmap(size, 1.0, mode, state)
+
+    def scaledPixmap(self, size, mode, state, scale) -> QPixmap:
+        """Bild in der Größe ``size`` für die Bildschirmskalierung ``scale``."""
+        return self._icon().pixmap(size, scale, mode, state)
+
+    def actualSize(self, size, mode, state):
+        """Tatsächliche Größe in ``size``."""
+        return self._icon().actualSize(size, mode, state)
+
+    def availableSizes(self, mode=QIcon.Mode.Normal, state=QIcon.State.Off) -> list:
+        """Vorhandene Größen."""
+        return self._icon().availableSizes(mode, state)
+
+    def isNull(self) -> bool:
+        """Wahr ohne Bild."""
+        return self._icon().isNull()
+
+    def clone(self) -> QIconEngine:
+        """Kopie mit derselben Bauvorschrift."""
+        return _Themensymbol(self._bauen)
+
+
+def themen_symbol(bauen: Callable[[], QIcon], bild: QIcon | None = None) -> QIcon:
+    """Symbol, dessen Bild ``bauen()`` im jeweils laufenden Thema liefert: beim ersten Malen und nach jedem Farbwechsel neu gebaut.
+    ``bild``: schon gebautes Bild im laufenden Thema. Für alles, was mit den Farben der Palette gezeichnet wird."""
+    return QIcon(_Themensymbol(bauen, bild))
 
 
 _ORIGINAL: dict | None = None
@@ -203,8 +260,14 @@ def _hybrid_icon(name: str, px: int) -> QIcon | None:
 
 
 def icon(name: str, px: int = 20, farbe: str | None = None) -> QIcon:
-    """Symbol in den Farben der aktuellen Palette (hell/dunkel), ausgegraut wenn deaktiviert."""
+    """Symbol in den Farben der aktuellen Palette (hell/dunkel), ausgegraut wenn deaktiviert; folgt einem Farbwechsel von selbst."""
     px = max(10, int(round(px * FAKTOR)))
+    bild = _icon_jetzt(name, px, farbe)
+    return bild if bild.isNull() else themen_symbol(lambda: _icon_jetzt(name, px, farbe), bild)
+
+
+def _icon_jetzt(name: str, px: int, farbe: str | None) -> QIcon:
+    """Symbol in den Farben der Palette, wie sie gerade ist."""
     if not farbe:
         hybrid = _hybrid_icon(name, px)
         if hybrid is not None:
@@ -235,8 +298,13 @@ def in_rechteck(p: QPainter, name: str, rc, farbe: str, rand: int = 4) -> None:
 
 
 def icon_aus_pfad(pfad: str, px: int = 20) -> QIcon:
-    """Ein Liniensymbol aus einem Pfad (24er-Raster, Strichstil wie die übrigen Symbole) in den Farben der Palette."""
+    """Ein Liniensymbol aus einem Pfad (24er-Raster, Strichstil wie die übrigen Symbole) in den Farben der Palette; folgt einem Farbwechsel."""
     px = max(10, int(round(px * FAKTOR)))
+    return themen_symbol(lambda: _pfad_icon_jetzt(pfad, px), _pfad_icon_jetzt(pfad, px))
+
+
+def _pfad_icon_jetzt(pfad: str, px: int) -> QIcon:
+    """Liniensymbol aus einem Pfad in den Farben der Palette, wie sie gerade ist."""
     pal = QApplication.palette()
     normal = pal.color(QPalette.ButtonText).name()
     if QColor(normal).lightness() > 128:
@@ -267,8 +335,10 @@ def faktor_setzen(wert: float) -> None:
 
 
 def leeren() -> None:
-    """Symbolzwischenspeicher leeren."""
+    """Symbolzwischenspeicher leeren; die Themensymbole beziehen ihr Bild beim nächsten Malen neu."""
     _CACHE.clear()
+    _STAND[0] += 1
+    _THEMENSYMBOLE.difference_update([s for s in _THEMENSYMBOLE if not shiboken6.isValid(s)])      # von Qt abgebaut
 
 
 def setze(knopf, name: str, px: int = 20) -> None:

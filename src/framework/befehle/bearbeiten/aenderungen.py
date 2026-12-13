@@ -10,10 +10,12 @@ from collections.abc import Mapping, Sequence
 from framework.schnittstellen.datentypen import Daten
 from framework.schnittstellen.datentypen import DeckblattTextfeld
 from framework.sitzungen import sitzung as _steuerung
+from framework.befehle.ansicht import layout_objekte, layout_seite
 from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.dokument import Auswahl, Position
 from core.dokument.abschnitte import HeaderFooter, PageSettings
 from core.formatierung.schrift import ruby_text
+from core.geometrie import ANGLEICHEN, ANORDNUNGEN, AUSRICHTEN, WAAGERECHT, Rect, anordnen, mm_to_px, umfang
 from core.tabellen.formatierung import VORLAGEN, zeilengrund
 
 Stelle = tuple[int, int]
@@ -469,6 +471,48 @@ def objekt_entfernen(kennung: int, objekt_id: int) -> bool:
 def objekt_ebene(kennung: int, objekt_id: int, wohin: str) -> bool:
     """Objekt in der Stapelreihenfolge verschieben."""
     return _tun(kennung, lambda s: s.objekt_ebene(objekt_id, wohin))
+
+
+def objekte_anordnen(kennung: int, objekt_ids: tuple[int, ...], wie: str, bezug: str) -> bool:
+    """Gewählte freie Objekte ausrichten, verteilen oder angleichen (``wie``: eine der ``ANORDNUNGEN`` des Kerns) in einem Rückgängig-Schritt. Es zählen
+    die Objekte auf dem Blatt des ersten. ``bezug`` beim Ausrichten: ``seite`` (Blatt), ``gruppe`` (Umfang der Objekte) oder ``zuletzt`` (das letzte
+    in ``objekt_ids``); ein einzelnes Objekt richtet sich immer am Blatt aus. Verteilt wird am Blatt oder innerhalb des Umfangs, angeglichen an das
+    erste Objekt. → ``False``, wenn sich nichts ändert."""
+    lage = layout_objekte(kennung)
+    ids = [i for i in objekt_ids if i in lage]
+    if not ids or wie not in ANORDNUNGEN:
+        return False
+    blatt_nr = lage[ids[0]][0]
+    ids = [i for i in ids if lage[i][0] == blatt_nr]
+    alt = [Rect(*lage[i][1]) for i in ids]
+    if wie in ANGLEICHEN:
+        rahmen = alt[0]
+    elif bezug == "seite" or len(alt) == 1:
+        e = layout_seite(kennung, blatt_nr).einrichtung                    # wie beim Ausrichten eines Objekts: das ganze Blatt
+        rahmen = Rect(0.0, 0.0, mm_to_px(e.width_mm), mm_to_px(e.height_mm)) if e is not None else umfang(alt)
+    elif bezug == "zuletzt" and wie in AUSRICHTEN:
+        rahmen = alt[-1]
+    else:
+        rahmen = umfang(alt)
+    aenderungen = []
+    for objekt_id, a, n in zip(ids, alt, anordnen(alt, wie, rahmen)):
+        if wie in ANGLEICHEN:
+            felder = {"breite": n.width, "hoehe": n.height} if (n.width, n.height) != (a.width, a.height) else None
+        elif wie in WAAGERECHT:
+            felder = {"bezug_h": "seite", "x": n.x, "ausr_h": ""} if n.x != a.x else None
+        else:
+            felder = {"bezug_v": "seite", "y": n.y, "ausr_v": ""} if n.y != a.y else None
+        if felder:
+            aenderungen.append((objekt_id, felder))
+    if not aenderungen:
+        return False
+
+    def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
+        with s.gruppe("Objekte anordnen"):
+            for objekt_id, felder in aenderungen:
+                s.objekt_aendern(objekt_id, **felder)
+    return _tun(kennung, tat)
 
 
 def objekte_sichtbar(kennung: int, objekt_ids: tuple[int, ...], sichtbar: bool) -> bool:

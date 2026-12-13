@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from PySide6.QtCore import QRectF, QSize, Qt
 from PySide6.QtGui import QColor, QIcon, QPainter, QPainterPath, QPalette, QPixmap
-from PySide6.QtWidgets import QWidget
+from PySide6.QtWidgets import QApplication, QWidget
 
 from writer.objektwerkzeuge.diagramme import diagramm_strichtypen
 import vcl.oberflaeche.rendering.wordart as X
@@ -18,6 +18,7 @@ from vcl.oberflaeche.widgets.menues.dropdown import keine_zeile
 from vcl.oberflaeche.widgets.menues.dropdown import VoreinstellungMenue
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_LINIENVORGABE_KACHEL
+from vcl.oberflaeche.widgets.bausteine.symbole import themen_symbol
 
 KACHEL = QSize(*GROESSE_LINIENVORGABE_KACHEL)                        # Vorlage: Kachelabstand 107 x 29 px
 BREITE = 412
@@ -53,7 +54,12 @@ def linien_menue(parent: QWidget | None = None, aktuell: str = "", arten: dict[s
     keine_zeile(m, "Keine Linie")
     farbe = (parent.palette() if parent is not None else m.palette()).color(QPalette.WindowText).name()
     namen = arten or dict(diagramm_strichtypen())                 # Schlüssel → Name der Zeilen (Standard: die Strichtypen des Diagramms; Text: ``texteffekt.KONTUR_ARTEN``)
-    eintraege = [(linien_schluessel(art, form, br), QIcon(linien_bild({"art": art, "form": form, "breite": br, "farbe": farbe}, KACHEL)),
+
+    def bild(art: str, form: str, br: float, farbe: str | None = None) -> QIcon:
+        """Kachel einer Linie in der Schriftfarbe; nach einem Farbwechsel in der des neuen Themas."""
+        farbe = farbe or QApplication.palette().color(QPalette.WindowText).name()
+        return QIcon(linien_bild({"art": art, "form": form, "breite": br, "farbe": farbe}, KACHEL))
+    eintraege = [(linien_schluessel(art, form, br), themen_symbol(lambda a=art, f=form, b=br: bild(a, f, b), bild(art, form, br, farbe)),
                   f"{namen[art]}, {_FORMEN[form]}, {br:g} pt") for art in namen for form, br in SPALTEN]
     m.abschnitt("Voreingestellte Linie", eintraege, len(SPALTEN))
     return m

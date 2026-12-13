@@ -4,7 +4,7 @@ from __future__ import annotations
 from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication, QStyleFactory
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, BREITE_BANDREITER_KNOPF, BREITE_FELDKNOPF_MIN, BREITE_KNOPF_KLEIN, HOEHE_BANDREITER_KNOPF, HOEHE_KNOPF_GROSS, HOEHE_LISTENZEILEN_KNOPF, MARGIN_BANDREITER, MARGIN_MENUETRENNER, MARGIN_OBEN_GRUPPE, MARGIN_RECHTS_REITER, MARGIN_REITER_KOMPAKT, MARGIN_SCROLLBALKEN_GRIFF, PADDING_BANDREITER, PADDING_BANDREITER_KOMPAKT, PADDING_BAUMEINTRAG_GLOBAL, PADDING_DOKUMENTREITER, PADDING_EINGABEFELD_GLOBAL, PADDING_FELDKNOPF, PADDING_GRUPPENTITEL_GLOBAL, PADDING_GRUPPE_OBEN, PADDING_KNOPF_GLOBAL, DROPDOWN_ZEILE_PADDING, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_WERKZEUG, PADDING_LAYOUTOPTIONEN_TITEL, PADDING_LINKS_MENUESYMBOL, PADDING_MINILEISTE_KNOPF, PFEIL_MINILEISTE, PADDING_POPUP_LINKKNOPF, PADDING_VORGABEMENUE_KOPF, PADDING_LISTENZEILE_GLOBAL, PADDING_MENUE_KOMPAKT, PADDING_MENUEEINTRAG_KOMPAKT, SCHRIFT_HINWEIS, PADDING_MENUEEINTRAG_GLOBAL, PADDING_MENUE_GLOBAL, PADDING_OPTIONSKNOPF_GLOBAL, PADDING_RECHTS_MENUEKNOPF, PADDING_REITER_GLOBAL, PADDING_WERKZEUGKNOPF_GLOBAL, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RADIUS_LEISTENKNOPF, RADIUS_MARKE, RADIUS_MITTEL, RADIUS_REGLER_GRIFF, RADIUS_REGLER_RINNE
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, BREITE_BANDREITER_KNOPF, BREITE_FELDKNOPF_MIN, BREITE_KNOPF_KLEIN, HOEHE_BANDREITER_KNOPF, HOEHE_KNOPF_GROSS, HOEHE_LISTENZEILEN_KNOPF, MARGIN_BANDREITER, MARGIN_MENUETRENNER, MARGIN_OBEN_GRUPPE, MARGIN_RECHTS_REITER, MARGIN_REITER_KOMPAKT, MARGIN_SCROLLBALKEN_GRIFF, PADDING_BANDREITER, PADDING_BANDREITER_KOMPAKT, PADDING_BAUMEINTRAG_GLOBAL, PADDING_DOKUMENTREITER, PADDING_EINGABEFELD_GLOBAL, PADDING_FELDKNOPF, PADDING_GRUPPENTITEL_GLOBAL, PADDING_GRUPPE_OBEN, PADDING_KNOPF_GLOBAL, DROPDOWN_ZEILE_PADDING, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_WERKZEUG, PADDING_LAYOUTOPTIONEN_TITEL, PADDING_LINKS_MENUESYMBOL, PADDING_MINILEISTE_KNOPF, PFEIL_MINILEISTE, PADDING_POPUP_LINKKNOPF, PADDING_VORGABEMENUE_KOPF, PADDING_LISTENZEILE_GLOBAL, PADDING_MENUE_KOMPAKT, PADDING_MENUEEINTRAG_KOMPAKT, SCHRIFT_HINWEIS, PADDING_MENUEEINTRAG_GLOBAL, PADDING_MENUE_GLOBAL, PADDING_MENUE_TITEL, PADDING_OPTIONSKNOPF_GLOBAL, PADDING_RECHTS_MENUEKNOPF, PADDING_REITER_GLOBAL, PADDING_WERKZEUGKNOPF_GLOBAL, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RADIUS_LEISTENKNOPF, RADIUS_MARKE, RADIUS_MITTEL, RADIUS_REGLER_GRIFF, RADIUS_REGLER_RINNE
 from vcl.oberflaeche.widgets.bausteine.abstaende import MARGIN_BANDKARTE, RADIUS_BANDKARTE, RADIUS_BANDREITER, RADIUS_SEITENKARTE, RADIUS_WERKZEUGKNOPF, RAND_SEITENKARTE
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.schrift import auffrischen
@@ -67,8 +67,8 @@ def fenster_abstaende(fenster) -> None:
         stapel.setFixedHeight(band.BAND_HOEHE[band.kompakt])
 
 
-def apply_theme(app: QApplication, mode: str, stil: bool = True) -> None:
-    """Farbschema auf die Anwendung anwenden. ``stil=False``: nur Palette und Farben; das Stylesheet setzt danach ``stil_anwenden``."""
+def apply_theme(app: QApplication, mode: str) -> None:
+    """Farbschema auf die Anwendung anwenden."""
     Farbe.ENTFERNT, Farbe.NEU = (Farbe.ROT_HELL, Farbe.GRUEN_HELL) if mode == "dark" else (Farbe.ROT, Farbe.GRUEN)     # Änderungsvorschau
     _setze(app, mode)
     pal = app.palette()                                                 # Kennfarbe der Anwendung: Auswahl der Palette und die gemalten Akzente
@@ -76,13 +76,6 @@ def apply_theme(app: QApplication, mode: str, stil: bool = True) -> None:
     app.setPalette(pal)
     Farbe.AKZENT, Farbe.AKZENT_DUNKEL = kennfarbe(False)["akzent"], kennfarbe(True)["akzent"]
     Farbe.HINWEIS = app.palette().color(QPalette.Mid).name()     # Mid der Palette des Themas
-    if stil:
-        stil_anwenden(app)
-
-
-def stil_anwenden(app: QApplication) -> None:
-    """Stylesheet des Farbschemas setzen und die Widgets nachziehen, die es nicht selbst neu auswerten. Qt wertet das Stylesheet dabei für jedes
-    vorhandene Widget neu aus: je weniger Widgets gerade leben, desto schneller."""
     _stil(app)
     for w in app.topLevelWidgets():
         if hasattr(w, "arbeit"):
@@ -170,6 +163,7 @@ QFrame[dropdownFenster] { background: %(karte)s; border: 1px solid %(rand)s; bor
 QLabel[dropdownTitel="kopf"] { color: %(akzent)s; font-weight: 600; }
 QLabel[dropdownTitel="abschnitt"] { background: %(hover)s; padding: """ f"{PADDING_LAYOUTOPTIONEN_TITEL}" """; border-radius: """ f"{RADIUS_MARKE}" """px; }
 QLabel[dropdownTitel="kopfzeile"] { font-weight: 600; padding: """ f"{PADDING_VORGABEMENUE_KOPF}" """; }
+QLabel[dropdownTitel="menue"] { color: %(grau)s; padding: """ f"{PADDING_MENUE_TITEL}" """; }          /* grauer Abschnittstitel zwischen Menüzeilen */
 QToolButton[dropdownKachel] { border: 1px solid transparent; border-radius: """ f"{RADIUS_MARKE}" """px; }
 QToolButton[dropdownKachel]:hover { border-color: %(akzent)s; }
 QToolButton[dropdownKachel]:checked { border-color: %(akzent)s; background: %(hover)s; color: %(text)s; }
@@ -177,6 +171,7 @@ QToolButton[dropdownKachel="stil"]:checked { border: 2px solid %(akzent)s; backg
 QToolButton[dropdownKopf] { font-weight: 600; border: none; }
 QPushButton[dropdownLink] { color: %(akzent)s; text-align: left; text-decoration: underline; border: none; background: transparent; padding: """ f"{PADDING_POPUP_LINKKNOPF}" """; }
 QFrame#miniLeiste { background: %(karte)s; border: 1px solid %(rand)s; border-radius: """ f"{RADIUS_FELD}" """px; }
+QFrame#schwebeLeiste { background: %(karte)s; border: 1px solid %(rand)s; border-radius: """ f"{RADIUS_FELD}" """px; }          /* schwebende Schnellzugriffsleiste */
 QFrame#miniLeiste QToolButton { padding: """ f"{PADDING_MINILEISTE_KNOPF}" """; }
 QFrame#miniLeiste QToolButton[popupMode="1"] { padding-right: """ f"{PFEIL_MINILEISTE}" """px; }
 QFrame#miniLeiste QToolButton::menu-button { width: """ f"{PFEIL_MINILEISTE}" """px; }
@@ -289,6 +284,10 @@ def _stil(app: QApplication) -> None:
     qss += oberflaeche_regeln(f, Farbe.ROT_HELL if _ist_dunkel(app) else Farbe.ROT)               # Rollen außerhalb des Dashboards: eine Quelle (baukasten/oberflaeche_regeln.py)
     qss += dashboard_regeln(f)                                     # Dashboard-Seiten: eine Quelle (baukasten/dashboard_regeln.py)
     if app.styleSheet() != qss:                                    # unverändert: nichts neu auswerten lassen
+        if app.styleSheet():
+            # Ein geändertes Stylesheet wertet Qt je Widget so oft neu aus, wie es Vorfahren hat, auch verborgene nie gezeigte (beim
+            # Farbwechsel viele Sekunden). Erst abnehmen, dann neu setzen: das geht über den Stilwechsel, einmal je gezeigtem Widget.
+            app.setStyleSheet("")
         app.setStyleSheet(qss)
 
 

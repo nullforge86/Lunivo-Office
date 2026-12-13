@@ -112,6 +112,16 @@ class BildObjekteTeil:
         oid = self.ansicht.gewaehltes_objekt
         return oid is not None and self.ansicht._befehl(lambda: _bearbeiten.aenderung_objekt_ebene(self.kennung, oid, wohin))
 
+    def objekte_gewaehlt(self) -> tuple[int, ...]:
+        """Die gewählten freien Objekte in der Reihenfolge der Wahl (das zuerst gewählte vorn, das zuletzt gewählte hinten)."""
+        a = self.ansicht
+        return () if a.gewaehltes_objekt is None else (a.gewaehltes_objekt, *a.weitere_objekte)
+
+    def objekte_anordnen(self, wie: str) -> bool:
+        """Die gewählten freien Objekte ausrichten, verteilen oder angleichen; Bezug wie im Ausrichten-Menü gewählt (``ansicht.ausrichten_bezug``)."""
+        ids = self.objekte_gewaehlt()
+        return bool(ids) and self.ansicht._befehl(lambda: _bearbeiten.aenderung_objekte_anordnen(self.kennung, ids, wie, self.ansicht.ausrichten_bezug))
+
     def objekt_loeschen(self) -> bool:
         """Gewähltes Objekt löschen."""
         oid = self.ansicht.gewaehltes_objekt

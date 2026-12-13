@@ -5,7 +5,6 @@ from writer.funktionen.kopffuss import blatttexte as KopfFussTexte
 
 from PySide6.QtCore import Qt
 from PySide6.QtWidgets import QApplication, QMenu, QMessageBox
-from vcl.oberflaeche.fenster.befehle.hilfen import farbfeld
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 import vcl.oberflaeche.widgets.bausteine.farben as BF
 from vcl.oberflaeche.widgets.bausteine.abstaende import (
@@ -15,7 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import (
 from writer.anbindung import open_filter, finde_kuerzel, einfuegen as bausteine_einfuegen
 from writer.anbindung import form_standard, standard_mass
 from vcl.oberflaeche.rendering import textfelder as FE, textfelder as F_rendering
-from vcl.oberflaeche.widgets.menues.objektmenues import wordart_stile_klappe
+from vcl.oberflaeche.widgets.menues.objektmenues import smartart_farben_klappe, wordart_stile_klappe
 import vcl.oberflaeche.rendering.formen.bildbearbeitung as BE
 import vcl.oberflaeche.rendering.formen.katalog as K
 from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
@@ -145,11 +144,8 @@ class EinfuegenObjektBefehle:
 
 
     def menue_smartartFarben(self):
-        """Menü der SmartArt-Farben."""
-        m = MenueListe()
-        for n, f in katalog().farben.items():
-            m.eintrag(n, lambda n=n: self.ed and aendern(self.ed, farben=n), symbol=farbfeld(f[0]))
-        return m
+        """Klappe „Farbserie“ der SmartArt-Farben (Kacheln in Abschnitten wie in der Vorlage)."""
+        return smartart_farben_klappe(self, lambda n: self.ed and aendern(self.ed, farben=n))
 
 
     def wordart(self, k=None):

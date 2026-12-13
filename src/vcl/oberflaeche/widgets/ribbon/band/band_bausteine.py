@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from vcl.oberflaeche.widgets.bausteine.farben import eigenschaft
 
-from PySide6.QtCore import QPropertyAnimation, QRectF, Qt, Signal
+from PySide6.QtCore import QEvent, QPropertyAnimation, QRectF, QSize, Qt, Signal
 from PySide6.QtGui import QColor, QFont, QPainter
 from PySide6.QtWidgets import QCheckBox, QScrollArea, QSizePolicy, QToolButton, QWidget
 
@@ -13,6 +13,7 @@ from vcl.oberflaeche.widgets.bausteine.felder import UeberlaufLeiste
 from vcl.oberflaeche.widgets.bausteine.abstaende import BANDTRENNER_ANTEIL, BANDTRENNER_MISCHUNG, BREITE_GRUPPENTRENNER, PADDING_BANDKNOPF, SCHRIFT_BANDKNOPF
 from vcl.oberflaeche.widgets.bausteine.rahmen import kopf_grund
 from vcl.oberflaeche.widgets.bausteine.tastaturnavigation import HILFE
+from vcl.oberflaeche.widgets.bausteine.zustaende import reihe
 
 
 class _GruppenTrenner(QWidget):
@@ -274,6 +275,50 @@ class _ReiterLeiste(UeberlaufLeiste):
             p.setPen(QColor(Farbe.KONTEXT_SCHRIFT) if aktiv else (QColor(Farbe.KONTEXT_TEXT) if dunkel else akzent))
             p.drawText(r, Qt.AlignCenter, self.tabText(i))
         p.end()
+
+
+class _ReiterMitte(QWidget):
+    """Platz der Reiter bei „Menübandreiter zentriert“: die Reiter stehen in der Mitte des ganzen Kopfes, nicht nur in der Mitte des Platzes
+    rechts vom Schnellzugriff. Reicht der Platz dafür nicht, rücken sie so weit nach links wie nötig."""
+
+    def __init__(self, reiter: UeberlaufLeiste):
+        """Nimmt die Reiterleiste auf; sie verteilt ihre Reiter nach der Breite dieses Platzes."""
+        super().__init__()
+        self._reiter = reiter
+        reiter.platz = self.width
+        self._zeile = reihe("kein", self)
+        self._zeile.addWidget(reiter)
+        self._zeile.addStretch(1)
+
+    def minimumSizeHint(self) -> QSize:
+        """Der Ausgleich links zählt nicht zur Mindestbreite."""
+        return self._reiter.minimumSizeHint()
+
+    def _ausrichten(self) -> None:
+        """Den Abstand links so setzen, dass die Mitte der Reiter auf der Mitte des Kopfes liegt."""
+        kopf = self.parentWidget()
+        if kopf is None:
+            return
+        breite = min(self._reiter.sizeHint().width(), self.width())
+        links = kopf.width() / 2 - self.x() - breite / 2
+        self._zeile.setContentsMargins(int(max(0, min(links, self.width() - breite))), 0, 0, 0)
+
+    def resizeEvent(self, ev) -> None:
+        """Reiter für die neue Breite verteilen und neu ausrichten."""
+        super().resizeEvent(ev)
+        self._reiter.neu_verteilen()
+        self._ausrichten()
+
+    def moveEvent(self, ev) -> None:
+        """Ändert sich, was links davor steht (z. B. der Schnellzugriff), neu ausrichten."""
+        super().moveEvent(ev)
+        self._ausrichten()
+
+    def event(self, ev) -> bool:
+        """Kommen Reiter hinzu oder gehen (Kontextreiter), neu ausrichten."""
+        if ev.type() == QEvent.LayoutRequest:
+            self._ausrichten()
+        return super().event(ev)
 
 
 class _SperrKasten(QCheckBox):

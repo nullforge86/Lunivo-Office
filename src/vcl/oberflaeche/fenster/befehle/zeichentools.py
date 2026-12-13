@@ -146,7 +146,9 @@ class ZeichenToolsBefehle:
         self.w.statusBar().showMessage("Jetzt das Bild anklicken, das dieses Format bekommen soll.", 6000)
 
     def zeichenAusrichten(self, k=None, wie="links"):
-        """Bedienaktion »zeichen Ausrichten«."""
+        """Bedienaktion »zeichen Ausrichten«: ein Objekt am Blatt, mehrere gewählte Objekte nach dem Bezug des Ausrichten-Menüs."""
+        if self.ed and len(self.ed.objekte_gewaehlt()) > 1:
+            return self.ed.objekte_anordnen(wie)
         e, z = self._zeichen()
         BL.ausrichten(e, z, wie)
 
@@ -168,6 +170,11 @@ class ZeichenToolsBefehle:
     def zeichenHinten(self, k=None):
         """Bedienaktion »zeichen Hinten«."""
         self.zeichenEbene(None, "hinter")
+
+    def zeichenStapel(self, k=None, wohin="vor"):
+        """Stapelreihenfolge des gewählten freien Objekts unter den anderen Objekten: ``vor``/``zurueck`` eine Ebene, ``vorn``/``hinten`` ganz nach
+        vorn bzw. hinten (derselbe Befehl wie Kontextmenü ▸ Anordnen und der Auswahlbereich)."""
+        return bool(self.ed) and self.ed.objekt_ebene(str(wohin))
 
     # Textumbruch Stil wie in der Vorlage: Liste mit Bildchen (Schlüssel des Popups ``LayoutOptionenObjekt``, Beschriftung der Vorlage)
     UMBRUCH_MENUE = (("textfluss", "Mit Text in Zeile"), ("quadrat", "Quadrat"), ("passend", "Eng"), ("hinter", "Hinter den Text"),

@@ -4,7 +4,7 @@ from __future__ import annotations
 import json
 import os
 from vcl.oberflaeche.widgets.bausteine.abstaende import RasterSpalte, RasterZeile
-from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_stil
+from vcl.oberflaeche.widgets.bausteine.farben import rolle
 
 from PySide6.QtCore import QPropertyAnimation, QRectF, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter
@@ -28,7 +28,7 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import rahmen_rahmen as rahmen_bau
 from vcl.oberflaeche.widgets.bausteine.abstaende import BANDGRUPPE_ABSTAND, BANDGRUPPE_KNOPF_ZUGABE, BANDGRUPPE_RAND_KOMPAKT, BANDGRUPPE_RAND_NORMAL, BANDGRUPPE_RAND_OBEN
 from vcl.oberflaeche.widgets.bausteine.abstaende import (
     DROPDOWN_GROSS_HOEHE, DROPDOWN_HOEHE, ABSTAND_DICHT, ABSTAND_ENG, ABSTAND_KLEIN, BREITE_MASSFELD_BAND, BREITE_RANDFELD_BAND, GROESSE_GRUPPEN_STARTER,
-    RAND_BANDGALERIE, RAND_KEIN, SCHRIFT_BANDGRUPPE_TITEL,
+    ICON_NORMAL, RAND_BANDGALERIE, RAND_KEIN,
 )
 from vcl.oberflaeche.widgets.menues.dropdown import Schriftauswahl
 from vcl.oberflaeche.widgets.bausteine.interaktion import DropdownKnopf
@@ -73,14 +73,14 @@ class BandGruppenBaustein:
             self._knoepfe(g, inhalt)
         if self.kompakt and not g.get("pfeil"):
             if not g.get("ohne_titel"):
-                QLabel(g["name"].upper(), rahmen).hide()           # Unterschrift bleibt als verborgene Beschriftung (Aufbau prüfbar)
+                QLabel(g["name"], rahmen).hide()           # Unterschrift bleibt als verborgene Beschriftung (Aufbau prüfbar)
             return rahmen
         fuss = RasterZeile()
         fuss.setContentsMargins(*RAND_KEIN)
-        t = QLabel("" if g.get("ohne_titel") else g["name"].upper())     # Kontext-Reiter wie in der Vorlage: Gruppen ohne Unterschrift
+        t = QLabel("" if g.get("ohne_titel") else g["name"])     # Kontext-Reiter wie in der Vorlage: Gruppen ohne Unterschrift
         t.setVisible(not self.kompakt)
         t.setAlignment(Qt.AlignCenter)
-        hinweis_stil(t, zusatz="font-size: " f"{SCHRIFT_BANDGRUPPE_TITEL}" "pt; letter-spacing: 1px;")
+        rolle(t, "bandgruppe")                                       # Schrift und Farbe aus dem Thema: normale Schreibweise, gut lesbar
         fuss.addStretch(1)
         fuss.addWidget(t)
         if g.get("pfeil"):
@@ -246,7 +246,10 @@ class BandGruppenBaustein:
         inhalt.addLayout(v)
 
     def _knoepfe_galerie(self, g: dict, inhalt: RasterZeile):
-        """Eine Galerie wie in der Vorlage: drei Kacheln zum Anklicken und daneben ein Pfeil mit der ganzen Auswahl (Befehl ``galerie_<name>``)."""
+        """Eine Galerie wie in der Vorlage: drei Kacheln zum Anklicken und daneben ein Pfeil mit der ganzen Auswahl (Befehl ``galerie_<name>``).
+        Knöpfe der Gruppe stehen links vor der Galerie (SmartArt: „Farbserie“)."""
+        if g.get("knoepfe"):
+            self._knoepfe_geordnet(g, inhalt)
         bau = GALERIEN.get(g["galerie"])                          # erst die Bausteine der Oberfläche, sonst ``galerie_<name>`` des Befehlsbausteins
         spec = (lambda: bau(self.b)) if bau else getattr(self.b, "galerie_" + g["galerie"], None)
         if spec is None:
@@ -316,7 +319,8 @@ class BandGruppenBaustein:
         ``"sperre": "bild"`` (Bildtools): Breite oben, Höhe unten; rechts daneben stehen die ersten beiden Knöpfe der Gruppe
         (Sperre = Schalter ``bildSeitenverhaeltnis``, dann „Größe zurücksetzen“).
         ``"befehl"`` nennt den Aufruf (Vorgabe ``zeichenMasse(breite_mm, hoehe_mm)``); ``"verhaeltnis": False`` lässt Sperre und Verhältnis weg
-        und meldet nur das geänderte Maß (Tabellentools: ``tabelleMasse``)."""
+        und meldet nur das geänderte Maß (Tabellentools: ``tabelleMasse``). ``"symbole"`` ({Maß: Symbolname}): ein Symbol statt der Beschriftung,
+        die Beschriftung steht dann im Hinweis (SmartArt-Design wie in der Vorlage)."""
         bild = g.get("sperre") == "bild"
         befehl = g.get("befehl", "zeichenMasse")
         verh = g.get("verhaeltnis", True)
@@ -330,7 +334,11 @@ class BandGruppenBaustein:
         zeilen = (("breite", "Breite:"), ("hoehe", "Höhe:")) if bild else (("hoehe", "Höhe:"), ("breite", "Breite:"))
         for zeile, (schl, name) in enumerate(zeilen):
             sp = _MassSpin(); sp.setRange(1.0, 2000.0); sp.setDecimals(1); sp.setSingleStep(1.0); sp.setKeyboardTracking(False); sp.setFixedWidth(BREITE_MASSFELD_BAND); sp.setMinimumHeight(DROPDOWN_HOEHE); sp.setProperty("dropdownFeld", True)
-            gitter.addWidget(QLabel(name), zeile, 0); gitter.addWidget(sp, zeile, 1)
+            marke = QLabel(name)
+            if (g.get("symbole") or {}).get(schl):
+                marke = QLabel(); marke.setPixmap(symbole.symbolbild(g["symbole"][schl], ICON_NORMAL).pixmap(ICON_NORMAL, ICON_NORMAL)); marke.setToolTip(name.rstrip(":"))
+                sp.setToolTip(name.rstrip(":"))
+            gitter.addWidget(marke, zeile, 0); gitter.addWidget(sp, zeile, 1)
             spins[schl] = sp
             self.felder[vor + schl] = sp
             self.knoepfe.append((sp, None, True))
