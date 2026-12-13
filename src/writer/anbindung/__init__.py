@@ -1,7 +1,7 @@
 """Anbindungen der Oberfläche an Dienste des Frameworks (je Dienst ein Paket mit eigener Tür)."""
 
 from .absatzoptionen import als_text, aus_text, vorgabe as vorgabe_aus_absatzoptionen
-from .ansicht_einstellungen import oberflaeche_zuruecksetzen, symbolleisten_statt_register, thema, weich
+from .ansicht_einstellungen import oberflaeche_zuruecksetzen, thema, weich
 from .autokorrektur import schalter
 from .bausteine import einfuegen, entfernen, finde_kuerzel, hinzufuegen, laden, standard as standard_aus_bausteine
 from .bildeffekte_daten import dreht, hat_abschluss, px_pt as px_pt_aus_bildeffekte_daten, tiefe_richtung
@@ -50,7 +50,7 @@ from .seite import inhalt_px, paper_mm, papier_name, standardmasse
 from .seitenrahmen import abstaende_pt
 from .seitenzahl import muster as muster_aus_seitenzahl, positionen, trenner as trenner_aus_seitenzahl, vorgaben
 from .sendungsformate import etiketten_boegen, umschlag_formate
-from .serienquelle import quelle_lesen, tabelle_lesen, zugeordnet
+from .sonderzeichen import sonderzeichen_liste, unicode_bloecke
 from .statistik import zaehlen as zaehlen_aus_statistik
 from .suche import spezial, spezial_ersetzen
 from .tabelleneigenschaften import vorgabe as vorgabe_aus_tabelleneigenschaften
@@ -62,8 +62,9 @@ from .textfx_daten import bahnen, tiefe_faktor, warp_formen
 from .ueberpruefen_anzeige import anzeigen
 from .ueberpruefen_einstellungen import ballon_werte, ballons, ballons_setzen
 from .version import version as version_aus_version
-from .verweise_konstanten import (beschriftungs_bezeichnungen, fuellzeichen, inhaltsverzeichnis_fuell, inhaltsverzeichnis_vorgabe, nummerierungsformate, quellentypen,
-    verweisen_auf, verweistypen, zitierweisen_namen)
+from .verweise_konstanten import (beschriftungs_bezeichnungen, fuellzeichen, inhaltsverzeichnis_ebenen, inhaltsverzeichnis_fuell, inhaltsverzeichnis_vorgabe, nummerierungsformate, quellentypen,
+    stichwortverzeichnis_spalten, stichwortverzeichnis_sprachen, stichwortverzeichnis_typen, stichwortverzeichnis_vorgabe, verweisen_auf, verweistypen,
+    zitierweisen_namen)
 from .verzeichnis import toc_vorgabe
 from .vorhersage import empfaenger, faengt_an_mit, thema_woerter
 from .vorlagen import muster as muster_aus_vorlagen, rubriken
@@ -80,7 +81,7 @@ from .zeichnen import (absaetze, betonung, bild, blase, blasen_verbindung, datei
     wordart_objekt, wordart_stil)
 from .zusatz import ki_autor, kommentar_farbe, roemisch
 
-__all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zuruecksetzen", "symbolleisten_statt_register", "thema", "weich",
+__all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zuruecksetzen", "thema", "weich",
            "schalter", "einfuegen", "entfernen", "finde_kuerzel", "hinzufuegen", "laden", "standard_aus_bausteine", "dreht", "hat_abschluss",
            "px_pt_aus_bildeffekte_daten", "tiefe_richtung", "entpacken", "format_erkennen", "formate", "max_entpackt_bytes", "svg_masse",
            "letztes_dokument_oeffnen", "ext", "open_filter", "pdf_filter", "save_filters", "fremd_geoeffnet", "pdf_druckrechte",
@@ -105,15 +106,16 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "oberflaeche_zu
            "ist_aufzaehlung", "liste_als_text", "liste_aus_text", "nummer_der_ebene", "platzhalter_aus_mehrstufig", "vorlagen_aus_mehrstufig",
            "zaehlen_aus_mehrstufig", "dunkler", "heller", "data_dir", "pruefer_namen", "familien", "hat_familie", "inhalt_px", "paper_mm",
            "papier_name", "standardmasse", "abstaende_pt", "muster_aus_seitenzahl", "positionen", "trenner_aus_seitenzahl", "vorgaben",
-           "etiketten_boegen", "umschlag_formate", "quelle_lesen", "tabelle_lesen", "zugeordnet", "zaehlen_aus_statistik", "spezial",
+           "etiketten_boegen", "umschlag_formate", "zaehlen_aus_statistik", "spezial",
            "spezial_ersetzen", "vorgabe_aus_tabelleneigenschaften", "vorlagen_aus_tabellenstil", "zeilengrund", "trenner_aus_tabelle_text", "zellen",
            "fuell", "pfad_verformen", "bahnen", "tiefe_faktor", "warp_formen", "anzeigen", "ballon_werte", "ballons", "ballons_setzen",
-           "version_aus_version", "beschriftungs_bezeichnungen", "fuellzeichen", "inhaltsverzeichnis_fuell", "inhaltsverzeichnis_vorgabe",
-           "nummerierungsformate", "quellentypen", "verweisen_auf", "verweistypen", "zitierweisen_namen", "toc_vorgabe", "empfaenger",
+           "version_aus_version", "beschriftungs_bezeichnungen", "fuellzeichen", "inhaltsverzeichnis_ebenen", "inhaltsverzeichnis_fuell", "inhaltsverzeichnis_vorgabe",
+           "nummerierungsformate", "quellentypen", "stichwortverzeichnis_spalten", "stichwortverzeichnis_sprachen", "stichwortverzeichnis_typen",
+           "stichwortverzeichnis_vorgabe", "verweisen_auf", "verweistypen", "zitierweisen_namen", "toc_vorgabe", "empfaenger",
            "faengt_an_mit", "thema_woerter", "muster_aus_vorlagen", "rubriken", "vorlagen_ordner", "vorlagen_ordner_pfad", "Vorlesefehler",
            "beenden", "einstellung_stimme", "einstellung_tempo", "lies_vor", "piper_da", "piper_programm", "piper_stimmen", "stimmen",
            "tempo_grenzen", "verfuegbar_aus_vorlesen", "vorlesetext", "new_token", "recovery_dir", "anzeige_laeufe", "laeufe_text",
-           "zeichen_schluessel", "zeilen_laeufe", "typen_aus_zahlformat", "zahl_text", "ausrichtungen", "formen_aus_zeichenzusatz", "ruby_text",
+           "zeichen_schluessel", "zeilen_laeufe", "typen_aus_zahlformat", "sonderzeichen_liste", "unicode_bloecke", "zahl_text", "ausrichtungen", "formen_aus_zeichenzusatz", "ruby_text",
            "umschlossen_text", "vorlagen_aus_zeichenzusatz", "absaetze", "betonung", "bild", "blase", "blasen_verbindung", "datei_symbol",
            "deckblatt", "deckblatt_grafik", "diagramm", "doppelt_durch", "form", "formel", "linie_aus_zeichnen", "platzhalter_aus_zeichnen",
            "rahmen", "ruby", "seitenrahmen_aus_zeichnen", "seitenrahmen_rechteck", "smartart_groesse", "smartart_knoten",

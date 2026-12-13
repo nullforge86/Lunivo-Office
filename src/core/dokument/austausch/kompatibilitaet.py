@@ -143,7 +143,7 @@ REGELN: tuple[Regel, ...] = (
     _r("w:sectPr/w:headerReference", ABGEBILDET, True, _ABSCHNITT, "PageSettings.header/first_header", "Kopfzeilen mit Tabellen und Objekten: Datei wird auf dem bisherigen Weg gelesen"),
     _r("w:sectPr/w:footerReference", ABGEBILDET, True, _ABSCHNITT, "PageSettings.footer/first_footer"),
     _r("w:sectPr/w:pgBorders", ABGEBILDET, True, _ABSCHNITT, "PageSettings.border", "unterschiedliche Linien je Seite: dann bleibt das Original erhalten"),
-    _r("w:sectPr/w:lnNumType", ABGEBILDET, True, _ABSCHNITT, "PageSettings.zeilennummern/zeilennummern_neu", "Abstand und Schrittweite der Zahlen bleiben unbeachtet"),
+    _r("w:sectPr/w:lnNumType", ABGEBILDET, True, _ABSCHNITT, "PageSettings.zeilennummern*", "„Leere Zeilen verstecken“ kennt DOCX nicht"),
     _r("w:sectPr/w:pgNumType", ABGEBILDET, True, _ABSCHNITT, "PageSettings.seiten_format/seiten_start", "Kapitelnummer vor der Seitenzahl bleibt unbeachtet"),
     _r("w:sectPr/w:docGrid", ERHALTEN, False, _ABSCHNITT),                       # Zeilenraster: Word schreibt es in jede Datei, ohne sichtbare Wirkung im Lauftext
     _r("w:sectPr/w:vAlign", ERHALTEN, True, _ABSCHNITT),

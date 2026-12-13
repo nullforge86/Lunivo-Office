@@ -54,6 +54,21 @@ class SeitenlayoutZustaende:
         """Wahr, wenn für den Absatz keine Zeilennummern gelten."""
         return self.ed.absatz_option("ohne_zeilennr")
 
+    def zeilennummernJetzt(self):
+        """Zeilennummern des Abschnitts an der Schreibmarke: ``None`` (keine) oder der Neubeginn ("", "seite", "abschnitt")."""
+        p = self.ed.page if self.ed else None
+        return p.zeilennummern_neu if p and p.zeilennummern else None
+
+    def zeilennummernAngaben(self) -> dict:
+        """Alle Angaben der Zeilennummern des Abschnitts für das Fenster „Zeilennummer-Optionen“ (Schlüssel wie ``zeilennummern_einstellen``)."""
+        p = self.ed.page
+        return {"an": p.zeilennummern, "neu": p.zeilennummern_neu, "start": p.zeilennummern_start, "intervall": p.zeilennummern_intervall,
+                "abstand_mm": p.zeilennummern_abstand_mm}
+
+    def an_zeilennummernLeere(self):
+        """Schaltzustand von „Zeilennummern für leere Zeilen verstecken“."""
+        return bool(self.ed and self.ed.page.zeilennummern_leere_verstecken)
+
     def an_zeilennummern(self):
         """Schaltzustand von »zeilennummern«: Wahr, wenn eingeschaltet."""
         return bool(self.ed and self.ed.page.zeilennummern)

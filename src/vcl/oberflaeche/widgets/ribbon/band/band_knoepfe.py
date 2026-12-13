@@ -41,7 +41,7 @@ class BandKnopfBaustein:
             ok = False
         self._knopf_zustand(k, akt, e)
         for n in (tun, klappe):
-            if n and not self.b.hat(n) and not (n == klappe and (n in KLAPPEN or self.b.klappe(n) is not None)):
+            if n and not self.b.hat(n) and not (n == klappe and (n in KLAPPEN or self.b.hat_klappe(n))):
                 self.fehlend.append(n)
         if not ok:
             k.setProperty("fehlt", True)
@@ -141,6 +141,8 @@ class BandKnopfBaustein:
                 sub = self._klappe(it["klappe"])
                 if sub is not None:
                     menu.untermenue_einhaengen(sub, it["name"])
+                    if symbole.hat(it.get("symbol", "")):                # Symbol der Menüzeile wie in der Vorlage
+                        sub.setIcon(symbole.symbolbild(it["symbol"]))
                     ok = True
                 else:
                     self.fehlend.append(it["klappe"])

@@ -9,7 +9,7 @@ from .aenderungen import NavigationAenderungen
 from .kommentare import NavigationKommentare
 from .suche import NavigationSuche
 from .ueberschriften import NavigationUeberschriften
-from .navigation_werte import TITEL, ANZEIGE, SCHRIFT, SORTIERUNG
+from .navigation_werte import TITEL, ANZEIGE, NAVIGATION, SCHRIFT, SORTIERUNG
 from .ablauf import SuchenAblauf
 from .auftrag import SuchenAuftrag
 from .format import SuchenFormat
@@ -18,4 +18,4 @@ from .suchen_werte import KNOPF_H, _format_text, ABSATZ_NAMEN, _absatz_format, _
 
 __all__ = ["DocTabs", "DocumentTab", "NavigationPanel", "SEITEN", "NavigationAenderungen", "NavigationKommentare", "NavigationSuche",
            "NavigationUeberschriften", "TITEL", "SuchenAblauf", "SuchenAuftrag", "SuchenFormat", "SuchenGeheZu", "KNOPF_H", "_format_text", "ANZEIGE",
-           "SCHRIFT", "SORTIERUNG", "ABSATZ_NAMEN", "_absatz_format", "_gleich"]
+           "NAVIGATION", "SCHRIFT", "SORTIERUNG", "ABSATZ_NAMEN", "_absatz_format", "_gleich"]

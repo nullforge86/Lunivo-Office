@@ -1,4 +1,4 @@
-"""Abgeleitete Dokumente (Vergleich, Zusammenführung, Serienbrief) und die Wortstatistik: ordnet die Bedienung den Framework-Befehlen zu.
+"""Abgeleitete Dokumente (Vergleich, Zusammenführung) und die Wortstatistik: ordnet die Bedienung den Framework-Befehlen zu.
 Die Oberfläche bekommt Nummern und Werte, nie ein Dokument."""
 from __future__ import annotations
 
@@ -31,21 +31,6 @@ def dokumente_zusammenfuehren(kennung: int, fassungen: list[tuple[str, int]]) ->
     """→ (Nummer des Ergebnisses, Statistik, Konflikte)."""
     nummer, st, konflikte = _befehle.zusammenfuehren(kennung, tuple(fassungen))
     return nummer, eigene_kopie(st), list(konflikte)
-
-
-def serienbrief_gruppen(kennung: int, saetze: list[dict]) -> list[list[dict]]:
-    """Die Datensätze je Brief."""
-    return eigene_kopie(_befehle.serienbrief_gruppen(kennung, saetze))
-
-
-def serienbrief_erzeugen(kennung: int, saetze: list[dict]) -> tuple[int, int]:
-    """Alle Briefe in EIN Dokument: → (Nummer des Ergebnisses, Zahl der Briefe)."""
-    return _befehle.serienbrief_erzeugen(kennung, saetze)
-
-
-def serienbriefe_speichern(kennung: int, ordner: str, name: str, saetze: list[dict], meta: dict) -> int:
-    """Jeden Brief als eigene DOCX-Datei in ``ordner`` schreiben; → Zahl der Briefe."""
-    return _befehle.serienbriefe_speichern(kennung, ordner, name, saetze, meta)
 
 
 def texte_des_dokuments(kennung: int) -> list[str]:

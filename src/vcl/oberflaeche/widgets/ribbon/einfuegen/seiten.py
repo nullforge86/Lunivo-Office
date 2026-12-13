@@ -21,17 +21,24 @@ class EinfuegenSeiten:
         """Bedienaktion »kopf Fuss Zeigen«."""
         self.w.edit_header_footer(True)
 
+    # Beschriftung der Klappe „Umbrüche“ unter Einfügen: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche
+    UMBRUECHE_EINFUEGEN = ("Seitenumbruch(&P)", "Spaltenumbr&uch", "Textflussumbruch(&W)", "Abschnittsumbruch von &nächster Seite",
+                           "Fortlaufenden Abschni&ttsumbruch", "Abschnittsumbruch von &gerader Seite", "Abschnittsumbruch v&on ungerader Seite")
+
     def menue_umbruecheKlappe(self):
-        """Umbrüche wie in der Vorlage: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche."""
+        """Umbrüche wie in der Vorlage des Reiters Einfügen."""
+        return self.umbrueche_menue(self.UMBRUECHE_EINFUEGEN)
+
+    def umbrueche_menue(self, texte: tuple[str, ...]) -> MenueListe:
+        """Die Klappe „Umbrüche“ mit der Beschriftung ``texte`` (Seite, Spalte, Textfluss, die vier Abschnittsumbrüche); dieselben Befehle in jedem Reiter."""
+        seite, spalte, textfluss, *abschnitte = texte
         m = MenueListe()
-        m.eintrag("Seitenumbruch(&P)", self.seitenumbruch, symbol=self._sym("umbruch"), kuerzel="Strg+Enter")
-        m.eintrag("Spaltenumbr&uch", self.spaltenumbruch, symbol=self._sym("spaltenumbruch"))
-        m.eintrag("Textflussumbruch(&W)", self.textflussumbruch, symbol=self._sym("textflussumbruch"), kuerzel="Umschalt+Enter")
+        m.eintrag(seite, self.seitenumbruch, symbol=self._sym("umbruch"), kuerzel="Strg+Enter")
+        m.eintrag(spalte, self.spaltenumbruch, symbol=self._sym("spaltenumbruch"))
+        m.eintrag(textfluss, self.textflussumbruch, symbol=self._sym("textflussumbruch"), kuerzel="Umschalt+Enter")
         m.trenner()
-        for art, text, sym in (("NextPage", "Abschnittsumbruch von &nächster Seite", "abschnitt"),
-                               ("Continuous", "Fortlaufenden Abschni&ttsumbruch", "abschnittlaufend"),
-                               ("EvenPage", "Abschnittsumbruch von &gerader Seite", "abschnittgerade"),
-                               ("OddPage", "Abschnittsumbruch v&on ungerader Seite", "abschnittungerade")):
+        for (art, sym), text in zip((("NextPage", "abschnitt"), ("Continuous", "abschnittlaufend"), ("EvenPage", "abschnittgerade"),
+                                     ("OddPage", "abschnittungerade")), abschnitte):
             m.eintrag(text, lambda a=art: self.abschnittsumbruch(None, a), symbol=self._sym(sym))
         return m
 

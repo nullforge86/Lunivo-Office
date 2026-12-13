@@ -1,4 +1,4 @@
-"""Klappen (Pfeilmenüs) des Markups im Reiter „Überprüfen“: Markup anzeigen, Überprüfen (Bearbeiter, Zeiten, Fenster), Annehmen und Ablehnen.
+"""Klappen (Pfeilmenüs) des Markups (Schreibhilfe ▸ Änderungen): Markup anzeigen, Überprüfen (Bearbeiter, Zeiten, Fenster), Annehmen und Ablehnen.
 Zustände und Filter kommen vom Farmwork."""
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
 class MarkupKlappen:
-    """Klappen zu Markierungen im Reiter „Überprüfen“."""
+    """Klappen zu Markierungen der Gruppe „Änderungen“."""
     def _filter_setzen(self, **werte) -> None:
         """Anzeigefilter setzen."""
         fw = self._markup()

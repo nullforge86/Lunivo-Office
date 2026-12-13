@@ -35,21 +35,12 @@ class SchreibhilfeKI:
             self.thema.blockSignals(True); self.thema.setCurrentText(name); self.thema.blockSignals(False)
 
     def ki_aktualisieren(self, laeuft: bool = False) -> None:
-        """Ohne Modell steht oben auf dem Reiter KI der Weg dorthin; die Zeilen selbst bleiben bedienbar (ein Klick führt in die KI-Einstellungen)."""
-        ok = self.ki.verfuegbar()
-        if ok:
-            ziel = self.ki.ki.schickt_nach_aussen()
-            info = ("Die KI läuft auf diesem Rechner — der Text verlässt ihn nicht." if ziel is None
-                    else f"Beim Drücken geht der Text an „{ziel}“ (nur nach Ihrer Zustimmung).")
-            for z in self.werk["KI"].zeilen:
-                z.setToolTip((z.f.hinweis + " — " if z.f.hinweis else "") + info)
-            self.ki_banner.hide()
-        else:
-            self.ki_info.setText("Es ist noch kein KI-Modell verbunden. Ollama auf diesem Rechner geht ohne Schlüssel und ohne Geld. "
-                                 "Verbinden Sie es unten unter „KI-Einstellungen“.")
+        """Den Hinweis über dem KI-Chat nachführen: Ohne Modell zeigt der Chat selbst den Weg in die KI-Einstellungen; der Hinweis erscheint nur,
+        wenn auf diesem Rechner ein Ollama gefunden wurde (``_ollama_da``)."""
+        if not self.ki.verfuegbar():
             self._ki_fn = None
-            self.ki_aktion.hide()                           # den Weg dorthin gibt es schon einmal: die Zeile „KI-Einstellungen“
-            self.ki_banner.show()
+            self.ki_aktion.hide()
+        self.ki_banner.hide()
         self.werkbank_aktualisieren()
 
     def _ollama_pruefen(self) -> None:
@@ -79,3 +70,4 @@ class SchreibhilfeKI:
         self.ki_aktion.setText(f"{m} nehmen")
         self._ki_fn = lambda: (self.ki.konfig.setze("modell", "ollama:" + m), self.ki_aktualisieren())
         self.ki_aktion.show()
+        self.ki_banner.show()

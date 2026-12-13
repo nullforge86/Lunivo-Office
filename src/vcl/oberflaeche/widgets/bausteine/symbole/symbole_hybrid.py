@@ -23,6 +23,7 @@ ZUORDNUNG = {
     "text-align-start": "links", "links": "links", "mitte": "zentriert", "text-align-center": "zentriert",
     "text-align-end": "rechts", "rechts": "rechts", "text-align-justify": "blocksatz", "block": "blocksatz",
     "list": "aufzaehlung", "punkte": "aufzaehlung", "list-ordered": "nummerierung", "zahlen": "nummerierung",
+    "ohne_format": "ohne_format",
     # Tabelle
     "tabelle": "tabelle_einfuegen", "tabelleEinfuegen": "tabelle_einfuegen", "tabelleZeileOben": "zeile_oberhalb",
     "tabelleZeileUnten": "zeile_unterhalb", "tabelleSpalteLinks": "spalte_links", "tabelleSpalteRechts": "spalte_rechts",

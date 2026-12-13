@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-REITER = ("Prüfen", "Lesen", "Schreiben", "KI")
+REITER = ("Prüfen", "Lesen", "Schreiben")                # die KI steht in der Seitenleiste im KI-Chat
 VORLESEN = frozenset({"vorlesen", "vorlesenAbSatz", "vorlesenStopp", "stimmeWaehlen"})      # stehen NUR in der linken Leiste „Vorlesen“, nicht noch einmal rechts
 
 
@@ -45,23 +45,22 @@ KATALOG: tuple[Funktion, ...] = (
     Funktion("Wellenlinien", "wellen", "wellen", "schalter", reiter="Schreiben", gruppe="Beim Schreiben", hinweis="Rote Linien unter unbekannten Wörtern"),
     Funktion("Wortvorhersage", "Vorhersage", "vorhersage", "schalter", reiter="Schreiben", gruppe="Beim Schreiben", hinweis="Wörter ab drei Buchstaben vorschlagen"),
     Funktion("AutoKorrektur", "autokorr", "autokorrektur", "schalter", reiter="Schreiben", gruppe="Beim Schreiben", hinweis="Das Offensichtliche beim Tippen bessern"),
+    Funktion("Wort-Extras", "wortextras", "", "menue", gruppe="Beim Schreiben", klappe="wortExtrasKlappe", gross=True),
     Funktion("Textbausteine …", "baustein", "textbausteine", kuerzel="F3", reiter="Schreiben", hinweis="Briefe und Absätze fertig einfügen"),
     Funktion("Thesaurus", "woerterbuch", "thesaurus", reiter="Schreiben", gruppe="Sprache", hinweis="Ein anderes Wort für das markierte"),
     Funktion("Silbentrennung", "silben", "silbentrennung", "schalter", reiter="Schreiben", gruppe="Sprache", gross=True, klappe="silbenTrennungMenue",
              hinweis="Trennstriche in Druck, PDF und Vorschau"),
     Funktion("Sprache", "sprache", "w.kiSprache", reiter="Schreiben", gruppe="Sprache", hinweis="Sprache des Dokuments und Übersetzungssprache"),
-    # ---- KI
-    Funktion("KI-Korrektur", "assistent", "kiKorrektur", kuerzel="F8", reiter="KI", hinweis="Ton und Verständlichkeit prüfen lassen"),
-    Funktion("Verbesserungsvorschläge", "vorschlag", "kiVorschlaege", reiter="KI", hinweis="Sätze, die sich leichter lesen ließen"),
-    Funktion("Übersetzen", "uebersetzen", "w.kiUebersetzen", reiter="KI", gruppe="Sprache",
+    # ---- KI (nur im Band; in der Seitenleiste stehen KI-Korrektur und Vorschläge unter „Prüfen“, alles andere im KI-Chat)
+    Funktion("Übersetzen", "uebersetzen", "w.kiUebersetzen", gruppe="Sprache",
              hinweis="Ansehen, vergleichen oder die Markierung ersetzen"),
-    Funktion("Text entwerfen", "ki", "kiEntwerfen", reiter="KI", gruppe="KI", hinweis="Im KI-Chat einen Text schreiben lassen"),
-    Funktion("Text umformulieren", "stift", "kiUmformulieren", reiter="KI", gruppe="KI", hinweis="Markierung oder ganzen Text anders sagen"),
-    Funktion("Text zusammenfassen", "zusammenfassen", "kiZusammenfassen", reiter="KI", gruppe="KI", hinweis="Das Wichtigste in wenigen Sätzen"),
-    Funktion("Text in Bild", "bild", "kiTextInBild", reiter="KI", gruppe="KI", hinweis="Aus der Markierung ein Bild erzeugen"),
-    Funktion("KI-Chat", "chat", "w.chatUmschalten", reiter="KI", gruppe="KI", gross=True, hinweis="Fragen zum Text stellen"),
-    Funktion("KI-Aktionen", "assistent", "", "menue", reiter="KI", gruppe="KI", klappe="assistenten", gross=True, hinweis="Deine Schnellen KI-Aktionen"),
-    Funktion("KI-Einstellungen", "zahnrad", "w.kiEinstellungen", reiter="KI", gruppe="KI", gross=True, hinweis="Modelle, Sprache, KI-Werkzeuge, Websuche"),
+    Funktion("Text entwerfen", "ki", "kiEntwerfen", gruppe="KI", hinweis="Im KI-Chat einen Text schreiben lassen"),
+    Funktion("Text umformulieren", "stift", "kiUmformulieren", gruppe="KI", hinweis="Markierung oder ganzen Text anders sagen"),
+    Funktion("Text zusammenfassen", "zusammenfassen", "kiZusammenfassen", gruppe="KI", hinweis="Das Wichtigste in wenigen Sätzen"),
+    Funktion("Text in Bild", "bild", "kiTextInBild", gruppe="KI", hinweis="Aus der Markierung ein Bild erzeugen"),
+    Funktion("KI-Chat", "chat", "w.chatUmschalten", gruppe="KI", gross=True, hinweis="Fragen zum Text stellen"),
+    Funktion("KI-Aktionen", "assistent", "", "menue", gruppe="KI", klappe="assistenten", gross=True, hinweis="Deine Schnellen KI-Aktionen"),
+    Funktion("KI-Einstellungen", "zahnrad", "w.kiEinstellungen", gruppe="KI", gross=True, hinweis="Modelle, Sprache, KI-Werkzeuge, Websuche"),
 )
 
 

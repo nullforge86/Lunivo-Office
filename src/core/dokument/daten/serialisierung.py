@@ -114,7 +114,7 @@ def dokument_zu_daten(d: Dokument) -> dict:
     return {
         "fassung": FASSUNG,
         "naechste_id": d.naechste_id,
-        "abschnitte": [{"id": a.id, "beginn": a.beginn, "seite": seite_zu_daten(a.seite), "bloecke": bloecke_zu_daten(a.bloecke)}
+        "abschnitte": [{"id": a.id, "beginn": a.beginn, "name": a.name, "seite": seite_zu_daten(a.seite), "bloecke": bloecke_zu_daten(a.bloecke)}
                        for a in d.abschnitte],
         "vorlagen": {name: dataclasses.asdict(v) for name, v in d.vorlagen.items()},
         "listen": {str(i): dataclasses.asdict(liste) for i, liste in d.listen.items()},
@@ -135,7 +135,7 @@ def dokument_aus_daten(daten: dict) -> Dokument:
     d = Dokument()
     for a in daten.get("abschnitte", []):
         d.abschnitte.append(Abschnitt(int(a["id"]), bloecke_aus_daten(a["bloecke"]), seite_aus_daten(a.get("seite") or {}),
-                                      a.get("beginn", "naechste")))
+                                      a.get("beginn", "naechste"), str(a.get("name") or "")))
     d.vorlagen = {name: Formatvorlage(**v) for name, v in (daten.get("vorlagen") or {}).items()}
     for i, liste in (daten.get("listen") or {}).items():
         d.listen[int(i)] = ListenDefinition(int(liste["id"]), [ListenEbene(**e) for e in liste.get("ebenen", [])], liste.get("name", ""))

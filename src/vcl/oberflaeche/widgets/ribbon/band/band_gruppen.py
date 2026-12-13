@@ -286,8 +286,9 @@ class BandGruppenBaustein:
         inhalt.addWidget(rahmen, 0, Qt.AlignTop)
 
     def _knoepfe_raender(self, g: dict, inhalt: RasterZeile):
-        """Der Rand-Knopf und daneben wie in der Vorlage die vier Maßfelder Oben/Unten/Links/Rechts (in der gewählten Maßeinheit)."""
-        self._knoepfe_geordnet(g, inhalt)
+        """Der Rand-Knopf, daneben wie in der Vorlage die vier Maßfelder Oben/Unten/Links/Rechts (in der gewählten Maßeinheit), danach die übrigen
+        Knöpfe der Gruppe."""
+        self._knoepfe_geordnet(dict(g, knoepfe=g["knoepfe"][:1]), inhalt)
         host = QWidget()
         gitter = tabellen_gitter(host, waagerecht=ABSTAND_KLEIN, senkrecht=ABSTAND_ENG)       # Menüband: Beschriftung und Maßfeld in festen Zellen
         spins = {}
@@ -298,15 +299,17 @@ class BandGruppenBaustein:
             sp.setSingleStep(1.0)
             sp.setKeyboardTracking(False)
             sp.setFixedWidth(BREITE_RANDFELD_BAND); sp.setMinimumHeight(DROPDOWN_HOEHE); sp.setProperty("dropdownFeld", True)
-            gitter.addWidget(QLabel(name), zeile, spalte)
+            beschriftung = QLabel(name)
+            gitter.addWidget(beschriftung, zeile, spalte)
             gitter.addWidget(sp, zeile, spalte + 1)
             spins[schl] = sp
             self.felder["rand_" + schl] = sp
-            self.knoepfe.append((sp, None, True))
+            self.knoepfe.extend(((sp, "setzeRaender", True), (beschriftung, "setzeRaender", True)))     # grau, wenn ``kann_setzeRaender`` verneint (Genko)
         for sp in spins.values():
             sp.valueChanged.connect(lambda _v, sps=spins: self.b.setzeRaender(
                 sps["oben"].value(), sps["unten"].value(), sps["links"].value(), sps["rechts"].value()))
         inhalt.addWidget(host, 0, Qt.AlignTop)
+        self._knoepfe_geordnet(dict(g, knoepfe=g["knoepfe"][1:]), inhalt)
 
     def _knoepfe_masse(self, g: dict, inhalt: RasterZeile):
         """Höhe und Breite des markierten Bildes (Zeichentools); „Seitenverhältnis sperren“ hält das Verhältnis beim Ändern.

@@ -66,6 +66,15 @@ class IndexStart:
 
 
 @dataclass(frozen=True)
+class VerzeichnisZeile:
+    """Eine Zeile eines Verzeichnisses (Inhalts- oder Stichwortverzeichnis), wie der Kern sie setzt: ``text`` links (eingezogen nach ``ebene``), ``seite`` rechtsbündig
+    (leer, wenn die Seitenzahl hinter dem Text steht)."""
+    ebene: int
+    text: str
+    seite: str
+
+
+@dataclass(frozen=True)
 class IndexEintrag:
     """Ein Indexeintrag wie im DOCX-Feld XE (Haupt- und Untereintrag, Lesung, „Siehe …“, Seitenbereich, fett/kursiv)."""
     haupt: str

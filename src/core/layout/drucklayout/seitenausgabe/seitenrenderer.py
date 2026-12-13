@@ -2,14 +2,15 @@
 
 Reihenfolge einer Seite: Seitenfarbe und Seitenrahmen hinten, Wasserzeichen, Zellen, Textrahmen und Absatzhintergründe, Objekte hinter dem Text,
 Absatzrahmen, Zeilen mit Listenmarken und Tabulatorfüllung, Kopf-/Fußzeilen, Noten, Zeilennummern, Objekte vor dem Text, Seitenrahmen vorn.
-Alle Maße kommen aus dem Layout; der Renderer verändert weder Modell noch Layout. Auswahl und Schreibmarke zeichnet die Ansicht danach mit
+Alle Maße kommen aus dem Layout; der Renderer verändert weder Modell noch Layout. Plätze gedrehten Fließtexts (``Platz.drehung``) zeichnet er in
+ihrem eigenen Rechteck auf dem gedrehten Zeichenziel (``grundlagen/drehung.py``). Auswahl und Schreibmarke zeichnet die Ansicht danach mit
 ``zeichne_auswahl`` und ``zeichne_cursor`` aus ``textrenderer``.
 """
 from __future__ import annotations
 
 from core.dokument import Dokument, InlineObjekt
 from core.geometrie import Point, Rect, mm_to_px
-from core.layout.drucklayout.grundlagen import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis, gedreht_zeichnen
 from core.textsatz import FontSpec, TextLayoutEngine
 from core.layout.drucklayout.ausgabe import PX_JE_PT, RenderTarget, Style, kopflinie_breite, linien_hoehe, zeichne_linie
 from core.layout.drucklayout.ausgabe import zeichne_absatzrahmen
@@ -46,43 +47,50 @@ class SeitenRenderer:
                 zeichne_objekt(b, dok, o.art, o.breite, o.hoehe, o.ressource, o.daten, rect, self.engine)
 
         for p in seite.plaetze:                                         # hinter dem Text: Zellen, Textrahmen, Absatzhintergrund
-            if p.art == "zelle":
-                zeichne_zelle(b, p.rect, *p.daten[:2])
-            elif p.art == "rahmen" and isinstance(p.daten, dict):
-                zeichne_textrahmen(b, p.rect, p.daten)
-            elif p.art == "zeile" and not p.kopie and erg.absaetze[p.block_id].hintergrund:
-                b.draw_rect(p.rect, Style(color=erg.absaetze[p.block_id].hintergrund, width=0, filled=True))
+            with gedreht_zeichnen(b, p.rect, p.drehung) as r:
+                if p.art == "zelle":
+                    zeichne_zelle(b, r, *p.daten[:2])
+                elif p.art == "rahmen" and isinstance(p.daten, dict):
+                    zeichne_textrahmen(b, r, p.daten)
+                elif p.art == "zeile" and not p.kopie and erg.absaetze[p.block_id].hintergrund:
+                    b.draw_rect(r, Style(color=erg.absaetze[p.block_id].hintergrund, width=0, filled=True))
         self._freie_objekte(b, dok, seite, hinten=True, engine=self.engine)
         self._seitenbilder(b, dok, erg, seite, hinten=True)                 # Kopf-/Fußbilder hinter dem Text
         self._absatzrahmen(b, erg, seite)
         for p in seite.plaetze:
-            if p.art == "zeile":
-                ort = erg.absaetze[p.block_id]
-                zeichne_zeile(b, ort.satz, p.zeile, p.rect, objekt_zeichner)
-                if ort.satz.tab_fuell:
-                    zeichne_tabfuellung(b, ort.satz, p.zeile, p.rect)
-                if p.zeile == 0 and ort.marke and not p.kopie:
-                    zeichne_listenmarke(b, self.engine, ort.satz, ort.marke, ort.marke_x, p.rect)
-                if p.zeile == 0 and ort.satz.initiale is not None and not p.kopie:
-                    zeichne_initiale(b, ort.satz, p.rect)
-            elif p.art in ("kopfzeile", "fusszeile") and p.daten is not None:
-                self._satz(b, p.daten, p.rect)
-            elif p.art == "kopflinie":
-                art, farbe = p.daten
-                mitte = p.rect.y + linien_hoehe(art, kopflinie_breite(art), PX_JE_PT) / 2            # die Linie sitzt oben in ihrem Platz
-                zeichne_linie(b, farbe or "#000000", kopflinie_breite(art), art, p.rect.x, mitte, p.rect.right, mitte, PX_JE_PT)
-            elif p.art == "endnote" and p.daten is not None:
-                zeichne_zeile(b, p.daten, p.zeile, p.rect)
-            elif p.art == "notenlinie":
-                b.draw_line(Point(p.rect.x, p.rect.y), Point(p.rect.right, p.rect.y), NOTENLINIE)
-            elif p.art == "fussnote" and p.daten is not None:
-                self._satz(b, p.daten, p.rect)
-        if zeilennummern_schrift is not None:
+            with gedreht_zeichnen(b, p.rect, p.drehung) as r:
+                self._platz(b, erg, p, r, objekt_zeichner)
+        if zeilennummern_schrift is not None and not seite.drehung:      # Zeilennummern stehen links neben waagerechtem Fließtext
             zeichne_zeilennummern(b, erg, index, zeilennummern_schrift)
         self._freie_objekte(b, dok, seite, hinten=False, engine=self.engine)
         self._seitenbilder(b, dok, erg, seite, hinten=False)                # Kopf-/Fußbilder vor dem Text
         if einr is not None:
             zeichne_seitenschmuck(b, self.engine, einr, False, rahmen="vorn", wasserzeichen=False)
+
+    def _platz(self, b: RenderTarget, erg: Ergebnis, p, r: Rect, objekt_zeichner) -> None:
+        """Den Inhalt eines Platzes in sein Rechteck ``r`` zeichnen: Zeile mit Tabulatorfüllung, Listenmarke und Initiale, Kopf- oder Fußzeile mit
+        Linie, End- und Fußnote, Notenlinie."""
+        if p.art == "zeile":
+            ort = erg.absaetze[p.block_id]
+            zeichne_zeile(b, ort.satz, p.zeile, r, objekt_zeichner)
+            if ort.satz.tab_fuell:
+                zeichne_tabfuellung(b, ort.satz, p.zeile, r)
+            if p.zeile == 0 and ort.marke and not p.kopie:
+                zeichne_listenmarke(b, self.engine, ort.satz, ort.marke, ort.marke_x, r)
+            if p.zeile == 0 and ort.satz.initiale is not None and not p.kopie:
+                zeichne_initiale(b, ort.satz, r)
+        elif p.art in ("kopfzeile", "fusszeile") and p.daten is not None:
+            self._satz(b, p.daten, r)
+        elif p.art == "kopflinie":
+            art, farbe = p.daten
+            mitte = r.y + linien_hoehe(art, kopflinie_breite(art), PX_JE_PT) / 2            # die Linie sitzt oben in ihrem Platz
+            zeichne_linie(b, farbe or "#000000", kopflinie_breite(art), art, r.x, mitte, r.right, mitte, PX_JE_PT)
+        elif p.art == "endnote" and p.daten is not None:
+            zeichne_zeile(b, p.daten, p.zeile, r)
+        elif p.art == "notenlinie":
+            b.draw_line(Point(r.x, r.y), Point(r.right, r.y), NOTENLINIE)
+        elif p.art == "fussnote" and p.daten is not None:
+            self._satz(b, p.daten, r)
 
     @staticmethod
     def _satz(b: RenderTarget, satz, rect: Rect) -> None:
@@ -128,7 +136,8 @@ class SeitenRenderer:
         liste = [p for p in seite.plaetze if p.art == "objekt" and (p.daten in HINTER_DEM_TEXT) == hinten and p.block_id in dok.objekte]
         for p in sorted(liste, key=lambda x: dok.objekte[x.block_id].ebene):
             o = dok.objekte[p.block_id]
-            zeichne_objekt(b, dok, o.art, o.breite, o.hoehe, o.ressource, o.daten, p.rect, engine)
+            with gedreht_zeichnen(b, p.rect, p.drehung) as r:                 # im gedrehten Fließtext dreht das Objekt mit
+                zeichne_objekt(b, dok, o.art, o.breite, o.hoehe, o.ressource, o.daten, r, engine)
 
     @staticmethod
     def _absatzrahmen(b: RenderTarget, erg: Ergebnis, seite) -> None:

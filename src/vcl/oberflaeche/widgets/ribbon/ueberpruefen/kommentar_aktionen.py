@@ -1,4 +1,4 @@
-"""Aktionen der Kommentar-Knöpfe im Reiter „Überprüfen“: Eingabefeld öffnen, durchgehen, löschen. Die Befehle liegen im Farmwork."""
+"""Aktionen der Kommentar-Knöpfe (Einfügen ▸ Kommentare): Eingabefeld öffnen, durchgehen, löschen. Die Befehle liegen im Farmwork."""
 from __future__ import annotations
 
 from PySide6.QtWidgets import QMessageBox
@@ -7,7 +7,7 @@ from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster
 
 
 class KommentarAktionen:
-    """Bedienaktionen des Reiters „Überprüfen“."""
+    """Bedienaktionen der Gruppe „Kommentare“."""
     def _text_abfragen(self, titel, frage, vorgabe=""):
         """Mehrzeiligen Text erfragen."""
         t, ok = EingabeFenster.getMultiLineText(self.w, titel, frage, vorgabe)

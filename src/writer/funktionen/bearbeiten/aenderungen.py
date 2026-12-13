@@ -350,6 +350,21 @@ def aenderung_abschnitt_beginn_setzen(kennung, index, beginn):
     return _befehle.aenderung_abschnitt_beginn_setzen(kennung, index, beginn)
 
 
+def aenderung_abschnitt_anhaengen(kennung, index, beginn='naechste'):
+    """Hinter dem Abschnitt einen neuen, leeren beginnen; → Nummer des neuen Abschnitts."""
+    return _befehle.aenderung_abschnitt_anhaengen(kennung, index, beginn)
+
+
+def aenderung_abschnitte_zusammenfuehren(kennung, index, ziel):
+    """Den Abschnitt mit dem Abschnitt ``ziel`` zusammenführen; → Nummer des zusammengeführten Abschnitts."""
+    return _befehle.aenderung_abschnitte_zusammenfuehren(kennung, index, ziel)
+
+
+def aenderung_abschnitt_umbenennen(kennung, index, name):
+    """Dem Abschnitt einen Namen geben; leer: unbenannt."""
+    return _befehle.aenderung_abschnitt_umbenennen(kennung, index, name)
+
+
 def aenderung_seite_ersetzen(kennung, index, einrichtung):
     """Die Seiteneinrichtung des Abschnitts ganz ersetzen; ``einrichtung``: ihre Felder als Wörterbuch (Kopf- und Fußzeilen ebenfalls als Wörterbuch)."""
     return _befehle.aenderung_seite_ersetzen(kennung, index, einrichtung)
@@ -358,6 +373,11 @@ def aenderung_seite_ersetzen(kennung, index, einrichtung):
 def aenderung_seite_setzen(kennung, index, **felder):
     """Einzelne Felder der Seiteneinrichtung des Abschnitts setzen."""
     return _befehle.aenderung_seite_setzen(kennung, index, **felder)
+
+
+def aenderung_textrichtung_setzen(kennung, richtung, ziel="abschnitt"):
+    """Reicht ``aenderung_textrichtung_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
+    return _befehle.aenderung_textrichtung_setzen(kennung, richtung, ziel)
 
 
 def aenderung_leere_seite(kennung, letzter_absatz, blatt, einrichtung):

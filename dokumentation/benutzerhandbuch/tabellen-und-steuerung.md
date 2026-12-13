@@ -31,18 +31,18 @@ Namen und Orte in den Tabellen stammen direkt aus dem Programm, genauer aus der 
 | Funktion | Wo / Name in Lunivo |
 |---|---|
 | Seite einrichten | *Seitenlayout ▸ Seite einrichten*: Orientierung, Größe, Spalten, Textrichtung, Umbrüche, Zeilennummern; Ränder in der Gruppe *Ränder* |
-| Kopfzeile / Fußzeile | *Einfügen ▸ Kopf- und Fußzeile*; Kontext-Reiter **Kopf- und Fußzeile** |
-| Seitenzahl | *Einfügen ▸ Kopf- und Fußzeile ▸ Seitenzahl* |
-| Seiten-, Spalten- und Zeilenumbruch | *Start ▸ Absatz ▸ Umbrüche* und *Seitenlayout ▸ Seite einrichten ▸ Umbrüche* (Zeilenumbruch, Seitenumbruch, Spaltenumbruch, Textflussumbruch) |
-| Abschnitte | Reiter **Abschnitt**: Abschnitt hinzufügen (vier Abschnittsumbrüche), löschen, einrichten, vorheriger / nächster Abschnitt, Abschnittsnavigationsbereich |
-| Erste Seite anders, gerade / ungerade Seiten | Reiter **Abschnitt ▸ Kopf- und Fußzeile** |
-| Verknüpfung mit vorheriger Kopf-/Fußzeile | Reiter **Abschnitt ▸ Kopf- und Fußzeile** |
-| Wasserzeichen | *Einfügen ▸ Kopf- und Fußzeile ▸ Wasserzeichen* |
+| Kopfzeile / Fußzeile | *Einfügen ▸ Seiten ▸ Kopf- und Fußzeile*; Kontext-Reiter **Kopf- und Fußzeile** |
+| Seitenzahl | *Einfügen ▸ Seiten ▸ Seitenzahl* |
+| Seiten-, Spalten- und Zeilenumbruch | *Start ▸ Absatz ▸ Umbrüche*, *Einfügen ▸ Seiten ▸ Seitenumbruch* und *Seitenlayout ▸ Seiten & Abschnitte ▸ Umbrüche* (Zeilenumbruch, Seitenumbruch, Spaltenumbruch, Textflussumbruch) |
+| Abschnitte | *Seitenlayout ▸ Abschnitte*: Umbrüche (vier Abschnittsumbrüche), Abschnitt löschen, Abschnittsnavigationsbereich (dort auch hinzufügen, einrichten und zu einem Abschnitt springen) |
+| Erste Seite anders, gerade / ungerade Seiten | Kontext-Reiter **Kopf- und Fußzeile** |
+| Verknüpfung mit vorheriger Kopf-/Fußzeile | Kontext-Reiter **Kopf- und Fußzeile** |
+| Wasserzeichen | *Seitenlayout ▸ Seitengestaltung ▸ Wasserzeichen* |
 | Lesezeichen | *Einfügen ▸ Links ▸ Lesezeichen* |
-| Änderungen nachverfolgen | *Überprüfen ▸ Nachverfolgung* |
+| Änderungen nachverfolgen | *Schreibhilfe ▸ Änderungen* |
 | Navigationsbereich | *Ansicht ▸ Anzeigen ▸ Navigationsbereich* |
 | Gliederung | *Ansicht ▸ Dokumentansichten ▸ Weitere Ansichten ▸ Gliederung* |
-| Bearbeitung einschränken | *Überprüfen ▸ Schützen ▸ Bearbeitung einschränken* |
+| Bearbeitung einschränken | *Schreibhilfe ▸ Änderungen ▸ Bearbeitung einschränken* |
 
 ---
 

@@ -1,12 +1,12 @@
 """Bearbeiten, Einfügen, Seite."""
 from __future__ import annotations
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtGui import QColor, QFont
 from PySide6.QtWidgets import QApplication, QMessageBox
 from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster, TabstoppDialog, StimmeDialog
 from vcl.oberflaeche.widgets.menues.auswahl import weitere_farben
-from vcl.oberflaeche.widgets.dialoge.seite import PageSetupDialog
+from vcl.oberflaeche.widgets.dialoge.seite import SeiteEinrichtenDialog
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.farben import AUGENSCHUTZ_PAPIER, VORGABE_MARKER
 from vcl.oberflaeche.widgets.bausteine.abstaende import PROZENT_GANZ, SCHRIFT_OBERFLAECHE_MIN_PT
@@ -20,7 +20,7 @@ import writer.formatierungswerkzeuge.schrift as W
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from writer.anbindung import Vorlesefehler, stimmen, vorlesetext, lies_vor, tempo_grenzen, einstellung_stimme, einstellung_tempo
 from vcl.oberflaeche.widgets.bausteine.symbole import LeseEndeKnopf
-from vcl.oberflaeche.widgets.bausteine.rahmen import apply_theme, weich_setzen
+from vcl.oberflaeche.widgets.bausteine.rahmen import apply_theme, stil_anwenden, weich_setzen
 
 
 class BearbeitenBaustein:
@@ -323,18 +323,32 @@ class BearbeitenBaustein:
 
 
     def set_theme(self, wahl: str):
-        """Farbschema der Oberfläche setzen."""
+        """Farbschema der Oberfläche setzen: Palette, Symbole und Band sofort, das Stylesheet danach (``_thema_stil``). Qt wertet ein neues
+        Stylesheet für jedes lebende Widget aus; das alte Band mit allen Reitern und Klappen ist bis dahin abgebaut (``deleteLater`` läuft vor dem
+        Zeitgeber) – sonst kostet der Wechsel viele Sekunden. Bis das Stylesheet sitzt, zeichnet das Fenster nicht: kein halb umgestelltes Bild."""
         self.settings.set("theme", wahl)
         weich_setzen(self.settings.get_bool("ui/weich", False))
         QApplication.setOverrideCursor(Qt.WaitCursor)               # das Umstellen dauert einen Moment: Sanduhr statt scheinbarem Stillstand
+        self.setUpdatesEnabled(False)
         try:
-            apply_theme(QApplication.instance(), wahl)
+            apply_theme(QApplication.instance(), wahl, stil=False)
             symbole.leeren()
             symbole.alle_neu()                                        # Schienen, Schwebeknopf und Datei-Ansicht: Symbole in der neuen Farbe
             self.neu_bauen_band()
         finally:
             QApplication.restoreOverrideCursor()
+            QTimer.singleShot(0, self, self._thema_stil)
         self.thema_anzeigen()
+
+
+    def _thema_stil(self) -> None:
+        """Zweiter Schritt des Farbwechsels: das Stylesheet des neuen Themas setzen, dann wieder zeichnen."""
+        QApplication.setOverrideCursor(Qt.WaitCursor)
+        try:
+            stil_anwenden(QApplication.instance())
+        finally:
+            self.setUpdatesEnabled(True)
+            QApplication.restoreOverrideCursor()
 
 
     def thema_ist_dunkel(self) -> bool:
@@ -361,10 +375,10 @@ class BearbeitenBaustein:
 
 
     def _chat_knopf_pruefen(self, neu=None) -> None:
-        """Der schwebende KI-Chat-Knopf ist weg, solange der Chat in der Seitenleiste offen ist – und solange derselbe Chat über das Chat-Symbol der
+        """Der schwebende KI-Chat-Knopf ist weg, solange der Chat in der Seitenleiste offen ist – und solange derselbe Chat über das KI-Symbol der
         Leiste rechts erreichbar ist (sonst stünde er doppelt da). Ohne diese Leiste bleibt er der Weg zum Chat."""
         offen = self.sidebar.isVisible() and self.sidebar.stapel.currentIndex() == 1
-        in_leiste = getattr(self, "_rechts", {}).get("Chat")
+        in_leiste = getattr(self, "_rechts", {}).get(self.KI)
         erreichbar = in_leiste is not None and not in_leiste.isHidden() and not in_leiste.parentWidget().isHidden()
         for t in (*self._doc_tabs(), *([neu] if neu is not None else ())):     # ``neu``: ein Reiter, der gerade erst angelegt wird
             k = getattr(t, "_chat_knopf", None)
@@ -405,11 +419,11 @@ class BearbeitenBaustein:
         self._page_change(lambda p: p.set_paper(name))
 
 
-    def page_setup(self):
-        """Dialog Seite einrichten öffnen."""
+    def page_setup(self, eltern=None):
+        """„Seite einrichten“ öffnen: in der Seitenleiste oder, aus einer Ansicht mit eigenem Platz (``eltern``, zum Beispiel „Drucken“), dort."""
         t = self.current_tab()
         if not t:
             return
-        d = PageSetupDialog(t.editor.abschnitt_seite(), self)
+        d = SeiteEinrichtenDialog(t.editor.abschnitt_seite(), eltern or self)
         if d.exec():
-            t.editor.seiteneinrichtung_geaendert(d.result_page())
+            t.editor.seiteneinrichtung_geaendert(d.ergebnis())

@@ -1,8 +1,8 @@
 """Reiter „Verweise“ (in register.json „Referenzen“) gruppiert wie die WPS-Reiterleiste: TOC einfügen, Inhaltsverzeichnis
 aktualisieren und die Klappe „Inhaltsverzeichnis“ (Ebene 1–9, Textkörper) als drei Knöpfe; Fußnote einfügen mit Vorherige/Nächste
 Fußnote, Endnote einfügen mit Vorherige/Nächste Endnote, die Trennlinie (dahinter Lunivos Notenbereich); Beschriftung mit
-Abbildungsverzeichnis und Querverweis; Eintrag festlegen mit Index einfügen und Index aktualisieren; Seriendruck. Lunivos Zitate
-und Literatur zeigt WPS nicht: sie stehen nur im Menü Verweise."""
+Abbildungsverzeichnis und Querverweis; Eintrag festlegen mit Index einfügen und Index aktualisieren. Lunivos Zitate
+und Literatur zeigt WPS nicht: sie stehen nur in der Menüleiste unter Verweise."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.reiter import alle, k as _k, uebrige
@@ -44,8 +44,6 @@ def bauen(register: dict) -> dict:
             nimm("Indexeintrag", name="Eintrag festlegen", gross=True),
             nimm("Stichwortverzeichnis", name="Index einfügen", symbol="indexbuch", text=True),
             _k("aktualisieren", "Index aktualisieren", "indexAktualisieren", text=True)]},
-        {"name": "Seriendruck", "reihenfolge": True, "knoepfe": [
-            _k("serie", "Seriendruck", "serienReiter", True)]},
     ]
     benutzt.update(("Nächste Note", "Vorige Note"))         # ersetzt durch Vorherige/Nächste Fußnote und Endnote
     rest = [dict(e, gross=False, text=True) for e in uebrige(tab, benutzt)]

@@ -54,14 +54,14 @@ class TabellenFormatBefehle:
             eigene = [str(x) for x in json.loads(self.w.settings.get("verweise/beschriftungen", "[]") or "[]")]
         except (ValueError, TypeError):
             eigene = []
-        d = BeschriftungDialog(self.w, eigene, lambda label, zahl: RW.verweise_befehle(e.kennung).naechste_nummer(label, zahl), objekt=True, label="Tabelle")
+        d = BeschriftungDialog(self.w, eigene, lambda *wahl: RW.verweise_befehle(e.kennung).naechste_nummer(*wahl), objekt=True, label="Tabelle")
         d.pos.setCurrentIndex(1 if oben else 0)
         ok = d.exec()
         if d.eigene != eigene:
             self.w.settings.set("verweise/beschriftungen", json.dumps(d.eigene, ensure_ascii=False))
         if ok:
             r = d.ergebnis()
-            RW.verweise_befehle(e.kennung).beschriftung_einfuegen(r["label"], r["oben"], r["nach"], r["ohne"], r["zahl"])
+            RW.verweise_befehle(e.kennung).beschriftung_einfuegen(r["label"], r["oben"], r["nach"], r["ohne"], r["zahl"], r["dicht"], *r["kapitel"])
 
     def _zelle_ausrichten(self, wo):
         """Zellinhalt senkrecht ausrichten."""

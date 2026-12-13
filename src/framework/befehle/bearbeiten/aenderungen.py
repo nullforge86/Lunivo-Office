@@ -566,6 +566,21 @@ def abschnitt_beginn_setzen(kennung: int, index: int, beginn: str) -> bool:
     return _tun(kennung, lambda s: s.abschnitt_beginn_setzen(index, beginn))
 
 
+def abschnitt_anhaengen(kennung: int, index: int, beginn: str = "naechste") -> int | None:
+    """Hinter dem Abschnitt einen neuen, leeren beginnen; → Nummer des neuen Abschnitts."""
+    return _wert(kennung, lambda s: s.abschnitt_anhaengen(index, beginn))
+
+
+def abschnitte_zusammenfuehren(kennung: int, index: int, ziel: int) -> int | None:
+    """Den Abschnitt mit dem Abschnitt ``ziel`` zusammenführen (Einrichtung und Name des Ziels); → Nummer des zusammengeführten Abschnitts."""
+    return _wert(kennung, lambda s: s.abschnitte_zusammenfuehren(index, ziel))
+
+
+def abschnitt_umbenennen(kennung: int, index: int, name: str) -> bool:
+    """Dem Abschnitt einen Namen geben; leer: unbenannt."""
+    return _tun(kennung, lambda s: s.abschnitt_umbenennen(index, name))
+
+
 def seite_ersetzen(kennung: int, index: int, einrichtung: Mapping[str, Daten]) -> bool:
     """Die Seiteneinrichtung des Abschnitts ganz ersetzen; ``einrichtung``: ihre Felder als Wörterbuch (Kopf- und Fußzeilen ebenfalls als Wörterbuch)."""
     return _tun(kennung, lambda s: s.seite_ersetzen(index, _seite(einrichtung)))
@@ -574,6 +589,23 @@ def seite_ersetzen(kennung: int, index: int, einrichtung: Mapping[str, Daten]) -
 def seite_setzen(kennung: int, index: int, **felder: Daten) -> bool:
     """Einzelne Felder der Seiteneinrichtung des Abschnitts setzen."""
     return _tun(kennung, lambda s: s.seite_setzen(index, **felder))
+
+
+def textrichtung_setzen(kennung: int, richtung: str, ziel: str = "abschnitt") -> bool:
+    """Die Textrichtung des Fließtexts setzen (Seitenlayout ▸ Textrichtung): ``ziel`` „abschnitt“ (Abschnitt der Schreibmarke), „dokument“ (alle
+    Abschnitte) oder „ab_hier“ (ein neuer Abschnitt beginnt an der Schreibmarke auf neuer Seite; er und alle folgenden bekommen die Richtung)."""
+    def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
+        with s.gruppe("Textrichtung"):
+            if ziel == "dokument":
+                s.seite_setzen(None, textrichtung=richtung)
+                return
+            if ziel == "ab_hier":
+                for i in range(s.abschnitt_einfuegen(beginn="naechste"), len(s.dokument.abschnitte)):
+                    s.seite_setzen(i, textrichtung=richtung)
+                return
+            s.seite_setzen(s.abschnitt_index(s.auswahl.kopf.absatz_id), textrichtung=richtung)
+    return _tun(kennung, tat)
 
 
 def leere_seite(kennung: int, letzter_absatz: int, blatt: Mapping[str, Daten] | None, einrichtung: Mapping[str, Daten]) -> bool:

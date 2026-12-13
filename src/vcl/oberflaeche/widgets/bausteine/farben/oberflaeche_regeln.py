@@ -3,7 +3,7 @@
 Ebene 1 (Designsystem), Schwester von ``dashboard_regeln.py`` und ``karte.py``: ``thema.py`` ruft ``oberflaeche_regeln(farben, fehler)`` auf. Ein Widget
 setzt dafür kein eigenes Stylesheet; es trägt nur eine Rolle (``darstellung.rolle(widget, "name")`` bzw. ``widget.setProperty("rolle", "name")``).
 
-Rollen: ``warnung``, ``fehler``, ``fett``, ``abschnittsbeschriftung``, ``abschnittsknopf``, ``abschnittsband``, ``ohne_pfeile``, ``rahmenwahl``, ``rahmenknopf``,
+Rollen: ``warnung``, ``fehler``, ``fett``, ``abschnittsbeschriftung``, ``abschnittsknopf``, ``abschnittsband``, ``ohne_pfeile``, ``rahmenwahl``, ``rahmenknopf``, ``papierkachel``,
 ``lese_ende_status``, ``lese_ende``, ``schweb``, ``bandpfeil``, ``bandstarter``, ``worum``, ``werkreiter``, ``rahmen``, ``vorschaublatt``, ``vorschautext``,
 ``stufennummer``, ``stufe``, ``tastenchip``, ``pille``, ``pille_akzent``, ``kompaktleiste``, ``schalter_an``, ``textknopf``, ``transparent``, ``listentext``, ``listentext_fett``;
 Container mit ``reiterart="flach"`` zeigen ihre Reiter flach (nur Linie unter dem gewählten Reiter).
@@ -28,6 +28,9 @@ QToolButton[rolle="rahmenwahl"]:checked { background: %(hover)s; border-color: %
 QToolButton[rolle="rahmenknopf"] { border: 1px solid %(rand)s; border-radius: %(r_feld)spx; }
 QToolButton[rolle="rahmenknopf"]:hover { background: %(hover)s; border-color: %(grau)s; }
 QToolButton[rolle="rahmenknopf"]:checked { background: %(grau)s; border-color: %(akzent)s; }
+QToolButton[rolle="papierkachel"] { background: %(papier)s; color: %(tinte)s; border: 1px solid %(grau_hell)s; border-radius: %(r_feld)spx; }
+QToolButton[rolle="papierkachel"]:hover { background: %(papier)s; border-color: %(grau)s; }
+QToolButton[rolle="papierkachel"]:checked { background: %(papier)s; border: 2px solid %(akzent)s; }
 QPushButton[rolle="lese_ende_status"] { background: %(akzent)s; color: %(auf_akzent)s; border: none; border-radius: %(r_feld)spx; padding: %(pad_lese_ende_status)s; font-weight: bold; }
 QPushButton[rolle="lese_ende_status"]:hover { background: %(akzent_hover)s; color: %(schwarz)s; }
 QPushButton[rolle="lese_ende"] { background: %(akzent)s; color: %(auf_akzent)s; border: 2px solid %(text)s; border-radius: %(r_karte)spx; padding: %(pad_lese_ende)s; font-size: %(s_lese_ende)spt; font-weight: bold; }

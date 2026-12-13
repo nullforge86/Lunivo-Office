@@ -27,7 +27,7 @@ _MENUE_SYMBOLE = {
     "Speichern unter": "file-plus", "Drucken": "printer", "Druckvorschau": "panels-top-left",
     "Druckereinstellungen": "settings-2", "Dokumenteigenschaften": "info", "Umbenennen": "file-pen",
     "Schließen": "x", "Hilfe": "circle-question-mark", "Optionen": "settings", "Beenden": "log-out",
-    "Vorlagenordner": "folder-open", "Zuletzt geöffnet": "clock-arrow-up",
+    "Vorlagenordner": "folder-open", "Zuletzt geöffnet": "clock-arrow-up", "Zitate und Literatur": "quote",
 }
 
 

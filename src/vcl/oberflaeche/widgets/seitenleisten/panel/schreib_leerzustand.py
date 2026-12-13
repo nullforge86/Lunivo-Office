@@ -27,8 +27,8 @@ class SchreibLeerzustand(QWidget):
         self.titel = hinweis_label(titel); self.titel.setAlignment(Qt.AlignCenter)
         v.addWidget(self.titel)
         self.hinweis = hinweis_label(hinweis, klein=True); self.hinweis.setAlignment(Qt.AlignCenter)
-        self.hinweis.setVisible(bool(hinweis))
         v.addWidget(self.hinweis)
+        self.hinweis.setVisible(bool(hinweis))                    # erst einhängen: ohne Eltern würde es ein eigenes Fenster und schlösse offene Klappen
         v.addStretch(1)
         self._bild_setzen()
 

@@ -12,8 +12,8 @@ from PySide6.QtCore import QPropertyAnimation, QRectF, QSize, QTimer, Qt, Signal
 from PySide6.QtGui import QAction, QColor, QFont, QIcon, QPainter
 from PySide6.QtWidgets import QCheckBox, QFrame, QLabel, QMenu, QScrollArea, QSizePolicy, QStackedWidget, QToolButton, QWidget
 
-import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.menues.dropdown import MenueListe, GalerieAuswahl
+from vcl.oberflaeche.widgets.menues.dropdown import MenueAnschluss, MenueListe, GalerieAuswahl, menue_aus_daten
+from vcl.oberflaeche.widgets.bausteine.skalierung import lade, text as _t
 from vcl.oberflaeche.widgets.bausteine.zustaende import tabellen_gitter
 
 from vcl.oberflaeche.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGENKACHEL, SCHRIFT_VORLAGENKACHEL_MAX_PT, SCHRIFT_VORLAGENKACHEL_MIN_PT,
@@ -21,26 +21,40 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import (FAKTOR_SCHRIFT_VORLAGEN
 from vcl.oberflaeche.widgets.bausteine.abstaende import BANDSTIL_SPALTENBREITE, BANDSTIL_ZUGABE_BREIT, BANDSTIL_ZUGABE_HOCH, SCHRIFT_BANDSTIL_PT
 from vcl.oberflaeche.widgets.bausteine.schrift import SANS
 from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
-from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_DICHT, BREITE_AUFKLAPPPFEIL, BREITE_VORLAGEN_AKTUALISIEREN, ICON_GROSS
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_DICHT, BREITE_AUFKLAPPPFEIL, BREITE_VORLAGEN_AKTUALISIEREN
 from writer.formatierungswerkzeuge.formatvorlagen import definition, ist_eigen, namen
+from writer.werkzeugleisten.reiter import STILE_KATALOG
 from vcl.oberflaeche.widgets.bausteine.hover import Ueberfahren
 
-STILE_KATALOG = ["Standard", "Überschrift 1", "Überschrift 2", "Überschrift 3", "Überschrift 4", "Überschrift 5", "Überschrift 6", "Überschrift 7", "Überschrift 8", "Überschrift 9", "Titel", "Untertitel", "Zitat", "Kein Abstand"]
+def _daten() -> dict:
+    """Gliederung der Stil-Klappe: Titel, Zeilen, Kontextmenü und Namensregeln (``ressourcen/daten/stile.json``)."""
+    return lade("stile")
+
+
+def _hervorhebung(name: str) -> tuple[bool, bool]:
+    """(fett, kursiv) einer eingebauten Vorlage nach den Namensregeln der Daten."""
+    d = _daten()
+    return name in d["fett"] or any(name.startswith(a) for a in d["fett_anfang"]), name in d["kursiv"]
+
+
+def _tipp(name: str) -> str:
+    """Hinweis einer Kachel: der Name, bei eigenen Vorlagen mit Zusatz."""
+    return _t("stile.eigene_vorlage_0").format(name) if ist_eigen(name) else name
 
 
 def _kacheln(m, aktuell: str | None, mehr: bool) -> None:
     """Je Formatvorlage eine Kachel: in ihrer Schrift und Farbe, mit Hinweis; „Weitere Stile“ aus blendet die selten gebrauchten aus."""
-    selten = {f"Überschrift {i}" for i in range(5, 10)}
+    selten = set(_daten()["selten"])
     for name in STILE_KATALOG + [n for n in namen() if n not in STILE_KATALOG]:
         if not mehr and name in selten and name != aktuell:
             continue
         d = definition(name)
+        fett, kursiv = _hervorhebung(name)
         f = QFont(SANS)
         f.setPointSizeF(min(SCHRIFT_VORLAGENKACHEL_MAX_PT, max(SCHRIFT_VORLAGENKACHEL_MIN_PT, float(d["groesse"] or SCHRIFT_VORLAGENKACHEL_VORGABE_PT) * FAKTOR_SCHRIFT_VORLAGENKACHEL)))
-        f.setBold(name.startswith("Überschrift") or name == "Titel" or bool(d["fett"]))
-        f.setItalic(name in ("Untertitel", "Zitat") or bool(d["kursiv"]))
-        m.kachel(name, name, f, farbe=d["farbe"] or None, aktuell=name == aktuell,
-                 tipp=name + (" (eigene Vorlage)" if ist_eigen(name) else ""))
+        f.setBold(fett or bool(d["fett"]))
+        f.setItalic(kursiv or bool(d["kursiv"]))
+        m.kachel(name, name, f, farbe=d["farbe"] or None, aktuell=name == aktuell, tipp=_tipp(name))
 
 
 class BandStileBaustein:
@@ -64,8 +78,8 @@ class BandStileBaustein:
         sa.setFixedWidth(spalten * BANDSTIL_SPALTENBREITE + BANDSTIL_ZUGABE_BREIT)
         sa.setFixedHeight(host.sizeHint().height() + BANDSTIL_ZUGABE_HOCH)
         eigenschaft(sa, rolle="transparent")
-        pfeil = werkzeugknopf("standard", symbol="klappe", symbolgroesse="klein", symbol_einpassen=True, tooltip="Alle Formatvorlagen",
-                              aktion=lambda: self._stile_popup(pfeil))
+        pfeil = werkzeugknopf("standard", symbol="klappe", symbolgroesse="klein", symbol_einpassen=True, tooltip=_t("stile.alle_formatvorlagen"),
+                              aktion=lambda: self._stile_popup(sa))           # die Klappe hängt unter der Galerie (Anker), nicht am Pfeil
         pfeil.setFixedWidth(BREITE_AUFKLAPPPFEIL)
         sa.viewport().installEventFilter(self)
         self._stile_scroll = sa
@@ -75,9 +89,10 @@ class BandStileBaustein:
         return aussen
 
     def _stile_popup(self, unter: QWidget) -> None:
-        """Alle Formatvorlagen als Galerie (Pfeil rechts neben der Reihe): Probe in der Vorlage, Name darunter; Überfahren zeigt live."""
+        """Alle Formatvorlagen als Galerie wie in WPS: jede Kachel zeigt ihren Namen in der Vorlage, darunter Neu, Löschen und „Weitere Stile“; Überfahren zeigt live."""
         w = self.b.w
-        m = GalerieAuswahl(w, titel="Stile")
+        daten = _daten()
+        m = GalerieAuswahl(w, titel=_t(daten["titel"]))
         e = w.current_editor()
         aktuell = e.aktuelle_formatvorlage() if e is not None else None
         aktuell = "Standard" if aktuell == "Fließtext" else aktuell
@@ -86,23 +101,21 @@ class BandStileBaustein:
         m.gewaehlt.connect(self.b.stilAnwenden)
         m.ueberfahren.connect(lambda name: w.vorschau.zeigen(lambda ed: self.b.stilVorschau(name, ed)))
         m.verlassen.connect(w.vorschau.ende)
-        m.aktion("Neue Formatvorlage …", lambda: self.b.neueFormatvorlage(), symbole.symbolbild("pinsel", ICON_GROSS))
-        m.aktion("Stil löschen", lambda: self.b.formatvorlageLoeschen(aktuell), symbole.symbolbild("radierer", ICON_GROSS),
-                 aktiv=bool(aktuell) and ist_eigen(aktuell))
-        m.aktion("Formatvorlagen und Formatierung …", lambda: self.b.formatvorlagenBereich(), symbole.symbolbild("pinsel", ICON_GROSS))
-        m.aktion("Weitere Stile anzeigen", lambda an: w.settings.set("ui/stile_mehr", an), haken=mehr)
+        m.zeilen_aus_daten(daten["zeilen"], MenueAnschluss({"neu": lambda: self.b.neueFormatvorlage(),
+                                                            "loeschen": lambda: self.b.formatvorlageLoeschen(aktuell),
+                                                            "mehr": lambda an: w.settings.set("ui/stile_mehr", an)},
+                                                           {"mehr": lambda: mehr}))
 
         def kontext(name, pos):
-            """Kontextmenü einer Formatvorlage."""
+            """Kontextmenü einer Formatvorlage (Zeilen aus den Daten)."""
             km = MenueListe(m)
-            km.eintrag("Ändern …", lambda: (m.close(), self.b.formatvorlageAendern(name)))
-            if ist_eigen(name):
-                km.eintrag("Löschen", lambda: (m.close(), self.b.formatvorlageLoeschen(name)))
+            menue_aus_daten(km, daten["kontext"], MenueAnschluss({"aendern": lambda: (m.close(), self.b.formatvorlageAendern(name)),
+                                                                  "loeschen": lambda: (m.close(), self.b.formatvorlageLoeschen(name))}))
             km.exec(pos)
         m.kontext.connect(kontext)
         m.aboutToHide.connect(w.vorschau.ende)
-        from PySide6.QtCore import QPoint
-        m.popup(unter.mapToGlobal(QPoint(-m.sizeHint().width() + unter.width() + 4, unter.height())))
+        m.popup_anker(unter)                                   # Lage bestimmt der Baustein (PopupVerhalten): unter dem Anker, im Fenster gehalten
+        m.popup(unter.mapToGlobal(unter.rect().bottomLeft()))
 
     def stile_aktualisieren(self) -> None:
         """Die Galerie neu füllen — die eingebauten Vorlagen und die selbst angelegten (core/formatvorlagen/zeichen/stile.py)."""
@@ -116,18 +129,19 @@ class BandStileBaustein:
         self._stil_knoepfe = []
         for i, name in enumerate(STILE_KATALOG + [n for n in namen() if n not in STILE_KATALOG]):
             d = definition(name)
-            k = werkzeugknopf("band_stil", f"Aa\n{name}")
+            k = werkzeugknopf("band_stil", _t("stile.band_probe_0").format(name))
             f = k.font()
             f.setPointSizeF(SCHRIFT_BANDSTIL_PT)
-            if name.startswith("Überschrift") or name == "Titel" or (ist_eigen(name) and d["fett"]):
+            fett, kursiv = _hervorhebung(name)
+            if fett or (ist_eigen(name) and d["fett"]):
                 f.setBold(True)
-            if name in ("Untertitel", "Zitat") or (ist_eigen(name) and d["kursiv"]):
+            if kursiv or (ist_eigen(name) and d["kursiv"]):
                 f.setItalic(True)
             k.setFont(f)
             k.setFixedWidth(BREITE_VORLAGEN_AKTUALISIEREN)
-            k.setToolTip(name + (" (eigene Vorlage)" if ist_eigen(name) else ""))
+            k.setToolTip(_tipp(name))
             k.clicked.connect(lambda _=False, n=name: self.b.stilAnwenden(n))
-            k.setAccessibleName(f"Aa\n{name}")
+            k.setAccessibleName(_t("stile.band_probe_0").format(name))
             fl = Ueberfahren(self.b.w.vorschau, lambda e, n=name: self.b.stilVorschau(n, e))
             k.installEventFilter(fl)
             k._ueberfahren = fl                                  # am Knopf festhalten, sonst räumt Python den Filter ab

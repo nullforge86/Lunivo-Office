@@ -167,6 +167,11 @@ def dok_abschnitt_beginn(kennung, index):
     return _eigen(_befehle.abbild_abschnitt_beginn(kennung, index))
 
 
+def dok_abschnitt_name(kennung, index):
+    """Der vergebene Name des Abschnitts; leer, wenn er unbenannt ist."""
+    return _eigen(_befehle.abbild_abschnitt_name(kennung, index))
+
+
 def dok_abschnitt_erster_absatz(kennung, index):
     """Die Id des ersten Absatzes des Abschnitts; ``None``, wenn es den Abschnitt nicht gibt oder er keinen Absatz hat."""
     return _eigen(_befehle.abbild_abschnitt_erster_absatz(kennung, index))

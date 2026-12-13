@@ -32,7 +32,8 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
         self.frei_an = frei_an                      # Absatz-Id → freie Objekte (nur im Hauptfluss)
         self.erg = Ergebnis()
         self.abschnitt = -1
-        self.einr = None
+        self.einr = None                    # Einrichtung, auf der gesetzt wird (bei gedrehtem Fließtext das gedrehte Blatt, ``PageSettings.satzseite``)
+        self.blatt = None                   # Einrichtung des Abschnitts, wie sie das Blatt trägt
         self.spalten: list = []
         self.rand_links = self.rand_oben = 0.0
         self.hoehe = 0.0
@@ -61,7 +62,7 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
             self.seitennummer, self.start_nummer = self.start_nummer, 0
         else:
             self.seitennummer += 1
-        self.seite = Seite(len(self.erg.seiten), self.abschnitt, self.einr, oben=oben, nummer=self.seitennummer)
+        self.seite = Seite(len(self.erg.seiten), self.abschnitt, self.blatt, oben=oben, nummer=self.seitennummer)
         self.erg.seiten.append(self.seite)
         self.spalte, self.y, self.y0, self.leer, self.unten = 0, 0.0, 0.0, True, 0.0
 
@@ -99,19 +100,21 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
     def abschnitt_beginnt(self, nr: int, abschnitt) -> None:
         """Neuen Abschnitt mit seinen Seiteneinstellungen beginnen."""
         p = abschnitt.seite
-        self.abschnitt, self.einr = nr, p
         web = self.opt.get("web")
-        fortlaufend = self.seite is not None and (web or abschnitt.beginn == FORTLAUFEND) and nr > 0
+        gleich_gedreht = self.blatt is None or self.blatt.textrichtung == p.textrichtung     # eine andere Textrichtung beginnt ein neues Blatt
+        self.abschnitt, self.blatt, self.einr = nr, p, p if web else p.satzseite()
+        fortlaufend = self.seite is not None and (web or (abschnitt.beginn == FORTLAUFEND and gleich_gedreht)) and nr > 0
         oben_vorher, hoehe_vorher, einr_vorher = self.rand_oben, self.hoehe, self.einr
         if web:                                                     # Weblayout: eine endlose Seite in der Breite des Fensters
             self.rand_links = self.rand_oben = WEB_RAND
             self.hoehe = 1e9
             self.spalten = [(0.0, max(200.0, float(web) - 2 * WEB_RAND))]
-        else:
-            self.rand_links = mm_to_px(p.margin_left_mm)
-            self.rand_oben = mm_to_px(p.margin_top_mm)
-            self.hoehe = p.content_height_px
-            self.spalten = list(p.spaltenraster_px())
+        else:                                                       # Ränder, Höhe und Spalten des Blattes, auf dem gesetzt wird
+            q = self.einr
+            self.rand_links = mm_to_px(q.margin_left_mm)
+            self.rand_oben = mm_to_px(q.margin_top_mm)
+            self.hoehe = q.content_height_px
+            self.spalten = list(q.spaltenraster_px())
         if fortlaufend:
             if not web:                                             # Ober- und Unterrand sowie Seitengröße bestimmt der Abschnitt, der die Seite begonnen hat; ``y`` zählt ab dessen Oberrand
                 self.rand_oben, self.hoehe, self.einr = oben_vorher, hoehe_vorher, einr_vorher
@@ -120,8 +123,8 @@ class _Fluss(AbsatzLayout, TabellenLayout, FussnotenLayout, TextUmfluss):
         if p.seiten_start:
             self.start_nummer = int(p.seiten_start)
         self.neue_seite()
-        if nr == 0:
-            self.y = self.y0 = float(p.erste_seite_versatz_px())    # lange Kopfzeile: der Text der ersten Seite beginnt darunter
+        if nr == 0 and not p.drehung:
+            self.y = self.y0 = float(p.erste_seite_versatz_px())    # lange Kopfzeile: der Text der ersten Seite beginnt darunter (die Kopfzeile bleibt waagerecht)
         if abschnitt.beginn in (GERADE, UNGERADE):
             if (self.seitennummer % 2 == 0) != (abschnitt.beginn == GERADE):
                 self.neue_seite()                                   # Leerseite

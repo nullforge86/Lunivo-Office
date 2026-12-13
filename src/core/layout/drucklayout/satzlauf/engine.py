@@ -6,7 +6,7 @@ from core.listen import listenmarken
 from core.textsatz import TextLayoutEngine
 from core.layout.drucklayout.grundlagen import Ergebnis
 from core.layout.drucklayout.fluss import kopf_fuss_setzen
-from core.layout.drucklayout.grundlagen import WEB_RAND
+from core.layout.drucklayout.grundlagen import WEB_RAND, aufs_blatt
 from core.layout.drucklayout.satzlauf.seitenlayout import _Fluss
 from core.formatierung.schrift import HarfBuzzEngine
 
@@ -40,6 +40,7 @@ class LayoutEngine:
             seite.hoehe_px = max([p.rect.bottom for p in seite.plaetze] + [f.rand_oben + f.y]) + WEB_RAND
         else:
             f.noten_platzieren()
+            aufs_blatt(f.erg)                                         # gedrehter Fließtext vom gedrehten aufs echte Blatt; Kopf- und Fußzeilen bleiben waagerecht
             kopf_fuss_setzen(self.engine, dok, f.erg)
         f.erg.reihenfolge = [a.id for a in dok.absaetze() if a.id in f.erg.absaetze and f.erg.absaetze[a.id].zeilen]
         return f.erg

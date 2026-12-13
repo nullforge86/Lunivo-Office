@@ -4,7 +4,6 @@ from __future__ import annotations
 from PySide6.QtCore import QSize
 from vcl.oberflaeche.widgets.menues.dropdown import MenueTafel
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.bausteine.rahmen import kopf_symbolfarbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import ICON_NORMAL, PADDING_BACKSTAGE_STEUERKNOPF
 
 from .backstage_start_rahmen import startrahmen
@@ -31,7 +30,7 @@ class BackstageNavigationBaustein:
             k.clicked.disconnect()
         except (RuntimeError, TypeError):
             pass
-        k.setText("Menü"); k.setIcon(symbole.symbolbild("menu", ICON_NORMAL, kopf_symbolfarbe())); k.setIconSize(QSize(ICON_NORMAL, ICON_NORMAL)); k.setCheckable(True); k.setToolTip("Menü: Neu, Öffnen, Speichern, Exportieren, Drucken, Optionen, Hilfe")
+        k.setText("Menü"); k.setIcon(symbole.symbolbild("menu", ICON_NORMAL)); k.setIconSize(QSize(ICON_NORMAL, ICON_NORMAL)); k.setCheckable(True); k.setToolTip("Menü: Neu, Öffnen, Speichern, Exportieren, Drucken, Optionen, Hilfe")
         k.setProperty("rolle", "steuerknopf")          # die Farbe des geöffneten Menüs kommt aus dem Thema (thema.py)
         k.clicked.connect(self._menue_geklickt)
         r.currentChanged.connect(lambda i, kk=k: kk.setChecked(self._ist_datei(i)))
@@ -75,9 +74,8 @@ class BackstageNavigationBaustein:
         """Dateiansicht öffnen."""
         import time
         self._bs_zeit = time.monotonic()
-        for name in ("stapel", "linie"):                              # die Oberfläche „Symbolleisten“ hat nur eine Leiste, kein Band mit Reitern
-            if hasattr(self.band, name):
-                getattr(self.band, name).hide()
+        self.band.stapel.hide()
+        self.band.linie.hide()
         self.arbeit.hide()
         self.backstage.oeffnen(seite, unter)
         self.backstage.show()

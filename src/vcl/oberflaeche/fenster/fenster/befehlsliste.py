@@ -28,7 +28,6 @@ from vcl.oberflaeche.widgets.ribbon.abschnitte import AbschnitteBandBefehle
 from vcl.oberflaeche.widgets.ribbon.design import DesignBandBefehle
 from vcl.oberflaeche.widgets.ribbon.seitenhintergrund import SeitenhintergrundBandBefehle
 from vcl.oberflaeche.widgets.ribbon.seitenlayout import SeitenlayoutBandBefehle
-from vcl.oberflaeche.fenster.befehle import SerienBefehle
 from vcl.oberflaeche.fenster.befehle import TextBefehle
 from vcl.oberflaeche.fenster.befehle import BildToolsBefehle
 from vcl.oberflaeche.fenster.befehle import DiagrammToolsBefehle
@@ -42,12 +41,13 @@ from vcl.oberflaeche.fenster.befehle import FreiMenue, farbfeld  # noqa: F401  (
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
-class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SerienBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TabellenStilBandBefehle, TabellenToolsBandBefehle, TextBefehle,TextToolsBandBefehle, VerweiseBandBefehle):
+class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, DateiBefehle, DiagrammBandBefehle, DiagrammToolsBefehle, EinfuegenBandBefehle, FormToolsBefehle, KIBefehle, UeberpruefenBandBefehle, KopfFussBandBefehle, KontextBefehle, PruefenBefehle, SeitenlayoutBandBefehle, SeitenhintergrundBandBefehle, DesignBandBefehle, AbschnitteBandBefehle, SmartArtKnotenZustand, SmartArtToolsBefehle, TabellenStilBandBefehle, TabellenToolsBandBefehle, TextBefehle,TextToolsBandBefehle, VerweiseBandBefehle):
     """Alle Befehle des Bandes. Die Grundfunktionen (Aktion suchen, ausführen, Zustand) stehen hier, die Befehle selbst in ``vcl/oberflaeche/fenster/befehle/`` (``hauptreiter/``, ``kontextreiter/``) und je Reiter in ``vcl/oberflaeche/widgets/ribbon/``."""
 
     def __init__(self, win):
         """Baut Befehle auf."""
         self.w = win
+        self._laufend: list[tuple] = []          # (Name, Knopf) der Befehle, die gerade laufen — ein Fenster in der Seitenleiste hält seinen Befehl offen
 
 
     # ---- Hilfen --------------------------------------------------------------------
@@ -74,7 +74,21 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
         basis, args = self._teile(name)
         f = getattr(self, basis, None)
         if callable(f):
-            return f(knopf, *args)
+            self._laufend.append((name, knopf))
+            try:
+                return f(knopf, *args)
+            finally:
+                self._laufend.pop()
+
+
+    def befehlstiefe(self) -> int:
+        """Wie viele Befehle gerade ineinander laufen (ein Befehl, der ein Fenster in der Seitenleiste zeigt, läuft, bis es zu ist)."""
+        return len(self._laufend)
+
+
+    def laufender_befehl(self, ab: int) -> tuple | None:
+        """Der äußerste Befehl, der nach den ersten ``ab`` begonnen hat, als (Name, Knopf) — None, wenn seither keiner begann."""
+        return self._laufend[ab] if len(self._laufend) > ab else None
 
 
     def zustand(self, name: str):
@@ -92,7 +106,7 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
 
 
     def band_feld(self, name: str):
-        """Ein Eingabefeld fürs Band (Befehl ``feld_<name>``), z. B. die Nummer des Datensatzes im Seriendruck."""
+        """Ein Eingabefeld fürs Band (Befehl ``feld_<name>``)."""
         f = getattr(self, "feld_" + name, None)
         return f() if callable(f) else None
 
@@ -130,6 +144,10 @@ class Befehle(AnsichtBandBefehle, BearbeitenBandBefehle, BildToolsBefehle, Datei
         if name in self._TRAEGE_KLAPPEN:
             return self._traege_klappe(f)
         return f()
+
+    def hat_klappe(self, name: str) -> bool:
+        """Wahr, wenn es das Klappmenü gibt – ohne es zu bauen (Galerien rendern beim Bauen alle Vorschauen)."""
+        return callable(getattr(self, "menue_" + name.replace(".", "_"), None))
 
     @staticmethod
     def _traege_klappe(bauer):

@@ -1,5 +1,6 @@
 """Die Seite „Umschläge“ der rechten Seitenleiste, von oben nach unten: die Anschriften („Weglassen“ steht in der Zeile des Absenders),
-Vorschau und Einzug nebeneinander, darunter „Drucken“ und „Optionen“ in einer Zeile und „Zu Dokument hinzufügen“."""
+Vorschau und Einzug nebeneinander, darunter „Drucken“ und „Optionen“ in einer Zeile, „Zu Dokument hinzufügen“ und „Etiketten …“ (das Fenster
+für einen Etikettenbogen, der zweite Teil der Sendungen)."""
 from __future__ import annotations
 
 import dataclasses
@@ -78,6 +79,7 @@ class UmschlagPanel(PanelRahmen):
         zeile.addWidget(knopf("gross", "Optionen …", aktion=self._optionen), 1)
         v.addLayout(zeile)
         v.addWidget(knopf("gross", "Zu Dokument hinzufügen", aktion=lambda: hinzufuegen(self.fenster, self.e)))
+        v.addWidget(knopf("gross", "Etiketten …", aktion=lambda: self.fenster.befehle.tun("etiketten")))
         return block
 
     def _texte(self) -> None:

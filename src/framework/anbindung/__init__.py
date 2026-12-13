@@ -42,6 +42,7 @@ from .schriften import familien, hat_familie
 from .seite import Seitenmasse, inhalt_px, paper_mm, papier_name, standardmasse
 from .seitenrahmen import abstaende_pt
 from .seitenzahl import muster as muster_aus_seitenzahl, positionen, trenner as trenner_aus_seitenzahl, vorgaben
+from .sonderzeichen import sonderzeichen_liste, unicode_bloecke
 from .statistik import zaehlen as zaehlen_aus_statistik
 from .suche import spezial, spezial_ersetzen
 from .tabelleneigenschaften import vorgabe as vorgabe_aus_tabelleneigenschaften
@@ -81,6 +82,6 @@ __all__ = ["als_text", "aus_text", "vorgabe_aus_absatzoptionen", "schalter", "dr
            "abstaende_pt", "muster_aus_seitenzahl", "positionen", "trenner_aus_seitenzahl", "vorgaben", "zaehlen_aus_statistik", "spezial",
            "spezial_ersetzen", "vorgabe_aus_tabelleneigenschaften", "vorlagen_aus_tabellenstil", "zeilengrund", "trenner_aus_tabelle_text", "zellen",
            "fuell", "pfad_verformen", "bahnen", "tiefe_faktor", "warp_formen", "toc_vorgabe", "empfaenger", "faengt_an_mit", "thema_woerter",
-           "muster_aus_vorlagen", "rubriken", "anzeige_laeufe", "laeufe_text", "zeichen_schluessel", "zeilen_laeufe", "typen_aus_zahlformat",
+           "muster_aus_vorlagen", "rubriken", "anzeige_laeufe", "laeufe_text", "zeichen_schluessel", "zeilen_laeufe", "typen_aus_zahlformat", "sonderzeichen_liste", "unicode_bloecke",
            "zahl_text", "ausrichtungen", "formen_aus_zeichenzusatz", "ruby_text", "umschlossen_text", "vorlagen_aus_zeichenzusatz", "ki_autor",
            "kommentar_farbe", "roemisch"]

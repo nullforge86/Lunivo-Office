@@ -31,7 +31,7 @@ class NavigationUeberschriften:
         self._umbruch = m.eintrag("Lange Überschriften umbrechen",
                                   haken=str(self._einstellung("navigation/umbrechen", "1")) in ("1", "true", "True"))
         self._umbruch.toggled.connect(self._umbrechen)
-        r = PanelRahmen(TITEL["ueberschriften"], "settings", m)
+        r = PanelRahmen(TITEL["ueberschriften"], "settings", m, kopf=self._reiterzeile("ueberschriften"))
         self.baum = QTreeWidget(); self.baum.setHeaderHidden(True); self.baum.setFrameShape(QFrame.NoFrame)
         self.baum.itemClicked.connect(self._klick)
         self.baum.setUniformRowHeights(False)

@@ -58,7 +58,16 @@ class DateienDruckenBaustein:
         """Das Druckfenster ohne Knopfzeile (Menü ▸ Drucken, zweite Spalte)."""
         a = DruckAnsicht(parent=parent, **self._druck_args(t))
         a.eigenschaften.connect(lambda name: self._drucker_eigenschaften(a, name))
+        a.seite_einrichten.connect(lambda: self._seite_einrichten_im_druck(a, t))
+        a.druckoptionen.connect(lambda: self.show_options("drucken"))
         return a
+
+
+    def _seite_einrichten_im_druck(self, a, t) -> None:
+        """„Seite einrichten“ aus dem Druckmenü: rechts in der Steuerspalte; danach zeigt die Vorschau das geänderte Dokument."""
+        self.page_setup(a)
+        ps = t.page
+        a.dokument_neu(seitenzahl(t.editor.kennung), (ps.width_mm, ps.height_mm), bool(ps.landscape))
 
 
     def print_dialog(self):

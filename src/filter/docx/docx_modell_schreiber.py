@@ -31,6 +31,7 @@ from filter.docx.docx_schreiber_stile import SchreiberStile
 from filter.docx.docx_schreiber_tabelle import SchreiberTabelle
 from filter.docx.docx_schreiber_zeichen import SchreiberZeichen
 from filter.docx.docx_schutz import schreiben as schutz_schreiben
+from filter.docx.docx_abschnittsnamen import schreiben as abschnittsnamen_schreiben
 from filter.docx.docx_schemas import schreiben as schemas_schreiben
 
 
@@ -81,6 +82,7 @@ class _Schreiber(SchreiberZeichen, SchreiberAbsatz, SchreiberListen, SchreiberOb
         if not d.paragraphs or body.xpath("./*[not(self::w:sectPr)][last()]")[-1].tag.endswith("}tbl"):
             d.add_paragraph()
         schutz_schreiben(self.dok, d.settings.element)
+        abschnittsnamen_schreiben(self.dok, d.settings.element)
         schemas_schreiben(self.dok, d.settings.element)
         d.core_properties.title = self.meta.get("title", "") or ""
         d.core_properties.author = self.meta.get("author", "") or "Lunivo Writer"

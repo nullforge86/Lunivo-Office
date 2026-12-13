@@ -1,9 +1,9 @@
-"""Zustände der Knöpfe im Reiter „Überprüfen“: ob ein Knopf geht (``kann_…``) oder gedrückt ist (``an_…``), gelesen vom Farmwork und vom Dokumentschutz."""
+"""Zustände der Kommentar- und Änderungsknöpfe (Einfügen ▸ Kommentare, Schreibhilfe ▸ Änderungen): ob ein Knopf geht (``kann_…``) oder gedrückt ist (``an_…``), gelesen vom Farmwork und vom Dokumentschutz."""
 from __future__ import annotations
 
 
 class UeberpruefenZustaende:
-    """Zustände der Bedienelemente im Reiter Überprüfen."""
+    """Zustände der Kommentar- und Änderungsknöpfe."""
     def _hat_kommentare(self) -> bool:
         """Wahr, wenn das Dokument Kommentare hat."""
         fw = self._markup()

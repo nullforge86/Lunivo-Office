@@ -39,9 +39,9 @@ SAMMEL = {
 }
 
 # Befehle des Reiters, die an anderer Stelle stehen und deshalb weder in der Zeile noch in einer Klappe vorkommen:
-# „Ausschneiden“ und „Kopieren“ (Rechtsklick und Tastatur), „Suchen oder ersetzen“ (linke Seitenleiste), „Wort-Extras“ (Reiter „Überprüfen“),
+# „Ausschneiden“ und „Kopieren“ (Rechtsklick und Tastatur), „Suchen oder ersetzen“ (linke Seitenleiste),
 # „Einstellungen“ (die Fenster stehen am Ende der Klappen „Zeichen“ und „Absatz“ und in der Auswahl der Formatvorlagen).
-VERLEGT = ("Ausschneiden", "Kopieren", "Suchen oder ersetzen", "Wort-Extras", "Einstellungen")
+VERLEGT = ("Ausschneiden", "Kopieren", "Suchen oder ersetzen", "Einstellungen")
 
 # Befehle, die einen Zustand anzeigen (im Menü mit Haken)
 UMSCHALTER = ("Fett", "Kursiv", "Unterstrichen", "Hochgestellt", "Tiefgestellt", "Zeichenschattierung",

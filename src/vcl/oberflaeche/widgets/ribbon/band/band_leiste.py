@@ -16,7 +16,6 @@ from PySide6.QtCore import QSize, QTimer, Qt, Signal
 from PySide6.QtWidgets import QStackedWidget, QToolButton, QWidget
 
 from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
-from vcl.oberflaeche.widgets.bausteine.rahmen import kopf_symbolfarbe
 from writer.werkzeugleisten.reiter import lade_register
 
 NICHT_DA = "{} — in der nativen Fassung noch nicht umgesetzt"
@@ -47,7 +46,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
     def __init__(self, befehle, daten: dict | None = None, cfg: dict | None = None, schnell: list | None = None, kompakt: bool = True):
         """Baut RegisterBand auf."""
         super().__init__()
-        self.setObjectName("bandKopf"); self.setAttribute(Qt.WA_StyledBackground, True)      # Thema Mint: Kopfzeile in einem Farbton
+        self.setObjectName("bandKopf"); self.setAttribute(Qt.WA_StyledBackground, True)
         self.kompakt = kompakt
         self.cfg = cfg or {}
         self._schnell_wahl = schnell
@@ -63,7 +62,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
         self._ansichten: dict = {}                            # Stapelindex → Gruppenübersicht und Gruppendetail des Reiters
         lay = _spalte("kein", self)
         self.kopf = _reihe("popup")
-        self.menue_knopf = werkzeugknopf("band_menue_kopf", "Menü", symbol="menu", symbolfarbe=kopf_symbolfarbe(), symbol_einpassen=True)
+        self.menue_knopf = werkzeugknopf("band_menue_kopf", "Menü", symbol="menu", symbol_einpassen=True)
         self.menue_knopf.setObjectName("menueKnopf")
         self.kopf.addWidget(self.menue_knopf)
         self.schnell = _reihe("kein")
@@ -75,7 +74,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
         self.reiter.setExpanding(False)
         self.reiter.setProperty("kompakt", kompakt)
         self.kopf.addWidget(self.reiter, 1)
-        zeile = QWidget(); zeile.setObjectName("bandKopfZeile"); zeile.setAttribute(Qt.WA_StyledBackground, True)     # Thema Mint: Kopfzeile als grüne Fläche mit runden unteren Ecken
+        zeile = QWidget(); zeile.setObjectName("bandKopfZeile"); zeile.setAttribute(Qt.WA_StyledBackground, True)
         zeile.setLayout(self.kopf)
         lay.addWidget(zeile)
         self.stapel = QStackedWidget()

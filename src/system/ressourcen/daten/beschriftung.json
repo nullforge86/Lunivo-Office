@@ -1,0 +1,67 @@
+{
+  "beschriftung": {
+    "titel": "beschriftung.titel",
+    "bestaetigen": "beschriftung.bestaetigen",
+    "zeilenfelder": {
+      "text": {"name": "beschriftung.beschriftung"}
+    },
+    "auswahlfelder": {
+      "label": {"name": "beschriftung.bezeichnung"},
+      "pos": {"name": "beschriftung.position", "eintraege": ["beschriftung.position.unter", "beschriftung.position.ueber"], "zeichen": "min"}
+    },
+    "schalter": {
+      "ohne": "beschriftung.ohne_bezeichnung",
+      "dicht": "beschriftung.ohne_abstand"
+    },
+    "knoepfe": {
+      "neu": {"form": "gross", "text": "beschriftung.neu", "hinweis": "beschriftung.neues_etikett", "aktion": "neu"},
+      "loeschen": {"form": "gross", "text": "beschriftung.loeschen", "hinweis": "beschriftung.bezeichnung_loeschen", "aktion": "loeschen"},
+      "nummerierung": {"form": "gross", "text": "beschriftung.nummerierung", "aktion": "nummerierung"}
+    },
+    "aufbau": [
+      {"zeile": "text", "titel": "beschriftung.beschriftung"},
+      {"zeile": "label", "titel": "beschriftung.bezeichnung"},
+      {"zeile": "pos", "titel": "beschriftung.position"},
+      {"breit": "ohne"},
+      {"breit": "dicht"},
+      {"nebeneinander": ["neu", "loeschen", "nummerierung"]}
+    ]
+  },
+  "etikett": {
+    "titel": "beschriftung.etikett.titel",
+    "bestaetigen": "beschriftung.bestaetigen",
+    "zeilenfelder": {
+      "feld": {"name": "beschriftung.etikett.bezeichnung"}
+    },
+    "aufbau": [
+      {"ueber": "feld", "titel": "beschriftung.etikett.bezeichnung"}
+    ]
+  },
+  "nummerierung": {
+    "titel": "beschriftung.nummerierung.titel",
+    "bestaetigen": "beschriftung.bestaetigen",
+    "ueberschrift": "beschriftung.nummerierung.ueberschrift",
+    "kapitel_beispiel": "beschriftung.nummerierung.kapitel_beispiel",
+    "beispiel": "beschriftung.nummerierung.beispiel",
+    "auswahlfelder": {
+      "format": {"name": "beschriftung.nummerierung.format"},
+      "stil": {"name": "beschriftung.nummerierung.kapitelstil"},
+      "trenner": {"name": "beschriftung.nummerierung.trennzeichen"}
+    },
+    "haken": {
+      "kapitel": "beschriftung.nummerierung.kapitel"
+    },
+    "knoepfe": {
+      "hilfe": {"nur_symbol": true, "form": "symbol", "symbol": "circle-question-mark", "text": "beschriftung.nummerierung.kapitel_hilfe"}
+    },
+    "hinweise": ["beispiel"],
+    "kapitel_teile": ["stil", "stil_titel", "trenner", "trenner_titel"],
+    "aufbau": [
+      {"zeile": "format", "titel": "beschriftung.nummerierung.format"},
+      {"fluss": ["kapitel", "hilfe"]},
+      {"zeile": "stil", "titel": "beschriftung.nummerierung.kapitelstil"},
+      {"zeile": "trenner", "titel": "beschriftung.nummerierung.trennzeichen"},
+      {"zeile": "beispiel", "titel": "beschriftung.nummerierung.beispiele"}
+    ]
+  }
+}

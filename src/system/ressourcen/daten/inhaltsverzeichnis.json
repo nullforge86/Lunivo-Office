@@ -1,0 +1,156 @@
+{
+  "inhaltsverzeichnis": {
+    "titel": "toc.titel",
+    "auswahlfelder": {
+      "fuell": {
+        "name": "toc.name.fuell",
+        "zeichen": "kurz"
+      }
+    },
+    "zahlfelder": {
+      "ebenen": {
+        "name": "toc.name.ebenen"
+      }
+    },
+    "haken": {
+      "seitenzahlen": "toc.seitenzahlen",
+      "rechts": "toc.rechts",
+      "links": "toc.links"
+    },
+    "knoepfe": {
+      "optionen": {
+        "form": "standard",
+        "text": "toc.optionen",
+        "aktion": "optionen"
+      }
+    },
+    "fuellzeichen": "toc.fuell.",
+    "quellen": [
+      "aus_vorlagen",
+      "aus_gliederung",
+      "aus_feldern",
+      "vorlagen"
+    ],
+    "beispiel": "toc.beispiel",
+    "beispiele": [
+      {
+        "ebene": 1,
+        "seite": 1
+      },
+      {
+        "ebene": 2,
+        "seite": 3
+      },
+      {
+        "ebene": 3,
+        "seite": 5
+      },
+      {
+        "ebene": 4,
+        "seite": 7
+      },
+      {
+        "ebene": 5,
+        "seite": 9
+      },
+      {
+        "ebene": 6,
+        "seite": 11
+      },
+      {
+        "ebene": 7,
+        "seite": 13
+      }
+    ],
+    "meldungen": {
+      "leer": "toc.leer"
+    },
+    "aufbau": [
+      {
+        "abschnitt": "toc.abschnitt"
+      },
+      {
+        "zeile": "fuell",
+        "titel": "toc.fuellzeichen"
+      },
+      {
+        "zeile": "ebenen",
+        "titel": "toc.ebenen"
+      },
+      {
+        "breit": "seitenzahlen"
+      },
+      {
+        "breit": "rechts"
+      },
+      {
+        "breit": "links"
+      },
+      {
+        "abschnitt": "toc.seitenansicht"
+      },
+      {
+        "breit": "vorschau"
+      },
+      {
+        "breit": "optionen"
+      }
+    ]
+  },
+  "optionen": {
+    "titel": "toc.opt.titel",
+    "haken": {
+      "aus_vorlagen": "toc.opt.vorlagen",
+      "aus_gliederung": "toc.opt.gliederung",
+      "aus_feldern": "toc.opt.felder"
+    },
+    "beschriftungen": {
+      "verfuegbar": "toc.opt.verfuegbar",
+      "ebene": "toc.opt.ebene"
+    },
+    "rasterlisten": {
+      "liste": {
+        "hoehe": "mittel"
+      }
+    },
+    "knoepfe": {
+      "zuruecksetzen": {
+        "form": "standard",
+        "text": "toc.opt.zuruecksetzen",
+        "aktion": "zuruecksetzen"
+      }
+    },
+    "vorgabe": {
+      "aus_vorlagen": true,
+      "aus_gliederung": true,
+      "aus_feldern": false
+    },
+    "aufbau": [
+      {
+        "abschnitt": "toc.opt.bilden"
+      },
+      {
+        "breit": "aus_vorlagen"
+      },
+      {
+        "nebeneinander": [
+          "verfuegbar",
+          "ebene"
+        ]
+      },
+      {
+        "breit": "liste"
+      },
+      {
+        "breit": "aus_gliederung"
+      },
+      {
+        "breit": "aus_feldern"
+      },
+      {
+        "breit": "zuruecksetzen"
+      }
+    ],
+    "haken_symbol": "check"
+  }
+}

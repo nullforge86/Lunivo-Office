@@ -1,0 +1,9 @@
+{
+  "_hinweis": "Fenster „Symbol“ (Einfügen ▸ Symbol ▸ Weitere Symbole …) nach der WPS-Vorlage. zeichen: Codes, die das Raster zeigen kann (dezimal; ohne Steuerzeichen und Ersatzzeichen-Bereich). von: Einträge des Feldes „Von“ – Text (Schlüssel in texte.json), Zahlenbasis und Schreibweise des Zeichencodes und höchster gezeigter Code (ASCII zeigt nur die Zeichen bis 255). Die Unicode-Blöcke des Feldes „Subset“ und die Liste des Reiters „Sonderzeichen“ liegen im Kern (core.text.sonderzeichen).",
+  "zeichen": {"von": 32, "bis": 65535, "ohne": [[127, 159], [55296, 57343]]},
+  "von": [
+    {"text": "symbol.von.unicode_hex", "basis": 16, "format": "X", "bis": 1114111},
+    {"text": "symbol.von.ascii_dez", "basis": 10, "format": "d", "bis": 255},
+    {"text": "symbol.von.ascii_hex", "basis": 16, "format": "X", "bis": 255}
+  ]
+}

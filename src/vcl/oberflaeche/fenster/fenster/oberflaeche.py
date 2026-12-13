@@ -1,44 +1,30 @@
-"""Oberfläche: Register oder Symbolleisten."""
+"""Oberfläche: Registerband, angepasst."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.ribbon.band import RegisterBand
-from vcl.oberflaeche.widgets.ribbon.leisten import Symbolleisten
 from writer.werkzeugleisten.reiter import lade_register
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from vcl.oberflaeche.widgets.dialoge.optionen_seiten import lade_json
 
 
 class OberflaecheBaustein:
-    """Oberfläche: Register oder Symbolleisten. Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``)."""
+    """Oberfläche: Registerband, angepasst. Baustein von ``MainWindow`` (siehe ``vcl/oberflaeche/fenster/fenster/programmfenster.py``)."""
 
 
-    # ---- Oberfläche: Register oder Symbolleisten, angepasst ----------------------------------------------------
+    # ---- Oberfläche: Registerband, angepasst -------------------------------------------------------------------
     def _symbole_anwenden(self):
         """Vom Benutzer getauschte Symbole anwenden."""
         symbole.uebersteuern(lade_json(self.settings, "ui/symbol_tausch", {}))
 
 
     def _band_erzeugen(self):
-        """Band nach der gewählten Oberfläche erzeugen."""
-        daten = lade_register()
-        if self.settings.get("ui/oberflaeche", "register") == "symbolleisten":
-            sym = Symbolleisten(self.befehle)
-            sym.daten = daten
-            return sym
-        band = RegisterBand(self.befehle, daten, lade_json(self.settings, "ui/register_plan", {}),
+        """Registerband erzeugen."""
+        band = RegisterBand(self.befehle, lade_register(), lade_json(self.settings, "ui/register_plan", {}),
                             lade_json(self.settings, "ui/schnellzugriff", None),
                             self.settings.get_bool("ui/band_kompakt", True))
         band.seiteGebaut.connect(self._verbinde_felder)
         band.seiteGebaut.connect(self._sync_format)
         return band
-
-
-    def oberflaeche_aendern(self, art: str, menueleiste: bool):
-        """Oberflächenart und Menüleiste ändern."""
-        self.settings.set("ui/oberflaeche", art)
-        if menueleiste != self.menubar_wanted:
-            self.toggle_menubar()
-        self.neu_bauen_band()
 
 
     def neu_bauen_band(self):
@@ -47,11 +33,7 @@ class OberflaecheBaustein:
         unter = self.backstage.optionen_seite() if optionen_offen else None
         self._band_neu_bauen()
         if optionen_offen:                                         # Der Umbau (Design, Symbolgröße …) wirft niemanden aus den Optionen
-            if hasattr(self.band, "reiter"):
-                self.backstage_oeffnen("optionen", unter)
-            else:                                                  # Symbolleisten-Oberfläche: kein Register, also Fenster
-                self.backstage.hide(); self.arbeit.show()
-                self.show_options(unter)
+            self.backstage_oeffnen("optionen", unter)
 
 
     def _band_neu_bauen(self):

@@ -1,0 +1,64 @@
+{
+  "querverweis": {
+    "titel": "qv.titel",
+    "auswahlfelder": {
+      "art": {
+        "name": "qv.name.art"
+      },
+      "auf": {
+        "name": "qv.name.auf",
+        "zeichen": "min"
+      }
+    },
+    "schalter": {
+      "link": "qv.link",
+      "oben_unten": "qv.oben_unten"
+    },
+    "listen": {
+      "liste": {
+        "name": "qv.name.ziel",
+        "hoehe": "ziel"
+      }
+    },
+    "ok": "qv.einfuegen",
+    "schliessen": "qv.schliessen",
+    "link_an": true,
+    "fuer": {
+      "Nummeriertes Element": "qv.fuer.nummeriert",
+      "Überschrift": "qv.fuer.ueberschrift",
+      "Textmarke": "qv.fuer.textmarke",
+      "Fußnote": "qv.fuer.fussnote",
+      "Endnote": "qv.fuer.endnote"
+    },
+    "fuer_sonst": "qv.fuer.beschriftung",
+    "oben_unten_bei": [
+      "seite",
+      "nummer"
+    ],
+    "zeichen_ziel": 90,
+    "aufbau": [
+      {
+        "reihe": [
+          {
+            "teil": "art",
+            "titel": "qv.art"
+          },
+          {
+            "teil": "auf",
+            "titel": "qv.auf"
+          }
+        ]
+      },
+      {
+        "breit": "link"
+      },
+      {
+        "breit": "oben_unten"
+      },
+      {
+        "ueber": "liste",
+        "titel": "qv.fuer.nummeriert"
+      }
+    ]
+  }
+}

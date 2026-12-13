@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelRahmen
-from vcl.oberflaeche.widgets.seitenleisten.panel import ausfuehren_im_stapel
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.suchen_feld import SuchenFeld
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
 
@@ -21,13 +20,9 @@ class NavigationSuche:
         self.suchfeld, self.ersatzfeld, self.treffer, self.gross, self.ganz = f.suchfeld, f.ersatzfeld, f.treffer, f.gross, f.ganz
         return r
 
-    def zusatz_ausfuehren(self, d) -> bool:
-        """Ein Zusatzfenster (Stimme und Tempo …) in dieser Leiste zeigen: dieselbe Schnittstelle wie die rechte Seitenleiste."""
-        return self.unterfenster(d)
-
     def unterfenster(self, d) -> bool:
         """Ein Unterfenster (Schriftart, Absatz … für „Format“) als Seite hier in der linken Leiste zeigen — die rechte Seitenleiste bleibt zu."""
-        return ausfuehren_im_stapel(self.stapel, d, self.width() - 36, max(300, self.height() - 140))
+        return self.zusatz_ausfuehren(d)
 
     def suche_zeigen(self, text: str = "", reiter: str = "Suchen", element: str = "") -> None:
         """Das Feld öffnen, die Markierung (oder ``text``) einsetzen und in das Suchfeld springen; ``reiter``: Suchen, Ersetzen oder Gehe zu."""

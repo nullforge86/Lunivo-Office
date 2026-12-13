@@ -50,13 +50,6 @@ class BackstageFensterBaustein:
             self.band.reiter.setFocusPolicy(Qt.StrongFocus)
             self.band.reiter.setFocus()
 
-    def toggle_menubar(self):
-        """Menüleiste ein- oder ausblenden."""
-        self.menubar_wanted = not self.menubar_wanted
-        self.menuBar().setVisible(self.menubar_wanted)
-        self.settings.set("ui/menueleiste", self.menubar_wanted)
-
-
     def find_dialog_show(self, reiter: str = "Suchen", element: str = ""):
         """Strg+F, Strg+H, Strg+G: „Suchen und ersetzen“ als Feld in der linken Seitenleiste (Reiter Suchen, Ersetzen oder Gehe zu)."""
         if self.current_editor():

@@ -11,7 +11,7 @@ from PySide6.QtWidgets import QFrame
 from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.oberflaeche.widgets.bausteine.rahmen import rahmen_rahmen as rahmen
 
-from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster import SEITEN
+from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster import NAVIGATION
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster import TITEL
 from vcl.oberflaeche.widgets.seitenleisten.andocken import Andockung
 from writer.funktionen.seitenbereiche import bereichskatalog
@@ -23,16 +23,24 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_NORMAL, BREITE_S
 class BackstageSeitenleistenBaustein:
     """Baustein für die linken und rechten Backstage-Seitenleisten."""
 
+    NAVIGATION_LINKS = "navigation"                                              # der eine Knopf für Überschriften, Abschnitte und Lesezeichen
+
     def _leiste_links(self):
-        """Schmale Leiste links: Suchen, Kommentare, Überschriften, Änderungen, Noten, Vorlesen. Ein Klick öffnet das Feld, ein zweiter schließt es."""
+        """Schmale Leiste links, gegliedert wie die rechte: Suchen und Navigation (Überschriften, Abschnitte, Lesezeichen — oben im Feld als Reiter),
+        dann Kommentare, Änderungen und Noten, dann Vorlesen. Ein Klick öffnet das Feld, ein zweiter schließt es. Ganz unten steht, solange links ein
+        Fenster offen ist (zum Beispiel „Stimme und Tempo“), sein eigener Knopf."""
         leiste = rahmen("flach", name="leisteLinks")
         leiste.setFixedWidth(BREITE_SCHIENE)
         v = _spalte("panel", leiste)
         self._links = {}
-        symbole = {"suche": "lupe", "kommentare": "notiz", "ueberschriften": "gliederung", "aenderungen": "verfolgt", "noten": "fussnote", "vorlesen": "vorlesen"}
-        for key in SEITEN:
-            b = werkzeugknopf("fest", symbol=symbole[key], symbolgroesse="mittel", symbol_merken=True, symbol_einpassen=True, tooltip=TITEL[key], name=TITEL[key],
+        for key, sym, tip in (("suche", "lupe", TITEL["suche"]),
+                              (self.NAVIGATION_LINKS, "gliederung", "Navigation — " + ", ".join(TITEL[k] for k in NAVIGATION)),
+                              ("kommentare", "notiz", TITEL["kommentare"]), ("aenderungen", "verfolgt", TITEL["aenderungen"]), ("noten", "fussnote", TITEL["noten"]),
+                              ("vorlesen", "vorlesen", TITEL["vorlesen"]), (self.UNTERFUNKTION, "sliders-horizontal", "Unterfunktion")):
+            b = werkzeugknopf("fest", symbol=sym, symbolgroesse="mittel", symbol_merken=True, symbol_einpassen=True, tooltip=tip, name=tip.split(" — ")[0],
                               umschaltbar=True, groesse=GROESSE_KNOPF_SCHIENE, flach=False, aktion=lambda k=key: self._links_klick(k))
+            if key in ("kommentare", "vorlesen", self.UNTERFUNKTION):
+                v.addSpacing(_A_MITTEL)
             v.addWidget(b)
             self._links[key] = b
         v.addStretch(1)
@@ -41,7 +49,7 @@ class BackstageSeitenleistenBaustein:
         return leiste
 
 
-    KURZTEXT_LINKS = {"suche": "Suchen", "kommentare": "Kommentare", "ueberschriften": "Gliederung", "aenderungen": "Änderungen", "noten": "Noten", "vorlesen": "Vorlesen"}
+    KURZTEXT_LINKS = {"suche": "Suchen", "navigation": "Navigation", "kommentare": "Kommentare", "aenderungen": "Änderungen", "noten": "Noten", "vorlesen": "Vorlesen"}
 
     def leisten_beschriften(self) -> None:
         """Option „Seitenleisten mit Text“: unter jedem Symbol der beiden Randleisten steht sein Name (breitere Leiste, kleinere Schrift)."""
@@ -65,31 +73,53 @@ class BackstageSeitenleistenBaustein:
                         b.setToolTip(name)
                     b.setToolButtonStyle(Qt.ToolButtonIconOnly); b.setFixedSize(*GROESSE_KNOPF_SCHIENE)
 
+    def _links_felder(self, key: str) -> tuple:
+        """Die Felder hinter einem Knopf der linken Leiste: „Navigation“ steht für drei, jeder andere für sein eigenes."""
+        return NAVIGATION if key == self.NAVIGATION_LINKS else (key,)
+
     def _links_klick(self, key: str):
-        """Linke Seitenleiste umschalten."""
-        if self.navigation.isVisible() and self.navigation.aktuelle_seite == key:
-            self.navigation.hide()
-        else:
-            self.navigation.show()
-            if key == "suche":
-                self.navigation.suche_zeigen()
+        """Linke Seitenleiste umschalten. „Navigation“ öffnet das zuletzt gezeigte ihrer drei Felder; der Knopf eines offenen Fensters kehrt zu ihm zurück
+        und schließt es, wenn es schon vorn steht — wie rechts."""
+        nav = self.navigation
+        if key == self.UNTERFUNKTION:
+            if nav.unterfunktion_sichtbar():
+                nav.unterfunktion_schliessen()
             else:
-                self.navigation.zeige_tab(key)
+                nav.show()
+                nav.unterfunktion_zeigen()
+        elif nav.isVisible() and nav.aktuelle_seite in self._links_felder(key):
+            nav.hide()
+        else:
+            nav.show()
+            if key == "suche":
+                nav.suche_zeigen()
+            else:
+                nav.zeige_tab(nav.zuletzt_navigation if key == self.NAVIGATION_LINKS else key)
         self._links_sync()
 
 
     def _links_sync(self):
         """Linke Knöpfe nachführen."""
-        sicht = self.navigation.isVisible()
+        nav = self.navigation
+        sicht = nav.isVisible()
         for key, b in self._links.items():
-            b.setChecked(sicht and self.navigation.aktuelle_seite == key)
+            if key == self.UNTERFUNKTION:
+                unter = nav.unterfunktion_titel()
+                b.setVisible(bool(unter)); b.setChecked(sicht and nav.unterfunktion_sichtbar())
+                if unter:
+                    b.setToolTip(unter)
+                continue
+            b.setChecked(sicht and nav.aktuelle_seite in self._links_felder(key))
 
 
     UNTERFUNKTION = "Fenster"                                                    # der Knopf der offenen Unterfunktion (Zusatzfenster, Bereich „Formatierung“)
+    KI = "KI"                                                                    # der Knopf des KI-Chats
+    UMSCHLAEGE = "Umschläge"                                                     # der Knopf der Seite „Umschläge“ (darauf auch „Etiketten …“)
 
     def _leiste_rechts(self):
-        """Schmale Leiste rechts: Die vier Reiter der Schreibhilfe (Prüfen, Lesen, Schreiben, KI) und der KI-Chat schalten die Seitenleiste um,
-        darunter die Bereiche aus dem Katalog (Formatvorlagen, Auswahl, Übersetzung …).
+        """Schmale Leiste rechts: Die drei Reiter der Schreibhilfe (Prüfen, Lesen, Schreiben) und „KI“ (der KI-Chat) schalten die Seitenleiste um,
+        darunter die Bereiche aus dem Katalog, die in der Randleiste stehen (Formatvorlagen, Auswahl), und „Umschläge“ (mit den Etiketten).
+        Die selteneren Bereiche (Schutz, XML-Struktur, Sicherung) stehen im Titelmenü „▾“ der Bereiche.
         Ganz unten steht, solange eine Unterfunktion (zum Beispiel „Rahmen und Schattierung“) offen ist, ihr eigener Knopf."""
         leiste = rahmen("flach", name="leisteRechts")
         leiste.setFixedWidth(BREITE_SCHIENE)
@@ -102,11 +132,12 @@ class BackstageSeitenleistenBaustein:
         px_rechts = {"haken": ICON_KNOPF_GROSS, "assistent": ICON_ASSISTENT, "chat": ICON_LISTE, "brille": ICON_MITTEL, "stift": ICON_MITTEL}
         bereiche = tuple((b.schluessel, b.symbol, b.titel) for b in bereichskatalog.BEREICHE if b.in_randleiste)
         for name, sym, tip in (("Prüfen", "haken", "Prüfen — die Funde der Schreibhilfe"), ("Lesen", "brille", "Lesen — Lesehilfe, Vorlesen"),
-                               ("Schreiben", "stift", "Schreiben — Schalter, Textbausteine, Sprache"), ("KI", "assistent", "KI — Korrektur, Übersetzen, Aktionen"),
-                               ("Chat", "chat", "KI-Chat"), *bereiche, (self.UNTERFUNKTION, "sliders-horizontal", "Unterfunktion")):
+                               ("Schreiben", "stift", "Schreiben — Schalter, Textbausteine, Sprache"),
+                               (self.KI, "assistent", "KI — Chat mit Schnellknöpfen, Übersetzen, KI-Aktionen"), *bereiche,
+                               (self.UMSCHLAEGE, "briefumschlag", "Umschläge und Etiketten"), (self.UNTERFUNKTION, "sliders-horizontal", "Unterfunktion")):
             b = werkzeugknopf("fest", symbol=sym, symbolgroesse=px_rechts.get(sym, ICON_MITTEL), symbol_merken=True, symbol_einpassen=True, tooltip=tip, name=name,
                               umschaltbar=True, groesse=GROESSE_KNOPF_SCHIENE, flach=False, aktion=lambda n=name: self._rechts_klick(n))
-            if name in ("Chat", bereiche[0][0], self.UNTERFUNKTION):
+            if name in (bereiche[0][0], self.UNTERFUNKTION):
                 v.addSpacing(_A_MITTEL)
             v.addWidget(b)
             self._rechts[name] = b
@@ -137,7 +168,16 @@ class BackstageSeitenleistenBaustein:
             self.sidebar.bereich_waehlen(name)
             self._rechts_sync()
             return
-        ist_chat = name == "Chat"
+        if name == self.UMSCHLAEGE:                                              # ein zweiter Klick auf die offene Seite schließt die Seitenleiste
+            if not self.sidebar.isHidden() and self.sidebar.umschlag_vorn():
+                self.toggle_sidebar()
+            else:
+                if self.sidebar.isHidden():
+                    self.toggle_sidebar()
+                self.sidebar.zeige_umschlag()
+            self._rechts_sync()
+            return
+        ist_chat = name == self.KI
         schon_da = (not self.sidebar.isHidden() and ((ist_chat and self.sidebar.stapel.currentIndex() == 1)
                     or (not ist_chat and self.sidebar.stapel.currentIndex() == 0 and self.sidebar.aktueller_reiter == name)))
         if schon_da:
@@ -163,5 +203,8 @@ class BackstageSeitenleistenBaustein:
             if name in self._bereichsschluessel():
                 b.setChecked(self.sidebar.aktueller_bereich() == name)
                 continue
-            an = sicht and ((name == "Chat" and i == 1) or (name != "Chat" and i == 0 and self.sidebar.aktueller_reiter == name))
+            if name == self.UMSCHLAEGE:
+                b.setChecked(sicht and self.sidebar.umschlag_vorn())
+                continue
+            an = sicht and ((name == self.KI and i == 1) or (name != self.KI and i == 0 and self.sidebar.aktueller_reiter == name))
             b.setChecked(an)

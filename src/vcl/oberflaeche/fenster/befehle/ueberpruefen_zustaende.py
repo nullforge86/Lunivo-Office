@@ -1,4 +1,4 @@
-"""Band „Überprüfen“: die Zustände der Knöpfe (eingerastet)."""
+"""Reiter „Schreibhilfe“: die Zustände der Knöpfe (eingerastet)."""
 from __future__ import annotations
 
 

@@ -234,6 +234,7 @@ class EinfuegenObjektBefehle:
                 """Deckblattvorschau in das Rechteck zeichnen."""
                 p.setPen(QColor(Farbe.LEISTE_RAND)); p.drawRect(r.adjusted(0.5, 0.5, -0.5, -0.5))
                 DB_zeichnen(p, name, r.adjusted(1, 1, -1, -1))
+            f.schluessel = ("deckblatt", name)                  # das Bild hängt nur vom Deckblatt ab: einmal gerastert, bei jedem Neubau wieder verwendet
             return f
 
         for name in DBW.deckblatt_namen():
@@ -266,14 +267,6 @@ class EinfuegenObjektBefehle:
             return
         self.ed.ansicht.nach_bewegung()
         self.w.statusBar().showMessage(f"Deckblatt aus „{os.path.basename(pfad)}“ eingefügt — der Text beginnt auf der nächsten Seite.", DECKBLATT_HINWEIS_MS)
-
-
-    def menue_diagrammKlappe(self):
-        """Klappe am Diagramm-Knopf: Diagramm … (Fenster) und Neuer Zeichenbereich."""
-        m = MenueListe()
-        m.eintrag("Diagramm …", self.diagramm, symbol=self._sym("saeule"))
-        m.eintrag("Neuer Zeichenbereich", self.zeichenbereich, symbol=self._sym("textrahmen"))
-        return m
 
 
     def diagramm(self, k=None):

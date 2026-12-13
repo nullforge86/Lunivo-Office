@@ -52,9 +52,10 @@ class PanelRahmen(QWidget):
     schliessen = Signal()
 
     def __init__(self, titel: str, menue_zeichen: str = "", menue: QMenu | None = None, knoepfe: tuple = (),
-                 schliessbar: bool = True, titel_teile: tuple = ()):
+                 schliessbar: bool = True, titel_teile: tuple = (), kopf: QWidget | None = None):
         """``knoepfe``: Folge von (Lucide-Name oder Text, Tooltip, Funktion) — stehen vor dem Menü.
-        ``schliessbar=False`` blendet ✕ aus. ``titel_teile``: ((Text, Farbtoken oder Farbe oder None), …) für einen mehrfarbigen Titel."""
+        ``schliessbar=False`` blendet ✕ aus. ``titel_teile``: ((Text, Farbtoken oder Farbe oder None), …) für einen mehrfarbigen Titel.
+        ``kopf``: steht statt des Titels in der Kopfzeile (zum Beispiel eine Reiterzeile)."""
         super().__init__()
         v = _spalte("kein", self)
         self.titel = QLabel(titel); f = self.titel.font(); f.setBold(True); f.setPointSizeF(f.pointSizeF() + 1); self.titel.setFont(f)
@@ -66,6 +67,8 @@ class PanelRahmen(QWidget):
                 elif farbe: schriftfarbe(lb, getattr(Farbe, farbe, farbe))          # Farbe erst jetzt lesen (Thema gilt)
                 t.addWidget(lb)
             t.addStretch(1)
+        if kopf is not None:
+            self.titel = kopf
         teile = [self.titel]
         self.knoepfe = []
         for zeichen, tipp, fn in knoepfe:

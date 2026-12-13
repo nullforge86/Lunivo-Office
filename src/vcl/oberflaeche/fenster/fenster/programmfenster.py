@@ -34,8 +34,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import ICON_NORMAL, RAND_KEIN
 from vcl.oberflaeche.widgets.bausteine.felder import set_einheit
 from vcl.oberflaeche.widgets.bausteine.hover import LiveVorschau
 from vcl.oberflaeche.widgets.dokumentansicht.kopffuss import NotenFeld
-from vcl.oberflaeche.widgets.bausteine.rahmen import mint_abstaende
-from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
+from vcl.oberflaeche.widgets.bausteine.rahmen import fenster_abstaende
 from vcl.oberflaeche.widgets.dialoge.optionen import OptionenDialog
 import vcl.oberflaeche.widgets.dialoge.lesen_hilfe as hilfe_dialoge
 MARGIN_PRESETS = {
@@ -89,12 +88,9 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
         self._build_status()
         laden(self.settings.get("stile/aenderungen", ""))
         laden_neu(self.settings.get("stile/eigene", ""))
-        self.menubar_wanted = self.settings.get_bool("ui/menueleiste", False)
         self._symbole_anwenden()
         self.band = self._band_erzeugen()
         self.band.menue_knopf.clicked.connect(self.show_main_menu)
-        self._build_menu()
-        self.menuBar().setVisible(self.menubar_wanted)
         self.sidebar = SchreibhilfePanel(self.assistant)
         self.sidebar.verbinde_ki(self.ki, self)
         self._bereiche_bauen()
@@ -127,7 +123,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
         lay.addWidget(self.backstage, 1)
         self._backstage_verbinden()
         self.setCentralWidget(central)
-        mint_abstaende(self)                                           # Thema Mint: Außenränder, Bandkarte, runde Dokumentfläche
+        fenster_abstaende(self)                                        # Luft neben den Seitenleisten-Karten, Höhe des Bandes
         geo = self.settings.get("window/geometry")
         if geo:
             self.restoreGeometry(QByteArray.fromBase64(str(geo).encode("ascii")))
@@ -234,54 +230,7 @@ class MainWindow(RahmenlosBaustein, ReiterZustandMixin, FensterVerwaltungMixin, 
         self.a_navigation = A("Navigationsbereich", self.toggle_navigation, "Ctrl+Shift+N")
         for name, a in list(vars(self).items()):
             if name.startswith("a_") and isinstance(a, QAction):
-                self.addAction(a)            # Tastenkürzel gelten auch bei verstecktem Menü
-
-
-    # ==== Menü ============================================================
-    def _build_menu(self):
-        """Menüleiste aufbauen."""
-        mb = self.menuBar()
-        m = MenueListe.in_leiste(mb, "&Datei")
-        m.vorhanden(self.a_new); m.vorhanden(self.a_open)
-        self.recent_menu = m.untermenue("Zuletzt verwendete Dokumente")
-        self.recent_menu.aboutToShow.connect(self._fill_recent)
-        m.addSeparator()
-        m.vorhanden(self.a_save); m.vorhanden(self.a_save_as); m.vorhanden(self.a_save_copy)
-        ex = m.untermenue("Exportieren")
-        for a in (self.a_pdf, self.a_exp_docx, self.a_exp_odt, self.a_exp_txt):
-            ex.vorhanden(a)
-        pr = m.untermenue("Drucken")
-        pr.vorhanden(self.a_print); pr.vorhanden(self.a_preview)
-        m.addSeparator()
-        m.vorhanden(self.a_info); m.vorhanden(self.a_options)
-        m.addSeparator()
-        m.vorhanden(self.a_close); m.vorhanden(self.a_quit)
-        e = MenueListe.in_leiste(mb, "&Bearbeiten")
-        for a in (self.a_undo, self.a_redo, None, self.a_cut, self.a_copy, self.a_paste,
-                  self.a_paste_plain, None, self.a_find, self.a_replace, self.a_goto, self.a_select_all):
-            e.addSeparator() if a is None else e.vorhanden(a)
-        v = MenueListe.in_leiste(mb, "&Ansicht")
-        v.vorhanden(self.a_marks); v.vorhanden(self.a_fullscreen); v.vorhanden(self.a_thema)
-        h = MenueListe.in_leiste(mb, "&Hilfe")
-        h.vorhanden(self.a_about)
-
-
-    def _fill_recent(self):
-        """Liste der zuletzt verwendeten Dateien füllen."""
-        self.recent_menu.clear()
-        items = self.settings.recent()
-        if not items:
-            self.recent_menu.eintrag("(leer)", aktiv=False)
-            return
-        for p in items:
-            self.recent_menu.eintrag(os.path.basename(p), lambda p=p: self.open_path(p), tip=p)
-        self.recent_menu.addSeparator()
-        self.recent_menu.eintrag("Liste leeren", self._clear_recent)
-
-
-    def _clear_recent(self):
-        """Liste der zuletzt verwendeten Dateien leeren."""
-        self.settings.clear_recent()
+                self.addAction(a)            # Tastenkürzel gelten im ganzen Fenster
 
 
     # ==== Statusleiste ============================================================

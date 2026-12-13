@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from core.dokument import Auswahl, Position
 from core.geometrie import Point, Rect
-from core.layout.drucklayout.grundlagen import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis, aus_lokalem, dicke
 from core.layout.drucklayout.marke.navigation import BEWEGUNGEN, ZEILENENDE, _zeile, bewegen, wort_bei  # noqa: F401  (Navigation steht in navigation.py)
 
 CURSOR_BREITE = 1.5                     # Breite der Schreibmarke in Bildpunkten
@@ -18,7 +18,8 @@ def cursor_rechteck(erg: Ergebnis, pos: Position):
     if z is None:
         return None
     seite, zi, r = z
-    return seite, Rect(r.x + erg.absaetze[pos.absatz_id].satz.cursor_x(pos.versatz, zi), r.y, CURSOR_BREITE, r.height)
+    grad = erg.seiten[seite].drehung                                   # gedrehter Fließtext: die Schreibmarke steht quer zur gedrehten Zeile
+    return seite, aus_lokalem(r, grad, Rect(erg.absaetze[pos.absatz_id].satz.cursor_x(pos.versatz, zi), 0.0, CURSOR_BREITE, dicke(r, grad)))
 
 
 def auswahl_rechtecke(erg: Ergebnis, auswahl: Auswahl) -> dict:
@@ -50,7 +51,8 @@ def auswahl_rechtecke(erg: Ergebnis, auswahl: Auswahl) -> dict:
                 else:
                     x = satz.cursor_x(t, zi)
                     streifen = [(x - ABSATZENDE_BREITE, x) if satz.basis else (x, x + ABSATZENDE_BREITE)]
+            grad = erg.seiten[seite].drehung
             for x1, x2 in streifen:
                 if x2 > x1:
-                    aus.setdefault(seite, []).append(Rect(r.x + x1, r.y, x2 - x1, r.height))
+                    aus.setdefault(seite, []).append(aus_lokalem(r, grad, Rect(x1, 0.0, x2 - x1, dicke(r, grad))))
     return aus

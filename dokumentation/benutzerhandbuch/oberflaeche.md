@@ -1,14 +1,12 @@
 # Die Oberfläche
 
-Hier geht es um Registerband und Symbolleisten, die Lineale, die Formatvorlagen und darum, wie du die Oberfläche an dich anpasst.
+Hier geht es um das Registerband, die Lineale, die Formatvorlagen und darum, wie du die Oberfläche an dich anpasst.
 
 > Befehle, die noch nicht angeschlossen sind, tun im Moment nichts. Mehr dazu in [Lies mich](liesmich.md).
 
-## Register oder Symbolleisten
+## Das Registerband
 
-Unter *Ansicht ▸ Oberfläche ▸ Benutzeroberfläche* wählst du zwischen zwei Oberflächen: Symbolleisten (zwei Zeilen, alles auf einmal sichtbar) oder Register mit Reitern. Die Befehle sind in beiden dieselben, nur anders sortiert.
-
-Das Register zeigt von Haus aus acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. *Sendungen* gibt es auch, ist aber ausgeblendet. Du kannst den Reiter unter *Register anpassen* einblenden. Außerdem tauchen Kontext-Reiter auf, sobald du ein passendes Objekt im Dokument auswählst.
+Das Register zeigt von Haus aus sechs Reiter: Start, Einfügen, Seitenlayout, Verweise, Schreibhilfe und Ansicht. *Sendungen* gibt es auch, ist aber ausgeblendet. Du kannst den Reiter unter *Register anpassen* einblenden. Außerdem tauchen Kontext-Reiter auf, sobald du ein passendes Objekt im Dokument auswählst.
 
 ![Die Oberfläche hell: Register Start, Seitenleiste links und rechts, Seite in der Mitte](../../ressourcen/bilder/uebersicht.png)
 
@@ -40,7 +38,7 @@ Auf einem Wort schaut das Programm auch dann nach, wenn du noch gar nicht geprü
 
 ## Kontext-Reiter
 
-Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie verschwinden wieder, wenn du die Tabelle verlässt. Genauso gibt es Bildtools, Zeichentools, Texttools, Diagrammtools, SmartArt-Design, Kopf- und Fußzeile sowie Mailings.
+Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie verschwinden wieder, wenn du die Tabelle verlässt. Genauso gibt es Bildtools, Zeichentools, Texttools, Diagrammtools, SmartArt-Design sowie Kopf- und Fußzeile.
 ![Kontext-Reiter Tabellentools mit Tabellenstil, wenn der Zeiger in einer Tabelle steht](../../ressourcen/bilder/tabellentools.png)
 
 ![Kontext-Reiter SmartArt-Design und Zeichentools bei markiertem SmartArt, mit Rahmen, Griffen und Schnellleiste](../../ressourcen/bilder/smartart.png)
@@ -49,7 +47,7 @@ Steht der Zeiger in einer Tabelle, erscheinen die **Tabellenwerkzeuge**, und sie
 
 ## Gruppen und Formatvorlagen
 
-Die Gruppen sind so geordnet wie im gewohnten Menüband. *Start* enthält Zwischenablage, Schriftart, Absatz, Stile, Extras, Suchen, Auswählen und Einstellungen. *Ansicht* fängt mit den Ansichten an und nicht mit dem Zoom. Jeden Befehl erreichst du über Register, Menü und Symbolleisten.
+Die Gruppen sind so geordnet wie im gewohnten Menüband. *Start* enthält Zwischenablage, Schriftart, Absatz, Stile, Extras, Suchen, Auswählen und Einstellungen. *Ansicht* fängt mit den Ansichten an und nicht mit dem Zoom. Jeden Befehl erreichst du über Register und Menü.
 
 Auf *Start* liegt der **Formatvorlagen-Katalog** mit acht Vorschaukacheln in zwei Zeilen. Der Pfeil daneben klappt ihn groß auf, und zwar an derselben Stelle. Das aufgeklappte Menü verdeckt also die Gruppe, damit nichts doppelt dasteht. Darin findest du alle Vorlagen einschließlich deiner eigenen sowie *Neue Formatvorlage*, *löschen* und *verwalten*.
 
@@ -57,9 +55,9 @@ Auf *Start* liegt der **Formatvorlagen-Katalog** mit acht Vorschaukacheln in zwe
 
 Wenn eine Gruppe nicht alles zeigt, was es gibt, steht unten rechts ein **Pfeil ⭨**, der den vollständigen Dialog öffnet. Ein **Doppelklick auf einen Reiter** klappt das Band ein und wieder aus.
 
-## Menüleiste, Symbolgröße und Schrift
+## Symbolgröße und Schrift
 
-Die **Menüleiste** ist anfangs ausgeblendet. Unter *Ansicht ▸ Oberfläche ▸ Menüleiste* schaltest du sie ein. Die Befehle aus dem ☰ Menü hast du so oder so immer zur Verfügung. Die Größe der Symbole und die Schrift der Bedienelemente kannst du einstellen. Wer die Leisten nicht gut lesen kann, benutzt sie sonst nicht.
+Die Größe der Symbole und die Schrift der Bedienelemente kannst du einstellen. Wer die Leisten nicht gut lesen kann, benutzt sie sonst nicht.
 
 ## Das Register anpassen
 
@@ -67,7 +65,7 @@ Mit einem Rechtsklick auf eine freie Stelle im Band oder über *Ansicht ▸ Ober
 
 ## Ein Symbol austauschen
 
-Klick mit der rechten Maustaste auf einen Knopf, im Band genauso wie in den Symbolleisten. Ein Fenster zeigt dir, wo dieses Symbol überall verwendet wird, dazu ein Suchfeld und eine große Auswahl an Strichsymbolen. Du kannst auch eine eigene Zeichnung als SVG oder als Pfaddaten einfügen. Ein Klick, und das Symbol ist getauscht. Ein getauschtes Symbol erscheint immer als Strichsymbol, auch wenn es vorher farbig war. Mit „Zurücksetzen“ holst du das ursprüngliche zurück.
+Klick mit der rechten Maustaste auf einen Knopf im Band. Ein Fenster zeigt dir, wo dieses Symbol überall verwendet wird, dazu ein Suchfeld und eine große Auswahl an Strichsymbolen. Du kannst auch eine eigene Zeichnung als SVG oder als Pfaddaten einfügen. Ein Klick, und das Symbol ist getauscht. Ein getauschtes Symbol erscheint immer als Strichsymbol, auch wenn es vorher farbig war. Mit „Zurücksetzen“ holst du das ursprüngliche zurück.
 
 ## Woher die Symbole kommen
 

@@ -1,4 +1,4 @@
-"""Reiter „Sendungen“ (nur nach „Register anpassen“ sichtbar): Serienbriefe. Die Formularfelder stehen nur im Reiter Einfügen (Gruppe Formulare)."""
+"""Reiter „Sendungen“ (nur nach „Register anpassen“ sichtbar): Umschlag und Etiketten. Die Formularfelder stehen nur im Reiter Einfügen (Gruppe Formulare)."""
 from __future__ import annotations
 
 

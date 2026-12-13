@@ -9,6 +9,7 @@ from PySide6.QtWidgets import QMenu, QWidget, QWidgetAction
 
 from vcl.oberflaeche.widgets.menues.dropdown.popup_lage import PopupVerhalten
 from vcl.oberflaeche.widgets.menues.dropdown.schalter_zeile import SchalterZeile
+from vcl.oberflaeche.widgets.menues.dropdown.zahl_zeile import ZahlZeile
 
 
 class MenueListe(PopupVerhalten, QMenu):
@@ -83,6 +84,22 @@ class MenueListe(PopupVerhalten, QMenu):
         z = SchalterZeile(text, an, symbol)
         if aktion is not None:
             z.umgeschaltet.connect(aktion)
+        self.widget(z)
+        return z
+
+    def zahl(self, text: str, wert: int, von: int, bis: int, aktion: Callable[[int], None] | None = None, *, symbol: QIcon | None = None,
+             muster: str = "{0}", ohne: int | None = None, aktiv: bool = True) -> ZahlZeile:
+        """Zeile mit Zahlfeld (z. B. „Zusammenführen zu [Der 1 Abschnitt]“). ``muster``: Beschriftung des Werts mit ``{0}``; ``ohne``: Wert, den das
+        Blättern überspringt. Ein Klick auf die Zeile schließt das Menü und ruft ``aktion(wert)``; zurückgegeben wird die ``ZahlZeile``."""
+        z = ZahlZeile(text, wert, von, bis, symbol, muster, ohne)
+        z.setEnabled(aktiv)
+
+        def gewaehlt(w: int) -> None:
+            """Menü schließen, dann ausführen."""
+            self.close()
+            if aktion is not None:
+                aktion(w)
+        z.gewaehlt.connect(gewaehlt)
         self.widget(z)
         return z
 

@@ -9,16 +9,25 @@ from vcl.oberflaeche.widgets.bausteine.rahmen import karte_einrichten
 from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_label
 from vcl.oberflaeche.widgets.bausteine.abstaende import BREITE_SEITENLEISTE_PANEL
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation_hilfen import SEITEN
-from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation_werte import TITEL
+from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.navigation_werte import NAVIGATION, REITER, TITEL
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.suche import NavigationSuche
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.kommentare import NavigationKommentare
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.ueberschriften import NavigationUeberschriften
 from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.aenderungen import NavigationAenderungen
+from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.abschnitte import NavigationAbschnitte
+from vcl.oberflaeche.widgets.dokumentansicht.dokumentfenster.lesezeichen import NavigationLesezeichen
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_PANELKNOPF
+from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.oberflaeche.widgets.bausteine.zustaende import reihe as _reihe
+from vcl.oberflaeche.widgets.seitenleisten.panel import SchreibhilfeUnterfunktionen
 
 
-class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAenderungen, QWidget):
-    """Seitenleiste mit Suche, Kommentaren, Überschriften und Änderungen."""
+class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschriften, NavigationAbschnitte, NavigationLesezeichen, NavigationAenderungen,
+                      SchreibhilfeUnterfunktionen, QWidget):
+    """Seitenleiste mit Suche, Kommentaren, Überschriften, Abschnitten, Lesezeichen und Änderungen. Fenster (Stimme und Tempo, Format der Suche …) zeigt sie
+    als Seite nach denselben Regeln wie die rechte Seitenleiste: eines zur Zeit, und es steht vorn (``SchreibhilfeUnterfunktionen``)."""
     zustandGeaendert = Signal()                  # sichtbar/unsichtbar oder anderes Feld — die Leiste links zeigt es an
+    bereich_geaendert = Signal(int)              # eine andere Seite steht vorn (auch ein Fenster)
 
     def __init__(self, get_editor, fenster=None):
         """Baut NavigationPanel auf."""
@@ -27,11 +36,12 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
         self.settings = getattr(fenster, "settings", None)
         self.aktion = None                                                  # Rückruf (name, daten) → Hauptfenster
         self.zuletzt = "kommentare"
+        self.zuletzt_navigation = NAVIGATION[0]                              # das Feld, das der Knopf „Navigation“ öffnet: das zuletzt gezeigte der drei
         self.sortierung = "neu"
         self.anzeige = "alle"
         self._bearbeite = None                                               # Kennung des Kommentars, der gerade bearbeitet wird
         self.liste: dict[str, QListWidget] = {}
-        self.setAttribute(Qt.WA_StyledBackground, True)                      # Thema Mint: Seitenfläche hebt sich von der Arbeitsfläche ab
+        self.setAttribute(Qt.WA_StyledBackground, True)                      # Seitenfläche hebt sich von der Arbeitsfläche ab
         v = _spalte("standard", self); karte_einrichten(self, v, breite=BREITE_SEITENLEISTE_PANEL, seite="links")      # gemeinsames Aussehen mit dem Schreibhilfe-Panel (thema.py)
         self.stapel = QStackedWidget(); v.addWidget(self.stapel)
         self._seiten: dict[str, PanelRahmen] = {}
@@ -41,6 +51,7 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
             self._seiten[key] = r
             self.stapel.addWidget(r)
         self._t = QTimer(self); self._t.setSingleShot(True); self._t.setInterval(300); self._t.timeout.connect(self.aktualisieren)
+        self.bereich_geaendert.connect(lambda _i: self.zustandGeaendert.emit())
 
     # ---- Steuerung ---------------------------------------------------------------------------------------------
     def zeige_tab(self, key: str) -> None:
@@ -48,9 +59,22 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
         if key not in SEITEN:
             return
         self.zuletzt = key
+        if key in NAVIGATION:
+            self.zuletzt_navigation = key
         self.stapel.setCurrentWidget(self._seiten[key])
         self.aktualisieren()
         self.zustandGeaendert.emit()
+
+    def _reiterzeile(self, eigen: str) -> QWidget:
+        """Kopf der Felder Inhalt, Abschnitte und Lesezeichen wie in der Vorlage: ein Reiter je Feld, der des Feldes ``eigen`` unterstrichen."""
+        zeile = QWidget(); h = _reihe("kein", zeile)
+        for key, sym in REITER:
+            b = werkzeugknopf("fest", symbol=sym, groesse=GROESSE_PANELKNOPF, tooltip=TITEL[key], name=TITEL[key], umschaltbar=True, an=key == eigen,
+                              rolle="abschnittsknopf")
+            b.clicked.connect(lambda _=False, k=key, b=b: (b.setChecked(k == eigen), self.zeige_tab(k)))
+            h.addWidget(b)
+        h.addStretch(1)
+        return zeile
 
     @property
     def aktuelle_seite(self) -> str:
@@ -81,6 +105,8 @@ class NavigationPanel(NavigationSuche, NavigationKommentare, NavigationUeberschr
         if self.aktuelle_seite == "suche" and self.suchfeld.text():
             self._zaehlen()
         self._ueberschriften()
+        self._abschnitte()
+        self._lesezeichen()
         self._kommentare()
         self._aenderungen_und_noten()
 

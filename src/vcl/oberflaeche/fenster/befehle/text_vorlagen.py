@@ -11,6 +11,7 @@ from writer.formatierungswerkzeuge.formatvorlagen import (namen, anlegen, ist_ei
                                                           formatvorlage_aus_auswahl)
 from vcl.oberflaeche.widgets.seitenleisten.vorlagen import FormatvorlageDialog
 from vcl.oberflaeche.widgets.bausteine.zustaende import ausfuehren
+from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
 
 
 class TextVorlagenBefehle:
@@ -96,8 +97,11 @@ class TextVorlagenBefehle:
         self._stile_fertig()
 
     def formatvorlageLoeschen(self, name: str):
-        """Eigene Formatvorlage nach Rückfrage löschen."""
+        """Eigene Formatvorlage nach Rückfrage löschen; bei einer eingebauten sagt ein Hinweis, warum das nicht geht."""
+        if not name:
+            return
         if not ist_eigen(name):
+            QMessageBox.information(self.w, _t("stile.formatvorlage_loeschen"), _t("stile.eingebaut_nicht_loeschbar_0").format(name))
             return
         if QMessageBox.question(self.w, "Formatvorlage löschen", f"„{name}“ löschen? Absätze behalten ihr Aussehen, gelten aber wieder als „Standard“.") != QMessageBox.Yes:
             return

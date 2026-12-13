@@ -1,64 +1,29 @@
 """Hell/Dunkel über Qt-Paletten (Stil „Fusion“) — keine Stylesheets für das Grundlayout."""
 from __future__ import annotations
 
-from PySide6.QtCore import QEvent, QObject, QRectF
-from PySide6.QtGui import QColor, QPainterPath, QPalette, QRegion
+from PySide6.QtGui import QColor, QPalette
 from PySide6.QtWidgets import QApplication, QStyleFactory
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, BREITE_BANDREITER_KNOPF, BREITE_FELDKNOPF_MIN, BREITE_KNOPF_KLEIN, HOEHE_BANDREITER_KNOPF, HOEHE_KNOPF_GROSS, HOEHE_LISTENZEILEN_KNOPF, HOEHE_TRENNLINIE_MAX, MARGIN_BANDREITER, MARGIN_MENUETRENNER, MARGIN_OBEN_GRUPPE, MARGIN_RECHTS_REITER, MARGIN_REITER_KOMPAKT, MARGIN_SCROLLBALKEN_GRIFF, PADDING_BANDREITER, PADDING_BANDREITER_KOMPAKT, PADDING_BAUMEINTRAG_GLOBAL, PADDING_DOKUMENTREITER, PADDING_EINGABEFELD_GLOBAL, PADDING_FELDKNOPF, PADDING_GRUPPENTITEL_GLOBAL, PADDING_GRUPPE_OBEN, PADDING_KNOPF_GLOBAL, DROPDOWN_ZEILE_PADDING, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_WERKZEUG, PADDING_LAYOUTOPTIONEN_TITEL, PADDING_LINKS_MENUESYMBOL, PADDING_MINILEISTE_KNOPF, PFEIL_MINILEISTE, PADDING_POPUP_LINKKNOPF, PADDING_VORGABEMENUE_KOPF, PADDING_LISTENZEILE_GLOBAL, PADDING_MENUE_KOMPAKT, PADDING_MENUEEINTRAG_KOMPAKT, SCHRIFT_HINWEIS, PADDING_MENUEEINTRAG_GLOBAL, PADDING_MENUE_GLOBAL, PADDING_OPTIONSKNOPF_GLOBAL, PADDING_RECHTS_MENUEKNOPF, PADDING_REITER_GLOBAL, PADDING_WERKZEUGKNOPF_GLOBAL, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RADIUS_LEISTENKNOPF, RADIUS_MARKE, RADIUS_MITTEL, RADIUS_REGLER_GRIFF, RADIUS_REGLER_RINNE
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_UNTER_REITER, BREITE_BANDREITER_KNOPF, BREITE_FELDKNOPF_MIN, BREITE_KNOPF_KLEIN, HOEHE_BANDREITER_KNOPF, HOEHE_KNOPF_GROSS, HOEHE_LISTENZEILEN_KNOPF, MARGIN_BANDREITER, MARGIN_MENUETRENNER, MARGIN_OBEN_GRUPPE, MARGIN_RECHTS_REITER, MARGIN_REITER_KOMPAKT, MARGIN_SCROLLBALKEN_GRIFF, PADDING_BANDREITER, PADDING_BANDREITER_KOMPAKT, PADDING_BAUMEINTRAG_GLOBAL, PADDING_DOKUMENTREITER, PADDING_EINGABEFELD_GLOBAL, PADDING_FELDKNOPF, PADDING_GRUPPENTITEL_GLOBAL, PADDING_GRUPPE_OBEN, PADDING_KNOPF_GLOBAL, DROPDOWN_ZEILE_PADDING, PADDING_KOPFFUSS_ABSATZKNOPF, PADDING_KOPFFUSS_WERKZEUG, PADDING_LAYOUTOPTIONEN_TITEL, PADDING_LINKS_MENUESYMBOL, PADDING_MINILEISTE_KNOPF, PFEIL_MINILEISTE, PADDING_POPUP_LINKKNOPF, PADDING_VORGABEMENUE_KOPF, PADDING_LISTENZEILE_GLOBAL, PADDING_MENUE_KOMPAKT, PADDING_MENUEEINTRAG_KOMPAKT, SCHRIFT_HINWEIS, PADDING_MENUEEINTRAG_GLOBAL, PADDING_MENUE_GLOBAL, PADDING_OPTIONSKNOPF_GLOBAL, PADDING_RECHTS_MENUEKNOPF, PADDING_REITER_GLOBAL, PADDING_WERKZEUGKNOPF_GLOBAL, RADIUS_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RADIUS_LEISTENKNOPF, RADIUS_MARKE, RADIUS_MITTEL, RADIUS_REGLER_GRIFF, RADIUS_REGLER_RINNE
 from vcl.oberflaeche.widgets.bausteine.abstaende import MARGIN_BANDKARTE, RADIUS_BANDKARTE, RADIUS_BANDREITER, RADIUS_SEITENKARTE, RADIUS_WERKZEUGKNOPF, RAND_SEITENKARTE
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.schrift import auffrischen
 from vcl.oberflaeche.widgets.bausteine.farben import karte_regeln
 from vcl.oberflaeche.widgets.bausteine.farben import regeln_dashboard as dashboard_regeln, regeln_oberflaeche as oberflaeche_regeln
-from vcl.oberflaeche.widgets.bausteine.farben import mint_aktiv, mint_setzen
-from vcl.oberflaeche.widgets.bausteine.farben import ARBEITSFLAECHE_DUNKEL, AUF_AKZENT, FARBEN, KENNFARBEN, MINT_FARBEN, WEICHE_FARBEN
+from vcl.oberflaeche.widgets.bausteine.farben import ARBEITSFLAECHE_DUNKEL, FARBEN, KENNFARBEN, WEICHE_FARBEN
 
 
 _FUSION = False
 
 
-def kopf_symbolfarbe() -> str | None:
-    """Symbolfarbe für den grünen Kopfbereich im Thema Mint (dunkel auf Hellgrün); sonst ``None`` = Farbe der Palette."""
-    return AUF_AKZENT if mint_aktiv() else None                # dunkle Symbole auf dem hellgrünen Kopf
-
-
-class _RundFilter(QObject):
-    """Rundet die Ecken eines Widgets (Maske), solange er installiert ist; Radius aus ``MINT_FARBEN``."""
-    def eventFilter(self, obj, ev):
-        """Fängt Ereignisse der überwachten Objekte ab."""
-        if ev.type() == QEvent.Resize:
-            self.runden(obj)
-        return False
-
-    @staticmethod
-    def runden(w) -> None:
-        """Ecken eines Fensters abrunden."""
-        pfad = QPainterPath()
-        pfad.addRoundedRect(QRectF(w.rect()), MINT_FARBEN["radius"], MINT_FARBEN["radius"])
-        w.setMask(QRegion(pfad.toFillPolygon().toPolygon()))
-
-
-_RUND = _RundFilter()
-
-
-def karten_rand() -> int:
-    """Breite des Kartenrands der Seitenleisten-Panels im aktuellen Thema (Mint: ``luft``, sonst 0)."""
-    return MINT_FARBEN["luft"] if mint_aktiv() else 0
-
-
 def karten_luft(seite: str = "") -> int:
-    """So viel breiter als sein Inhalt ist ein Seitenleisten-Panel im aktuellen Thema: Mint der Kartenrand auf beiden Seiten, in Hell/Dunkel die Luft
-    zum Blatt hin, wenn das Panel an eine Symbolleiste anschließt (``seite``). Der Inhalt bleibt damit in jedem Thema gleich breit."""
-    if mint_aktiv():
-        return 2 * MINT_FARBEN["luft"]
+    """So viel breiter als sein Inhalt ist ein Seitenleisten-Panel: die Luft zum Blatt hin, wenn das Panel an eine Symbolleiste anschließt
+    (``seite``). Der Inhalt bleibt damit gleich breit."""
     return RAND_SEITENKARTE if seite else 0
 
 
 def kopf_grund() -> str:
-    """Die Farbe der Kopfzeile des Bandes im aktuellen Thema (Mint: der grüne Kopf, sonst die Fensterfläche) – für Teile, die sich selbst darauf zeichnen."""
-    if mint_aktiv():
-        return MINT_FARBEN["kopf"]
+    """Die Farbe der Kopfzeile des Bandes im aktuellen Thema (die Fensterfläche) – für Teile, die sich selbst darauf zeichnen."""
     app = QApplication.instance()
     return (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)]["bg"]
 
@@ -80,67 +45,51 @@ def _karten_rand_setzen(widget) -> None:
     """Ränder einer Karte setzen."""
     lay = widget.layout()
     if lay is not None:
-        r = karten_rand()
-        seite = None if mint_aktiv() else widget.property("kartenSeite")
+        seite = widget.property("kartenSeite")
         if seite == "rechts":
             lay.setContentsMargins(RAND_SEITENKARTE, RAND_SEITENKARTE, 0, RAND_SEITENKARTE)       # rechts schließt die Symbolleiste an
         elif seite == "links":
             lay.setContentsMargins(0, RAND_SEITENKARTE, RAND_SEITENKARTE, RAND_SEITENKARTE)       # links schließt die Symbolleiste an
         else:
-            lay.setContentsMargins(r, r, r, r)
+            lay.setContentsMargins(0, 0, 0, 0)
     basis = widget.property("kartenBreite")
     if basis:
         widget.setFixedWidth(int(basis) + karten_luft(widget.property("kartenSeite") or ""))
 
 
-def mint_abstaende(fenster) -> None:
-    """Thema-Hook für das Hauptfenster: im Thema Mint Außenränder um Arbeitsbereich und Band, Band als Karte, Dokumentfläche mit runden Ecken;
-    in Hell/Dunkel rechts die Luft neben der Karte aus Seitenleiste und Symbolleiste, sonst Ränder 0 und keine Maske."""
-    a, luft = (MINT_FARBEN["aussen"], MINT_FARBEN["luft"]) if mint_aktiv() else (0, 0)
-    arbeit, band, docs = getattr(fenster, "arbeit", None), getattr(fenster, "band", None), getattr(fenster, "docs", None)
+def fenster_abstaende(fenster) -> None:
+    """Hook für das Hauptfenster: links und rechts die Luft neben der Karte aus Seitenleiste und Symbolleiste, das Band in seiner Höhe."""
+    arbeit, band = getattr(fenster, "arbeit", None), getattr(fenster, "band", None)
     if arbeit is not None and arbeit.layout() is not None:
-        arbeit.layout().setContentsMargins(*((a, 0, a, 0) if mint_aktiv() else (RAND_SEITENKARTE, 0, RAND_SEITENKARTE, 0)))     # links und rechts gleich viel Luft
+        arbeit.layout().setContentsMargins(RAND_SEITENKARTE, 0, RAND_SEITENKARTE, 0)     # links und rechts gleich viel Luft
     stapel = getattr(band, "stapel", None)
     if stapel is not None and hasattr(band, "BAND_HOEHE"):
-        stapel.setFixedHeight(band.BAND_HOEHE[band.kompakt] + 2 * luft)
-    if docs is not None:
-        stack = docs.stack
-        if mint_aktiv():
-            if stack.property("mintRund") is None:
-                stack.setProperty("mintRund", True)
-                stack.installEventFilter(_RUND)
-            _RundFilter.runden(stack)
-        elif stack.property("mintRund"):
-            stack.setProperty("mintRund", None)
-            stack.removeEventFilter(_RUND)
-            stack.clearMask()
+        stapel.setFixedHeight(band.BAND_HOEHE[band.kompakt])
 
 
-def apply_theme(app: QApplication, mode: str) -> None:
-    """Farbschema auf die Anwendung anwenden."""
-    mint_setzen(mode == "mint")
-    Farbe.AN, Farbe.AN_SCHRIFT = (MINT_FARBEN["akzent"], AUF_AKZENT) if mint_aktiv() else ("#2f9e75", "#ffffff")
-    Farbe.AUF_AKZENT = AUF_AKZENT if mint_aktiv() else "#ffffff"
-    Farbe.SYMBOL_AUS_AKZENT = "#5d7a45"   # ausgegraute Symbole auf dem hellen Akzent (nur Mint: Hellgrün); in allen Themen gleich
-    # Mint: der Kopf ist hellgrün, der Kontext-Reiter dunkel mit grüner Schrift (sonst wäre er auf dem Grün unsichtbar)
-    Farbe.KONTEXT, Farbe.KONTEXT_TEXT, Farbe.KONTEXT_SCHRIFT = (AUF_AKZENT, AUF_AKZENT, MINT_FARBEN["akzent"]) if mint_aktiv() else (None, "#9cc4f0", "#ffffff")
-    Farbe.ENTFERNT, Farbe.NEU = (Farbe.ROT_HELL, Farbe.GRUEN_HELL) if mode == "dark" else (Farbe.ROT, Farbe.GRUEN)     # Änderungsvorschau (Mint ist hell)
+def apply_theme(app: QApplication, mode: str, stil: bool = True) -> None:
+    """Farbschema auf die Anwendung anwenden. ``stil=False``: nur Palette und Farben; das Stylesheet setzt danach ``stil_anwenden``."""
+    Farbe.ENTFERNT, Farbe.NEU = (Farbe.ROT_HELL, Farbe.GRUEN_HELL) if mode == "dark" else (Farbe.ROT, Farbe.GRUEN)     # Änderungsvorschau
     _setze(app, mode)
-    if not mint_aktiv():                                                # Kennfarbe der Anwendung: Auswahl der Palette und die gemalten Akzente
-        pal = app.palette()
-        pal.setColor(QPalette.Highlight, QColor(kennfarbe(_ist_dunkel(app))["akzent"]))
-        app.setPalette(pal)
-        Farbe.AKZENT, Farbe.AKZENT_DUNKEL = kennfarbe(False)["akzent"], kennfarbe(True)["akzent"]
-    Farbe.HINWEIS = app.palette().color(QPalette.Mid).name()     # Mid der Palette des Themas (Mint: MINT_FARBEN["grau"])
+    pal = app.palette()                                                 # Kennfarbe der Anwendung: Auswahl der Palette und die gemalten Akzente
+    pal.setColor(QPalette.Highlight, QColor(kennfarbe(_ist_dunkel(app))["akzent"]))
+    app.setPalette(pal)
+    Farbe.AKZENT, Farbe.AKZENT_DUNKEL = kennfarbe(False)["akzent"], kennfarbe(True)["akzent"]
+    Farbe.HINWEIS = app.palette().color(QPalette.Mid).name()     # Mid der Palette des Themas
+    if stil:
+        stil_anwenden(app)
+
+
+def stil_anwenden(app: QApplication) -> None:
+    """Stylesheet des Farbschemas setzen und die Widgets nachziehen, die es nicht selbst neu auswerten. Qt wertet das Stylesheet dabei für jedes
+    vorhandene Widget neu aus: je weniger Widgets gerade leben, desto schneller."""
     _stil(app)
     for w in app.topLevelWidgets():
         if hasattr(w, "arbeit"):
-            mint_abstaende(w)
+            fenster_abstaende(w)
     # Stylesheets mit palette(...) werden sonst nicht neu ausgewertet
     for w in app.allWidgets():
         auffrischen(w)
-        if w.property("seitenKarte"):                              # schon gebaute Seitenleisten-Karten: Innenrand passend zum Thema
-            _karten_rand_setzen(w)
         ss = w.styleSheet()
         if ss and "palette(" in ss:
             w.setStyleSheet("")
@@ -260,6 +209,10 @@ QGroupBox::title { subcontrol-origin: margin; left: 10px; padding: """ f"{PADDIN
 QTreeWidget, QListWidget { border: 1px solid %(rand)s; border-radius: """ f"{RADIUS_FELD}" """px; background: %(karte)s; outline: 0; }
 QTreeWidget::item, QListWidget::item { padding: """ f"{PADDING_BAUMEINTRAG_GLOBAL}" """; border-radius: """ f"{RADIUS_KLEIN}" """px; }
 QTreeWidget::item:selected, QListWidget::item:selected { background: %(weich)s; color: %(text)s; }
+QTreeWidget QHeaderView { background: transparent; border: none; }          /* Spaltenkopf auf der Fläche der Liste, nicht schwarz */
+QTreeWidget QHeaderView::section { background: transparent; color: %(text2)s; border: none; border-bottom: 1px solid %(rand)s;
+    padding: """ f"{PADDING_BAUMEINTRAG_GLOBAL}" """; }
+QTreeWidget QHeaderView::section:first, QTreeWidget QHeaderView::section:middle { border-right: 1px solid %(rand)s; }     /* Trennstrich zwischen den Spalten wie in WPS */
 QTabBar::tab { background: transparent; border: 1px solid %(rand)s; border-bottom: none; border-top-left-radius: 6px; border-top-right-radius: 6px;
     padding: """ f"{PADDING_REITER_GLOBAL}" """; margin-right: """ f"{MARGIN_RECHTS_REITER}" """; color: %(text2)s; }
 QTabBar::tab:selected { background: %(karte)s; color: %(text)s; font-weight: 600; }
@@ -298,6 +251,7 @@ QToolButton#menueKnopf:checked { color: %(akzent)s; }
 *[seitenKarte="true"] { background: %(tafel)s; }                                       /* alle Seitenleisten-Panels (links und rechts, alle Themen): EINE Regel */
 *[seitenKarte="true"] QAbstractItemView, *[seitenKarte="true"] QScrollArea, *[seitenKarte="true"] QTextBrowser { background: transparent; border: none; }          /* ein homogener Kasten, keine Fläche im Kasten */
 *[seitenKarte="true"] QAbstractItemView > QWidget > QWidget, *[seitenKarte="true"] QScrollArea > QWidget > QWidget { background: transparent; }
+*[seitenKarte="true"] QComboBox QAbstractItemView { background: %(karte)s; border: 1px solid %(rand)s; }          /* Klapplisten der Felder im Panel: eigene Fläche wie überall (ihr Fenster zeichnet nichts) */
 QMenu QScrollArea, QMenu QScrollArea > QWidget > QWidget { background: transparent; border: none; }          /* rollende Menüs (Farben, Stile, Galerien): EINE Regel, keine Fläche im Menü */
 QPushButton#optFertig, QPushButton#sfSpeichern { background: %(akzent)s; color: %(auf_akzent)s; }
 QPushButton#optFertig:hover, QPushButton#sfSpeichern:hover { background: %(akzent_hover)s; }
@@ -308,46 +262,6 @@ QToolButton[akzentSchrift="true"]:checked { background: transparent; color: %(ak
 #kfPanel QRadioButton::indicator:checked { background: qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 %(akzent)s, stop:0.5 %(akzent)s, stop:0.6 %(kf_papier)s, stop:1 %(kf_papier)s); border-color: %(akzent)s; }
 #kfPanel QPushButton { background: %(akzent)s; color: %(auf_akzent)s; }
 QFrame[karte="eingabe"] QPlainTextEdit, QFrame[karte="eingabe"] QComboBox, QFrame[karte="eingabe"] QComboBox:disabled, QFrame[karte="eingabe"] QPlainTextEdit:disabled { border: none; background: transparent; }          /* Chat-Eingabekasten: der Rahmen gehört dem Kasten */
-"""
-
-
-# Seitenleisten im Muster: die schmalen Leisten rechts und links als abgesetzte, abgerundete Karten
-MINT_QSS = """
-QWidget#dokLeiste, QWidget#bandKopfZeile, QTabBar#bandReiter { background: %(kopf)s; }
-QWidget#bandKopf { background: %(bg)s; }
-QWidget#bandKopfZeile { border-bottom-left-radius: %(radius)s; border-bottom-right-radius: %(radius)s; }
-QStackedWidget#bandStapel { background: %(flaeche)s; border-radius: %(radius)s; margin: %(luft)s %(aussen)s %(luft)s %(aussen)s; }
-QStackedWidget#bandStapel QScrollArea#bandSeite, QStackedWidget#bandStapel QScrollArea#bandSeite > QWidget > QWidget { background: transparent; }
-QTabBar#bandReiter:focus::tab:selected { background: %(kopf)s; }
-QTabBar#bandReiter::tab { color: %(auf_akzent)s; }
-QTabBar#bandReiter::tab:selected { color: %(auf_akzent)s; font-weight: bold; border-bottom: 3px solid %(auf_akzent)s; }
-QTabBar#bandReiter::tab:hover { background: %(kopf_hover)s; border-radius: %(radius_klein)s; }
-QMenu::item:selected, QComboBox QAbstractItemView, QTreeWidget::item:selected, QListWidget::item:selected { selection-color: %(auf_akzent)s; }
-QMenu::item:selected, QTreeWidget::item:selected, QListWidget::item:selected { color: %(auf_akzent)s; }
-QToolButton:checked { color: %(auf_akzent)s; }
-QListWidget#bsListe::item:selected, QListWidget#bsListe::item:hover:enabled, QListWidget#hilfeNav::item:selected { color: %(text)s; selection-color: %(text)s; }
-QListWidget#sfOrte::item:selected { color: %(akzent)s; selection-color: %(akzent)s; }
-QToolButton:pressed:!checked, QPushButton:pressed { background: %(hover)s; color: %(text)s; }
-QFrame#leisteLinks, QFrame#leisteRechts { background: %(flaeche)s; border: 0 solid %(bg)s; border-top-width: %(luft)s; border-bottom-width: %(luft)s;
-    border-radius: %(radius)s; background-clip: padding; }
-QFrame#leisteLinks QToolButton, QFrame#leisteRechts QToolButton { border-radius: %(radius_klein)s; }
-QFrame#leisteLinks QToolButton:checked, QFrame#leisteRechts QToolButton:checked { background: %(weich)s; border: none; color: %(auf_akzent)s; }
-QToolButton#menueKnopf { color: %(auf_akzent)s; }
-QToolButton#menueKnopf:checked { color: %(auf_akzent)s; }
-QScrollArea[tafel="true"], QScrollArea[tafel="true"] > QWidget > QWidget { background: %(tafel)s; }
-*[seitenKarte="true"] { border: %(luft)s solid %(bg)s; border-radius: %(radius)s; background-clip: padding; }          /* Mint: zusätzlich als Karte mit Rand */
-QPushButton, QComboBox, QLineEdit, QSpinBox, QDoubleSpinBox, QPlainTextEdit, QTextEdit[eingabefeld="true"] { border-radius: %(radius_klein)s; }
-QPushButton { border-color: %(hover)s; }
-QPushButton:default { border-color: %(akzent)s; }
-QToolButton { border-radius: %(radius_klein)s; }
-QMenu, QFrame[dropdownFenster], QComboBox QAbstractItemView { border-radius: %(radius)s; border-color: %(hover)s; }
-QMenu::item, QComboBox QAbstractItemView::item { border-radius: %(radius_klein)s; }
-QMenu::separator { background: %(hover)s; }
-QTreeWidget, QListWidget { border-color: %(hover)s; border-radius: %(radius_klein)s; }
-QGroupBox { border-color: %(hover)s; border-radius: %(radius)s; }
-QStatusBar { border-top: none; background: %(flaeche)s; border-top-left-radius: %(radius)s; border-top-right-radius: %(radius)s; }
-QFrame[frameShape="4"] { border: none; background: %(flaeche)s; max-height: """ f"{HOEHE_TRENNLINIE_MAX}" """px; }
-QTabBar#bandReiter::tab:selected { border-bottom: 3px solid %(auf_akzent)s; }
 """
 
 
@@ -363,21 +277,17 @@ def _kreuz(farbe: str) -> str:
 
 def _stil(app: QApplication) -> None:
     """Stylesheet des Farbschemas."""
-    f = dict(MINT_FARBEN if mint_aktiv() else (WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)])
-    if not mint_aktiv():
-        f.update(kennfarbe(_ist_dunkel(app)))                          # Akzent in der Kennfarbe der laufenden Anwendung
+    f = dict((WEICHE_FARBEN if WEICH else FARBEN)[_ist_dunkel(app)])
+    f.update(kennfarbe(_ist_dunkel(app)))                              # Akzent in der Kennfarbe der laufenden Anwendung
     f["pfeil_unten"], f["pfeil_oben"] = _pfeile(f["text"])
     f["x_bild"] = _kreuz(f["grau"])
-    f["x_dunkel"] = _kreuz(AUF_AKZENT)
-    f.setdefault("auf_akzent", Farbe.AUF_AKZENT)                       # Schrift auf der Akzentfläche (Mint: dunkel, sonst weiß)
-    f["akzent_hover"] = f["kopf_hover"] if mint_aktiv() else Farbe.AKZENT_DUNKEL
+    f["auf_akzent"] = Farbe.AUF_AKZENT                                 # Schrift auf der Akzentfläche
+    f["akzent_hover"] = Farbe.AKZENT_DUNKEL
     f["kf_papier"] = Farbe.PAPIER
     f["kf_leiste"], f["kf_leiste_rand"], f["kf_gitter"], f["kf_tinte"] = Farbe.LEISTE, Farbe.LEISTE_RAND, Farbe.GITTER, Farbe.TINTE     # Knöpfe auf dem Papier: unabhängig vom Thema
     qss = QSS % f + karte_regeln(f["akzent"], f["akzent"], Farbe.GRAU, Farbe.ROT_HELL if _ist_dunkel(app) else Farbe.ROT)           # Karten/Zeilen: eine Quelle (baukasten/karte.py)
     qss += oberflaeche_regeln(f, Farbe.ROT_HELL if _ist_dunkel(app) else Farbe.ROT)               # Rollen außerhalb des Dashboards: eine Quelle (baukasten/oberflaeche_regeln.py)
     qss += dashboard_regeln(f)                                     # Dashboard-Seiten: eine Quelle (baukasten/dashboard_regeln.py)
-    if mint_aktiv():
-        qss += MINT_QSS % f
     if app.styleSheet() != qss:                                    # unverändert: nichts neu auswerten lassen
         app.setStyleSheet(qss)
 
@@ -390,9 +300,7 @@ def _setze(app: QApplication, mode: str) -> None:
         if fusion is not None:
             app.setStyle(fusion)
             _FUSION = True
-    if mode == "mint":
-        app.setPalette(_mint_palette())
-    elif mode == "dark":
+    if mode == "dark":
         p = QPalette()
         f = FARBEN[True]
         bg, base, txt = QColor(f["bg"]), QColor(f["feld"]), QColor(f["text"])      # Fensterrahmen und Leisten, Eingabefelder, Schrift
@@ -428,23 +336,6 @@ def _setze(app: QApplication, mode: str) -> None:
             _setze(app, "dark")                                     # dunkles System: dieselbe Palette wie „Immer dunkel“
         else:
             _hell_feinschliff(app)
-
-
-def _mint_palette() -> QPalette:
-    """Farbpalette des Mint-Schemas."""
-    p = QPalette()
-    f = MINT_FARBEN
-    fest = {QPalette.Window: f["bg"], QPalette.WindowText: f["text"], QPalette.Base: f["feld"], QPalette.AlternateBase: f["karte"],
-            QPalette.Text: f["text"], QPalette.Button: f["karte"], QPalette.ButtonText: f["text"], QPalette.ToolTipBase: f["karte"],
-            QPalette.ToolTipText: f["text"], QPalette.Highlight: "#85bd49", QPalette.HighlightedText: AUF_AKZENT, QPalette.Mid: f["grau"],
-            QPalette.Dark: f["feld"], QPalette.Light: "#2c302e", QPalette.Midlight: f["rand"], QPalette.Link: "#85bd49",
-            QPalette.LinkVisited: "#b49bd6", QPalette.BrightText: "#ffffff", QPalette.PlaceholderText: "#868d89"}
-    for rolle, farbe in fest.items():
-        p.setColor(rolle, QColor(farbe))
-    for rolle in (QPalette.WindowText, QPalette.Text, QPalette.ButtonText):
-        p.setColor(QPalette.Disabled, rolle, QColor("#5f6f64"))
-    p.setColor(QPalette.Disabled, QPalette.Highlight, QColor("#2e3330"))
-    return p
 
 
 def _helle_palette() -> QPalette:

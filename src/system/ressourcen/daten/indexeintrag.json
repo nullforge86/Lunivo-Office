@@ -1,0 +1,131 @@
+{
+  "index": {
+    "titel": "index.titel",
+    "zeilenfelder": {
+      "haupt": {
+        "name": "index.name.haupteintrag",
+        "schmal": true
+      },
+      "lesung": {
+        "name": "index.name.sortieren_haupt",
+        "schmal": true
+      },
+      "unter": {
+        "name": "index.name.untereintrag",
+        "schmal": true
+      },
+      "lesung_unter": {
+        "name": "index.name.sortieren_unter",
+        "schmal": true
+      },
+      "siehe": {
+        "name": "index.name.querverweis",
+        "platzhalter": "index.siehe",
+        "schmal": true
+      }
+    },
+    "auswahlfelder": {
+      "marke": {
+        "name": "index.name.textmarke"
+      }
+    },
+    "optionen": {
+      "r_siehe": {
+        "text": "index.querverweis",
+        "gruppe": "art",
+        "nummer": 0
+      },
+      "r_seite": {
+        "text": "index.aktuelle_seite",
+        "gruppe": "art",
+        "nummer": 1,
+        "an": true
+      },
+      "r_bereich": {
+        "text": "index.seitenbereich",
+        "gruppe": "art",
+        "nummer": 2
+      }
+    },
+    "schalter": {
+      "fett": "index.fett",
+      "kursiv": "index.kursiv"
+    },
+    "knoepfe": {
+      "markieren": {
+        "form": "standard",
+        "text": "index.markieren",
+        "aktion": "markieren"
+      },
+      "alle": {
+        "form": "standard",
+        "text": "index.alle_markieren",
+        "hinweis": "index.alle_markieren_hinweis",
+        "aktion": "alle"
+      }
+    },
+    "aufbau": [
+      {
+        "abschnitt": "index.abschnitt.index"
+      },
+      {
+        "reihe": [
+          {
+            "teil": "haupt",
+            "titel": "index.haupteintrag"
+          },
+          {
+            "teil": "lesung",
+            "titel": "index.sortieren_haupt"
+          }
+        ]
+      },
+      {
+        "reihe": [
+          {
+            "teil": "unter",
+            "titel": "index.untereintrag"
+          },
+          {
+            "teil": "lesung_unter",
+            "titel": "index.sortieren_unter"
+          }
+        ]
+      },
+      {
+        "abschnitt": "index.abschnitt.optionen"
+      },
+      {
+        "paar": [
+          "r_siehe",
+          "siehe"
+        ]
+      },
+      {
+        "breit": "r_seite"
+      },
+      {
+        "breit": "r_bereich"
+      },
+      {
+        "zeile": "marke",
+        "titel": "index.textmarke"
+      },
+      {
+        "abschnitt": "index.abschnitt.seitenzahlenformat"
+      },
+      {
+        "breit": "fett"
+      },
+      {
+        "breit": "kursiv"
+      },
+      {
+        "nebeneinander": [
+          "markieren",
+          "alle"
+        ]
+      }
+    ]
+  }
+}

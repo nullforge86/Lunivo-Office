@@ -15,12 +15,39 @@ class SeitenlayoutWerte:
                   ("moderat", "Moderat\n25 / 19 mm"), ("breit", "Breit\n25 / 51 mm"))
 
     RAND_NAMEN = {"normal": "Normal", "schmal": "Schmal", "moderat": "Moderat", "breit": "Breit"}
+    UMSCHLAEGE = ("dinlang", "c5", "c6")      # Papierformate, die Briefumschläge sind (Bild in der Klappe „Größe“)
     PAPIER_NAMEN = {"a4": "A4", "a3": "A3", "a5": "A5", "b5": "B5", "letter": "Letter", "legal": "Legal", "dinlang": "Umschlag DIN lang",
                     "c5": "Umschlag C5", "c6": "Umschlag C6"}
 
     TEXTRICHTUNGEN = [("waagerecht", "Horizontal"), ("senkrecht_rl", "Vertikal von rechts nach links"),
                       ("senkrecht_lr", "Vertikal von links nach rechts"), ("dreh90", "Gesamten Text um 90 Grad drehen"),
                       ("dreh270", "Gesamten Text um 270 Grad drehen"), ("asiatisch270", "Asiatische Zeichen um 270 Grad drehen")]
+
+    # Fenster „Textrichtung ändern“ wie in der Vorlage: Kachelreihen der Ausrichtung (oben waagerecht, vier gedrehte und senkrechte, unten die
+    # gedrehten asiatischen Zeichen), Mustertext der Kacheln und der Vorschau, Namen der Ziele für „Übernehmen für“ je markiertem Textobjekt und
+    # für den Fließtext ohne markiertes Textobjekt
+    TEXTRICHTUNG_REIHEN = (("waagerecht",), ("dreh270", "senkrecht_rl", "senkrecht_lr", "dreh90"), ("asiatisch270",))
+    TEXTRICHTUNG_MUSTER = "Abc"
+    TEXTRICHTUNG_ZIELE = {"textfeld": "Markiertes Textfeld", "wordart": "Markiertes WordArt", "form": "Text der markierten Form"}
+    TEXTRICHTUNG_DOKUMENTZIELE = (("dokument", "Gesamtes Dokument"), ("ab_hier", "Dokument ab hier"))
+
+    # Genko-Einstellung wie in der Vorlage: Formatvorlagen (Zeilen je Seite, Zeichen je Zeile), Rasterarten, Linienfarbe und Papierformate in Millimetern
+    GENKO_FORMATE = ((10, 20), (15, 20), (20, 20), (20, 25))
+    GENKO_STANDARD = (20, 20)
+    GENKO_ARTEN = (("raster", "Raster"), ("unterstreichen", "Unterstreichen"), ("rahmen", "Rahmen"))
+    GENKO_FARBE = "#008000"
+    GENKO_PAPIER = {"A3": (297, 420), "A4": (210, 297), "A5": (148, 210), "SuperB": (330, 483), "C3": (324, 458), "C4": (229, 324),
+                    "C5": (162, 229), "Letter": (215.9, 279.4)}
+
+    # Zeilennummern wie in der Vorlage: Neubeginn (Schlüssel von ``zeilennummern_neu``, Name in der Klappe, Beschriftung mit Kürzel im Fenster
+    # „Zeilennummer-Optionen“ in dessen Reihenfolge) und die Grenzen der Felder dort (Beginnen mit, Zählintervall, Abstand zum Text in Millimetern)
+    ZEILENNUMMERN_ARTEN = (("", "Fortlaufend"), ("seite", "Jede Seite neu beginnen"), ("abschnitt", "Jeden Abschnitt neu beginnen"))
+    ZEILENNUMMERN_FENSTERARTEN = (("seite", "Jede &Seite neu beginnen"), ("abschnitt", "Jeden Abschn&itt neu beginnen"), ("", "&Fortlaufend"))
+    ZEILENNUMMERN_GRENZEN = {"start": 32767, "intervall": 100, "abstand_mm": 100.0}
+
+    # Klappe „Umbrüche“ im Seitenlayout, beschriftet wie in der Vorlage: Seite, Spalte, Textfluss, dann die vier Abschnittsumbrüche
+    UMBRUECHE_TEXTE = ("Seitenumbruch(&P)", "Spaltenumbru&ch", "&Textflussumbruch", "Absch&nittsumbruch auf nächster Seite",
+                       "F&ortlaufenden Abschnittsumbruch", "Abschnittsumbruch (&gerade Seite)", "Abschnittsumbruch auf ungera&der Seite")
 
     # (Beschriftung, Abstand vor, Abstand nach) in Punkt
     ABSATZABSTAND = [("Standard (0 / 0 pt)", 0, 0), ("Kompakt (0 / 4 pt)", 0, 4), ("Locker (0 / 10 pt)", 0, 10),

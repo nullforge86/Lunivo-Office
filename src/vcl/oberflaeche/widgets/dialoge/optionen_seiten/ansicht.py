@@ -3,7 +3,6 @@ from __future__ import annotations
 
 from vcl.oberflaeche.widgets.bausteine.interaktion import haken_haken as haken
 from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf
-from vcl.oberflaeche.widgets.bausteine.interaktion import option_option as option
 
 from vcl.oberflaeche.widgets.bausteine.farben import rolle as _rolle
 
@@ -17,7 +16,6 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication, QButtonGroup, QCheckBox, QLabel, QRadioButton, QPushButton, QSlider, QWidget
 from vcl.oberflaeche.widgets.bausteine.zustaende import UmbruchSchalter
-from vcl.oberflaeche.widgets.bausteine.schrift import text_label
 from vcl.oberflaeche.widgets.dialoge.optionen_seiten.gemeinsam import _Seite
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 from vcl.oberflaeche.widgets.bausteine.abstaende import SCHRIFT_ANSICHT_PROBE_PT
@@ -30,7 +28,7 @@ class AnsichtSeiten:
     """Optionen: Ansicht und Darstellung. Baustein von ``OptionenAnsicht`` (siehe ``vcl/oberflaeche/widgets/dialoge/optionen/optionen.py``)."""
 
 
-    THEMEN = (("light", _t("optionen.ansicht.hell")), ("dark", _t("optionen.ansicht.dunkel")), ("mint", _t("optionen.ansicht.mint")), ("system", _t("optionen.ansicht.wie_das_system")))
+    THEMEN = (("light", _t("optionen.ansicht.hell")), ("dark", _t("optionen.ansicht.dunkel")), ("system", _t("optionen.ansicht.wie_das_system")))
 
 
     def _ansicht(self, titel):
@@ -87,7 +85,6 @@ class AnsichtSeiten:
         p.haken(f, "ui/band_doppelklick", _t("optionen.ansicht.doppelklick_blendet_das_band_aus"), True, lambda on: setattr(self.w.band, "einklappbar", on))
         p.haken(f, "ui/band_kompakt", _t("optionen.ansicht.kompaktes_menueband_niedrigere_gruppen_o"), True, lambda on: self.w.neu_bauen_band())
         p.haken(f, "ui/strg_klick_link", _t("optionen.ansicht.strg_klick_folgt_einem_verweis"), True)
-        self._oberflaeche_wahl(p, f)
         p.aktion(_t("optionen.ansicht.menueband_anpassen"), _t("optionen.ansicht.menueband_anpassen_2"), lambda: self._anpassen("menueband"))
         p.aktion(_t("optionen.ansicht.symbolleiste_fuer_den_schnellzugriff"), _t("optionen.ansicht.schnellzugriff_anpassen"), lambda: self._anpassen("schnellzugriff"))
         p.abschluss()
@@ -95,7 +92,7 @@ class AnsichtSeiten:
 
 
     def _aussehen(self, p):
-        """Hell, Dunkel, Mint oder wie das System: vier große Schaltflächen, genau eine ist gewählt (kein ausgegrauter Zusatzschalter)."""
+        """Hell, Dunkel oder wie das System: drei große Schaltflächen, genau eine ist gewählt (kein ausgegrauter Zusatzschalter)."""
         f = p.gruppe(_t("optionen.ansicht.aussehen"))
         zeile = QWidget(); h = _reihe("zeile", zeile)
         gruppe = QButtonGroup(zeile)
@@ -120,26 +117,6 @@ class AnsichtSeiten:
         self._aussehen_zeigen = zeigen
         zeile.setProperty("optName", _t("optionen.ansicht.hell_dunkel_aussehen"))
         f.addRow(zeile)
-
-
-    def _oberflaeche_wahl(self, p, f):
-        """Auswahl der Oberflächenart."""
-        oberfl = QWidget(); ov = _spalte("abschnitt", oberfl); ov.addWidget(QLabel(_t("optionen.ansicht.benutzeroberflaeche")))
-        gr = QButtonGroup(oberfl)
-        beschreibung = text_label("", umbruch=True)
-        _rolle(beschreibung, "hinweis")
-        texte = {"symbolleisten": _t("optionen.ansicht.menueleiste_darunter_zwei_zeilen_symbole"),
-                 "register": _t("optionen.ansicht.menueleiste_oben_darunter_reiter_start_e")}
-        aktuell = p.s.get("ui/oberflaeche", "register")
-        for schl, name in (("symbolleisten", _t("optionen.ansicht.symbolleisten")), ("register", _t("optionen.ansicht.in_registern"))):
-            r = option("standard", name, an=schl == aktuell); r.setProperty("optName", _t("optionen.ansicht.benutzeroberflaeche")); r.setMinimumHeight(HOEHE_FELD)
-            gr.addButton(r); ov.addWidget(r)
-            r.toggled.connect(lambda an, k=schl: an and (beschreibung.setText(texte[k]),
-                                                         self.w.oberflaeche_aendern(k, self.w.menubar_wanted if k == "register" else True)))
-        beschreibung.setText(texte.get(aktuell, ""))
-        ov.addWidget(beschreibung)
-        oberfl.setProperty("optName", _t("optionen.ansicht.benutzeroberflaeche"))
-        f.addRow(oberfl)
 
 
     def _darstellung(self, p, f):

@@ -3,10 +3,11 @@ from __future__ import annotations
 
 from .beschriftung_dialog import BeschriftungDialog
 from .indexeintrag_dialog import IndexeintragDialog
+from .indizes_dialog import IndizesDialog
 from .inhaltsverzeichnis_dialog import InhaltsverzeichnisDialog
 from .quelle_dialog import QuelleDialog
 from .quellen_dialog import QuellenDialog
 from .querverweis_dialog import QuerverweisDialog
 from .textmarke_dialog import TextmarkeDialog
 
-__all__ = ["BeschriftungDialog", "IndexeintragDialog", "InhaltsverzeichnisDialog", "QuelleDialog", "QuellenDialog", "QuerverweisDialog", "TextmarkeDialog"]
+__all__ = ["BeschriftungDialog", "IndexeintragDialog", "IndizesDialog", "InhaltsverzeichnisDialog", "QuelleDialog", "QuellenDialog", "QuerverweisDialog", "TextmarkeDialog"]

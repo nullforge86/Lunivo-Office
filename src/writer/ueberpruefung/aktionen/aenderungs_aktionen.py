@@ -1,4 +1,4 @@
-"""Aktionen und Zustände der Änderungs-Knöpfe im Reiter „Überprüfen“: verfolgen, Markup, durchgehen, annehmen, ablehnen. Die Befehle liegen im Farmwork."""
+"""Aktionen und Zustände der Änderungs-Knöpfe (Schreibhilfe ▸ Änderungen): verfolgen, Markup, durchgehen, annehmen, ablehnen. Die Befehle liegen im Farmwork."""
 from __future__ import annotations
 
 

@@ -26,11 +26,12 @@ class KachelFeld(QWidget):
     """Auswahl aus Kacheln."""
     gewaehlt = Signal(str)
 
-    def __init__(self, parent=None, *, spalten: int = 4, groesse: QSize = QSize(*GROESSE_KACHELFELD_STANDARD), mit_text: bool = True, fliessend: bool = False):
-        """Baut KachelFeld auf."""
+    def __init__(self, parent=None, *, spalten: int = 4, groesse: QSize = QSize(*GROESSE_KACHELFELD_STANDARD), mit_text: bool = True, fliessend: bool = False,
+                 abstand: int = ABSTAND_KLEIN):
+        """Baut KachelFeld auf; ``abstand``: Luft zwischen den Kacheln (``mass.ABSTAND_*``)."""
         super().__init__(parent)
         self._spalten, self._groesse, self._text, self._fliessend = spalten, groesse, mit_text, fliessend
-        self._gitter = kachel_gitter((), spalten, eltern=self, abstand=ABSTAND_KLEIN)
+        self._gitter = kachel_gitter((), spalten, eltern=self, abstand=abstand)
         self.knoepfe: dict[str, QToolButton] = {}
         self._aktuell: str | None = None
         eigenschaft(self, rolle="kachelfeld")

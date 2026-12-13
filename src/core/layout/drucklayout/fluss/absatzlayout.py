@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import dataclasses
+import math
 from core.dokument import Absatz, InlineObjekt, Lauf, Rahmen
 from core.geometrie import Rect, mm_to_px
 from core.textsatz import OBJEKT, Absatzsatz, FontSpec, Initialensatz, Objekt, absatz_setzen, zeilenhoehe
@@ -30,6 +31,8 @@ umbruch_art = _umbruch_art                                                    # 
 INITIALE_ZEILEN = 3                                                           # Höhe der Initiale in Zeilen, wenn das Format keine nennt
 INITIALE_MAX_ZEILEN = 10
 INITIALE_KAPITALHOEHE = 0.72                                                  # Höhe eines Großbuchstabens als Anteil der Schriftgröße
+GENKO_TOLERANZ = 0.01                                                         # Genko: Rundungsrest beim Einrasten auf die nächste Rasterzeile
+
 
 class AbsatzLayout:
     """Absatzsatz im Fluss: Läufe, Listenmarken, Objekte in der Zeile, Absatzregeln."""
@@ -51,6 +54,16 @@ class AbsatzLayout:
     def regeln_an(self) -> bool:
         """Die Umbruchregeln gelten im Seitenfluss mit gleich breiten Spalten (nicht in Zellen und Rahmen)."""
         return self.seite is not None and self.seite.index >= 0 and len({round(b, 1) for _x, b in self.spalten}) == 1
+
+    def genko_raster(self) -> tuple[float, float] | None:
+        """Genko der Seiteneinrichtung: (Kästchenbreite, Höhe der Rasterzeile) im Seitenfluss; in Zellen, Rahmen und der Webansicht kein Raster."""
+        if self.einr is None or self.seite is None or self.seite.index < 0 or self.opt.get("web"):
+            return None
+        return self.einr.genko_raster_px()
+
+    def abstaende(self, af: dict) -> tuple[float, float]:
+        """Abstand vor und nach dem Absatz; im Genko-Raster keiner, die Zeilen stehen in den Rasterzeilen."""
+        return (0.0, 0.0) if self.genko_raster() else F.abstaende(af)
 
     def satz(self, a: Absatz, af: dict, breite: float, ausschluss=None):
         """Den Absatz setzen: → (Absatzsatz, (Abstand davor, Abstand danach), Listenmarke, Abstand der Marke vom linken Rand)."""
@@ -92,10 +105,10 @@ class AbsatzLayout:
         if ini is not None:
             ausschluss, kopf = ini[0], ini[2:]
         satz = absatz_setzen(self.engine, laeufe, breite, F.ausrichtung(af), erste, links, rechts, art, wert, leer, ausschluss, tabs, tab_abstand,
-                             F.tabfuellung(af), F.richtung(af), self.trenner(), ini is not None, *kopf)
+                             F.tabfuellung(af), F.richtung(af), self.trenner(), ini is not None, *kopf, raster=self.genko_raster())
         if ini is not None and satz.zeilen:
             satz.initiale = self.initiale_setzen(ini[1], satz)
-        return satz, F.abstaende(af), marke, marke_x
+        return satz, self.abstaende(af), marke, marke_x
 
     def initiale_planen(self, af: dict, laeufe: list, art: str, wert: float, ausschluss, x: float):
         """Initiale des Absatzes (Absatzformat ``initiale``): das erste Zeichen des Satzes bekommt die Breite 0 und wird unsichtbar (``laeufe`` wird
@@ -233,17 +246,20 @@ class AbsatzLayout:
             self.neue_seite()
         elif F.spaltenumbruch_vor(af) and not self.leer:
             self.weiter()
-        oben, _unten = F.abstaende(af)
+        oben, _unten = self.abstaende(af)
         hat_objekte = bool(self.frei_an) and a.id in self.frei_an
         if hat_objekte and not self.leer:
             erste_h = self.satz(a, af, self.breite())[0].zeilen[0].hoehe
             if self.y + max(0.0, oben - self.unten) + erste_h > self.frei() + 0.01:
                 self.weiter()                                              # das Ankerobjekt folgt der ersten Zeile auf die nächste Seite
         self.abstand_vor(oben)
+        raster = self.genko_raster()
+        if raster:                                                         # Genko: der Absatz beginnt auf einer Rasterzeile
+            self.y = math.ceil(self.y / raster[1] - GENKO_TOLERANZ) * raster[1]
         if hat_objekte:
             self.objekte_platzieren(a)
         satz, (_o, unten), marke, marke_x = self.satz(a, af, self.breite(), self.ausschluss_fuer() if self.ausschluesse else None)
-        ort = AbsatzOrt(a.id, satz, marke=marke, marke_x=marke_x, ohne_zeilennummer=F.option(af, "ohne_zeilennr"),
+        ort = AbsatzOrt(a.id, satz, marke=marke, marke_x=marke_x, ohne_zeilennummer=F.option(af, "ohne_zeilennr"), abschnitt=self.abschnitt,
                         hintergrund=F.hintergrund(af), rahmen=F.absatzrahmen(af))
         self.erg.absaetze[a.id] = ort
         self.endnoten.extend(nid for _stelle, nid in self.marken_von(a, "e"))

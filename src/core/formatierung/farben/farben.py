@@ -54,11 +54,11 @@ class Farbe:
     ENTFERNT = ROT                  # Änderungsvorschau: entfernter Text (durchgestrichen); das Thema setzt sie je Thema um (dunkel: ROT_HELL)
     NEU = GRUEN                     # Änderungsvorschau: neuer Text (unterstrichen); das Thema setzt sie je Thema um (dunkel: GRUEN_HELL)
     GRUEN_HELL = "#69db7c"          # Grün auf dunklem Grund
-    AN = "#2f9e75"                  # „an“-Marke und eingeschaltete Schalter der Seitenleisten (Thema „Mint“ setzt sie um)
+    AN = "#2f9e75"                  # „an“-Marke und eingeschaltete Schalter der Seitenleisten
     AN_SCHRIFT = "#ffffff"
     HINWEIS = "#a0a0a0"             # gedämpfte Hinweis-/Leertexte = Palette-Rolle Mid (hell: #a0a0a0); das Thema setzt sie je Thema — nur zur Laufzeit lesen
-    AUF_AKZENT = "#ffffff"          # Schrift und Symbole auf eingeschalteten Flächen; das Thema setzt sie um (Mint: dunkel auf Hellgrün)
-    KONTEXT = None                  # Farbe der Kontext-Reiter im Band (Zeichentools …); None = Akzentfarbe des Themas, Mint setzt sie
+    AUF_AKZENT = "#ffffff"          # Schrift und Symbole auf eingeschalteten Flächen
+    KONTEXT = None                  # Farbe der Kontext-Reiter im Band (Zeichentools …); None = Akzentfarbe des Themas
     KONTEXT_SCHRIFT = "#ffffff"     # Schrift des gewählten Kontext-Reiters
     KONTEXT_TEXT = "#9cc4f0"        # Schrift nicht gewählter Kontext-Reiter auf dunklem Grund; das Thema setzt sie um
     BLAU_DUNKEL = "#1864ab"         # Standardfarbe 2 von Verläufen
@@ -71,7 +71,7 @@ class Farbe:
     LEISTE_RAND = "#c8c8c8"         # Rand dieser Leisten
     SYMBOL = "#1f2328"              # Standard-Symbolfarbe auf hellem Grund
     SYMBOL_HELL = "#f4f6f8"         # Symbolfarbe auf dunklem Grund
-    SYMBOL_AUS_AKZENT = "#5d7a45"   # ausgegraute Symbole auf dem hellen Akzent; das Thema setzt sie um (Mint: gedämpftes Grün)
+    SYMBOL_AUS_AKZENT = "#5d7a45"   # ausgegraute Symbole bei fest vorgegebener Symbolfarbe
     AKZENT_HELL = "#748ffc"         # helle Akzentvariante
     WARNUNG = "#c77d2e"             # „sicher falsch“-Marke und gestrichelte Linie der Schreibhilfe (warmes Orange)
     WARNUNG_HELL = "#d9a03a"        # dieselbe Marke als Fläche mit dunkler Schrift

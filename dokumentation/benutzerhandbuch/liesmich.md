@@ -32,7 +32,7 @@ Wie du Schriften und Stimmen installierst, steht unter [Optionale Erweiterungen]
 
 Jedes Dokument öffnet Lunivo in einem eigenen Reiter. Ein weiteres Fenster öffnest du über **Ansicht → Fenster → Neues Fenster**. Papierformat, Seitenränder, Kopf- und Fußzeilen, Abschnitte und Formatvorlagen gehören immer zum jeweiligen Dokument.
 
-Unter `☰ Menü → Neu` legst du ein leeres Dokument an oder suchst dir eine Vorlage aus. Es gibt Werkzeuge für Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Fuß- und Endnoten, Verzeichnisse und Seriendruck. Einzelne davon sind noch eingeschränkt. Was an einer Stelle gerade nicht geht, ist in der Oberfläche grau.
+Unter `☰ Menü → Neu` legst du ein leeres Dokument an oder suchst dir eine Vorlage aus. Es gibt Werkzeuge für Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen, Fuß- und Endnoten sowie Verzeichnisse. Einzelne davon sind noch eingeschränkt. Was an einer Stelle gerade nicht geht, ist in der Oberfläche grau.
 
 Im **☰ Menü** stehen bis zu zwölf Dokumente, die du zuletzt geöffnet hast. Gemerkt wird nur der Dateipfad. Hast du eine Datei inzwischen verschoben oder gelöscht, findet Lunivo sie dort nicht mehr.
 
@@ -48,7 +48,7 @@ Die Druckvorschau zeigt die Seiten so, wie Lunivo sie berechnet hat. Im Druckfen
 
 ## Oberfläche und Einstellungen
 
-Von Haus aus siehst du acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. Den Reiter Sendungen kannst du dazuschalten. Wählst du ein Objekt im Dokument aus, etwa ein Bild oder eine Tabelle, kommen passende Kontext-Reiter hinzu. Statt des Registerbands kannst du auch Symbolleisten verwenden. Rechts sitzt die Seitenleiste mit der Schreibhilfe und den KI-Funktionen.
+Von Haus aus siehst du sechs Reiter: Start, Einfügen, Seitenlayout, Verweise, Schreibhilfe und Ansicht. Den Reiter Sendungen kannst du dazuschalten. Wählst du ein Objekt im Dokument aus, etwa ein Bild oder eine Tabelle, kommen passende Kontext-Reiter hinzu. Rechts sitzt die Seitenleiste mit der Schreibhilfe und den KI-Funktionen.
 
 Die Optionen öffnest du mit **F9**. Sie haben sechs Seiten: **Lesen**, **Anzeige**, **Schreiben**, **Speichern**, **Drucken und PDF** sowie **Name und KI**. Jede Änderung gilt sofort. Mehr dazu unter [Einstellungen](einstellungen.md).
 

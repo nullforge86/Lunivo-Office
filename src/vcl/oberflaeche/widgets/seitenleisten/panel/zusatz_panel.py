@@ -28,6 +28,18 @@ from vcl.oberflaeche.widgets.bausteine.felder import alle_flach
 from vcl.oberflaeche.widgets.bausteine.zustaende import schmal_machen
 
 
+def _umbrechen_bis(d: QDialog, innen: int, zugabe: int = 0) -> None:
+    """Was nicht in ``innen`` Pixel passt, bricht um (``schmal_machen``), notfalls in mehreren Schritten schmaler. ``zugabe``: so viel darf das
+    Fenster breiter sein (beim Öffnen zählt sein eigener Rand noch mit, den die Seite danach wegnimmt)."""
+    breite = innen
+    for _ in range(6):                                                              # was nicht in die Breite der Seitenleiste passt, bricht um
+        schmal_machen(d, breite)
+        zuviel = d.minimumSizeHint().width() - innen - zugabe
+        if zuviel <= 0:
+            break
+        breite = max(240, breite - max(24, zuviel))
+
+
 class _Seite(QWidget):
     """Eine Seite des Panels: oben der Inhalt des Fensters (rollt bei Bedarf, nie seitlich, steht oben in seiner natürlichen Höhe),
     unten angeheftet die Knopfzeile des Fensters — „Abbrechen“ und „OK“ sind immer zu sehen."""
@@ -60,6 +72,25 @@ class _Seite(QWidget):
         z.parentWidget().layout().removeWidget(z)
         z.setParent(None)
         return z
+
+    def _einpassen(self) -> None:
+        """Die Breite der Seitenleiste steht oft erst beim Zeigen fest: Ist die Seite schmaler, als ``oeffne`` annahm, bricht das Fenster jetzt um,
+        statt rechts abgeschnitten zu werden."""
+        if self.sa.widget() is None:
+            return
+        innen = self.sa.viewport().width() - (PANEL_INHALT_RAND[0] + PANEL_INHALT_RAND[2])
+        if innen > 0 and self.dialog.minimumSizeHint().width() > innen:
+            _umbrechen_bis(self.dialog, innen)
+
+    def showEvent(self, e) -> None:
+        """Beim Zeigen an die echte Breite anpassen."""
+        super().showEvent(e)
+        self._einpassen()
+
+    def resizeEvent(self, e) -> None:
+        """Bei neuer Breite anpassen."""
+        super().resizeEvent(e)
+        self._einpassen()
 
     def freigeben(self) -> None:
         """Fenster wieder aus der Seite lösen (der Aufrufer liest danach noch Werte aus ihm)."""
@@ -117,6 +148,7 @@ class ZusatzPanel(QWidget):
         self.stapel = QStackedWidget(); v.addWidget(self.stapel, 1)
         eigenschaft(self, reiterart="flach")
         self._seiten: list[tuple[QDialog, Callable | None]] = []
+        self.befehlstiefe = 0                       # so viele Befehle liefen schon, als das unterste Fenster aufging (jeder spätere kam von außen)
 
     # ---- Seiten
     def oeffne(self, d: QDialog, fertig: Callable | None = None) -> None:
@@ -131,14 +163,8 @@ class ZusatzPanel(QWidget):
             d.passe_an(innen, self.verfuegbar_hoehe)                         # Fenster, die sich an den echten Platz anpassen (Farbraster, Vorschau, volle Höhe)
         alle_flach(d)                                                                  # alle Reiter im Fenster: dieselbe flache Leiste wie überall in der Seitenleiste
         kurze_gruppen_ins_raster(d)                                                    # kurze Ankreuzfelder/Optionen/Knöpfe untereinander → nebeneinander im Raster
-        breite = innen
-        for _ in range(6):                                                              # was nicht in die Breite der Seitenleiste passt, bricht um
-            schmal_machen(d, breite)
-            zuviel = d.minimumSizeHint().width() - innen - 12
-            if zuviel <= 0:
-                break
-            breite = max(240, breite - max(24, zuviel))
-        seite = _Seite(d)
+        _umbrechen_bis(d, innen, 12)
+        seite = _Seite(d)                                                               # stimmt die Breite beim Zeigen nicht, bricht die Seite nach (``_einpassen``)
         self._seiten.append((d, fertig))
         self.stapel.addWidget(seite); self.stapel.setCurrentWidget(seite)
         d.show()
@@ -186,6 +212,19 @@ class ZusatzPanel(QWidget):
         """Die oberste Seite schließen, wie der Knopf „Schließen“ der Titelzeile (für den Knopf der Unterfunktion in der Randleiste)."""
         self._schliessen()
 
+    def alle_schliessen(self) -> None:
+        """Alle Seiten schließen, die oberste zuerst, jede wie mit „Abbrechen“ (das offene Fenster macht Platz für ein anderes)."""
+        for d, _ in reversed(list(self._seiten)):
+            d.reject()
+
+    def hat_fenster_wie(self, d: QDialog) -> bool:
+        """Ist dieselbe Funktion schon offen (dieselbe Art Fenster mit demselben Titel)?"""
+        return any(type(o) is type(d) and o.windowTitle() == d.windowTitle() for o, _ in self._seiten)
+
+    def enthaelt(self, w: QWidget | None) -> bool:
+        """Liegt ``w`` in einem der offenen Fenster? Dann ist ein Fenster, das ``w`` als Elter hat, ein Unterfenster von ihnen."""
+        return w is not None and (w is self or self.isAncestorOf(w))
+
     def einzelseite(self) -> bool:
         """Nur das unterste Fenster ist offen (kein Unterfenster darüber)."""
         return len(self._seiten) == 1
@@ -215,16 +254,24 @@ class ZusatzPanel(QWidget):
 
 
 def ausfuehren_in(seite: ZusatzPanel, d: QDialog, vorher: Callable, nachher: Callable) -> bool:
-    """``d`` als unterste Seite von ``seite`` zeigen und warten (wie ``d.exec()``). ``vorher()`` zeigt die Seitenleiste, ``nachher()`` stellt sie zurück."""
+    """``d`` als unterste Seite von ``seite`` zeigen und warten (wie ``d.exec()``). ``vorher()`` zeigt die Seitenleiste, ``nachher()`` stellt sie zurück —
+    sofort, wenn ``d`` zugeht, nicht erst, wenn die Warteschleife endet: So ist die Seitenleiste gleich frei für das nächste Fenster."""
     schleife = QEventLoop()
     ergebnis = []
-    d.finished.connect(lambda r: (ergebnis.append(r), schleife.quit()))
+
+    def beendet(r: int) -> None:
+        """Fenster zu: Seite räumen, Seitenleiste zurückstellen, Warten beenden."""
+        if ergebnis:
+            return
+        ergebnis.append(r)
+        seite.raeumen()
+        d.setParent(None)
+        nachher()
+        schleife.quit()
+    d.finished.connect(beendet)
     vorher()
     seite.oeffne(d)
     schleife.exec()
-    seite.raeumen()
-    d.setParent(None)
-    nachher()
     return bool(ergebnis) and ergebnis[0] == QDialog.Accepted
 
 

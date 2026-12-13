@@ -17,5 +17,5 @@ from writer.ueberpruefung.aktionen import UeberpruefenZustaende
 
 class UeberpruefenBandBefehle(KommentarAktionen, AenderungsAktionen, NotenAktionen, AnzeigeAktionen, SchutzAktionen, UeberpruefenZustaende,
                               PruefenKlappen, MarkupKlappen, UeberpruefenFelder, UeberpruefenAnschluss):
-    """Alle Befehle des Reiters „Überprüfen“."""
+    """Alle Befehle von Einfügen ▸ Kommentare und Schreibhilfe ▸ Änderungen."""
     pass

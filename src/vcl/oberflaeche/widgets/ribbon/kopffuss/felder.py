@@ -1,9 +1,7 @@
-"""Felder im Reiter „Kopf- und Fußzeile“: die vier Haken (``haken_feld``), Kopfzeilenhöhe und Fußzeilenhöhe (``abstandsfeld``); Werte kommen
-vom Framework."""
+"""Felder im Reiter „Kopf- und Fußzeile“: Kopfzeilenhöhe und Fußzeilenhöhe (``abstandsfeld``); Werte kommen vom Framework."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.ribbon.kopffuss.abstandsfeld import abstandsfeld
-from vcl.oberflaeche.widgets.ribbon.kopffuss.haken_feld import haken_block
 
 
 class KopfFussFelder:
@@ -24,10 +22,6 @@ class KopfFussFelder:
             if fw is not None:
                 fw.abstand_setzen(zone, float(wert))
         return abstandsfeld(name, symbol, lesen, schreiben)
-
-    def feld_kfHaken(self):
-        """Häkchenblock der Optionen."""
-        return haken_block(self._fw)
 
     def feld_kopfHoehe(self):
         """Feld für die Kopfzeilenhöhe."""

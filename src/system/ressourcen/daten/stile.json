@@ -1,0 +1,49 @@
+{
+  "titel": "stile.titel",
+  "selten": [
+    "Überschrift 5",
+    "Überschrift 6",
+    "Überschrift 7",
+    "Überschrift 8",
+    "Überschrift 9"
+  ],
+  "fett_anfang": [
+    "Überschrift"
+  ],
+  "fett": [
+    "Titel"
+  ],
+  "kursiv": [
+    "Untertitel",
+    "Zitat"
+  ],
+  "zeilen": [
+    {
+      "text": "stile.neue_formatvorlage",
+      "symbol": "pinsel",
+      "aktion": "neu"
+    },
+    {
+      "text": "stile.stil_loeschen",
+      "symbol": "ohne_format",
+      "aktion": "loeschen"
+    },
+    {
+      "text": "stile.weitere_stile",
+      "aktion": "mehr",
+      "haken": "mehr"
+    }
+  ],
+  "kontext": [
+    {
+      "art": "eintrag",
+      "text": "stile.aendern",
+      "aktion": "aendern"
+    },
+    {
+      "art": "eintrag",
+      "text": "stile.loeschen",
+      "aktion": "loeschen"
+    }
+  ]
+}

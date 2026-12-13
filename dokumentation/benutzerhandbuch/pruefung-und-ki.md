@@ -2,7 +2,7 @@
 
 Was Lunivo in deinem Text findet und was es dabei bewusst nicht tut.
 
-![Reiter Überprüfen](../../ressourcen/bilder/ueberpruefen.png)
+![Reiter Schreibhilfe mit den Gruppen Prüfen und Änderungen](../../ressourcen/bilder/schreibhilfe.png)
 
 ## Welche Hilfe wann?
 
@@ -10,7 +10,7 @@ Was Lunivo in deinem Text findet und was es dabei bewusst nicht tut.
 
 ## Prüfen
 
-Der Knopf *Prüfen* (F7) legt jeden Fund als Karte in die Seitenleiste und unterstreicht die Stelle im Text mit einer Wellenlinie. Wenn dich die Wellenlinien stören, schalte sie aus, entweder über die Marke *Wellen*, über *Schreibhilfe ▸ Beim Schreiben ▸ Rechtschreibprüfung* oder über *Überprüfen ▸ Rechtschreibprüfung*. Die Funde bleiben dann in der Seitenleiste, im Text wird aber nichts mehr angestrichen, auch nicht nach *Prüfen*.
+Der Knopf *Prüfen* (F7) legt jeden Fund als Karte in die Seitenleiste und unterstreicht die Stelle im Text mit einer Wellenlinie. Wenn dich die Wellenlinien stören, schalte sie aus, entweder über die Marke *Wellen* oder über *Schreibhilfe ▸ Beim Schreiben ▸ Rechtschreibprüfung*. Die Funde bleiben dann in der Seitenleiste, im Text wird aber nichts mehr angestrichen, auch nicht nach *Prüfen*.
 
 Auf jeder Karte ist ein **Ohr**. Ein Klick darauf liest den Vorschlag mitsamt Begründung vor. Das hilft zum Beispiel, wenn du bei „das“ und „dass“ unsicher bist und die Erklärung lieber hörst als liest.
 

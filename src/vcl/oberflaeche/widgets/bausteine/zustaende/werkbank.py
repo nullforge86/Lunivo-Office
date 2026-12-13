@@ -128,7 +128,7 @@ class Werkbank(QScrollArea):
         """Baut Werkbank auf."""
         super().__init__()
         self.setWidgetResizable(True); self.setFrameShape(QFrame.NoFrame)
-        self.setProperty("tafel", True)                                  # Fläche im Thema (Mint)
+        self.setProperty("tafel", True)                                  # Fläche im Thema
         self.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
         self.setVerticalScrollBarPolicy(Qt.ScrollBarAlwaysOn)           # der Rollbalken steht auf JEDER Seite (links und rechts): alle Karten gleich breit, gleiche Abstände
         host = QWidget(); v = _spalte("standard", host); v.setContentsMargins(0, 0, ABSTAND_MITTEL, 0); v.setSpacing(ABSTAND_KLEIN)      # rechts Abstand zum Rollbalken

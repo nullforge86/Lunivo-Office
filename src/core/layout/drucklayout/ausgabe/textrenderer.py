@@ -56,7 +56,12 @@ def zeichne_zeile(b: RenderTarget, satz: Absatzsatz, zeile: int, rect: Rect, obj
                 zeichne_text_mit_effekt(b, engine_fuer(b), t, p, lauf.schrift, farbe, effekt)
             else:
                 zeichne_text(b, t, p, lauf.schrift, Style(color=farbe))
-        if satz.ebenen is not None:
+        if satz.zelle:                                                  # Genko: jedes Zeichen mitten in seinem Kästchen
+            for i in range(start, ende):
+                if satz.text[i].strip():
+                    mitte = (satz.zelle - engine_fuer(b).measure_text(satz.text[i], lauf.schrift)) / 2
+                    _text(satz.text[i], Point(rect.x + satz.cursor_x(i, zeile) + mitte, text_y))
+        elif satz.ebenen is not None:
             _text(text.replace("\n", "").replace("\u2028", "").rstrip(), Point(x, text_y))
         elif gesperrt:                                                  # Laufweite: Zeichen für Zeichen an seiner Stelle
             for i in range(start, ende):
@@ -164,15 +169,17 @@ def zeichne_initiale(b: RenderTarget, satz: Absatzsatz, rect: Rect) -> None:
 
 
 def zeichne_zeilennummern(b: RenderTarget, erg: Ergebnis, index: int, grund: FontSpec) -> None:
-    """Zeilennummern links neben dem Text der Seite (kleine graue Schrift, rechtsbündig), wenn die Seiteneinrichtung ``zeilennummern`` verlangt."""
+    """Zeilennummern links neben dem Text der Seite (kleine graue Schrift, rechtsbündig im Abstand ``zeilennummern_abstand_mm`` zum Text), wenn die
+    Seiteneinrichtung ``zeilennummern`` verlangt; welche Zeile welche Nummer zeigt, sagt ``Ergebnis.zeilennummern``."""
     einr = erg.seiten[index].einrichtung
     if einr is None or not getattr(einr, "zeilennummern", False):
         return
     klein = FontSpec(grund.family, 9 * 72 / 96, 400)
-    links = einr.margin_left_mm * 96 / 25.4
-    for seite, y, h, nr in erg.zeilennummern("seite" if getattr(einr, "zeilennummern_neu", "") == "seite" else ""):
+    abstand_mm = getattr(einr, "zeilennummern_abstand_mm", 0.0)                 # 0: automatisch (6 Bildpunkte)
+    rechts = einr.margin_left_mm * 96 / 25.4 - (abstand_mm * 96 / 25.4 if abstand_mm > 0 else 6)
+    for seite, y, h, nr in erg.zeilennummern():
         if seite == index:
-            b.draw_text_box(str(nr), Rect(links - 48, y, 42, h), klein, Style(color=(160, 160, 164, 255)), align="right", wrap=False)
+            b.draw_text_box(str(nr), Rect(rechts - 42, y, 42, h), klein, Style(color=(160, 160, 164, 255)), align="right", wrap=False)
 
 
 def zeichne_listenmarke(b: RenderTarget, engine: TextLayoutEngine, satz: Absatzsatz, marke: str, marke_x: float, rect: Rect) -> None:

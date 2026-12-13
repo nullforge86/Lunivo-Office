@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from .druck_dialog import DruckAnsicht, DruckDialog
+from .druck_aufbau import formular, teile
 from .druckvorschau import DruckVorschau
 from .eingabe_fenster import EingabeFenster
 from .layout_dialog_objekt import layout_dialog_fuer
@@ -22,6 +23,6 @@ from .positionen import _Positionen
 from .kachel_fueller import _KachelFueller
 from .aenderungs_vorschau import AenderungsVorschau
 
-__all__ = ["AenderungsVorschau", "Ansichten", "FensterHuelle", "Ordnernavigation", "Ordnerzeile", "Seitenleiste", "knopfzeile", "symbol", "Dateifenster", "DruckAnsicht", "DruckDialog", "DruckVorschau", "EingabeFenster", "PdfExportAnsicht", "SortierenDialog", "StimmeDialog",
+__all__ = ["AenderungsVorschau", "Ansichten", "FensterHuelle", "Ordnernavigation", "Ordnerzeile", "Seitenleiste", "knopfzeile", "symbol", "Dateifenster", "DruckAnsicht", "DruckDialog", "DruckVorschau", "formular", "teile", "EingabeFenster", "PdfExportAnsicht", "SortierenDialog", "StimmeDialog",
            "TabstoppDialog", "TastenDialog", "_KachelFueller", "_Positionen", "aus_absatz", "datei_waehlen", "layout_dialog_fuer", "ordner_waehlen",
            "speicherort_waehlen"]

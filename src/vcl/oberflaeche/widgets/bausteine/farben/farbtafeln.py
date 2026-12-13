@@ -1,8 +1,5 @@
-"""Farbtafeln des Themas: hell, dunkel, weicher Kontrast, Mint und die Kennfarben der Anwendungen."""
+"""Farbtafeln des Themas: hell, dunkel, weicher Kontrast und die Kennfarben der Anwendungen."""
 from __future__ import annotations
-
-
-AUF_AKZENT = "#0f1511"                                              # die eine Farbe für Symbole und Schrift auf dem grünen Akzent (Thema Mint) — nirgends sonst fest eintragen
 
 
 FARBEN = {
@@ -31,7 +28,7 @@ WEICHE_FARBEN = {
 
 # Kennfarbe je Anwendung (aus dem jeweiligen Programmsymbol gemessen): Writer blau, PDF-Editor rot, Präsentations-Editor orange. Sie ersetzt in
 # Hell und Dunkel die Akzentfarbe (``akzent``) und deren helle Fläche (``weich``), damit man am Fenster sieht, in welchem Editor man ist.
-# ``False`` = helles, ``True`` = dunkles Thema. Das Thema „Mint“ behält sein Grün.
+# ``False`` = helles, ``True`` = dunkles Thema.
 # Farbe der Blattsymbole auf der Startseite je Anwendung (Werte aus Kays Vorlage „Lunivo-Dashboard.svg“)
 BLATTFARBEN = {"writer": "#5a91e9", "pdf": "#d66c72", "praesentation": "#e5a05c"}
 
@@ -41,8 +38,3 @@ KENNFARBEN = {
     "praesentation": {False: dict(akzent="#cf4f06", weich="#fde4d0"), True: dict(akzent="#f8923a", weich="#70401a")},
 }
 
-
-# Thema „Mint“: Farben aus Kays Muster-Bildschirmfoto gemessen (Grund #0F1511, Flächen #131A15, Akzent #85bd49, Auswahl #85bd49)
-MINT_FARBEN = dict(bg="#0c0d0d", flaeche="#161817", karte="#1f2221", tafel="#1a1c1b", feld="#101211", dokleiste="#0c0d0d", kopf="#85bd49", rand="#363a38",
-                   text="#e8ebe9", text2="#a4aaa6", hover="#272b29", akzent="#85bd49", weich="#85bd49", grau="#767d79", griff="#3a3f3c",
-                   griff_h="#4f5652", auf_akzent=AUF_AKZENT, kopf_hover="#75a83f", radius=12, radius_klein=8, luft=6, aussen=10)

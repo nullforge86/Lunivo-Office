@@ -15,10 +15,10 @@ import os
 
 from datetime import datetime
 
-from PySide6.QtCore import QSize, Qt, QUrl, Signal
+from PySide6.QtCore import QEventLoop, QSize, Qt, QUrl, Signal
 from PySide6.QtGui import QDesktopServices, QKeySequence, QPainter, QPalette, QPen, QShortcut
 from PySide6.QtWidgets import (
-    QApplication, QCheckBox, QFrame, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QScrollArea,
+    QApplication, QCheckBox, QDialog, QFrame, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPushButton, QScrollArea,
     QStackedWidget, QStyledItemDelegate, QToolButton, QWidget,
 )
 
@@ -30,12 +30,13 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf, 
 from vcl.oberflaeche.widgets.bausteine.zustaende import befehlsseite_bauen as befehlsseite, gruppenkopf, inhaltsseite, seitenrahmen, zurueck_knopf
 from vcl.oberflaeche.widgets.bausteine.symbole import datei_symbol
 from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter
+from vcl.oberflaeche.widgets.bausteine.rahmen import Knopfzeile
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from vcl.oberflaeche.widgets.bausteine.zustaende import ZweiSpalter
 from vcl.oberflaeche.widgets.dialoge.lesen_hilfe import erweiterungen_inhalt, handbuch_ansicht, tastenkuerzel_inhalt, ueber_inhalt
-from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_KLEIN, ABSTAND_MITTEL, ABSTAND_SPALTE, ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_FELD_ORT, BREITE_NAMENSFELD, BREITE_NAVIGATION_BACKSTAGE, BREITE_NAVIGATION_OPTIONEN, BREITE_ZEILENHINWEIS, HOEHE_ABSTAND_LISTE, HOEHE_TRENNER_LISTE, HOEHE_ZEILE_ZULETZT, ICON_GROSS, ICON_KACHEL, ICON_KLEIN, ICON_KNOPF_GROSS, ICON_LISTE, ICON_NORMAL, PADDING_BACKSTAGE_KNOPF, PADDING_BACKSTAGE_ZURUECK, PADDING_LINKS_BACKSTAGE_LISTE, PADDING_NAVIGATION_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RAND_BACKSTAGE_SEITE, RAND_FUSS_BACKSTAGE, RAND_FUSS_RECHTS, RAND_KEIN, RAND_KOPF_LINKS, RAND_LISTENKOPF, RAND_ZEILE, RAND_ZEILE_BACKSTAGE, RAND_ZULETZT_ZEILE, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT, SCHRIFT_UEBERSCHRIFT_KLEIN
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, ABSTAND_GROSS, ABSTAND_KEIN, ABSTAND_KLEIN, ABSTAND_MITTEL, ABSTAND_SPALTE, ABSTAND_BLOCK, ABSTAND_NORMAL, BREITE_FELD_ORT, BREITE_NAMENSFELD, BREITE_NAVIGATION_BACKSTAGE, BREITE_NAVIGATION_OPTIONEN, BREITE_ZEILENHINWEIS, HOEHE_ABSTAND_LISTE, HOEHE_KNOPF, HOEHE_TRENNER_LISTE, HOEHE_ZEILE_ZULETZT, ICON_GROSS, ICON_KACHEL, ICON_KLEIN, ICON_KNOPF_GROSS, ICON_LISTE, ICON_NORMAL, PADDING_BACKSTAGE_KNOPF, PADDING_BACKSTAGE_ZURUECK, PADDING_LINKS_BACKSTAGE_LISTE, PADDING_NAVIGATION_EINTRAG, RADIUS_FELD, RADIUS_KLEIN, RAND_BACKSTAGE_SEITE, RAND_FUSS_BACKSTAGE, RAND_FUSS_RECHTS, RAND_KEIN, RAND_KOPF_LINKS, RAND_LISTENKOPF, RAND_ZEILE, RAND_ZEILE_BACKSTAGE, RAND_ZULETZT_ZEILE, SCHRIFT_LISTE, SCHRIFT_UEBERSCHRIFT, SCHRIFT_UEBERSCHRIFT_KLEIN
 from vcl.oberflaeche.widgets.dialoge.optionen import OptionenAnsicht
 from vcl.oberflaeche.widgets.seitenleisten.vorlagen import VorlagenGalerie
 from .backstage_start_anschluss import BackstageStartBaustein
@@ -86,6 +87,60 @@ ART, PFEIL = Qt.UserRole + 1, Qt.UserRole + 2
 class Backstage(BackstageStartBaustein, QWidget):
     """Ansicht „Datei“ mit ihren Seiten."""
     schliessen = Signal()
+    nimmt_fenster_auf = True                                         # Zusatzfenster aus Seiten der Datei-Ansicht kommen hierher (``leiste_fuer``)
+
+    def zusatz_ausfuehren(self, d: QDialog) -> bool:
+        """Ein Zusatzfenster aus einer Seite der Datei-Ansicht zeigen und warten (wie ``d.exec()``). Kommt es aus einer Seite, deren Fenster
+        Unterseiten werden (``fenster_als_unterseite``, zum Beispiel „Seite einrichten“ aus „Drucken“), steht es da wie jede Unterseite: oben
+        der Pfeil mit seinem Namen zurück zur Seite, von der man kam, darunter sein Inhalt und direkt darunter seine Knopfzeile. Ein Fenster
+        aus dieser Unterseite legt sich als weitere Unterseite darüber. Sonst geht es wie bisher als Fenster auf."""
+        el = d.parentWidget()
+        while el is not None and not getattr(el, "fenster_als_unterseite", False):
+            el = el.parentWidget()
+        if el is None:
+            return QDialog.exec(d) == QDialog.Accepted
+        vorher = self.stapel.currentWidget()
+        d.setWindowFlags(Qt.Widget); d.setModal(False)
+        if d.layout() is not None:
+            d.layout().setContentsMargins(*RAND_KEIN)                     # den Rand gibt die Seite vor
+        for z in d.findChildren(Knopfzeile):
+            for k in z.findChildren(QPushButton):
+                k.setFixedHeight(HOEHE_KNOPF)                            # EINE Knopfhöhe auf den Seiten der Datei-Ansicht (``dashboard_regeln``); sonst schneidet die Zeile sie ab
+        seite, v = self._seite(d.windowTitle(), d.reject)
+        seite.fenster_als_unterseite = True
+        v.addWidget(d); v.addStretch(1)                                  # das Fenster in seiner Höhe: die Knopfzeile steht direkt unter dem Inhalt
+        self._unterfenster.append((d, seite))
+        self.stapel.addWidget(seite); self.stapel.setCurrentWidget(seite)
+        schleife, ergebnis = QEventLoop(), []
+
+        def verlassen(_i: int) -> None:
+            """Eine andere Seite ist gewählt (Menü, neues Öffnen der Datei-Ansicht): wie „Abbrechen“."""
+            if self.stapel.currentWidget() not in [s for _d, s in self._unterfenster]:
+                d.reject()
+
+        def beendet(r: int) -> None:
+            """Fenster zu: zurück zur Seite, von der man kam, Unterseite räumen, Warten beenden."""
+            if ergebnis:
+                return
+            ergebnis.append(r)
+            self.stapel.currentChanged.disconnect(verlassen)
+            self._unterfenster.remove((d, seite))
+            d.setParent(None)                                            # der Aufrufer liest danach noch Werte aus dem Fenster
+            if self.stapel.currentWidget() is seite and self.stapel.indexOf(vorher) >= 0:
+                self.stapel.setCurrentWidget(vorher)
+            self.stapel.removeWidget(seite); seite.deleteLater()
+            schleife.quit()
+        d.finished.connect(beendet)
+        self.stapel.currentChanged.connect(verlassen)
+        d.show(); d.setFocus(Qt.OtherFocusReason); d.focusNextChild()
+        schleife.exec()
+        return bool(ergebnis) and ergebnis[0] == QDialog.Accepted
+
+    def hideEvent(self, e) -> None:
+        """Die Datei-Ansicht geht zu: offene Fenster wie mit „Abbrechen“ schließen, das oberste zuerst."""
+        for d, _seite in reversed(list(self._unterfenster)):
+            d.reject()
+        super().hideEvent(e)
 
     def __init__(self, fenster):
         """Baut Backstage auf."""
@@ -133,6 +188,7 @@ class Backstage(BackstageStartBaustein, QWidget):
         self.liste.itemActivated.connect(self._aktiviert)
         self.seiten: dict[str, QWidget] = {}
         self._herkunft: dict[str, str] = {}                          # Unterseite → die Seite, von der man zu ihr kam (Ziel ihres Pfeils)
+        self._unterfenster: list[tuple[QDialog, QWidget]] = []       # offene Fenster als Unterseiten (Fenster, Seite), das oberste zuletzt
         QShortcut(QKeySequence(Qt.Key_Escape), self, activated=self._verlassen)
         self._frischen_sich_selbst = True
 
@@ -210,7 +266,11 @@ class Backstage(BackstageStartBaustein, QWidget):
 
     def _verlassen(self) -> None:
         """Pfeil, „Fertig“ und Esc der Optionen: zurück, wo man sie betreten hat. Aus dem Dashboard ins Dashboard, sonst schließt sich die
-        Dateiansicht und der Editor des Fensters (Writer, PDF, Präsentation) ist wieder da; Esc auf anderen Seiten schließt die Dateiansicht."""
+        Dateiansicht und der Editor des Fensters (Writer, PDF, Präsentation) ist wieder da; Esc auf anderen Seiten schließt die Dateiansicht.
+        Ist ein Fenster als Unterseite offen, bricht Esc es ab (zurück zur Seite, von der man kam)."""
+        if self._unterfenster:
+            self._unterfenster[-1][0].reject()
+            return
         if self._von_start and self.stapel.currentWidget() is self.seiten.get("optionen"):
             self._zeigen("start")
         else:
@@ -448,7 +508,7 @@ class Backstage(BackstageStartBaustein, QWidget):
         drucken.clicked.connect(lambda: (self.schliessen.emit(), self.w.drucke_nach_wahl(t, ph._ansicht.ergebnis())))
         ph._ansicht.geaendert.connect(lambda: drucken.setEnabled(ph._ansicht.gueltig()))
         fuss.addWidget(hilfe); fuss.addStretch(1); fuss.addWidget(drucken)
-        v.addLayout(fuss)
+        ph._ansicht.fuss_anfuegen(fuss)
 
     def _schuetzen(self):
         """Seite Dokument schützen."""

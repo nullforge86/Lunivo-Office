@@ -2,7 +2,7 @@
 
 ``stil_bild_org(nr, groesse)``  Kachel des Formenstils ``nr`` (``SA.STILE``: Flach, Einfach, Hell, Kräftig, 3D)
 ``stile_galerie_org(b)``        die fünf Kacheln im Band samt Popup (Aufbau wie ``diagramm_stile_galerie``); ``GALERIEN`` meldet sie als ``smartartStile``
-``smartart_stile_klappe(b)``    das Popup, auch neben dem SmartArt im Dokument: die Stile groß, darunter die Farbserien als Punkte
+``smartart_stile_klappe(b)``    das Popup, auch neben dem SmartArt im Dokument (dort kompakt, im Band groß): die Stile, darunter die Farbserien als Punkte
 Befehl bleibt ``smartartStil`` (``vcl/oberflaeche/fenster/befehle/kontextreiter/smartarttools.py``); gerechnet wird hier nichts.
 """
 from __future__ import annotations
@@ -67,10 +67,11 @@ def _zeichner(nr: int, toene: Sequence[str] | None):
     return lambda p, r: p.drawPixmap(r.topLeft(), stil_bild_org(nr, r.size().toSize(), toene))
 
 
-def smartart_stile_klappe(b) -> RasterAuswahl:
-    """Die SmartArt-Formenstile als Klappe mit Einheitsmaß (Band „SmartArt-Design“ und Schnellleiste am SmartArt) wie in der Vorlage: die fünf
-    Stile als große Kacheln, darunter die Farbserien als Punkte. Ein Punkt färbt die Kacheln um, ein Klick auf einen Stil setzt den Stil und die
-    gewählte Farbserie. Beim Öffnen zeigt die Klappe Stil und Farbserie des markierten SmartArt."""
+def smartart_stile_klappe(b, gross: bool = False) -> RasterAuswahl:
+    """Die SmartArt-Formenstile als Klappe (Band „SmartArt-Design“ und Schnellleiste am SmartArt) wie in der Vorlage: die fünf Stile als
+    Kacheln, darunter die Farbserien als Punkte. Ein Punkt färbt die Kacheln um, ein Klick auf einen Stil setzt den Stil und die gewählte
+    Farbserie. Beim Öffnen zeigt die Klappe Stil und Farbserie des markierten SmartArt. Neben dem SmartArt kompakt im Einheitsmaß;
+    ``gross``: die Klappe des Bandes mit großen Kacheln (``GROESSE_SMARTART_STIL_POPUP``)."""
     kat = katalog()
     serien = list(kat.farben.items())
     zustand: dict = {"stil": 1, "serie": None}                                   # erst ein Klick auf einen Punkt ändert die Farbserie
@@ -101,11 +102,12 @@ def smartart_stile_klappe(b) -> RasterAuswahl:
     auffrischen()
     m.aboutToShow.connect(auffrischen)
     m.gewaehlt.connect(lambda k: b.smartartStil(None, int(k), zustand["serie"]))
-    m.einheitsmass()
+    if not gross:
+        m.einheitsmass()
     return m
 
 
 def stile_galerie_org(b) -> dict:
     """Kacheln der Organigrammstile; der Pfeil öffnet die Klappe mit den Farbpunkten."""
     return {"kacheln": [(name, stil_bild_org(i), lambda i=i: b.smartartStil(None, i)) for i, name in enumerate(katalog().stile)],
-            "menue": smartart_stile_klappe(b), "name": "SmartArt-Stile"}
+            "menue": smartart_stile_klappe(b, gross=True), "name": "SmartArt-Stile"}

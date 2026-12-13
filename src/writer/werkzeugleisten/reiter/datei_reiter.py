@@ -1,4 +1,4 @@
-"""Reiter „Datei“ (die Backstage-Ansicht ersetzt das Band; die Gruppen bleiben als Vorlage für Menüs und Symbolleisten)."""
+"""Reiter „Datei“ (die Backstage-Ansicht ersetzt das Band; die Gruppen bleiben als Vorlage für Menüs)."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.reiter.baustein import k as _k

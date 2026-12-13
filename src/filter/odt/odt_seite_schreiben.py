@@ -11,10 +11,13 @@ from filter.rtf import ausrichtung_seite
 from filter.odt.odt_basis import _NS, _mm, frei_rahmen as _frei_rahmen, frei_stil as _frei_stil
 from core.dokument.kopf_fusszeilen import ohne_tabstopp_marken
 from filter.odt.odt_kopflinie import linie_attribute
+import filter.odt.odt_genko as GK
 from filter.odt.odt_tabstopp import stopp_xml
 
 _AUSRICHTUNG = {"left": "start", "center": "center", "right": "end", "justify": "justify"}
 ODF_ZAHL = {"dezimal": "1", "klein": "a", "gross": "A", "roem_klein": "i", "roem_gross": "I"}       # Zahlenart der Seitenzahl
+# Textrichtung des Fließtexts → ``style:writing-mode``; was ODF nicht unterscheidet, steht zusätzlich in ``lunivo:textrichtung``
+ODF_SCHREIBRICHTUNG = {"senkrecht_rl": "tb-rl", "senkrecht_lr": "tb-lr", "dreh90": "tb-rl", "dreh270": "bt-lr", "asiatisch270": "lr-tb"}
 _FELDER = ("{PAGE}", "{PAGES}")
 _FELD_XML = {"{PAGE}": '<text:page-number text:select-page="current">1</text:page-number>', "{PAGES}": "<text:page-count>1</text:page-count>"}
 _BILD_ORTE = ("kopf", "fuss", "kopf1", "fuss1")
@@ -132,15 +135,21 @@ def _master_teile(page: PageSettings, rahmen: dict[str, str], art: tuple, aktiv:
     return teile
 
 
+def _schreibrichtung(page: PageSettings) -> str:
+    """Die Textrichtung des Fließtexts als Attribute von ``style:page-layout-properties``; waagerecht leer."""
+    wert = ODF_SCHREIBRICHTUNG.get(page.textrichtung)
+    return f' style:writing-mode="{wert}" lunivo:textrichtung="{page.textrichtung}"' if wert else ""
+
+
 def _seitenlayout(page: PageSettings, rand_oben: float, rand_unten: float, kopf_stil: str, fuss_stil: str) -> str:
-    """Seitenlayout (Maße, Ränder, Hintergrund) als XML."""
+    """Seitenlayout (Maße, Ränder, Hintergrund, Textrichtung, Textraster für Genko) als XML."""
     hintergrund = f' fo:background-color="{escape(page.color)}"' if page.color else ""
     return (f'<style:page-layout style:name="LunivoSeite">'
             f'<style:page-layout-properties fo:page-width="{_mm(page.width_mm)}" fo:page-height="{_mm(page.height_mm)}" '
             f'style:print-orientation="{"landscape" if page.landscape else "portrait"}" '
             f'fo:margin-top="{_mm(rand_oben)}" fo:margin-bottom="{_mm(rand_unten)}" '
             f'fo:margin-left="{_mm(page.margin_left_mm)}" fo:margin-right="{_mm(page.margin_right_mm)}"{hintergrund}'
-            f' style:num-format="{ODF_ZAHL.get(page.seiten_format, "1")}"/>'
+            f' style:num-format="{ODF_ZAHL.get(page.seiten_format, "1")}"{_schreibrichtung(page)}{GK.attribute(page)}/>'
             f"{kopf_stil}{fuss_stil}</style:page-layout>")
 
 

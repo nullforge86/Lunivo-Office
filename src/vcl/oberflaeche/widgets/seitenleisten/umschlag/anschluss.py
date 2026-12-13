@@ -16,3 +16,7 @@ class SeitenleisteUmschlag:
             self.stapel.addWidget(self._umschlag)
         self.zeige_bereich(self.stapel.indexOf(self._umschlag))
         self._umschlag.empfaenger.setFocus()
+
+    def umschlag_vorn(self) -> bool:
+        """Steht die Seite „Umschläge“ gerade vorn?"""
+        return self._umschlag is not None and self.stapel.currentWidget() is self._umschlag

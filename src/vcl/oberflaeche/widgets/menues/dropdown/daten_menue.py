@@ -1,7 +1,8 @@
 """Menüs aus Daten: Die Zeilen (Art, Textstichwort, Symbol, Aktion, Zustand) stehen in ``ressourcen/daten/*.json``, was eine Aktion tut und
 welchen Zustand sie zeigt, meldet die Funktion über den ``MenueAnschluss``. Aussehen und Bau liegen allein hier und in ``MenueListe``.
 
-Zeilenarten: ``trenner``, ``eintrag``, ``schalter``, ``wahl`` (Haken beim gewählten Wert), ``untermenue``, ``liste`` (Zeilen aus dem Zustand)."""
+Zeilenarten: ``trenner``, ``eintrag``, ``schalter``, ``wahl`` (Haken beim gewählten Wert), ``untermenue``, ``liste`` (Zeilen aus dem Zustand),
+``zahl`` (Eintrag mit Zahlfeld; der Zustand meldet Wert, kleinsten, größten und übersprungenen Wert)."""
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
@@ -62,6 +63,13 @@ def _wahl(menue, zeile, anschluss) -> None:
     menue.eintrag(_t(zeile["text"]), lambda: anschluss.aktionen[zeile["aktion"]](wert), haken=anschluss.zustaende[zeile["zustand"]]() == wert)
 
 
+def _zahl(menue, zeile, anschluss) -> None:
+    """Eintrag mit Zahlfeld einfügen; ``muster``: Textstichwort der Beschriftung des Werts mit ``{0}``."""
+    wert, von, bis, ohne = anschluss.zustaende[zeile["zustand"]]()
+    menue.zahl(_t(zeile["text"]), wert, von, bis, anschluss.aktionen[zeile["aktion"]], symbol=_bild(zeile),
+               muster=_t(zeile["muster"]) if zeile.get("muster") else "{0}", ohne=ohne, aktiv=_aktiv(zeile, anschluss))
+
+
 def _untermenue(menue, zeile, anschluss) -> None:
     """Untermenü einfügen."""
     menue_aus_daten(menue.untermenue(_t(zeile["text"]), _bild(zeile), _aktiv(zeile, anschluss)), zeile["unter"], anschluss)
@@ -76,4 +84,4 @@ def _liste(menue, zeile, anschluss) -> None:
         menue.eintrag(_t(zeile["leer"]), aktiv=False)
 
 
-_BAUER = {"trenner": _trenner, "eintrag": _eintrag, "schalter": _schalter, "wahl": _wahl, "untermenue": _untermenue, "liste": _liste}
+_BAUER = {"trenner": _trenner, "eintrag": _eintrag, "schalter": _schalter, "wahl": _wahl, "untermenue": _untermenue, "liste": _liste, "zahl": _zahl}

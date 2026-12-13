@@ -27,6 +27,9 @@ _HIGHLIGHT = {"yellow": "#ffff00", "green": "#00ff00", "cyan": "#00ffff", "magen
               "darkCyan": "#008080", "darkGreen": "#008000", "darkMagenta": "#800080", "darkRed": "#800000", "darkYellow": "#808000", "darkGray": "#808080",
               "lightGray": "#c0c0c0", "black": "#000000", "white": "#ffffff"}
 _ZAHLENART = {"decimal": "dezimal", "lowerLetter": "klein", "upperLetter": "gross", "lowerRoman": "roem_klein", "upperRoman": "roem_gross"}
+# ``w:textDirection`` des Abschnitts (Übergangsnamen und die strengen Namen aus ECMA-376) → Textrichtung des Fließtexts
+_TEXTRICHTUNG = {"lrTb": "waagerecht", "tb": "waagerecht", "tbRl": "senkrecht_rl", "rl": "senkrecht_rl", "tbLrV": "senkrecht_lr", "lrV": "senkrecht_lr",
+                 "tbRlV": "dreh90", "rlV": "dreh90", "btLr": "dreh270", "lr": "dreh270", "lrTbV": "asiatisch270", "tbV": "asiatisch270"}
 _PUNKT = {"•": "disc", "·": "disc", "◦": "circle", "o": "circle", "○": "circle", "▪": "square", "■": "square", "§": "square", "": "disc", "": "disc"}
 _PLATZHALTER = "①②③④⑤⑥⑦⑧⑨"
 _BILDER = {"png", "jpeg", "gif", "bmp", "tiff", "emf", "wmf", "svg", "webp"}

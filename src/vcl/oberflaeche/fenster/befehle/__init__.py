@@ -9,7 +9,6 @@ from .datei import DateiBefehle
 from .einfuegen_objekte import EinfuegenObjektBefehle
 from .ki import KIBefehle
 from .pruefen import PruefenBefehle
-from .serien import SerienBefehle
 from .text import TextBefehle
 from .text_absatz import ZEILENABSTAENDE
 from .textzeichen_aktionen import TextZeichenAktionen
@@ -28,7 +27,7 @@ from .kontext import KontextBefehle
 from .smartart_knoten_zustand import SmartArtKnotenZustand
 from .smartarttools import SmartArtToolsBefehle
 
-__all__ = ["FreiMenue", "farbfeld", "DateiBefehle", "EinfuegenObjektBefehle", "KIBefehle", "PruefenBefehle", "SerienBefehle", "TextBefehle", "ZEILENABSTAENDE",
+__all__ = ["FreiMenue", "farbfeld", "DateiBefehle", "EinfuegenObjektBefehle", "KIBefehle", "PruefenBefehle", "TextBefehle", "ZEILENABSTAENDE",
            "TextZeichenAktionen", "TextZeichenDialoge", "TextZeichenKlappen", "TextZeichenZustaende", "PruefenAktionen", "PruefenFormular", "PruefenSendungen",
            "PruefenVergleich", "PruefenZustaende", "BildToolsBefehle", "DiagrammToolsBefehle", "FormToolsBefehle", "KontextBefehle", "SmartArtKnotenZustand",
            "SmartArtToolsBefehle"]

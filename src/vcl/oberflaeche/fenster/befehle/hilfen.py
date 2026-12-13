@@ -12,10 +12,9 @@ class FreiMenue:
 
     @staticmethod
     def formstile(cmd):
-        """Menü der Formstile für freie Objekte: dieselbe Klappe wie neben der Form im Dokument (Stile einer Themenfarbe, darunter die Farbpunkte)."""
-        m = F.frei_formstile_menue(None, None, lambda: cmd.ed, True)
-        m.einheitsmass()
-        return m
+        """Menü der Formstile für freie Objekte: derselbe Inhalt wie neben der Form im Dokument (Stile einer Themenfarbe, darunter die Farbpunkte),
+        im Band aber groß – ohne das kompakte Einheitsmaß des Dokuments."""
+        return F.frei_formstile_menue(None, None, lambda: cmd.ed, True)
 
     @staticmethod
     def fuell(cmd):

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import dataclasses
 
-from core.dokument.abschnitte import PageSettings
+from core.dokument.abschnitte import PageSettings, TEXTRICHTUNGEN, ZEILENNUMMERN_NEU
 
 from core.dokument import ABSCHNITT_BEGINN, Absatz, Abschnitt, Position
 from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
@@ -83,10 +83,39 @@ class AbschnittTeil:
         self._beruehrt(absatz.id)
         return absatz.id
 
+    @schritt("Abschnitt hinzufügen", "abschnitt")
+    def abschnitt_anhaengen(self, index: int, beginn: str = "naechste") -> int:
+        """Stellt hinter den Abschnitt ``index`` einen neuen mit einem leeren Absatz und dessen Seiteneinrichtung; der Text bleibt, wo er ist.
+        Die Schreibmarke steht im neuen Abschnitt. Gibt seinen Index zurück."""
+        if beginn not in ABSCHNITT_BEGINN:
+            raise BearbeitungsFehler(f"Unbekannter Abschnittsbeginn: {beginn}")
+        vorn = self._abschnitt(index)
+        absatz = Absatz(self._id())
+        self._liste(self.dokument.abschnitte, index + 1, 0, [Abschnitt(self._id(), [absatz], vorn.seite.copy(), beginn)])
+        self._beruehrt(absatz.id)
+        self._setze(Position(absatz.id))
+        return index + 1
+
     @schritt("Abschnittswechsel entfernen", "abschnitt")
     def abschnitt_entfernen(self, index: int, behalte: str = "vorher") -> None:
         """Hebt den Wechsel vor dem Abschnitt ``index`` auf: Sein Text gehört danach zum Abschnitt davor. ``behalte`` bestimmt,
-        wessen Seiteneinrichtung gilt (``vorher`` oder ``nachher``)."""
+        wessen Seiteneinrichtung und Name gelten (``vorher`` oder ``nachher``)."""
+        self._wechsel_aufheben(index, behalte)
+
+    @schritt("Abschnitte zusammenführen", "abschnitt")
+    def abschnitte_zusammenfuehren(self, index: int, ziel: int) -> int:
+        """Führt den Abschnitt ``index`` mit dem Abschnitt ``ziel`` zusammen; Abschnitte dazwischen gehen mit auf. Es gelten Seiteneinrichtung
+        und Name des Ziels, der Beginn des vorderen. Gibt den Index des zusammengeführten Abschnitts zurück."""
+        self._abschnitt(index), self._abschnitt(ziel)
+        if index == ziel:
+            raise BearbeitungsFehler("Ein Abschnitt lässt sich nicht mit sich selbst zusammenführen")
+        vorn, hinten = sorted((index, ziel))
+        for k in range(hinten, vorn, -1):
+            self._wechsel_aufheben(k, "vorher" if ziel == vorn else "nachher")
+        return vorn
+
+    def _wechsel_aufheben(self, index: int, behalte: str) -> None:
+        """Den Wechsel vor dem Abschnitt ``index`` aufheben (siehe ``abschnitt_entfernen``)."""
         if index < 1:
             raise BearbeitungsFehler("Vor dem ersten Abschnitt gibt es keinen Wechsel")
         hinten, vorn = self._abschnitt(index), self._abschnitt(index - 1)
@@ -94,9 +123,15 @@ class AbschnittTeil:
             raise BearbeitungsFehler(f"Unbekannte Angabe: {behalte}")
         if behalte == "nachher":
             self._attr(vorn, "seite", hinten.seite)
+            self._attr(vorn, "name", hinten.name)
         self._beruehrt(*(b.id for b in hinten.bloecke))
         self._liste(vorn.bloecke, len(vorn.bloecke), 0, hinten.bloecke)
         self._liste(self.dokument.abschnitte, index, 1)
+
+    @schritt("Abschnitt umbenennen", "abschnitt")
+    def abschnitt_umbenennen(self, index: int, name: str) -> None:
+        """Dem Abschnitt einen Namen geben; leer: unbenannt."""
+        self._attr(self._abschnitt(index), "name", name.strip())
 
     @schritt("Abschnittsbeginn", "abschnitt")
     def abschnitt_beginn_setzen(self, index: int, beginn: str) -> None:
@@ -126,6 +161,12 @@ class AbschnittTeil:
                 raise BearbeitungsFehler("Die Ränder lassen keinen Platz für Text")
             if int(neu.spalten) < 1:
                 raise BearbeitungsFehler("Eine Seite hat mindestens eine Spalte")
+            if neu.textrichtung not in TEXTRICHTUNGEN:
+                raise BearbeitungsFehler(f"Unbekannte Textrichtung: {neu.textrichtung}")
+            if neu.zeilennummern_neu not in ZEILENNUMMERN_NEU:
+                raise BearbeitungsFehler(f"Unbekannter Neubeginn der Zeilennummern: {neu.zeilennummern_neu}")
+            if int(neu.zeilennummern_start) < 1 or int(neu.zeilennummern_intervall) < 1 or neu.zeilennummern_abstand_mm < 0:
+                raise BearbeitungsFehler("Zeilennummern brauchen Startwert und Zählintervall ab 1 und einen Abstand ab 0")
             if neu != abschnitt.seite:
                 self._attr(abschnitt, "seite", neu)
 

@@ -1,6 +1,7 @@
 """Leerzustand des KI-Chats: Symbol, Text „Ihr KI-Assistent für Dokumente“ und darunter die Vorschläge (Chips) passend zu Markierung und Dokument.
 
-Ein Klick auf einen Chip meldet die Anweisung (``gewaehlt``) — der Chat füllt damit das Eingabefeld, gesendet wird erst mit „Senden“. Die Chips kommen aus
+Ein Klick auf einen Chip meldet die Anweisung (``gewaehlt``) — der Chat füllt damit das Eingabefeld, gesendet wird erst mit „Senden“. Der Chip
+„Text übersetzen“ öffnet stattdessen die Übersetzungsansicht (``uebersetzen``). Die Chips kommen aus
 ``ki.chat_vorschlaege`` und ``dienst.kontext()``; ``neu_aufbauen`` wird bei ``kontextGeaendert``/``geaendert`` gerufen."""
 from __future__ import annotations
 
@@ -19,11 +20,14 @@ from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_label
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 TEXT = "Ihr KI-Assistent für Dokumente"
+UEBERSETZEN = "uebersetzen"                                     # dieser Chip öffnet die Übersetzungsansicht statt einer Anweisung
+UEBERSETZEN_HINWEIS = "Öffnet die Übersetzung: ansehen, vergleichen oder die Markierung ersetzen."
 
 
 class ChatLeerzustand(QWidget):
     """Anzeige des leeren Chats."""
     gewaehlt = Signal(str)
+    uebersetzen = Signal()
 
     def __init__(self, dienst):
         """Baut ChatLeerzustand auf."""
@@ -66,5 +70,9 @@ class ChatLeerzustand(QWidget):
             b.setCursor(Qt.PointingHandCursor)
             if e.hinweis:                                       # klickbar bleibt jeder Chip (füllt das Eingabefeld); der Hinweis sagt nur, worauf er wirkt
                 b.setToolTip(e.hinweis + "\n\n" + e.anweisung[:200])
-            b.clicked.connect(lambda _=False, a=e.anweisung: self.gewaehlt.emit(a))
+            if e.id == UEBERSETZEN:
+                b.setToolTip((e.hinweis + "\n\n" if e.hinweis else "") + UEBERSETZEN_HINWEIS)
+                b.clicked.connect(lambda _=False: self.uebersetzen.emit())
+            else:
+                b.clicked.connect(lambda _=False, a=e.anweisung: self.gewaehlt.emit(a))
             self._fluss.addWidget(b)

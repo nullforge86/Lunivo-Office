@@ -8,7 +8,6 @@ from PySide6.QtWidgets import QStackedWidget, QTabBar, QToolButton, QWidget
 from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.oberflaeche.widgets.bausteine.felder import UeberlaufLeiste
 import vcl.oberflaeche.widgets.bausteine.symbole as symbole
-from vcl.oberflaeche.widgets.bausteine.rahmen import kopf_symbolfarbe
 from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, ICON_NORMAL, RAND_DOKUMENTREITER
 
 
@@ -34,7 +33,7 @@ class DocTabs(QObject):
         self.leiste.setObjectName("dokLeiste")
         h = _reihe("leiste", self.leiste)
         h.addWidget(self.bar)
-        plus = werkzeugknopf("standard", symbol="plus", symbolfarbe=kopf_symbolfarbe(), tooltip="Neues Dokument (Strg+N)", aktion=self.newRequested.emit)
+        plus = werkzeugknopf("standard", symbol="plus", tooltip="Neues Dokument (Strg+N)", aktion=self.newRequested.emit)
         h.addWidget(plus)
         h.addStretch(1)
         self.bar.platz = lambda: self.leiste.width() - h.contentsMargins().left() - h.contentsMargins().right() - plus.sizeHint().width() - 2 * h.spacing()

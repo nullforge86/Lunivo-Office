@@ -105,7 +105,6 @@ core.text.zahlformat
 
 core.tabellen.modell.tabelle_einfuegen core.objekte.wordart.wordart_galerie core.korrektur.woerterbuecher.pruefung_hilfen core.korrektur.sprache.klangpruefung
 core.korrektur.grammatik.satzbau core.korrektur.grammatik.zusammenschreibung core.korrektur.rechtschreibung.pruefung
-framework.serienbriefe.datenquellen.serienquelle
 """.split())
 
 # Schnittstellen, die noch ``object`` oder fehlende Typangaben enthalten (die Editor-Fassade gibt dort noch Objekte des Kerns weiter). Auch diese Liste darf nur

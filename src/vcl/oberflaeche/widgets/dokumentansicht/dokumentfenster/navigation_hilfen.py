@@ -14,7 +14,7 @@ from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_STUFE, HOEHE_TEX
 from writer.anbindung import kommentar_farbe
 
 
-SEITEN = ("suche", "kommentare", "ueberschriften", "aenderungen", "noten", "vorlesen")
+SEITEN = ("suche", "kommentare", "ueberschriften", "abschnitte", "lesezeichen", "aenderungen", "noten", "vorlesen")
 
 
 def _datum(iso: str) -> str:

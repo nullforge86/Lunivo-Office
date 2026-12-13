@@ -1,7 +1,6 @@
 """Dialoge zum Anpassen der Oberfläche."""
 from __future__ import annotations
 from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf
-from vcl.oberflaeche.widgets.bausteine.interaktion import option_option as option
 from vcl.oberflaeche.widgets.bausteine.zustaende import spalte as _spalte
 import json
 from PySide6.QtCore import Qt
@@ -11,7 +10,7 @@ from writer.hauptfenster import reiterplan as plan
 from vcl.oberflaeche.widgets.bausteine.abstaende import HOEHE_LISTE_KNOEPFE, HOEHE_LISTE_REITER, ICON_GROSS
 from vcl.oberflaeche.widgets.bausteine.rahmen import fussleiste
 from vcl.oberflaeche.widgets.bausteine.zustaende import FlussLayout
-from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, UmbruchSchalter
+from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.dialoge.optionen_seiten import erklaer_satz, lade_json, IMMER
 from vcl.oberflaeche.widgets.ribbon.band import STANDARD_VERSTECKT
@@ -92,28 +91,3 @@ class SchnellzugriffDialog(PanelFaehig, QDialog):
                     if self.liste.item(i).checkState() == Qt.Checked]
         self.settings.set("ui/schnellzugriff", json.dumps(gewaehlt))
         self.accept()
-
-
-class OberflaecheDialog(PanelFaehig, QDialog):
-    """Dialog zur Wahl der Oberflächenart."""
-    def __init__(self, parent, settings):
-        """Baut OberflaecheDialog auf."""
-        super().__init__(parent)
-        self.setWindowTitle("Benutzeroberfläche")
-        v = _spalte("standard", self)
-        inhalt = QWidget(); g = FormularGitter(inhalt)
-        g.breit(erklaer_satz("Wie sollen die Befehle angeordnet sein?"))
-        self.reg = option("standard", "Register (Menüband mit Reitern)")
-        self.sym = option("standard", "Symbolleisten (zwei Zeilen mit Knöpfen)")
-        (self.sym if settings.get("ui/oberflaeche", "register") == "symbolleisten" else self.reg).setChecked(True)
-        wahl = FlussLayout(6); wahl.addWidget(self.reg); wahl.addWidget(self.sym)
-        g.breit(wahl)
-        self.menue = UmbruchSchalter("Menüleiste zusätzlich anzeigen")
-        self.menue.setChecked(settings.get_bool("ui/menueleiste", False))
-        g.breit(self.menue)
-        v.addWidget(inhalt)
-        fussleiste(self, v)
-
-    def wahl(self) -> str:
-        """Gewählte Oberfläche."""
-        return "symbolleisten" if self.sym.isChecked() else "register"

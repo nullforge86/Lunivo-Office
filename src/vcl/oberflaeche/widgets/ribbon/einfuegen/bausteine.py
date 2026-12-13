@@ -1,4 +1,4 @@
-"""Einfügen ▸ Schnellbausteine: AutoText-Liste, AutoText hinzufügen und das Fenster „Felder“."""
+"""Einfügen ▸ Schnellbausteine: AutoText-Liste, AutoText hinzufügen, das Fenster „Felder“ und die Textbausteine."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
@@ -11,7 +11,8 @@ import writer.referenzwerkzeuge.steuerung as RW
 class EinfuegenBausteine:
     """Befehle „Bausteine“ des Reiters „Einfügen“."""
     def menue_schnellbausteineKlappe(self):
-        """Schnellbausteine wie in der Vorlage: Datum und Uhrzeit …, Formulare ▸, AutoText-Liste ▸ und Felder …"""
+        """Schnellbausteine wie in der Vorlage: Datum und Uhrzeit …, Formulare ▸, AutoText-Liste ▸ und Felder …; darunter die Textbausteine:
+        Schnellbaustein einfügen (F3) und Textbausteine verwalten …"""
         m = MenueListe()
         m.eintrag("Datum und Uhrzeit …", self.datumUhrzeit, symbol=self._sym("datumuhrzeit"))
         formulare = m.untermenue("Formulare", self._sym("formfeld"))
@@ -29,11 +30,14 @@ class EinfuegenBausteine:
         liste = m.untermenue("AutoText-Liste", self._sym("baustein"))
         liste.aboutToShow.connect(lambda: (liste.clear(), self._bausteine_fuellen(liste)))
         m.eintrag("Felder …", self.felder, symbol=self._sym("feld"))
+        m.addSeparator()
+        m.eintrag("Schnellbaustein einfügen", self.schnellbaustein, symbol=self._sym("baustein"), kuerzel="F3")
+        m.eintrag("Textbausteine verwalten …", self.textbaustein)
         return m
 
     def _bausteine_fuellen(self, m) -> None:
         """AutoText-Liste wie in der Vorlage: die vier Seitenzahl-Texte, dann die eigenen und mitgelieferten Bausteine, zuletzt
-        „AutoText hinzufügen …“ (nur mit Markierung)."""
+        „AutoText hinzufügen …“ (nur mit Markierung); „Textbausteine verwalten …“ steht im Menü darüber."""
         for name, teile in self.AUTOTEXTE_SEITE:
             m.eintrag(name, lambda teile=teile: self._autotext_seite(teile))
         for titel, liste in (("Eigene", laden()), ("Standard", standard_aus_bausteine())):
@@ -46,7 +50,6 @@ class EinfuegenBausteine:
         m.addSeparator()
         m.eintrag("AutoText hinzufügen …", self.autotextHinzufuegen, symbol=self._sym("baustein"),
                   aktiv=bool(self.ed and self.ed.hat_auswahl()))
-        m.eintrag("Textbausteine verwalten …", self.textbaustein)
 
     def _autotext_seite(self, teile) -> None:
         """AutoText einfügen."""
@@ -81,7 +84,6 @@ class EinfuegenBausteine:
         import re
         t = self.w.current_tab()
         kontext = F.kontext_sammeln(self.ed, self.w.settings.get("benutzer/name", ""), getattr(t, "path", "") or "")
-        kontext["serienfelder"] = list((getattr(t, "serie", None) or {}).get("spalten", []))
         d = FelderDialog(self.w, kontext)
         if not d.exec():
             return

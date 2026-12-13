@@ -20,9 +20,34 @@ def inhaltsverzeichnis_fuell():
     return unveraenderlich(_fw.INHALTSVERZEICHNIS_FUELL)
 
 
+def inhaltsverzeichnis_ebenen():
+    """Liefert kleinste und größte Gliederungsebene des Inhaltsverzeichnisses als unveränderlichen Wert der darunterliegenden Schicht."""
+    return unveraenderlich(_fw.INHALTSVERZEICHNIS_EBENEN)
+
+
 def inhaltsverzeichnis_vorgabe():
     """Liefert inhaltsverzeichnis vorgabe als unveränderlichen Wert der darunterliegenden Schicht."""
     return unveraenderlich(_fw.INHALTSVERZEICHNIS_VORGABE)
+
+
+def stichwortverzeichnis_vorgabe():
+    """Liefert die Vorgabe der Einstellungen des Stichwortverzeichnisses als unveränderlichen Wert der darunterliegenden Schicht."""
+    return unveraenderlich(_fw.STICHWORTVERZEICHNIS_VORGABE)
+
+
+def stichwortverzeichnis_typen():
+    """Liefert die Typen des Stichwortverzeichnisses (eingezogen, fortlaufend) als unveränderlichen Wert der darunterliegenden Schicht."""
+    return unveraenderlich(_fw.STICHWORTVERZEICHNIS_TYPEN)
+
+
+def stichwortverzeichnis_sprachen():
+    """Liefert die Sprachen des Stichwortverzeichnisses als unveränderlichen Wert der darunterliegenden Schicht."""
+    return unveraenderlich(_fw.STICHWORTVERZEICHNIS_SPRACHEN)
+
+
+def stichwortverzeichnis_spalten():
+    """Liefert kleinste und größte Spaltenzahl des Stichwortverzeichnisses als unveränderlichen Wert der darunterliegenden Schicht."""
+    return unveraenderlich(_fw.STICHWORTVERZEICHNIS_SPALTEN)
 
 
 def nummerierungsformate():

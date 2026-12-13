@@ -26,7 +26,7 @@ TITEL_AENDERUNG = "Änderung der KI"
 TITEL_VORHER, TITEL_NACHHER = "Vorher", "Nachher"
 TEXT_SCHLIESSEN, TEXT_EINFUEGEN, TEXT_ERSETZEN, TEXT_KOPIEREN = "Schließen", "Einfügen", "Ersetzen", "Nachher-Text kopieren"
 TEXT_REZENSION = "Als Rezension"
-TIPP_REZENSION = "Als nachverfolgte Änderungen eintragen – danach im Reiter „Überprüfen“ einzeln annehmen oder ablehnen"
+TIPP_REZENSION = "Als nachverfolgte Änderungen eintragen – danach in der Schreibhilfe unter „Änderungen“ einzeln annehmen oder ablehnen"
 HAUPTKNOPF = "optFertig"                                   # Objektname des gefüllten Hauptknopfs, siehe ``vcl/oberflaeche/widgets/bausteine/rahmen/thema.py``
 TEXT_ANTWORT_WEG = "Diese Antwort steht nicht mehr im Gespräch."
 

@@ -17,6 +17,11 @@ PAPER_MM = {
     "Legal": (215.9, 355.6),
 }
 
+# Textrichtung des Fließtexts (Seitenlayout ▸ Textrichtung), dieselben Schlüssel wie beim Text in Objekten
+TEXTRICHTUNGEN = ("waagerecht", "senkrecht_rl", "senkrecht_lr", "dreh90", "dreh270", "asiatisch270")
+# Neubeginn der Zeilennummern (Seitenlayout ▸ Zeilennummern): fortlaufend, auf jeder Seite, in jedem Abschnitt
+ZEILENNUMMERN_NEU = ("", "seite", "abschnitt")
+
 
 @dataclass
 class HeaderFooter:
@@ -64,7 +69,11 @@ class PageSettings:
     border: dict | None = None           # {"farbe": Farbe.SCHWARZ, "breite_pt": 1.0, "art": Linienart (vcl/oberflaeche/rendering/formen/flaechen/linie.py), "abstand_mm": 8.0, "seiten": "tblr"}
     watermark: dict | None = None        # {"text": …, "farbe": "#c0c0c0", "winkel": -45, "groesse_pt": 80}
     zeilennummern: bool = False
-    zeilennummern_neu: str = ""          # "" fortlaufend, "seite" auf jeder Seite neu (siehe core/layout/drucklayout/ausgabe/seite/seitenrenderer.py)
+    zeilennummern_neu: str = ""          # ``ZEILENNUMMERN_NEU``: "" fortlaufend, "seite" auf jeder Seite neu, "abschnitt" in jedem Abschnitt neu
+    zeilennummern_start: int = 1         # Nummer der ersten Zeile (und nach jedem Neubeginn)
+    zeilennummern_intervall: int = 1     # Zählintervall: nur jede so vielte Nummer erscheint (gezählt wird jede Zeile)
+    zeilennummern_abstand_mm: float = 0.0     # Abstand der Nummern zum Text; 0 = automatisch
+    zeilennummern_leere_verstecken: bool = False   # leere Zeilen bekommen keine Nummer und zählen nicht (Ergebnis.zeilennummern)
     diff_first: bool = False                 # „Erste Seite anders“
     first_header: HeaderFooter = field(default_factory=HeaderFooter)
     first_footer: HeaderFooter = field(default_factory=HeaderFooter)
@@ -88,6 +97,35 @@ class PageSettings:
     kapitel_ebene: int = 0                   # Kapitelnummer voranstellen: Nummer der letzten Überschrift dieser Ebene (0 = nein)
     kapitel_trenner: str = "-"
     docx_roh: list = field(default_factory=list)   # unbekannte Eigenschaften des DOCX-Abschnitts (``w:sectPr``) als XML-Texte; bleiben beim Speichern erhalten (``filter/docx/docx_erhalt.py``)
+    # Genko (Seitenlayout ▸ Genko-Einstellung): {"zeilen": 20, "zeichen": 20, "art": "raster" | "unterstreichen" | "rahmen", "farbe": "#rrggbb" (leer =
+    # automatisch), "asiat": bool, "haengend": bool}; None = aus. Jedes Zeichen steht in einem Kästchen, jede Zeile in einer Rasterzeile.
+    genko: dict | None = None
+    # Textrichtung des Fließtexts (``TEXTRICHTUNGEN``): gesetzt wird wie beim Text in Objekten — „dreh270“ gegen den Uhrzeigersinn, die übrigen
+    # nicht waagerechten Richtungen mit ihm; „senkrecht_lr“ reiht die Zeilen von links nach rechts. Kopf- und Fußzeilen bleiben waagerecht.
+    textrichtung: str = "waagerecht"
+
+    @property
+    def drehung(self) -> int:
+        """Um wie viel Grad (im Uhrzeigersinn) der Fließtext gedreht steht: 0, 90 oder 270."""
+        if self.textrichtung in ("", "waagerecht"):
+            return 0
+        return 270 if self.textrichtung == "dreh270" else 90
+
+    def satzseite(self) -> "PageSettings":
+        """Das Blatt, auf dem der Fließtext gesetzt wird: bei gedrehter Textrichtung das gedrehte Blatt (Breite und Höhe getauscht, die Ränder
+        mitgedreht, sodass die Textfläche dieselbe bleibt), sonst die Einrichtung selbst. ``core/layout/drucklayout/grundlagen/drehung.py`` legt
+        den Satz danach aufs echte Blatt."""
+        grad = self.drehung
+        if not grad:
+            return self
+        neu = self.copy()
+        neu.width_mm, neu.height_mm, neu.textrichtung = self.height_mm, self.width_mm, "waagerecht"
+        o, u, l, r = self.margin_top_mm, self.margin_bottom_mm, self.margin_left_mm, self.margin_right_mm
+        if grad == 90:                                     # oben im Satz ist rechts auf dem Blatt, links im Satz ist oben
+            neu.margin_top_mm, neu.margin_left_mm, neu.margin_right_mm, neu.margin_bottom_mm = r, o, u, l
+        else:                                              # 270: oben im Satz ist links auf dem Blatt, links im Satz ist unten
+            neu.margin_top_mm, neu.margin_left_mm, neu.margin_right_mm, neu.margin_bottom_mm = l, u, o, r
+        return neu
 
     @property
     def landscape(self) -> bool:
@@ -125,6 +163,16 @@ class PageSettings:
         return umbruchraster(mm_to_px(self.height_mm - self.margin_top_mm - self.margin_bottom_mm))
 
     ZEILE_KOPF_PX = 16.0                       # Höhe einer Zeile in Kopf-/Fußzeile (Schrift 11 pt mit Zeilenabstand)
+    GENKO_STANDARD = 20                        # Zeilen und Zeichen je Zeile, wenn das Genko-Wörterbuch keine nennt (Vorlage 20 x 20)
+
+    def genko_raster_px(self) -> tuple[float, float] | None:
+        """Das Genko-Raster der Textfläche: (Breite eines Kästchens, Höhe einer Rasterzeile) in Bildpunkten; ``None`` ohne Genko.
+        Die einzige Stelle, die das Raster berechnet (Textsatz, Bildschirm, Druck, PDF)."""
+        if not self.genko:
+            return None
+        zeilen = max(1, int(self.genko.get("zeilen") or self.GENKO_STANDARD))
+        zeichen = max(1, int(self.genko.get("zeichen") or self.GENKO_STANDARD))
+        return self.content_width_px / zeichen, self.content_height_px / zeilen
 
     def kopf_fuss_art(self, blatt: int, nummer: int) -> str:
         """Welche Kopf-/Fußzeile ein Blatt trägt: "first" (Blatt 1 bei „Erste Seite anders“), "even" (gerade angezeigte Seitenzahl bei
@@ -166,6 +214,7 @@ class PageSettings:
         return dataclasses.replace(
             self, header=self.header.kopie(), footer=self.footer.kopie(),
             border=dict(self.border) if self.border else None, watermark=dict(self.watermark) if self.watermark else None,
+            genko=dict(self.genko) if self.genko else None,
             first_header=self.first_header.kopie(),
             first_footer=self.first_footer.kopie(),
             even_header=self.even_header.kopie(),

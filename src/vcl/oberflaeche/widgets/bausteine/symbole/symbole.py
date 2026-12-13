@@ -6,7 +6,7 @@ import os
 import re
 import tempfile
 from system import pfade as paths
-from vcl.oberflaeche.widgets.bausteine.farben import Farbe, mint_aktiv
+from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 
 from PySide6.QtCore import QByteArray, QRectF, Qt
 from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPalette, QPixmap
@@ -217,17 +217,13 @@ def icon(name: str, px: int = 20, farbe: str | None = None) -> QIcon:
     if QColor(normal).lightness() > 128:                 # dunkler Hintergrund: Symbole fast weiß, damit man sie gut erkennt
         normal = Farbe.SYMBOL_HELL
     off = pal.color(QPalette.Disabled, QPalette.ButtonText).name()
-    if not farbe and not mint_aktiv():                   # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
+    if not farbe:                                        # Symbole ohne Hybrid-Entsprechung: Strichsymbol in der Konturfarbe der Hybrid-Familie
         normal = SYMBOL_STRICH_HELL if QApplication.palette().color(QPalette.Window).lightness() < 128 else SYMBOL_STRICH_DUNKEL
-    if farbe:                                            # feste Farbe, z. B. dunkle Symbole auf dem grünen Kopf im Thema Mint
-        normal, off = farbe, Farbe.SYMBOL_AUS_AKZENT   # ausgegraut: gedämpftes Grün, bleibt auf dem Hellgrün sichtbar
+    if farbe:                                            # feste Farbe
+        normal, off = farbe, Farbe.SYMBOL_AUS_AKZENT
     ic = QIcon()
     ic.addPixmap(symbol_pixmap(name, normal, px), QIcon.Normal)
     ic.addPixmap(symbol_pixmap(name, off, px), QIcon.Disabled)
-    if mint_aktiv() and not farbe:                        # Mint: eingeschaltet = hellgrüner Grund, darauf immer dunkle Symbole
-        dunkel = symbol_pixmap(name, Farbe.AUF_AKZENT, px)
-        for modus in (QIcon.Normal, QIcon.Active, QIcon.Selected):
-            ic.addPixmap(dunkel, modus, QIcon.On)
     return ic
 
 
@@ -256,16 +252,6 @@ def icon_aus_pfad(pfad: str, px: int = 20) -> QIcon:
         pm = QPixmap.fromImage(img)
         pm.setDevicePixelRatio(2)
         ic.addPixmap(pm, modus)
-    if mint_aktiv():                                      # Mint: eingeschaltet = hellgrüner Grund, darauf dunkle Symbole
-        img = QImage(px * 2, px * 2, QImage.Format_ARGB32_Premultiplied)
-        img.fill(Qt.transparent)
-        p = QPainter(img)
-        QSvgRenderer(QByteArray(_svg(pfad, Farbe.AUF_AKZENT))).render(p, QRectF(0, 0, px * 2, px * 2))
-        p.end()
-        pm = QPixmap.fromImage(img)
-        pm.setDevicePixelRatio(2)
-        for modus in (QIcon.Normal, QIcon.Active, QIcon.Selected):
-            ic.addPixmap(pm, modus, QIcon.On)
     return ic
 
 

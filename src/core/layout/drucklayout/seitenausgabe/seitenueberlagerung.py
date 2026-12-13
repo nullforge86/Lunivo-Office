@@ -10,6 +10,7 @@ from core.layout.drucklayout.ausgabe import zeichne_auswahl, zeichne_cursor, zei
 from core.layout.drucklayout.ausgabe import Style, rgba
 from core.layout.drucklayout.ausgabe import zeichne_linie
 from core.layout.drucklayout.ausgabe import RasterZiel
+from core.layout.drucklayout.grundlagen import gedreht_zeichnen
 
 DURCHSICHTIG = (0, 0, 0, 0)
 TREFFER_FARBE = (255, 214, 0, 110)
@@ -68,7 +69,8 @@ def _hilfen(b, erg, i: int, u: Ueberlagerung) -> None:
                 b.draw_rect(p.rect, Style(color=papier, width=0, filled=True))
     if u.zeilenfokus and u.marke is not None and u.marke[0] == i:
         r = u.marke[1]
-        b.draw_rect(Rect(links, r.y, breite, r.height), Style(color=(255, 214, 0, 45), width=0, filled=True))
+        band = Rect(r.x, oben, r.width, hoehe) if erg.seiten[i].drehung else Rect(links, r.y, breite, r.height)    # gedreht: die Zeile steht senkrecht
+        b.draw_rect(band, Style(color=(255, 214, 0, 45), width=0, filled=True))
 
 
 def rendere_ueberlagerung(engine, erg, i: int, u: Ueberlagerung, massstab: float):
@@ -77,14 +79,17 @@ def rendere_ueberlagerung(engine, erg, i: int, u: Ueberlagerung, massstab: float
     z = RasterZiel(engine, mm_to_px(einr.width_mm), mm_to_px(einr.height_mm), massstab, DURCHSICHTIG)
     if any(u.formatzeichen):
         zeichne_formatzeichen(z, erg, i, *u.formatzeichen)
-    for art, r, farbe in u.markup:
+    grad = erg.seiten[i].drehung                                         # gedrehter Fließtext: Linien laufen mit der Zeile
+    for art, flaeche, farbe in u.markup:
         if art == "kommentar":
-            z.draw_rect(r, Style(color=farbe, width=0, filled=True))
-        else:
+            z.draw_rect(flaeche, Style(color=farbe, width=0, filled=True))
+            continue
+        with gedreht_zeichnen(z, flaeche, grad) as r:
             y = r.bottom - 2 if art == "unter" else r.y + r.height * 0.55
             z.draw_line(Point(r.x, y), Point(r.right, y), Style(color=farbe, width=1.2))
-    for r, farbe in u.wellen:
-        zeichne_linie(z, farbe, 0.8, "wellig", r.x, r.bottom - 1.5, r.right, r.bottom - 1.5, 96.0 / 72.0)
+    for flaeche, farbe in u.wellen:
+        with gedreht_zeichnen(z, flaeche, grad) as r:
+            zeichne_linie(z, farbe, 0.8, "wellig", r.x, r.bottom - 1.5, r.right, r.bottom - 1.5, 96.0 / 72.0)
     zeichne_auswahl(z, u.treffer, TREFFER_FARBE)
     zeichne_auswahl(z, u.flaechen, u.auswahlfarbe)
     _hilfen(z, erg, i, u)

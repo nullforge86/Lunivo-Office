@@ -11,6 +11,7 @@ RADIUS_CHIP = 11     # Auswahl-Chip, grüner Schalter-Chip
 ICON_KLEIN = 14      # Aufklapp-Pfeile
 ICON_NORMAL = 16     # Symbol in Panel-Knöpfen
 ICON_GROSS = 18      # große Symbole
+SYMBOL_RASTERFAKTOR = 2   # gezeichnete Symbole in doppelter Auflösung rastern: bei Bildschirmskalierung (z. B. 120 %) scharf statt hochgezogen
 
 # Eckenradien (Fortsetzung)
 RADIUS_MARKE = 3
@@ -137,6 +138,7 @@ RAND_BOX_KOMPAKT = (8, 6, 8, 6)   # kompakte Box
 RAND_DIALOG_KI = (12, 12, 12, 8)   # Seite Name und KI
 RAND_ERWEITERUNG_KARTE = (12, 10, 14, 10)   # Karte der Erweiterungen
 RAND_FUSS_BACKSTAGE = (14, 8, 14, 12)   # Fußzeile der Backstage
+RAND_DRUCK_STEUERUNG = (RAND_FUSS_BACKSTAGE[0], 0, RAND_FUSS_BACKSTAGE[2], 0)   # Steuerspalte des Druckmenüs: dieselben Seitenkanten wie Blattnavigation und Knopfzeile
 RAND_FUSS_RECHTS = (24, 10, 24, 14)   # Fuß rechts (Backstage)
 RAND_GITTER = (4, 4, 4, 4)   # Gitter mit kleinem Rand
 RAND_HILFE_DIALOG = (24, 22, 24, 18)   # Hilfedialog
@@ -270,7 +272,6 @@ BREITE_GALERIE_HINWEIS_MIN = 120   # Mindestbreite des Hinweistexts am Fuß der 
 BREITE_MASSFELD_BAND = 64   # Maßfeld im Band
 BREITE_RANDFELD_BAND = 72   # Randfeld im Band
 BREITE_DRUCKVORSCHAU_SYMBOLKNOPF = 32   # Symbolknopf der Druckvorschau
-BREITE_LEISTENKNOPF_MIN = 28   # Mindestbreite der Knöpfe in Symbolleisten
 BREITE_KOPFDROPDOWN = 64   # Mindestbreite des Kopf-Auswahlknopfs
 BREITE_ZOOMANZEIGE = 52   # Zoomanzeige in der Statusleiste
 BREITE_MEHRKNOPF = 16   # Mehr-Knopf der Bandgruppe
@@ -365,7 +366,7 @@ GROESSE_VERLAUF_KACHEL = (34, 24)   # Verlaufskachel
 GROESSE_TEXTUR_MUSTER_KACHEL = (30, 30)   # Textur- und Musterkachel
 GROESSE_MUSTER_KACHEL = (18, 18)   # Musterkachel der Füllvorgaben
 GROESSE_FUELLVORGABE_KACHEL = (16, 16)   # Füllvorgabe-Kachel
-GROESSE_GALERIE_KACHEL = (78, 56)   # Kachel der Galerieauswahl
+GROESSE_GALERIE_KACHEL = (121, 45)   # Kachel der Galerieauswahl (Name in der Schrift der Vorlage, Maß wie WPS)
 GROESSE_VORGABEMENUE_RAND = (10, 8)   # Zuschlag zur Kachel des Voreinstellungsmenüs
 GROESSE_FENSTER_STAPEL = (830, 670)   # Größe des Fensterstapels
 GROESSE_FORMLINIE_KACHEL = (26, 22)   # Linienkachel im Formenmenü
@@ -382,22 +383,22 @@ GROESSE_OBJEKTKLAPPE = (280, 480)   # Einheitsmaß jeder Klappe der Schnellleist
 SPALTEN_SCHNELLLAYOUT_KLAPPE = 4   # Schnelllayouts je Zeile in der Klappe mit Einheitsmaß
 SPALTEN_FORMSTIL_KLAPPE = 2   # Formstile je Zeile in der Klappe mit Einheitsmaß: die sechs Stile einer Themenfarbe als große Kacheln wie in der Vorlage
 SPALTEN_DIAGRAMM_FARBPUNKTE = 6   # Farbpunkte je Zeile unter den Diagrammstilen: die zwölf Farbschemata in zwei Zeilen
-SPALTEN_WORDART_KLAPPE = 5   # WordArt-Vorlagen je Zeile in der Klappe mit Einheitsmaß: die fünfzehn Vorlagen in drei vollen Zeilen
+SPALTEN_WORDART_KLAPPE = 5   # WordArt-Vorlagen je Zeile in der Klappe des Bandes: die fünfzehn Vorlagen in drei vollen Zeilen
 SPALTEN_SMARTART_KLAPPE = 3   # SmartArt-Formenstile je Zeile in der Klappe mit Einheitsmaß: die fünf Stile in zwei Zeilen
 SPALTEN_SMARTART_FARBPUNKTE = 7   # Farbpunkte je Zeile unter den SmartArt-Stilen: oben Design- und mehrfarbige Serien, unten die Themenfarben
-GROESSE_WORDART_KLAPPE_KACHEL = (48, 64)   # Seitenverhältnis der WordArt-Kachel in der Klappe (hoch wie das „A“; die Breite füllt die Zeile)
+GROESSE_WORDART_KLAPPE_KACHEL = (57, 76)   # WordArt-Kachel in der Klappe des Bandes: hoch wie das „A“; fünf füllen dieselbe Breite wie die Diagrammstile (rund 350 px)
 PT_WORDART_KACHEL = 80   # Schriftgröße, in der das „A“ einer WordArt-Kachel gezeichnet und dann auf die Kachel verkleinert wird
-GROESSE_FORMSTIL_KLAPPE_KACHEL = (72, 32)   # Seitenverhältnis der Formstil-Kachel in der Klappe mit Einheitsmaß (flach wie in der Vorlage; die Breite füllt die Zeile)
+GROESSE_FORMSTIL_KLAPPE_KACHEL = (162, 72)   # Formstil-Kachel in der Klappe des Bandes: etwa anderthalbmal so groß wie im Dokument, nicht wuchtiger; flach wie in der Vorlage; in der Klappe mit Einheitsmaß im Dokument zählt nur das Seitenverhältnis (die Breite füllt die Zeile)
 GROESSE_LINIENVORGABE_KACHEL = (100, 26)   # Linienvorgabe-Kachel
 GROESSE_LISTENSTIL_KACHEL = (144, 102)   # Listenstil-Kachel
 GROESSE_RAHMENKANTEN_MIN = (60, 44)   # Mindestgröße der Rahmenkanten-Vorschau
-GROESSE_SMARTART_STIL_POPUP = (70, 48)   # Stilkachel im Popup
+GROESSE_SMARTART_STIL_POPUP = (105, 72)   # SmartArt-Stilkachel in der Klappe des Bandes: etwa anderthalbmal so groß wie im Dokument; in der Klappe mit Einheitsmaß im Dokument zählt nur das Seitenverhältnis
 GROESSE_STILKACHEL_RAND = (14, 12)   # Zuschlag zur Stilkachel im Popup
 GROESSE_KOPFDROPDOWN_WUNSCH = (88, 30)   # Wunschgröße des Kopf-Auswahlknopfs
 GROESSE_RAHMENKANTEN_WUNSCH = (220, 160)   # Wunschgröße der Rahmenkanten-Vorschau
 GROESSE_DIAGRAMMSTIL_KACHEL = (88, 56)   # Diagrammstil-Kachel
 GROESSE_SMARTART_STIL_GALERIE = (56, 34)   # Stilkachel der SmartArt-Galerie
-GROESSE_DIAGRAMMSTIL_POPUP = (136, 80)   # Stilkachel im Diagramm-Popup
+GROESSE_DIAGRAMMSTIL_POPUP = (102, 60)   # Stilkachel der Diagrammstil-Klappe im Band: etwa anderthalbmal so groß wie im Dokument (dort füllen die Kacheln das Einheitsmaß, es zählt nur das Seitenverhältnis)
 DIAGRAMMTABELLE_RUHE_MS = 500            # so lange nach der letzten Änderung der Tabellendatei wartet Lunivo, bevor es sie einliest (Speichern in mehreren Schritten)
 SPALTEN_DIAGRAMMSTIL = 3               # so viele Stilkacheln stehen im Diagramm-Popup nebeneinander (wie in der Vorlage; dann rollt nichts)
 GROESSE_SMARTART_STIL_MENUE = (46, 40)   # Stilkachel im SmartArt-Menü
@@ -499,7 +500,6 @@ ABSTAND_SEITENBILDER = 16   # Seitenbilder
 PADDING_ABSCHNITTSBAND = '5px 8px'   # Titelband eines Abschnitts
 PADDING_SCHALTER_CHIP = '3px 12px'   # Schalter-Chip
 PADDING_PLAKETTE = '3px'   # Plakette (Badge) im Startbereich
-PADDING_GALERIE_TITEL = '0 2px'   # Titel der Galerieauswahl
 PADDING_GRUPPENTITEL = '0 8px 0 0'   # Titel der Gruppenrahmen im Zusatzpanel
 PADDING_HANDBUCH_NAVIGATION = '6px 4px'   # Navigationsliste des Handbuchs
 PADDING_HILFE_CHIP = '3px 10px'   # Chip im Hilfe-Auswahldialog
@@ -689,6 +689,13 @@ ICON_ZAHLFELD = 16                # Symbol vor dem Zahlfeld
 # Vorschau im Fenster „Inhaltsverzeichnis“
 SCHRIFT_VORSCHAU_VERZEICHNIS = 13   # Pixelgröße der gemalten Beispielzeilen
 
+# Verzeichnisvorschau (Baustein) und Meldung nach „Automatisch markieren“
+EINZUG_VORSCHAU_VERZEICHNIS = 10    # Einzug je Ebene der gemalten Beispielzeilen
+ABSTAND_VORSCHAU_VERZEICHNIS = 6    # Abstand zwischen den gemalten Beispielzeilen und -spalten
+INDEX_HINWEIS_MS = 6000             # Dauer der Meldung nach „Automatisch markieren“ in der Statusleiste
+VERZEICHNIS_HINWEIS_MS = 6000       # Dauer der Meldung „keine Überschriften“ nach dem Fenster „Inhaltsverzeichnis“
+HOEHE_VORSCHAU_VERZEICHNIS = 250    # Baustein „Verzeichnisvorschau“: Höhe des Blatts mit den Beispielzeilen
+
 # Zeichenstile: Stiftbreiten und Eckenradien für Vorschauen, Bildchen und Griffe (Werte exakt wie bisher an den Stellen; fast gleiche Werte stehen
 # bewusst getrennt – Kandidaten zum Vereinheitlichen: 1,2 / 1,3 / 1,4 / 1,5 sowie 2 / 3 / 4 / 5)
 QWIDGETSIZE_MAX = 16777215          # größte Breite/Höhe, die Qt kennt (hebt eine gesetzte Obergrenze auf)
@@ -776,6 +783,11 @@ BANDSTIL_SPALTENBREITE, BANDSTIL_ZUGABE_BREIT, BANDSTIL_ZUGABE_HOCH = 85, 4, 2
 KACHEL_SEITENVERHAELTNIS = (3, 4)    # Höhe zu Breite der Kacheln im Einfügen-Fenster
 EINFUEGEN_TYP_ZEILEN, EINFUEGEN_LISTE_ZEILEN = 5, 9
 SONDERZEICHEN_ZELLEN_REIHEN, SONDERZEICHEN_SONDER_ZEILEN, SONDERZEICHEN_KOPF_ZEILEN = 5, 12, 8
+SONDERZEICHEN_ZELLEN_SPALTEN = 8          # Fenster „Symbol“: Wunschbreite des Zeichenrasters in Zellen
+SONDERZEICHEN_BILDSPALTE = 56             # Bildspalte der Liste „Sonderzeichen“
+SONDERZEICHEN_SYMBOLSPALTE_MIN, SONDERZEICHEN_SYMBOLSPALTE_ANTEIL = 60, 0.45   # Spalte „Benutzerdefinierte Symbole“: kleinste Breite, Anteil an der Liste
+GEWICHTE_SONDERZEICHEN_CODE = (1, 2)      # „Zeichencode“ und „Von“ nebeneinander
+SYMBOLKLAPPE_SPALTEN, GROESSE_SYMBOLKLAPPE_KACHEL = 12, (24, 24)   # Klappe „Symbol“: Kacheln je Zeile und Kachelgröße
 SUCHEN_KNOPF_ZUGABE, SUCHEN_ELEMENTE_ZUGABE = 2, 8
 # Kopf- und Fußzeile direkt auf dem Blatt bearbeiten (Felder über dem Kopf- und Fußbereich)
 KOPFFUSS_FELD_HOEHE_MM = 10          # Höhe des Textfeldes
@@ -802,6 +814,13 @@ DECKBLATT_SPALTEN = 4                # Seitenbilder je Zeile der Deckblatt-Galer
 DECKBLATT_KACHEL = (130, 184)        # Seitenbild eines Deckblatts in der Galerie (Breite, Höhe)
 DECKBLATT_GALERIE_HOEHE = 640        # ab dieser Höhe rollt die Deckblatt-Galerie (einschließlich ihrer Fußzeile)
 WASSERZEICHEN_GALERIE_HOEHE = 620    # ab dieser Höhe rollt die Wasserzeichen-Galerie, damit sie unter dem Band aufklappt
+HOEHE_SEITENKLAPPE_ZEILE = 52        # Zeile der Klappen „Ränder“, „Ausrichtung“, „Größe“, „Spalten“ und „Textrichtung“: überall gleich hoch, damit das Blattbild überall gleich groß ist
+BREITE_SEITENKLAPPE_BILD = 44        # Feld des Blattbilds links in diesen Zeilen (quadratisch: Hoch- und Querformat gleich groß)
+BREITE_SEITENKLAPPE_RAENDER, BREITE_SEITENKLAPPE_GROESSE, BREITE_SEITENKLAPPE_SCHMAL = 320, 240, 170   # Zeilenbreite: „Ränder“, „Größe“, „Ausrichtung“ und „Spalten“
+BREITE_SEITENKLAPPE_TEXTRICHTUNG = 330   # Zeilenbreite der Klappe „Textrichtung“ (lange Namen)
+ZEILENTAKT_SEITENBILDCHEN = 4        # Abstand der angedeuteten Textzeilen im Blattbild dieser Klappen
+LUECKE_SPALTEN_SEITENBILDCHEN = 3    # Lücke zwischen den Textspalten im Blattbild der Klappe „Spalten“
+ANTEIL_KLAPPE_UMSCHLAGBILDCHEN = 0.5 # Spitze der Verschlussklappe im Umschlagbild der Klappe „Größe“ (Anteil der Höhe)
 KOPFFUSS_BILD_HOEHE_MM = 12          # größte Höhe eines Bildes beim Einfügen in Kopf- oder Fußzeile (danach frei veränderbar)
 
 # Feinschliff der Oberfläche: Flächen als Karten, Reiter als Pillen, weiche Knöpfe, Blattschatten, Lineale an der Seite
@@ -878,3 +897,21 @@ RAND_FENSTERPUNKTE = (12, 0, 8, 0)           # Rand der Punktgruppe in der Dokum
 ZEICHEN_FENSTERPUNKT = 3                     # halbe Länge des Zeichens im Punkt beim Darüberfahren
 STIFT_FENSTERPUNKT = 1.4                     # Strichbreite dieses Zeichens
 BREITE_FENSTERKANTE = 6                      # Breite des Streifens am Fensterrand, an dem die Größe gezogen wird
+
+# Genko-Einstellung (Seitenlayout ▸ Seitengestaltung)
+GENKO_VORSCHAU_KAESTCHEN = 6                 # Kästchen über die kurze Blattseite im Vorschaubild (die Vorlage zeigt ein schematisches Raster)
+GROESSE_GENKO_VORSCHAU = (282, 146)          # Vorschaufläche rechts neben Formatvorlage, Raster und Farbe (Breite, Höhe)
+GROESSE_GENKO_AUSRICHTUNG = (44, 44)         # Bild der Kacheln „Hochformat“ und „Querformat“
+BREITE_GENKO_DIALOG = 760                    # Fensterbreite wie in der Vorlage: Beschriftungen stehen links neben ihren Feldern
+
+# Fenster „Zeilennummer-Optionen“ (Seitenlayout ▸ Zeilennummern)
+BREITE_ZEILENNUMMERN_DIALOG = 560            # Fensterbreite wie in der Vorlage: Beginnen mit und Zählintervall stehen nebeneinander
+GROESSE_ABSCHNITT_BILDCHEN = (150, 212)      # Seitenbild im Abschnittsbereich der linken Leiste wie in der Vorlage: höchstens so breit und hoch (px)
+
+# Fenster „Textrichtung ändern“ (Seitenlayout ▸ Textrichtung)
+GROESSE_TEXTRICHTUNG_BREIT = (236, 36)       # Bild der breiten Kacheln „Horizontal“ und „Asiatische Zeichen um 270 Grad drehen“
+GROESSE_TEXTRICHTUNG_HOCH = (44, 84)         # Bild der vier hohen Kacheln (gedreht und senkrecht) in der Reihe dazwischen
+GROESSE_TEXTRICHTUNG_VORSCHAU = (170, 150)   # Vorschaufläche rechts neben der Ausrichtung (Breite, Höhe)
+SCHRIFT_TEXTRICHTUNG_MUSTER_PX = 15          # Mustertext in den Kacheln und in der Vorschau
+TEXTRICHTUNG_VORSCHAU_ZEILEN = 4             # Zeilen (senkrecht: Spalten) fortlaufenden Mustertextes in der Vorschau
+VIERTELDREHUNG = 90                          # Grad einer Vierteldrehung (gedrehter Mustertext)

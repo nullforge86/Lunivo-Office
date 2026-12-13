@@ -1,4 +1,4 @@
-"""Band „Überprüfen“: Aktionen der Schreibhilfe und der Ansicht (Wörter zählen, Rechtschreibung, Wellen, Vorhersage, Autokorrektur, Zeilenfokus, Lesemodus, Thesaurus, Prüfsprache)."""
+"""Aktionen der Schreibhilfe und der Ansicht (Wörter zählen, Rechtschreibung, Wellen, Vorhersage, Autokorrektur, Zeilenfokus, Lesemodus, Thesaurus, Prüfsprache)."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.dialoge.dokument import EingabeFenster

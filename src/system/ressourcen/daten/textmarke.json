@@ -1,0 +1,57 @@
+{
+  "textmarke": {
+    "titel": "textmarke.titel",
+    "zeilenfelder": {
+      "name": {
+        "name": "textmarke.name",
+        "form": "frei",
+        "platzhalter": "textmarke.platzhalter"
+      }
+    },
+    "listen": {
+      "liste": {
+        "name": "textmarke.liste",
+        "hoehe": "mittel"
+      }
+    },
+    "knoepfe": {
+      "hinzufuegen": {
+        "form": "standard",
+        "text": "textmarke.hinzufuegen",
+        "aktion": "hinzufuegen"
+      },
+      "loeschen": {
+        "form": "standard",
+        "text": "textmarke.loeschen",
+        "aktion": "loeschen"
+      },
+      "gehe": {
+        "form": "standard",
+        "text": "textmarke.gehe",
+        "aktion": "gehe"
+      }
+    },
+    "meldungen": {
+      "titel": "textmarke.titel",
+      "ungueltig": "textmarke.ungueltig",
+      "keine_stelle": "textmarke.keine_stelle"
+    },
+    "aufbau": [
+      {
+        "breit": "name"
+      },
+      {
+        "breit": "liste"
+      },
+      {
+        "breit": "hinzufuegen"
+      },
+      {
+        "breit": "loeschen"
+      },
+      {
+        "breit": "gehe"
+      }
+    ]
+  }
+}

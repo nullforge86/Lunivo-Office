@@ -35,8 +35,7 @@ def formstile_galerie(b) -> dict:
     for z, s in BAND_STILE:
         pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
         kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda z=z, s=s: b.formStilRaster(None, z, s)))
-    m = formstile_menue(None, lambda: b.ed, True)                     # dieselbe Klappe wie neben der Form im Dokument
-    m.einheitsmass()
+    m = formstile_menue(None, lambda: b.ed, True)                     # derselbe Inhalt wie neben der Form im Dokument, im Band aber groß (ohne Einheitsmaß)
     return {"kacheln": kacheln, "menue": m, "name": "Formstile"}
 
 

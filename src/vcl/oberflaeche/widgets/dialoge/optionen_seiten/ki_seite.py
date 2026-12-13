@@ -6,6 +6,7 @@ from __future__ import annotations
 from PySide6.QtCore import QUrl
 from PySide6.QtGui import QDesktopServices
 from PySide6.QtWidgets import QApplication, QComboBox, QLabel, QLineEdit, QMessageBox, QWidget
+import shiboken6
 
 from vcl.oberflaeche.widgets.bausteine.farben import rolle as _rolle
 from vcl.oberflaeche.widgets.bausteine.interaktion import zeilenfeld
@@ -44,9 +45,14 @@ class KiSeite:
         self.verbrauch_bauen()
         self.alles_neu(); self.schluessel_stand()
         verbindung = self.w.ki.geaendert.connect(lambda: (self.aufgaben_fuellen(), self.modell_fuellen(), self.anbieter_fuellen()))
-        self.p.destroyed.connect(lambda *_: self.w.ki.geaendert.disconnect(verbindung))       # sonst greift die Verbindung nach dem Schließen der Seite auf gelöschte Felder
+        self.p.destroyed.connect(lambda *_: self.trennen(verbindung))       # sonst greift die Verbindung nach dem Schließen der Seite auf gelöschte Felder
         self.p.abschluss()
         return self.p
+
+    def trennen(self, verbindung) -> None:
+        """Verbindung zum KI-Dienst lösen. Ist der Dienst schon abgebaut (Programmende: er ist das ältere Kind des Fensters), hat Qt sie bereits selbst gelöst."""
+        if shiboken6.isValid(self.w.ki):
+            self.w.ki.geaendert.disconnect(verbindung)
 
     # ---- Modelle je Aufgabe ----
     def standard_name(self) -> str:

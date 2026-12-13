@@ -1,9 +1,9 @@
 """Zeichenraster: aus dem früheren Modul „sonderzeichen“ herausgelöst."""
 from __future__ import annotations
 from PySide6.QtCore import QRect, QSize, Qt, Signal
-from PySide6.QtGui import QFont, QPainter, QPen
+from PySide6.QtGui import QFont, QPainter
 from PySide6.QtWidgets import QApplication, QSizePolicy, QWidget
-from vcl.oberflaeche.widgets.bausteine.abstaende import SCHRIFT_SONDERZEICHEN_PX
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, RADIUS_KLEIN, SCHRIFT_SONDERZEICHEN_PX, SONDERZEICHEN_ZELLEN_SPALTEN
 from vcl.oberflaeche.widgets.dialoge.einfuegen.sonderzeichen_hilfen import ZELLE
 
 
@@ -54,7 +54,7 @@ class Zeichenraster(QWidget):
 
     def sizeHint(self) -> QSize:
         """Bevorzugte Größe."""
-        return QSize(ZELLE * 8 + 1, self.heightForWidth(ZELLE * 8))
+        return QSize(ZELLE * SONDERZEICHEN_ZELLEN_SPALTEN + 1, self.heightForWidth(ZELLE * SONDERZEICHEN_ZELLEN_SPALTEN))
 
     def minimumSizeHint(self) -> QSize:
         """Kleinste sinnvolle Größe."""
@@ -66,16 +66,17 @@ class Zeichenraster(QWidget):
         return QRect((i % sp) * ZELLE, (i // sp) * ZELLE, ZELLE, ZELLE)
 
     def paintEvent(self, _ev) -> None:
-        """Zeichnet das Widget."""
+        """Zeichnet das Widget wie die Vorlage: Zeichen ohne Zellränder, das gewählte auf einem abgerundeten Feld."""
         p = QPainter(self)
+        p.setRenderHint(QPainter.Antialiasing)
         pal = self.palette()
         p.fillRect(self.rect(), pal.base())
         p.setFont(self._schrift)
         for i, cp in enumerate(self._zeichen):
             r = self.zelle_von(i)
             if i == self._aktuell:
-                p.fillRect(r, pal.highlight() if self.hasFocus() else pal.midlight())
-            p.setPen(QPen(pal.mid().color(), 1)); p.drawRect(r.adjusted(0, 0, -1, -1))
+                p.setPen(Qt.NoPen); p.setBrush(pal.highlight() if self.hasFocus() else pal.midlight())
+                p.drawRoundedRect(r.adjusted(ABSTAND_ENG, ABSTAND_ENG, -ABSTAND_ENG, -ABSTAND_ENG), RADIUS_KLEIN, RADIUS_KLEIN)
             p.setPen(pal.highlightedText().color() if i == self._aktuell and self.hasFocus() else pal.text().color())
             p.drawText(r, Qt.AlignCenter, chr(cp))
         p.end()

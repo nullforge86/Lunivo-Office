@@ -2,17 +2,19 @@
 Schriftart, Initialhöhe und Abstand vom Text."""
 from __future__ import annotations
 
+from PySide6.QtCore import QSize
 from PySide6.QtGui import QFontDatabase
 from PySide6.QtWidgets import QDialog, QLabel
 
-from vcl.oberflaeche.widgets.bausteine.felder import EinheitFeld, spin
-from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
+from vcl.oberflaeche.widgets.bausteine.abstaende import GROESSE_KACHELFELD_STANDARD
+from vcl.oberflaeche.widgets.bausteine.felder import EinheitFeld, KachelFeld, spin
 from vcl.oberflaeche.widgets.bausteine.rahmen import fussleiste
+from vcl.oberflaeche.widgets.bausteine.symbole import initiale_zeichner
 from vcl.oberflaeche.widgets.bausteine.schrift import text_label
 from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter, PanelFaehig, spalte as _spalte
 from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 
-ARTEN = (("ohne", "&Ohne", "initiale_ohne"), ("text", "Im &Text", "initiale_text"), ("rand", "Im &Rand", "initiale_rand"))
+ARTEN = (("ohne", "&Ohne"), ("text", "Im &Text"), ("rand", "Im &Rand"))
 
 
 class InitialeDialog(PanelFaehig, QDialog):
@@ -23,13 +25,12 @@ class InitialeDialog(PanelFaehig, QDialog):
         self.setWindowTitle("Initiale")
         v = _spalte("standard", self)
         v.addWidget(text_label("Position", fett=True))
-        self._kacheln = {}
-        zeile = FormularGitter()
-        for schluessel, text, symbol in ARTEN:
-            self._kacheln[schluessel] = werkzeugknopf("band_stil", text, symbol=symbol, symbolgroesse="gross", umschaltbar=True, an=schluessel == (art or "ohne"),
-                                                      aktion=lambda s=schluessel: self._waehlen(s), name=text.replace("&", ""))
-        zeile.nebeneinander(*self._kacheln.values())
-        v.addLayout(zeile)
+        self.kacheln = KachelFeld(spalten=len(ARTEN), groesse=QSize(*GROESSE_KACHELFELD_STANDARD))
+        for schluessel, text in ARTEN:
+            self.kacheln.hinzu(schluessel, text.replace("&", ""), initiale_zeichner(schluessel)).setText(text)     # Name und Tipp ohne „&“, Beschriftung mit Kürzel
+        self.kacheln.setze(art or "ohne")
+        self.kacheln.gewaehlt.connect(lambda _k: self._freigeben())
+        v.addWidget(self.kacheln)
         v.addWidget(text_label("Optionen", fett=True))
         g = FormularGitter()
         self.schrift = Auswahlfeld()
@@ -48,15 +49,9 @@ class InitialeDialog(PanelFaehig, QDialog):
         fussleiste(self, v, ok_text="Bestätigen")
         self._freigeben()
 
-    def _waehlen(self, art: str) -> None:
-        """Art wählen."""
-        for schluessel, kachel in self._kacheln.items():
-            kachel.setChecked(schluessel == art)
-        self._freigeben()
-
     def _art(self) -> str:
         """Gewählte Art."""
-        return next((s for s, k in self._kacheln.items() if k.isChecked()), "ohne")
+        return self.kacheln.aktuell() or "ohne"
 
     def _freigeben(self) -> None:
         """Felder je nach Art freigeben."""

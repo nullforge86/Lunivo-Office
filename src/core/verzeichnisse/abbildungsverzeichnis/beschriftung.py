@@ -44,17 +44,25 @@ def beschriftungen_liste(k) -> list[dict]:
     return aus
 
 
-def naechste_nummer(k, label: str, zahl: str = "arabisch") -> str:
-    """Nummer, die eine neue Beschriftung ``label`` an der Schreibmarke bekäme (für die Anzeige im Fenster)."""
+def naechste_nummer(k, label: str, zahl: str = "arabisch", kapitel: int = 0, trenner: str = "-") -> str:
+    """Nummer, die eine neue Beschriftung ``label`` an der Schreibmarke bekäme (für die Anzeige im Fenster); mit ``kapitel`` (Überschriftsebene)
+    samt Kapitelnummer davor („2-1“), gezählt nur im Kapitel der Schreibmarke."""
     pos = k.position()
-    n = 1 + sum(1 for k in beschriftungen_liste(k) if k["label"] == label and k["pos"] < pos)
-    return nummer_text(ZAHLENART.get(zahl, "dezimal"), n)
+    vorher = [b for b in beschriftungen_liste(k) if b["label"] == label and b["pos"] < pos]
+    if not kapitel:
+        return nummer_text(ZAHLENART.get(zahl, "dezimal"), len(vorher) + 1)
+    staende = k.sitzung.kapitelstaende()
+    nummern, grenzen = staende.get(k.sitzung.auswahl.kopf.absatz_id, ((("0",) * kapitel), (0,) * kapitel))
+    n = 1 + sum(1 for b in vorher if b["block"] in staende and staende[b["block"]][1][kapitel - 1] == grenzen[kapitel - 1])
+    return f"{nummern[kapitel - 1]}{trenner}{nummer_text(ZAHLENART.get(zahl, 'dezimal'), n)}"
 
 
 def beschriftung_einfuegen(k, label: str, text: str, oben: bool = False, *, nach: str | None = None,
-                           ohne_bezeichnung: bool = False, zahl: str = "arabisch") -> None:
+                           ohne_bezeichnung: bool = False, zahl: str = "arabisch", ohne_abstand: bool = False, kapitel: int = 0,
+                           trenner: str = "-") -> None:
     """Beschriftung „Abbildung 1: Text“ unter (``oben``: über) dem Objekt oder Absatz. ``nach`` ersetzt „: Text“ durch genau diesen
-    Text hinter der Nummer, ``ohne_bezeichnung`` lässt „Abbildung “ weg, ``zahl`` ist die Schreibweise der Nummer."""
+    Text hinter der Nummer, ``ohne_bezeichnung`` lässt „Abbildung “ weg, ``ohne_abstand`` das Leerzeichen vor der Nummer („Abbildung1“),
+    ``zahl`` ist die Schreibweise der Nummer, ``kapitel`` (Überschriftsebene) und ``trenner`` stellen ihr die Kapitelnummer voran („Abbildung 2-1“)."""
     s = k.sitzung
     t = k.tabelle_an_marke()
     if t is not None:
@@ -66,10 +74,12 @@ def beschriftung_einfuegen(k, label: str, text: str, oben: bool = False, *, nach
     def f(sitz):
         """Beschriftung als einen Schritt einfügen."""
         with sitz.gruppe("Beschriftung"):
-            neu = sitz.beschriftung_einfuegen(label, "", block, davor=oben, zahlenart=ZAHLENART.get(zahl, "dezimal"))
+            neu = sitz.beschriftung_einfuegen(label, "", block, davor=oben, zahlenart=ZAHLENART.get(zahl, "dezimal"), kapitel=kapitel, trenner=trenner)
             a = sitz._absatz(neu)
             if ohne_bezeichnung:                                    # „Abbildung “ vor der Nummer weglassen
                 sitz.loeschen(Auswahl(Position(neu, 0), Position(neu, len(label) + 1)))
+            elif ohne_abstand:                                      # „Abbildung1“: das Leerzeichen vor der Nummer weglassen
+                sitz.loeschen(Auswahl(Position(neu, len(label)), Position(neu, len(label) + 1)))
             if schluss:
                 sitz.text_einfuegen(schluss, Position(neu, sitz._absatz(neu).laenge))
             sitz.absatzformat_anwenden({"abstand_vor": 4 / 0.75, "abstand_nach": 8 / 0.75}, absatz_ids=[neu])

@@ -1,0 +1,31 @@
+{
+  "menue": [
+    {
+      "art": "eintrag",
+      "text": "abschnitte.hinzufuegen",
+      "symbol": "abschnitt",
+      "aktion": "hinzufuegen"
+    },
+    {
+      "art": "zahl",
+      "text": "abschnitte.zusammenfuehren",
+      "symbol": "zusammenfuehren",
+      "muster": "abschnitte.ziel",
+      "zustand": "ziel",
+      "aktion": "zusammenfuehren",
+      "aktiv": "mehrere"
+    },
+    {
+      "art": "eintrag",
+      "text": "abschnitte.loeschen",
+      "symbol": "kanteKeine",
+      "aktion": "loeschen",
+      "aktiv": "mehrere"
+    },
+    {
+      "art": "eintrag",
+      "text": "abschnitte.umbenennen",
+      "aktion": "umbenennen"
+    }
+  ]
+}

@@ -1,7 +1,8 @@
-"""Seitenschmuck: Seitenfarbe, Seitenrahmen und Wasserzeichen einer Seite in der richtigen Reihenfolge und Schicht (hinter oder vor dem Text)."""
+"""Seitenschmuck: Seitenfarbe, Genko-Raster, Seitenrahmen und Wasserzeichen einer Seite in der richtigen Reihenfolge und Schicht (hinter oder vor dem Text)."""
 from __future__ import annotations
 
 from core.geometrie import Rect
+import core.layout.drucklayout.seitenausgabe.genko as GK
 import core.layout.drucklayout.seitenausgabe.seitenrahmen as SR
 import core.layout.drucklayout.seitenausgabe.wasserzeichen as WZ
 from core.layout.drucklayout.ausgabe import RenderTarget, Style, rgba
@@ -17,6 +18,8 @@ def zeichne_seitenschmuck(b: RenderTarget, engine: TextLayoutEngine, page, hinte
     r = flaeche or Rect(0, 0, page.width_mm * PX_JE_MM, page.height_mm * PX_JE_MM)
     if hintergrund and page.color:
         b.draw_rect(r, Style(color=rgba(page.color), width=0, filled=True))
+    if hintergrund and page.genko:                                  # das Genko-Raster liegt hinter dem Text
+        GK.zeichne(b, page, r)
     rb = page.border
     if rb and (rahmen == "immer" or (rahmen == "vorn") == bool(rb.get("vordergrund", True))):
         SR.zeichnen(b, rb, page, r)

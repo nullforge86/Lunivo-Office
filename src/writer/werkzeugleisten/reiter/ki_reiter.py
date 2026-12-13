@@ -1,7 +1,11 @@
-"""Reiter „Schreibhilfe“: Lesen, Prüfen, Beim Schreiben, Vorlesen, Sprache, Bausteine, KI und Anzeigen — jede Funktion einmal, jede mit eigenem Symbol.
+"""Reiter „Schreibhilfe“: Lesen, Prüfen, Änderungen, Beim Schreiben, Vorlesen, Sprache, KI und Anzeigen — jede Funktion einmal,
+jede mit eigenem Symbol.
 
-Die Knöpfe kommen aus ``writer/ueberpruefung/korrektur/schreibhilfe_katalog.py`` (derselbe Katalog wie die Werkbank in der Seitenleiste); nur die Menüknöpfe Dokumentprüfung, Vorlesen und
-Textbausteine sowie die Seitenleiste kommen aus register.json."""
+Die Knöpfe kommen aus ``writer/ueberpruefung/korrektur/schreibhilfe_katalog.py`` (derselbe Katalog wie die Werkbank in der Seitenleiste); nur die Menüknöpfe Dokumentprüfung und Vorlesen
+sowie die Seitenleiste kommen aus register.json. Die Befehle des früheren Reiters „Überprüfen“ sind eingeordnet, wo sie hingehören:
+Wörter zählen bei Prüfen und alles, was verfolgte Änderungen erzeugt, anzeigt, entscheidet oder verhindert (Nachverfolgen, Annehmen/Ablehnen,
+Vergleichen, Bearbeitung einschränken), in „Änderungen“. Die Kommentare und die Textbausteine
+stehen wie in WPS im Reiter „Einfügen“ (die Textbausteine im Menü Textobjekte ▸ Schnellbausteine)."""
 from __future__ import annotations
 
 from writer.werkzeugleisten.reiter.baustein import k as _k
@@ -42,6 +46,21 @@ def _pruefen_menue(e: dict) -> dict:
     return e
 
 
+def _aenderungen() -> list[dict]:
+    """Änderungen: nachverfolgen mit Anzeige und Markup, annehmen oder ablehnen und durchgehen; dazu Vergleichen (das Ergebnis sind verfolgte
+    Änderungen) und Bearbeitung einschränken (lässt nur noch bestimmte Änderungen zu)."""
+    return [
+        _k("nachverfolgen", "Änderungen nachverfolgen", "verfolgen", True, klappe="verfolgenKlappe"),
+        {"feld": "anzeige", "name": "Anzeige zur Überprüfung"},
+        _k("ueberpruefenfenster", "Überprüfen", gross=True, klappe="ueberpruefenKlappe"),
+        _k("aenderungannehmen", "Annehmen", "aenderungAnnehmen", True, klappe="annehmenKlappe"),
+        _k("aenderungablehnen", "Ablehnen", "aenderungAblehnen", True, klappe="ablehnenKlappe"),
+        _k("zurueck", "Vorherige", "aenderungZurueck", text=True),
+        _k("vor", "Weiter", "aenderungWeiter", text=True),
+        _k("vergleichen", "Vergleichen", "dokumenteVergleichen", True, klappe="vergleichenKlappe"),
+        _k("einschraenken", "Bearbeitung einschränken", "bearbeitungEinschraenken", True)]
+
+
 def ki_reiter_bauen(register: dict) -> dict:
     """Reiter der KI-Funktionen aus dem Register aufbauen."""
     sh = dict(next(t for t in register["register"] if t["name"] == "Schreibhilfe"))
@@ -55,11 +74,11 @@ def ki_reiter_bauen(register: dict) -> dict:
         return g
     sh["gruppen"] = [
         gruppe("Lesen", _knoepfe("Lesen"), pfeil=pfeile.get("Lesen")),
-        gruppe("Prüfen", [_pruefen_menue(reg["Dokumentprüfung"])]),
+        gruppe("Prüfen", [_pruefen_menue(reg["Dokumentprüfung"]), _k("woerter", "Wörter zählen", "woerterZaehlen", True)]),
+        gruppe("Änderungen", _aenderungen(), reihenfolge=True),
         gruppe("Beim Schreiben", _knoepfe("Beim Schreiben")),
         gruppe("Vorlesen", [reg["Vorlesen"]]),
         gruppe("Sprache", _knoepfe("Sprache"), pfeil="w.kiSprache"),
-        gruppe("Bausteine", [reg["Textbausteine"]]),
         gruppe("KI", _ki_knoepfe()),
         gruppe("Anzeigen", [reg["Seitenleiste Schreibhilfe"]]),
     ]

@@ -9,16 +9,26 @@ from __future__ import annotations
 import dataclasses
 import re
 
-from core.dokument import Absatz, Auswahl, Kommentar, Lauf, Note, Position, format_an, normalisiere, teile
+from core.dokument import LISTEN_EBENEN, Absatz, Auswahl, Kommentar, Lauf, Note, Position, format_an, normalisiere, teile
 from core.dokument.modell import pruefe, verschmelze
 from core.formatvorlagen import ueberschriftsebene
-from core.listen import nummer_text
+from core.listen import listenmarken, nummer_text
 from core.bearbeitung.operationen.texteingabe import ohne_marken
 from core.bearbeitung.protokoll import BearbeitungsFehler, schritt
 
 MARKENNAME = re.compile(r"^[^\W\d]\w{0,39}$")
 VERZEICHNIS_ARTEN = ("toc", "abb", "tab", "index", "lit")
 LEERES_FELD = "​"                  # ein Feld ohne Ergebnis behält eine unsichtbare Stelle
+NUMMERNSCHALTER = ("\\s", "\\n", "\\r", "\\w")      # STYLEREF mit einem davon zeigt die Nummer der Überschrift statt ihres Textes
+
+
+def _ebene_nach(teile_: list, schalter: str) -> int:
+    """Die Überschriftsebene hinter dem Schalter (``SEQ Abbildung \\s 2`` → 2), sonst 0."""
+    i = teile_.index(schalter) if schalter in teile_ else -1
+    if i < 0 or i + 1 >= len(teile_) or not teile_[i + 1].isdigit():
+        return 0
+    ebene = int(teile_[i + 1])
+    return ebene if 1 <= ebene <= LISTEN_EBENEN else 0
 
 
 class ZusatzTeil:
@@ -363,9 +373,11 @@ class ZusatzTeil:
 
     # ---- Beschriftungen und Verzeichnisse ------------------------------------------------------------------------------------------
     @schritt("Beschriftung", "zusatz")
-    def beschriftung_einfuegen(self, bezeichnung: str, text: str, nach_block: int, davor: bool = False, zahlenart: str = "dezimal") -> int:
-        """Setzt unter (oder über) den Block einen Beschriftungsabsatz „Abbildung 3: Text“ mit zählendem SEQ-Feld. Gibt die Id des
-        neuen Absatzes zurück; die Nummern aller Beschriftungen werden neu gezählt."""
+    def beschriftung_einfuegen(self, bezeichnung: str, text: str, nach_block: int, davor: bool = False, zahlenart: str = "dezimal",
+                               kapitel: int = 0, trenner: str = "-") -> int:
+        """Setzt unter (oder über) den Block einen Beschriftungsabsatz „Abbildung 3: Text“ mit zählendem SEQ-Feld. ``kapitel`` (Überschriftsebene,
+        0 = ohne) stellt der Nummer die Kapitelnummer und ``trenner`` voran („Abbildung 2-1“) und lässt die Zählung je Kapitel neu beginnen — wie
+        Word mit ``STYLEREF 2 \\s`` und ``SEQ … \\s 2``. Gibt die Id des neuen Absatzes zurück; die Nummern aller Beschriftungen werden neu gezählt."""
         f = self.dokument.finde(nach_block)
         if f is None:
             raise BearbeitungsFehler(f"Kein Block mit der Id {nach_block}")
@@ -373,7 +385,14 @@ class ZusatzTeil:
         schalter = {"dezimal": "ARABIC", "klein": "alphabetic", "gross": "ALPHABETIC", "roem_klein": "roman", "roem_gross": "ROMAN"}
         if zahlenart not in schalter:
             raise BearbeitungsFehler(f"Unbekannte Zahlenart: {zahlenart}")
-        inhalte = [Lauf(bezeichnung + " ", {}), Lauf("?", {"feld": f"SEQ {bezeichnung} \\* {schalter[zahlenart]}"})]
+        if not 0 <= kapitel <= LISTEN_EBENEN:
+            raise BearbeitungsFehler(f"Unbekannte Überschriftsebene: {kapitel}")
+        seq = f"SEQ {bezeichnung} \\* {schalter[zahlenart]}"
+        inhalte = [Lauf(bezeichnung + " ", {})]
+        if kapitel:
+            inhalte += [Lauf("?", {"feld": f"STYLEREF {kapitel} \\s"}), Lauf(trenner, {})]
+            seq += f" \\s {kapitel}"
+        inhalte.append(Lauf("?", {"feld": seq}))
         if text:
             inhalte.append(Lauf(": " + text, {}))
         neu = Absatz(self._id(), inhalte, {"beschriftung": bezeichnung})
@@ -382,20 +401,53 @@ class ZusatzTeil:
         self.beschriftungen_nummerieren()
         return neu.id
 
+    def kapitelstaende(self) -> dict:
+        """Absatz-Id → (Kapitelnummern, Kapitelgrenzen) je Überschriftsebene 1…9 an diesem Absatz. Die Kapitelnummer ist die Nummer der letzten
+        Überschrift der Ebene: ihre Listennummer ohne Satzzeichen am Ende, sonst wie bei der Seitenzahl die Zahl der Überschriften dieser Ebene
+        („0“ vor der ersten). Die Kapitelgrenze zählt die Überschriften dieser oder einer höheren Ebene bis hier (dort beginnt ``SEQ … \\s`` neu)."""
+        marken = listenmarken(self.dokument)
+        nummern, zahl, grenzen = ["0"] * LISTEN_EBENEN, [0] * LISTEN_EBENEN, [0] * LISTEN_EBENEN
+        aus: dict = {}
+        for a in self.dokument.absaetze():
+            e = ueberschriftsebene(self.dokument, a)
+            if e:
+                zahl[e - 1] += 1
+                nummern[e - 1] = re.sub(r"\W+$", "", marken.get(a.id, "")) or str(zahl[e - 1])
+                for tiefer in range(e - 1, LISTEN_EBENEN):
+                    grenzen[tiefer] += 1
+            aus[a.id] = (tuple(nummern), tuple(grenzen))
+        return aus
+
     @schritt("Beschriftungen nummerieren", "zusatz")
     def beschriftungen_nummerieren(self) -> int:
-        """Zählt alle SEQ-Felder je Bezeichnung in Dokumentreihenfolge durch."""
+        """Zählt alle SEQ-Felder je Bezeichnung in Dokumentreihenfolge durch; ``SEQ … \\s 2`` beginnt nach jeder Überschrift bis Ebene 2 neu.
+        ``STYLEREF 2 \\s`` zeigt die Kapitelnummer an dieser Stelle (``kapitelstaende``)."""
         staende: dict = {}
+        grenze_von: dict = {}
         zahlenarten = {"ARABIC": "dezimal", "alphabetic": "klein", "ALPHABETIC": "gross", "roman": "roem_klein", "ROMAN": "roem_gross"}
+        kapitel = self.kapitelstaende()
+        leer = (("0",) * LISTEN_EBENEN, (0,) * LISTEN_EBENEN)
 
-        def rechner(anweisung, _text, _absatz_id):
-            """Wertet SEQ-Feldanweisungen aus und liefert die laufende Nummer."""
+        def rechner(anweisung, _text, absatz_id):
+            """Wertet SEQ- und STYLEREF-Feldanweisungen aus und liefert die laufende Nummer bzw. die Kapitelnummer."""
             teile_ = anweisung.split()
-            if len(teile_) < 2 or teile_[0].upper() != "SEQ":
+            if len(teile_) < 2:
                 return None
-            staende[teile_[1]] = staende.get(teile_[1], 0) + 1
+            nummern, grenzen = kapitel.get(absatz_id, leer)
+            if teile_[0].upper() == "STYLEREF":
+                ebene = int(teile_[1]) if teile_[1].isdigit() else 0
+                if not 1 <= ebene <= LISTEN_EBENEN or not any(s in teile_[2:] for s in NUMMERNSCHALTER):
+                    return None
+                return nummern[ebene - 1]
+            if teile_[0].upper() != "SEQ":
+                return None
+            name, ebene = teile_[1], _ebene_nach(teile_, "\\s")
+            if ebene and grenze_von.get(name) != grenzen[ebene - 1]:
+                grenze_von[name] = grenzen[ebene - 1]
+                staende[name] = 0
+            staende[name] = staende.get(name, 0) + 1
             art = next((zahlenarten[t] for t in teile_[2:] if t in zahlenarten), "dezimal")
-            return nummer_text(art, staende[teile_[1]])
+            return nummer_text(art, staende[name])
 
         return self.felder_aktualisieren(rechner)
 

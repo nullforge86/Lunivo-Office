@@ -17,7 +17,8 @@ _STIL = {"Standard": "Normal", "Titel": "Title", "Untertitel": "Subtitle", "Zita
 _ZEICHEN = {"schrift", "groesse_pt", "fett", "kursiv", "unterstrichen", "durchgestrichen", "hoch_tief", "farbe", "marker", "link", "kapitaelchen",
             "grossbuchstaben", "sprache", "tooltip", "gewicht", "vorlage", "docx_roh", "docx_sdt"}
 _ABSATZ = {"vorlage", "ausrichtung", "einzug_links", "einzug_rechts", "einzug_erste", "abstand_vor", "abstand_nach", "zeilenabstand_art", "zeilenabstand",
-           "seitenumbruch_vor", "hintergrund", "gliederungsebene", "liste_start", "tabstopps", "tabfuell", "rahmen", "richtung", "optionen", "docx_roh", "docx_sdt", "frei"}
+           "seitenumbruch_vor", "hintergrund", "gliederungsebene", "liste_start", "tabstopps", "tabfuell", "rahmen", "richtung", "optionen", "docx_roh", "docx_sdt", "frei",
+           "beschriftung"}                  # Beschriftung: ihre Bezeichnung steht im Feld ``SEQ Abbildung …`` des Absatzes, der Leser erkennt sie daran wieder
 _ERWEITERT = {"effekt", "ruby", "umschlossen", "unter_art", "unter_farbe", "doppelt_durch", "zeichenabstand", "zeichenabstand_art", "skalierung", "versatz_pt", "unterschneidung", "versteckt", "raster",
               "font_asien", "font_komplex", "betonung"}                  # Zeichenformate, die ``_zeichen_erweitert`` schreibt
 _UNTER_ART = {"doppelt": "double", "dick": "thick", "gepunktet": "dotted", "dick_gepunktet": "dottedHeavy", "gestrichelt": "dash", "dick_gestrichelt": "dashedHeavy",
@@ -28,9 +29,13 @@ _OBJEKT_DATEN = {"dekorativ", "original_format", "name", "fx"}
 _SETTINGS_DANACH = ("w:compat", "w:docVars", "w:rsids", "w:mathPr", "w:themeFontLang", "w:clrSchemeMapping", "w:shapeDefaults", "w:decimalSymbol", "w:listSeparator")
 _FORMEN = ("form", "textfeld")
 _SEITE_ERLAUBT = {"border", "watermark", "docx_roh", "spalten", "spalten_abstand_mm", "spalten_linie", "spalten_raster_mm", "width_mm", "height_mm", "margin_top_mm", "margin_bottom_mm", "margin_left_mm", "margin_right_mm", "kopf_abstand_mm", "fuss_abstand_mm",
-                  "header", "footer", "first_header", "first_footer", "diff_first", "bilder", "color", "zeilennummern", "zeilennummern_neu", "diff_even", "even_header",
-                  "even_footer", "silbentrennung", "silben_sprache", "kopf_verknuepft", "fuss_verknuepft", "seiten_format", "seiten_start", "kapitel_ebene", "kapitel_trenner"}
+                  "header", "footer", "first_header", "first_footer", "diff_first", "bilder", "color", "zeilennummern", "zeilennummern_neu", "zeilennummern_start", "zeilennummern_intervall",
+                  "zeilennummern_abstand_mm", "zeilennummern_leere_verstecken", "diff_even", "even_header",
+                  "even_footer", "silbentrennung", "silben_sprache", "kopf_verknuepft", "fuss_verknuepft", "seiten_format", "seiten_start", "kapitel_ebene", "kapitel_trenner",
+                  "genko", "textrichtung"}
 _ZAHLENART = {"dezimal": "decimal", "klein": "lowerLetter", "gross": "upperLetter", "roem_klein": "lowerRoman", "roem_gross": "upperRoman"}
+# Textrichtung des Fließtexts → ``w:textDirection`` des Abschnitts (waagerecht: ohne Angabe)
+_TEXTRICHTUNG = {"senkrecht_rl": "tbRl", "senkrecht_lr": "tbLrV", "dreh90": "tbRlV", "dreh270": "btLr", "asiatisch270": "lrTbV"}
 _PUNKT = {"disc": "•", "circle": "◦", "square": "▪"}
 _PLATZHALTER = "①②③④⑤⑥⑦⑧⑨"
 _RASTER = {"png", "jpeg", "gif", "bmp", "tiff"}

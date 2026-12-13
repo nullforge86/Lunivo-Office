@@ -31,6 +31,7 @@ from filter.docx.docx_leser_objekte import LeserObjekte
 from filter.docx.docx_leser_seite import LeserSeite
 from filter.docx.docx_leser_tabelle import LeserTabelle
 from filter.docx.docx_schutz import lesen as schutz_lesen
+from filter.docx.docx_abschnittsnamen import lesen as abschnittsnamen_lesen
 from filter.docx.docx_schemas import lesen as schemas_lesen
 from filter.docx.import_grenzen import pruefe_paket
 
@@ -121,6 +122,8 @@ class _Leser(LeserNoten, LeserFormate, LeserListen, LeserObjekte, LeserAbsatz, L
                 dok.abschnitte[0].bloecke, dok.abschnitte[0].seite = ordnung, page
             else:
                 dok.abschnitte.append(Abschnitt(dok.neue_id(), ordnung, page, beginn))
+        for abschnitt, name in zip(dok.abschnitte, abschnittsnamen_lesen(self.d.settings.element)):
+            abschnitt.name = name
         page = seiten[0]
         if self.vorlagen:
             dok.vorlagen.update(eingebaute_vorlagen())

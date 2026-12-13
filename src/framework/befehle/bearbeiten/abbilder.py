@@ -323,6 +323,12 @@ def abschnitt_beginn(kennung: int, index: int) -> str:
     return _sitzung(kennung).dokument.abschnitte[index].beginn
 
 
+def abschnitt_name(kennung: int, index: int) -> str:
+    """Der vergebene Name des Abschnitts; leer, wenn er unbenannt ist oder es ihn nicht gibt."""
+    d = _sitzung(kennung).dokument
+    return d.abschnitte[index].name if 0 <= index < len(d.abschnitte) else ""
+
+
 def abschnitt_erster_absatz(kennung: int, index: int) -> int | None:
     """Die Id des ersten Absatzes des Abschnitts; ``None``, wenn es den Abschnitt nicht gibt oder er keinen Absatz hat."""
     d = _sitzung(kennung).dokument

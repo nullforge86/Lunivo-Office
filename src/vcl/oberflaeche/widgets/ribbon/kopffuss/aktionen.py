@@ -75,10 +75,10 @@ class KopfFussAktionen:
             fw.verknuepfung_umschalten("fuss")
 
     def ersteSeiteAnders(self, k=None):
-        """Bedienaktion »erste Seite Anders«."""
+        """Bedienaktion »erste Seite Anders«: schaltet um, danach lädt eine offene Kopf- oder Fußzeile neu (sie kann jetzt eine andere sein)."""
         fw = self._fw()
         if fw is not None:
-            fw.erste_seite_anders_umschalten()
+            fw.optionen_setzen(not fw.erste_seite_anders(), fw.gerade_ungerade())
 
     def geradeUngerade(self, k=None):
         """„Gerade und ungerade Seiten sind unterschiedlich“: gerade Seiten bekommen eine eigene Kopf-/Fußzeile (zuerst eine Kopie der gewöhnlichen)."""

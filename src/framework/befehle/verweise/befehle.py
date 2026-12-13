@@ -16,10 +16,12 @@ from core.referenzen import querverweise as textmarke
 from core.verzeichnisse import inhaltsverzeichnis as verzeichnis
 from core.referenzen.querverweise import Eintrag
 from core.referenzen.literaturverzeichnis import eintrag as literatur_eintrag
-from framework.schnittstellen.datentypen import Art, Ereignis
+from framework.schnittstellen.datentypen import Art, Daten, Ereignis, fest
 from framework.befehle.ausfuehrung import ausfuehren, bewegen, lesen
+from framework.dokumentverwaltung.dateizugriff import lade_modell
 import framework.befehle.verweise.einstellungen as verweise_einstellungen
-from framework.befehle.verweise.typen import Beschriftung, BeschriftungsStart, IndexEintrag, IndexStart, Quelle, QuerverweisZiel, Textmarke
+from framework.befehle.verweise.typen import (Beschriftung, BeschriftungsStart, IndexEintrag, IndexStart, Quelle, QuerverweisZiel,
+    Textmarke, VerzeichnisZeile)
 from framework.schnittstellen.programm import Einstellungen
 from framework.ereignisse import Melder
 
@@ -78,18 +80,22 @@ class VerweiseBefehle:
         eigene = verweise_einstellungen.eigene_beschriftungen(self._einstellungen) if self._einstellungen is not None else []
         return BeschriftungsStart(eigene, bool(objekt), "Tabelle" if tabelle else "Abbildung")
 
-    def naechste_nummer(self, label: str, zahl: str) -> str:
-        """Nächste Nummer der Beschriftungsart in der gewählten Zahlenart."""
-        return self._lesen(lambda k: beschriftung.naechste_nummer(k, label, zahl)) or ""
+    def naechste_nummer(self, label: str, zahl: str, kapitel: int = 0, trenner: str = "-") -> str:
+        """Nächste Nummer der Beschriftungsart in der gewählten Zahlenart; ``kapitel`` (Überschriftsebene, 0 = ohne) stellt die Kapitelnummer
+        und ``trenner`` voran."""
+        return self._lesen(lambda k: beschriftung.naechste_nummer(k, label, zahl, kapitel, trenner)) or ""
 
     def eigene_beschriftungen_speichern(self, eigene: Sequence[str]) -> None:
         """Selbst angelegte Beschriftungsarten in den Einstellungen speichern."""
         if self._einstellungen is not None:
             verweise_einstellungen.eigene_beschriftungen_setzen(self._einstellungen, eigene)
 
-    def beschriftung_einfuegen(self, label: str, oben: bool, nach: str | None, ohne: bool, zahl: str) -> None:
-        """Beschriftung einfügen, oberhalb oder unterhalb des Objekts."""
-        self._aendern(lambda k: beschriftung.beschriftung_einfuegen(k, label, "", oben, nach=nach, ohne_bezeichnung=ohne, zahl=zahl))
+    def beschriftung_einfuegen(self, label: str, oben: bool, nach: str | None, ohne: bool, zahl: str, dicht: bool = False, kapitel: int = 0,
+                               trenner: str = "-") -> None:
+        """Beschriftung einfügen, oberhalb oder unterhalb des Objekts; ``dicht``: ohne Leerzeichen zwischen Bezeichnung und Nummer;
+        ``kapitel`` (Überschriftsebene, 0 = ohne) und ``trenner``: Kapitelnummer vor der Nummer („Abbildung 2-1“)."""
+        self._aendern(lambda k: beschriftung.beschriftung_einfuegen(k, label, "", oben, nach=nach, ohne_bezeichnung=ohne, zahl=zahl, ohne_abstand=dicht,
+                                                                    kapitel=kapitel, trenner=trenner))
 
     def beschriftungen_liste(self) -> tuple[Beschriftung, ...]:
         """Alle Beschriftungen des Dokuments."""
@@ -99,6 +105,10 @@ class VerweiseBefehle:
     def verzeichnis_einfuegen(self, art: str, opt: Mapping[str, str | int | bool] | None = None) -> int:
         """Fügt ein Verzeichnis ein (``abb``, ``index``, ``lit``, ``toc``); gibt die Zahl der Einträge zurück (0: es gab nichts aufzunehmen)."""
         return self._aendern(lambda k: verzeichnis.verzeichnis_einfuegen(k, art, dict(opt) if opt is not None else None)) or 0
+
+    def toc_vorlagen(self) -> tuple[tuple[str, int], ...]:
+        """Die Absatzvorlagen des Dokuments mit ihrer Gliederungsebene (0: keine) für „Optionen für Inhaltsverzeichnis“."""
+        return tuple(self._lesen(lambda k: verzeichnis.toc_vorlagen(k.sitzung.dokument)) or ())
 
     def verzeichnis_aktualisieren(self, art: str, fehlt_meldung: str) -> None:
         """Verzeichnis dieser Art aktualisieren; fehlt es, wird die Meldung gezeigt."""
@@ -167,6 +177,28 @@ class VerweiseBefehle:
         n = self._aendern(lambda k: stichwort.index_eintragen(k, e, alle)) or 0
         self._melden(f"{n} Indexeintrag markiert." if n == 1 else f"{n} Indexeinträge markiert." if n else "Bitte Text markieren oder in ein Wort klicken.")
         return n
+
+    def index_optionen(self) -> Mapping[str, Daten]:
+        """Einstellungen des Stichwortverzeichnisses im Dokument (ohne eines: die Vorgabe): Typ, Spalten, Sprache, rechtsbündig, Füllzeichen."""
+        return fest(self._lesen(lambda k: verzeichnis.index_optionen(k.sitzung.dokument)) or verzeichnis.INDEX_VORGABE)
+
+    @staticmethod
+    def index_vorschau(beispiele: Sequence[tuple[str, str, int, str]], opt: Mapping[str, str | int | bool]) -> tuple[VerzeichnisZeile, ...]:
+        """Die Zeilen, die der Kern aus Beispieleinträgen (Haupteintrag, Untereintrag, Seite, Querverweis) mit diesen Einstellungen setzt
+        (Seitenansicht des Fensters „Indizes“)."""
+        return tuple(VerzeichnisZeile(e, t, s) for e, t, s in verzeichnis.index_beispiel([tuple(b) for b in beispiele], dict(opt)))
+
+    @staticmethod
+    def toc_vorschau(beispiele: Sequence[tuple[int, str, str]], opt: Mapping[str, str | int | bool]) -> tuple[VerzeichnisZeile, ...]:
+        """Die Zeilen, die der Kern aus Beispielen (Ebene, Text, Seite) mit diesen Einstellungen setzt (Seitenansicht des Fensters
+        „Inhaltsverzeichnis“)."""
+        return tuple(VerzeichnisZeile(e, t, s) for e, t, s in verzeichnis.toc_beispiel([tuple(b) for b in beispiele], dict(opt)))
+
+    def index_automatisch(self, pfad: str) -> int:
+        """Konkordanzdatei lesen und jede Fundstelle ihrer Suchtexte als Indexeintrag markieren; → Zahl der Stellen. Eine unlesbare Datei
+        löst den Fehler des Ladens aus."""
+        paare = stichwort.konkordanz(lade_modell(pfad).document)
+        return self._aendern(lambda k: stichwort.index_automatisch(k, paare)) or 0
 
     # ---- Gliederung und Noten -------------------------------------------------------------------------------------------------------
     def gliederungsebene(self) -> int:

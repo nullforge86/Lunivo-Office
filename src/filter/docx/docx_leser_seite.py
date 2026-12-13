@@ -8,10 +8,11 @@ from core.dokument.abschnitte import HeaderFooter, PageSettings
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
 from filter.docx.docx_rahmen import kopflinie_aus_ppr
-from filter.docx.docx_leser_hilfen import _ABSCHNITT_ART, _NS, _W, _ZAHLENART, _Nicht, _name, _ppr_dict, _val, _zahl
+from filter.docx.docx_leser_hilfen import _ABSCHNITT_ART, _NS, _TEXTRICHTUNG, _W, _ZAHLENART, _Nicht, _name, _ppr_dict, _val, _zahl
 from filter.docx.docx_rahmen import seitenrahmen_aus_xml
 from filter.docx.docx_tabstopp import tabstopp_lesen
 from filter.docx.docx_wasserzeichen import wasserzeichen_aus_xml, ist_wasserzeichen
+import filter.docx.docx_genko as GK
 
 
 class LeserSeite:
@@ -167,7 +168,13 @@ class LeserSeite:
             if cols.get(_W + "equalWidth") in ("0", "false") and einzeln:
                 p.spalten_raster_mm = [[(_zahl(c.get(_W + "w"), 0.0) or 0.0) * mm, (_zahl(c.get(_W + "space"), 0.0) or 0.0) * mm] for c in einzeln]
         self.wasserzeichen = None
-        p.docx_roh = self._roh(sp, "sectPr")
+        p.docx_roh = self._roh(sp, "sectPr", extra=("textDirection",))
+        richtung = sp.find(_W + "textDirection")
+        if richtung is not None:
+            p.textrichtung = _TEXTRICHTUNG.get(richtung.get(_W + "val") or "", "waagerecht")
+        p.genko = GK.lesen(d.settings.element, index)
+        if p.genko:                                                   # das Dokumentraster entsteht beim Schreiben aus Genko neu
+            p.docx_roh = GK.ohne_raster(p.docx_roh)
         hintergrund = d.element.find(_W + "background")
         farbe = hintergrund.get(_W + "color") if hintergrund is not None else None
         if farbe and farbe.lower() != "auto" and re.fullmatch(r"[0-9a-fA-F]{6}", farbe):
@@ -175,7 +182,10 @@ class LeserSeite:
         zeilen = sp.find(_W + "lnNumType")
         if zeilen is not None:
             p.zeilennummern = True
-            p.zeilennummern_neu = "seite" if zeilen.get(_W + "restart") == "newPage" else ""
+            p.zeilennummern_neu = {"newPage": "seite", "newSection": "abschnitt"}.get(zeilen.get(_W + "restart") or "", "")
+            p.zeilennummern_start = int(_zahl(zeilen.get(_W + "start"), 0) or 0) + 1          # Word zählt den Startwert ab 0
+            p.zeilennummern_intervall = max(1, int(_zahl(zeilen.get(_W + "countBy"), 1) or 1))
+            p.zeilennummern_abstand_mm = max(0.0, float(_zahl(zeilen.get(_W + "distance"), 0) or 0) * 25.4 / 1440)   # Twips; fehlt: automatisch
         nummer = sp.find(_W + "pgNumType")
         if nummer is not None:
             p.seiten_format = _ZAHLENART.get(nummer.get(_W + "fmt") or "decimal", "dezimal")

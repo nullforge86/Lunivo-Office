@@ -20,12 +20,14 @@ ROLLEN: dict[str, tuple[tuple, int]] = {
     "eng":      (m.RAND_KEIN, m.ABSTAND_KLEIN),                 # dicht gepackte Elemente (Zeile aus Symbol und Text)
     "standard": (m.RAND_KEIN, m.ABSTAND_NORMAL),                # verschachteltes Layout, der Normalfall
     "inhalt":   (m.RAND_KEIN, m.ABSTAND_MITTEL),                # Elemente nebeneinander/untereinander mit Luft (Bedienelemente, Blöcke)
+    "kachelreihen": (m.RAND_KEIN, m.ABSTAND_GROSS),             # Reihen von Kacheln untereinander, so weit auseinander wie die Kacheln einer Reihe
     # --- Funktionen: jede Rolle beschreibt, WOFÜR der Bereich da ist ---
     "seite":    (m.RAND_SEITE_TITEL, m.ABSTAND_MITTEL),         # eine Seite einer Ansicht (Optionen, Datei-Ansicht)
     "fenster":  (m.RAND_EXPORT_FENSTER, m.ABSTAND_MITTEL),      # Inhalt eines Fensters oder Dialogs
     "aussen":   (m.RAND_FENSTER_DRUCKEN, m.ABSTAND_KEIN),       # Hülle um Inhalt und Fußzeile
     "kopf":     (m.RAND_KOPF_LINKS, m.ABSTAND_NORMAL),          # Kopfbereich einer Fläche
     "fuss":     (m.RAND_FUSS_BACKSTAGE, m.ABSTAND_MITTEL),      # Fußleiste mit Aktionsknöpfen
+    "druckspalte": (m.RAND_DRUCK_STEUERUNG, m.ABSTAND_MITTEL),  # Steuerspalte des Druckmenüs (Reiter, Fenster): Kanten wie Blattnavigation und Knopfzeile
     "panel":    (m.RAND_PANEL_KLEIN, m.ABSTAND_NORMAL),         # Inhalt eines Panels, einer Navigation oder einer kompakten Box
     "inspektor": (m.RAND_INSPEKTOR, m.ABSTAND_NORMAL),          # Inspektor einer Arbeitsfläche (Dokumentdetails), Text mit Luft zum Rand
     "panel_inhalt": (m.RAND_PANEL_INHALT, m.ABSTAND_MITTEL),    # Inhalt eines Seitenleistenfensters, bündig zwischen Kopfzeile und Knopfzeile

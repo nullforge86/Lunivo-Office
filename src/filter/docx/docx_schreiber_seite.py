@@ -9,11 +9,14 @@ from core.objekte.bilder.modell import format_erkennen, FORMATE
 from core.dokument.kopf_fusszeilen import tabstopp_marken
 import filter.docx.docx_erhalt as E
 import filter.docx.docx_formen as F
-from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _ZAHLENART, _farbe
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from filter.docx.docx_schreiber_hilfen import EMU_JE_PX, _ABSCHNITT_BEGINN, _RASTER, _SETTINGS_DANACH, _TEXTRICHTUNG, _ZAHLENART, _farbe
 from filter.docx.docx_rahmen import kopflinie_in_absatz
 from filter.docx.docx_rahmen import seitenrahmen_einstellungen, seitenrahmen_zu_xml
 from filter.docx.docx_tabstopp import tabstopp_schreiben
 from filter.docx.docx_wasserzeichen import wasserzeichen_zu_xml, ist_wasserzeichen
+import filter.docx.docx_genko as GK
 
 
 class SchreiberSeite:
@@ -30,6 +33,9 @@ class SchreiberSeite:
             s.start_type = getattr(WD_SECTION, _ABSCHNITT_BEGINN.get(beginn, "NEW_PAGE"))
         self._spalten(s, p)
         self._seitenschmuck(s, p)
+        GK.schreiben(s._sectPr, p, k, self.d.settings.element, self.d.styles.element)     # Genko: Dokumentraster und Angaben (nach den erhaltenen Eigenschaften)
+        self._textrichtung(s._sectPr, p)
+        E.ordnen(s._sectPr, "sectPr")
         self._seitenzaehlung(s, p)
         if k == 0:
             self._dokumentweit(p)
@@ -132,9 +138,15 @@ class SchreiberSeite:
                 sp.remove(alt)
         if p.zeilennummern:
             ln = OxmlElement("w:lnNumType")
-            ln.set(qn("w:countBy"), "1")
-            ln.set(qn("w:restart"), "newPage" if p.zeilennummern_neu == "seite" else "continuous")
+            ln.set(qn("w:countBy"), str(max(1, int(p.zeilennummern_intervall))))
+            if int(p.zeilennummern_start) > 1:
+                ln.set(qn("w:start"), str(int(p.zeilennummern_start) - 1))                     # Word zählt den Startwert ab 0
+            if p.zeilennummern_abstand_mm > 0:
+                ln.set(qn("w:distance"), str(round(p.zeilennummern_abstand_mm * 1440 / 25.4)))  # Twips; ohne Angabe: automatisch
+            ln.set(qn("w:restart"), {"seite": "newPage", "abschnitt": "newSection"}.get(p.zeilennummern_neu, "continuous"))
             sp.append(ln)
+            if p.zeilennummern_leere_verstecken:
+                self.report.warn("„Zeilennummern für leere Zeilen verstecken“ wird in der DOCX-Datei nicht gespeichert.")
         if p.seiten_format != "dezimal" or p.seiten_start:
             pg = OxmlElement("w:pgNumType")
             if p.seiten_format != "dezimal":
@@ -183,6 +195,17 @@ class SchreiberSeite:
             lauf = wasserzeichen_zu_xml(w, self.wz_zaehler)
             if lauf is not None:
                 para._p.append(lauf)
+
+    @staticmethod
+    def _textrichtung(sectpr, p: PageSettings) -> None:
+        """Textrichtung des Fließtexts als ``w:textDirection`` (waagerecht: ohne Angabe)."""
+        for alt in sectpr.findall(qn("w:textDirection")):
+            sectpr.remove(alt)
+        wert = _TEXTRICHTUNG.get(p.textrichtung)
+        if wert:
+            e = OxmlElement("w:textDirection")
+            e.set(qn("w:val"), wert)
+            sectpr.append(e)
 
     @staticmethod
     def _spalten(s, p: PageSettings) -> None:

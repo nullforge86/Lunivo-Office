@@ -169,7 +169,8 @@ AKZENT = 1   # die erste Themenfarbe nach Schwarz (Blau): wie in der Vorlage zue
 
 def _formstile_klappe(parent=None) -> RasterAuswahl:
     """Die Formstile als Klappe (Schnellleiste im Dokument und Band) wie in der Vorlage: die sechs Stile einer Themenfarbe als große Kacheln,
-    darunter die Themenfarben als Punkte – ein Punkt färbt die Kacheln um. Die Schlüssel bleiben ``z{Zeile}{Spalte}``."""
+    darunter die Themenfarben als Punkte – ein Punkt färbt die Kacheln um. Die Schlüssel bleiben ``z{Zeile}{Spalte}``. Im Band groß
+    (``GROESSE_FORMSTIL_KLAPPE_KACHEL``), im Dokument macht ``einheitsmass()`` sie kompakt."""
     farben = _formen_stile_daten_spalten()
     m = RasterAuswahl(parent, titel="Voreingestellte Stile", spalten=SPALTEN_FORMSTIL_KLAPPE, groesse=QSize(*GROESSE_FORMSTIL_KLAPPE_KACHEL))
 
@@ -230,7 +231,7 @@ def _wordart_zeichner(nr: int, fuell: str | None):
 
 
 def wordart_stile_klappe(parent, waehlen) -> RasterAuswahl:
-    """Die WordArt-Formatvorlagen als Klappe mit Einheitsmaß (Band „Textwerkzeuge“ und Einfügen ▸ WordArt): alle Vorlagen als „A“, darunter die
+    """Die WordArt-Formatvorlagen als große Klappe des Bandes („Textwerkzeuge“ und Einfügen ▸ WordArt): alle Vorlagen als „A“, darunter die
     Themenfarben als Punkte – ein Punkt färbt die Kacheln um, der erste zeigt die Farben der Vorlagen. ``waehlen(nummer, füllfarbe oder None)``
     bekommt die Wahl."""
     vorlagen = wordart_vorlagen()
@@ -250,5 +251,4 @@ def wordart_stile_klappe(parent, waehlen) -> RasterAuswahl:
     m.zeile(punkte)
     faerben(0)
     m.gewaehlt.connect(lambda schl: waehlen(int(schl), zustand["fuell"]))
-    m.einheitsmass()
     return m

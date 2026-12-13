@@ -9,11 +9,15 @@ import xml.etree.ElementTree as ET
 from core.dokument.modell import Brush, Color, Length
 from filter.odt.odt_xml import GRENZE_BYTES, MAX_WIEDERHOLUNG, NS, _kurz, _px, _pt, _q, _text_von
 from filter.odt.odt_kopflinie import linie_lesen
+import filter.odt.odt_genko as GK
 from filter.odt.odt_tabstopp import marken_einsetzen
 from core.dokument.austausch import DocumentIOError, IOReport
-from core.dokument.abschnitte import HeaderFooter, PageSettings
+from core.dokument.abschnitte import HeaderFooter, PageSettings, TEXTRICHTUNGEN
 from core.geometrie import px_to_mm
 from filter.docx import sicheres_xml
+
+# ``style:writing-mode`` der Seitenvorlage → Textrichtung des Fließtexts (ohne eigene Angabe ``lunivo:textrichtung``)
+_SCHREIBRICHTUNG = {"tb-rl": "senkrecht_rl", "tb": "senkrecht_rl", "tb-lr": "senkrecht_lr", "bt-lr": "dreh270"}
 
 class NichtImModell(Exception):
     """ODT-Inhalt, der noch nicht vollständig übernommen wird."""
@@ -141,6 +145,9 @@ class _Leser:
             if bgcolor and bgcolor != "transparent":
                 page.color = bgcolor
             page.seiten_format = {"a": "klein", "A": "gross", "i": "roem_klein", "I": "roem_gross"}.get(attrs.get("style:num-format", "1"), "dezimal")
+            page.genko = GK.lesen(attrs, page)                            # sichtbares Textraster aus Zeilen und Zeichen
+            eigene = attrs.get("lunivo:textrichtung")                        # Textrichtung des Fließtexts; die eigene Angabe unterscheidet genauer
+            page.textrichtung = eigene if eigene in TEXTRICHTUNGEN else _SCHREIBRICHTUNG.get(attrs.get("style:writing-mode", ""), "waagerecht")
             for element_name, margin_attr, distance_attr, edge in (("header", "margin_top_mm", "kopf_abstand_mm", "bottom"),
                                                                     ("footer", "margin_bottom_mm", "fuss_abstand_mm", "top")):
                 style = layout.find(f"{_q(f'style:{element_name}-style')}/{_q('style:header-footer-properties')}") if layout is not None else None

@@ -1,4 +1,4 @@
-"""Die Übersetzungsansicht auf dem Reiter „KI“. Hier wird nur zusammengesetzt: Daten (``anschluss``), Aktionen, Menü (``klappen``),
+"""Die Übersetzungsansicht im KI-Bereich der Seitenleiste (über dem KI-Chat). Hier wird nur zusammengesetzt: Daten (``anschluss``), Aktionen, Menü (``klappen``),
 Teile und Rahmen (``aufbau``), Ereignisse und Zustand."""
 from __future__ import annotations
 

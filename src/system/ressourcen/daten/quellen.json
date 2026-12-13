@@ -1,0 +1,122 @@
+{
+  "quellen": {
+    "titel": "quellen.titel",
+    "listen": {
+      "liste": {
+        "name": "quellen.name.liste",
+        "hoehe": "mittel"
+      }
+    },
+    "knoepfe": {
+      "neu": {
+        "form": "standard",
+        "text": "quellen.neu",
+        "aktion": "neu"
+      },
+      "bearbeiten": {
+        "form": "standard",
+        "text": "quellen.bearbeiten",
+        "aktion": "bearbeiten"
+      },
+      "loeschen": {
+        "form": "standard",
+        "text": "quellen.loeschen",
+        "aktion": "loeschen"
+      },
+      "zitat": {
+        "form": "standard",
+        "text": "quellen.zitat",
+        "aktion": "zitat"
+      }
+    },
+    "aufbau": [
+      {
+        "breit": "liste"
+      },
+      {
+        "breit": "neu"
+      },
+      {
+        "breit": "bearbeiten"
+      },
+      {
+        "breit": "loeschen"
+      },
+      {
+        "breit": "zitat"
+      }
+    ]
+  },
+  "quelle": {
+    "titel": "quelle.titel",
+    "auswahlfelder": {
+      "typ": {
+        "name": "quelle.name.typ"
+      }
+    },
+    "zeilenfelder": {
+      "autor": {
+        "name": "quelle.name.autor",
+        "form": "frei"
+      },
+      "titel": {
+        "name": "quelle.name.titel",
+        "form": "frei"
+      },
+      "jahr": {
+        "name": "quelle.name.jahr",
+        "form": "frei"
+      },
+      "verlag": {
+        "name": "quelle.name.verlag",
+        "form": "frei"
+      },
+      "ort": {
+        "name": "quelle.name.ort",
+        "form": "frei"
+      },
+      "url": {
+        "name": "quelle.name.url",
+        "form": "frei"
+      }
+    },
+    "eingaben": [
+      "autor",
+      "titel",
+      "jahr",
+      "verlag",
+      "ort",
+      "url"
+    ],
+    "aufbau": [
+      {
+        "zeile": "typ",
+        "titel": "quelle.typ"
+      },
+      {
+        "zeile": "autor",
+        "titel": "quelle.autor"
+      },
+      {
+        "zeile": "titel",
+        "titel": "quelle.titel_feld"
+      },
+      {
+        "zeile": "jahr",
+        "titel": "quelle.jahr"
+      },
+      {
+        "zeile": "verlag",
+        "titel": "quelle.verlag"
+      },
+      {
+        "zeile": "ort",
+        "titel": "quelle.ort"
+      },
+      {
+        "zeile": "url",
+        "titel": "quelle.url"
+      }
+    ]
+  }
+}

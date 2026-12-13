@@ -1,0 +1,290 @@
+{
+  "seite_einrichten": {
+    "titel": "seite_einrichten.titel",
+    "zu_eng": "seite_einrichten.zu_eng",
+    "mindestens_text_mm": 20,
+    "benutzerdefiniert": "seite_einrichten.benutzerdefiniert",
+    "zahlfelder": {
+      "oben": {
+        "name": "seite_einrichten.oben",
+        "feld": "margin_top_mm",
+        "von": 0,
+        "bis": 500
+      },
+      "unten": {
+        "name": "seite_einrichten.unten",
+        "feld": "margin_bottom_mm",
+        "von": 0,
+        "bis": 500
+      },
+      "links": {
+        "name": "seite_einrichten.links",
+        "feld": "margin_left_mm",
+        "von": 0,
+        "bis": 500
+      },
+      "rechts": {
+        "name": "seite_einrichten.rechts",
+        "feld": "margin_right_mm",
+        "von": 0,
+        "bis": 500
+      },
+      "breite": {
+        "name": "seite_einrichten.breite",
+        "feld": "width_mm",
+        "von": 50,
+        "bis": 1000
+      },
+      "hoehe": {
+        "name": "seite_einrichten.hoehe",
+        "feld": "height_mm",
+        "von": 50,
+        "bis": 1000
+      },
+      "kopf_abstand": {
+        "name": "seite_einrichten.kopfzeile",
+        "feld": "kopf_abstand_mm",
+        "von": 0,
+        "bis": 200
+      },
+      "fuss_abstand": {
+        "name": "seite_einrichten.fusszeile",
+        "feld": "fuss_abstand_mm",
+        "von": 0,
+        "bis": 200
+      },
+      "spalten": {
+        "name": "seite_einrichten.anzahl",
+        "feld": "spalten",
+        "von": 1,
+        "bis": 4,
+        "ganz": true
+      },
+      "spalten_abstand": {
+        "name": "seite_einrichten.spaltenabstand",
+        "feld": "spalten_abstand_mm",
+        "von": 2,
+        "bis": 40
+      }
+    },
+    "haken": {
+      "gerade": {
+        "text": "seite_einrichten.gerade_ungerade_anders",
+        "feld": "diff_even"
+      },
+      "erste": {
+        "text": "seite_einrichten.erste_seite_anders",
+        "feld": "diff_first"
+      },
+      "spalten_linie": {
+        "text": "seite_einrichten.linie_zwischen_spalten",
+        "feld": "spalten_linie"
+      }
+    },
+    "auswahl": {
+      "papier": []
+    },
+    "knoepfe": {
+      "hoch": {
+        "form": "klein",
+        "symbol": "rectangle-vertical",
+        "text": "seite_einrichten.hochformat",
+        "umschaltbar": true,
+        "aktion": "hoch"
+      },
+      "quer": {
+        "form": "klein",
+        "symbol": "rectangle-horizontal",
+        "text": "seite_einrichten.querformat",
+        "umschaltbar": true,
+        "aktion": "quer"
+      },
+      "zeilennummern": {
+        "form": "klein",
+        "text": "seite_einrichten.zeilennummern",
+        "aktion": "zeilennummern"
+      }
+    },
+    "reiter": [
+      {
+        "titel": "seite_einrichten.reiter.seitenraender",
+        "aufbau": [
+          {
+            "titel": "seite_einrichten.oben",
+            "feld": [
+              {
+                "teil": "oben",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.unten",
+            "feld": [
+              {
+                "teil": "unten",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.links",
+            "feld": [
+              {
+                "teil": "links",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.rechts",
+            "feld": [
+              {
+                "teil": "rechts",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "linie": true
+          },
+          {
+            "titel": "seite_einrichten.ausrichtung",
+            "feld": [
+              {
+                "teil": "hoch"
+              },
+              {
+                "teil": "quer"
+              },
+              {
+                "luecke": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "titel": "seite_einrichten.reiter.papier",
+        "aufbau": [
+          {
+            "titel": "seite_einrichten.papierformat",
+            "feld": [
+              {
+                "teil": "papier",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.breite",
+            "feld": [
+              {
+                "teil": "breite",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.hoehe",
+            "feld": [
+              {
+                "teil": "hoehe",
+                "dehnen": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "titel": "seite_einrichten.reiter.layout",
+        "aufbau": [
+          {
+            "titel": "seite_einrichten.kopf_und_fusszeilen",
+            "feld": [
+              {
+                "teil": "gerade"
+              },
+              {
+                "teil": "erste"
+              },
+              {
+                "luecke": true
+              }
+            ]
+          },
+          {
+            "linie": true
+          },
+          {
+            "titel": "seite_einrichten.kopfzeile",
+            "feld": [
+              {
+                "teil": "kopf_abstand",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.fusszeile",
+            "feld": [
+              {
+                "teil": "fuss_abstand",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "linie": true
+          },
+          {
+            "feld": [
+              {
+                "teil": "zeilennummern"
+              },
+              {
+                "luecke": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "titel": "seite_einrichten.reiter.spalten",
+        "aufbau": [
+          {
+            "titel": "seite_einrichten.anzahl",
+            "feld": [
+              {
+                "teil": "spalten",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "titel": "seite_einrichten.spaltenabstand",
+            "feld": [
+              {
+                "teil": "spalten_abstand",
+                "dehnen": 1
+              }
+            ]
+          },
+          {
+            "linie": true
+          },
+          {
+            "feld": [
+              {
+                "teil": "spalten_linie"
+              },
+              {
+                "luecke": true
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

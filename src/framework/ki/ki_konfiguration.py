@@ -87,7 +87,6 @@ VORLAGE_ANWEISUNG = {
     "korrektur": ("Dokument Korrektur lesen", "Lesen Sie das folgende Dokument Korrektur: Nennen Sie Rechtschreib-, Grammatik- und Zeichensetzungsfehler und verbessern Sie sie, "
                   "ohne Inhalt und Stil zu verändern."),
     "dokument_zusammenfassen": ("Dokument zusammenfassen", "Fassen Sie das folgende Dokument in wenigen Sätzen zusammen und nennen Sie nur die wichtigsten Aussagen."),
-    "zusammenfassung": ("Zusammenfassung erstellen", "Erstellen Sie eine Zusammenfassung des folgenden Textes als kurzen Abschnitt, den man auch ohne den Originaltext versteht."),
     "entwurf": ("Entwurf schreiben", "Schreiben Sie einen ersten Entwurf für ein Dokument zu dem Thema, das ich Ihnen nenne. Fragen Sie nach dem Thema, wenn es fehlt."),
     "gliederung": ("Gliederung vorschlagen", "Schlagen Sie eine übersichtliche Gliederung für ein neues Dokument vor und fragen Sie nach dem Thema, wenn es fehlt."),
 }

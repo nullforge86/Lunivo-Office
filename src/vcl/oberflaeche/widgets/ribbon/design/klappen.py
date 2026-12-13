@@ -20,19 +20,23 @@ class DesignKlappen:
 
     def menue_farbenKlappe(self):
         """Klappe der Farbschemata."""
-        m = RasterAuswahl(self.w, titel="Farbschemen", spalten=1, groesse=QSize(310, 24), hoehe_max=620)
+        m = RasterAuswahl(self.w, titel="Standardfarbe", spalten=1, groesse=QSize(310, 24), hoehe_max=620)
         for name, farben in farbschemen().items():
             m.kachel(name, name, farbreihe_zeichner(farben, name))
         m.trenner()
-        m.fuss("Benutzerdefinierte Farbe …", self._farbe_eigen)
+        m.fuss("Benutzerdefinierte Farben …", self._farbe_eigen, symbol="farbe")
         m.gewaehlt.connect(lambda n: self.farbschemaSetzen(None, n))
         return m
 
     def menue_schriftartenKlappe(self):
-        """Klappe der Schriftartenpaare."""
-        m = RasterAuswahl(self.w, spalten=1, groesse=QSize(290, 70), hoehe_max=640)
+        """Klappe der Schriftartenpaare. Eigene Paare kennt Lunivo noch nicht; der Fuß der Vorlage bleibt grau."""
+        m = RasterAuswahl(self.w, titel="Voreingestellte Stile", spalten=1, groesse=QSize(290, 70), hoehe_max=640)
         for name, (kopf, text) in schriftpaare().items():
             m.kachel(name, f"{name}: Überschriften {kopf}, Text {text}", schriftpaar_zeichner(name, kopf, text))
+        m.trenner()
+        eigene = m.fuss("Benutzerdefinierte Schriftarten …", lambda: None, symbol="Stil")
+        eigene.setEnabled(False)
+        eigene.setToolTip("Eigene Schriftartenpaare kennt Lunivo noch nicht.")
         m.gewaehlt.connect(lambda n: self.schriftpaarSetzen(None, n))
         return m
 

@@ -30,8 +30,8 @@ class Bereich:
 BEREICHE: tuple[Bereich, ...] = (
     Bereich(FORMATVORLAGEN, "Formatvorlagen und Formatierung", "stile", ART_FENSTER, "formatvorlagenBereich", "Formatvorlagen und Formatierung"),
     Bereich(AUSWAHL, "Auswahlbereich", "mouse-pointer", ART_FENSTER, "auswahlbereich", "Auswahl"),
-    Bereich(SCHUTZ, "Bearbeitung einschränken", "lock", ART_SEITE),
-    Bereich(XML, "XML-Struktur", "code", ART_SEITE),
+    Bereich(SCHUTZ, "Bearbeitung einschränken", "lock", ART_SEITE, in_randleiste=False),        # selten: nur im Titelmenü (und im Band)
+    Bereich(XML, "XML-Struktur", "code", ART_SEITE, in_randleiste=False),
     Bereich(FORMATIERUNG, "Formatierung", "sliders-horizontal", ART_FORMAT, in_randleiste=False),
-    Bereich(SICHERUNG, "Sicherungsverwaltung", "rotate-ccw", ART_SEITE),
+    Bereich(SICHERUNG, "Sicherungsverwaltung", "rotate-ccw", ART_SEITE, in_randleiste=False),
 )

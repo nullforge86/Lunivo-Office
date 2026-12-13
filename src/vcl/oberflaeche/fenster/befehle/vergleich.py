@@ -1,4 +1,4 @@
-"""Band „Überprüfen“: Dokumente vergleichen und zusammenführen."""
+"""Schreibhilfe ▸ Änderungen: Dokumente vergleichen und zusammenführen."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.dialoge.dokument import Dateifenster

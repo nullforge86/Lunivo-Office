@@ -125,9 +125,7 @@ class BefehleSeiten:
         zr.menue_setzen(m)
         unten.addWidget(zr)
         f = p.gruppe(_t("optionen.befehle.aussehen"))
-        for text, fn in ((_t("optionen.befehle.benutzeroberflaeche_waehlen"), self.w.befehle.benutzeroberflaeche),
-                         (_t("optionen.befehle.symbole_austauschen"), self.w.befehle.symbolTauschen)):
-            b = knopf("standard", text, aktion=fn); f.addRow(b)
+        f.addRow(knopf("standard", _t("optionen.befehle.symbole_austauschen"), aktion=self.w.befehle.symbolTauschen))
         p.abschluss()
         return p
 

@@ -21,16 +21,19 @@ from vcl.oberflaeche.widgets.bausteine.schrift import hinweis_label
 
 
 class ChatPanel(QWidget):
-    """KI-Chat: Kopf (Neues Gespräch, Verlauf, KI-Einstellungen, Schließen), darunter je nach Phase Leerzustand mit Chips oder Nachrichten, Eingabekasten (mit Befehlen, Modell, Fußzeile). Ohne verbundenes Modell steht der Hinweis „KI-Modell verbinden“ mit dem Weg zu den KI-Einstellungen, die Eingabe ist gesperrt."""
+    """KI-Chat: Kopf (Neues Gespräch, Verlauf, Übersetzen, KI-Einstellungen, Schließen), darunter je nach Phase Leerzustand mit Chips oder Nachrichten, Eingabekasten (mit Befehlen, Modell, Fußzeile). Ohne verbundenes Modell steht der Hinweis „KI-Modell verbinden“ mit dem Weg zu den KI-Einstellungen, die Eingabe ist gesperrt. ``oben`` (optional)
+    steht unter dem Hinweis, etwa das Angebot, ein gefundenes Ollama zu nehmen. Die Übersetzungsansicht öffnet der Knopf „Übersetzen“ im Kopf — immer
+    erreichbar, auch während eines Gesprächs — und, solange der Chat leer ist, der Chip „Text übersetzen“."""
     zurueck = Signal()
 
-    def __init__(self, dienst, fenster):
+    def __init__(self, dienst, fenster, oben: QWidget | None = None):
         """Baut ChatPanel auf."""
         super().__init__()
         self.d, self.w = dienst, fenster
         self._phase = "leer"
         aussen = _spalte("kein", self)
         rahmen = PanelRahmen("KI-Chat", knoepfe=(("plus", "Neues Gespräch", self._neu), ("clock", "Verlauf", lambda: None),
+                                                 ("languages", "Übersetzen", self._uebersetzen),
                                                  ("settings", "KI-Einstellungen", self._einstellungen)))
         rahmen.schliessen.connect(self.zurueck.emit)
         self.neu_knopf, self.verlauf_knopf = rahmen.knoepfe[0], rahmen.knoepfe[1]
@@ -47,9 +50,12 @@ class ChatPanel(QWidget):
         hb = knopf("standard", "KI-Einstellungen …", aktion=self._einstellungen)
         hv.addWidget(hb, 0, Qt.AlignLeft)
         v.addWidget(self.hinweis)
+        if oben is not None:
+            v.addWidget(oben)
         # Leerzustand (Chips) oder Nachrichten
         self.leerzustand = ChatLeerzustand(dienst)
         self.leerzustand.gewaehlt.connect(lambda t: self.eingabe.setText(t))
+        self.leerzustand.uebersetzen.connect(self._uebersetzen)
         v.addWidget(self.leerzustand, 1)
         self.blasen = _spalte("standard"); self.blasen.setAlignment(Qt.AlignTop); self.blasen.setSpacing(ABSTAND_MITTEL)
         host = QWidget(); host.setLayout(self.blasen)
@@ -203,6 +209,10 @@ class ChatPanel(QWidget):
         """Neues Gespräch beginnen."""
         self.eingabe.anhang_entfernen()
         self.d.chat_neu()
+
+    def _uebersetzen(self) -> None:
+        """Die Übersetzungsansicht öffnen (sie legt sich über den Chat)."""
+        self.w.befehle.tun("w.kiUebersetzen")
 
     def _einstellungen(self) -> None:
         """KI-Einstellungen öffnen."""

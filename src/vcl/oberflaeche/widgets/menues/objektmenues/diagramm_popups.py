@@ -401,11 +401,13 @@ def schnelllayout_popup(b, einzeln: bool = False) -> DiagrammPopup:
     return DiagrammPopup(b, "elemente", 1, einzeln=einzeln)
 
 
-def stile_popup(b) -> DiagrammPopup:
-    """Klappe der Diagrammstile, im Band und neben dem Diagramm dieselbe: die Stile mit den Farbpunkten darunter, ohne Reiter, im Einheitsmaß
-    (die Farbschemata als Liste zeigt „Farbe ändern“)."""
+def stile_popup(b, gross: bool = False) -> DiagrammPopup:
+    """Klappe der Diagrammstile: die Stile mit den Farbpunkten darunter, ohne Reiter (die Farbschemata als Liste zeigt „Farbe ändern“).
+    Neben dem Diagramm kompakt im Einheitsmaß; ``gross``: die Klappe des Bandes mit großen Kacheln (``GROESSE_DIAGRAMMSTIL_POPUP``),
+    ``SPALTEN_DIAGRAMMSTIL`` je Zeile, nichts rollt."""
     p = DiagrammPopup(b, "stile", 0, einzeln=True)
-    p.einheitsmass()
+    if not gross:
+        p.einheitsmass()
     return p
 
 
@@ -475,11 +477,11 @@ def diagramm_bereich_feld(b) -> QWidget:
 
 
 KLAPPEN = {"diagrammSchnelllayout": lambda b: schnelllayout_popup(b, True),
-           "diagrammFarben": lambda b: farben_popup(b, True), "diagrammStilKlappe": stile_popup, "diagrammFilter": filter_popup}
+           "diagrammFarben": lambda b: farben_popup(b, True), "diagrammStilKlappe": lambda b: stile_popup(b, True), "diagrammFilter": filter_popup}
 FELDER = {"diagrammBereich": diagramm_bereich_feld}
 
 
 def diagramm_stile_galerie(b) -> dict:
     """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``)."""
     kacheln = [(_stilname(i), stil_bild(i), lambda i=i: b.diagrammStil(None, i)) for i in range(BAND_STILE)]      # wie in der Vorlage vier im Band, alle im Popup
-    return {"kacheln": kacheln, "menue": stile_popup(b), "name": "Diagrammstile"}            # der Pfeil zeigt alle Formatvorlagen mit den Farbpunkten
+    return {"kacheln": kacheln, "menue": stile_popup(b, gross=True), "name": "Diagrammstile"}   # der Pfeil zeigt alle Formatvorlagen groß mit den Farbpunkten

@@ -19,13 +19,13 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import kachel_gitter, spalte
 
 
 def _punkt(farben: list[str]):
-    """Zeichner eines Punktes: eine Farbe füllt ihn, mehrere stehen als Streifen nebeneinander."""
+    """Zeichner eines Punktes: eine Farbe füllt ihn, mehrere stehen als Streifen nebeneinander (geglätteter Rand statt Beschneidung)."""
     def zeichne(p: QPainter, r: QRectF) -> None:
         rund = QPainterPath(); rund.addEllipse(r)
-        p.setClipPath(rund)
         breite = r.width() / len(farben)
         for i, f in enumerate(farben):
-            p.fillRect(QRectF(r.left() + i * breite, r.top(), breite, r.height()), QColor(f))
+            streifen = QPainterPath(); streifen.addRect(QRectF(r.left() + i * breite, r.top(), breite, r.height()))
+            p.fillPath(rund.intersected(streifen), QColor(f))
     return zeichne
 
 
@@ -42,8 +42,9 @@ class FarbPunkte(QWidget):
             t = QLabel(titel); hinweis_stil(t, zusatz="font-size: " f"{SCHRIFT_GRUPPENTITEL_PX}" "px;")
             v.addWidget(t)
         self.knoepfe: list[QToolButton] = []
+        groesse = QSize(ICON_NORMAL, ICON_NORMAL)
         for i, (name, reihe) in enumerate(farben):
-            k = werkzeugknopf("standard", symbolbild=raster_symbol(_punkt(list(reihe)), QSize(ICON_NORMAL, ICON_NORMAL)), tooltip=name, name=name,
+            k = werkzeugknopf("standard", symbolbild=raster_symbol(_punkt(list(reihe)), groesse), bildgroesse=groesse, tooltip=name, name=name,
                               umschaltbar=True, an=i == an, aktion=lambda i=i: self.gewaehlt.emit(i))
             k.setAutoExclusive(True)
             self.knoepfe.append(k)

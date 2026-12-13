@@ -15,7 +15,7 @@ MELDUNG_KEIN_BEZUG = "Zu dieser Antwort gibt es keine Stelle im Text. Nichts wur
 MELDUNG_ANGEWENDET = "Diese Antwort wurde schon ins Dokument übernommen."
 MELDUNG_KEINE_REZENSION = "Als Rezension geht nur eine Überarbeitung des Textes (einzelne Wörter geändert). Diese Antwort bitte einfügen oder ersetzen."
 MELDUNG_OHNE_VERFOLGUNG = "Dieser Editor kann keine Änderungen verfolgen. Nichts wurde geändert."
-MELDUNG_REZENSION = "Als Änderungen eingetragen. Im Reiter „Überprüfen“ einzeln annehmen oder ablehnen; Strg+Z macht alles rückgängig."
+MELDUNG_REZENSION = "Als Änderungen eingetragen. In der Schreibhilfe unter „Änderungen“ einzeln annehmen oder ablehnen; Strg+Z macht alles rückgängig."
 MELDUNG_OHNE_MARKIERUNG = "Die Frage wurde ohne Markierung gestellt und die Antwort ist keine Überarbeitung des Dokuments. Zum Ersetzen die Stelle markieren und neu fragen."
 
 

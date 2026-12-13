@@ -175,6 +175,7 @@ class FormularGitter(PlanRaster):
     kurz_gruppen = True                                       # False: Ankreuzfelder/Knöpfe nie zu zweit nebeneinander
     angleichen = True                                         # False: Höhen der Felder bleiben, wie sie sind
     feldbreite = 0                                            # > 0: Felder in fester Breite rechtsbündig, Beschriftungen links (Seitenleiste „Formatierung“); 0: Feld füllt den Rest
+    verbund: tuple = ()                                       # Gitter mit gemeinsamer Beschriftungsspalte (``beschriftung_teilen``)
 
     def __init__(self, parent: QWidget | None = None):
         """Baut FormularGitter auf."""
@@ -208,15 +209,19 @@ class FormularGitter(PlanRaster):
         self._einheiten.append(_Einheit(None, self._nimm(objekt)))
         self.invalidate()
 
-    def nebeneinander(self, *felder, spalten: int | None = None, abstand: int = SPALTEN_ABSTAND) -> None:
-        """Felder ohne Beschriftung gleich breit in einer Zeile; ``spalten`` größer als die Zahl der Felder lässt den Rest der Zeile frei (halbe Zeile)."""
+    def nebeneinander(self, *felder, spalten: int | None = None, abstand: int = SPALTEN_ABSTAND, beschriftung=None) -> None:
+        """Felder gleich breit in einer Zeile; ``spalten`` größer als die Zahl der Felder lässt den Rest der Zeile frei (halbe Zeile).
+        Mit ``beschriftung`` steht die Zeile wie bei ``zeile`` hinter ihrer Beschriftung."""
         z = tabellen_gitter(rand=RAND_KEIN, waagerecht=abstand, senkrecht=0)
         anzahl = max(len(felder), spalten or len(felder))
         for i, f in enumerate(felder):
             z.addWidget(f, 0, i)
         for i in range(anzahl):
             z.setColumnStretch(i, 1)
-        self.breit(z)
+        if beschriftung is None:
+            self.breit(z)
+        else:
+            self.zeile(beschriftung, z)
 
     def reihe(self, *paare, gewichte: tuple | None = None, vorn: bool = False) -> None:
         """Mehrere Felder nebeneinander, jedes mit der Beschriftung darüber: ``reihe(("Schriftart:", a), ("Größe:", b), gewichte=(3, 1))``.
@@ -368,7 +373,8 @@ class FormularGitter(PlanRaster):
 
     def _spaltenmass(self, paare: list, breite: int) -> tuple:
         """→ (Breite der Beschriftungen, Spaltenzahl, Beschriftung darüber?)."""
-        bw = max((_natuerlich(e.b) for e in paare), default=0)                    # Breite der Beschriftungen
+        fremde = [e for g in self.verbund if g is not self for e in g._einheiten if e.b is not None]
+        bw = max((_natuerlich(e.b) for e in paare + fremde), default=0)           # Breite der Beschriftungen (auch der Gitter im Verbund)
         fw = max((_natuerlich(e.f) for e in paare), default=0)                    # Breite, die ein Feld gern hätte
         wunsch = bw + self.beschriftungsabstand + fw
         spalten = 2 if paare and not self.einspaltig and 2 * wunsch + SPALTEN_ABSTAND <= breite else 1
@@ -426,6 +432,13 @@ class FormularGitter(PlanRaster):
         beschr = (u.b, x0, 0, bb, h) if self.beschriftung_voll else (u.b, x0, (h - hb) // 2, bb, hb)
         feld = (u.f, x0 + sp - fb if self.feldbreite else x0 + bw + self.beschriftungsabstand, 0, fb, hf)
         return [beschr, feld], h
+
+
+def beschriftung_teilen(*gitter: FormularGitter) -> None:
+    """Die Gitter (zum Beispiel die Reiter eines Fensters) teilen eine Beschriftungsspalte: Die Felder beginnen in allen an derselben Stelle."""
+    for g in gitter:
+        g.verbund = gitter
+        g.invalidate()
 
 
 def gruppe(titel: str, *, karte: bool = False):

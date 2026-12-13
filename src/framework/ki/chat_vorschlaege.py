@@ -22,11 +22,11 @@ def _eintrag(id_: str, konfig) -> tuple[str, str] | None:
 
 # Die Chips der Vorlage, immer in dieser Reihenfolge (id, braucht Text)
 _VORLAGE = (("dokument_zusammenfassen", True), ("umschreiben", True), ("vereinfachen", True), ("erweitern_inhalt", True), ("korrektur", True),
-            ("zusammenfassung", True), ("uebersetzen", True), ("inhaltsverzeichnis", True), ("titel", True), ("kernpunkte", True))
+            ("uebersetzen", True), ("inhaltsverzeichnis", True), ("titel", True), ("kernpunkte", True))
 
 
 def vorschlaege_fuer_chat(auswahl: bool, leer: bool, konfig=None) -> tuple[ChatVorschlag, ...]:
-    """Immer die zehn Chips der Vorlage. Jeder Eintrag trägt id, titel, anweisung, aktiv und hinweis; ``aktiv`` ist False, wenn der Chip Text braucht und das Dokument leer
+    """Immer die neun Chips der Vorlage. Jeder Eintrag trägt id, titel, anweisung, aktiv und hinweis; ``aktiv`` ist False, wenn der Chip Text braucht und das Dokument leer
     ist (``hinweis`` erklärt es für den Tooltip). Mit Markierung gilt der Chip für die Markierung. Eigene Assistenten (``konfig``) kommen dazu, wenn es Text gibt."""
     r = []
     for id_, braucht_text in _VORLAGE:

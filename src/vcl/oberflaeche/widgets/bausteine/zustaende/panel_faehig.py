@@ -18,12 +18,28 @@ def _programmfenster(el: QWidget) -> QWidget:
     return fenster
 
 
+def _gastgeber(el: QWidget | None):
+    """Die nächste sichtbare Ansicht um ``el``, die Fenster selbst aufnimmt (``nimmt_fenster_auf``, zum Beispiel die Datei-Ansicht) — oder None."""
+    while el is not None:
+        if getattr(el, "nimmt_fenster_auf", False) and el.isVisible():
+            return el
+        el = el.parentWidget()
+    return None
+
+
 def leiste_fuer(d: QDialog):
-    """Die Seitenleiste, in der ``d`` sich zeigen soll — oder None (dann wie bisher als Fenster): Panels aus, kein Hauptfenster, oder ein anderes Fenster hält schon den Fokus."""
+    """Die Seitenleiste, in der ``d`` sich zeigen soll — oder None (dann wie bisher als Fenster): Panels aus, kein Hauptfenster, oder ein anderes Fenster hält schon den Fokus.
+    Kommt ``d`` aus einer Ansicht, die Fenster selbst aufnimmt (``_gastgeber``), zeigt es sich dort."""
     el = d.parentWidget()
     if el is None or QApplication.activeModalWidget() is not None:
         return None
     fenster = _programmfenster(el)
+    st = getattr(fenster, "settings", None)
+    if st is not None and not st.get_bool("ui/zusatz_panels", True):
+        return None
+    gast = _gastgeber(el)
+    if gast is not None:
+        return gast
     arbeit = getattr(fenster, "arbeit", None)
     if not fenster.isVisible() or (arbeit is not None and arbeit.isHidden()):         # zum Beispiel bei geöffneter Datei-Ansicht: die Seitenleiste wäre verdeckt
         return None
@@ -33,9 +49,6 @@ def leiste_fuer(d: QDialog):
         if links is not None and links.isVisible() and hasattr(links, "zusatz_ausfuehren"):
             leiste = links
     if leiste is None or not hasattr(leiste, "zusatz_ausfuehren"):
-        return None
-    st = getattr(fenster, "settings", None)
-    if st is not None and not st.get_bool("ui/zusatz_panels", True):
         return None
     return leiste
 

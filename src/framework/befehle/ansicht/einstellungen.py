@@ -1,4 +1,4 @@
-"""Einstellungen der Funktion „Ansicht“: Schlüssel, Vorgaben, Lesen und Ändern (Lineal, versteckter Text, Oberflächenart, Thema)."""
+"""Einstellungen der Funktion „Ansicht“: Schlüssel, Vorgaben, Lesen und Ändern (Lineal, versteckter Text, Thema)."""
 from __future__ import annotations
 
 from framework.schnittstellen.programm import Einstellungen
@@ -6,12 +6,11 @@ from framework.schnittstellen.programm import Einstellungen
 LINEAL = "ansicht/lineal"
 LINEAL_HOCH = "ansicht/lineal_hoch"
 VERSTECKT_ZEIGEN = "ui/versteckt_zeigen"
-OBERFLAECHE = "ui/oberflaeche"
 THEMA = "theme"
 WEICH = "ui/weich"
 AUGENSCHUTZ = "ansicht/augenschutz"
 
-VORGABEN = {LINEAL: False, LINEAL_HOCH: False, VERSTECKT_ZEIGEN: False, OBERFLAECHE: "register", THEMA: "system", WEICH: False, AUGENSCHUTZ: False}
+VORGABEN = {LINEAL: False, LINEAL_HOCH: False, VERSTECKT_ZEIGEN: False, THEMA: "system", WEICH: False, AUGENSCHUTZ: False}
 
 
 def augenschutz_an(e: Einstellungen) -> bool:
@@ -54,21 +53,11 @@ def verstecktes_umschalten(e: Einstellungen) -> None:
     e.set(VERSTECKT_ZEIGEN, not verstecktes_zeigen(e))
 
 
-def symbolleisten_statt_register(e: Einstellungen) -> bool:
-    """Wahr, wenn Symbolleisten statt des Menübands angezeigt werden."""
-    return e.get(OBERFLAECHE, VORGABEN[OBERFLAECHE]) == "symbolleisten"
-
-
-def oberflaeche_umschalten(e: Einstellungen) -> None:
-    """Zwischen Menüband und Symbolleisten wechseln."""
-    e.set(OBERFLAECHE, "register" if symbolleisten_statt_register(e) else "symbolleisten")
-
-
-OBERFLAECHE_SCHLUESSEL = ("ui/register_plan", "ui/schnellzugriff", "ui/symbol_tausch", "ui/oberflaeche")
+OBERFLAECHE_SCHLUESSEL = ("ui/register_plan", "ui/schnellzugriff", "ui/symbol_tausch")
 
 
 def oberflaeche_zuruecksetzen(e: Einstellungen) -> None:
-    """Register, Schnellzugriff, ausgetauschte Symbole und Oberflächenart auf die Vorgabe zurücksetzen."""
+    """Register, Schnellzugriff und ausgetauschte Symbole auf die Vorgabe zurücksetzen."""
     for schluessel in OBERFLAECHE_SCHLUESSEL:
         e.remove(schluessel)
 

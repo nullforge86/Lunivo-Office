@@ -84,7 +84,8 @@ def schriftpaar_zeichner(name: str, kopf: str, text: str) -> Zeichner:
 
 
 def effekt_zeichner(fx: dict) -> Zeichner:
-    """Blauer Blockpfeil auf hellem Feld, mit dem Effekt gezeichnet (wie er an Formen erscheint)."""
+    """Blauer Blockpfeil auf hellem Feld, mit dem Effekt gezeichnet (wie er an Formen erscheint). Das Bild hängt nur vom Effekt ab (``schluessel``):
+    der Kern rechnet es einmal, jeder Neubau des Bandes nimmt es wieder."""
     def f(p: QPainter, r: QRectF) -> None:
         """Effektvorschau zeichnen."""
         p.save(); p.setRenderHint(QPainter.Antialiasing)
@@ -94,4 +95,5 @@ def effekt_zeichner(fx: dict) -> Zeichner:
         p.setClipRect(k.adjusted(1, 1, -1, -1))
         FB.bild_zeichnen(p, E.form_bild("Pfeil nach rechts", 240, 160, Farbe.AKZENT_DUNKEL, Farbe.AKZENT, 3.0), z, fx=fx or None)
         p.restore()
+    f.schluessel = ("effekt", repr(fx))
     return f

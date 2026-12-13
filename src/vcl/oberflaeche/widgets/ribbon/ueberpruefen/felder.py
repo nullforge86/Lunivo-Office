@@ -13,7 +13,7 @@ from vcl.oberflaeche.widgets.bausteine.zustaende import spalte
 
 
 class UeberpruefenFelder:
-    """Eingabefelder des Reiters „Überprüfen“."""
+    """Eingabefelder der Gruppe „Änderungen“ (Schreibhilfe)."""
     def feld_anzeige(self):
         """Die Auswahl über „Markup anzeigen“ wie in der Vorlage: die Fassung, darunter das Markup-Menü."""
         halter = QWidget()

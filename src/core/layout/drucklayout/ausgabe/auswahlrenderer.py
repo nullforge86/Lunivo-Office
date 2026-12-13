@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from core.geometrie import Point, Rect
 from core.layout.drucklayout.fluss import umbruch_art
-from core.layout.drucklayout.grundlagen import Ergebnis
+from core.layout.drucklayout.grundlagen import Ergebnis, gedreht_zeichnen
 from core.textsatz import FontSpec
 from core.layout.drucklayout.ausgabe.backend import RenderTarget, Style
 
@@ -22,31 +22,38 @@ FORMATZEICHEN_FARBE = (130, 140, 160, 255)
 
 
 def zeichne_formatzeichen(b: RenderTarget, erg: Ergebnis, index: int, absatzmarken: bool, leerzeichen: bool) -> None:
-    """Formatierungszeichen auf der Seite: ¶ am Ende jedes Absatzes, ↵ am Zeilenwechsel, · für Leerzeichen und → für Tabulatoren."""
+    """Formatierungszeichen auf der Seite: ¶ am Ende jedes Absatzes, ↵ am Zeilenwechsel, · für Leerzeichen und → für Tabulatoren (in gedrehtem
+    Fließtext mit der Zeile gedreht)."""
     for p in erg.seiten[index].plaetze:
         if p.art != "zeile" or p.kopie:
             continue
         satz = erg.absaetze[p.block_id].satz
-        z = satz.zeilen[p.zeile]
         erste = next((lauf for lauf in satz.laeufe if isinstance(lauf.schrift, FontSpec)), None)
         if erste is None:
             continue
-        grundlinie = p.rect.y + z.box.ascent
-        stil = Style(color=FORMATZEICHEN_FARBE)
-        if leerzeichen:
-            for i in range(z.box.start, z.ende):
-                zeichen = satz.text[i]
-                if zeichen == " " or zeichen == "\t":
-                    x1, x2 = satz.segment(i, i + 1, p.zeile)
-                    b.draw_text("→" if zeichen == "\t" else "·", Point(p.rect.x + x1 + (0.0 if zeichen == "\t" else max(0.0, (x2 - x1) / 2 - 1.5)), grundlinie),
-                                erste.schrift, stil)
-        umbruch = umbruch_art(satz, z)                                       # Seiten-/Spaltenumbruch mitten im Absatz: mit Namen statt ↵
-        marke = {"seite": "·· Seitenumbruch ··", "spalte": "·· Spaltenumbruch ··"}.get(umbruch or "")
-        if absatzmarken and p.zeile == len(satz.zeilen) - 1:
-            letzte_x = satz.cursor_x(z.ende - 1 if z.ende > z.box.start and satz.text[z.ende - 1] in "\n\u2028" else z.ende, p.zeile)
-            if marke:
-                b.draw_text(marke, Point(p.rect.x + letzte_x + 1, grundlinie), erste.schrift, stil)
-                letzte_x += 150.0
-            b.draw_text("¶", Point(p.rect.x + letzte_x + 1, grundlinie), erste.schrift, stil)
-        elif absatzmarken and satz.text[z.box.start:z.ende].endswith("\u2028"):
-            b.draw_text(marke or "↵", Point(p.rect.x + satz.cursor_x(z.ende - 1, p.zeile), grundlinie), erste.schrift, stil)
+        with gedreht_zeichnen(b, p.rect, p.drehung) as r:
+            _formatzeichen_zeile(b, satz, p.zeile, r, erste.schrift, absatzmarken, leerzeichen)
+
+
+def _formatzeichen_zeile(b: RenderTarget, satz, zeile: int, rect: Rect, schrift, absatzmarken: bool, leerzeichen: bool) -> None:
+    """Die Formatierungszeichen einer Zeile in ihr Rechteck ``rect``."""
+    z = satz.zeilen[zeile]
+    grundlinie = rect.y + z.box.ascent
+    stil = Style(color=FORMATZEICHEN_FARBE)
+    if leerzeichen:
+        for i in range(z.box.start, z.ende):
+            zeichen = satz.text[i]
+            if zeichen == " " or zeichen == "\t":
+                x1, x2 = satz.segment(i, i + 1, zeile)
+                b.draw_text("→" if zeichen == "\t" else "·", Point(rect.x + x1 + (0.0 if zeichen == "\t" else max(0.0, (x2 - x1) / 2 - 1.5)), grundlinie),
+                            schrift, stil)
+    umbruch = umbruch_art(satz, z)                                       # Seiten-/Spaltenumbruch mitten im Absatz: mit Namen statt ↵
+    marke = {"seite": "·· Seitenumbruch ··", "spalte": "·· Spaltenumbruch ··"}.get(umbruch or "")
+    if absatzmarken and zeile == len(satz.zeilen) - 1:
+        letzte_x = satz.cursor_x(z.ende - 1 if z.ende > z.box.start and satz.text[z.ende - 1] in "\n\u2028" else z.ende, zeile)
+        if marke:
+            b.draw_text(marke, Point(rect.x + letzte_x + 1, grundlinie), schrift, stil)
+            letzte_x += 150.0
+        b.draw_text("¶", Point(rect.x + letzte_x + 1, grundlinie), schrift, stil)
+    elif absatzmarken and satz.text[z.box.start:z.ende].endswith("\u2028"):
+        b.draw_text(marke or "↵", Point(rect.x + satz.cursor_x(z.ende - 1, zeile), grundlinie), schrift, stil)

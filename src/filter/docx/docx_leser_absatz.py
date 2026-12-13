@@ -272,6 +272,9 @@ class LeserAbsatz:
             format["vorlage"] = self._vorlage(stil_id)
         if ist_freigegeben(p):
             format["frei"] = True
+        seq = next((str(x.format["feld"]).split() for x in inhalte if isinstance(x, Lauf) and str(x.format.get("feld", "")).upper().startswith("SEQ ")), None)
+        if seq and len(seq) > 1:                                      # ein Absatz mit Feld „SEQ Abbildung …“ ist eine Beschriftung (wie in Word fürs Abbildungsverzeichnis)
+            format["beschriftung"] = seq[1]
         rpr_marke = ppr.find(_W + "rPr") if ppr is not None else None
         a = Absatz(self.dok.neue_id(), normalisiere(inhalte), format, self._zeichenformat(stil_id, None, rpr_marke), liste_id, max(0, min(8, ebene)))
         for o in self.frei:

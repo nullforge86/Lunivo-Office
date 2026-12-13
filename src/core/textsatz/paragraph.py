@@ -19,6 +19,14 @@ AUSRICHTUNGEN = ("left", "right", "center", "justify")
 OBJEKT = "￼"
 MIN_ZEILENBREITE = 40.0                 # schmaler als das darf neben einem schwebenden Rahmen keine Zeile werden
 TAB_DURCHLAEUFE = 4                     # so oft werden Tabbreiten und Zeilenumbruch höchstens gegeneinander abgeglichen
+RASTER_TOLERANZ = 0.01                  # Genko: Rundungsrest, damit volle Zeilen und Rasterzeilen nicht an Bruchteilen scheitern
+RASTER_OHNE_KAESTCHEN = ("\n", " ", OBJEKT)   # Genko: Zeilenwechsel und Objekte belegen kein Kästchen
+
+
+def _rasterzeile(natuerlich: float, steig: float, zeile: float) -> tuple[float, float]:
+    """Genko: die Zeile füllt ganze Rasterzeilen, die Schrift steht in ihrer Mitte. → (Höhe, Oberlänge)."""
+    hoehe = max(1, math.ceil(natuerlich / zeile - RASTER_TOLERANZ)) * zeile
+    return hoehe, steig + (hoehe - natuerlich) / 2
 
 
 @dataclass(frozen=True)
@@ -75,6 +83,7 @@ class Absatzsatz(TextPositionen):
     ebenen: list[int] | None = None                          # bidirektionale Ebene je Zeichen; ``None``: nur links nach rechts
     basis: int = 0                                           # Grundrichtung des Absatzes: 0 links nach rechts, 1 rechts nach links
     initiale: Initialensatz | None = None                    # der große erste Buchstabe; im Text hat das Zeichen die Breite 0 und wird nicht gezeichnet
+    zelle: float = 0.0                                       # Genko: Breite eines Kästchens; jedes Zeichen steht mitten in seinem Kästchen (0 = ohne Raster)
     _zeilenpos: dict = field(default_factory=dict, repr=False, compare=False)
 
     @property
@@ -127,29 +136,39 @@ def absatz_setzen(engine: TextLayoutEngine, laeufe: list, breite: float, ausrich
                   einzug_links: float = 0.0, einzug_rechts: float = 0.0, zeilen_art: str = "single", zeilen_wert: float = 100.0,
                   leer_schrift: FontSpec | None = None, ausschluss=None, tabs: tuple = (), tab_abstand: float = 0.0,
                   tab_fuell: dict | None = None, richtung: str | None = None, trennstellen=None, anfang_null: bool = False,
-                  kopf_zeilen: int = 0, kopf_einzug: float = 0.0) -> Absatzsatz:
+                  kopf_zeilen: int = 0, kopf_einzug: float = 0.0, raster: tuple[float, float] | None = None) -> Absatzsatz:
     """Den Absatz in Zeilen setzen. ``laeufe`` = [(Text, FontSpec)] (ein Bild: (U+FFFC, Objekt)). ``einzug_erste`` gilt zusätzlich in der ersten Zeile
     (negativ: hängender Einzug). Ein leerer Absatz hat eine Zeile in ``leer_schrift``.
     ``ausschluss(y, h)`` → (Einengung links, Einengung rechts, Unterkante oder None): schwebende Rahmen, um die der Text läuft (y relativ zum Absatzanfang).
     ``tabs`` = ((Position vom linken Rand der Spalte, Art[, Trennzeichen]), …), ``tab_fuell`` = {Position: Füllzeichen} und ``tab_abstand`` (Standardabstand; 0: Tabulatoren behalten die Breite ihres Zeichens).
     ``anfang_null``: das erste Zeichen hat die Breite 0 (Initiale). ``kopf_zeilen``/``kopf_einzug``: die ersten Zeilen sind um den Einzug schmaler und beginnen
     weiter rechts (Text neben der Initiale; nur ohne ``ausschluss``).
-    ``richtung``: „ltr“/„rtl“ erzwingt die Grundrichtung, sonst bestimmt das erste starke Zeichen sie; in einem Absatz rechts nach links gelten „links“ und „rechts“ als Anfang und Ende."""
+    ``richtung``: „ltr“/„rtl“ erzwingt die Grundrichtung, sonst bestimmt das erste starke Zeichen sie; in einem Absatz rechts nach links gelten „links“ und „rechts“ als Anfang und Ende.
+    ``raster`` = (Kästchenbreite, Höhe der Rasterzeile): Genko — jedes Zeichen belegt ein Kästchen, Einzüge und Zeilenanfänge rücken auf Kästchen,
+    jede Zeile füllt ganze Rasterzeilen."""
     text, adv, hoehen, info, ebenen, basis = _lauf_maße(engine, laeufe, richtung)
+    zelle = raster[0] if raster else 0.0
+    if raster:
+        adv = [a if c in RASTER_OHNE_KAESTCHEN else zelle for c, a in zip(text, adv)]
+        einzug_links, einzug_rechts, einzug_erste = (round(e / zelle) * zelle for e in (einzug_links, einzug_rechts, einzug_erste))
     if anfang_null and adv:                                                   # Initiale: das erste Zeichen steht im Text, hat aber keine Breite (es wird groß daneben gezeichnet)
         adv[0] = 0.0
     if basis == 1 and ausrichtung in ("left", "right"):
         ausrichtung = "right" if ausrichtung == "left" else "left"
     if not text:
         steig, tief = zeilenmasse(engine, leer_schrift or FontSpec("Liberation Sans", 11))
-        box = LineBox(0, 0, 0.0, steig + tief, steig)
-        return Absatzsatz("", [SatzZeile(box, einzug_links + einzug_erste, 0.0, zeilenhoehe(steig + tief, zeilen_art, zeilen_wert))], [], [], basis=basis)
+        hoehe, h = steig + tief, zeilenhoehe(steig + tief, zeilen_art, zeilen_wert)
+        if raster:
+            hoehe, steig = _rasterzeile(hoehe, steig, raster[1])
+            h = hoehe
+        box = LineBox(0, 0, 0.0, hoehe, steig)
+        return Absatzsatz("", [SatzZeile(box, einzug_links + einzug_erste, 0.0, h)], [], [], basis=basis, zelle=zelle)
     silben, strich = frozenset(), 0.0
     if trennstellen is not None:                                              # Silbentrennung: Stellen im Text, Breite des Trennstrichs aus der ersten Schrift
         silben = frozenset(trennstellen(text))
         erste_schrift = next((l[1] for l in laeufe if isinstance(l[1], FontSpec)), leer_schrift)
         strich = engine.measure_text("-", erste_schrift) if silben and erste_schrift is not None else 0.0
-    verf = max(1.0, breite - einzug_links - einzug_rechts)
+    verf = max(1.0, breite - einzug_links - einzug_rechts) + (RASTER_TOLERANZ if raster else 0.0)
     erste_b = max(1.0, verf - einzug_erste)
 
     def zeilen_ab(start: int, b: float) -> list[LineBox]:
@@ -233,10 +252,17 @@ def absatz_setzen(engine: TextLayoutEngine, laeufe: list, breite: float, ausrich
             if luecken:
                 extra = max(0.0, (raum - b.width) / luecken)
         h = natuerlich if (zeilen_art == "proportional" and OBJEKT in zeilentext) else zeilenhoehe(natuerlich, zeilen_art, zeilen_wert)   # Zeile mit Bild/Diagramm: Vielfaches wird nicht auf die Objekthöhe angewendet (wie in Word)
+        if raster:                                                            # Genko: ganze Rasterzeilen, Zeilenanfang auf einem Kästchen, kein Blocksatz-Zuschlag
+            natuerlich, steig = _rasterzeile(natuerlich, steig, raster[1])
+            h, x, extra = natuerlich, links + round((x - links) / zelle) * zelle, 0.0
         res.append(SatzZeile(LineBox(b.start, b.length, b.width, natuerlich, steig, b.trennstrich), x, y, h, extra))
         y += h
     if text.endswith(("\n", " ")):                                             # Zeilenumbruch am Ende: eine leere Zeile folgt
         m = hoehen[-1]
-        res.append(SatzZeile(LineBox(len(text), 0, 0.0, m[1], m[0]), einzug_links, y, zeilenhoehe(m[1], zeilen_art, zeilen_wert)))
+        hoehe, steig, h = m[1], m[0], zeilenhoehe(m[1], zeilen_art, zeilen_wert)
+        if raster:
+            hoehe, steig = _rasterzeile(hoehe, steig, raster[1])
+            h = hoehe
+        res.append(SatzZeile(LineBox(len(text), 0, 0.0, hoehe, steig), einzug_links, y, h))
     fuell = {i: z for i, stopp in tab_stopp.items() for pos, z in (tab_fuell or {}).items() if z and abs(pos - stopp) < 0.5}
-    return Absatzsatz(text, res, adv, info, fuell, ebenen, basis)
+    return Absatzsatz(text, res, adv, info, fuell, ebenen, basis, zelle=zelle)

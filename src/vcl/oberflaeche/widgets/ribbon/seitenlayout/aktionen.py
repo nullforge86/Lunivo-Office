@@ -1,8 +1,9 @@
-"""Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Ausrichtung, Thema, Zeilennummern, Silbentrennung, Textrichtung,
+"""Aktionen der Knöpfe im Reiter „Seitenlayout“: Ränder, Spalten, Papier, Ausrichtung, Thema, Genko, Zeilennummern, Silbentrennung, Textrichtung,
 Absatzabstand. Die festen Werte und die Zustände stehen in ``writer/werkzeugleisten/seitenlayout``."""
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
+from vcl.oberflaeche.widgets.dialoge.seite import GenkoDialog, TextrichtungDialog, ZeilennummernDialog
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 
 
@@ -70,9 +71,54 @@ class SeitenlayoutAktionen:
         """Farbschema der Oberfläche setzen."""
         self.w.set_theme(wahl)
 
+    # ---- Genko --------------------------------------------------------------------------------------------------------------------------
+    def genkoEinstellung(self, k=None):
+        """Fenster „Genko-Einstellung“: Kästchenraster, Papierformat und Ausrichtung des Abschnitts am Zeiger in einem Schritt."""
+        if not self.ed:
+            return
+        p = self.ed.page
+        d = GenkoDialog(self.w, p.genko, p.width_mm, p.height_mm, formate=self.GENKO_FORMATE, standard=self.GENKO_STANDARD, arten=self.GENKO_ARTEN,
+                        farbe=self.GENKO_FARBE, papier=self.GENKO_PAPIER)
+        if d.exec():
+            e = d.ergebnis()
+            self.ed.genko_setzen(e["genko"], e["breite_mm"], e["hoehe_mm"])
+
+    def _ohne_genko(self) -> bool:
+        """Wahr, wenn der Abschnitt am Zeiger kein Genko-Raster hat. Mit Raster sind Ränder, Ausrichtung, Größe, Textrichtung, Wasserzeichen und
+        Leere Seite wie in der Vorlage grau: das Raster legt die Textfläche fest (Papier und Ausrichtung stellt die Genko-Einstellung selbst ein)."""
+        return not (self.ed and self.ed.page.genko)
+
+    def kann_klappe_raenderKlappe(self) -> bool:
+        """Wahr, wenn »klappe ränder« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_setzeRaender(self) -> bool:
+        """Wahr, wenn die Randfelder im Band derzeit gelten (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_klappe_ausrichtungKlappe(self) -> bool:
+        """Wahr, wenn »klappe ausrichtung« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_klappe_groesseKlappe(self) -> bool:
+        """Wahr, wenn »klappe größe« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_klappe_textrichtungKlappe(self) -> bool:
+        """Wahr, wenn »klappe textrichtung« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_klappe_wasserzeichenKlappe(self) -> bool:
+        """Wahr, wenn »klappe wasserzeichen« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
+    def kann_leereSeite(self) -> bool:
+        """Wahr, wenn »leere Seite« derzeit möglich ist (ohne Genko)."""
+        return self._ohne_genko()
+
     # ---- Zeilennummern -------------------------------------------------------------------------------------------------------------------
     def zeilennummernArt(self, k=None, art=""):
-        """``art``: None = keine, "" = fortlaufend, "seite" = jede Seite neu."""
+        """``art``: None = keine, "" = fortlaufend, "seite" = jede Seite neu, "abschnitt" = jeden Abschnitt neu."""
         if not self.ed:
             return
         self.ed.zeilennummern_setzen(art is not None, art or "")
@@ -82,6 +128,19 @@ class SeitenlayoutAktionen:
         if not self.ed:
             return
         self.ed.absatz_option_setzen("ohne_zeilennr", not self._ohne_zeilennr())
+
+    def zeilennummernLeereVerstecken(self, k=None):
+        """Leere Zeilen bekommen keine Zeilennummer und zählen nicht mit — oder wieder doch."""
+        if self.ed:
+            self.ed.zeilennummern_einstellen(leere_verstecken=not self.an_zeilennummernLeere())
+
+    def zeilennummernEinstellungen(self, k=None):
+        """Fenster „Zeilennummer-Optionen“: alle Angaben der Zeilennummern des Abschnitts in einem Schritt."""
+        if not self.ed:
+            return
+        d = ZeilennummernDialog(self.w, self.zeilennummernAngaben(), arten=self.ZEILENNUMMERN_FENSTERARTEN, grenzen=self.ZEILENNUMMERN_GRENZEN)
+        if d.exec():
+            self.ed.zeilennummern_einstellen(**d.ergebnis())
 
     def zeilennummern(self, k=None):
         """Bedienaktion »zeilennummern«."""
@@ -140,6 +199,34 @@ class SeitenlayoutAktionen:
         """Bedienaktion »textrichtung Rechts«."""
         if self.ed and not self.an_textrichtung():
             self.ed.rtl_umschalten()
+
+    def textrichtungJetzt(self) -> str:
+        """Die geltende Richtung: die des markierten Textfelds, WordArts oder Formtextes, sonst die des Fließtexts im Abschnitt an der Schreibmarke."""
+        if self.tt_ziel():
+            r = self._wa().get("richtung") or "waagerecht"
+            return "senkrecht_rl" if r == "vertikal" else r
+        return self.ed.page.textrichtung if self.ed else "waagerecht"
+
+    def textrichtungSetzen(self, k=None, art="waagerecht", ziel="abschnitt"):
+        """Textrichtung wählen: Mit markiertem Textfeld, WordArt oder markierter Form dreht der Kern deren Text (wie Texttools ▸ Textrichtung),
+        sonst den Fließtext — im Abschnitt an der Schreibmarke, im ganzen Dokument (``ziel`` „dokument“) oder ab hier („ab_hier“)."""
+        if self.tt_ziel():
+            self._wa_set(richtung=None if art == "waagerecht" else art)
+        elif self.ed:
+            self.ed.textrichtung_setzen(art, ziel)
+
+    def textrichtungFenster(self, k=None):
+        """Fenster „Textrichtung ändern“ wie in der Vorlage: für das markierte Textfeld, WordArt oder den Text der markierten Form, sonst für den
+        Fließtext des ganzen Dokuments oder ab der Schreibmarke."""
+        ziel = self.tt_ziel()
+        if not ziel and not self.ed:
+            return
+        ziele = ((ziel, self.TEXTRICHTUNG_ZIELE[ziel]),) if ziel else self.TEXTRICHTUNG_DOKUMENTZIELE
+        d = TextrichtungDialog(self.w, self.textrichtungJetzt(), reihen=self.TEXTRICHTUNG_REIHEN, namen=dict(self.TEXTRICHTUNGEN),
+                               muster=self.TEXTRICHTUNG_MUSTER, ziele=ziele)
+        if d.exec():
+            e = d.ergebnis()
+            self.textrichtungSetzen(None, e["richtung"], e["ziel"])
 
     def zeilenumbruch(self, k=None):
         """Zeilenumbruch ohne neuen Absatz (Umschalt+Enter)."""

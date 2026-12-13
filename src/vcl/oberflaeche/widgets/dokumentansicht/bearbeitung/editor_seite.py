@@ -67,6 +67,21 @@ class SeiteTeil:
         """Zeilennummern einstellen."""
         self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_setzen(self.kennung, self.abschnitt_nr(), zeilennummern=bool(an), zeilennummern_neu=neu))
 
+    def zeilennummern_einstellen(self, **angaben) -> None:
+        """Angaben der Zeilennummern des Abschnitts in einem Schritt setzen: ``an`` schaltet sie ein oder aus, die übrigen Schlüssel sind die Felder
+        ``zeilennummern_…`` ohne Vorsatz (``neu``, ``start``, ``intervall``, ``abstand_mm``, ``leere_verstecken``)."""
+        felder = {"zeilennummern" if k == "an" else f"zeilennummern_{k}": v for k, v in angaben.items()}
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_setzen(self.kennung, self.abschnitt_nr(), **felder))
+
+    def genko_setzen(self, genko: dict | None, breite_mm: float, hoehe_mm: float) -> None:
+        """Genko-Raster (``None``: aus), Papiermaße und Ausrichtung des Abschnitts in einem Schritt setzen (Seitenlayout ▸ Genko-Einstellung)."""
+        wert = dict(genko) if genko else None
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_seite_setzen(self.kennung, self.abschnitt_nr(), genko=wert, width_mm=breite_mm, height_mm=hoehe_mm))
+
+    def textrichtung_setzen(self, richtung: str, ziel: str = "abschnitt") -> None:
+        """Textrichtung des Fließtexts setzen (Seitenlayout ▸ Textrichtung): im Abschnitt der Schreibmarke, im ganzen Dokument oder ab hier."""
+        self.ansicht._befehl(lambda: _bearbeiten.aenderung_textrichtung_setzen(self.kennung, richtung, ziel))
+
     # ---- Umbrüche -----------------------------------------------------------------------------------------------------------------------------
     def seitenumbruch_einfuegen(self) -> None:
         """Seitenumbruch einfügen."""

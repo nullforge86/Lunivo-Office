@@ -9,8 +9,9 @@ from .dialog_rahmen import DialogRahmen, Knopfzeile, VorschauFlaeche, fussleiste
 from .fensterpunkte import Fensterpunkte
 from .fensterpunkte_aktionen import umschalten_maximiert
 from .rahmen import rahmen as rahmen_rahmen
-from .thema import apply_theme, karte_einrichten, karten_luft, kopf_grund, kopf_symbolfarbe, mint_abstaende, weich_setzen
+from .verzeichnis_vorschau import VerzeichnisVorschau
+from .thema import apply_theme, fenster_abstaende, karte_einrichten, karten_luft, kopf_grund, stil_anwenden, weich_setzen
 
-__all__ = ["blattschatten", "RAHMEN_EINTRAEGE", "RahmenSeiten", "rahmen_symbol", "DialogRahmen", "Knopfzeile", "VorschauFlaeche", "fussleiste",
+__all__ = ["blattschatten", "RAHMEN_EINTRAEGE", "RahmenSeiten", "rahmen_symbol", "DialogRahmen", "Knopfzeile", "VerzeichnisVorschau", "VorschauFlaeche", "fussleiste",
            "knopfzeile", "Fensterpunkte", "umschalten_maximiert", "rahmen_rahmen", "apply_theme", "karte_einrichten", "karten_luft", "kopf_grund",
-           "kopf_symbolfarbe", "mint_abstaende", "weich_setzen"]
+           "fenster_abstaende", "stil_anwenden", "weich_setzen"]

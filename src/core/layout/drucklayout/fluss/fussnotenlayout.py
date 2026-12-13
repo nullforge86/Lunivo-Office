@@ -54,7 +54,7 @@ class FussnotenLayout:
         """Die Fußnoten unten auf jede Seite mit Marken setzen (Rechtecke in Seitenkoordinaten)."""
         for index, eintraege in self.noten.items():
             seite = self.erg.seiten[index]
-            p = seite.einrichtung
+            p = seite.einrichtung.satzseite()                             # bei gedrehtem Fließtext das gedrehte Blatt (``aufs_blatt`` dreht danach)
             links, oben = mm_to_px(p.margin_left_mm), mm_to_px(p.margin_top_mm)
             unten = oben + p.content_height_px
             breite = p.content_width_px

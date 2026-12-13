@@ -6,13 +6,8 @@ from framework.schnittstellen.programm import Einstellungen
 
 
 def oberflaeche_zuruecksetzen(e: Einstellungen) -> None:
-    """Register, Schnellzugriff, ausgetauschte Symbole und Oberflächenart auf die Vorgabe zurücksetzen."""
+    """Register, Schnellzugriff und ausgetauschte Symbole auf die Vorgabe zurücksetzen."""
     return _fw.oberflaeche_zuruecksetzen(e)
-
-
-def symbolleisten_statt_register(e: Einstellungen) -> bool:
-    """Reicht ``symbolleisten_statt_register`` mit denselben Angaben an die darunterliegende Schicht weiter."""
-    return _fw.symbolleisten_statt_register(e)
 
 
 def thema(e: Einstellungen) -> str:

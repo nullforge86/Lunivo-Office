@@ -1,4 +1,4 @@
-"""Setzt den ``VorschauPort`` des Farmworks mit der Vorschau-Ansicht des Dokumentfensters um (Original ohne Markup, Seriendruck-Vorschau)."""
+"""Setzt den ``VorschauPort`` des Farmworks mit der Vorschau-Ansicht des Dokumentfensters um (Original ohne Markup)."""
 from __future__ import annotations
 
 import vcl.oberflaeche.widgets.dokumentansicht.ansicht as vorschau_ansicht

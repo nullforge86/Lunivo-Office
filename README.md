@@ -78,10 +78,10 @@ Eine ausführliche Anleitung für die einzelnen Betriebssysteme sowie Informatio
 
 Lunivo ist noch in Entwicklung. Einige der folgenden Funktionen sind noch nicht vollständig angebunden. Die Übersicht enthält auch Funktionen, die für die weitere Entwicklung vorgesehen sind.
 
-- Acht Reiter: Start, Einfügen, Seitenlayout, Verweise, Überprüfen, Schreibhilfe, Ansicht und Abschnitt. Der Reiter Sendungen lässt sich bei Bedarf einblenden.
+- Sechs Reiter: Start, Einfügen, Seitenlayout, Verweise, Schreibhilfe und Ansicht. Der Reiter Sendungen lässt sich bei Bedarf einblenden.
 - Eine Schreibhilfe für häufige Verwechslungen, Rechtschreibung, Grammatik, Wortvorhersage, Silbentrennung und Vorlesen.
-- Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen, Kopf- und Fußzeilen sowie Seriendruck.
-- Eine Oberfläche mit Seitenleiste, einem eigenen Reiter für jedes geöffnete Dokument und der Wahl zwischen Registerband und Symbolleisten.
+- Tabellen, Bilder, Formen, Diagramme, Formeln, Formatvorlagen sowie Kopf- und Fußzeilen.
+- Eine Oberfläche mit Seitenleiste, einem eigenen Reiter für jedes geöffnete Dokument und dem Registerband.
 
 ## Dateiformate
 
@@ -97,7 +97,7 @@ Welche Einschränkungen bei den einzelnen Formaten bestehen, ist unter [Dateifor
 
 ## Offline und online
 
-Zum Schreiben, Bearbeiten und Speichern benötigst du weder ein Benutzerkonto noch eine Internetverbindung. Auch die Rechtschreib- und Grammatikprüfung, Wortvorhersage, Silbentrennung, der Seriendruck und der PDF-Export arbeiten offline.
+Zum Schreiben, Bearbeiten und Speichern benötigst du weder ein Benutzerkonto noch eine Internetverbindung. Auch die Rechtschreib- und Grammatikprüfung, Wortvorhersage, Silbentrennung und der PDF-Export arbeiten offline.
 
 Bei Bedarf kannst du weitere Funktionen einrichten:
 

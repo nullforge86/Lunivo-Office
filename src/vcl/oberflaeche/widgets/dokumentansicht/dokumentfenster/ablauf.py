@@ -107,8 +107,9 @@ class SuchenAblauf:
         m = self.suchen_in; m.clear()
         ed = self.get_editor()
         auswahl = ed is not None and ed.hat_auswahl() and self.bereich is None
-        m.eintrag("Aktuelle Auswahl", lambda: self._suchen_in(True), aktiv=auswahl or self.bereich is not None, haken=self.bereich is not None)
-        m.eintrag("Hauptdokument", lambda: self._suchen_in(False), haken=self.bereich is None)
+        if auswahl or self.bereich is not None:                       # wie in der Vorlage nur, wenn etwas markiert ist
+            m.eintrag("Aktuelle Auswahl", lambda: self._suchen_in(True), haken=self.bereich is not None)
+        m.eintrag("&Hauptdokument", lambda: self._suchen_in(False), haken=self.bereich is None)
 
     def _suchen_in(self, auswahl: bool) -> None:
         """Wie in der Vorlage: alle Treffer im gewählten Teil finden und zeigen; „Aktuelle Auswahl“ begrenzt auch die weitere Suche."""

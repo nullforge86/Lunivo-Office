@@ -145,6 +145,7 @@ class Abschnitt:
     bloecke: list = field(default_factory=list)
     seite: PageSettings = field(default_factory=PageSettings)
     beginn: str = "naechste"
+    name: str = ""                       # vergebener Name (Navigationsleiste ▸ Abschnitte ▸ Umbenennen); leer: unbenannt
 
 
 @dataclass

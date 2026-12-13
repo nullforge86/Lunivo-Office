@@ -54,9 +54,13 @@ class _KnopfLayout(PlanRaster):
         """Bevorzugte Größe."""
         return QSize(self.minimumSize().width(), self.heightForWidth(10000))
 
+    def _haupt_breite(self) -> int:
+        """Breite von „Abbrechen“ und „OK“ (gleich breit): ``KNOPF_B``, breiter nur, wenn die Beschriftung sonst nicht passt (größere Schrift)."""
+        return max([self.KNOPF_B] + [i.sizeHint().width() for i in self._haupt])
+
     def minimumSize(self) -> QSize:
         """Kleinste Größe der Knopfzeile."""
-        b = len(self._haupt) * self.KNOPF_B + max(0, len(self._haupt) - 1) * self.ABSTAND
+        b = len(self._haupt) * self._haupt_breite() + max(0, len(self._haupt) - 1) * self.ABSTAND
         e = max((i.minimumSize().width() for i in self._extras), default=0)
         m = self.contentsMargins()
         return QSize(max(b, e) + m.left() + m.right(), self.ZEILE_H + m.top() + m.bottom())
@@ -71,7 +75,8 @@ class _KnopfLayout(PlanRaster):
         a = self.ABSTAND
         breiten = [max(i.sizeHint().width(), i.minimumSize().width()) for i in self._extras]
         eb = sum(breiten) + a * max(0, len(breiten) - 1)
-        hb = len(self._haupt) * self.KNOPF_B + max(0, len(self._haupt) - 1) * a
+        kb = self._haupt_breite()
+        hb = len(self._haupt) * kb + max(0, len(self._haupt) - 1) * a
         out, y = [], 0
         if self._extras and eb + a + hb > w:                              # zu eng für eine Zeile: Zusatzknöpfe oben, umbrechend
             x = 0
@@ -90,7 +95,7 @@ class _KnopfLayout(PlanRaster):
             hoehe = self.ZEILE_H
         x = w - hb
         for it in self._haupt:
-            out.append((it, max(0, x), y, self.KNOPF_B)); x += self.KNOPF_B + a
+            out.append((it, max(0, x), y, kb)); x += kb + a
         return out, hoehe
 
 

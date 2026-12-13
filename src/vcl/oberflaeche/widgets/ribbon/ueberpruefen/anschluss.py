@@ -10,7 +10,7 @@ import vcl.oberflaeche.widgets.bausteine.symbole as symbole
 
 
 class UeberpruefenAnschluss:
-    """Anbindung des Reiters „Überprüfen“."""
+    """Anbindung der Bedienelemente „Überprüfen“."""
     @staticmethod
     def _sym(name):
         """Das Symbol eines Menüeintrags (auch von anderen Bausteinen der Befehle genutzt)."""

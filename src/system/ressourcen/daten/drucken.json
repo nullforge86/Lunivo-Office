@@ -1,0 +1,45 @@
+{
+  "standard": {
+    "auswahl": {
+      "reihenfolge": [["druck.sortiert", true], ["druck.nicht_sortiert", false]],
+      "druckmodus": [["druck.einseitiger_druck", "aus"], ["druck.beidseitig_lange_kante", "lang"], ["druck.beidseitig_kurze_kante", "kurz"]],
+      "bereich": [["druck.alle_seiten", "alle"], ["druck.auswahl", "auswahl"], ["druck.bestimmte_seiten", "seiten"]]
+    },
+    "beschriftungen": {
+      "reihenfolge_titel": "druck.druckreihenfolge"
+    },
+    "knoepfe": {
+      "eigenschaften": {"nur_symbol": true, "form": "symbol", "symbol": "settings", "text": "druck.eigenschaften", "aktion": "eigenschaften"},
+      "hoch": {"form": "klein", "symbol": "rectangle-vertical", "text": "druck.hochformat", "umschaltbar": true, "aktion": "hoch"},
+      "quer": {"form": "klein", "symbol": "rectangle-horizontal", "text": "druck.querformat", "umschaltbar": true, "aktion": "quer"},
+      "text_hilfe": {"nur_symbol": true, "form": "symbol", "symbol": "circle-question-mark", "text": "druck.seitennummer_angeben", "hinweis": "druck.seitennummer_hilfe"},
+      "seite_einrichten": {"form": "klein", "text": "druck.seite_einrichten", "aktion": "seite_einrichten"},
+      "druckoptionen": {"form": "klein", "text": "druck.druckoptionen", "aktion": "druckoptionen"}
+    },
+    "pro_blatt": {
+      "form": "band_stil",
+      "kacheln": [
+        {"wert": 1, "text": "druck.eine_seite", "symbol": "square"},
+        {"wert": 2, "text": "druck.zwei_seiten", "symbol": "rows-2"},
+        {"wert": 4, "text": "druck.vier_seiten", "symbol": "grid-2x2"},
+        {"wert": 6, "text": "druck.sechs_seiten", "symbol": "grid-3x2"}
+      ],
+      "mehr": {"text": "druck.mehr", "symbol": "ellipsis", "eintrag": "druck.n_seiten", "werte": [9, 16]}
+    },
+    "aufbau": [
+      {"titel": "druck.drucker", "feld": [{"teil": "name", "dehnen": 1}, {"teil": "eigenschaften"}]},
+      {"titel": "druck.kopien", "feld": [{"teil": "kopien", "dehnen": 1}, {"teil": "reihenfolge_titel"}, {"teil": "reihenfolge", "dehnen": 1}]},
+      {"linie": true},
+      {"titel": "druck.papier", "feld": [{"teil": "papier", "dehnen": 1}, {"teil": "hoch"}, {"teil": "quer"}]},
+      {"titel": "druck.druckmodus", "feld": [{"teil": "druckmodus", "dehnen": 1}]},
+      {"linie": true},
+      {"titel": "druck.druckbereich", "feld": [{"teil": "bereich", "dehnen": 1}]},
+      {"titel": "druck.seitennummer_angeben", "feld": [{"teil": "text", "dehnen": 1}, {"teil": "text_hilfe"}]},
+      {"titel": "druck.gerade_oder_ungerade_seiten", "feld": [{"teil": "blattseiten", "dehnen": 1}]},
+      {"linie": true},
+      {"titel": "druck.seiten_pro_blatt", "feld": [{"teil": "blatt_1", "dehnen": 1}, {"teil": "blatt_2", "dehnen": 1}, {"teil": "blatt_4", "dehnen": 1}, {"teil": "blatt_6", "dehnen": 1}, {"teil": "blatt_mehr", "dehnen": 1}]},
+      {"linie": true},
+      {"feld": [{"teil": "seite_einrichten"}, {"teil": "druckoptionen"}, {"luecke": true}]}
+    ]
+  }
+}

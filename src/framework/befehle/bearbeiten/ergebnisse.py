@@ -1,17 +1,14 @@
-"""Abgeleitete Dokumente (Vergleich, Zusammenführung, Serienbrief): Das Framework erzeugt sie aus dem Dokument einer Kennung und hält sie unter
+"""Abgeleitete Dokumente (Vergleich, Zusammenführung): Das Framework erzeugt sie aus dem Dokument einer Kennung und hält sie unter
 einer Nummer bereit, bis sie in ein neues Blatt eingesetzt werden. Dazu Abfragen, die das ganze Dokument lesen (Wortstatistik)."""
 from __future__ import annotations
 
-import os
 from collections.abc import Mapping, Sequence
 
 from framework.schnittstellen.datentypen import Daten, fest
 from framework.sitzungen import sitzung as _steuerung
-from framework.dokumentverwaltung.dateizugriff import lade_modell, dokumentdaten_schreiben
+from framework.dokumentverwaltung.dateizugriff import lade_modell
 from core.bearbeitung.protokoll import BearbeitungsFehler
 from core.aenderungsverfolgung.vergleich import vergleichen as kern_vergleichen, zusammenfuehren as kern_zusammenfuehren
-from core.dokument import serienbrief as kern_serienbrief
-from filter.txt import dokument_daten
 from core.text import texte_des_dokuments as texte
 
 _ERGEBNISSE: dict = {}                 # Nummer → Dokument (oder ``None``), bis es eingesetzt oder verworfen ist
@@ -61,30 +58,6 @@ def zusammenfuehren(kennung: int, fassungen: Sequence[tuple[str, int]]) -> tuple
     """Überarbeitete Fassungen ((Autor, Nummer der geladenen Fassung) …) mit dem Dokument zusammenführen: → (Nummer des Ergebnisses, Statistik, Konflikte)."""
     ziel, st, konflikte = kern_zusammenfuehren(_sitzung(kennung).dokument, [(autor, _ERGEBNISSE.pop(nr)) for autor, nr in fassungen])
     return _merken(ziel), fest(st), tuple(konflikte)
-
-
-def serienbrief_gruppen(kennung: int, saetze: Sequence[Mapping[str, str]]) -> Sequence[Sequence[Mapping[str, str]]]:
-    """Die Datensätze je Brief (mehrere, wenn „Nächster Datensatz“ im Text steht)."""
-    return fest(kern_serienbrief.gruppen(_sitzung(kennung).dokument, list(saetze)))
-
-
-def serienbrief_erzeugen(kennung: int, saetze: Sequence[Mapping[str, str]]) -> tuple[int, int]:
-    """Alle Briefe in EIN Dokument, durch Seitenumbrüche getrennt: → (Nummer des Ergebnisses, Zahl der Briefe)."""
-    ziel, n = kern_serienbrief.serienbrief_erzeugen(_sitzung(kennung).dokument, list(saetze))
-    return _merken(ziel), n
-
-
-def serienbriefe_speichern(kennung: int, ordner: str, name: str, saetze: Sequence[Mapping[str, str]], meta: Mapping[str, Daten]) -> int:
-    """Jeden Brief als eigene DOCX-Datei ``<name> 001.docx`` … in ``ordner`` schreiben (Seiteneinrichtung des Abschnitts an der Schreibmarke); → Zahl der Briefe."""
-    s = _sitzung(kennung)
-    dok = s.dokument
-    seite = dok.abschnitte[min(s.abschnitt_index(s.auswahl.kopf.absatz_id), len(dok.abschnitte) - 1)].seite
-    briefe = kern_serienbrief.gruppen(dok, list(saetze))
-    for i, gruppe in enumerate(briefe, 1):
-        pfad = os.path.join(ordner, f"{name} {i:03d}.docx")
-        daten, _bericht, kennwort = dokument_daten(pfad, kern_serienbrief.brief_fuer(dok, gruppe), seite, dict(meta))
-        dokumentdaten_schreiben(pfad, daten, kennwort, sicherung=False)
-    return len(briefe)
 
 
 def texte_des_dokuments(kennung: int) -> tuple[str, ...]:

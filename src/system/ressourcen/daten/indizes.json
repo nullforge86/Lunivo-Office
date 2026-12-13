@@ -1,0 +1,139 @@
+{
+  "indizes": {
+    "titel": "index.indizes",
+    "auswahlfelder": {
+      "sprache": {
+        "name": "index.name.sprache"
+      },
+      "fuell": {
+        "name": "index.name.fuellzeichen"
+      }
+    },
+    "zahlfelder": {
+      "spalten": {
+        "name": "index.name.spalten"
+      }
+    },
+    "optionen": {
+      "einzug": {
+        "text": "index.typ.einzug",
+        "gruppe": "typ",
+        "nummer": 0,
+        "an": true
+      },
+      "fortlaufend": {
+        "text": "index.typ.fortlaufend",
+        "gruppe": "typ",
+        "nummer": 1
+      }
+    },
+    "haken": {
+      "rechts": "index.rechts"
+    },
+    "knoepfe": {
+      "festlegen": {
+        "form": "standard",
+        "text": "index.festlegen",
+        "hinweis": "index.festlegen_hinweis",
+        "aktion": "festlegen"
+      },
+      "automatisch": {
+        "form": "standard",
+        "text": "index.automatisch",
+        "hinweis": "index.automatisch_hinweis",
+        "aktion": "automatisch"
+      }
+    },
+    "rechts_teile": [
+      "fuell",
+      "fuell_titel"
+    ],
+    "fuellzeichen": "index.fuell.",
+    "sprachen": "index.sprache.",
+    "meldungen": {
+      "datei_titel": "index.datei.titel",
+      "unlesbar_titel": "index.datei.unlesbar_titel",
+      "unlesbar": "index.datei.unlesbar",
+      "markiert": "index.automatisch_ergebnis",
+      "keine": "index.automatisch_keine",
+      "leer_titel": "index.leer_titel",
+      "leer": "index.leer"
+    },
+    "beispiele": [
+      {
+        "haupt": "index.beispiel.aristoteles",
+        "seite": 2
+      },
+      {
+        "haupt": "index.beispiel.asteroidenguertel",
+        "siehe": "index.beispiel.jupiter"
+      },
+      {
+        "haupt": "index.beispiel.atmosphaere",
+        "unter": "index.beispiel.erde",
+        "seite": 4
+      },
+      {
+        "haupt": "index.beispiel.atmosphaere",
+        "unter": "index.beispiel.jupiter",
+        "seite": 7
+      },
+      {
+        "haupt": "index.beispiel.atmosphaere",
+        "unter": "index.beispiel.mars",
+        "seite": 6
+      },
+      {
+        "haupt": "index.beispiel.aequator",
+        "seite": 3
+      },
+      {
+        "haupt": "index.beispiel.urknall",
+        "seite": 1
+      },
+      {
+        "haupt": "index.beispiel.brahe",
+        "seite": 2
+      }
+    ],
+    "aufbau": [
+      {
+        "abschnitt": "index.abschnitt.index"
+      },
+      {
+        "nebeneinander": [
+          "einzug",
+          "fortlaufend"
+        ],
+        "titel": "index.typ"
+      },
+      {
+        "zeile": "spalten",
+        "titel": "index.spalten"
+      },
+      {
+        "zeile": "sprache",
+        "titel": "index.sprache"
+      },
+      {
+        "breit": "rechts"
+      },
+      {
+        "zeile": "fuell",
+        "titel": "index.fuellzeichen"
+      },
+      {
+        "abschnitt": "index.seitenansicht"
+      },
+      {
+        "breit": "vorschau"
+      },
+      {
+        "breit": "festlegen"
+      },
+      {
+        "breit": "automatisch"
+      }
+    ]
+  }
+}

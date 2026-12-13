@@ -1,4 +1,5 @@
-"""Abschnitte am Editor: einfügen, entfernen, anspringen, Beginn und Seiteneinrichtung je Abschnitt, leere Seite."""
+"""Abschnitte am Editor: einfügen, anhängen, entfernen, zusammenführen, umbenennen, anspringen, Beginn und Seiteneinrichtung je Abschnitt,
+leere Seite."""
 from __future__ import annotations
 
 from writer.funktionen import bearbeiten as _bearbeiten
@@ -20,11 +21,27 @@ class AbschnitteTeil:
         return nr[0]
 
     def abschnitt_entfernen(self) -> bool:
-        """Aktuellen Abschnittsumbruch entfernen."""
-        n = self.abschnitt_nr()
-        if n < 1:
+        """Aktuellen Abschnittsumbruch entfernen; im ersten Abschnitt den Wechsel zum zweiten (die Einrichtung des ersten bleibt)."""
+        n = max(self.abschnitt_nr(), 1)
+        if n >= self.abschnitte_anzahl():
             return False
         return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_entfernen(self.kennung, n, "vorher"))
+
+    def abschnitt_anhaengen(self, nr: int) -> bool:
+        """Hinter dem Abschnitt ``nr`` einen neuen, leeren beginnen; die Schreibmarke steht darin."""
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_anhaengen(self.kennung, nr) is not None)
+
+    def abschnitte_zusammenfuehren(self, nr: int, ziel: int) -> bool:
+        """Den Abschnitt ``nr`` mit dem Abschnitt ``ziel`` zusammenführen."""
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitte_zusammenfuehren(self.kennung, nr, ziel) is not None)
+
+    def abschnitt_name(self, nr: int) -> str:
+        """Vergebener Name des Abschnitts; leer: unbenannt."""
+        return _bearbeiten.dok_abschnitt_name(self.kennung, nr)
+
+    def abschnitt_umbenennen(self, nr: int, name: str) -> bool:
+        """Dem Abschnitt einen Namen geben."""
+        return self.ansicht._befehl(lambda: _bearbeiten.aenderung_abschnitt_umbenennen(self.kennung, nr, name))
 
     def abschnitt_gehe(self, n: int) -> None:
         """Zum Abschnitt springen."""

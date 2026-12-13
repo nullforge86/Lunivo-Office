@@ -10,8 +10,20 @@ from writer.objektwerkzeuge.wordart import wordart_px
 from vcl.oberflaeche.rendering.wordart.textfx import fx_zeichnen, vorschau_zeichnen
 
 
+_KACHELN: dict = {}                                                # Kachelbilder hängen nur von ihren Angaben ab, nicht vom Thema: einmal gerechnet
+
+
 def voreinstellung_icon(fx: dict, groesse=(52, 40), text: str = "A", farbe: str | None = None, kontur=None):
-    """Kachelbild einer Voreinstellung: ein „A“ mit dem Effekt auf weißem Grund (``kontur``: (Farbe, Breite, Form) wie bei ``vorschau_zeichnen``)."""
+    """Kachelbild einer Voreinstellung: ein „A“ mit dem Effekt auf weißem Grund (``kontur``: (Farbe, Breite, Form) wie bei ``vorschau_zeichnen``).
+    Gleiche Angaben liefern dasselbe Bild aus dem Zwischenspeicher: jeder Neubau des Bandes rechnet die Galerien sonst neu."""
+    schluessel = repr((fx, tuple(groesse), text, farbe, kontur))
+    if schluessel not in _KACHELN:
+        _KACHELN[schluessel] = _voreinstellung_icon(fx, groesse, text, farbe, kontur)
+    return _KACHELN[schluessel]
+
+
+def _voreinstellung_icon(fx: dict, groesse, text: str, farbe: str | None, kontur):
+    """Kachelbild einer Voreinstellung rechnen."""
     from PySide6.QtGui import QFont, QIcon, QPixmap
     pm = QPixmap(*groesse); pm.fill(QColor("white"))
     p = QPainter(pm)

@@ -64,7 +64,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
     def __init__(self, assistent, parent=None):
         """Baut SchreibhilfePanel auf."""
         super().__init__(parent)
-        self.setAttribute(Qt.WA_StyledBackground, True)     # Rahmen und Fläche aus dem Thema (Mint) sichtbar
+        self.setAttribute(Qt.WA_StyledBackground, True)     # Rahmen und Fläche aus dem Thema sichtbar
         self.a = assistent
         self._uebersetzung = None                           # beim ersten Öffnen gebaut
         self.setMinimumWidth(BREITE_SCHREIBHILFE_MIN)
@@ -77,7 +77,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         seite0 = QWidget()
         self.stapel.addWidget(seite0)
         w0 = _spalte("kein", seite0)
-        # Werkbank: vier Reiter nach dem, was man gerade braucht — Prüfen (die Funde), Lesen, Schreiben, KI
+        # Werkbank: drei Reiter nach dem, was man gerade braucht — Prüfen (die Funde), Lesen, Schreiben; die KI steht im KI-Chat
         leiste = _reihe("leiste")
         self.werk_reiter = QButtonGroup(self)
         self._werk_namen = list(REITER)
@@ -139,7 +139,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         v.addLayout(zk)
         v.addWidget(sc, 1)
         v.addWidget(self.alle)
-        self.ki_info = hinweis_label("")                                 # steht auf dem Reiter KI, solange kein Modell verbunden ist
+        self.ki_info = hinweis_label("")                                 # steht über dem KI-Chat, solange Ollama gefunden, aber kein Modell verbunden ist
         self._ki_fn = None
         self.ki_aktion = knopf("standard", aktion=lambda: self._ki_fn() if self._ki_fn else None)
         self.a.fundeGeaendert.connect(self.zeige)
@@ -147,23 +147,22 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self.a.themaGeaendert.connect(self._thema_nachziehen)
         self._ollama_gefunden.connect(self._ollama_da)
         self._seite_ki = rollflaeche()                                              # der Chat passt sich der Breite an, nichts wird seitlich abgeschnitten
-        self.stapel.addWidget(self._seite_ki)
+        self._ki_seiten = QStackedWidget()                                          # der KI-Bereich: der Chat, darüber bei Bedarf die Übersetzung
+        self._ki_seiten.addWidget(self._seite_ki)
+        self.stapel.addWidget(self._ki_seiten)
 
     # ---- Werkbank --------------------------------------------------------------------------------
     def _werk_bauen(self) -> None:
-        """Die Reiter Lesen, Schreiben und KI aus dem Katalog; der Reiter Prüfen sind die Funde plus die Wege dahin."""
+        """Die Reiter Lesen und Schreiben aus dem Katalog; der Reiter Prüfen sind die Funde plus die Wege dahin. Der Hinweis auf ein gefundenes
+        Ollama (``ki_banner``) steht im KI-Chat."""
         self.ki_banner = QWidget()
         bl = _spalte("standard", self.ki_banner)
         bl.addWidget(self.ki_info); bl.addWidget(self.ki_aktion)
         self.werk = {}
         for name in self._werk_namen[1:]:
-            self.werk[name] = Werkbank(self.fenster, name, self.ki_banner if name == "KI" else None, ohne=VORLESEN if name == "Lesen" else None)
+            self.werk[name] = Werkbank(self.fenster, name, ohne=VORLESEN if name == "Lesen" else None)
             seite = PanelRahmen(name, schliessbar=False)                 # Kopfzeile wie bei „Schreibhilfe“ und den Feldern links
             seite.inhalt.addWidget(self.werk[name], 1)
-            if name == "KI":                                             # die Übersetzung öffnet sich innerhalb der KI-Seite
-                self._ki_seiten = QStackedWidget()
-                self._ki_seiten.addWidget(seite)
-                seite = self._ki_seiten
             self.werk_stapel.addWidget(seite)
         self.a.schalterGeaendert.connect(lambda *_: self.werkbank_aktualisieren())
 
@@ -184,7 +183,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self.werk_stapel.setCurrentIndex(i)
         self.zeige_bereich(0)
 
-    # ---- Übersetzung (innerhalb der KI-Seite) ------------------------------------------------------
+    # ---- Übersetzung (im KI-Bereich, über dem Chat) -------------------------------------------------
     def uebersetzung_zeigen(self) -> None:
         """Übersetzung anzeigen."""
         if self._uebersetzung is None:
@@ -193,7 +192,7 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         if self.isHidden():
             self.fenster.toggle_sidebar()
         self._ki_seiten.setCurrentWidget(self._uebersetzung)
-        self.zeige_reiter("KI")
+        self.zeige_bereich(1)
         self._uebersetzung.oeffnen()
 
     def bereich_nachziehen(self) -> None:
@@ -208,11 +207,12 @@ class SchreibhilfePanel(SchreibhilfeKI, SchreibhilfeFunde, SchreibhilfeFormat, S
         self.bereich_geaendert.emit(i)
 
     def setze_bereiche(self) -> None:
-        """Den KI-Bereich bauen: nur der Chat (Verlauf, Eingabe) — alles andere steht im Reiter Schreibhilfe und im Fenster „KI-Einstellungen“."""
+        """Den KI-Bereich bauen: der Chat (Hinweis auf ein gefundenes Ollama, Schnellknöpfe, Verlauf, Eingabe) — alles andere steht im Reiter
+        Schreibhilfe und im Fenster „KI-Einstellungen“."""
         host = QWidget()
         lay = _spalte("standard", host)                      # Kopf und Ränder bringt der Rahmen des Chats mit
         lay.setSpacing(ABSTAND_MITTEL)
-        self.chat = ChatPanel(self.ki, self.fenster)
+        self.chat = ChatPanel(self.ki, self.fenster, oben=getattr(self, "ki_banner", None))
         self.chat.zurueck.connect(lambda: self.zeige_bereich(0))
         lay.addWidget(self.chat, 1)
         self._seite_ki.setWidget(host)

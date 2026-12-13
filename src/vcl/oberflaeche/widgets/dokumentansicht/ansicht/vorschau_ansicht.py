@@ -1,7 +1,7 @@
-"""Vorschau im Dokumentfenster: statt des Dokuments steht eine schreibgeschützte Zeichenfläche mit einer abgeleiteten Fassung da — der Brief eines
-Datensatzes (Seriendruck-Vorschau) oder das Original ohne die verfolgten Änderungen. Das Dokument selbst bleibt unverändert.
+"""Vorschau im Dokumentfenster: statt des Dokuments steht eine schreibgeschützte Zeichenfläche mit einer abgeleiteten Fassung da — das
+Original ohne die verfolgten Änderungen. Das Dokument selbst bleibt unverändert.
 
-    zeigen(tab, kennung, art)   → Vorschau mit dem Nebendokument ``kennung`` zeigen (oder ersetzen); art "serien" oder "original"
+    zeigen(tab, kennung, art)   → Vorschau mit dem Nebendokument ``kennung`` zeigen (oder ersetzen); art "original"
     beenden(tab)                → wieder das Dokument zeigen
     aktiv(tab, art=None)        → True, solange eine Vorschau (dieser Art) steht
 """
@@ -15,7 +15,7 @@ def aktiv(tab, art: str | None = None) -> bool:
     return getattr(tab, "_vorschau_ansicht", None) is not None and art in (None, getattr(tab, "_vorschau_art", None))
 
 
-def zeigen(tab, kennung: int, art: str = "serien") -> None:
+def zeigen(tab, kennung: int, art: str = "original") -> None:
     """``kennung``: ein Nebendokument des Frameworks; die Vorschau gibt es beim Beenden wieder frei."""
     beenden(tab)
     v = DokumentAnsicht(kennung)

@@ -1,4 +1,4 @@
-"""Klappen (Pfeilmenüs) im Reiter „Überprüfen“: Rechtschreibprüfung, Kommentar löschen, Änderungen nachverfolgen, Vergleichen."""
+"""Klappen (Pfeilmenüs) von Einfügen ▸ Kommentare und Schreibhilfe ▸ Änderungen: Kommentar löschen, Änderungen nachverfolgen, Vergleichen."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
@@ -8,13 +8,6 @@ VERFOLGEN_TIP = "Strg+Umschalt+E ist in Lunivo „Als PDF exportieren“."
 
 class PruefenKlappen:
     """Klappen zur Dokumentprüfung."""
-    def menue_rechtschreibKlappe(self):
-        """Klappe „Rechtschreibung“."""
-        m = MenueListe()
-        m.eintrag("Rechtschreibprüfung …", self.rechtschreibung, symbol=self._sym("rechtschreibpruefung"), kuerzel="F7")
-        m.eintrag("Sprache festlegen …", self.pruefsprache, symbol=self._sym("sprache"))
-        return m
-
     def menue_kommentarLoeschenKlappe(self):
         """Klappe „Kommentar löschen“."""
         m = MenueListe()

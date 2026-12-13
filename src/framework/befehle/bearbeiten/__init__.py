@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from .abbilder import (Absatzabbild, Ebenenabbild, Listenabbild, Objektabbild, Tabellenabbild, Zellabbild, absatz as abbild_absatz,
     absatz_an_marke as abbild_absatz_an_marke, absatzlaengen as abbild_absatzlaengen, abschnitt_beginn as abbild_abschnitt_beginn,
-    abschnitt_erster_absatz as abbild_abschnitt_erster_absatz, abschnitt_index as abbild_abschnitt_index, abschnitte_anzahl as abbild_abschnitte_anzahl,
+    abschnitt_erster_absatz as abbild_abschnitt_erster_absatz, abschnitt_name as abbild_abschnitt_name, abschnitt_index as abbild_abschnitt_index, abschnitte_anzahl as abbild_abschnitte_anzahl,
     aenderungsbereiche as abbild_aenderungsbereiche, bereiche_mit as abbild_bereiche_mit, dokumenttext as abbild_dokumenttext,
     eigenschaft as abbild_eigenschaft, inline as abbild_inline, kommentare as abbild_kommentare, letzter_absatz as abbild_letzter_absatz,
     liste as abbild_liste, metadaten as abbild_metadaten, metadatum_entfernen as abbild_metadatum_entfernen, metadatum_setzen as abbild_metadatum_setzen,
@@ -18,7 +18,7 @@ from .abfragen import (Barrierebefund,aehnlich_formatiert, barrierefreiheit_befu
     ueberschriften, ueberschriftsebene_an_marke, versteckte_objekte, vorlesetext)
 from .aenderungen import (objekte_sichtbar as aenderung_objekte_sichtbar, absaetze_umstellen as aenderung_absaetze_umstellen, absatzformat_anwenden as aenderung_absatzformat_anwenden,
     abschnitt_beginn_setzen as aenderung_abschnitt_beginn_setzen, abschnitt_einfuegen as aenderung_abschnitt_einfuegen,
-    abschnitt_entfernen as aenderung_abschnitt_entfernen, aenderungen_entscheiden as aenderung_aenderungen_entscheiden,
+    abschnitt_entfernen as aenderung_abschnitt_entfernen, abschnitt_anhaengen as aenderung_abschnitt_anhaengen, abschnitte_zusammenfuehren as aenderung_abschnitte_zusammenfuehren, abschnitt_umbenennen as aenderung_abschnitt_umbenennen, aenderungen_entscheiden as aenderung_aenderungen_entscheiden,
     beschriftungen_nummerieren as aenderung_beschriftungen_nummerieren, deckblatt_einfuegen as aenderung_deckblatt_einfuegen,
     design_anwenden as aenderung_design_anwenden, eigenschaft_setzen as aenderung_eigenschaft_setzen, ersetzen as aenderung_ersetzen,
     ersetzen_verfolgt as aenderung_ersetzen_verfolgt, feld_einfuegen as aenderung_feld_einfuegen, format_uebertragen as aenderung_format_uebertragen,
@@ -38,6 +38,7 @@ from .aenderungen import (objekte_sichtbar as aenderung_objekte_sichtbar, absaet
     tabelle_sortieren as aenderung_tabelle_sortieren, tabelle_zu_text as aenderung_tabelle_zu_text,
     tabellenformat_anwenden as aenderung_tabellenformat_anwenden, tabellenvorlage_anwenden as aenderung_tabellenvorlage_anwenden,
     text_einfuegen as aenderung_text_einfuegen, text_zu_tabelle as aenderung_text_zu_tabelle, textfeld_einfuegen as aenderung_textfeld_einfuegen,
+    textrichtung_setzen as aenderung_textrichtung_setzen,
     titelblatt_einfuegen as aenderung_titelblatt_einfuegen, umbruch_einfuegen as aenderung_umbruch_einfuegen, vorlage_loeschen as aenderung_vorlage_loeschen,
     zeichen_loeschen as aenderung_zeichen_loeschen, zeichenformat_anwenden as aenderung_zeichenformat_anwenden, zeilen_einfuegen as aenderung_zeilen_einfuegen,
     zeilen_gleich as aenderung_zeilen_gleich, zeilen_loeschen as aenderung_zeilen_loeschen, zeilenhoehen_setzen as aenderung_zeilenhoehen_setzen,
@@ -45,7 +46,7 @@ from .aenderungen import (objekte_sichtbar as aenderung_objekte_sichtbar, absaet
     zellformat_anwenden as aenderung_zellformat_anwenden)
 from .bausteine import baustein_einfuegen, baustein_entfernen, baustein_fuer_kuerzel, baustein_merken, bausteine_eigene, bausteine_standard
 from .befehle import BearbeitenBefehle
-from .ergebnisse import (ergebnis_einsetzen, ergebnis_verwerfen, fassung_laden, serienbrief_erzeugen, serienbrief_gruppen, serienbriefe_speichern,
+from .ergebnisse import (ergebnis_einsetzen, ergebnis_verwerfen, fassung_laden,
     texte_des_dokuments, vergleichen, zusammenfuehren)
 from .formatvorlagen import (Katalogwert, Tabstopp, formatvorlage_abgleichen, formatvorlage_anwenden, formatvorlage_aus_auswahl, tabs_als_text, tabs_aus_text,
     vorlage_formate_entfernen, vorlage_stellen)
@@ -65,14 +66,14 @@ from .wortextras import MENUE, wortextra_ausfuehren
 
 __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELEMENTE", "Ebenenabbild", "Katalogwert", "Listenabbild", "MENUE", "Objektabbild",
            "Suchangabe", "Tabellenabbild", "Tabstopp", "Zellabbild", "abbild_absatz", "abbild_absatz_an_marke", "abbild_absatzlaengen",
-           "abbild_abschnitt_beginn", "abbild_abschnitt_erster_absatz", "abbild_abschnitt_index", "abbild_abschnitte_anzahl", "abbild_aenderungsbereiche",
+           "abbild_abschnitt_beginn", "abbild_abschnitt_erster_absatz", "abbild_abschnitt_name", "abbild_abschnitt_index", "abbild_abschnitte_anzahl", "abbild_aenderungsbereiche",
            "abbild_bereiche_mit", "abbild_dokumenttext", "abbild_eigenschaft", "abbild_inline", "abbild_kommentare", "abbild_letzter_absatz", "abbild_liste",
            "abbild_metadaten", "abbild_metadatum_entfernen", "abbild_metadatum_setzen", "abbild_noten", "abbild_notenbereiche", "abbild_objekt",
            "abbild_objekt_position", "abbild_objekte", "abbild_quellen", "abbild_ressource", "abbild_seite_felder", "abbild_sortierbare_absaetze",
            "abbild_standardformat", "abbild_designschriften", "abbild_tabelle", "abbild_tabelle_von", "abbild_verwendete_vorlagen", "abbild_vorlage_vorhanden",
            "abbild_zellen_im_bereich", "absatz_formatwert", "absatz_laenge", "absatz_schriftgroesse", "absatz_vorlagen", "absatzformat_von",
            "aehnlich_formatiert", "aendern", "aenderung_absaetze_umstellen", "aenderung_absatzformat_anwenden", "aenderung_abschnitt_beginn_setzen",
-           "aenderung_abschnitt_einfuegen", "aenderung_abschnitt_entfernen", "aenderung_aenderungen_entscheiden", "aenderung_beschriftungen_nummerieren",
+           "aenderung_abschnitt_einfuegen", "aenderung_abschnitt_entfernen", "aenderung_abschnitt_anhaengen", "aenderung_abschnitte_zusammenfuehren", "aenderung_abschnitt_umbenennen", "aenderung_aenderungen_entscheiden", "aenderung_beschriftungen_nummerieren",
            "aenderung_deckblatt_einfuegen", "aenderung_design_anwenden", "aenderung_eigenschaft_setzen", "aenderung_ersetzen", "aenderung_ersetzen_verfolgt",
            "aenderung_feld_einfuegen", "aenderung_format_uebertragen", "aenderung_fundstelle_ersetzen", "aenderung_inline_aendern",
            "aenderung_kommentar_aendern", "aenderung_kommentar_einfuegen", "aenderung_kommentar_loeschen", "aenderung_leere_seite",
@@ -85,7 +86,7 @@ __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELE
            "aenderung_spalten_einfuegen", "aenderung_spalten_loeschen", "aenderung_spaltenbreiten_setzen", "aenderung_tabelle_an_fenster",
            "aenderung_tabelle_an_inhalt", "aenderung_tabelle_einfuegen", "aenderung_tabelle_frei_setzen", "aenderung_tabelle_loeschen",
            "aenderung_tabelle_skalieren", "aenderung_tabelle_sortieren", "aenderung_tabelle_zu_text", "aenderung_tabellenformat_anwenden",
-           "aenderung_tabellenvorlage_anwenden", "aenderung_text_einfuegen", "aenderung_text_zu_tabelle", "aenderung_textfeld_einfuegen",
+           "aenderung_tabellenvorlage_anwenden", "aenderung_text_einfuegen", "aenderung_text_zu_tabelle", "aenderung_textfeld_einfuegen", "aenderung_textrichtung_setzen",
            "aenderung_titelblatt_einfuegen", "aenderung_umbruch_einfuegen", "aenderung_vorlage_loeschen", "aenderung_zeichen_loeschen",
            "aenderung_zeichenformat_anwenden", "aenderung_zeilen_einfuegen", "aenderung_zeilen_gleich", "aenderung_zeilen_loeschen",
            "aenderung_zeilenhoehen_setzen", "aenderung_zell_richtung", "aenderung_zelle_teilen", "aenderung_zellen_verbinden", "aenderung_zellformat_anwenden",
@@ -98,7 +99,7 @@ __all__ = ["Absatzabbild", "Angabe", "Barrierebefund", "BearbeitenBefehle", "ELE
            "geruest_schreiben", "hat_elemente", "ist_eigen", "laden", "laden_neu", "lauf_format_bei", "liste_setzen", "liste_spec", "loeschen",
            "nachverfolgen", "nachverfolgen_setzen", "naechster_treffer", "namen", "objekt_vorhanden", "objekte_nach_stelle", "objektliste", "pruefe_name",
            "rohtext", "rueckgaengig", "schreibmarke_setzen", "schriftpaare", "schritt_abbrechen", "schritt_beenden", "schritt_beginnen", "seitenzahl_setzen",
-           "seitenzahl_vorgabe_setzen", "seitenzahlen_entfernen", "serienbrief_erzeugen", "serienbrief_gruppen", "serienbriefe_speichern", "sichtbare_zellen",
+           "seitenzahl_vorgabe_setzen", "seitenzahlen_entfernen", "sichtbare_zellen",
            "silbentrennung_verfuegbar", "stelle_im_text", "stelle_von", "stempeln", "suchtext_gueltig", "tab_abstand", "tabelle_teilen",
            "tabellen_ohne_rahmen", "tabellenmasse", "tabellenstellen", "tabellenzellen", "tabs_als_text", "tabs_aus_text", "texte_des_dokuments",
            "textmarke_anspringen", "toc_optionen", "ueberschrift_farbe", "ueberschriften", "ueberschriftsebene_an_marke", "vergleichen", "vorlage",
