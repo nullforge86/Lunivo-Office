@@ -5,7 +5,9 @@ setzt dafür kein eigenes Stylesheet; es trägt nur eine Rolle (``darstellung.ro
 
 Rollen: ``warnung``, ``fehler``, ``fett``, ``abschnittsbeschriftung``, ``abschnittsknopf``, ``abschnittsband``, ``ohne_pfeile``, ``rahmenwahl``, ``rahmenknopf``, ``papierkachel``,
 ``lese_ende_status``, ``lese_ende``, ``schweb``, ``bandpfeil``, ``bandstarter``, ``worum``, ``werkreiter``, ``rahmen``, ``vorschaublatt``, ``vorschautext``,
-``stufennummer``, ``stufe``, ``tastenchip``, ``pille``, ``pille_akzent``, ``kompaktleiste``, ``schalter_an``, ``textknopf``, ``transparent``, ``listentext``, ``listentext_fett``;
+``stufennummer``, ``stufe``, ``tastenchip``, ``pille``, ``pille_akzent``, ``kompaktleiste``, ``schalter_an``, ``textknopf``, ``transparent``, ``listentext``, ``listentext_fett``,
+``kalendertag`` (Tag im Kalender der Datumsklappen; Eigenschaften ``wochenende``, ``fremd`` für den Nachbarmonat, ``heute``, ``gewaehlt``),
+``feldrahmen`` und ``feldpfeil`` (Rahmen und ▼ am Formularfeld der Schreibmarke im Dokument);
 Container mit ``reiterart="flach"`` zeigen ihre Reiter flach (nur Linie unter dem gewählten Reiter).
 """
 from __future__ import annotations
@@ -31,6 +33,15 @@ QToolButton[rolle="rahmenknopf"]:checked { background: %(grau)s; border-color: %
 QToolButton[rolle="papierkachel"] { background: %(papier)s; color: %(tinte)s; border: 1px solid %(grau_hell)s; border-radius: %(r_feld)spx; }
 QToolButton[rolle="papierkachel"]:hover { background: %(papier)s; border-color: %(grau)s; }
 QToolButton[rolle="papierkachel"]:checked { background: %(papier)s; border: 2px solid %(akzent)s; }
+QPushButton[rolle="kalendertag"] { border: 1px solid transparent; border-radius: %(r_feld)spx; background: transparent; color: %(text)s; padding: 0px; }
+QPushButton[rolle="kalendertag"]:hover { background: %(hover)s; }
+QPushButton[rolle="kalendertag"][wochenende="true"] { color: %(fehler)s; }
+QPushButton[rolle="kalendertag"][fremd="true"] { color: %(grau)s; }
+QPushButton[rolle="kalendertag"][heute="true"] { border-color: %(grau)s; }
+QPushButton[rolle="kalendertag"][gewaehlt="true"] { background: %(akzent)s; color: %(auf_akzent)s; }
+QFrame[rolle="feldrahmen"] { border: 1px solid %(akzent)s; background: transparent; }
+QToolButton[rolle="feldpfeil"] { border: 1px solid %(akzent)s; border-radius: 0; background: %(grau_hell)s; padding: 0px; }
+QToolButton[rolle="feldpfeil"]:hover { background: %(papier)s; }
 QPushButton[rolle="lese_ende_status"] { background: %(akzent)s; color: %(auf_akzent)s; border: none; border-radius: %(r_feld)spx; padding: %(pad_lese_ende_status)s; font-weight: bold; }
 QPushButton[rolle="lese_ende_status"]:hover { background: %(akzent_hover)s; color: %(schwarz)s; }
 QPushButton[rolle="lese_ende"] { background: %(akzent)s; color: %(auf_akzent)s; border: 2px solid %(text)s; border-radius: %(r_karte)spx; padding: %(pad_lese_ende)s; font-size: %(s_lese_ende)spt; font-weight: bold; }

@@ -61,6 +61,21 @@ def ersetzen(kennung: int, v: int, e: int, m: Feldbeschreibung, text: str, leer:
     return befehle.ersetzen(kennung, v, e, m, text, leer)
 
 
+def datum_von(kennung: int, v: int, e: int) -> tuple[int, int, int] | None:
+    """Reicht ``datum_von`` mit denselben Angaben an die darunterliegende Schicht weiter."""
+    return befehle.datum_von(kennung, v, e)
+
+
+def datum_einfuegen(kennung: int, m: Feldbeschreibung, jahr: int, monat: int, tag: int, text: str = "") -> bool:
+    """Reicht ``datum_einfuegen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
+    return befehle.datum_einfuegen(kennung, m, jahr, monat, tag, text)
+
+
+def datum_setzen(kennung: int, v: int, e: int, m: Feldbeschreibung, jahr: int, monat: int, tag: int, text: str = "") -> bool:
+    """Reicht ``datum_setzen`` mit denselben Angaben an die darunterliegende Schicht weiter."""
+    return befehle.datum_setzen(kennung, v, e, m, jahr, monat, tag, text)
+
+
 def kasten_umschalten(kennung: int, v: int, e: int, m: Feldbeschreibung) -> bool:
     """Reicht ``kasten_umschalten`` mit denselben Angaben an die darunterliegende Schicht weiter."""
     return befehle.kasten_umschalten(kennung, v, e, m)

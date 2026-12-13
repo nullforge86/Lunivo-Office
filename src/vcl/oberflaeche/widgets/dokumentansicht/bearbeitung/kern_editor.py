@@ -29,6 +29,7 @@ from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_tabellenformat i
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_tabellenmaus import TabellenMausTeil
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_verknuepfungen import VerknuepfungenTeil
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.editor_zeichenformat import ZeichenformatTeil
+from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.feld_rahmen import FeldRahmen
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.freie_bilder_knoepfe import FreieBilderKnoepfeMixin
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.freie_bilder_knoten import FreieBilderKnotenMixin
 from vcl.oberflaeche.widgets.dokumentansicht.bearbeitung.kern_objekte import KernObjekte
@@ -88,6 +89,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
         self.ansicht.formular_hook = self._formular_klick
         self.ansicht.gliederung_hook = lambda d: self.gliederung and self.gliederung_ebene(d)
         self._absatz_symbol = AbsatzSymbol(self)
+        self._feld_rahmen = FeldRahmen(self)
         self.ansicht.freiAuswahlGeaendert.connect(self.freiAuswahlGeaendert)
         self.ansicht.noteAngeklickt.connect(self.noteAngeklickt)
         self.ansicht.linkAngeklickt.connect(self.verknuepfung_folgen)

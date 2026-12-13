@@ -31,7 +31,9 @@ class TextZeichenAktionen:
     kleiner = schriftKleiner
 
     def schlicht(self, k=None):
-        """Bedienaktion »schlicht«."""
+        """Bedienaktion »schlicht«: bei gewähltem WordArt, Textfeld oder Form (nicht beim Schreiben darin) alles auf die Vorgabe (``ttSchlicht``)."""
+        if self.tt_ziel() and self.ed.objekttext_auswahl() is None:
+            return self.ttSchlicht()
         if self.ed: self.ed.formatierung_loeschen()
 
     def fett(self, k=None):

@@ -482,6 +482,6 @@ FELDER = {"diagrammBereich": diagramm_bereich_feld}
 
 
 def diagramm_stile_galerie(b) -> dict:
-    """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``galerie_ttFormstile``)."""
+    """Die Galerie im Band: eine Kachel je Stil und das Menü mit allen (Aufbau wie ``form_menues.formstile_galerie``)."""
     kacheln = [(_stilname(i), stil_bild(i), lambda i=i: b.diagrammStil(None, i)) for i in range(BAND_STILE)]      # wie in der Vorlage vier im Band, alle im Popup
     return {"kacheln": kacheln, "menue": stile_popup(b, gross=True), "name": "Diagrammstile"}   # der Pfeil zeigt alle Formatvorlagen groß mit den Farbpunkten

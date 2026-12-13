@@ -5,7 +5,6 @@ darauf in ``freie_bilder_interaktion.py``; die Menüs selbst sind Bausteine unte
 """
 from __future__ import annotations
 
-from PySide6.QtGui import QColor
 
 from vcl.oberflaeche.widgets.bausteine.farben import Farbe
 from writer.funktionen import bearbeiten as _bearbeiten
@@ -85,7 +84,7 @@ class FreieBilderKnoepfeMixin:
 
     def _frei_wirken(self, **teile) -> None:
         """Formatänderung auf das Objekt anwenden."""
-        BL.format_setzen(self, BL.bildlayout_ziel(self), **teile)
+        BL.format_setzen(self, BL.bild_ziel(self), **teile)
 
     def _frei_formstile(self, pos) -> None:
         """Formstilmenü öffnen."""
@@ -120,8 +119,9 @@ class FreieBilderKnoepfeMixin:
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
         from PySide6.QtGui import QImage
         m = FuellMenue(parent)
-        m.gewaehlt.connect(lambda c: E()._frei_wirken(fuell=None if c is None else {"art": "farbe", "farbe": c.name(QColor.HexArgb)}))
-        m.verlauf_gewaehlt.connect(lambda c: E()._frei_wirken(fuell={"art": "verlauf", "farbe": c.name(QColor.HexArgb)}))
+        # Farben in der Schreibweise des Kerns (#rrggbb): Qts #AARRGGBB liest der Kern als #RRGGBBAA (deckendes Rot würde durchsichtig)
+        m.gewaehlt.connect(lambda c: E()._frei_wirken(fuell=None if c is None else {"art": "farbe", "farbe": c.name()}))
+        m.verlauf_gewaehlt.connect(lambda c: E()._frei_wirken(fuell={"art": "verlauf", "farbe": c.name()}))
         m.graduell_gewaehlt.connect(lambda d, h: E()._frei_wirken(fuell={"art": "graduell", "dunkel": d, "hell": h, "farbe": d}))
         m.muster_gewaehlt.connect(lambda k: E()._frei_wirken(fuell={"art": "muster", "key": k, "farbe": Farbe.TINTE, "grund": Farbe.WEISS}))
         m.textur_gewaehlt.connect(lambda k: E()._frei_wirken(fuell={"art": "textur", "key": k}))
@@ -151,7 +151,7 @@ class FreieBilderKnoepfeMixin:
         """Menü der Konturen."""
         E = ed or (lambda: self)                               # der Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit)
         m = KonturMenue(parent)
-        m.gewaehlt.connect(lambda c: E()._frei_wirken(rand=None) if c is None else E()._frei_wirken(rand_teil={"farbe": c.name(QColor.HexArgb)}))
+        m.gewaehlt.connect(lambda c: E()._frei_wirken(rand=None) if c is None else E()._frei_wirken(rand_teil={"farbe": c.name()}))
         m.breite_gewaehlt.connect(lambda pt: E()._frei_wirken(rand_teil={"b": pt * 96 / 72}))
         m.strich_gewaehlt.connect(lambda a: E()._frei_wirken(rand_teil={"art": a}))
         m.weitere_linien.connect(lambda: E()._frei_linien_fenster())

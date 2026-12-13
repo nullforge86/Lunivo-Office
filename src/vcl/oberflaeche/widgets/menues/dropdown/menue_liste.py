@@ -7,6 +7,7 @@ from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QActionGroup, QIcon, QKeySequence
 from PySide6.QtWidgets import QLabel, QMenu, QWidget, QWidgetAction
 
+from vcl.oberflaeche.widgets.menues.dropdown.kalender_zeile import KalenderZeile
 from vcl.oberflaeche.widgets.menues.dropdown.popup_lage import PopupVerhalten
 from vcl.oberflaeche.widgets.menues.dropdown.schalter_zeile import SchalterZeile
 from vcl.oberflaeche.widgets.menues.dropdown.zahl_zeile import ZahlZeile
@@ -105,6 +106,22 @@ class MenueListe(PopupVerhalten, QMenu):
             self.close()
             if aktion is not None:
                 aktion(w)
+        z.gewaehlt.connect(gewaehlt)
+        self.widget(z)
+        return z
+
+    def kalender(self, blatt: Callable, jahr: int, monat: int, aktion: Callable[[int, int, int], None] | None = None, *, sprache: str = "",
+                 schliessen: bool = True) -> KalenderZeile:
+        """Kalender (◀ Monat Jahr ▶, Wochentage, Tage); ``blatt(jahr, monat)`` liefert das Monatsblatt der Steuerschicht. Ein Klick auf einen Tag
+        schließt das Menü (bei ``schliessen``) und ruft ``aktion(jahr, monat, tag)``; zurückgegeben wird die ``KalenderZeile``."""
+        z = KalenderZeile(blatt, jahr, monat, sprache)
+
+        def gewaehlt(j: int, m: int, t: int) -> None:
+            """Menü schließen, dann ausführen."""
+            if schliessen:
+                self.close()
+            if aktion is not None:
+                aktion(j, m, t)
         z.gewaehlt.connect(gewaehlt)
         self.widget(z)
         return z

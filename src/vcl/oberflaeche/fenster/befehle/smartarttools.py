@@ -4,7 +4,7 @@ Die Knoten stehen als Baum in den Daten (``core/objekte/smartart/``); die Befehl
 ``smartartKnotenWaehlen`` oder die Mausbedienung). Zum Ausgrauen gibt es zu jedem Befehl mit Richtung einen eigenen Namen samt ``kann_…``.
 Ein Baustein von ``Befehle`` (siehe ``kern/befehlsliste.py``)."""
 from __future__ import annotations
-from vcl.oberflaeche.widgets import objektwerkzeuge as SW
+from vcl.oberflaeche.widgets.objektwerkzeuge import freiobjekte as SW            # die Tür, die die SmartArt-Bedienung (befehl_form …) anbietet
 from writer.objektwerkzeuge.smartart import katalog
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import kann, aendern, knoten_waehlen, daten_der_auswahl
 

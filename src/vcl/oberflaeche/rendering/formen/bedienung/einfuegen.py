@@ -103,12 +103,6 @@ def datum_feldanweisung(fmt: str) -> str:
     return f'{art} \\@ "{bild}"'
 
 
-def datum_text(fmt: str, sprache: str = "de_DE") -> str:
-    """Aktuelles Datum im Format und in der Sprache."""
-    from PySide6.QtCore import QDateTime, QLocale
-    return QLocale(sprache).toString(QDateTime.currentDateTime(), fmt)
-
-
 # ---- Initiale -------------------------------------------------------------------------------------------------------------------------------
 def initiale_lesen(ed) -> dict:
     """Die Initiale des Absatzes an der Schreibmarke (art, zeilen, schrift, abstand_mm); leer, wenn er keine hat. Ein leerer Absatz behält sie,

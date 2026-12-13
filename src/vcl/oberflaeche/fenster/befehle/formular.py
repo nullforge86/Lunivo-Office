@@ -29,8 +29,9 @@ class PruefenFormular:
         self._form_dialog("auswahl")
 
     def formDatum(self, k=None):
-        """Bedienaktion »form Datum«."""
-        self._form_dialog("datum")
+        """Bedienaktion »form Datum«: Feld sofort einfügen, Kalender am Feld statt Seitenleiste."""
+        if self.ed:
+            FO.datumsfeld_einfuegen(self.ed)
 
     def formKasten(self, k=None):
         """Bedienaktion »form Kasten«."""

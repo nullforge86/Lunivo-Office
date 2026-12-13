@@ -5,6 +5,10 @@ positionierten Bildes (Kasten, Lage: ``zu`` Zuschnitt, ``ellipse``, ``maske``, `
 Formparameter (``form``, ``fuell``, ``linie``, ``strich``, ``text``, ``adj``, ``punkte``), ``textfeld`` wie der Text des Textfelds (``text``, ``schrift``,
 ``pt`` …) mit denselben ``fuell``/``rand`` des Bildes. Diagramm, SmartArt, Zeichenbereich und Formgruppe zeichnet der Kern ebenso aus ihren Daten; Bilder,
 WordArt und Piktogramm liegen als (vom Kern gerechnetes) Bild in ``ressource`` vor. ``objekt_bilddaten`` liefert ein Objekt als Bild für Dateiformate.
+
+Der Rahmen der Zeichentools gilt für jedes dieser Objekte: Diagramm und SmartArt bekommen Drehung, Füllung und Kontur wie ein Bild (``zeichne_bild``
+mit ihrem Inhalt). Formeffekte (``fx``: Schatten, Leuchten, Spiegelung, weiche Kanten, 3D) zeichnet derselbe Weg wie bei Bildern: das Objekt ohne
+Effekte und Drehung wird als Bild gerechnet und dann mit Effekten und Drehung gezeichnet (``_mit_effekten``).
 """
 from __future__ import annotations
 
@@ -30,10 +34,16 @@ from core.objekte.smartart import zeichne_smartart
 TEXTFELD_FARBE = "#1f1f1f"                                           # Text eines Textfelds ohne eigene Farbe
 AUSWAHL_AUF_DUNKEL = (0, 0, 0, 90)                                  # Markierung im Text auf dunkler Füllung (dort ist die Schrift weiß)
 ZEICHENBEREICH_RAND = (173, 181, 189, 255)                          # gestrichelter Rand eines Zeichenbereichs
+RAHMEN_ARTEN = ("form", "textfeld", "wordart", "diagramm", "smartart", "gruppe")   # Objekte mit dem Rahmen der Zeichentools (Formeffekte)
+EFFEKT_LAGE = ("fx", "dreh", "flipH", "flipV")                      # Angaben, die ``_mit_effekten`` erst auf das gerechnete Bild anwendet
+EFFEKT_RASTER = 2.0                                                 # Auflösung, in der ein Objekt mit Effekten als Bild gerechnet wird
 
 
 def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, rect: Rect, engine=None) -> None:
     """Ein Objekt in ``rect`` zeichnen. ``engine``: die Textsatz-Engine für den Text in Formen, Textfeldern und WordArt (ohne sie setzt das Backend den Text)."""
+    if art in RAHMEN_ARTEN and isinstance(daten.get("fx"), dict) and daten["fx"]:
+        _mit_effekten(b, dok, art, breite, hoehe, ressource, daten, rect, engine)
+        return
     if art == "diagramm" and isinstance(daten.get("diagramm"), dict):            # gelesenes Word-Diagramm: im Kern gezeichnet
         zeichne_diagramm(b, rect, daten["diagramm"])
         return
@@ -55,16 +65,17 @@ def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoeh
     bilddaten = dok.ressourcen.get(ressource) if ressource else None
     innen = daten.get("daten") if isinstance(daten.get("daten"), dict) else {}
     angabe = {**{k: v for k, v in daten.items() if k != "daten"}, "b": breite, "h": hoehe}
+    fuell_name = (daten.get("fuell") or {}).get("n", "") if isinstance(daten.get("fuell"), dict) else ""
+    fuellbild = dok.ressourcen.get(fuell_name) if fuell_name else None
     if aus_daten_gezeichnet(art, daten):
+        rahmen = ImageObject.aus_angabe(angabe, None)                              # Drehung, Füllung und Kontur der Zeichentools um den Inhalt
         if art == "diagramm":                                                      # Einfügen ▸ Diagramm: aus seinen Daten gezeichnet
-            zeichne_diagramm(b, rect, innen)
+            zeichne_bild(b, rahmen, rect, None, fuellbild, inhalt=lambda r: zeichne_diagramm(b, r, innen))
         elif art == "smartart":                                                    # SmartArt: Knoten und Verbindungen aus seinen Daten
-            zeichne_smartart(b, rect, innen, engine)
+            zeichne_bild(b, rahmen, rect, None, fuellbild, inhalt=lambda r: zeichne_smartart(b, r, innen, engine))
         else:                                                                      # Zeichenbereich und Formgruppe: ihre Formen an ihren Stellen
             _zeichne_kinder(b, dok, art, breite, hoehe, innen, rect, engine)
         return
-    fuell_name = (daten.get("fuell") or {}).get("n", "") if isinstance(daten.get("fuell"), dict) else ""
-    fuellbild = dok.ressourcen.get(fuell_name) if fuell_name else None
     if art == "form" and innen:
         form = ShapeObject.aus_parametern({**innen, "breite": breite, "hoehe": hoehe})
         form.kind = form.kind.casefold()
@@ -96,6 +107,18 @@ def zeichne_objekt(b: RenderTarget, dok: Dokument, art: str, breite: float, hoeh
         zeichne_bild(b, ImageObject.aus_angabe(angabe, bilddaten), rect, None, fuellbild)
     else:
         zeichne_platzhalter(b, rect)
+
+
+def _mit_effekten(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, ressource: str, daten: dict, rect: Rect, engine=None) -> None:
+    """Ein Objekt mit Formeffekten: ohne Effekte und Drehung (aber mit Füllung, Kontur und Inhalt) auf durchsichtigem Grund als Bild rechnen und dieses
+    wie ein Bild zeichnen — Schatten, Leuchten und Spiegelung folgen so dem Umriss des Objekts, weiche Kanten und 3D wirken auf das ganze Objekt."""
+    engine = engine or gemeinsame_engine()
+    eben = {k: v for k, v in daten.items() if k not in EFFEKT_LAGE}
+    z = RasterZiel(engine, max(1.0, rect.width), max(1.0, rect.height), EFFEKT_RASTER, (255, 255, 255, 0))
+    zeichne_objekt(z, dok, art, breite, hoehe, ressource, eben, Rect(0.0, 0.0, rect.width, rect.height), engine)
+    w, h, px = z.als_rgba()
+    lage = {k: daten[k] for k in EFFEKT_LAGE if k in daten}
+    zeichne_bild(b, ImageObject.aus_angabe({**lage, "b": breite, "h": hoehe}, png_bytes(w, h, px)), rect)
 
 
 def _zeichne_kinder(b: RenderTarget, dok: Dokument, art: str, breite: float, hoehe: float, innen: dict, rect: Rect, engine=None) -> None:

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from .baustein_dialog import BausteinDialog
 from .bildschirmfoto import BereichWahl
-from .datum_dialog import DatumDialog
+from .datum_dialog import DatumKlappe
 from .diagramm_daten_dialog import DiagrammDatenDialog
 from .diagramm_fenster import DiagrammDialog
 from .einfuegen_dialoge import DeckblattDialog, FormelDialog
@@ -24,6 +24,6 @@ from .trenner_dialog import TrennerDialog
 from .wasserzeichen_fenster import WasserzeichenDialog
 from .word_art_dialog import WordArtDialog
 
-__all__ = ["AutoTextDialog", "BausteinDialog", "BereichWahl", "DatumDialog", "DeckblattDialog", "DiagrammDatenDialog", "DiagrammDialog", "FelderDialog",
+__all__ = ["AutoTextDialog", "BausteinDialog", "BereichWahl", "DatumKlappe", "DeckblattDialog", "DiagrammDatenDialog", "DiagrammDialog", "FelderDialog",
            "FormDialog", "FormFeldDialog", "FormelDialog", "HyperlinkDialog", "InitialeDialog", "ObjektDialog", "PiktogrammDialog", "SeitenzahlDialog", "SmartArtDialog",
            "SmartArtDialogFoto", "SonderzeichenDialog", "SymbolDaten", "TrennerDialog", "WasserzeichenDialog", "WordArtDialog", "ZahlDialog"]

@@ -365,15 +365,24 @@ def zeilen_gleich(kennung: int, tabellen_id: int, hoehe: float) -> bool:
 
 
 def tabelle_an_inhalt(kennung: int, tabellen_id: int, spalten: int, zeilen: int) -> bool:
-    """„An Inhalt anpassen“: Spaltenbreiten und Zeilenhöhen frei, Tabellenbreite automatisch."""
-    return _tun(kennung, lambda s: (s.spaltenbreiten_setzen(tabellen_id, [0.0] * spalten), s.zeilenhoehen_setzen(tabellen_id, [0.0] * zeilen),
-                                    s.tabellenformat_anwenden(tabellen_id, {"breite_art": "auto", "breite": None})))
+    """„An Inhalt anpassen“: Spaltenbreiten und Zeilenhöhen frei, Tabellenbreite automatisch (ein Schritt zum Rückgängigmachen)."""
+    def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
+        with s.gruppe("An Inhalt anpassen"):
+            s.spaltenbreiten_setzen(tabellen_id, [0.0] * spalten)
+            s.zeilenhoehen_setzen(tabellen_id, [0.0] * zeilen)
+            s.tabellenformat_anwenden(tabellen_id, {"breite_art": "auto", "breite": None})
+    return _tun(kennung, tat)
 
 
 def tabelle_an_fenster(kennung: int, tabellen_id: int, spalten: int, breite: float) -> bool:
-    """„An Fenster anpassen“: gleich breite Spalten über die ganze Satzbreite ``breite``."""
-    return _tun(kennung, lambda s: (s.spaltenbreiten_setzen(tabellen_id, [breite / spalten] * spalten),
-                                    s.tabellenformat_anwenden(tabellen_id, {"breite_art": "prozent", "breite": 100.0})))
+    """„An Fenster anpassen“: gleich breite Spalten über die ganze Satzbreite ``breite`` (ein Schritt zum Rückgängigmachen)."""
+    def tat(s):
+        """Führt die Änderung in der Sitzung als ein Schritt aus."""
+        with s.gruppe("An Fenster anpassen"):
+            s.spaltenbreiten_setzen(tabellen_id, [breite / spalten] * spalten)
+            s.tabellenformat_anwenden(tabellen_id, {"breite_art": "prozent", "breite": 100.0})
+    return _tun(kennung, tat)
 
 
 def zeilen_einfuegen(kennung: int, tabellen_id: int, index: int, anzahl: int = 1) -> bool:

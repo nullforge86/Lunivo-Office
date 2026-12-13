@@ -13,15 +13,17 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import zeilenfeld
 
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe as _reihe, spalte as _spalte
 
-from PySide6.QtCore import QDate, Qt
-from PySide6.QtWidgets import QCalendarWidget, QDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QWidget
+from PySide6.QtCore import Qt
+from PySide6.QtWidgets import QDialog, QLabel, QLineEdit, QListWidget, QListWidgetItem, QPlainTextEdit, QWidget
 
 from vcl.oberflaeche.widgets.bausteine.rahmen import fussleiste
 from vcl.oberflaeche.widgets.bausteine.zustaende import FormularGitter
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.bausteine.abstaende import EINGABELISTE_ZUGABE_HOCH, HOEHE_EINGABELISTE_LEER
 from vcl.oberflaeche.widgets.bausteine.abstaende import BREITE_EINGABEFENSTER, HOEHE_EINGABEFELD, HOEHE_EINGABE_TEXT
-from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
+from vcl.oberflaeche.widgets.bausteine.skalierung import lade
+from vcl.oberflaeche.widgets.menues.dropdown import MenueAnschluss, MenueListe, menue_aus_daten
+from writer.funktionen.objekte import kalender_blatt, kalender_monat
 from vcl.oberflaeche.rendering import textfelder as formular
 
 
@@ -29,12 +31,11 @@ class EingabeFenster(PanelFaehig, QDialog):
     """Frage mit Auswahlliste (``eintraege``) oder, ohne Einträge, mit einem Textfeld."""
 
     def __init__(self, parent, titel: str, frage: str, eintraege: list[str] | None = None, aktuell: int = 0, text: str = "",
-                 kennwort: bool = False, mehrzeilig: bool = False, datum: QDate | None = None):
+                 kennwort: bool = False, mehrzeilig: bool = False):
         """Baut EingabeFenster auf."""
         super().__init__(parent)
         self.setWindowTitle(titel)
         self._ist_liste = eintraege is not None
-        self.kalender = None
         v = _spalte("standard", self)
         inhalt = QWidget(); g = FormularGitter(inhalt)
         f = QLabel(frage); f.setWordWrap(True)
@@ -52,12 +53,6 @@ class EingabeFenster(PanelFaehig, QDialog):
             f.setBuddy(self.liste)
             g.breit(self.liste)
             self.feld = None
-        elif datum is not None:
-            self.kalender = QCalendarWidget(); self.kalender.setSelectedDate(datum); self.kalender.setAccessibleName(titel)
-            self.kalender.setVerticalHeaderFormat(QCalendarWidget.NoVerticalHeader)      # ohne Wochennummern: passt in 300 px
-            f.setBuddy(self.kalender)
-            g.breit(self.kalender)
-            self.feld = self.liste = None
         elif mehrzeilig:
             self.feld = QPlainTextEdit(text); self.feld.setMinimumHeight(HOEHE_EINGABE_TEXT); self.feld.setAccessibleName(titel)
             self.feld.selectAll()
@@ -82,8 +77,6 @@ class EingabeFenster(PanelFaehig, QDialog):
         if self._ist_liste:
             it = self.liste.currentItem()
             return it.text() if it is not None else ""
-        if self.kalender is not None:
-            return self.kalender.selectedDate().toString(Qt.ISODate)
         return self.feld.toPlainText() if isinstance(self.feld, QPlainTextEdit) else self.feld.text()
 
     @staticmethod
@@ -108,11 +101,14 @@ class EingabeFenster(PanelFaehig, QDialog):
         return (d.wert() if ok else ""), ok
 
     @staticmethod
-    def getDatum(parent, titel: str, frage: str = "Datum:", datum: QDate | None = None) -> tuple[QDate, bool]:
-        """Ein Datum aus dem Kalender wählen; Rückgabe ``(QDate, ok)``."""
-        d = EingabeFenster(parent, titel, frage, None, datum=datum if datum is not None and datum.isValid() else QDate.currentDate())
-        ok = bool(d.exec())
-        return d.kalender.selectedDate(), ok
+    def zeigeKalender(parent, tag: tuple[int, int, int] | None, global_pos, gewaehlt, sprache: str = "") -> None:
+        """Datumsfeld im Text: Kalender-Klappe an ``global_pos`` (Zeilen aus ``datum.json``), der Tag ``tag`` (Jahr, Monat, Tag) gewählt, Monate und
+        Wochentage in der Sprache ``sprache`` des Feldes; ein Klick auf einen Tag schließt sie und ruft ``gewaehlt(jahr, monat, tag)``."""
+        menu = MenueListe(parent)
+        anschluss = MenueAnschluss({"tag": gewaehlt}, {"monat": lambda: (*kalender_monat(tag), sprache),
+                                                       "blatt": lambda jahr, monat: kalender_blatt(jahr, monat, tag)})
+        menue_aus_daten(menu, lade("datum")["feld"], anschluss)
+        menu.exec(global_pos)
 
     @staticmethod
     def zeigeAuswahl(parent, optionen: list[str], global_pos, gewaehlt) -> None:
@@ -126,7 +122,7 @@ class EingabeFenster(PanelFaehig, QDialog):
 
 def _beim_editor_anmelden() -> None:
     """Der Editor fragt über ``formular.eingabe_anbieter``; er kennt die Oberfläche nicht, hier wird ihm dieses Fenster mitgegeben."""
-    formular.eingabe_anbieter = EingabeFenster
+    formular.anbieter_setzen(EingabeFenster)
 
 
 _beim_editor_anmelden()

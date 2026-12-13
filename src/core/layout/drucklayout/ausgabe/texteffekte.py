@@ -361,7 +361,8 @@ def zeichne_text_mit_effekt(b, engine, text: str, position: Point, font, farbe, 
             b.draw_path(ops, Style(color=farbe or (0, 0, 0, 255), width=0, filled=True, fill=pinsel), True, True)
     if s and s.get("art") == "innen":
         _innerer_schatten(b, ops, s, box)
-    if kontur is not None or "kontur_verlauf" in fx or fx.get("kontur_form", "einfach") != "einfach":
+    # Kontur: übergeben (WordArt) oder im Zeichenformat („kontur“ an, ``kontur_farbe``/``kontur_breite``: Text in Form und Textfeld, Konturschrift, Vorlagen)
+    if kontur is not None or fx.get("kontur") or "kontur_verlauf" in fx or fx.get("kontur_form", "einfach") != "einfach":
         c, breite = kontur if kontur is not None else (_farbe(fx.get("kontur_farbe", "#000000")), max(0.1, float(fx.get("kontur_breite", 0.75))) * PX)
         bahnen = _bahnen(ops, fx.get("kontur_form", "einfach"), breite)
         if "kontur_verlauf" in fx:                                               # Verlaufskontur: Maske der Striche, gefüllt mit dem Verlauf

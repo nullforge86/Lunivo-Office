@@ -1,6 +1,8 @@
 """Formular daten: aus ``vcl.oberflaeche.rendering.textfelder.formular`` herausgelöst."""
 from __future__ import annotations
 import json
+import re
+from datetime import date
 from core.dokument import Position, Auswahl
 from core.formatierung.farben import Farbe
 from core.dokument.modell import offset_zu_position
@@ -138,6 +140,62 @@ def ersetzen(s, v: int, e: int, m: dict, text: str, leer: bool = False) -> None:
 def wert_von(s, v: int, e: int) -> str:
     """Text des Feldbereichs."""
     return s.text(_auswahl(s, v, e))
+
+
+# Teile des ``DATUMSFORMAT`` → (Name der Angabe, Stellen)
+_DATUMSTEILE = (("yyyy", "jahr", 4), ("MM", "monat", 2), ("dd", "tag", 2))
+
+
+def datum_text(jahr: int, monat: int, tag: int) -> str:
+    """Der Tag als Text im Datumsformat der Formularfelder (``DATUMSFORMAT``)."""
+    werte = {"jahr": jahr, "monat": monat, "tag": tag}
+    text = DATUMSFORMAT
+    for muster, name, stellen in _DATUMSTEILE:
+        text = text.replace(muster, str(werte[name]).zfill(stellen))
+    return text
+
+
+def datum_lesen(text: str) -> tuple[int, int, int] | None:
+    """(Jahr, Monat, Tag) aus einem Text im ``DATUMSFORMAT``; ``None``, wenn er keinen gültigen Tag nennt (z. B. den Platzhalter)."""
+    muster = re.escape(DATUMSFORMAT)
+    for teil, name, stellen in _DATUMSTEILE:
+        muster = muster.replace(re.escape(teil), rf"(?P<{name}>\d{{1,{stellen}}})")
+    treffer = re.fullmatch(muster, text.strip())
+    if treffer is None:
+        return None
+    try:
+        tag = date(int(treffer["jahr"]), int(treffer["monat"]), int(treffer["tag"]))
+    except ValueError:
+        return None
+    return tag.year, tag.month, tag.day
+
+
+def _mit_tag(m: dict, jahr: int, monat: int, tag: int) -> dict:
+    """Die Felddaten mit dem Tag (``tag`` als ISO-Datum): so bleibt er lesbar, auch wenn das Feld ihn in einem eigenen ``format`` zeigt."""
+    return dict(m, tag=date(jahr, monat, tag).isoformat())
+
+
+def datum_einfuegen(s, m: dict, jahr: int, monat: int, tag: int, text: str = "") -> None:
+    """Datumsfeld mit dem Tag an der Schreibmarke einfügen; ``text`` zeigt ihn im eigenen Format des Feldes, sonst gilt ``DATUMSFORMAT``."""
+    einfuegen(s, _mit_tag(m, jahr, monat, tag), text or datum_text(jahr, monat, tag))
+
+
+def datum_setzen(s, v: int, e: int, m: dict, jahr: int, monat: int, tag: int, text: str = "") -> None:
+    """Den Tag in das Datumsfeld (Stellen ``v`` bis ``e``) eintragen; ``text`` wie bei ``datum_einfuegen``."""
+    ersetzen(s, v, e, _mit_tag(m, jahr, monat, tag), text or datum_text(jahr, monat, tag))
+
+
+def datum_von(s, v: int, e: int) -> tuple[int, int, int] | None:
+    """Der Tag des Datumsfeldes als (Jahr, Monat, Tag): aus seinen Daten, sonst aus dem Text im ``DATUMSFORMAT``; ``None`` beim Platzhalter."""
+    treffer = feld_an(s.dokument, v)
+    m = treffer[2] if treffer else {}
+    if m.get("tag") and not m.get("leer"):
+        try:
+            gesetzt = date.fromisoformat(m["tag"])
+            return gesetzt.year, gesetzt.month, gesetzt.day
+        except ValueError:
+            pass
+    return datum_lesen(wert_von(s, v, e))
 
 
 def kasten_umschalten(s, v: int, e: int, m: dict) -> None:

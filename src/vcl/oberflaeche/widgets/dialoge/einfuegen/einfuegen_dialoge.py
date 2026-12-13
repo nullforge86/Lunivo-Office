@@ -10,7 +10,8 @@ from vcl.oberflaeche.widgets.bausteine.interaktion import zeilenfeld
 from vcl.oberflaeche.widgets.menues.dropdown import Auswahlfeld
 from vcl.oberflaeche.widgets.bausteine.zustaende import PanelFaehig
 from vcl.oberflaeche.widgets.dialoge.einfuegen.einfuegen_dialoge_hilfen import _Vorschau, _ok
-from vcl.oberflaeche.rendering.formen.bedienung import datum_text, DECKBLATT_VORLAGEN
+from vcl.oberflaeche.rendering.formen.bedienung import DECKBLATT_VORLAGEN
+from vcl.oberflaeche.rendering.textfelder import datum_text
 
 
 _BILDCHEN: dict = {}

@@ -72,6 +72,12 @@ class TabellenBefehle:
         e, t = self._tab()
         if t: e.zellen_verbinden()
 
+    def kann_tabelleVerbinden(self) -> bool:
+        """„Zellen zusammenführen“ geht erst, wenn die Markierung mindestens zwei Zellen überstreicht (sonst grau statt wirkungslos)."""
+        e, t = self._tab()
+        bereich = e.zellen_im_bereich() if t else None
+        return bereich is not None and len(bereich[1]) > 1
+
     def tabelleTabelleTeilen(self, k=None):
         """Tabelle oberhalb der Zeile der Schreibmarke teilen: die Zeilen ab hier kommen in eine neue Tabelle darunter."""
         e, t = self._tab()

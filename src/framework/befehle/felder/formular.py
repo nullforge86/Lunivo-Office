@@ -20,13 +20,13 @@ def _aus_kern(m: dict) -> Feldbeschreibung:
     """Kopie der Felddaten des Kerns als unveränderliche Beschreibung."""
     return Feldbeschreibung(art=m["art"], name=m.get("name") or "", platzhalter=m.get("platzhalter") or "", beschriftung=m.get("beschriftung") or "",
                             optionen=tuple(m.get("optionen") or ()), aufschrift=m.get("aufschrift") or "", aktion=m.get("aktion") or "",
-                            leer=bool(m.get("leer")))
+                            leer=bool(m.get("leer")), format=m.get("format") or "", sprache=m.get("sprache") or "")
 
 
 def _zum_kern(f: Feldbeschreibung) -> dict:
     """Die Felddaten im Format des Kerns (leere Angaben entfallen)."""
     angaben: dict = {"platzhalter": f.platzhalter, "beschriftung": f.beschriftung, "optionen": list(f.optionen) or None, "aufschrift": f.aufschrift,
-                     "aktion": f.aktion}
+                     "aktion": f.aktion, "format": f.format, "sprache": f.sprache}
     m = modell.meta(f.art, f.name, **angaben)
     if f.leer:
         m["leer"] = True
@@ -84,6 +84,24 @@ def ersetzen(kennung: int, v: int, e: int, m: Feldbeschreibung, text: str, leer:
     """Den Text des Feldes ersetzen (``leer``: er zeigt dann nur den Platzhalter)."""
     daten = _zum_kern(m)
     return _geschuetzt(lambda sitzung: modell.ersetzen(sitzung, v, e, daten, text, leer))(_sitzung(kennung))
+
+
+def datum_von(kennung: int, v: int, e: int) -> tuple[int, int, int] | None:
+    """Der Tag des Datumsfeldes zwischen ``v`` und ``e`` als (Jahr, Monat, Tag); ``None``, solange es keinen Tag zeigt."""
+    return modell.datum_von(_sitzung(kennung), v, e)
+
+
+def datum_einfuegen(kennung: int, m: Feldbeschreibung, jahr: int, monat: int, tag: int, text: str = "") -> bool:
+    """Datumsfeld mit dem Tag an der Schreibmarke einfügen; ``text`` zeigt ihn im Format ``m.format``, ohne ihn bildet der Kern den Text im
+    Datumsformat der Formularfelder."""
+    daten = _zum_kern(m)
+    return _geschuetzt(lambda sitzung: modell.datum_einfuegen(sitzung, daten, jahr, monat, tag, text))(_sitzung(kennung))
+
+
+def datum_setzen(kennung: int, v: int, e: int, m: Feldbeschreibung, jahr: int, monat: int, tag: int, text: str = "") -> bool:
+    """Den Tag in das Datumsfeld eintragen; ``text`` wie bei ``datum_einfuegen``."""
+    daten = _zum_kern(m)
+    return _geschuetzt(lambda sitzung: modell.datum_setzen(sitzung, v, e, daten, jahr, monat, tag, text))(_sitzung(kennung))
 
 
 def kasten_umschalten(kennung: int, v: int, e: int, m: Feldbeschreibung) -> bool:

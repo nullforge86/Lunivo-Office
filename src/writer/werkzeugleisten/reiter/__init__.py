@@ -3,7 +3,7 @@
 Tür des Pakets: Aufrufer außerhalb importieren die Bausteine der Reiterbeschreibung (``k``, ``anordnen_knopf``, ``anordnen_gruppe``) von hier."""
 from __future__ import annotations
 
-from .gruppen_icons import feste_gruppen, hat_uebersicht, icon_gruppen, kacheln, uebersicht
+from .gruppen_icons import feste_gruppen, gruppe_passt, hat_uebersicht, icon_gruppen, kacheln, uebersicht
 from .register_daten import STILE_KATALOG, lade_register
 from .baustein import alle, anordnen_gruppe, anordnen_knopf, k, uebrige
 from .datei_reiter import datei_reiter_bauen
@@ -13,6 +13,6 @@ from .ki_reiter import ki_reiter_bauen
 from .layout_reiter import layout_reiter_bauen
 from .start_reiter import start_reiter_bauen
 
-__all__ = ["feste_gruppen", "icon_gruppen", "hat_uebersicht","kacheln", "uebersicht", "STILE_KATALOG", "lade_register", "alle", "anordnen_gruppe",
+__all__ = ["feste_gruppen", "gruppe_passt", "icon_gruppen", "hat_uebersicht","kacheln", "uebersicht", "STILE_KATALOG", "lade_register", "alle", "anordnen_gruppe",
            "anordnen_knopf", "k", "uebrige", "datei_reiter_bauen", "einfuegen_reiter_bauen", "EinfuegenWerte", "ki_reiter_bauen",
            "layout_reiter_bauen", "start_reiter_bauen"]

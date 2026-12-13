@@ -3,7 +3,8 @@ welchen Zustand sie zeigt, meldet die Funktion über den ``MenueAnschluss``. Aus
 
 Zeilenarten: ``trenner``, ``titel`` (grauer Abschnittstitel), ``eintrag``, ``schalter``, ``haken`` (Eintrag mit Haken, der umschaltet),
 ``wahl`` (Haken beim gewählten Wert), ``untermenue``, ``liste`` (Zeilen aus dem Zustand; mit ``zustand`` Haken bei den gewählten Werten),
-``zahl`` (Eintrag mit Zahlfeld; der Zustand meldet Wert, kleinsten, größten und übersprungenen Wert)."""
+``zahl`` (Eintrag mit Zahlfeld; der Zustand meldet Wert, kleinsten, größten und übersprungenen Wert),
+``kalender`` (Monatsblatt; der Zustand meldet Jahr, Monat und Sprache, ``blatt`` nennt die Abfrage des Blatts, ``bleibt``: ein Tag schließt nicht)."""
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping
@@ -89,6 +90,13 @@ def _zahl(menue, zeile, anschluss) -> None:
                muster=_t(zeile["muster"]) if zeile.get("muster") else "{0}", ohne=ohne, aktiv=_aktiv(zeile, anschluss))
 
 
+def _kalender(menue, zeile, anschluss) -> None:
+    """Kalender einfügen; ein Klick auf einen Tag ruft die Aktion mit Jahr, Monat und Tag."""
+    jahr, monat, sprache = anschluss.zustaende[zeile["zustand"]]()
+    menue.kalender(anschluss.zustaende[zeile["blatt"]], jahr, monat, anschluss.aktionen[zeile["aktion"]], sprache=sprache,
+                   schliessen=not zeile.get("bleibt", False))
+
+
 def _untermenue(menue, zeile, anschluss) -> None:
     """Untermenü einfügen."""
     menue_aus_daten(menue.untermenue(_t(zeile["text"]), _bild(zeile), _aktiv(zeile, anschluss)), zeile["unter"], anschluss)
@@ -105,4 +113,4 @@ def _liste(menue, zeile, anschluss) -> None:
 
 
 _BAUER = {"trenner": _trenner, "titel": _titel, "eintrag": _eintrag, "schalter": _schalter, "haken": _haken, "wahl": _wahl, "untermenue": _untermenue,
-          "liste": _liste, "zahl": _zahl}
+          "liste": _liste, "zahl": _zahl, "kalender": _kalender}

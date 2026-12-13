@@ -1,7 +1,8 @@
 """Gruppenübersicht und Gruppendetail eines Reiters im Menüband.
 
 Ein Reiter mit Übersicht zeigt zuerst je Gruppe ein Icon. Ein Klick tauscht an derselben Stelle die Übersicht gegen die Befehle dieser Gruppe
-(die unveränderten Knöpfe, Klappen und Felder) und blendet „Zurück“ ein. Es entsteht keine zweite Leiste und kein Popup; die Reiterauswahl bleibt stehen."""
+(die unveränderten Knöpfe, Klappen und Felder) und blendet „Zurück“ ein. Es entsteht keine zweite Leiste und kein Popup; die Reiterauswahl bleibt stehen.
+Gruppen mit ``nur_bei`` erscheinen nur, wenn das gewählte Objekt von dieser Art ist (``objektart_zeigen``)."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -12,7 +13,7 @@ from PySide6.QtWidgets import QLabel, QScrollArea, QToolButton, QWidget
 from vcl.oberflaeche.widgets.bausteine.interaktion import werkzeugknopf
 from vcl.oberflaeche.widgets.bausteine.zustaende import reihe, spalte
 from vcl.oberflaeche.widgets.ribbon.band.band_bausteine import _GruppenTrenner
-from writer.werkzeugleisten.reiter import feste_gruppen, icon_gruppen, kacheln, uebersicht
+from writer.werkzeugleisten.reiter import feste_gruppen, gruppe_passt, icon_gruppen, kacheln, uebersicht
 
 
 @dataclass
@@ -25,6 +26,8 @@ class _Ansicht:
     kacheln: QWidget
     gruppen: list[QWidget]
     namen: list[str]
+    icons: list[QWidget]
+    beschreibungen: list[dict]
     offen: int | None = None
 
 
@@ -46,11 +49,12 @@ class BandUebersichtBaustein:
         kacheln = QWidget()
         kh = reihe("leiste", kacheln)
         eintraege = uebersicht(r)
-        gruppen = []
+        gruppen, icons = [], []
         for n, (g, e) in enumerate(zip(icon_gruppen(r), eintraege)):
             icon = werkzeugknopf("band_gruppe", e["name"].replace("&", "&&"), symbol=e["symbol"] or None, symbolgroesse="knopf_gross", symbol_einpassen=True,
                                  tooltip=e["name"] + " öffnen", name=e["name"], aktion=lambda n=n: self.gruppe_zeigen(i, n))
             kh.addWidget(icon)
+            icons.append(icon)
             gruppen.append(self._kachelgruppe(g, icon.minimumWidth()))
         kh.addStretch(1)
         trenner = _GruppenTrenner()
@@ -59,8 +63,24 @@ class BandUebersichtBaustein:
         for g in feste_gruppen(r):                             # bleiben in Übersicht und Gruppendetail stehen (z. B. „Schließen“)
             zeile.addWidget(_GruppenTrenner())
             zeile.addWidget(self._gruppe(g), 0, Qt.AlignVCenter)
-        self._ansichten[i] = _Ansicht(seite, kopf, titel, trenner, kacheln, gruppen, [e["name"] for e in eintraege])
+        self._ansichten[i] = _Ansicht(seite, kopf, titel, trenner, kacheln, gruppen, [e["name"] for e in eintraege], icons, icon_gruppen(r))
         self.gruppe_zeigen(i, None)
+        self._objektart_anwenden(i)
+
+    def objektart_zeigen(self, art: str | None) -> None:
+        """Die Art des gewählten freien Objekts (``None``: keins): Gruppen mit ``nur_bei`` zeigen ihr Icon nur bei passender Art."""
+        self._objektart = art
+        for i in self._ansichten:
+            self._objektart_anwenden(i)
+
+    def _objektart_anwenden(self, i: int) -> None:
+        """Im Reiter ``i`` die Gruppen-Icons nach der Objektart zeigen; ist eine nun fehlende Gruppe offen, zurück zur Übersicht."""
+        a = self._ansichten[i]
+        for n, (g, icon) in enumerate(zip(a.beschreibungen, a.icons)):
+            passt = gruppe_passt(g, self._objektart)
+            icon.setVisible(passt)
+            if not passt and a.offen == n:
+                self.gruppe_zeigen(i, None)
 
     def _kachelgruppe(self, g: dict, breite: int) -> QWidget:
         """Die Befehle der Gruppe als gleich breite Kacheln nebeneinander (Symbol oben, Text darunter) – dieselben Knöpfe mit Befehl, Klappe und Zustand."""

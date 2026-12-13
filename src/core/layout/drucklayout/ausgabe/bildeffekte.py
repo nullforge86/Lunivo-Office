@@ -6,6 +6,9 @@ from __future__ import annotations
 import math
 
 PX_PT = 96.0 / 72.0
+KANAL_VOLL = 255                                                        # größter Wert eines Farbkanals
+KANAL_MITTE = 128                                                       # Drehpunkt des Kontrasts
+PROZENT = 100.0
 
 
 def skaliert(bw: int, bh: int, daten, w: int, h: int) -> bytearray:
@@ -153,6 +156,18 @@ def weiche_kanten(daten, w: int, h: int, ellipse: bool, radius: float) -> bytear
     weich = weichgezeichnet(schmal, w, h, rad)
     for i in range(w * h):
         out[i * 4 + 3] = out[i * 4 + 3] * weich[i] // 255
+    return out
+
+
+def korrigiert(daten, hell: float = 0.0, kontrast: float = 0.0) -> bytearray:
+    """Das RGBA-Bild mit Helligkeit und Kontrast in Prozent (-100 bis 100, wie „Heller/Dunkler“ und „Kontrast“ der Bildtools): der Kontrast
+    streckt die Farbkanäle um die Mitte, die Helligkeit verschiebt sie; Alpha bleibt. ``daten`` wird nicht verändert."""
+    faktor = max(0.0, (PROZENT + max(-PROZENT, min(PROZENT, kontrast))) / PROZENT)
+    schub = max(-PROZENT, min(PROZENT, hell)) * KANAL_VOLL / PROZENT
+    tabelle = bytes(max(0, min(KANAL_VOLL, round((i - KANAL_MITTE) * faktor + KANAL_MITTE + schub))) for i in range(KANAL_VOLL + 1))
+    out = bytearray(daten)
+    for kanal in range(3):
+        out[kanal::4] = out[kanal::4].translate(tabelle)
     return out
 
 

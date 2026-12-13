@@ -478,11 +478,13 @@ class PdfZiel(TextAusKern, RenderBackend):
 
     def apply_image_effects(self, data: bytes, rect: Rect, ellipse: bool, effects: dict) -> tuple[bytes, bool]:
         """Bildeffekte (weiche Kanten, 3D) in die Pixel rechnen und das neue Bild samt Ellipsenmaske zurückgeben."""
-        if effects.get("weich") or bildteile_bild3d.braucht_nachbearbeitung(effects):
+        if effects.get("korrektur") or effects.get("weich") or bildteile_bild3d.braucht_nachbearbeitung(effects):
             g = self._bild_in_groesse(data, rect)
             if g is not None:
                 w, h, pix = g
                 sc = self._EFFEKTAUFLOESUNG
+                if effects.get("korrektur"):                                     # Helligkeit und Kontrast der Bildtools
+                    pix = bildteile_bildeffekte.korrigiert(pix, **effects["korrektur"])
                 if effects.get("weich"):
                     pix = bildteile_bildeffekte.weiche_kanten(pix, w, h, ellipse, float(effects["weich"].get("radius", 6.0)) * bildteile_bildeffekte.PX_PT * sc)
                 if bildteile_bild3d.braucht_nachbearbeitung(effects):                    # oberer Abschluss und Drehung im Raum

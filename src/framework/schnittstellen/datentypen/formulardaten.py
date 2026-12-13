@@ -15,6 +15,8 @@ class Feldbeschreibung:
     aufschrift: str = ""
     aktion: str = ""
     leer: bool = False                                     # das Feld zeigt nur seinen Platzhalter
+    format: str = ""                                       # Datumsfeld: eigenes Format der Anzeige (sonst das der Formularfelder)
+    sprache: str = ""                                      # Datumsfeld: Sprache dieses Formats
 
 
 @dataclass(frozen=True)

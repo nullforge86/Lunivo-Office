@@ -46,7 +46,7 @@ class DokumentSyncMixin:
         e = self.current_editor()
         self.band.aktualisieren(e is not None)
         self.band.kontext("tabelle", bool(e) and not e.nur_lesen() and e.tabelle_an_marke() is not None)
-        text_art = self._sync_kontexte(e)
+        self._sync_kontexte(e)
         self.sidebar.bereich_nachziehen()
         self._sync_schutz(e)
         self._zeichen_masse(e)
@@ -56,19 +56,12 @@ class DokumentSyncMixin:
             return
         z = e.zeichenformat()
         fam = schrift_von(z).family if z.get("schrift") else e.standardschrift()[0]
-        for font_feld in (f.get("font"), f.get("tab_font")):
-            if font_feld is not None:
-                _feld_setzen(font_feld, "setCurrentFont", QFont(fam))
+        if f.get("font") is not None:
+            _feld_setzen(f["font"], "setCurrentFont", QFont(fam))
         size = z.get("groesse_pt") or e.standardschrift()[1] or 11
-        for groesse_feld in (f.get("groesse"), f.get("tab_groesse")):
-            if groesse_feld is not None:
-                _feld_setzen(groesse_feld, "setEditText", f"{size:g}")
+        if f.get("groesse") is not None:
+            _feld_setzen(f["groesse"], "setEditText", f"{size:g}")
         self._sync_seitenmasse(f)
-        if "tt_font" in f and text_art:                              # Schrift und Größe des markierten WordArt/Textfelds oder Formtextes (in den Objektdaten)
-            z = e.zeichenformat()                                    # beim Schreiben im Objekt: die Markierung
-            _feld_setzen(f["tt_font"], "setCurrentFont", QFont(z.get("schrift", "Liberation Sans")))
-            if not f["tt_groesse"].hasFocus():
-                _feld_setzen(f["tt_groesse"], "setEditText", f"{float(z.get('groesse_pt', 36 if text_art == 'wordart' else 11)):g}")
         st = e.aktuelle_formatvorlage()
         stil_feld = f.get("stil")
         if stil_feld is not None:
@@ -93,12 +86,16 @@ class DokumentSyncMixin:
         """Schaltet die Kontext-Reiter nach dem gewählten Objekt. → Art des Objekts mit Text (WordArt, Textfeld, Form) oder None."""
         art = e.objekt_art() if e else None                          # Art des gewählten frei positionierten Objekts
         text_art = art if art in ("wordart", "textfeld", "form") else None
-        frei_bild = art in ("bild", "piktogramm")
+        im_text = e.inline_gewaehlt() if e and art is None else None  # ein Bild im Text (wie ein Zeichen eingefügt), als Ganzes markiert
+        frei_bild = art in ("bild", "piktogramm") or (im_text is not None and im_text.art in ("bild", "piktogramm"))
+        self.band.objektart_zeigen(art)                              # Gruppen, die nur zu einer Objektart passen (Zeichentools ▸ Formen), sonst ausgeblendet
         self.band.kontext("bild", frei_bild)
         self.band.kontext("smartart", art == "smartart")
         self.band.kontext("zeichen", art is not None and not frei_bild)
         self.band.kontext("text", text_art is not None)             # Texttools: WordArt, Textfeld und der Text einer Form (wie in der Vorlage)
         self.band.kontext("diagramm", art == "diagramm")
+        if frei_bild and art is None:
+            art = "bild"                                               # ein Bild im Text öffnet beim Wählen die Bildtools wie ein freies Bild
         if art != getattr(self, "_frei_art_alt", None):               # neu gewählt: das passende Werkzeug öffnen
             self._frei_art_alt = art
             if art:

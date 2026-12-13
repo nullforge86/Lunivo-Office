@@ -15,7 +15,7 @@ from __future__ import annotations
 import math
 import re
 
-from PySide6.QtCore import QDateTime, QLocale
+from PySide6.QtCore import QDate, QDateTime, QLocale, QTime
 from writer.funktionen import bearbeiten as _bearbeiten
 from writer.anbindung import ohne_schalter as kernfunktion
 from writer.anbindung import zahl_text
@@ -117,6 +117,12 @@ _FELD_ERGEBNIS = {
     "MERGEFIELD": lambda w, roh, rest, art, k: f"«{rest}»" if rest else "",
     "STYLEREF": lambda w, roh, rest, art, k: str(k.get("stilref", {}).get(rest, "")) or "Fehler! Kein Text mit angegebener Formatvorlage im Dokument.",
 }
+
+
+def datum_text(fmt: str, sprache: str = "de_DE", tag: tuple[int, int, int] | None = None) -> str:
+    """Datum im Format und in der Sprache: ohne ``tag`` jetzt, sonst dieser Tag (Jahr, Monat, Tag) mit der aktuellen Uhrzeit."""
+    zeit = QDateTime.currentDateTime() if tag is None else QDateTime(QDate(*tag), QTime.currentTime())
+    return QLocale(sprache).toString(zeit, fmt)
 
 
 def ergebnis(anweisung: str, kontext: dict) -> str:

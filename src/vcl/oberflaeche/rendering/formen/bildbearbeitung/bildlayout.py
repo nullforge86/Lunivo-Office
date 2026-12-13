@@ -46,6 +46,23 @@ def bildlayout_ziel(ed):
     return ed.objekt_ziel()
 
 
+IM_TEXT_FELDER = ("art", "b", "h", "n", "alt")                       # Angaben, die ein Bild im Text als eigene Felder hat (nicht in ``daten``)
+
+
+def bild_ziel(ed):
+    """Ziel der Bildbefehle (Bildtools, Formatierung): das gewählte freie Objekt, oder ein Bild im Text in derselben Form
+    („frei“, („i“, Id), Angabe, Bild). Beide tragen dieselben Bildangaben (Helligkeit, Drehung, Rahmen, Zuschnitt, Effekte) und werden gleich
+    gezeichnet; ``_speichern_frei`` schreibt sie beim Bild im Text in das Objekt im Text zurück. Sonst None."""
+    z = bildlayout_ziel(ed) if ed is not None else None
+    if z is None or z[0] == "frei":
+        return z
+    i = z[1]
+    if i.art not in ("bild", "piktogramm"):
+        return None
+    angabe = {**i.daten, "art": i.art, "b": i.breite, "h": i.hoehe, "n": i.ressource, "alt": i.alt_text}
+    return ("frei", ("i", i.id), angabe, ed.objekt_bild(i) or QImage())
+
+
 # ---- Lesen -----------------------------------------------------------------------------------------------------------------
 def _achse_lesen(a: dict, waagerecht: bool) -> dict:
     """Ausrichtung oder Versatz einer Achse lesen."""
@@ -152,27 +169,34 @@ def anwenden(ed, z, werte: dict) -> None:
     if art == "textfluss":
         ed.inline_aendern(o.id, breite=mm_to_px(w["breite"]["mm"]), hoehe=mm_to_px(w["hoehe"]["mm"]))
         return
-    # im Text → frei: das Objekt verlässt die Zeile und liegt, wo der Absatz beginnt
-    if not ed.objekt_umbruch(UMBRUCH_MODELL.get(art, "vor")):
-        return
-    neu_z = ed.objekt_ziel()
-    if neu_z is None or neu_z[0] != "frei":
-        return
-    a = dict(neu_z[2])
-    a["hinter"] = art == "hinter"
-    a["b"], a["h"] = mm_to_px(w["breite"]["mm"]), mm_to_px(w["hoehe"]["mm"])
-    a["bh"], a["xh"], a["bv"], a["yv"], a["ah"], a["av"] = "spalte", 0.0, "absatz", 0.0, "", ""
-    _achse_schreiben(a, w["h"], ed.page, True); _achse_schreiben(a, w["v"], ed.page, False)
-    if art in ("quadrat", "passend", "transparent"):
-        a["ah"], a["bh"] = ("right" if w["zeilen"] == "links" else "left"), "spalte"
-    a["dreh"] = float(w["drehung"])
-    a["abstand"] = dict(w["abstand"])
-    _speichern_frei(ed, ("o", o.id), a)
+    # im Text → frei: das Objekt verlässt die Zeile und liegt, wo der Absatz beginnt; Freistellen und Lage sind ein Schritt für Rückgängig
+    with _bearbeiten.schritt(ed.kennung, "Textumbruch"):
+        if not ed.objekt_umbruch(UMBRUCH_MODELL.get(art, "vor")):
+            return
+        neu_z = ed.objekt_ziel()
+        if neu_z is None or neu_z[0] != "frei":
+            return
+        a = dict(neu_z[2])
+        a["hinter"] = art == "hinter"
+        a["b"], a["h"] = mm_to_px(w["breite"]["mm"]), mm_to_px(w["hoehe"]["mm"])
+        a["bh"], a["xh"], a["bv"], a["yv"], a["ah"], a["av"] = "spalte", 0.0, "absatz", 0.0, "", ""
+        _achse_schreiben(a, w["h"], ed.page, True); _achse_schreiben(a, w["v"], ed.page, False)
+        if art in ("quadrat", "passend", "transparent"):
+            a["ah"], a["bh"] = ("right" if w["zeilen"] == "links" else "left"), "spalte"
+        a["dreh"] = float(w["drehung"])
+        a["abstand"] = dict(w["abstand"])
+        _speichern_frei(ed, ("o", o.id), a)
 
 
 def _speichern_frei(ed, key, neu: dict) -> None:
-    """Angaben eines freien Objekts speichern."""
-    ed.angabe_speichern(key[1], {k: neu[k] for k in FW.ohne_hilfsangaben(tuple(neu))})
+    """Angaben eines freien Objekts speichern; Schlüssel („i“, Id): die eines Bildes im Text (``bild_ziel``), in einem Schritt."""
+    angabe = {k: neu[k] for k in FW.ohne_hilfsangaben(tuple(neu))}
+    if key[0] == "i":
+        ed.inline_aendern(key[1], breite=float(angabe.get("b", 0.0)), hoehe=float(angabe.get("h", 0.0)), ressource=str(angabe.get("n", "")),
+                          alt_text=str(angabe.get("alt", "")), daten={k: v for k, v in angabe.items() if k not in IM_TEXT_FELDER})
+        ed.ansicht.update()
+        return
+    ed.angabe_speichern(key[1], angabe)
 
 
 # ---- Füllung und Kontur ---------------------------------------------------------------------------------------------------
@@ -261,13 +285,6 @@ def ausrichten(ed, z, wie: str) -> bool:
     achse, wert = AUSRICHTEN[wie]
     bezug = ("bh", "xh") if achse == "ah" else ("bv", "yv")
     return frei_aendern(ed, z, **{achse: wert, bezug[0]: "seite", bezug[1]: 0.0})
-
-
-def objekt_drehen(ed, z, grad: float) -> bool:
-    """Freies Objekt drehen."""
-    if z is None or z[0] != "frei":
-        return False
-    return frei_aendern(ed, z, dreh=(float(z[2].get("dreh", 0.0)) + grad) % 360.0)
 
 
 def ebene(ed, z, vorn: bool) -> bool:

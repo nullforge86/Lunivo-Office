@@ -193,34 +193,6 @@ class BandGruppenBaustein:
         v.addStretch(1)
         inhalt.addLayout(v)
 
-    def _knoepfe_tt_schrift(self, g: dict, inhalt: RasterZeile):
-        """Texttools: Schriftname und -größe oben (wirken auf das markierte WordArt/Textfeld), darunter die Zeichenformate — wie bei Start."""
-        font = schrift_feld(Schriftauswahl())
-        font.klappe_anbinden(self.b.w.schriftquellen)
-        groesse = groesse_feld()
-        font.activated.connect(lambda _i: self.b.ttSchriftart(font.currentText()))
-        groesse.activated.connect(lambda _i: self.b.ttGroesse(groesse.currentText()))
-        groesse.lineEdit().returnPressed.connect(lambda: self.b.ttGroesse(groesse.currentText()))
-        self.felder.update(tt_font=font, tt_groesse=groesse)
-        self._schrift_zeilen(g, inhalt, font, groesse)
-
-    def _knoepfe_tab_schrift(self, g: dict, inhalt: RasterZeile):
-        """Tabellentools: Schriftname und -größe mit Live-Vorschau wie im Reiter „Start“ (eigene Felder ``tab_font``/``tab_groesse``)."""
-        vs = self.b.w.vorschau
-
-        def _zu_pt(t):
-            """Text in eine Schriftgröße wandeln."""
-            try:
-                return float(t.replace(",", "."))
-            except ValueError:
-                return None
-        font = schrift_feld(VorschauFontCombo(lambda n: vs.zeigen(lambda e: e.schriftart_setzen(n)), vs.ende))
-        font.klappe_anbinden(self.b.w.schriftquellen)
-        groesse = groesse_feld(VorschauCombo(lambda t: (pt := _zu_pt(t)) is not None and vs.zeigen(lambda e: e.schriftgroesse_setzen(pt)), vs.ende))
-        font.setAccessibleName("Schriftart"); groesse.setAccessibleName("Schriftgröße")
-        self.felder.update(tab_font=font, tab_groesse=groesse)
-        self._schrift_zeilen(g, inhalt, font, groesse)
-
     def _schrift_zeilen(self, g: dict, inhalt: RasterZeile, font: QWidget, groesse: QWidget) -> None:
         """Oben Schriftname und -größe, darunter die Knöpfe der Gruppe zeilenweise. Im Gruppendetail eines Reiters mit Übersicht (Knöpfe ``gross``)
         stehen Schriftname und -größe übereinander und daneben die Knöpfe als große Icons wie in den übrigen Gruppen."""
@@ -398,8 +370,7 @@ class BandGruppenBaustein:
         self.felder[vor + "verhaeltnis"] = verhaeltnis
         inhalt.addWidget(host, 0, Qt.AlignTop)
 
-    _FELDER_BAUER = {"raender": "_knoepfe_raender", "masse": "_knoepfe_masse", "zeile": "_knoepfe_schrift", "tt_zeile": "_knoepfe_tt_schrift",
-                     "tab_zeile": "_knoepfe_tab_schrift"}
+    _FELDER_BAUER = {"raender": "_knoepfe_raender", "masse": "_knoepfe_masse", "zeile": "_knoepfe_schrift"}
 
     def _knoepfe(self, g: dict, inhalt: RasterZeile):
         """Inhalt der Gruppe füllen."""

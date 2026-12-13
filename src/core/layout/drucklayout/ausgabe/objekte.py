@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import colorsys
 import math
+from collections.abc import Callable
 
 from core.objekte.anordnung import FillStyle, StrokeStyle, VectorPath
 from core.objekte.anordnung import ImageObject
@@ -67,9 +68,22 @@ def kontur_stil(s: StrokeStyle) -> Style:
     return Style(color=rgba(s.color), width=s.width, dash=STRICH.get(s.dash))
 
 
-def zeichne_bild(b: RenderTarget, obj: ImageObject, rect: Rect, daten: bytes | None = None, fuellbild: bytes | None = None) -> None:
+def _mit_korrektur(obj: ImageObject) -> dict | None:
+    """Die Effekte des Bildes, dazu Helligkeit und Kontrast (``hell``/``kontrast`` in Prozent, nicht zerstörend gespeichert) als ``korrektur``."""
+    try:
+        korrektur = {k: float(obj.extra.get(k) or 0) for k in ("hell", "kontrast")}
+    except (TypeError, ValueError):
+        korrektur = {}
+    if not any(korrektur.values()):
+        return obj.effects
+    return {**(obj.effects or {}), "korrektur": korrektur}
+
+
+def zeichne_bild(b: RenderTarget, obj: ImageObject, rect: Rect, daten: bytes | None = None, fuellbild: bytes | None = None,
+                 inhalt: Callable[[Rect], None] | None = None) -> None:
     """Das Bildobjekt in ``rect`` zeichnen: Drehung um die Mitte, Effekte hinter dem Bild, Füllung, Bild (bei ``ellipse`` im Oval beschnitten), Kontur innerhalb des Rechtecks.
-    ``daten`` überschreibt die Bilddaten des Objekts (zum Beispiel ein zugeschnittenes Bild), ``fuellbild`` ist das Bild einer Bildfüllung; ohne Bilddaten wird ein Platzhalter gezeichnet."""
+    ``daten`` überschreibt die Bilddaten des Objekts (zum Beispiel ein zugeschnittenes Bild), ``fuellbild`` ist das Bild einer Bildfüllung; ``inhalt`` zeichnet
+    ohne Bilddaten den Inhalt eines Objekts (Diagramm, SmartArt) in die Fläche, im selben Rahmen; ohne beides wird ein Platzhalter gezeichnet."""
     if rect.width <= 0 or rect.height <= 0:
         return
     transform = obj.transform
@@ -88,9 +102,10 @@ def zeichne_bild(b: RenderTarget, obj: ImageObject, rect: Rect, daten: bytes | N
                 source_rect = Rect(links, oben, breite, hoehe)
         except (TypeError, ValueError):
             source_rect = None
-    if obj.effects and bytes_:
-        b.draw_effects_behind(bytes_, ziel, ellipse, obj.effects)
-        bytes_, ellipse = b.apply_image_effects(bytes_, ziel, ellipse, obj.effects)
+    effekte = _mit_korrektur(obj)
+    if effekte and bytes_:
+        b.draw_effects_behind(bytes_, ziel, ellipse, effekte)
+        bytes_, ellipse = b.apply_image_effects(bytes_, ziel, ellipse, effekte)
     b.push_state(clip_ellipse=ziel if ellipse else None)
     stil = fuellstil(obj.fill, ziel, fuellbild)
     if stil is not None:
@@ -100,6 +115,8 @@ def zeichne_bild(b: RenderTarget, obj: ImageObject, rect: Rect, daten: bytes | N
             b.draw_image(bytes_, ziel, smooth=True)
         else:
             b.draw_image(bytes_, ziel, smooth=True, source_rect=source_rect)
+    elif inhalt is not None:
+        inhalt(ziel)
     else:
         zeichne_platzhalter(b, ziel)
     b.pop_state()

@@ -4,7 +4,8 @@ from __future__ import annotations
 from writer.werkzeugleisten.reiter import k as _k
 
 
-# Aufgebaut wie „Einfügen“: zuerst je Gruppe ein Gruppen-Icon, nach dem Klick die Befehle der Gruppe. Die Menüs „Einfügen“ und „Löschen“ kommen aus
+# Aufgebaut wie „Einfügen“: zuerst je Gruppe ein Gruppen-Icon, nach dem Klick die Befehle der Gruppe. Schrift und Zeichenformate der Zellen
+# stehen im Reiter „Start“. Die Menüs „Einfügen“ und „Löschen“ kommen aus
 # ``vcl/oberflaeche/widgets/tabellenwerkzeuge/tabellenaktionen.py`` (dieselbe Definition wie Mini-Leiste und Kontextmenü)
 TABELLENTOOLS = {"name": "Tabellentools", "kontext": "tabelle", "uebersicht": True, "gruppen": [
     {"name": "Tabelle", "symbol": "tabelle", "reihenfolge": True, "ohne_titel": True, "knoepfe": [
@@ -23,13 +24,6 @@ TABELLENTOOLS = {"name": "Tabellentools", "kontext": "tabelle", "uebersicht": Tr
         _k("tabelleAutoAnpassen", "AutoAnpassen", klappe="tabelleAutoAnpassen", gross=True)]},
     {"name": "Zellengröße", "symbol": "tabelleAutoAnpassen", "felder": "masse", "praefix": "tab_", "befehl": "tabelleMasse", "verhaeltnis": False,
      "ohne_titel": True, "knoepfe": []},
-    {"name": "Schrift", "symbol": "schriftfarbe", "felder": "tab_zeile", "ohne_titel": True, "knoepfe": [  # dieselben Befehle wie im Reiter „Start“
-        {"zeilenumbruch": True},
-        _k("F", "Fett", "fett"),
-        _k("K", "Kursiv", "kursiv"),
-        _k("U", "Unterstrichen", "unter", klappe="unterstrichKlappe"),
-        _k("schriftfarbe", "Schriftfarbe", "schriftfarbeJetzt", klappe="schriftfarbeKlappe"),
-        _k("marker", "Hervorheben", "hervorhebenJetzt", klappe="hervorhebenKlappe")]},
     {"name": "Ausrichtung", "symbol": "zelleMitte", "ohne_titel": True, "knoepfe": [
         _k("zelleOben", "Oben ausrichten", "zelleOben"),
         _k("zelleMitte", "Mittig ausrichten", "zelleMitte"),

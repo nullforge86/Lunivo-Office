@@ -198,6 +198,18 @@ def formstile(parent=None, einheitlich: bool = False) -> RasterAuswahl:
     return m
 
 
+def formstil_anwenden(ed, schluessel: str) -> None:
+    """Formstil ``z{Zeile}{Spalte}`` auf das gewählte freie Objekt: bei einer Form Füllung, Verlauf, Linie und Effekt des Rasters (``formStilRaster``),
+    bei Bild, Textfeld und WordArt Füllung und Rand. Dieselbe Wahl für die Kacheln im Band und das Raster dahinter."""
+    if ed is None:
+        return
+    if art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):
+        ed.fenster.befehle.formStilRaster(None, int(schluessel[1]), int(schluessel[2]))
+    else:
+        w = formstil_werte(schluessel)
+        ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
+
+
 def formstile_menue(parent, editor_holen, einheitlich: bool = False) -> RasterAuswahl:
     """Das Raster der Formstile als Menü; ``editor_holen()`` liefert den Editor, auf den die Wahl wirkt (zur Wahlzeit, nicht zur Bauzeit).
     ``einheitlich``: die Klappe der Schnellleiste im Dokument (siehe ``formstile``)."""
@@ -205,12 +217,7 @@ def formstile_menue(parent, editor_holen, einheitlich: bool = False) -> RasterAu
 
     def waehlen(k: str) -> None:
         """Formstil anwenden."""
-        ed = editor_holen()
-        if art_gewaehlt(ed) == "form" and hasattr(ed.fenster, "befehle"):        # Form: Füllung, Verlauf, Linie und Effekt des Rasters (formStilRaster)
-            ed.fenster.befehle.formStilRaster(None, int(k[1]), int(k[2]))
-        else:                                                                           # Bild, Textfeld, WordArt: Füllung und Rand
-            w = formstil_werte(k)
-            ed._frei_wirken(fuell=w["fuell"], rand=w["rand"])
+        formstil_anwenden(editor_holen(), k)
         m.close()
     m.gewaehlt.connect(waehlen)
     m.fuss("Weitere Effekte(O)…", lambda: editor_holen()._frei_effekte())

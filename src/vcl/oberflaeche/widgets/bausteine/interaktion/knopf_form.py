@@ -26,6 +26,7 @@ FORMEN: dict[str, tuple[int | None, int | None]] = {
     "kachel": (m.GROESSE_KACHEL_AKTION[1], m.GROESSE_KACHEL_AKTION[0]),          # Kachel: großes Symbol, Text darunter (Schnellaktion)
     "kachel_dokument": (m.GROESSE_KACHEL_DOKUMENT[1], m.GROESSE_KACHEL_DOKUMENT[0]),   # Kachel eines Dokuments: Symbol, Name und Datum darunter
     "listenzeile": (m.HOEHE_LISTENZEILE, None),         # auswählbare Zeile einer Dokumentliste
+    "kalendertag": (m.DROPDOWN_KALENDERTAG, m.DROPDOWN_KALENDERTAG),   # Tag im Kalender der Datumsklappen: quadratisch
 }
 
 # Form → (Stil des Werkzeugknopfes, Symbol rechts vom Text); nur Werkzeugknöpfe

@@ -1,0 +1,58 @@
+{
+  "feld": [
+    {
+      "art": "kalender",
+      "blatt": "blatt",
+      "zustand": "monat",
+      "aktion": "tag"
+    }
+  ],
+  "einfuegen": [
+    {
+      "art": "titel",
+      "text": "datum.titel"
+    },
+    {
+      "art": "kalender",
+      "blatt": "blatt",
+      "zustand": "monat",
+      "aktion": "tag"
+    },
+    {
+      "art": "trenner"
+    },
+    {
+      "art": "untermenue",
+      "text": "datum.format",
+      "unter": [
+        {
+          "art": "liste",
+          "liste": "formate",
+          "zustand": "format",
+          "aktion": "format",
+          "leer": "datum.keine_formate"
+        }
+      ]
+    },
+    {
+      "art": "untermenue",
+      "text": "datum.sprache",
+      "unter": [
+        {
+          "art": "liste",
+          "liste": "sprachen",
+          "zustand": "sprache",
+          "aktion": "sprache",
+          "leer": "datum.keine_sprachen"
+        }
+      ]
+    },
+    {
+      "art": "schalter",
+      "text": "datum.automatisch",
+      "hinweis": "datum.automatisch_hinweis",
+      "zustand": "automatisch",
+      "aktion": "automatisch"
+    }
+  ]
+}

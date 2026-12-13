@@ -1,7 +1,7 @@
 """Menüs und Galerie des Reiters „Zeichentools“ für Formen: „Form bearbeiten“ und die Stilgalerie „Abc“ (nur Aussehen; jede Wahl ruft einen Befehl).
 
 ``form_bearbeiten_menue(b)``  Form ändern ▸ (Raster der Formen des Katalogs nach Gruppen, ``b.menue_formAendernRaster``, Wahl ``formAendern``) · Punkte bearbeiten (``formPunkteBearbeiten``: Freiform, Kern: ``core/geometrie/freiform.py``)
-``formstile_galerie(b)``      drei Kacheln „Abc“ im Band; der Pfeil öffnet die Stile einer Themenfarbe mit den Farbpunkten darunter (``objekt_menues.formstile``), Wahl ``formStilRaster``
+``formstile_galerie(b)``      drei Kacheln „Abc“ im Band; der Pfeil öffnet die Stile einer Themenfarbe mit den Farbpunkten darunter (``objekt_menues.formstile``), Wahl ``formstil_anwenden`` (Form, Textfeld, WordArt)
 ``KLAPPEN`` / ``GALERIEN``    melden sie dem Band (``bild_diagramm_menues.py``)
 """
 from __future__ import annotations
@@ -12,7 +12,7 @@ from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from vcl.oberflaeche.widgets.bausteine.abstaende import STIFT_AUSWAHL
 from vcl.oberflaeche.widgets.bausteine.abstaende import DROPDOWN_INNEN_FORM, GROESSE_FORMLINIE_KACHEL, GROESSE_FORMSTIL_KACHEL
 import vcl.oberflaeche.rendering.formen.katalog as K
-from vcl.oberflaeche.widgets.menues.objektmenues.objekt_menues import formstil_zeichner, formstile_menue
+from vcl.oberflaeche.widgets.menues.objektmenues.objekt_menues import formstil_anwenden, formstil_zeichner, formstile_menue
 from vcl.oberflaeche.widgets.bausteine.symbole import raster_symbol
 from vcl.oberflaeche.widgets.menues.auswahl import RasterAuswahl
 
@@ -34,7 +34,7 @@ def formstile_galerie(b) -> dict:
     kacheln = []
     for z, s in BAND_STILE:
         pm = raster_symbol(formstil_zeichner(f"z{z}{s}"), QSize(*GROESSE_FORMSTIL_KACHEL)).pixmap(QSize(*GROESSE_FORMSTIL_KACHEL))
-        kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda z=z, s=s: b.formStilRaster(None, z, s)))
+        kacheln.append((f"Formstil {z + 1}/{s + 1}", pm, lambda k=f"z{z}{s}": formstil_anwenden(b.ed, k)))
     m = formstile_menue(None, lambda: b.ed, True)                     # derselbe Inhalt wie neben der Form im Dokument, im Band aber groß (ohne Einheitsmaß)
     return {"kacheln": kacheln, "menue": m, "name": "Formstile"}
 

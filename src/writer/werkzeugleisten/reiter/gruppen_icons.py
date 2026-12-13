@@ -2,7 +2,8 @@
 
 Der Reiter „Start“ zeigt seine Arbeitsleiste, „Datei“ die Datei-Ansicht und die Kontext-Reiter ihre Werkzeuge direkt, sofern sie nicht selbst
 ``uebersicht`` setzen; alle übrigen Reiter zeigen zuerst diese Übersicht und nach dem Klick auf ein Gruppen-Icon die Befehle der Gruppe. Eine Gruppe
-mit ``immer`` bekommt kein Icon: sie steht in Übersicht und Gruppendetail."""
+mit ``immer`` bekommt kein Icon: sie steht in Übersicht und Gruppendetail. Eine Gruppe mit ``nur_bei`` (Arten freier Objekte) zeigt ihr Icon nur,
+wenn das gewählte Objekt von einer dieser Arten ist; sonst fehlt sie, statt grau dazustehen."""
 from __future__ import annotations
 
 OHNE_UEBERSICHT = ("Datei", "Start")
@@ -19,6 +20,12 @@ def hat_uebersicht(reiter: dict) -> bool:
 def icon_gruppen(reiter: dict) -> list[dict]:
     """Die Gruppen des Reiters, die hinter einem Gruppen-Icon stehen."""
     return [g for g in reiter["gruppen"] if not g.get("immer")]
+
+
+def gruppe_passt(gruppe: dict, art: str | None) -> bool:
+    """Ob die Gruppe zum gewählten Objekt der Art ``art`` gehört (ohne ``nur_bei``: immer)."""
+    nur = gruppe.get("nur_bei")
+    return not nur or art in nur
 
 
 def feste_gruppen(reiter: dict) -> list[dict]:

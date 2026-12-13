@@ -1346,5 +1346,15 @@
   "schnellzugriff.befehl.kommentar": "Neuer Kommentar",
   "schnellzugriff.befehl.verfolgen": "Änderungen verfolgen",
   "schnellzugriff.befehl.fett": "Fett",
-  "schnellzugriff.befehl.kursiv": "Kursiv"
+  "schnellzugriff.befehl.kursiv": "Kursiv",
+  "kalender.vorher": "Voriger Monat",
+  "kalender.nachher": "Nächster Monat",
+  "datum.titel": "Datum und Uhrzeit",
+  "datum.sprache": "Sprache",
+  "datum.format": "Format",
+  "datum.kalender_oeffnen": "Kalender öffnen",
+  "datum.automatisch": "Automatisch aktualisieren",
+  "datum.automatisch_hinweis": "Das Datum wird als Feld gespeichert; Textprogramme rechnen es beim Öffnen neu (in DOCX). Nur für den heutigen Tag.",
+  "datum.keine_formate": "Keine Formate",
+  "datum.keine_sprachen": "Keine Sprachen"
 }

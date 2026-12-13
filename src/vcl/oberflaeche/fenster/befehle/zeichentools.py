@@ -44,12 +44,7 @@ class ZeichenToolsBefehle:
         """Wahr, wenn »klappe zeichen Fuellung« derzeit möglich ist."""
         return bool(self.ed) and self.ed.objekt_art() != "diagramm"
 
-    # ---- Die Textknöpfe am Ende der Leiste (Stile voreinstellen, Grafik füllen, Grafikumriss, Texteffekte) gestalten den Text von WordArt, Textfeld
-    # und Form; bei anderen Objekten grau.
-    def kann_klappe_ttStile(self) -> bool:
-        """Wahr, wenn »klappe tt Stile« derzeit möglich ist."""
-        return self.tt_ziel() is not None
-
+    # ---- Texttools ▸ Text (Textfüllung, Textkontur, Texteffekte) gestaltet den Text von WordArt, Textfeld und Form; ohne Textobjekt grau.
     def kann_klappe_ttTextfuellung(self) -> bool:
         """Wahr, wenn »klappe tt Textfuellung« derzeit möglich ist."""
         return self.tt_ziel() is not None
@@ -135,15 +130,33 @@ class ZeichenToolsBefehle:
         m.eintrag("Weitere Effekte …", self.zeichenEffekte)
         return m
 
+    # Angaben des Textes, die „Format übertragen“ bei WordArt, Textfeld und Form zusätzlich zum Rahmen mitnimmt
+    _TEXT_FORMAT = ("schrift", "pt", "fett", "kursiv", "unter", "durch", "hoch", "tief", "hervor", "fuell", "farbe", "kontur", "kontur_breite",
+                    "effekt", "vorlage", "ausr", "liste", "einzug", "richtung", "zeilenabstand")
+
     def zeichenFormatUebertragen(self, k=None):
-        """Bedienaktion »zeichen Format Uebertragen«."""
+        """Format übertragen: der erste Druck nimmt das Format des markierten Objekts auf (Füllung, Kontur und Effekte des Rahmens; bei WordArt,
+        Textfeld und Form auch Schrift, Auszeichnungen, Farben und Effekte des Textes), der zweite überträgt es auf das dann markierte Objekt."""
         e, z = self._zeichen()
-        merk = BL.format_merken(z)
-        if merk is None:
-            self.w.statusBar().showMessage("Format übertragen: erst ein freies Bild oder eine Form markieren.", 4000)
+        if getattr(self, "_format_pinsel", None) is None:
+            text = self._wa() if self.tt_ziel() else {}
+            rahmen = BL.format_merken(z)
+            if rahmen is None and not text:
+                self.w.lbl_msg.setText("Format übertragen: bitte zuerst ein Objekt markieren.")
+                return
+            self._format_pinsel = ({s: text.get(s) for s in self._TEXT_FORMAT} if text else None, rahmen)
+            self.w.lbl_msg.setText("Format aufgenommen — jetzt ein anderes Objekt markieren und den Knopf noch einmal drücken.")
             return
-        e._frei_format_merk = merk
-        self.w.statusBar().showMessage("Jetzt das Bild anklicken, das dieses Format bekommen soll.", 6000)
+        text, rahmen = self._format_pinsel
+        self._format_pinsel = None
+        ok = bool(text and self.tt_ziel() and self._wa_set(**text))
+        if rahmen and e is not None and BL.format_uebertragen(e, BL.bildlayout_ziel(e), rahmen):
+            ok = True
+        self.w.lbl_msg.setText("Format übertragen." if ok else "Format übertragen: bitte zuerst das Zielobjekt markieren.")
+
+    def an_zeichenFormatUebertragen(self):
+        """Schaltzustand von »zeichen Format Uebertragen«: Wahr, solange ein aufgenommenes Format auf das Ziel wartet."""
+        return getattr(self, "_format_pinsel", None) is not None
 
     def zeichenAusrichten(self, k=None, wie="links"):
         """Bedienaktion »zeichen Ausrichten«: ein Objekt am Blatt, mehrere gewählte Objekte nach dem Bezug des Ausrichten-Menüs."""
@@ -153,10 +166,14 @@ class ZeichenToolsBefehle:
         BL.ausrichten(e, z, wie)
 
     def zeichenDrehen(self, k=None, grad=90):
-        """Bedienaktion »zeichen Drehen«."""
+        """Bedienaktion »zeichen Drehen«: um ``grad`` weiterdrehen (derselbe Befehl wie Kontextmenü ▸ Drehen, ``objekt_drehen``), 0 setzt zurück."""
         e, z = self._zeichen()
-        if z is not None and z[0] == "frei":
-            BL.frei_aendern(e, z, dreh=0.0) if grad == 0 else BL.objekt_drehen(e, z, float(grad))
+        if z is not None and z[0] == "text":                          # Bild im Text: dieselbe Angabe ``dreh`` wie ein freies Bild
+            z = BL.bild_ziel(e)
+            if z is not None:
+                BL.frei_aendern(e, z, dreh=0.0 if grad == 0 else (float(z[2].get("dreh", 0.0)) + float(grad)) % 360)
+        elif z is not None and z[0] == "frei":
+            BL.frei_aendern(e, z, dreh=0.0) if grad == 0 else e.objekt_drehen(float(grad))
 
     def zeichenEbene(self, k=None, wo="vor"):
         """Bedienaktion »zeichen Ebene«."""

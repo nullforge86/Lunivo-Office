@@ -26,7 +26,7 @@ class BackstageObjektformatBaustein:
         """Den Bereich „Formatierung“ für das markierte Bild in der Seitenleiste öffnen (Füllung und Linie, Effekte); Änderungen gelten sofort."""
         from PySide6.QtGui import QImage
         e = self.current_editor()
-        z = BL.bildlayout_ziel(e) if e is not None else None
+        z = BL.bild_ziel(e) if e is not None else None
         w = BL.format_lesen(e, z) if z is not None else None
         if w is None:
             return
@@ -36,14 +36,14 @@ class BackstageObjektformatBaustein:
             """Objektformat anwenden."""
             ed = self.current_editor()
             if ed is not None:
-                BL.format_aus_panel(ed, BL.bildlayout_ziel(ed), neu)
+                BL.format_aus_panel(ed, BL.bild_ziel(ed), neu)
 
         def bild():
             """Bildfüllung wählen."""
             ed = self.current_editor()
             pfad, _ = Dateifenster.getOpenFileName(self, "Bild als Füllung", "", BILD_FILTER)
             if ed is not None and pfad:
-                BL.fuellbild_setzen(ed, BL.bildlayout_ziel(ed), bild_aus_datei(pfad, still=True))
+                BL.fuellbild_setzen(ed, BL.bild_ziel(ed), bild_aus_datei(pfad, still=True))
         self.sidebar.zeige_objektformat(w, anwenden, reiter, bild)
         self._objekt_text_verbinden()
         if fuellung:

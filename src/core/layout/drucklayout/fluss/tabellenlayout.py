@@ -47,11 +47,12 @@ class TabellenLayout:
         return gesamt * wert / 100.0 if art == "prozent" else float(wert)
 
     @staticmethod
-    def spaltenbreiten(t: Tabelle, breite_tab: float, luecke: float) -> list:
+    def spaltenbreiten(t: Tabelle, breite_tab: float, luecke: float, vorgaben: list | None = None) -> list:
         """Spaltenbreiten aus den Vorgaben (größer 0 = fest, 0 = frei): freie Spalten teilen sich den Rest; passt die Summe nicht, wird auf die
-        Tabellenbreite gebracht."""
+        Tabellenbreite gebracht. ``vorgaben``: statt der gespeicherten Breiten (die Inhaltsbreiten bei „An Inhalt anpassen“)."""
         n = t.spalten
-        vorgaben = list(t.spaltenbreiten)[:n] + [0.0] * max(0, n - len(t.spaltenbreiten))
+        if vorgaben is None:
+            vorgaben = list(t.spaltenbreiten)[:n] + [0.0] * max(0, n - len(t.spaltenbreiten))
         innen = max(MIN_SPALTENBREITE, breite_tab - luecke * (n + 1))
         b, frei = [0.0] * n, []
         for i, v in enumerate(vorgaben):
@@ -66,6 +67,34 @@ class TabellenLayout:
         if summe > 0 and abs(summe - innen) > 0.5 and (summe > innen or not frei):
             b = [w * innen / summe for w in b]
         return b
+
+    def inhaltsbreiten(self, t: Tabelle, polster: float, rand: float, verfuegbar: float) -> list:
+        """„An Inhalt anpassen“ (Tabellenbreite ``auto``): je freie Spalte die Breite ihres breitesten Zelleninhalts samt Polster und Rahmen, ohne
+        Umbruch gemessen (umbrochen erst an der verfügbaren Breite); verbundene Zellen zählen nicht mit, feste Spaltenbreiten bleiben."""
+        n = t.spalten
+        breiten = list(t.spaltenbreiten)[:n] + [0.0] * max(0, n - len(t.spaltenbreiten))
+        frei = [i for i, v in enumerate(breiten) if v <= 0]
+        mass = _TabellenMass(t, 0.0, polster, rand, breiten, [], 0.0)
+        noten = len(self.endnoten)
+        for i in frei:
+            breiten[i] = MIN_SPALTENBREITE
+        for z, zeile in enumerate(t.zellen):
+            for s, c in enumerate(zeile):
+                if s not in frei or c.verdeckt_von is not None or c.spaltenspanne != 1:
+                    continue
+                l, _o, r, _u = mass.innen(_Z(z, s, c))
+                _h, plaetze = self.teilfluss(c.bloecke, max(MIN_SPALTENBREITE, verfuegbar - l - r - rand))
+                inhalt = 0.0
+                for b in c.bloecke:                                         # Absätze: die längste gesetzte Zeile
+                    ort = self.erg.absaetze.get(b.id)
+                    if ort is not None:
+                        inhalt = max([inhalt] + [zl.box.width for zl in ort.satz.zeilen])
+                for pl in plaetze:                                          # anderes (Tabellen, Objekte): seine rechte Kante
+                    if pl.art != "zeile":
+                        inhalt = max(inhalt, pl.rect.x + pl.rect.width)
+                breiten[s] = max(breiten[s], inhalt + l + r + rand + 1.0)  # 1 px Luft: gleich breit gemessen bricht sonst um
+        del self.endnoten[noten:]                                           # das Messen zählt keine Endnoten
+        return breiten
 
     def tabelle(self, t: Tabelle) -> None:
         """Eine Tabelle setzen: Spaltenbreiten aus den Vorgaben, Zeilenhöhen aus dem Inhalt (und der Mindesthöhe), Zeilen untereinander. Passt eine
@@ -104,8 +133,12 @@ class TabellenLayout:
         einzug = max(0.0, F._zahl(eig.get("einzug_links")))
         verfuegbar = max(MIN_TABELLENBREITE, self.breite() - einzug)
         fest = self.masz(eig.get("breite"), eig.get("breite_art"), verfuegbar)
+        vorgaben = None
+        if fest is None and eig.get("breite_art") == "auto":                 # „An Inhalt anpassen“: so breit wie der Inhalt, höchstens die verfügbare Breite
+            vorgaben = self.inhaltsbreiten(t, polster, rand, verfuegbar)
+            fest = sum(vorgaben) + luecke * (t.spalten + 1)
         breite_tab = min(verfuegbar, max(MIN_TABELLENBREITE, fest)) if fest is not None else verfuegbar
-        breiten = self.spaltenbreiten(t, breite_tab, luecke)
+        breiten = self.spaltenbreiten(t, breite_tab, luecke, vorgaben)
         xs = [luecke]
         for b in breiten[:-1]:
             xs.append(xs[-1] + b + luecke)

@@ -122,11 +122,11 @@ class ReiterZustandMixin:
         if not f:
             return
         fertig = self.__dict__.setdefault("_felder_verbunden", set())
-        for name in ("font", "tab_font"):                        # Reiter „Start“ und „Tabellentools“
+        for name in ("font",):                                   # Reiter „Start“
             if name in f and name not in fertig:
                 fertig.add(name)
                 f[name].activated.connect(lambda index, n=name: self._schrift_gewaehlt(index, n))
-        for name in ("groesse", "tab_groesse"):
+        for name in ("groesse",):
             if name in f and name not in fertig:
                 fertig.add(name)
                 f[name].activated.connect(lambda _index, n=name: self._size_chosen(n))

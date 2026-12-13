@@ -11,12 +11,12 @@ import vcl.oberflaeche.rendering.formen.bildbearbeitung.bildlayout as BL
 from vcl.oberflaeche.rendering.formen.bildbearbeitung.zuschnitt_werte import zuschnitt_lesen
 
 KOMPRIMIEREN_FAKTOR = 1.5                                           # Bildpunkte je Anzeigepunkt nach dem Komprimieren (entspricht 144 dpi)
-BILD_ARTEN = (None, "piktogramm")
+BILD_ARTEN = (None, "bild", "piktogramm")                         # „bild“: so legt der Kern jedes Bild an (frei und im Text)
 
 
 def frei_bild(ed):
-    """Das gewählte freie Bild (Datei, Bildschirmfoto, Piktogramm) als Ziel für ``bildlayout``, sonst None."""
-    z = BL.bildlayout_ziel(ed) if ed else None
+    """Das gewählte Bild (Datei, Bildschirmfoto, Piktogramm; frei oder im Text, ``bild_ziel``) als Ziel für ``bildlayout``, sonst None."""
+    z = BL.bild_ziel(ed) if ed else None
     return z if z is not None and z[0] == "frei" and z[2].get("art") in BILD_ARTEN else None
 
 

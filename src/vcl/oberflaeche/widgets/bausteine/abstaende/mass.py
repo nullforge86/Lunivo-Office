@@ -617,6 +617,7 @@ DROPDOWN_KACHEL_ABSTAND = 2     # Abstand zwischen Kacheln im Formen-Raster
 DROPDOWN_ROLLRAND = 12          # Zuschlag für Rand der Bildlauffläche der Formenliste
 HOEHE_FORMENMENUE = 330         # Höhe der Bildlauffläche im Bild-/Formenmenü
 DROPDOWN_RASTERZELLE = 23       # Zelle des Tabellen-Einfüge-Rasters
+DROPDOWN_KALENDERTAG = 28       # Seitenlänge eines Tages im Kalender der Datumsklappen (Datumsfeld, „Datum und Uhrzeit“)
 DROPDOWN_FARBKACHEL = 18        # Seitenlänge einer Farbkachel in der Palette
 
 # Breite eines Dropdown-Feldes nach Rolle und Layoutvariante (eine Quelle; Aufrufer rufen ``Auswahlfeld.rolle(rolle, variante)``)

@@ -62,6 +62,7 @@ class RegisterBand(BandSchnellzugriffBaustein, BandReiterBaustein, BandUebersich
         self._offen: dict[int, tuple] = {}                    # Stapelindex → (Seite, Reiter): noch nicht gebaute Reiter
         self._hat_dok = None
         self._ansichten: dict = {}                            # Stapelindex → Gruppenübersicht und Gruppendetail des Reiters
+        self._objektart: str | None = None                    # Art des gewählten freien Objekts: zeigt Gruppen mit ``nur_bei`` (band_uebersicht)
         lay = _spalte("kein", self)
         self.kopf = _reihe("popup")
         self.menue_knopf = werkzeugknopf("band_menue_kopf", "Menü", symbol="menu", symbol_einpassen=True)

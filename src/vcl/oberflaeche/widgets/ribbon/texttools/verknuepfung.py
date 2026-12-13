@@ -1,34 +1,13 @@
-"""Texttools ▸ Format übertragen, Textfelder verknüpfen (der Text läuft von A nach B), Einstellungen und „Text bearbeiten“."""
+"""Texttools ▸ Textfelder verknüpfen (der Text läuft von A nach B), Einstellungen und „Text bearbeiten“."""
 from __future__ import annotations
 
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
 from writer.funktionen.objekte import ist_verknuepft, objekt_textfelder, textfeld_hat_nachfolger
-import vcl.oberflaeche.rendering.formen.bildbearbeitung as BL
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import verknuepfen, loesen
 
 
 class TextToolsVerknuepfung:
     """Befehle „Verknuepfung“ des Reiters „Textwerkzeuge“."""
-    def ttFormatUebertragen(self, k=None):
-        """Format des markierten WordArt/Textfelds (Schrift, Auszeichnungen, Farben, Effekte, Form) aufnehmen; beim nächsten markierten Objekt
-        denselben Knopf noch einmal drücken, dann wird es übertragen."""
-        d = self._wa()
-        schluessel = ("schrift", "pt", "fett", "kursiv", "unter", "durch", "hoch", "tief", "hervor", "fuell", "farbe", "kontur", "kontur_breite",
-                      "effekt", "vorlage", "ausr", "liste", "einzug", "richtung", "zeilenabstand")
-        if getattr(self, "_tt_pinsel", None) is None:
-            if not d:
-                self.w.lbl_msg.setText("Bitte zuerst ein WordArt oder Textfeld markieren.")
-                return
-            self._tt_pinsel = ({s: d.get(s) for s in schluessel}, BL.format_merken(BL.bildlayout_ziel(self.ed)))
-            self.w.lbl_msg.setText("Format aufgenommen — jetzt ein anderes WordArt oder Textfeld markieren und den Knopf noch einmal drücken.")
-            return
-        text, form = self._tt_pinsel
-        self._tt_pinsel = None
-        if self._wa_set(**text):
-            if form:
-                BL.format_uebertragen(self.ed, BL.bildlayout_ziel(self.ed), form)
-            self.w.lbl_msg.setText("Format übertragen.")
-
     # ---- Verknüpfung erstellen: Textfelder verketten (Text läuft von A nach B), wie in der Vorlage ---------------------------------------------
     def _tt_felder(self):
         """Die Textfelder, mit denen das markierte verknüpft werden kann (Schlüssel, Anzeigename): nicht es selbst, keins mit Vorgänger."""
@@ -80,7 +59,7 @@ class TextToolsVerknuepfung:
         """Einstellungen wie in der Vorlage: die Fenster zum markierten Objekt (Seitenleiste „Formatierung“, Layout, Text)."""
         m = MenueListe()
         m.eintrag("Formatierung: Füllung und Linie …", lambda: self.ed and self.ed._frei_linien_fenster())
-        m.eintrag("Formatierung: Effekte …", self.ttFormEffekte)
+        m.eintrag("Formatierung: Effekte …", self.zeichenEffekte)
         m.eintrag("Layout …", lambda: self.ed and self.ed.bild_layout_dialog())
         m.eintrag("Text bearbeiten …", self.ttTextBearbeiten)
         return m

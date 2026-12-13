@@ -23,21 +23,30 @@ ZEILENABSTAENDE = (1.0, 1.5, 2.0, 2.5, 3.0)
 class TextAbsatzBefehle:
     """Teilbereich der Textbefehle; wird von TextBefehle zusammengesetzt."""
 
+    # Bei gewähltem WordArt, Textfeld oder Form wirken Liste, Einzug, „Verteilt“ und „Sortieren“ auf deren Text (Texttools ▸ ``tt…``)
     def punkte(self, k=None):
         """Bedienaktion »punkte«."""
+        if self.tt_ziel():
+            return self.ttPunkte()
         if self.ed: self.ed.liste_umschalten("bullet")
 
     def an_punkte(self):
         """Schaltzustand von »punkte«: Wahr, wenn eingeschaltet."""
+        if self.tt_ziel():
+            return self.an_ttPunkte()
         l = self.ed.liste_an_marke() if self.ed else None
         return bool(l) and l.stil in ("disc", "circle", "square")
 
     def zahlen(self, k=None):
         """Bedienaktion »zahlen«."""
+        if self.tt_ziel():
+            return self.ttZahlen()
         if self.ed: self.ed.liste_umschalten("number")
 
     def an_zahlen(self):
         """Schaltzustand von »zahlen«: Wahr, wenn eingeschaltet."""
+        if self.tt_ziel():
+            return self.an_ttZahlen()
         l = self.ed.liste_an_marke() if self.ed else None
         return bool(l) and l.stil == "dezimal"
 
@@ -77,10 +86,14 @@ class TextAbsatzBefehle:
 
     def einzugMehr(self, k=None):
         """Bedienaktion »einzug Mehr«."""
+        if self.tt_ziel():
+            return self.ttEinzugMehr()
         if self.ed: self.ed.einzug_aendern(10)
 
     def einzugWeniger(self, k=None):
         """Bedienaktion »einzug Weniger«."""
+        if self.tt_ziel():
+            return self.ttEinzugWeniger()
         if self.ed: self.ed.einzug_aendern(-10)
 
     def einzugGenau(self, k=None):
@@ -125,7 +138,7 @@ class TextAbsatzBefehle:
 
     def an_block(self):
         """Schaltzustand von »block«: Wahr, wenn eingeschaltet."""
-        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "block"
+        return bool(self.ed) and self.ed.absatzformat().get("ausrichtung") == "block" and not self.an_verteilt()
 
     def menue_zeilenabstandKlappe(self):
         """Menü des Zeilenabstands."""
@@ -147,8 +160,14 @@ class TextAbsatzBefehle:
     # ==== Start: weitere Absatz-/Zeichenbefehle ==================================================================
 
     def verteilt(self, k=None):
-        """Bedienaktion »verteilt«."""
+        """Bedienaktion »verteilt«: im Text eines gewählten Objekts die eigene Ausrichtung „verteilt“, im Fließtext Blocksatz."""
+        if self.tt_ziel():
+            return self.ttVerteilt()
         if self.ed: self.ed.ausrichtung_setzen(Qt.AlignJustify)
+
+    def an_verteilt(self):
+        """Schaltzustand von »verteilt«: Wahr, wenn der Text des gewählten Objekts verteilt ausgerichtet ist."""
+        return bool(self.tt_ziel()) and self.an_ttVerteilt()
 
     def formatUebertragen(self, k=None):
         """Bedienaktion »format Uebertragen«."""
@@ -170,6 +189,8 @@ class TextAbsatzBefehle:
     def sortieren(self, k=None):
         """Sortiert die markierten Absätze (ohne Markierung das ganze Dokument); „Text sortieren“ fragt Schlüssel, Typ und Richtung,
         „Option …“ Feldtrenner, Groß-/Kleinschreibung und Sortiersprache."""
+        if self.tt_ziel():
+            return self.ttSortieren()
         e = self.ed
         if not e:
             return

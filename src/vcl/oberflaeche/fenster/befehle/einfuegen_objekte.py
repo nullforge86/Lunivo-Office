@@ -27,7 +27,7 @@ from vcl.oberflaeche.rendering.textfelder import einfuegen as DB_einfuegen, einf
 import writer.funktionen.objekte as DBW
 from writer.tabellenwerkzeuge import schnelltabellen_namen, schnelltabelle_einfuegen
 from vcl.oberflaeche.widgets.dialoge.einfuegen import (
-    FormDialog, SmartArtDialogFoto, SmartArtDialog, WordArtDialog, DiagrammDialog, PiktogrammDialog, BereichWahl, FormelDialog, DeckblattDialog, DatumDialog,
+    FormDialog, SmartArtDialogFoto, SmartArtDialog, WordArtDialog, DiagrammDialog, PiktogrammDialog, BereichWahl, FormelDialog, DeckblattDialog, DatumKlappe,
     BausteinDialog, InitialeDialog,
 )
 from vcl.oberflaeche.widgets.menues.dropdown import MenueListe
@@ -36,7 +36,7 @@ from vcl.oberflaeche.widgets.bausteine.symbole import BILD_FILTER
 from vcl.oberflaeche.widgets.dialoge.dokument import Dateifenster, datei_waehlen
 from writer.werte import Dateifehler, Bereich, Stelle
 from vcl.oberflaeche.rendering.formen.bedienung import (
-    in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale_lesen, initiale_setzen, GLEICHUNGEN,
+    in_zeichenbereich, deckblatt_einfuegen, text_aus_datei, initiale_lesen, initiale_setzen, GLEICHUNGEN, datum_feldanweisung,
 )
 from vcl.oberflaeche.widgets.objektwerkzeuge.freiobjekte import aendern, daten_der_auswahl, einfuegen_aus_smartart_bedienung as einfuegen
 from vcl.oberflaeche.rendering.formen.einfuegen import zeichenbereich_einfuegen
@@ -405,21 +405,29 @@ class EinfuegenObjektBefehle:
 
 
     def datumUhrzeit(self, k=None):
-        """Bedienaktion »datum Uhrzeit«."""
+        """Bedienaktion »datum Uhrzeit«: die Klappe „Datum und Uhrzeit“ unter der Schreibmarke; ein Tag im Kalender fügt das Datum ein."""
         if self.ed:
-            d = DatumDialog(self.w, self.w.settings.get("einfuegen/datum_sprache", "de_DE") or "de_DE")
-            if d.exec() and d.ergebnis():
-                self.w.settings.set("einfuegen/datum_sprache", d.sprache.currentData())
-                zeile = self.ed.kopffuss()
-                if zeile.aktiv and zeile.im_feld:                   # die Schreibmarke steht in der Kopf- oder Fußzeile
-                    zeile.text_einfuegen(d.ergebnis())
-                    if d.feldanweisung():
-                        self.w.statusBar().showMessage(KopfFussTexte.HINWEIS_DATUM_FEST, 6000)
-                elif d.feldanweisung():
-                    F_rendering.feld_einfuegen(self.ed, d.feldanweisung(), d.ergebnis())
-                else:
-                    self.ed.text_einfuegen(d.ergebnis())
-                    self.ed.geaendert_setzen(True)
+            self._datum_klappe = DatumKlappe(self.w.settings.get("einfuegen/datum_sprache", "de_DE") or "de_DE",
+                                             self.w.settings.get("einfuegen/datum_format", "") or "", self._datum_einfuegen,
+                                             lambda name, wert: self.w.settings.set(f"einfuegen/datum_{name}", wert))
+            self._datum_klappe.zeigen(self.ed.ansicht.mapToGlobal(self.ed.marken_rechteck().bottomLeft()))
+
+    def _datum_einfuegen(self, tag: tuple[int, int, int], fmt: str, sprache: str, automatisch: bool) -> None:
+        """Den Tag im Format ``fmt`` an der Schreibmarke einfügen: als Datumsfeld, das sich über den Kalender ändern lässt; mit „Automatisch
+        aktualisieren“ für heute als Feld, das sich selbst erneuert; in Kopf- und Fußzeilen als fester Text."""
+        if not self.ed:
+            return
+        text = F_rendering.datum_text(fmt, sprache, tag)
+        feldanweisung = datum_feldanweisung(fmt) if automatisch and tag == FW.kalender_heute() else ""
+        zeile = self.ed.kopffuss()
+        if zeile.aktiv and zeile.im_feld:                   # die Schreibmarke steht in der Kopf- oder Fußzeile
+            zeile.text_einfuegen(text)
+            if feldanweisung:
+                self.w.statusBar().showMessage(KopfFussTexte.HINWEIS_DATUM_FEST, 6000)
+        elif feldanweisung:
+            F_rendering.feld_einfuegen(self.ed, feldanweisung, text)
+        else:
+            F_rendering.datum_einfuegen(self.ed, tag, fmt, sprache)
 
 
     def textbaustein(self, k=None):
