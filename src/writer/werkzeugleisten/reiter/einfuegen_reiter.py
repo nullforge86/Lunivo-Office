@@ -1,6 +1,6 @@
 """Reiter „Einfügen“ in der Anordnung der WPS-Vorlage: Jeder Abschnitt zwischen zwei Trennstrichen der Vorlage ist eine Gruppe
 (im schmalen Band ein Sammel-Symbol): Seiten | Tabelle bis WPSArt | Symbol, Gleichung | Kommentare | Umschläge |
-Hyperlink, Lesezeichen | Schnellbausteine (mit den Textbausteinen), Initial. „Datei Objekt“ ist das Pfeilmenü am Knopf „Dokument“.
+Hyperlink, Lesezeichen | Schnellbausteine (mit den Textbausteinen), Unterschrift, Initial. „Datei Objekt“ ist das Pfeilmenü am Knopf „Dokument“.
 Die Klappmenüs baut ``vcl/oberflaeche/fenster/befehle/hauptreiter/einfuegen.py`` (``menue_…Klappe``). Keine Gruppe „Weitere“: was die Vorlage nicht im Band hat, steht in
 den Klappen (Bildschirmfoto und Piktogramm unter Bild, Text aus Datei unter Objekt, eigene Form unter
 Formen); die Tabellen-Eigenschaften im Kontext-Reiter Tabelle. Wie in Word steht unter Seiten der Seitenumbruch (der Pfeil öffnet die
@@ -54,6 +54,7 @@ def einfuegen_reiter_bauen(register: dict) -> dict:
             nimm("Hyperlink", gross=True), nimm("Lesezeichen / Textmarke", name="Lesezeichen", gross=True)]},
         {"name": "Text", "kachel": "Textobjekte", "reihenfolge": True, "knoepfe": [
             _k("baustein", "Schnellbausteine", gross=True, klappe="schnellbausteineKlappe"),
+            _k("signature", "Unterschrift", "unterschrift", True, klappe="unterschriftKlappe"),
             nimm("Initiale", name="Initial", text=True)]},
     ]
     benutzt.update(("Datum und Uhrzeit", "Text aus Datei"))

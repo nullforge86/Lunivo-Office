@@ -106,7 +106,7 @@ class EingabeFenster(PanelFaehig, QDialog):
         Wochentage in der Sprache ``sprache`` des Feldes; ein Klick auf einen Tag schließt sie und ruft ``gewaehlt(jahr, monat, tag)``."""
         menu = MenueListe(parent)
         anschluss = MenueAnschluss({"tag": gewaehlt}, {"monat": lambda: (*kalender_monat(tag), sprache),
-                                                       "blatt": lambda jahr, monat: kalender_blatt(jahr, monat, tag)})
+                                                       "blatt": lambda jahr, monat, wochen: kalender_blatt(jahr, monat, wochen, tag)})
         menue_aus_daten(menu, lade("datum")["feld"], anschluss)
         menu.exec(global_pos)
 

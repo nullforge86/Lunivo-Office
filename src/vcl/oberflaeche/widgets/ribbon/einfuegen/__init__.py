@@ -12,9 +12,10 @@ from .symbolbild import EinfuegenSymbolbild
 from .symbole import EinfuegenSymbole
 from .tabellen import EinfuegenTabellen
 from .textfelder import EinfuegenTextfelder
+from .unterschrift import EinfuegenUnterschrift
 from .verzeichnisse import EinfuegenVerzeichnisse
 from .wasserzeichen import EinfuegenWasserzeichen
 from .band_befehle import EinfuegenBandBefehle
 
 __all__ = ["EinfuegenBausteine", "EinfuegenDateien", "EinfuegenSeiten", "EinfuegenSeitenzahlen", "EinfuegenSymbolbild", "EinfuegenSymbole",
-           "EinfuegenTabellen", "EinfuegenTextfelder", "EinfuegenVerzeichnisse", "EinfuegenWasserzeichen", "EinfuegenBandBefehle"]
+           "EinfuegenTabellen", "EinfuegenTextfelder", "EinfuegenUnterschrift", "EinfuegenVerzeichnisse", "EinfuegenWasserzeichen", "EinfuegenBandBefehle"]

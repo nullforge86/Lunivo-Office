@@ -106,6 +106,7 @@ class ReiterZustandMixin:
         e.fenster = self
         e.zusatzGeaendert.connect(self.navigation.spaeter)
         e.noteAngeklickt.connect(lambda art, nid: self.noten_feld.oeffnen(art, nid))
+        e.unterschriftszeileGewaehlt.connect(self.befehle.unterschreiben)
         e.textbegrenzungen_setzen(self.settings.get_bool("ui/marken", False))
         e.blasen_setzen(konfig_lesen(self.settings), self.settings.get("kommentare/schrift", "mittel"))
         self.formatzeichen_anwenden(e)

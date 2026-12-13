@@ -1,0 +1,77 @@
+{
+  "fenster": {
+    "titel": "unterschrift.titel",
+    "bestaetigen": "unterschrift.einfuegen",
+    "start": "zeichnen",
+    "farbe": "#000000",
+    "schrift": "Z003",
+    "staerke": 2,
+    "staerken": [0.5, 1, 1.5, 2, 3, 4.5],
+    "staerke_text": "unterschrift.staerke_wert",
+    "hintergrund_toleranz": 48,
+    "bild_aufloesung": 2,
+    "flaeche": "unterschrift.flaeche",
+    "farbtitel": "unterschrift.farbe",
+    "farbfelder": ["farbe_eingabe", "farbe_zeichnen"],
+    "vorschauen": ["vorschau_eingabe", "vorschau_bild"],
+    "zeilenfelder": {
+      "name": {"name": "unterschrift.name", "platzhalter": "unterschrift.name_platzhalter"}
+    },
+    "auswahlfelder": {
+      "staerke": {"name": "unterschrift.staerke", "zeichen": "kurz"}
+    },
+    "haken": {
+      "hintergrund": "unterschrift.hintergrund",
+      "speichern": "unterschrift.speichern"
+    },
+    "knoepfe": {
+      "bild_waehlen": {"form": "standard", "text": "unterschrift.bild_waehlen", "symbol": "image", "aktion": "bild_waehlen"},
+      "leeren": {"nur_symbol": true, "form": "symbol", "symbol": "trash-2", "text": "unterschrift.leeren", "aktion": "leeren"}
+    },
+    "reiter": [
+      {"name": "eingabe", "text": "unterschrift.reiter.eingabe", "aufbau": [
+        {"zeile": "name", "titel": "unterschrift.name"},
+        {"zeile": "schrift", "titel": "unterschrift.schrift"},
+        {"zeile": "farbe_eingabe", "titel": "unterschrift.farbe"},
+        {"breit": "vorschau_eingabe"}
+      ]},
+      {"name": "bild", "text": "unterschrift.reiter.bild", "aufbau": [
+        {"breit": "bild_waehlen"},
+        {"breit": "vorschau_bild"},
+        {"breit": "hintergrund"}
+      ]},
+      {"name": "zeichnen", "text": "unterschrift.reiter.zeichnen", "aufbau": [
+        {"breit": "flaeche"},
+        {"fluss": ["farbe_zeichnen", "staerke", "leeren"]}
+      ]}
+    ],
+    "unten": [
+      {"breit": "speichern"}
+    ]
+  },
+  "klappe": {
+    "titel": "unterschrift.gespeichert",
+    "spalten": 2,
+    "hoechstens": 8,
+    "neu": "unterschrift.neu",
+    "eintrag": "unterschrift.gespeichert_eintrag",
+    "entfernen": "unterschrift.entfernen"
+  },
+  "zeile": {
+    "titel": "unterschrift.zeile.titel",
+    "bestaetigen": "unterschrift.einfuegen",
+    "menue": "unterschrift.zeile.menue",
+    "farbe": "#000000",
+    "hinweis": "unterschrift.zeile.hinweis",
+    "zeilenfelder": {
+      "name": {"name": "unterschrift.zeile.name", "platzhalter": "unterschrift.zeile.name_platzhalter"},
+      "funktion": {"name": "unterschrift.zeile.funktion", "platzhalter": "unterschrift.zeile.funktion_platzhalter"}
+    },
+    "aufbau": [
+      {"zeile": "name", "titel": "unterschrift.zeile.name"},
+      {"zeile": "funktion", "titel": "unterschrift.zeile.funktion"},
+      {"breit": "vorschau"},
+      {"breit": "hinweis"}
+    ]
+  }
+}

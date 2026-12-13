@@ -1,14 +1,13 @@
 """Kalender der Datumsklappen (Datumsfeld, „Datum und Uhrzeit“): das Monatsblatt als unveränderliche Daten.
 
-Die Oberfläche zeigt es nur an; welche Tage ein Monat zeigt und wie sie gekennzeichnet sind, steht allein hier. Das Blatt hat immer gleich viele
-Wochen, damit die Klappe beim Blättern nicht springt."""
+Die Oberfläche zeigt es nur an; welche Tage ein Monat zeigt und wie sie gekennzeichnet sind, steht allein hier. Wie viele Wochen das Blatt hat,
+bestimmt die Oberfläche (``wochen``)."""
 from __future__ import annotations
 
 import calendar
 from dataclasses import dataclass
 from datetime import date, timedelta
 
-WOCHEN = 6                                           # Wochen je Blatt
 _WOCHENENDE = (calendar.SATURDAY, calendar.SUNDAY)
 
 
@@ -41,13 +40,13 @@ def kalender_monat(tag: tuple[int, int, int] | None = None) -> tuple[int, int]:
     return jahr, monat
 
 
-def kalender_blatt(jahr: int, monat: int, gewaehlt: tuple[int, int, int] | None = None) -> Monatsblatt:
-    """Das Blatt des Monats; ``gewaehlt`` (Jahr, Monat, Tag) ist markiert."""
+def kalender_blatt(jahr: int, monat: int, wochen: int, gewaehlt: tuple[int, int, int] | None = None) -> Monatsblatt:
+    """Das Blatt des Monats mit ``wochen`` Wochen ab der Woche seines ersten Tages; ``gewaehlt`` (Jahr, Monat, Tag) ist markiert."""
     woche = calendar.Calendar(calendar.MONDAY)                     # die Woche beginnt am Montag
     erster = date(jahr, monat, 1)
     beginn = erster - timedelta(days=(erster.weekday() - calendar.MONDAY) % len(calendar.day_name))
     heute = date(*kalender_heute())
-    tage = tuple(_kalendertag(beginn + timedelta(days=n), monat, heute, gewaehlt) for n in range(WOCHEN * len(calendar.day_name)))
+    tage = tuple(_kalendertag(beginn + timedelta(days=n), monat, heute, gewaehlt) for n in range(wochen * len(calendar.day_name)))
     wochentage = tuple(tag + 1 for tag in woche.iterweekdays())
     vorher = erster - timedelta(days=1)
     nachher = erster + timedelta(days=calendar.monthrange(jahr, monat)[1])

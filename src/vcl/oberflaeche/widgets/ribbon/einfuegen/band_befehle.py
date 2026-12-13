@@ -13,13 +13,14 @@ from vcl.oberflaeche.widgets.ribbon.einfuegen.symbolbild import EinfuegenSymbolb
 from vcl.oberflaeche.widgets.ribbon.einfuegen.symbole import EinfuegenSymbole
 from vcl.oberflaeche.widgets.ribbon.einfuegen.tabellen import EinfuegenTabellen
 from vcl.oberflaeche.widgets.ribbon.einfuegen.textfelder import EinfuegenTextfelder
+from vcl.oberflaeche.widgets.ribbon.einfuegen.unterschrift import EinfuegenUnterschrift
 from vcl.oberflaeche.widgets.ribbon.einfuegen.verzeichnisse import EinfuegenVerzeichnisse
 from vcl.oberflaeche.widgets.ribbon.einfuegen.wasserzeichen import EinfuegenWasserzeichen
 from writer.werkzeugleisten.reiter import EinfuegenWerte
 
 
 class EinfuegenBandBefehle(EinfuegenSeiten, EinfuegenTabellen, EinfuegenDateien, EinfuegenSeitenzahlen, EinfuegenWasserzeichen, EinfuegenSymbole,
-                           EinfuegenTextfelder, EinfuegenBausteine, EinfuegenVerzeichnisse, EinfuegenSymbolbild, EinfuegenWerte,
+                           EinfuegenTextfelder, EinfuegenBausteine, EinfuegenUnterschrift, EinfuegenVerzeichnisse, EinfuegenSymbolbild, EinfuegenWerte,
                            EinfuegenObjektBefehle):
     """Alle Befehle des Reiters „Einfügen“."""
     pass

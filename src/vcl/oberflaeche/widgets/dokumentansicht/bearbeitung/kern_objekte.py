@@ -336,9 +336,13 @@ class KernObjekte:
         return f.art if f else None
 
     def objekt_doppelklick(self, objekt_id: int) -> None:
-        """Doppelklick auf ein freies Objekt: Text in Form, Textfeld und WordArt bearbeiten, sonst das Layoutfenster."""
+        """Doppelklick auf ein freies Objekt: auf einer Unterschriftszeile unterschreiben, Text in Form, Textfeld und WordArt bearbeiten, sonst das
+        Layoutfenster."""
         o = _bearbeiten.dok_objekt(self.kennung, objekt_id)
         if o is None:
+            return
+        if OW.ist_unterschriftszeile(self.kennung, objekt_id):
+            self.unterschriftszeileGewaehlt.emit(objekt_id)
             return
         if o.art == "smartart":
             if not self.frei_knoten_bild_waehlen() and not self.frei_knoten_edit_starten():

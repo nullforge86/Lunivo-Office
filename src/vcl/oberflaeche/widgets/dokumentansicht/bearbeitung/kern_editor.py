@@ -67,6 +67,7 @@ class KernEditor(ZeichenformatTeil, AbsatzformatTeil, FormatvorlagenTeil, Tabell
     aenderungsstandGeaendert = Signal(bool)  # „geändert seit dem Speichern“ ist ein- oder ausgegangen
     zusatzGeaendert = Signal()               # Kommentare, Noten oder Änderungen haben sich geändert
     noteAngeklickt = Signal(str, int)        # Art und Id der Note, deren Zeichen angeklickt wurde
+    unterschriftszeileGewaehlt = Signal(int) # Doppelklick auf eine Unterschriftszeile (Id): das Hauptfenster lässt unterschreiben
 
     autor = None                             # Rückruf des Hauptfensters: (Name, Initialen) des Benutzers
     mini_per_griff = False                   # vom Verschiebegriff der Tabelle gesetzt: die Minileiste erscheint dann am Griff

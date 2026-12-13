@@ -618,6 +618,7 @@ DROPDOWN_ROLLRAND = 12          # Zuschlag für Rand der Bildlauffläche der For
 HOEHE_FORMENMENUE = 330         # Höhe der Bildlauffläche im Bild-/Formenmenü
 DROPDOWN_RASTERZELLE = 23       # Zelle des Tabellen-Einfüge-Rasters
 DROPDOWN_KALENDERTAG = 28       # Seitenlänge eines Tages im Kalender der Datumsklappen (Datumsfeld, „Datum und Uhrzeit“)
+DROPDOWN_KALENDER_WOCHEN = 6    # Wochenzeilen dieses Kalenders: immer gleich viele, damit die Klappe beim Blättern nicht springt
 DROPDOWN_FARBKACHEL = 18        # Seitenlänge einer Farbkachel in der Palette
 
 # Breite eines Dropdown-Feldes nach Rolle und Layoutvariante (eine Quelle; Aufrufer rufen ``Auswahlfeld.rolle(rolle, variante)``)
@@ -930,3 +931,7 @@ VIERTELDREHUNG = 90                          # Grad einer Vierteldrehung (gedreh
 # Schnellzugriff (Pfeil ▸ Menüband / Schnellzugriff anpassen)
 PADDING_MENUE_TITEL = f'{DROPDOWN_ZEILE_PAD_V}px {ABSTAND_BLOCK}px'   # grauer Abschnittstitel in Menüs („Menüband“), bündig mit den Haken der Zeilen
 RAND_SCHWEBELEISTE = (8, 8)                  # schwebende Leiste: Abstand zur oberen linken Ecke der Fläche beim Erscheinen (x, y)
+
+# Unterschrift (Einfügen ▸ Unterschrift): Zeichenfläche und Bildchen der gespeicherten Unterschriften
+HOEHE_ZEICHENFELD = 200                      # Zeichenfläche im Reiter „Zeichnen“ (die Breite folgt dem Fenster)
+GROESSE_UNTERSCHRIFT_KACHEL = (132, 52)      # Bildchen einer gespeicherten Unterschrift in der Klappe (Breite, Höhe)

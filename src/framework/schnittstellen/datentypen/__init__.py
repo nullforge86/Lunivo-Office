@@ -17,7 +17,7 @@ from .kidaten import AnbieterAntwort, KiAntwort, KiOptionen, KiVorschlag
 from .kikonfigdaten import ChatOptionen, DokumentsucheOptionen, Einwilligung, KiAnbieter, KiAssistent, KiModell, McpServer, WebsucheOptionen
 from .layoutdaten import Seitenansicht, Seitenuebersicht
 from .menuedaten import Menueeintrag
-from .objektdaten import DeckblattTextfeld, TextfeldVorgabe, WordartVorgabe
+from .objektdaten import DeckblattTextfeld, TextfeldVorgabe, Unterschriftform, WordartVorgabe
 from .pruefdaten import PruefdienstStatus, WortFund
 from .sprachdaten import Sprachpakete, Sprachrichtung
 from .suchdaten import Fundstelle, IndexBericht, Webtreffer
@@ -40,5 +40,5 @@ __all__ = ["Baustein", "BausteinAbsatz", "BausteinLauf", "Stimme", "Befehl", "Er
            "DeckblattTextfeld", "TextfeldVorgabe", "WordartVorgabe", "PruefdienstStatus", "WortFund", "Sprachpakete", "Sprachrichtung", "Fundstelle",
            "IndexBericht", "Webtreffer", "Wasserzeichenangabe", "Zeichenbefehl", "Zeichenliste", "Daten", "FesteListe", "FesteMenge", "fest",
            "Bildfehler", "Dateifehler", "KennwortNoetig", "SilbenEinstellung", "SilbenKatalog", "SmartArtKatalog", "SmartArtLayout",
-           "BlasenEinstellung", "BlasenKatalog", "BlasenSchrift", "Sprechblase", "EigeneDaten", "auftauen", "einfrieren", "UmschlagAuftrag",
+           "BlasenEinstellung", "BlasenKatalog", "BlasenSchrift", "Sprechblase", "EigeneDaten", "Unterschriftform", "auftauen", "einfrieren", "UmschlagAuftrag",
            "UmschlagMasse", "FreierBereich", "Schutzvorlage", "Schutzzustand"]

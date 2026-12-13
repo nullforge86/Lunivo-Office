@@ -21,9 +21,11 @@ from .smartart_dialog_foto import SmartArtDialogFoto
 from .sonderzeichen_dialog import SonderzeichenDialog
 from .sonderzeichen_hilfen import SymbolDaten
 from .trenner_dialog import TrennerDialog
+from .unterschrift_dialog import UnterschriftDialog
+from .unterschriftszeile_dialog import UnterschriftszeileDialog
 from .wasserzeichen_fenster import WasserzeichenDialog
 from .word_art_dialog import WordArtDialog
 
 __all__ = ["AutoTextDialog", "BausteinDialog", "BereichWahl", "DatumKlappe", "DeckblattDialog", "DiagrammDatenDialog", "DiagrammDialog", "FelderDialog",
            "FormDialog", "FormFeldDialog", "FormelDialog", "HyperlinkDialog", "InitialeDialog", "ObjektDialog", "PiktogrammDialog", "SeitenzahlDialog", "SmartArtDialog",
-           "SmartArtDialogFoto", "SonderzeichenDialog", "SymbolDaten", "TrennerDialog", "WasserzeichenDialog", "WordArtDialog", "ZahlDialog"]
+           "SmartArtDialogFoto", "SonderzeichenDialog", "SymbolDaten", "TrennerDialog", "UnterschriftDialog", "UnterschriftszeileDialog", "WasserzeichenDialog", "WordArtDialog", "ZahlDialog"]

@@ -1,6 +1,6 @@
 """Kalender-Zeile für Menüs (Datumsfeld, „Datum und Uhrzeit“): oben ◀ Monat Jahr ▶, darunter die Wochentage und die Tage des Monatsblatts.
 
-Welche Tage ein Monat zeigt und wie sie gekennzeichnet sind (Nachbarmonat, Wochenende, heute, gewählt), liefert ``blatt(jahr, monat)`` aus der
+Welche Tage ein Monat zeigt und wie sie gekennzeichnet sind (Nachbarmonat, Wochenende, heute, gewählt), liefert ``blatt(jahr, monat, wochen)`` aus der
 Steuerschicht (``writer.funktionen.objekte.kalender_blatt``); die Zeile zeigt es nur an. Gebaut aus ``MenueListe.kalender``, im Aufbau wie
 ``ZahlZeile``; Tage als ``knopf("kalendertag")``, ihr Aussehen über die Rolle ``kalendertag`` im Thema, Namen der Monate und Wochentage aus der Sprache."""
 from __future__ import annotations
@@ -10,7 +10,7 @@ from collections.abc import Callable
 from PySide6.QtCore import QDate, QLocale, Qt, Signal
 from PySide6.QtWidgets import QLabel, QWidget
 
-from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG
+from vcl.oberflaeche.widgets.bausteine.abstaende import ABSTAND_ENG, DROPDOWN_KALENDER_WOCHEN
 from vcl.oberflaeche.widgets.bausteine.farben import eigenschaft, rolle
 from vcl.oberflaeche.widgets.bausteine.interaktion import knopf_knopf as knopf, werkzeugknopf
 from vcl.oberflaeche.widgets.bausteine.skalierung import text as _t
@@ -25,7 +25,7 @@ class KalenderZeile(QWidget):
         """Baut die Zeile für den Monat ``monat`` im Jahr ``jahr``; ``sprache`` (z. B. „en_US“) bestimmt die Namen, sonst die der Anwendung."""
         super().__init__(parent)
         self._blatt_von, self._ort = blatt, QLocale(sprache) if sprache else QLocale()
-        self._blatt = blatt(jahr, monat)
+        self._blatt = blatt(jahr, monat, DROPDOWN_KALENDER_WOCHEN)
         v = _spalte("popup", self)
         kopf = _reihe("eng")
         self._titel = rolle(QLabel(), "fett")
@@ -47,7 +47,7 @@ class KalenderZeile(QWidget):
 
     def zeigen(self, jahr: int, monat: int) -> None:
         """Den Monat ``monat`` im Jahr ``jahr`` zeigen."""
-        self._blatt = self._blatt_von(jahr, monat)
+        self._blatt = self._blatt_von(jahr, monat, DROPDOWN_KALENDER_WOCHEN)
         self._titel.setText(f"{self._ort.standaloneMonthName(monat)} {jahr}")
         for k, t in zip(self._tage, self._blatt.tage):
             k.setText(str(t.tag))

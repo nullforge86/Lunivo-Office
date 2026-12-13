@@ -142,24 +142,24 @@ def wert_von(s, v: int, e: int) -> str:
     return s.text(_auswahl(s, v, e))
 
 
-# Teile des ``DATUMSFORMAT`` → (Name der Angabe, Stellen)
-_DATUMSTEILE = (("yyyy", "jahr", 4), ("MM", "monat", 2), ("dd", "tag", 2))
+# Teile des ``DATUMSFORMAT`` → Name der Angabe; die Länge des Musters ist die Zahl ihrer Stellen
+_DATUMSTEILE = (("yyyy", "jahr"), ("MM", "monat"), ("dd", "tag"))
 
 
 def datum_text(jahr: int, monat: int, tag: int) -> str:
     """Der Tag als Text im Datumsformat der Formularfelder (``DATUMSFORMAT``)."""
     werte = {"jahr": jahr, "monat": monat, "tag": tag}
     text = DATUMSFORMAT
-    for muster, name, stellen in _DATUMSTEILE:
-        text = text.replace(muster, str(werte[name]).zfill(stellen))
+    for muster, name in _DATUMSTEILE:
+        text = text.replace(muster, str(werte[name]).zfill(len(muster)))
     return text
 
 
 def datum_lesen(text: str) -> tuple[int, int, int] | None:
     """(Jahr, Monat, Tag) aus einem Text im ``DATUMSFORMAT``; ``None``, wenn er keinen gültigen Tag nennt (z. B. den Platzhalter)."""
     muster = re.escape(DATUMSFORMAT)
-    for teil, name, stellen in _DATUMSTEILE:
-        muster = muster.replace(re.escape(teil), rf"(?P<{name}>\d{{1,{stellen}}})")
+    for teil, name in _DATUMSTEILE:
+        muster = muster.replace(re.escape(teil), rf"(?P<{name}>\d{{1,{len(teil)}}})")
     treffer = re.fullmatch(muster, text.strip())
     if treffer is None:
         return None

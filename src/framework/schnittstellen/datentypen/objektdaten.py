@@ -1,4 +1,4 @@
-"""Unveränderliche Vorgaben neuer freier Objekte (Textfeld, WordArt) für die Oberfläche."""
+"""Unveränderliche Vorgaben neuer freier Objekte (Textfeld, WordArt, Unterschrift) für die Oberfläche."""
 from __future__ import annotations
 
 from collections.abc import Mapping
@@ -34,3 +34,12 @@ class WordartVorgabe:
     vorlage: int
     pt: int
     schrift: str
+
+
+@dataclass(frozen=True)
+class Unterschriftform:
+    """Eine Unterschrift als freie Form, wie der Kern sie aus Strichen oder einem getippten Namen gemacht hat: Größe im Dokument (Bildpunkte bei 96 dpi)
+    und die Daten der Form (schreibgeschützt; ``unterschrift`` nennt die Art, ``zeichnung`` oder ``schriftzug``)."""
+    breite: float
+    hoehe: float
+    daten: Mapping[str, Daten]

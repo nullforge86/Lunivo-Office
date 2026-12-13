@@ -1,7 +1,7 @@
-"""Vorschaubilder für das Einfügen (Form, Formel, WordArt in den älteren Stilen, Dateisymbol): Der Kern misst und zeichnet, hinaus geht nur das Rasterbild."""
+"""Vorschaubilder für das Einfügen (Form, Formel, WordArt in den älteren Stilen, Dateisymbol, Unterschrift): Der Kern misst und zeichnet, hinaus geht nur das Rasterbild."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 
 from framework.zeichnen.raster import Flaeche, Rasterbild, Rechteck, _malen
 from core.geometrie import Point, Rect
@@ -10,8 +10,9 @@ from core.layout.drucklayout.ausgabe import dunkler, heller
 from core.textsatz import FontSpec
 from core.formatierung.schrift import standard_engine
 from core.layout.drucklayout.ausgabe import png_bytes, svg_rgba
-from core.layout.drucklayout.ausgabe import form_offen, form_pfad, form_vereint
+from core.layout.drucklayout.ausgabe import form_offen, form_pfad, form_vereint, zeichne_form
 from core.objekte.anordnung import ShapeObject
+from framework.schnittstellen.datentypen import Daten, auftauen
 
 def _fuellstil(fuell: str, art: str, x: float, y: float, w: float, h: float):
     """Füllung einer Form als ``Style``: einfarbig, ``verlauf`` (hell nach Farbe), ``abgestuft`` (drei Stufen), ``glanz`` (obere Hälfte heller)."""
@@ -143,3 +144,11 @@ def datei_symbol(name: str, symbol: Rasterbild, breite: int, farbe: str) -> Rast
         z.draw_image(png, Rect((breite - sym_b) // 2, 4, sym_b, sym_h), smooth=True)
         z.draw_text(zeile, Point((breite - engine.measure_text(zeile, f)) / 2, sym_h + 8 + m.ascent), f, Style(color=rgba(farbe)))
     return _malen(Flaeche(b, h), zeichnen)
+
+
+def unterschrift(daten: Mapping[str, Daten], breite: float, hoehe: float, faktor: float) -> Rasterbild:
+    """Eine Unterschrift (die Daten ihrer freien Form, siehe ``core/objekte/formen/unterschrift_daten.py``) in ihrer Größe ``breite`` × ``hoehe`` Bildpunkte,
+    gerastert mit ``faktor``: so, wie das Dokument sie zeigt (``zeichne_form`` des Kerns)."""
+    b, h = float(breite), float(hoehe)
+    s = ShapeObject.aus_parametern({**auftauen(daten), "breite": b, "hoehe": h})
+    return _malen(Flaeche(b, h, float(faktor)), lambda z: zeichne_form(z, s, Rect(0.0, 0.0, b, h)))

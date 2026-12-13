@@ -112,7 +112,7 @@ class MenueListe(PopupVerhalten, QMenu):
 
     def kalender(self, blatt: Callable, jahr: int, monat: int, aktion: Callable[[int, int, int], None] | None = None, *, sprache: str = "",
                  schliessen: bool = True) -> KalenderZeile:
-        """Kalender (◀ Monat Jahr ▶, Wochentage, Tage); ``blatt(jahr, monat)`` liefert das Monatsblatt der Steuerschicht. Ein Klick auf einen Tag
+        """Kalender (◀ Monat Jahr ▶, Wochentage, Tage); ``blatt(jahr, monat, wochen)`` liefert das Monatsblatt der Steuerschicht. Ein Klick auf einen Tag
         schließt das Menü (bei ``schliessen``) und ruft ``aktion(jahr, monat, tag)``; zurückgegeben wird die ``KalenderZeile``."""
         z = KalenderZeile(blatt, jahr, monat, sprache)
 

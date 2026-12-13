@@ -60,7 +60,7 @@ def text_pfad(s: Schrift, text: str, x: float, grundlinie: float) -> list:
     """Pfadanweisungen des Textes ab ``x`` auf der Grundlinie ``grundlinie`` (Bildpunkte, y nach unten)."""
     if not text:
         return []
-    schluessel = (s.schluessel, text, x, grundlinie)
+    schluessel = (s.schluessel, s.px, text, x, grundlinie)                 # in Bildpunkten: die Größe gehört dazu (Konturen und Stellen nicht)
     gemerkt = _texte.get(schluessel)
     if gemerkt is not None:                                         # unveränderter Text an unveränderter Stelle: derselbe Pfad (nicht verändern)
         return gemerkt
